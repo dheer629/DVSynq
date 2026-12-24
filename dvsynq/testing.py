@@ -3,6 +3,7 @@ Supports password auth, PTY shell (a tiny line-echo shell), exec, SFTP, direct-t
 from __future__ import annotations
 
 import os
+import re
 import socket
 import subprocess
 import threading
@@ -107,6 +108,9 @@ def mini_sh(cmdline: str) -> tuple[bytes, bytes, int]:
     for seg in [x for x in cmdline.split(";")]:
         seg = seg.strip().replace("$?", str(last))
         if not seg:
+            continue
+        if (sub := re.fullmatch(r"\(exit (\d+)\)", seg)):       # a subshell: sets $? and the shell stays open
+            last = int(sub[1])
             continue
         to_err = seg.endswith(">&2")
         if to_err:

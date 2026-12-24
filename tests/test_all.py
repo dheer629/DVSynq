@@ -638,7 +638,7 @@ def test_local_shell(store):
         cmd = "set /a NUM=40+2\recho LOCAL_%NUM%" if os.name == "nt" else "echo LOCAL_$((40+2))"
         core.tabs.write(tab, cmd + "\r")
         await core.tabs.wait_for(tab, "LOCAL_42", 15, since=start)
-        r = await core.tabs.exec(tab, "echo x; exit 4" if os.name == "nt" else "echo x; (exit 4)")
+        r = await core.tabs.exec(tab, "cmd /c exit 4" if os.name == "nt" else "echo x; (exit 4)")
         assert r["exit_code"] == 4
         core.tabs.close(tab)
         await core.shutdown()
