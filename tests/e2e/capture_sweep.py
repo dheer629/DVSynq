@@ -243,7 +243,7 @@ async def run(out: Path):
     stop()
     await runner.cleanup()
     tot = {k: sum(1 for s in W.steps if s["status"] == k) for k in ("PASS", "FAIL", "SKIP")}
-    (out / "ui_results.json").write_text(json.dumps({"version": __version__, "steps": W.steps, "totals": tot, "page_errors": errors}, indent=1, default=str), encoding="utf-8")
+    (out / "ui_results.json").write_text(json.dumps({"version": __version__, "steps": W.steps, "counts": tot, "page_errors": errors}, indent=1, default=str), encoding="utf-8")
     print("CAPTURE:", tot, " page errors:", len(errors), errors[:3])
     return 1 if tot["FAIL"] or errors else 0
 
