@@ -179,11 +179,11 @@ def _selftest(tmp: Path):
                                        "auth": "password", "save_password": True, "folder": "Lab"}, "secret")
         tab = await core.open_session("test")
         assert tab.status == "connected", (tab.status, tab.reason)
-        r = await core.tabs.exec(tab, "echo hello-exec; exit 3", 20)
+        r = await core.tabs.exec(tab, "echo hello-exec; (exit 3)", 20)
         assert r["exit_code"] == 3 and "hello-exec" in r["stdout"], r
         core.tabs.write(tab, "echo typed-in\r")
         m, _, _ = await core.tabs.wait_for(tab, r"typed-in\s*\r?\n", 10)
-        r2 = await core.tabs.exec(tab, "echo visible-cmd", 20, visible=True)
+        r2 = await core.tabs.exec(tab, "echo visible-cmd", 20)
         assert r2["exit_code"] == 0 and "visible-cmd" in r2["stdout"], r2
         sf = tab.transport.sftp()
         p = tmp / "sftp_test.txt"

@@ -1,7 +1,7 @@
 /* DVSynq multi-tab command mode + tab colours.
    Multi-tab (Ctrl+Shift+B): pick target tabs with colour chips / site folder / All / None / Invert, then
      Type    - Enter types the command into every selected terminal (dangerous commands ask first)
-     Collect - Enter runs it on every selected tab in parallel (exec channel) -> Multi-run panel, side by side, diffs highlighted
+     Collect - Enter runs it on every selected tab in parallel, in its terminal -> Multi-run panel, side by side, diffs highlighted
      #...    - DVSynq Brain writes/runs the command on the selected tabs (run_on_many) and compares the results.  */
 "use strict";
 
@@ -96,7 +96,7 @@ async function confirmDanger(cmd, targets) {
   if (c.risk !== "dangerous") return true;
   return new Promise(res => {
     modal("⚠ Dangerous command on several tabs", `<p>You are about to run on <b>${targets.length}</b> tab(s):</p>
-      <pre class="out">${esc(cmd)}</pre><ul>${(c.impact || []).map(x => `<li class="fail-t">${esc(x)}</li>`).join("")}</ul>
+      <pre class="out" data-risk>${esc(cmd)}</pre><ul>${(c.impact || []).map(x => `<li class="fail-t">${esc(x)}</li>`).join("")}</ul>
       <p>${targets.map(id => `<span class="mt-chip on" style="--tc:${esc(S.tabs.get(id).info.color || "var(--mut)")}">${esc(S.tabs.get(id).info.title)}</span>`).join(" ")}</p>`,
       [["Cancel", "", async () => { res(false); return true; }], ["Run on all of them", "danger", async () => { res(true); return true; }]],
       { onclose: () => res(false) });

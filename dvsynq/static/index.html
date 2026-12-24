@@ -83,7 +83,7 @@
       <b class="mb-title" title="Multi-tab command mode (Ctrl+Shift+B)">&#10697; Multi-tab</b>
       <div class="seg" id="mt-mode" role="radiogroup" aria-label="Multi-tab mode">
         <button type="button" data-m="type" class="on" title="Type: Enter sends the command as keystrokes into every selected terminal">&#9000; Type</button>
-        <button type="button" data-m="collect" title="Collect: run on every selected tab in parallel (exec channel) and show the results side by side">&#9638; Collect</button>
+        <button type="button" data-m="collect" title="Collect: run on every selected tab in its terminal, in parallel, and show the results side by side">&#9638; Collect</button>
       </div>
       <div id="mt-chips" class="mt-chips"></div>
       <span class="grow"></span>
@@ -99,6 +99,7 @@
         <option value="active">Active tab</option><option value="selected">Selected tabs</option><option value="all">All tabs</option>
       </select>
       <input id="cmd-input" placeholder="Command bar - Enter sends to target.  Start with # to ask AI for a command." spellcheck="false">
+      <span id="cmd-risk" role="status" aria-live="polite"></span>
       <span id="cmd-tabdot" role="status" class="cmd-tabdot" title="Target"></span>
       <label class="chk"><input type="checkbox" id="cmd-enter" checked> &#8629;</label>
       <button class="btn" type="submit">Send</button>
@@ -280,10 +281,9 @@
     </div>
     <div class="panel" id="rp-pulse">
       <div class="rp-head"><b>DVSynq Pulse</b> <span id="pulse-overall" class="pill"></span><span class="grow"></span>
-        <label class="chk small" title="Refresh every 30 s while the panel is visible"><input type="checkbox" id="pulse-auto" checked> auto</label>
         <button class="btn small" id="pulse-refresh">&#10227; Probe now</button>
         <button class="btn small" id="pulse-ai" title="DVSynq Insight: ask Brain for the root cause of anything not OK">&#10022; Insight</button></div>
-      <div class="muted small" id="pulse-when" style="padding:0 8px"></div>
+      <div class="muted small" id="pulse-when" style="padding:0 8px">Press Probe now to check the load, memory, disks and failed services of your open hosts. Nothing runs before that.</div>
       <div id="pulse-hosts" class="pulse-grid"></div>
       <h4 class="sub">Tunnels</h4>
       <div id="pulse-tunnels"></div>
@@ -316,6 +316,7 @@
 <script src="/static/vendor/addon-web-links.js"></script>
 <script src="/static/layout.js"></script>
 <script src="/static/reading.js"></script>
+<script src="/static/risk.js"></script>
 <script src="/static/app.js"></script>
 <script src="/static/customai.js"></script>
 <script src="/static/diagnosis.js"></script>
@@ -324,6 +325,7 @@
 <script src="/static/xfer.js"></script>
 <script src="/static/tools.js"></script>
 <script src="/static/shots.js"></script>
+<script src="/static/export.js"></script>
 <script src="/static/shortcuts.js"></script>
 <script src="/static/menubar.js"></script>
 </body>

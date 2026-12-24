@@ -119,6 +119,10 @@ def _gui_call(d: dict, method: str, path: str, body: dict | None = None, timeout
 
 
 # ====================================================================== headless core
+RISK_COLOUR = {"safe": "green", "read": "green", "dangerous": "red"}          # anything else: yellow, check first
+RISK_WORD = {"safe": "SAFE, only reads", "read": "SAFE, only reads", "dangerous": "NOT SAFE"}
+
+
 class Headless:
     """An in-process DVSynq engine (no window, no tunnel autostart) for CLI commands."""
 
@@ -293,10 +297,23 @@ def cmd_monitor(a) -> int:
 
 def cmd_sftp(a) -> int:
     from . import scp as scpmod
+    from .terminal_mgr import VisibleShell
     h = Headless(a.data_dir)
     try:
         tab = h.run(h.open(a.session, quiet=True))
         tr = tab.transport
+
+        class Shell(VisibleShell):                          # no window here: print what is typed on the host
+            def exec(self, command, timeout=60, **_):
+                out(c("dim", f"  $ {command}"))
+                return super().exec(command, timeout)
+
+            def note(self, text):
+                out(c("dim", f"  {text}"))
+        sh = Shell(h.core.tabs, tab)
+
+        async def in_thread(fn, *args):                     # the terminal is read by the loop, so the copy waits beside it
+            return await asyncio.get_running_loop().run_in_executor(None, fn, *args)
         use_scp = a.scp or a.cmd_name == "scp"
         sf = None
         if not use_scp:
@@ -315,7 +332,7 @@ def cmd_sftp(a) -> int:
                          "mode": stt.filemode(x.st_mode or 0)} for x in sf.listdir_attr(rp)]
                 ents.sort(key=lambda x: (not x["dir"], x["name"].lower()))
             else:
-                d = scpmod.listdir(tr, p)
+                d = h.run(in_thread(scpmod.listdir, sh, p))
                 rp, ents = d["path"], d["entries"]
             out(c("bold", f"DVSynq Transfer · {tab.title}:{rp}") + c("dim", f"  ({via})"))
             for e in ents:
@@ -334,7 +351,7 @@ def cmd_sftp(a) -> int:
                 n = local.stat().st_size
             else:
                 with open(local, "wb") as fh:
-                    _, n = scpmod.get(tr, remote, fh.write)
+                    _, n = h.run(in_thread(scpmod.get, sh, remote, fh.write))
             h.core.remember(f"{via} get {remote} -> {local}", "cli", tab, 0, round(time.time() - t0, 2))
             out(f"downloaded {remote} -> {local} ({n} bytes, {via}, {time.time() - t0:.1f}s)")
             return 0
@@ -349,7 +366,7 @@ def cmd_sftp(a) -> int:
                 sf.put(str(local), remote)
             else:
                 with open(local, "rb") as fh:
-                    scpmod.put(tr, iter(lambda: fh.read(262144), b""), local.stat().st_size, remote)
+                    h.run(in_thread(scpmod.put, sh, iter(lambda: fh.read(262144), b""), local.stat().st_size, remote))
             h.core.remember(f"{via} put {local} -> {remote}", "cli", tab, 0, round(time.time() - t0, 2))
             out(f"uploaded {local} -> {remote} ({local.stat().st_size} bytes, {via}, {time.time() - t0:.1f}s)")
             return 0
@@ -389,7 +406,7 @@ class ConsoleBrain:
                 self.answer = ev.get("text") or self.answer
         elif e == "tool_call":
             risk = ev.get("risk", "")
-            col = {"dangerous": "red", "change": "yellow"}.get(risk, "dim")
+            col = {"dangerous": "red", "normal": "yellow", "safe": "green"}.get(risk, "dim")
             out(c(col, f"  › {ev.get('title') or ev.get('tool')}  [{risk or 'read'}]"))
         elif e == "tool_result" and not ev.get("ok"):
             out(c("yellow", f"    ✗ {str(ev.get('summary', ''))[:200]}"))
@@ -411,12 +428,16 @@ class ConsoleBrain:
     async def approve(self, ev: dict) -> None:
         cmd = (ev.get("args") or {}).get("command") or json.dumps(ev.get("args") or {})
         risk = ev.get("risk", "")
-        out(c("red" if risk == "dangerous" else "yellow", f"\n  APPROVAL NEEDED ({risk}): {ev.get('title') or ev.get('tool')}"))
-        for target in ev.get("targets", []):
-            out(f"    Target: {target}")
+        out(c(RISK_COLOUR.get(risk, "yellow"), f"\n  APPROVAL NEEDED [{RISK_WORD.get(risk, 'CHECK FIRST')}]: {ev.get('title') or ev.get('tool')}"))
+        for w in ev.get("where") or []:
+            out(f"    Runs in: {w['title']} {w['host']}" + (f" [{w['id']}]" if w["id"] else "") + (("  [CURRENT TAB]" if w["current"] else "  [OTHER TAB]") if w["id"] else "") + ("  [PRODUCTION]" if w["prod"] else ""))
         if ev.get("other"):
             out(c("yellow", f"    ! NOT the current tab ({ev.get('home') or 'none'}): this uses {', '.join(ev['other'])}"))
-        out(f"    $ {cmd}")
+        if ev.get("sessions"):
+            for r in ev["sessions"]:
+                out(f"    - {r['name']}  {r['address']}" + ("  [PRODUCTION]" if r["prod"] else "") + (f"  runs: {'; '.join(r['runs'])}" if r["runs"] else ""))
+        else:
+            out(c(RISK_COLOUR.get(risk, "yellow"), f"    $ {cmd}"))
         for w in ev.get("impact") or []:
             out(c("yellow", f"    ! {w}"))
         if ev.get("summary"):

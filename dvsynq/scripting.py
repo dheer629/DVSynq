@@ -48,6 +48,16 @@ class ScriptAPI:
 
     def open(self, session: str, password: str | None = None) -> str:
         self._check()
+        if self.review:                                    # started by Brain: every session it opens has its own question
+            res = self._call(self._app.agent._call_tool(
+                {"id": self._run_id, "name": "open_session", "arguments": {
+                    "session": session, "reason": "The approved script opens this session.", **({"password": password} if password else {})}},
+                self._app.masker()))
+            if res.get("error"):
+                raise RuntimeError(res["error"])
+            if res.get("status") != "connected":
+                raise RuntimeError(f"connect failed: {res.get('status')} {res.get('reason') or ''}")
+            return res["id"]
 
         async def go():
             s = self._app.store.find_session(session)

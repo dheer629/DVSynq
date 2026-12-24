@@ -36,6 +36,9 @@ def _open(transport, command: str):
     tr = transport.client.get_transport()
     if not tr or not tr.is_active():
         raise SCPError("SSH transport is not active")
+    note = getattr(transport, "note", None)       # the file's bytes need a channel of their own: say so in the terminal
+    if note:
+        note("File transfer: " + command)
     ch = tr.open_session(timeout=15)
     ch.settimeout(60)
     ch.exec_command(command)
@@ -105,9 +108,9 @@ def get(transport, remote_path: str, write) -> tuple[str, int]:
 
 
 def listdir(transport, path: str) -> dict:
-    """Directory listing without SFTP (ls over exec). Returns {path, entries} like the SFTP listing."""
+    """Directory listing without SFTP (ls, typed into the terminal). Returns {path, entries} like the SFTP listing."""
     p = path or "."
-    code, out, err, _ = transport.exec(f"cd -- {_q(p)} && pwd && LC_ALL=C ls -la --time-style=+%s", 30)
+    code, out, err, _ = transport.exec(f"(cd -- {_q(p)} && pwd && LC_ALL=C command ls -la --time-style=+%s)", 30)
     if code != 0:
         raise SCPError((err or out).decode("utf-8", "replace").strip() or f"cannot list {p}")
     lines = out.decode("utf-8", "replace").splitlines()

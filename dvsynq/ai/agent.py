@@ -16,10 +16,12 @@ from pathlib import Path
 from typing import Any, Awaitable, Callable
 
 from .. import nettools, tunnel_doctor
+from ..terminal_mgr import BRAIN
 from ..config import IS_WINDOWS, PROVIDER_DEFAULT_URLS, custom_api
 
 from . import logtools
 from .llm import LLMClient, LLMError, model_gone, rank_models
+from . import openers
 from .explain import approval_text, explain, verdict as verdict_text
 from .policy import classify, decide, impact
 from .privacy import decode_jwt
@@ -31,6 +33,13 @@ Pulse (monitoring), Insight (root cause), Vault (credentials), Memory (local RAG
 CURRENT TAB FIRST: work only on CURRENT TAB unless the user names other tabs. If another tab would help, say so and ask first
 ("I can also check this on BRAVO. Shall I?"); if you still target one, the user is asked to allow it. A refusal covers the rest of the
 task. After open_session pass the new tab's id explicitly; without a tab argument everything goes to CURRENT TAB.
+NOTHING HIDDEN: every command runs in a terminal the user can see, after they approve it on a card that names the tab. There is no
+background channel. File, tunnel, network and program actions ask too. Say in `reason` why that tab is needed.
+OPENING TERMINALS: you may open saved sessions and new tabs when the user asks, or when the task needs a host that is not open. DVSynq
+asks the user before anything opens, so do not ask in text first: call the tool with a clear `reason`. Need several? ONE open_sessions
+call with all of them (or a folder), never one call after another. The user may untick some: work only with the tabs that were opened.
+Check list_tabs first and do not open a session that is already open unless the user wants a second tab. If the user refuses, go on
+without it. Never ask for or type passwords: a session without a saved password asks in its own terminal.
 Multi-tab work (the user's sites are tabs): run_on_many runs one command on many tabs (tabs / folder='PROD/ALPHA' / selected) and
 shows the results side by side in the Multi-run panel; send_keys types into many tabs; select_tabs ticks tabs and switches the
 command bar's multi-tab mode (type | collect) for the user.
@@ -103,7 +112,8 @@ def _step_title(name: str, a: dict, app=None) -> str:
         "send_keys": f"Typing `{(a.get('text') or '')[:60]}` into {tabname(a.get('tab'))}",
         "read_terminal": f"Reading the screen of {tabname(a.get('tab'))}",
         "wait_for_output": f"Waiting for `{a.get('pattern', '')}`",
-        "open_session": f"Opening session {a.get('session', '')}",
+        "open_session": f"Opening session {a.get('session', '')}", "duplicate_tab": f"Opening a second tab like {tabname(a.get('tab'))}",
+        "open_sessions": "Opening sessions " + ", ".join([a["sessions"]] if isinstance(a.get("sessions"), str) else [str(x) for x in a.get("sessions") or []] + ([f"in {a['folder']}"] if a.get("folder") else [])),
         "quick_connect": f"Connecting to {a.get('username', '') + '@' if a.get('username') else ''}{a.get('host', '')}",
         "list_sessions": "Listing saved sessions", "list_tabs": "Listing open tabs", "get_session": f"Reading session {a.get('session', '')}",
         "save_session": f"Saving session {_d(a.get('session')).get('name', '')}", "delete_session": f"Deleting session {a.get('session', '')}",
@@ -177,6 +187,9 @@ def _clip(s: str, n: int) -> str:
 # these tools work by running shell commands, and every shell command shows its own approval card with the target tab
 _VIA_COMMAND = {"run_command", "run_on_many", "send_keys", "run_local_command", "find_logs", "tail_log", "search_logs", "log_digest",
                 "cert_check", "k8s_logs", "k8s_health", "trace_id", "snippets", "macros"}
+# these reach a server, the network or another program without typing a command: they always ask, in every mode, and name the target
+_REMOTE_FILES = {"sftp_list", "sftp_read", "sftp_write", "sftp_transfer", "sftp_manage", "transfer_files", "upload_attachment"}
+_REACHES_OUT = _REMOTE_FILES | {"reconnect_tab", "save_tunnel", "tunnel_control", "apply_tunnel_fix", "net_tool", "launch_external", "screen_capture"}
 EXPLAIN = "\x00explain first"
 HOME_ONLY = "\x00current tab only"
 _PROD = re.compile(r"(?<![a-z])(prod|production|prd|live)(?![a-z])", re.I)
@@ -938,13 +951,27 @@ class Agent:
         if self.inbox:
             return {"error": "Not run: the user sent a new message first. Read it before doing anything else."}
         other: list = []                                   # tabs outside this task that the user has to agree to
+        opening: list = []                                 # sessions this call would open: always asked, in every mode
+        rows: list = []
+        if openers.is_opener(name, args):
+            try:
+                opening, rows = openers.plan(name, args, self.app, self._tab, lambda s: bool(_PROD.search(" ".join(str(s.get(k) or "") for k in ("name", "folder", "host")))))
+            except (ValueError, TypeError, KeyError) as exc:
+                return {"error": str(exc)}
+            verdict = "ask"
         if verdict != "deny" and name in ("search_tabs", "trace_id") and not args.get("tabs"):
             try:
                 args["tabs"] = [self._tab().id]            # "all open tabs" is never the silent default
             except ValueError as exc:
                 return {"error": str(exc)}
+        fix = self._fix(args) if name == "apply_tunnel_fix" else None
+        if name in _REACHES_OUT and verdict != "deny" and not (name == "net_tool" and args.get("tool") == "find_free_port"):
+            # a fix that is a command gets the card of that command instead, with the terminal it runs in
+            verdict = "allow" if fix and fix.get("command") else "ask"
         try:
-            other = [t for t in self._touched(name, args) if self._is_other(t)] if verdict != "deny" else []
+            if verdict != "deny" and name in _REMOTE_FILES | {"reconnect_tab"}:
+                args["tab"] = self._tab(args.get("tab")).id
+            other = [t for t in self._touched(name, args) if self._is_other(t)] if verdict != "deny" and not opening else []
         except (ValueError, TypeError, AttributeError) as exc:
             return {"error": str(exc)}
         if other and any(t.id in self.tab_no for t in other):
@@ -999,11 +1026,16 @@ class Agent:
                     args["visible"] = True
             except (ValueError, TypeError, AttributeError) as exc:
                 return {"error": str(exc)}
+        if name in _REMOTE_FILES and verdict == "ask":
+            t = self._tab(args["tab"])
+            if t.status != "connected":
+                return {"error": f"'{t.title}' is not connected."}
+            pinned = [(t, t.transport)]
         if pinned and verdict == "ask":
             other = [t for t, _ in pinned if self._is_other(t)]
             if any(t.id in self.tab_no for t in other):
                 return {"error": self._home_only(other)}
-        can_grant = not other and terminal and name in ("run_command", "run_on_many") and risk == "safe" and bool(pinned)
+        can_grant = not other and name in ("run_command", "run_on_many", "sftp_list", "sftp_read") and risk == "safe" and bool(pinned)
         granted = can_grant and verdict == "ask" and all(t.id in self.grants for t, _ in pinned)
         if granted:
             verdict = "allow"
@@ -1018,7 +1050,10 @@ class Agent:
             warn = ["PRODUCTION system: this changes something, or may."] + list(warn)
         home = self.app.tabs.tabs.get(self.home or self.app.ui_state.get("active_tab") or "")
         title = step_title(name, args, self.app)
-        self.emit("tool_call", id=cid, tool=name, title=title, args={k: v for k, v in args.items() if k != "_impact"}, risk=risk, verdict=verdict, granted=granted)
+        if opening:
+            title = f"Opening {len(rows)} sessions: " + ", ".join(r["name"] for r in rows) if len(rows) > 1 else f"Opening {rows[0]['name']} ({rows[0]['address']})"
+            warn, prod = openers.warnings(rows), any(r["prod"] for r in rows)
+        self.emit("tool_call", id=cid, tool=name, title=title, args={k: "(hidden)" if k == "password" and v else v for k, v in args.items() if k != "_impact"}, risk=risk, verdict=verdict, granted=granted)
         if verdict == "deny":
             res = {"error": f"denied by policy: mode={mode}, risk={risk}. Ask the user to switch mode or run it manually."}
             self.emit("tool_result", id=cid, tool=name, ok=False, summary=res["error"])
@@ -1028,15 +1063,17 @@ class Agent:
             fut = asyncio.get_running_loop().create_future()
             self.approvals[aid] = fut
             self.pending[aid] = {"can_grant": can_grant, "tabs": [t.id for t, _ in pinned]}
-            shown = {k: v for k, v in args.items() if k not in ("reason", "summary")}
+            shown = {k: "(hidden)" if k == "password" and v else v for k, v in args.items() if k not in ("reason", "summary")}
             self.emit("approval", id=aid, call_id=cid, tool=name, title=title, args=dict(shown, keystrokes=preview) if preview else shown, risk=risk, impact=warn,
                       reason=str(args.get("reason") or "")[:3000], summary=str(args.get("summary") or "")[:3000], time=time.strftime("%Y-%m-%d %H:%M:%S"),
                       steps=explain(cmd_text) if cmd_text else [], why_risk=verdict_text(cmd_text, risk) if cmd_text else "",
                       editable="command" in args, terminal=terminal or automation, can_grant=can_grant,
                       other=[t.title for t in other], home=home.title if home else "", prod=prod,
+                      where=self._where([t for t, _ in pinned] or other or self._touched(name, args)) or ([] if rows else self._outside(name, args)),
                       targets=[f"{t.title} · {t.session.get('host') or t.session.get('protocol')} [{t.id}]" for t, _ in pinned]
                       or [f"{t.title} · {t.session.get('host') or t.session.get('protocol')} [{t.id}]" for t in other]
-                      or (["New local terminal"] if name == "run_local_command" else []))
+                      or ([f"{r['name']} · {r['address']}" for r in rows] if rows else ["New local terminal"] if name == "run_local_command" else []),
+                      **({"kind": "sessions", "sessions": rows} if rows else {}))
             try:
                 ans = await asyncio.wait_for(fut, 1800)
             except asyncio.TimeoutError:
@@ -1073,6 +1110,15 @@ class Agent:
                 if feedback:
                     return {"error": f"The user REJECTED this action and said: {feedback}\nFollow that. Do not repeat the rejected action."}
                 return {"error": "The user REJECTED this action. Do not retry it; propose an alternative or ask."}
+            if opening:
+                now = openers.plan(name, args, self.app, self._tab, lambda s: False)[0] if not self.stop_flag else []
+                if [openers.address(s) for s in now] != [r["address"] for r in rows]:
+                    return {"error": "Stopped, or a session was changed while the user was reading. Nothing was opened."}
+                keep = edited.get("sessions") if isinstance(edited, dict) else None
+                if isinstance(keep, list) and rows[0]["id"]:
+                    opening = [s for s in opening if s.get("id") in keep]
+                    if not opening:
+                        return {"error": "The user chose none of the sessions. Nothing was opened."}
             if isinstance(edited, dict) and "command" in edited and edited["command"] != args.get("command"):
                 if not isinstance(edited["command"], str) or not edited["command"].strip():
                     return {"error": "Empty command cancelled"}
@@ -1091,11 +1137,15 @@ class Agent:
             if pinned:
                 self.app.emit({"t": "ui", "action": "focus_tab", "tab": pinned[0][0].id})
         t0 = time.time()
+        # From here on the engine itself refuses a hidden command, and any session that was not approved on the card above.
+        brain = BRAIN.set({"open": bool(opening) or name == "run_local_command"})
         try:
             why, what = args.pop("reason", ""), (args.pop("summary", "") if tool.kind == "cmd" else "")
             if name in _VIA_COMMAND and not terminal:      # its commands are reviewed one by one: tell what they belong to
                 self._parent = {"summary": what or f"Part of: {title}.", "reason": why or f"Needed for: {title}."}
             args.pop("_impact", None)
+            if opening and (name == "open_sessions" or len(opening) < len(rows)):
+                tool, args = self.tools["open_sessions"], {"_list": opening}
             self._in_terminal = terminal and name != "send_keys"
             try:
                 res = await tool.fn(**args)
@@ -1110,10 +1160,29 @@ class Agent:
             res, ok = {"error": f"bad arguments for {name}: {e}"}, False
         except Exception as e:
             res, ok = {"error": f"{type(e).__name__}: {e}"}, False
+        finally:
+            BRAIN.reset(brain)
         dt = round(time.time() - t0, 2)
         summary = json.dumps(res, default=str)[:600]
         self.emit("tool_result", id=cid, tool=name, title=title, ok=ok, seconds=dt, summary=masker.mask(summary) if masker else summary)
         return res
+
+    def _where(self, tabs: list) -> list[dict]:
+        """The tabs an action uses, for the card and for the marks in the tab bar."""
+        home = self.home or self.app.ui_state.get("active_tab")
+        return [{"id": t.id, "title": t.title, "host": t.session.get("host") or t.session.get("protocol") or "",
+                 "current": t.id == home, "prod": is_production(t)} for t in tabs]
+
+    def _outside(self, name: str, a: dict) -> list[dict]:
+        """Actions that use no tab: say what they use instead."""
+        if name in ("save_tunnel", "tunnel_control", "apply_tunnel_fix"):
+            key = a.get("session") or next((t.get("session") for t in self.app.store.tunnels if t["id"] == a.get("id")), "")
+            s = self.app.store.find_session(key) if key else None
+            return [{"id": "", "title": f"The tunnel's own connection to {s['name'] if s else 'its server'}", "host": (s or {}).get("host", ""),
+                     "current": False, "prod": bool(s and _PROD.search(" ".join(str(s.get(k) or "") for k in ("name", "folder", "host"))))}]
+        if name == "run_local_command":
+            return [{"id": "", "title": "A new local terminal on this PC", "host": "", "current": False, "prod": False}]
+        return [{"id": "", "title": "This PC", "host": "", "current": False, "prod": False}]
 
     def _home_only(self, other: list) -> str:
         home = self.app.tabs.tabs.get(self.home)
@@ -1132,7 +1201,7 @@ class Agent:
         self.emit("approval", id=aid, kind="tab", tool=name, title=step_title(name, args, self.app), args={k: v for k, v in args.items() if k != "_impact"},
                   risk="normal", impact=[], reason=args.get("reason", ""), editable=False, terminal=True, can_grant=False,
                   targets=[f"{t.title} · {t.session.get('host') or t.session.get('protocol')} [{t.id}]" for t in other],
-                  other=[t.title for t in other], home=home.title if home else "", prod=any(is_production(t) for t in other))
+                  where=self._where(other), other=[t.title for t in other], home=home.title if home else "", prod=any(is_production(t) for t in other))
         ans: tuple = ("stop", None)
         try:
             ans = await asyncio.wait_for(fut, 1800)
@@ -1226,7 +1295,7 @@ class Agent:
         return result
 
     async def _run_approved(self, t, command, timeout):
-        res = await self.app.tabs.exec(t, command, timeout, visible=True)
+        res = await self.app.tabs.exec(t, command, timeout)
         self.run_log.append({"tab": t.title, "host": t.session.get("host"), "command": command,
                              "exit_code": res.get("exit_code"), "time": time.strftime("%H:%M:%S")})
         rem = getattr(self.app, "remember", None)
@@ -1339,8 +1408,31 @@ class Agent:
 
         async def open_session(session: str, password: str = ""):
             return _focus(await A.open_session(session, password or None))
-        add("open_session", "Open a saved session in a new tab (waits for connect).", {"session": S, "password": S}, ["session"], "write", open_session,
-            risk=lambda a: "safe")
+        add("open_session", "Open one saved session in a new tab (waits for connect). The user approves it first.", {"session": S, "password": S}, ["session", "reason"], "write",
+            open_session, risk=lambda a: "safe")
+
+        async def open_sessions(sessions=None, folder: str = "", _list=None):
+            todo = _list if _list is not None else openers.plan("open_sessions", {"sessions": sessions, "folder": folder}, A, self._tab, lambda s: False)[0]
+
+            async def one(s):
+                try:
+                    t = await A.open_session(s["id"] if A.store.find_session(s.get("id") or "") else s, wait=20)
+                except Exception as exc:
+                    return {"session": s.get("name"), "status": "failed", "error": str(exc)[:300]}
+                if not hasattr(t, "info"):
+                    return {"session": s.get("name"), "status": "opened in its own program"}
+                if self.busy:                              # usable in this task without another question; its commands still ask
+                    self.tab_ok.add(t.id)
+                    self.home = self.home or t.id
+                return {"session": s.get("name"), "tab": t.id, "status": t.status if t.prompt_fut is None else "waiting for the user in its terminal (login)"}
+            view = A.ui_state.get("active_tab")
+            opened = list(await asyncio.gather(*(one(s) for s in todo)))
+            if view in A.tabs.tabs:                        # new tabs come up behind the one the user is on
+                A.emit({"t": "ui", "action": "focus_tab", "tab": view})
+            return {"opened": opened}
+        add("open_sessions", "Open several saved sessions, each in its own tab, with ONE question to the user. sessions: names, folder/name or ids. folder: every session "
+            "of a folder. The result lists only what the user approved, with tab ids.", {"sessions": {"type": "array", "items": S}, "folder": S}, ["reason"], "write",
+            open_sessions, risk=lambda a: "safe")
 
         async def quick_connect(host: str, username: str = "", port: int = 0, protocol: str = "ssh", password: str = "", save: bool = False):
             sess = {"name": f"{username + '@' if username else ''}{host}", "host": host, "username": username,
@@ -1349,8 +1441,8 @@ class Agent:
                 sess = A.store.upsert_session(sess)
                 A.broadcast_sessions()
             return _focus(await A.open_session(sess, password or None))
-        add("quick_connect", "Connect to host without a saved session (optionally save it).",
-            {"host": S, "username": S, "port": I, "protocol": S, "password": S, "save": B}, ["host"], "write", quick_connect,
+        add("quick_connect", "Connect to a host that is not a saved session, or open a local shell on this PC (protocol=local). Optionally save it. The user approves it first.",
+            {"host": S, "username": S, "port": I, "protocol": S, "password": S, "save": B}, ["host", "reason"], "write", quick_connect,
             risk=lambda a: "safe")
 
         async def close_tab(tab: str = ""):
@@ -1368,7 +1460,7 @@ class Agent:
         async def duplicate_tab(tab: str = ""):
             t = self._tab(tab)
             return _focus(await A.open_session(dict(t.session)))
-        add("duplicate_tab", "Open a second tab to the same session.", {"tab": TAB}, [], "write", duplicate_tab, risk=lambda a: "safe")
+        add("duplicate_tab", "Open a second tab to the same session. The user approves it first.", {"tab": TAB}, [], "write", duplicate_tab, risk=lambda a: "safe")
 
         async def ui_action(action: str, tab: str = "", value: str = ""):
             """focus_tab | rename_tab | set_view(tabs|grid|split-v|split-h) | open_sftp | toggle_multiexec | color_tab"""
@@ -1787,14 +1879,22 @@ class Agent:
                 return {"error": "pass id of a saved tunnel or a spec {type,session,listen_port,dest_host,dest_port}"}
             if spec.get("session") and not A.store.find_session(spec["session"]):
                 return {"error": "session not found"}
-            running = A.tunnels.active.get(spec.get("id", ""))
-            res = await self._io(lambda: tunnel_doctor.diagnose(spec, A.store, running_tunnel=running))
+            server = A.server_tab(spec, lambda t: not self._is_other(t))
+            out = None
+            if server:                                     # one read-only command, on a card, in the tab of that server
+                self._parent = {"summary": "Reads the SSH server's forwarding settings and checks which ports are open there. Changes nothing.",
+                                "reason": "Needed to find out why the tunnel fails."}
+                r = await self._exec(server.id, tunnel_doctor.server_script(spec), 90)
+                out = r.get("stdout", "")
+            res = await A.diagnose(spec, server, out)
+            if not server:
+                res["hint"] = "Only this PC was checked. To check the server, offer to open its session (open_session), then diagnose again."
             A.last_tunnel_diag[spec.get("id") or "adhoc"] = (spec, res)
             return res
         add("diagnose_tunnel", "Tunnel Doctor: full root-cause analysis for a tunnel (spec validation, SSH reachability/auth, sshd "
             "AllowTcpForwarding/GatewayPorts/PermitOpen, local/remote port conflicts + owning process, destination reachability "
             "from the server, bind addresses, live end-to-end/SOCKS test). Returns root_causes, recommended ports and fixes[] "
-            "with impact. Read-only.", {"id": S, "spec": {"type": "object"}}, [], "read", diagnose_tunnel)
+            "with impact. Read-only. The server part runs as one approved command in the open tab of the tunnel's session.", {"id": S, "spec": {"type": "object"}}, [], "read", diagnose_tunnel)
 
         async def apply_tunnel_fix(fix_id: str, id: str = "", command: str = ""):
             key = id or "adhoc"
@@ -1804,10 +1904,17 @@ class Agent:
             fix = next((f for f in diag["fixes"] if f["id"] == fix_id), None)
             if not fix:
                 return {"error": f"fix '{fix_id}' not in last diagnosis; available: {[f['id'] for f in diag['fixes']]}"}
+            if fix.get("command"):                         # never behind the scenes: typed in a terminal after its own card
+                self._parent = {"summary": fix.get("title") or "", "reason": fix.get("why") or ""}
+                if fix["kind"] == "local_command":
+                    r = await self._call_tool({"id": "expanded", "name": "run_local_command", "arguments": {"command": fix["command"], **self._parent}}, A.masker())
+                else:
+                    server = A.server_tab(spec, lambda t: not self._is_other(t))
+                    if not server:
+                        return {"error": "This fix changes the SSH server. Open its session first (open_session), then apply the fix again."}
+                    r = await self._exec(server.id, fix["command"], 90)
+                return r if r.get("error") else {"applied": fix["id"], "exit_code": r.get("exit_code"), "output": r.get("stdout", "")[-4000:]}
             res = await self._io(lambda: tunnel_doctor.apply_fix(fix, spec, A.store, A.tunnels))
-            if fix.get("command"):
-                self.run_log.append({"tab": "tunnel-doctor", "host": spec.get("session"), "command": fix["command"],
-                                     "exit_code": res.get("exit_code"), "time": time.strftime("%H:%M:%S")})
             A.emit({"t": "tunnels"})
             return res
         add("apply_tunnel_fix", "Apply ONE fix from the last diagnose_tunnel result (after the user agreed). Re-run diagnose_tunnel after.",
@@ -1815,21 +1922,19 @@ class Agent:
 
         # ---------------- network
         async def net_tool(tool: str, host: str = "", port: int = 0, ports: str = "", count: int = 4):
+            if tool in ("ping", "who_uses_port"):
+                return {"error": "These are commands: use run_local_command (or run_command on a host), for example 'ping <host>' or 'netstat -ano'."}
             if tool == "tcp_check":
                 return await self._io(nettools.tcp_check, host, port)
             if tool == "port_scan":
                 return await self._io(nettools.port_scan, host, ports or "22,80,443,3389,6443,8080,8443,9090")
-            if tool == "ping":
-                return await self._io(nettools.ping, host, count)
             if tool == "dns":
                 return await self._io(nettools.dns_lookup, host)
-            if tool == "who_uses_port":
-                return await self._io(nettools.who_uses_port, port)
             if tool == "find_free_port":
                 return {"free_port": await self._io(nettools.find_free_port, port or 10000)}
-            return {"error": "tool: tcp_check|port_scan|ping|dns|who_uses_port|find_free_port"}
-        add("net_tool", "Network tools from THIS PC: tcp_check(host,port), port_scan(host,ports '22,80,8000-8100'), ping(host,count), "
-            "dns(host), who_uses_port(port), find_free_port(port=start).", {"tool": S, "host": S, "port": I, "ports": S, "count": I},
+            return {"error": "tool: tcp_check|port_scan|dns|find_free_port"}
+        add("net_tool", "Network tools from THIS PC: tcp_check(host,port), port_scan(host,ports '22,80,8000-8100'), "
+            "dns(host), find_free_port(port=start). For ping or netstat use a command.", {"tool": S, "host": S, "port": I, "ports": S, "count": I},
             ["tool"], "read", net_tool)
 
         # ---------------- snippets / macros / scripts
@@ -2197,12 +2302,12 @@ class Agent:
             {"view": B}, [], "read", screen_capture)
 
     # ---------------------------------------------------------------- risk helpers
+    def _fix(self, args: dict) -> dict | None:
+        diag = self.app.last_tunnel_diag.get(args.get("id") or "adhoc")
+        return next((f for f in diag[1]["fixes"] if f["id"] == args.get("fix_id")), None) if diag else None
+
     def _fix_risk(self, args: dict) -> str:
-        key = args.get("id") or "adhoc"
-        diag = self.app.last_tunnel_diag.get(key)
-        if not diag:
-            return "normal"
-        fix = next((f for f in diag[1]["fixes"] if f["id"] == args.get("fix_id")), None)
+        fix = self._fix(args)
         if not fix:
             return "normal"
         args["_impact"] = fix.get("impact", [])

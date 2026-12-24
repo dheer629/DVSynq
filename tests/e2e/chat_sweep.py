@@ -274,6 +274,37 @@ async def run(out: Path):
             await W.js("document.querySelectorAll('.toast').forEach(t => t.remove())")
         await W.step("Every command explained; copy it, save it, save the chat", s_summary)
 
+        async def s_open(r):
+            for n, f, x in (("web-01", "Shop/London", {}), ("web-02", "Shop/Oslo", {}), ("live-01", "Shop/Production", {"startup_commands": "echo HELLO_START"})):
+                st.upsert_session({"name": n, "folder": f, "host": "127.0.0.1", "port": 2222, "username": "opsuser", "auth": "password", "save_password": True, **x}, PW)
+            n0 = len(core.tabs.tabs)
+            model.script = [{"calls": [("open_sessions", {"sessions": ["web-01", "Shop/Oslo/web-02", "live-01"], "reason": "You asked to compare the shop servers."})]}, {"content": "Two are open."}]
+            await say("open web-01, web-02 and live-01")
+            await pg.wait_for_selector(".seslist")
+            t = await pg.inner_text(card)
+            S(r, "one card lists every session with its address, folder and production label; nothing is open yet", all(x in t for x in (
+                "Open 3 sessions?", "web-01", "opsuser@127.0.0.1:2222", "Shop/Oslo", "PRODUCTION", "You asked to compare")) and len(core.tabs.tabs) == n0, t)
+            S(r, "commands that run by themselves on opening are shown", "HELLO_START" in t)
+            await shot("a_open_sessions")
+            await pg.locator(".seslist label", has_text="live-01").locator("input").uncheck()
+            S(r, "the button follows the ticks", await pg.locator(f"{card} .row [data-ok='1']").inner_text() == "Open 2 sessions")
+            await pg.click(f"{card} .row [data-ok='1']")
+            await idle()
+            names = sorted(t.title for t in core.tabs.tabs.values() if t.title in ("web-01", "web-02", "live-01") and t.status == "connected")
+            S(r, "exactly the ticked sessions are open and connected", names == ["web-01", "web-02"], names)
+            S(r, "your view stays on your tab", await W.active() == A)
+            model.script = [{"calls": [("open_session", {"session": "web-01", "reason": "A second shell."})]}, {"content": "OK, not opened."}]
+            await say("open another web-01")
+            await pg.wait_for_selector(".seslist")
+            S(r, "already open: the card says so", "Already open in 1 tab" in await pg.inner_text(card))
+            await pg.click(f"{card} .row [data-ok='0']:not([data-scope])")
+            await idle()
+            S(r, "rejected: no new tab", sum(t.title == "web-01" for t in core.tabs.tabs.values()) == 1)
+            for t in [t for t in core.tabs.tabs.values() if t.title in ("web-01", "web-02")]:
+                await W.js(f"post('/api/tabs/{t.id}/action', {{action: 'close'}})")
+            await pg.wait_for_timeout(500)
+        await W.step("Brain opens sessions only after approval, several with one card", s_open)
+
         async def s_other_tab(r):
             S(r, "the current tab is named above the message box", "ALPHA" in await pg.inner_text("#agent-target"), await pg.inner_text("#agent-target"))
             model.script = [{"calls": [cmd("echo HOME_ONE", None)]}, {"calls": [cmd("echo HOME_TWO", None)]}, {"content": "end"}]
@@ -292,6 +323,9 @@ async def run(out: Path):
             await say("status")
             await pg.wait_for_selector(card)
             t = await pg.inner_text(card)
+            S(r, "the card lists the tab with its number and 'Other tab'; the tab bar marks it", "Will run in" in t and "OTHER TAB" in t.upper()
+              and await pg.locator(f"#tabbar .tab.asked[data-tid='{B}'] .asked-tag").count() == 1 and await pg.locator("#tabbar .tab.asked").count() == 1, t)
+            S(r, "a read-only command is green and says SAFE", "SAFE" in t and await pg.locator(f"{card}.risk-safe .rtag.safe").count() >= 1)
             S(r, "a command for BRAVO is marked 'Not your current tab' with clear buttons", all(x in t for x in ("Not your current tab", "Use ALPHA instead", "Run on BRAVO")), t)
             await shot("a_other_tab")
             await pg.focus("#agent-input")
@@ -302,6 +336,7 @@ async def run(out: Path):
             await until(lambda: pg.locator(f"{card}:not(.othertab)").count())
             await pg.click(f"{card} [data-ok='1']:not([data-scope])")
             await idle()
+            S(r, "the mark goes away once answered", await pg.locator("#tabbar .tab.asked").count() == 0)
             S(r, "'Use ALPHA instead' reviews and runs it on ALPHA", "ON_WHICH" in W.lines(A) and "ON_WHICH" not in W.lines(B))
 
             model.script = [{"calls": [("read_terminal", {"tab": B})]}, {"content": "read it"}]
@@ -314,6 +349,35 @@ async def run(out: Path):
             await idle()
             S(r, "after Allow it is read", "BRAVO" in str(a.history[-2]["content"]) and "error" not in a.history[-2]["content"][:20])
         await W.step("Stay on the current tab, ask before another one", s_other_tab)
+
+        async def s_colours(r):
+            block = "```bash\nkubectl get pods -n shop\n# make a folder\nmkdir /srv/shop/new\nrm -rf /srv/shop/cache\n```\nand\n```yaml\nkind: Pod\n```"
+            model.script = [{"content": block}]
+            await say("give me the commands")
+            await idle()
+            pre = pg.locator("#agent-log pre[data-lang=bash]").last
+            await pre.locator(".rtag").wait_for()
+            cls = await pre.locator(".rk").evaluate_all("xs => xs.map(x => x.className)")
+            S(r, "each suggested command has its own colour: green, amber, red", cls == ["rk safe", "rk", "rk check", "rk danger"], cls)
+            S(r, "the block says NOT SAFE in words", await pre.locator(".rtag").inner_text() == "NOT SAFE")
+            S(r, "other code is not coloured", await pg.locator("#agent-log pre[data-lang=yaml] .rk").count() == 0)
+            S(r, "the text for copy and run is unchanged", await pre.locator("code").evaluate("x => x.textContent") == block.split("```bash\n")[1].split("\n```")[0])
+            await shot("a_colours")
+            for text, want in (("uptime", "SAFE"), ("systemctl restart nginx", "NOT SAFE"), ("some-unknown-tool --x", "CHECK FIRST")):
+                await pg.fill("#cmd-input", text)
+                await pg.wait_for_timeout(700)
+                got = await pg.inner_text("#cmd-risk")
+                S(r, f"command bar: '{text}' shows {want}", got == want, got)
+            await pg.fill("#cmd-input", "")
+            for c, k in (("rm -rf /srv/x", "danger"), ("touch /tmp/x", "check")):
+                model.script = [{"calls": [cmd(c, None)]}, {"content": "end"}]
+                await say("do it")
+                await pg.wait_for_selector(card)
+                S(r, f"approval card for '{c}' is {k}", await pg.locator(f"{card}.risk-{k} .rtag.{k}").count() >= 1)
+                await shot("b_card_" + k)
+                await pg.click(f"{card} .row [data-ok='0']:not([data-scope])")
+                await idle()
+        await W.step("Colour code: safe, check first, not safe", s_colours)
 
         async def s_versions(r):
             await pg.click("#agent-reset")

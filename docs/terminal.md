@@ -33,7 +33,7 @@ Selecting text copies it, and a right-click pastes, as in PuTTY. **Shift+right-c
 
    | Mode | What Enter does |
    |---|---|
-   | **Collect** | Runs the command on all selected hosts at once and shows the results side by side. Nothing is typed into the terminals. |
+   | **Collect** | Runs the command in all selected terminals at once and shows the results side by side. |
    | **Type** | Types the command into every selected terminal, for menus and interactive tools |
 
 3. Check the number of targets, type the command and press Enter.
@@ -119,6 +119,27 @@ The Screenshots window collects your pictures until you remove them or close DVS
 - **Hide IP addresses and user@host** covers them in terminal pictures. Other names stay visible.
 - Click a picture and drag over anything else that must not be seen. It is removed from the picture, not just covered.
 - Pictures you attach to Brain go to your AI provider. Text in pictures is not masked automatically.
+
+## Export terminal output
+
+Choose **⇩** above the terminal, or **File → Export output of terminals**.
+
+![The Export terminal output window](images/export-terminals.webp)
+
+1. Choose the terminals. All open tabs are selected unless you have checked some of them.
+2. Choose how much: everything DVSynq still has, the last lines, or only what is visible.
+3. Choose **All in one file** or **A separate file for each terminal**.
+4. Choose where to save, or choose **Copy to clipboard**.
+
+| Save to | Result |
+|---|---|
+| **New file in Downloads** | A new file each time. Nothing is overwritten. |
+| **A file I choose** | DVSynq asks before it replaces an existing file. For separate files you choose a folder. |
+| **The end of a log file** | The text is added to an existing `.log`, `.txt` or `.md` file. The next export offers the same file. |
+
+**Hide IP addresses and user@host** covers them in the file. Other names stay visible.
+
+An export contains what is still in the terminal's scrollback. To keep everything from the start, use a session log.
 
 ## Session logs
 

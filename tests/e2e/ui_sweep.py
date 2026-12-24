@@ -590,6 +590,18 @@ async def run(out: Path):
             await pg.wait_for_timeout(500)
             await pg.click("[data-side=tunnels]")
             await pg.click(f"[data-ta=start][data-id='{spec['id']}']")
+            await pg.wait_for_selector(".modal >> text=What the server answered", timeout=40000)
+            t = await pg.inner_text(".modal")
+            S(r, "no open tab: shows the server's answer and says the server side was not checked", "prohibited" in t.lower() or "forwarding" in t.lower(), t)
+            S(r, "nothing signed in behind the scenes", "not checked" in t and "Open real2223-hardened" in t, t)
+            await W.close_modal()
+            await W.js(f"openSession('{spec['session']}')")
+            for _ in range(60):
+                if any(x.session.get("id") == spec["session"] and x.status == "connected" for x in core.tabs.tabs.values()):
+                    break
+                await asyncio.sleep(0.25)
+            await pg.click("[data-side=tunnels]")
+            await pg.click(f"[data-ta=diagnose][data-id='{spec['id']}']")
             await pg.wait_for_selector(".modal >> text=Root cause", timeout=40000)
             await pg.wait_for_timeout(300)
             body = await pg.inner_text(".modal")

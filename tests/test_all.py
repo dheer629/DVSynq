@@ -206,9 +206,10 @@ def test_ssh_tab_exec_sftp_logon_actions(sshd, store):
         assert tab.status == "connected"
         await core.tabs.wait_for(tab, r"LOGON_ACTION_DONE\s*\r?\n", 10, since=0)
         await core.tabs.wait_for(tab, r"STARTUP_DONE\s*\r?\n", 10, since=0)
-        r = await core.tabs.exec(tab, "printf 'a\\nb\\n'; echo err >&2; exit 2")
-        assert r["exit_code"] == 2 and r["stdout"] == "a\nb\n" and "err" in r["stderr"]
-        r = await core.tabs.exec(tab, "echo vis", visible=True)
+        r = await core.tabs.exec(tab, "printf 'a\\nb\\n'; echo err >&2; (exit 2)")
+        assert r["exit_code"] == 2 and r["stdout"].startswith("a\nb") and r["via"] == "terminal"
+        assert any("printf" in ln for ln in tab.tail_lines(50))              # the user sees what ran
+        r = await core.tabs.exec(tab, "echo vis")
         assert r["stdout"].strip().endswith("vis") and r["exit_code"] == 0
         assert any("STARTUP_DONE" in ln for ln in tab.tail_lines(50))
         log = core.tabs.tabs[tab.id].log_fh.name
@@ -530,6 +531,16 @@ def test_tunnels_L_D_R(sshd, store):
     e.close()
 
 
+def _server(spec, store):
+    """What the engine does with an open tab: run the one read-only script there and hand its output to the doctor."""
+    from dvsynq.transports import open_ssh_client
+    from dvsynq.tunnel_doctor import TabServer, server_script
+    client = open_ssh_client(store.find_session(spec["session"]), store, None)
+    _, out, _ = client.exec_command(server_script(spec))
+    return TabServer(spec, out.read().decode(), client)
+
+
+
 @posix_only
 def test_tunnel_doctor_port_in_use_and_fix(sshd, store):
     s = add_test_session(store, sshd)
@@ -541,7 +552,7 @@ def test_tunnel_doctor_port_in_use_and_fix(sshd, store):
     spec = {"id": "t1", "type": "L", "session": s["id"], "listen_host": "127.0.0.1", "listen_port": bp,
             "dest_host": "127.0.0.1", "dest_port": e.getsockname()[1]}
     store.tunnels.append(spec)
-    d = diagnose(spec, store)
+    d = diagnose(spec, store, _server(spec, store))
     assert d["status"] == "problems"
     assert any("already in use" in c for c in d["root_causes"])
     fix = next(f for f in d["fixes"] if f["id"] == "use-free-local-port")
@@ -551,7 +562,8 @@ def test_tunnel_doctor_port_in_use_and_fix(sshd, store):
     tm = TunnelManager(store)
     res = apply_fix(fix, spec, store, tm)
     assert res["tunnel"]["running"] and res["tunnel"]["listen_port"] == fix["patch"]["listen_port"]
-    d2 = diagnose(next(t for t in store.tunnels if t["id"] == "t1"), store, running_tunnel=tm.active["t1"])
+    spec2 = next(t for t in store.tunnels if t["id"] == "t1")
+    d2 = diagnose(spec2, store, _server(spec2, store), running_tunnel=tm.active["t1"])
     assert d2["status"] == "ok", d2
     tm.stop_all()
     blocker.close()
@@ -562,8 +574,10 @@ def test_tunnel_doctor_port_in_use_and_fix(sshd, store):
 def test_tunnel_doctor_dest_unreachable(sshd, store):
     s = add_test_session(store, sshd)
     dead = nettools.find_free_port(40000)
-    d = diagnose({"type": "L", "session": s["id"], "listen_port": nettools.find_free_port(41000),
-                  "dest_host": "127.0.0.1", "dest_port": dead}, store)
+    spec = {"type": "L", "session": s["id"], "listen_port": nettools.find_free_port(41000), "dest_host": "127.0.0.1", "dest_port": dead}
+    only_pc = diagnose(spec, store)
+    assert only_pc["server_unchecked"] and "not open in a tab" in str(only_pc["checks"])          # never signs in by itself
+    d = diagnose(spec, store, _server(spec, store))
     chk = {c["name"]: c for c in d["checks"]}
     assert not chk["destination reachable from SSH server"]["ok"]
     assert any("Nothing listens" in c or "not reachable" in c for c in d["root_causes"])
@@ -624,7 +638,7 @@ def test_local_shell(store):
         cmd = "set /a NUM=40+2\recho LOCAL_%NUM%" if os.name == "nt" else "echo LOCAL_$((40+2))"
         core.tabs.write(tab, cmd + "\r")
         await core.tabs.wait_for(tab, "LOCAL_42", 15, since=start)
-        r = await core.tabs.exec(tab, "echo x; exit 4")
+        r = await core.tabs.exec(tab, "echo x; exit 4" if os.name == "nt" else "echo x; (exit 4)")
         assert r["exit_code"] == 4
         core.tabs.close(tab)
         await core.shutdown()
@@ -797,7 +811,7 @@ def test_agent_loop_tools_and_approvals(sshd, store, stream):
                 for e in list(ev):
                     if e.get("ev") == "approval" and e["id"] not in answered:
                         answered.add(e["id"])
-                        ok = e["args"].get("command", "").startswith(("touch", "echo AGENT_OK"))
+                        ok = e["tool"] == "open_session" or e["args"].get("command", "").startswith(("touch", "echo AGENT_OK"))
                         core.agent.answer_approval(e["id"], ok)
         ap = asyncio.ensure_future(approver())
         if os.path.exists("/tmp/dt_approved_marker"):
@@ -808,7 +822,8 @@ def test_agent_loop_tools_and_approvals(sshd, store, stream):
         kinds = [e.get("ev") for e in ev if e.get("t") == "agent"]
         assert "done" in kinds and "error" not in kinds, [e for e in ev if e.get("ev") == "error"]
         approvals = [e for e in ev if e.get("ev") == "approval"]
-        assert len(approvals) == 3
+        assert len(approvals) == 4 and approvals[0]["kind"] == "sessions" and approvals[0]["sessions"][0]["name"] == "lab"      # opening a session asks, too
+        approvals = approvals[1:]
         assert approvals[0]["args"]["visible"] is True
         assert approvals[0]["targets"]
         approvals = approvals[1:]
@@ -843,6 +858,12 @@ def test_agent_readonly_denies(sshd, store):
         store.update_settings({"ai": {"provider": "custom", "base_url": url, "model": "m", "mode": "readonly", "stream": False}})
         core, ev = await make_core(store)
         core.agent.ask("go")
+        for _ in range(200):                               # opening a session asks also in read-only mode
+            card = next((e for e in ev if e.get("ev") == "approval"), None)
+            if card:
+                break
+            await asyncio.sleep(0.05)
+        core.agent.answer_approval(card["id"], True)
         await asyncio.wait_for(core.agent.task, 30)
         res = [e for e in ev if e.get("ev") == "tool_result"]
         assert res[-1]["ok"] is False and "denied by policy" in res[-1]["summary"]
@@ -953,7 +974,7 @@ def test_http_api_and_ws(sshd, store, tmp_path):
                                                     "dest_port": e.getsockname()[1], "name": "t"})
             tid = (await r.json())["id"]
             assert (await (await cl.post(f"/api/tunnels/{tid}/start")).json())["running"]
-            d = await (await cl.post(f"/api/tunnels/{tid}/diagnose")).json()
+            d = await (await cl.post(f"/api/tunnels/{tid}/diagnose", json={"server": True})).json()
             assert d["status"] == "ok", d
             # misc
             assert (await (await cl.post("/api/net", json={"tool": "find_free_port", "port": 20000})).json())["result"]["free_port"]
@@ -1041,3 +1062,13 @@ def test_terminal_approval_pins_targets_and_rechecks_edits(sshd, store):
         finally:
             await core.shutdown()
     run(go())
+
+
+def test_there_is_no_hidden_command_channel():
+    """Every command goes through TabManager.exec, which types it. The one exception is the byte stream of an scp copy."""
+    import re as _re
+    root = Path(__file__).resolve().parents[1] / "dvsynq"
+    hits = {p.relative_to(root).as_posix() for p in root.rglob("*.py") if _re.search(r"\.exec_command\(", p.read_text("utf-8"))}
+    assert hits == {"scp.py"}
+    from dvsynq import transports
+    assert not any(hasattr(c, "exec") for c in vars(transports).values() if isinstance(c, type))

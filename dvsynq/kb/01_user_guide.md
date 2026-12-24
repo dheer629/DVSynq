@@ -18,20 +18,20 @@ Dangerous commands ask for confirmation with their impact. Start with # to let D
 ## DVSynq Kube
 Open with the Kube toolbar button. Fill context (optional) and namespace (empty = all), then: Health sweep, Nodes, Pods,
 Not running, Restarting, Warnings, Top pods, Deployments, Services, PVCs, Logs / Prev. logs / Describe (pod name; double-click
-a pod in the output to pick it). Commands run on the active tab's SSH exec channel and are shown literally.
+a pod in the output to pick it). Commands run in the active tab's terminal and are shown literally.
 Rollout restart / Delete pod / Scale are only typed into the terminal - review and press Enter yourself.
 CLI: `dvsynq kube web-01 -n <namespace>` and `dvsynq kube web-01 previous -n <namespace> --pod <pod>`.
 
 ## DVSynq Pulse
 Pulse shows every open host: load per CPU, memory, disk (/ and /var), uptime, failed systemd units and latency, plus
-tunnel state. Warn at load 1.0/CPU, 85% memory or disk; critical at 2.0/CPU or 95%. Auto refresh every 30 s while visible.
+tunnel state. Warn at load 1.0/CPU, 85% memory or disk; critical at 2.0/CPU or 95%. It runs only when you choose Probe now, visibly in each terminal.
 "Insight" asks DVSynq Brain for the root cause of anything not OK. CLI: `dvsynq monitor web-01 web-02 --watch 30`.
 
 ## DVSynq Transfer (SFTP and SCP) - WinSCP style
 Two panes: Local (this PC) and Remote (the tab's host). Drag files/folders between them (recursive), drop files from Explorer onto either
 pane, drag remote files out to Explorer. Ctrl/Shift multi-select, Upload -> / <- Download buttons, F5, double-click to open a folder or
 transfer a file. Wide view docks Transfer full-width. Existing files are never overwritten without asking.
-Protocol selector: Auto (SFTP, falling back to SCP when the server has no SFTP subsystem), SFTP, or SCP.
+Protocol selector: Auto (SFTP; asks before it uses SCP when the server has no SFTP subsystem), SFTP, or SCP.
 CLI: `dvsynq sftp web-01 ls|get|put ...`, `dvsynq scp ...` forces SCP.
 
 ## DVSynq Memory - command history
@@ -224,3 +224,15 @@ covers them in terminal pictures; click a picture to black out other parts befor
 
 Brain panel -> save menu -> Export: this chat, chosen chats or all chats; sections: questions and answers, commands, summaries (what and why),
 step by step, results; HTML, Markdown, text or JSON; one file or a ZIP with one file per chat. The arrow on a message exports only that question.
+Save to Downloads, to a file you choose, or to the end of a log file (.log, .txt, .md). "Copy whole chat to the clipboard" is in the same menu.
+
+## Export terminal output
+
+The arrow button above the terminal, File -> Export output of terminals, or the tab menu: one, chosen or all tabs; a separate file for each terminal
+or all in one file; everything still in the scrollback, the last lines, or only what is visible; to Downloads, a file or folder you choose, the end of
+a log file, or the clipboard. "Hide IP addresses and user@host" covers them.
+
+## Colours and hidden commands
+Every suggested command has a colour from DVSynq's own rules: green SAFE (only reads), amber CHECK FIRST (changes something, can show
+secrets, or is unknown), red NOT SAFE (can delete, stop or restart something). DVSynq has no hidden commands: Kube, Collect, Pulse, Tunnel
+Doctor and Brain all run in a terminal you can see. Brain opens sessions only after you approve them.

@@ -368,6 +368,8 @@ details.run[open]>summary::before{content:"▾ ";}
 .approval .steps summary{cursor:pointer}
 .approval .steps ol{margin:4px 0;padding-left:20px}.approval .steps li{margin:3px 0}
 .approval .steps code{font:11.5px var(--mono);color:var(--mut)}
+.approval .seslist{margin:8px 0;max-height:260px;overflow:auto}
+.approval .seslist label{display:flex;gap:8px;align-items:flex-start;margin:7px 0;line-height:1.4;overflow-wrap:anywhere}
 .approval .aps.stale{opacity:.45;text-decoration:line-through}
 .approval.edited .apx::before{content:"Edited: these descriptions belong to the original command. Yours is explained again before it runs.";flex-basis:100%;font-size:12px;color:var(--warn)}
 .approval .apx{display:flex;flex-wrap:wrap;gap:5px;margin:8px 0}
@@ -763,6 +765,37 @@ html.ui-minimal .tree .item .proto.ssh{display:none}
 .xp legend{font-weight:600;padding:0 6px}
 .xp fieldset>label{display:flex;gap:8px;align-items:flex-start;margin:6px 0}
 .xp fieldset select{margin-left:6px}
+#xt-list{max-height:180px;overflow:auto;margin:6px 0}
+#xt-list label{display:flex;gap:8px;margin:4px 0}
+.xw .row{margin:4px 0 4px 24px}.xw #xw-path{flex:1;min-width:0}
 #xp-list{max-height:180px;overflow:auto;margin:4px 0 4px 24px;border-left:2px solid var(--bd);padding-left:10px}
 #xp-list label{display:flex;gap:8px;margin:4px 0}#xp-list label span:nth-of-type(1){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .xp .hidden{display:none!important}
+
+/* which tabs an approval is about */
+.approval .where{margin:6px 0}
+.approval .where ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:3px}
+.approval .where li{padding:4px 8px;border:1px solid var(--bd);border-radius:6px;overflow-wrap:anywhere}
+.approval .where li[data-goto]{cursor:pointer}
+.approval .where .tn{margin-right:6px}
+.wtag,.asked-tag{font:700 10px var(--font);letter-spacing:.04em;text-transform:uppercase;padding:2px 5px;border-radius:4px;white-space:nowrap}
+.wtag.cur{background:var(--current-ink);color:var(--current)}
+.wtag.oth,.asked-tag{background:var(--warn);color:#1b1300}
+.wtag.prod{background:#c62828;color:#fff}
+#tabbar .tab.asked{outline:2px solid var(--warn);outline-offset:-2px}
+
+/* one colour code for every suggested command: green = only reads, amber = check first, red = not safe. Always with words too. */
+:root{--rk-safe:#2e9e5b;--rk-check:#d08700;--rk-danger:#d93636}
+.rtag{display:inline-block;font:700 10px var(--font);letter-spacing:.03em;padding:2px 6px;border-radius:4px;color:#fff;white-space:nowrap;background:#8a5a00}
+.rtag.safe{background:#1f7a45}.rtag.check{background:#8a5a00}.rtag.danger{background:#b3261e}
+.approval.risk-safe{border-color:var(--rk-safe)}.approval.risk-check{border-color:var(--rk-check)}.approval.risk-danger{border-color:var(--rk-danger)}
+.approval textarea.cmd{border-left:4px solid var(--rk-check)}
+.approval.risk-safe textarea.cmd{border-left-color:var(--rk-safe)}.approval.risk-danger textarea.cmd{border-left-color:var(--rk-danger)}
+.rk{border-left:3px solid transparent;padding-left:6px}
+.rk.safe{border-left-color:var(--rk-safe)}.rk.check{border-left-color:var(--rk-check)}.rk.danger{border-left-color:var(--rk-danger);background:rgba(217,54,54,.14)}
+pre .rk{display:block}
+pre>.rtag{float:left;margin:0 8px 4px 0}pre>.rtag+code,pre>.cbtns+.rtag+code{clear:both;display:block}
+#cmd-risk{align-self:center}#cmd-risk:empty{display:none}
+#cmd-input.risk-safe{border-color:var(--rk-safe)}#cmd-input.risk-check{border-color:var(--rk-check)}#cmd-input.risk-danger{border-color:var(--rk-danger);border-width:2px}
+body .approval.risk-safe{background:color-mix(in srgb,var(--rk-safe) 13%,var(--bg2))}body .approval.risk-check{background:color-mix(in srgb,var(--rk-check) 13%,var(--bg2))}
+body .approval.risk-danger{background:color-mix(in srgb,var(--rk-danger) 16%,var(--bg2))}

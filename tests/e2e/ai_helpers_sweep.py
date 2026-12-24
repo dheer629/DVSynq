@@ -638,7 +638,20 @@ async def run(out: Path):
                                          "listen_host": "127.0.0.1", "listen_port": W.busy.getsockname()[1], "dest_host": "127.0.0.1", "dest_port": 2222})
             W.clash_id = clash["id"]
             await W.js("refreshTunnels()")
+            await W.js(f"openSession('{st.find_session('CHARLIE-hardened')['id']}')")
+            for _ in range(60):
+                if any(t.title == "CHARLIE-hardened" and t.status == "connected" for t in core.tabs.tabs.values()):
+                    break
+                await asyncio.sleep(0.25)
             await pg.click("#agent-quick >> text=Tunnel doctor")
+            asked = []
+            for _ in range(2):
+                await pg.wait_for_selector(".approval [data-ok='1']", timeout=30000)
+                asked.append(await pg.inner_text(".approval"))
+                await pg.screenshot(path=str(W.shots / f"S{W.n:02d}_doctor_card{len(asked)}.png"))
+                await pg.click(".approval [data-ok='1']:not([data-scope])")
+                await pg.wait_for_timeout(700)
+            S(r, "the server checks are shown on a card with their tab before they run", any("CHARLIE-hardened" in x for x in asked) and all("Will run in" in x for x in asked), asked)
             S(r, "Tunnel doctor chip: run finished", await wait_done(60))
             ans = await last_answer()
             S(r, "agent listed tunnels and ran the Tunnel Doctor on the failing ones", "TUNNEL-AI-OK" in ans, ans)
@@ -652,6 +665,8 @@ async def run(out: Path):
         async def s_tunnel_fix_ai(r):
             await ask_ui_noWait(f"please fix the tunnel {W.clash_id}")
             await pg.wait_for_selector(".approval [data-ok='1']", timeout=30000)
+            await pg.click(".approval [data-ok='1']")                    # the read-only server checks
+            await pg.wait_for_selector(".approval :text('fix')", timeout=30000)
             card = await pg.inner_text(".approval")
             S(r, "fix needs approval and shows what it changes", "apply_tunnel_fix" in card or "fix" in card.lower(), card[:300])
             await pg.screenshot(path=str(W.shots / f"S{W.n:02d}a_fix_approval.png"))

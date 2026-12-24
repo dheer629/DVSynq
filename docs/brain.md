@@ -27,6 +27,18 @@ Brain never runs a shell command without your approval. The command appears on a
 
 Compare the three. If they do not match, reject the command. DVSynq says so when it does not know a program.
 
+The colour and the label come from DVSynq's own rules, not from the AI. Commands in Brain's answers, the command bar, snippets and the command history use the same colours, line by line.
+
+| Label | Meaning |
+|---|---|
+| 🟢 **SAFE** | Only reads |
+| 🟠 **CHECK FIRST** | Changes something, can show secrets, or DVSynq does not know it |
+| 🔴 **NOT SAFE** | Can delete, stop or restart something |
+
+The rules can be wrong. Read the command, also when it is green.
+
+![Suggested commands in green, amber and red](images/brain-colours.webp)
+
 | Button | Result |
 |---|---|
 | **Approve** (**Alt+Y**) | Runs the command once, in the terminal named on the card |
@@ -49,11 +61,23 @@ Choose the mode at the top of the panel.
 |---|---|
 | **Read-only** | Refuses every change |
 | **Ask before changes** (default) | Asks before every shell command and every change |
-| **Auto** | Can do harmless steps in DVSynq itself without asking. Shell commands and dangerous actions still ask. |
+| **Auto** | Can do harmless steps in DVSynq itself without asking. The list below still asks. |
+
+In every mode, Brain asks before it:
+
+- runs a command, on a host or on your PC
+- opens, duplicates or reconnects a session
+- lists, reads, changes or copies files on a host
+- creates, starts or repairs a tunnel, or checks a network address
+- opens another program or takes a picture of your screen
+
+Read-only mode refuses the ones that change something. There are no background commands: each one runs in a terminal you can see.
 
 ## Which terminal Brain uses
 
 A task stays on the tab where you sent the message, even if you look at another tab meanwhile. The line above the message box names it.
+
+**Will run in** on the card lists every tab with its number, marked **Current tab** or **Other tab**. The tab bar marks the same tabs with **Brain asks** until you answer. Click a tab on the card to look at it first.
 
 If Brain wants another tab, the card says **Not your current tab**. Run it there, use your current tab instead, or reject it.
 
@@ -62,6 +86,14 @@ If Brain wants another tab, the card says **Not your current tab**. Run it there
 - Name a tab in your message, such as *compare with osl-web-01*, and Brain may read it without asking. Commands there still need approval.
 - If you close the tab of a task, the task stops. It never moves to another tab.
 - The **PRODUCTION** label appears when the tab's name, folder or host contains `prod`, `production`, `prd` or `live`. It depends on the name, so always read the target too.
+
+### Open sessions
+
+Ask Brain to open a session, or several: *Open all web servers in Shop/London*. It can also suggest this when a task needs a host that is not open. Nothing opens before you approve.
+
+![Card that asks to open three sessions](images/brain-open-sessions.webp)
+
+The card shows each session's address, folder, **PRODUCTION** label, jump host and the commands it runs on opening. Untick what you do not want, then choose **Open**. Your view stays on your tab, and every command in a new tab still asks.
 
 ## Keep typing while Brain works
 
@@ -104,9 +136,10 @@ Choose **⇩ → Export** at the top of the panel.
    | **Step by step** | DVSynq's own reading of the command |
    | **Results** | What the terminal returned |
 
-3. Choose HTML, Markdown, text or JSON, and **Save to Downloads** or **Copy**. Several chats can be saved as one file, or as a ZIP with one file each.
+3. Choose HTML, Markdown, a log or text file, or JSON. Several chats can be saved as one file, or as a ZIP with one file each.
+4. Save to Downloads, to a file you choose, or to the [end of a log file](terminal.md#export-terminal-output). **Copy to clipboard** copies it as text.
 
-The ⇩ menu also has the most common exports as single clicks. A file can contain host names and terminal output, so read it before you share it.
+The ⇩ menu also has the most common exports as single clicks, such as **Copy whole chat to the clipboard** and **Add this chat to a log file**. A file can contain host names and terminal output, so read it before you share it.
 
 ## Attach files
 

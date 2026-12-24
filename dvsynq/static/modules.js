@@ -176,11 +176,18 @@ $("#kube-ai").onclick = () => {
 };
 
 // ------------------------------------------------------------------ DVSynq Pulse
-const PS = { timer: 0, last: null, busy: false };
+const PS = { ok: false, last: null, busy: false };
 const bar = (pct, lv) => `<div class="pbar ${lv || ""}"><i style="width:${Math.max(2, Math.min(100, pct || 0))}%"></i></div>`;
 const lvOf = (v, w, c) => v == null ? "" : v >= c ? "crit" : v >= w ? "warn" : "";
 async function pulseRefresh() {
-  if (PS.busy) return; PS.busy = true;
+  if (PS.busy) return;
+  const on = [...S.tabs.values()].filter(t => t.info.status === "connected" && t.info.protocol === "ssh");
+  if (on.length && !PS.ok) {                                // Pulse never starts by itself: say where it runs and what
+    const { command } = await api("/api/pulse");
+    if (!confirm(`Pulse runs one read-only command on ${on.length} connected host${on.length > 1 ? "s" : ""}. It is typed into these terminals, where you see it:\n\n${on.map(t => "• " + t.info.title).join("\n")}\n\nCommand:\n${command}\n\nRun it now? You will not be asked again until you restart DVSynq.`)) return;
+    PS.ok = true;
+  }
+  PS.busy = true;
   try {
     const d = await post("/api/pulse", { probe: true });
     PS.last = d;
@@ -194,16 +201,12 @@ async function pulseRefresh() {
       ${h.disk_pct != null ? `<div class="kv"><span>disk ${Object.entries(h.disks || {}).map(([m, p]) => `${m} ${p}%`).join(" · ")}</span><span>${h.disk_pct}%</span></div>${bar(h.disk_pct, lvOf(h.disk_pct, 85, 95))}` : ""}
       ${h.uptime_s ? `<div class="kv"><span>uptime</span><span>${fmtUp(h.uptime_s)}</span></div>` : ""}
       ${(h.issues || []).length ? `<div class="iss">⚠ ${esc(h.issues.join(" · "))}</div>` : ""}</div>`).join("")
-      : `<p class="muted" style="padding:8px">Open sessions to monitor them. Pulse probes each host read-only on the SSH exec channel - nothing is typed into your terminals.</p>`;
+      : `<p class="muted" style="padding:8px">Open sessions to monitor them. Press Probe now to check them.</p>`;
     $("#pulse-tunnels").innerHTML = d.tunnels.length ? d.tunnels.map(t => `<div class="kv" style="padding:2px 10px;display:flex;justify-content:space-between"><span>${esc(t.name || t.id)} <span class="muted small">${esc(t.type || "")} ${esc(String(t.listen_port || ""))}</span></span><span class="pill ${t.status === "running" ? "ok" : t.autostart ? "warn" : ""}">${esc(t.status || "stopped")}</span></div>`).join("") : `<p class="muted small" style="padding:0 10px">No tunnels.</p>`;
   } catch (e) { $("#pulse-when").textContent = "Pulse error: " + e.message; }
   finally { PS.busy = false; }
 }
 const fmtUp = s => { const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60); return d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${m}m`; };
-function pulseSchedule() {
-  clearInterval(PS.timer);
-  PS.timer = setInterval(() => { if (panelVisible("pulse") && $("#pulse-auto").checked && !document.hidden) pulseRefresh(); }, 30000);
-}
 $("#pulse-refresh").onclick = pulseRefresh;
 $("#pulse-hosts").addEventListener("click", e => { const c = e.target.closest("[data-tab]"); if (c && S.tabs.get(c.dataset.tab)) activate(c.dataset.tab); });
 function pulseInsight() {
@@ -213,7 +216,6 @@ function pulseInsight() {
   askAgent(`DVSynq Insight: Pulse flags these hosts:\n${bad.map(h => `- ${h.title} (${h.host}): ${h.issues.join("; ")}`).join("\n")}\nFind the root cause on each host with read-only commands (top processes, largest dirs on full filesystems, journal errors, failed unit logs), cite evidence, and give literal fix commands with impact.`);
 }
 $("#pulse-ai").onclick = pulseInsight;
-pulseSchedule();
 
 // ------------------------------------------------------------------ DVSynq Memory: command history (dvsynq.db)
 $("#mem-tabs").addEventListener("click", e => {
@@ -231,7 +233,7 @@ async function historyLoad() {
   $("#hist-stats").innerHTML = `${d.stats.count} commands in <code>dvsynq.db</code> · ${Object.entries(d.stats.by_source).map(([k, v]) => `${k} ${v}`).join(" · ")} <a href="#" id="hist-clear">clear</a>`;
   $("#hist-clear").onclick = guard(async ev => { ev.preventDefault(); if (confirm("Delete the whole command history?")) { await post("/api/history", { action: "clear" }); historyLoad(); } });
   $("#hist-list").innerHTML = d.items.length ? d.items.map(h => `<div class="hist-row" data-c="${esc(h.command)}" title="Click: put in the command bar">
-      <span class="src ${esc(h.source)}">${esc(h.source)}</span> <code>${esc(h.command)}</code>
+      <span class="src ${esc(h.source)}">${esc(h.source)}</span> <code data-risk>${esc(h.command)}</code>
       <div class="meta">${new Date(h.ts * 1000).toLocaleString()} · ${esc(h.session || "-")}${h.host ? " · " + esc(h.host) : ""}${h.exit_code != null ? ` · exit ${h.exit_code}` : ""}
         <span style="float:right"><button class="icon" data-h="run" title="Run in the active tab">▶</button><button class="icon" data-h="copy" title="Copy">📋</button></span></div></div>`).join("")
     : `<p class="muted">No commands yet. Everything sent from the command bar, Flow snippets, Brain/Agents, Kube, Transfer and the CLI is remembered here.</p>`;
@@ -255,7 +257,6 @@ function historyChanged() { if (!$("#mem-hist").hidden && panelVisible("kb")) { 
 // ------------------------------------------------------------------ hooks
 Object.assign(PANEL_HOOKS, {
   kube: () => kubeTab(),
-  pulse: () => pulseRefresh(),
 });
 (function waitState() {
   if (S.state) { renderHero(); if (S.state.config_error) toast(S.state.config_error, "warn"); return; }

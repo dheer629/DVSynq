@@ -345,6 +345,13 @@ async def run(only: set[str]) -> int:
             await nap(0.5)
             await save("screenshots", ".modal")
             await js("SHOTS.length = 0")
+            await js("document.querySelectorAll('.overlay').forEach(o => o.querySelector('[data-close]').click()); exportTerminals()")
+            await nap(0.5)
+            await pg.check("[name=xs2][value=each]")
+            await pg.set_viewport_size({"width": 1440, "height": 1000})
+            await nap(0.3)
+            await save("export-terminals", ".modal")
+            await pg.set_viewport_size(SIZE)
         await part("screenshots", shots)
 
         async def multi():
@@ -461,6 +468,8 @@ async def run(only: set[str]) -> int:
 
         async def pulse():
             await panels("pulse", w=460)
+            await js("PS.ok = true")
+            await pg.click("#pulse-refresh")
             await pg.wait_for_selector(".pcard", timeout=30000)
             await nap(1)
             await save("pulse")
@@ -550,10 +559,32 @@ async def run(only: set[str]) -> int:
             await js(f"post('/api/tabs/{prod}/action', {{action: 'close'}})")
         await part("brain other tab", brain_other)
 
+        async def brain_colours():
+            model.script = [{"content": "First look, then make room. Every line has its own colour:\n\n```bash\ndf -h /srv\ndu -sh /srv/shop/cache\nmkdir /srv/shop/cache-old\nsystemctl restart checkout\n```"}]
+            await ask("How do I free space on /srv?", lon)
+            await idle()
+            await nap(0.8)
+            await js("document.querySelector('#agent-log').scrollTop = 1e9")
+            await nap(0.3)
+            await save("brain-colours", "#agent-log .run:last-of-type, #agent-log .msg.ai:last-of-type")
+        await part("brain colours", brain_colours)
+
+        async def brain_open():
+            names = ["osl-web-01", "dub-web-01", "shop-prod-01"]
+            model.script = [{"calls": [("open_sessions", {"sessions": names, "reason": "To compare the settings on every site, as you asked."})]}, {"content": "OK."}]
+            await ask("Open the other web servers and compare app.conf", lon)
+            await pg.wait_for_selector(".seslist")
+            await nap(0.5)
+            await save("brain-open-sessions", ".approval")
+            await pg.click(".approval [data-ok='0']:not([data-scope])")
+            await idle()
+        await part("brain open sessions", brain_open)
+
         async def export_chats():
             await js("exportChats('all')")
             await nap(0.6)
-            await pg.set_viewport_size({"width": 1440, "height": 900})
+            await pg.set_viewport_size({"width": 1440, "height": 1050})
+            await nap(0.3)
             await save("export-chats", ".modal")
             await pg.set_viewport_size(SIZE)
         await part("export chats", export_chats)

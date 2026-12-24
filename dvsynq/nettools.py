@@ -41,19 +41,17 @@ def port_scan(host: str, ports: str = "22,23,80,443,3389,5900,6443,8080,8443,909
     return [r for r in res if r["open"]] + [{"closed_count": sum(1 for r in res if not r["open"])}]
 
 
-def ping(host: str, count: int = 4) -> dict:
-    count = max(1, min(int(count), 20))
-    args = ["ping", "-n" if IS_WINDOWS else "-c", str(count), host]
-    try:
-        p = subprocess.run(args, capture_output=True, timeout=count * 3 + 5,
-                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
-        out = p.stdout.decode("utf-8", "replace")
-        return {"ok": p.returncode == 0, "output": out[-3000:]}
-    except FileNotFoundError:
-        r = tcp_check(host, 22)
-        return {"ok": r["open"], "output": f"ping binary unavailable; TCP/22 check: {r}"}
-    except Exception as e:
-        return {"ok": False, "output": str(e)}
+def shown_command(tool: str, host: str = "", port: int = 0, count: int = 4) -> str:
+    """The literal command behind "Ping" and "Which process uses this port", to run in a visible local terminal."""
+    if tool == "ping":
+        if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._:-]{0,252}", host or ""):
+            raise ValueError("Enter a host name or IP address.")
+        return f"ping {'-n' if IS_WINDOWS else '-c'} {max(1, min(int(count), 20))} {host}"
+    if not 0 < int(port) < 65536:
+        raise ValueError("Enter a port from 1 to 65535.")
+    if IS_WINDOWS:
+        return f"netstat -ano -p TCP | findstr :{int(port)}"
+    return f"ss -ltnp | grep ':{int(port)} '"
 
 
 def dns_lookup(name: str) -> dict:

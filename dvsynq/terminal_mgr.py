@@ -3,13 +3,14 @@ transport reader threads hand bytes over with call_soon_threadsafe.
 
 Features: scrollback text model (for AI + search), keyword highlighting (SecureCRT),
 logon actions expect/send, startup commands, auto-reconnect, timestamped logging,
-macro recording, wait_for(regex), command exec (SSH exec channel / local / marker).
+macro recording, wait_for(regex), command exec (typed into the terminal, never hidden).
 """
 from __future__ import annotations
 
 import asyncio
 import codecs
 import collections
+import contextvars
 import datetime as dt
 import itertools
 import sys
@@ -52,8 +53,8 @@ def _typed_echo(body: str, typed: str) -> int:
     tail = typed[-24:]
     gap = r"(?:\x1b\[[0-9;?]*[A-Za-z])*"
     rx = "".join(rf"{gap}(?:(?:{re.escape(ch)}| )?\r+\n?{gap})?{re.escape(ch)}" for ch in tail)
-    m = re.search(rx + rf"{gap}[ ]?\r*{gap}\r*\n", body)
-    return m.end() if m else 0
+    ends = [m.end() for m in re.finditer(rx + rf"{gap}[ ]?\r*{gap}\r*\n", body)]
+    return ends[-1] if ends else 0        # typed before the prompt was there: the line is echoed twice
 
 
 def _clean_line(line: str) -> str:
@@ -188,6 +189,12 @@ class Tab:
         self._model(text)
         self._log(text)
 
+    def note(self, text: str) -> None:
+        """A line from DVSynq itself, shown in the terminal but never sent to the host."""
+        shown = f"\r\n\x1b[2m[DVSynq] {strip_ansi(text)}\x1b[0m\r\n"
+        self._push_replay(shown)
+        self.mgr.emit({"t": "out", "tab": self.id, "d": shown})
+
     def _highlight(self, text: str, hl: Highlighter) -> str:
         text = self.esc_hold + text
         self.esc_hold = ""
@@ -262,6 +269,26 @@ class Tab:
         if self.partial:
             out.append(_clean_line(self.partial))
         return out
+
+
+#: Set while Brain (the AI agent) works. App.open_session refuses a session that was not approved.
+#: {"open": True} = the sessions of this call were approved on a card.
+BRAIN: contextvars.ContextVar = contextvars.ContextVar("dvsynq_brain", default=None)
+
+
+class VisibleShell:
+    """What the file transfer and similar helpers get instead of an SSH command channel: exec() types the command into the
+    tab's terminal, where the user sees it and its output. Call it from a worker thread."""
+
+    def __init__(self, mgr: "TabManager", tab: Tab):
+        self._mgr, self._tab, self.client = mgr, tab, getattr(tab.transport, "client", None)
+
+    def exec(self, command: str, timeout: float = 60, **_) -> tuple[int | None, bytes, bytes, bool]:
+        r = asyncio.run_coroutine_threadsafe(self._mgr.exec(self._tab, command, timeout), self._mgr.loop).result(timeout + 30)
+        return r["exit_code"], r["stdout"].encode(), b"", r["timed_out"]
+
+    def note(self, text: str) -> None:
+        self._mgr.loop.call_soon_threadsafe(self._tab.note, text)
 
 
 class TabManager:
@@ -898,19 +925,12 @@ class TabManager:
         tab._check_waiters()
         return await asyncio.wait_for(fut, timeout)
 
-    async def exec(self, tab: Tab, command: str, timeout: float = 60, visible: bool = False) -> dict:
-        """Run a command and capture output. SSH/local: separate exec channel (clean output,
-        real exit code). Telnet/serial/raw (or visible=True): typed into the terminal and
-        delimited with an echo marker."""
+    async def exec(self, tab: Tab, command: str, timeout: float = 60) -> dict:
+        """Run a command and capture its output. There is one way only: typed into the terminal, where the user sees the
+        command and the output. DVSynq has no hidden command channel. An echoed marker tells where it ends."""
         tr = tab.transport
         if not tr or tab.status != "connected":
             raise TransportError(f"tab {tab.id} is not connected ({tab.status})")
-        if tr.supports_exec and not visible:
-            t0 = time.time()
-            code, out, err, to = await self.loop.run_in_executor(None, lambda: tr.exec(command, timeout))
-            enc = tab.session.get("encoding") or "utf-8"
-            return {"exit_code": code, "stdout": out.decode(enc, "replace"), "stderr": err.decode(enc, "replace"),
-                    "timed_out": to, "seconds": round(time.time() - t0, 2), "via": "exec-channel"}
         async with tab.exec_lock:
             n = next(_counter)
             marker = f"__DT{n}END"

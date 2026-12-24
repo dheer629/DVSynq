@@ -25,6 +25,7 @@ const MENUS = {
     ["Session logs…", () => logsDlg()],
     ["Open text file…   Ctrl+O", () => $("#tw-file",textWorkbench("").el).click()],
     ["Save tab output to file   Ctrl+S", () => saveOutput()],
+    ["Export output of terminals…", () => exportTerminals()],
     ["Open data folder", () => tool("datadir")],
     "-",
     ["Settings…   Ctrl+,", () => settingsDlg()],

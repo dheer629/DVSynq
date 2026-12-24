@@ -10,7 +10,7 @@ Open **View → Kube**. It works on the current tab, on any host where `kubectl`
 
 ![Health sweep with one crashing pod](images/kube-health.webp)
 
-The exact command is always shown and saved in the command history. These checks only read, and they run beside your terminal without typing into it.
+The exact command is always shown and saved in the command history. These checks only read. They run in the terminal of the current tab, so wait until its prompt is free.
 
 ![Log of the crashed container, with the command that fetched it](images/kube-logs.webp)
 
@@ -26,7 +26,7 @@ The exact command is always shown and saved in the command history. These checks
 
 ## Pulse
 
-**View → Pulse** shows the health of every open host. It refreshes every 30 seconds while visible and types nothing into your terminals.
+**View → Pulse** shows the health of every open SSH host. Choose **Probe now** to check them. The first time, DVSynq lists the hosts and the read-only command. It is typed into each terminal, so you see it there too. Nothing runs before that or by itself, and tabs showing a full-screen program are skipped.
 
 ![Pulse with load, memory, disk and uptime of three hosts](images/pulse.webp)
 

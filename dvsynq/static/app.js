@@ -323,13 +323,14 @@ function renderTabbar() {
   const bar = $("#tabbar"), scroll = bar.scrollLeft, visible = currentInView();
   const focused = document.activeElement?.closest("#tabbar .tab");
   const part = focused && (document.activeElement.matches("input") ? "input" : document.activeElement.matches(".x") ? ".x" : ".t-title");
+  const waiting = waitingTabs();
   bar.replaceChildren();
   $("#session-strip").hidden = !S.order.length;
   updateTabCount();
   for (const id of S.order) {
     const t = S.tabs.get(id), i = t.info;
     const el = document.createElement("div");
-    el.className = "tab" + (id === S.active ? " active" : "") + (i.color ? " coloured" : "") + (t.sel ? " sel" : "") + (t.activity && id !== S.active ? " activity" : "");
+    el.className = "tab" + (id === S.active ? " active" : "") + (i.color ? " coloured" : "") + (t.sel ? " sel" : "") + (t.activity && id !== S.active ? " activity" : "") + (waiting.has(id) ? " asked" : "");
     el.dataset.tid = id;
     if (i.color) el.style.setProperty("--tc", i.color); else el.style.removeProperty("--tc");
     el.title = `${i.title} · ${i.protocol} ${i.username ? i.username + "@" : ""}${i.host || ""}  [${i.status}${i.reason ? ": " + i.reason : ""}]`;
@@ -339,7 +340,7 @@ function renderTabbar() {
     el.innerHTML = `${i.color ? `<span class="cbar"></span>` : ""}<span class="tn" title="${n <= 9 ? 'Alt+' + n : 'Tab ' + n}">${n}</span><input type="checkbox" aria-label="Select ${esc(i.title)} for multiple targets" title="Select for Multi-tab / MultiExec" ${t.sel ? "checked" : ""}>
       <span class="dot ${i.status}"></span><button class="t-title" aria-current="${current}" aria-label="${esc(i.title)} · ${esc(i.status)}">${esc(i.title)}</button>
       ${current ? '<b class="current-tag">Current</b>' : '<b class="unread-tag">New</b>'}
-      ${state ? `<b class="tab-state">${esc(state)}</b>` : ""}${i.recording ? '<span class="rec">●REC</span>' : ""}<button class="x" title="Close" aria-label="Close ${esc(i.title)}">✕</button>`;
+      ${waiting.has(id) ? '<b class="asked-tag" title="Brain asks to use this tab. See the card in the chat.">Brain asks</b>' : ""}${state ? `<b class="tab-state">${esc(state)}</b>` : ""}${i.recording ? '<span class="rec">●REC</span>' : ""}<button class="x" title="Close" aria-label="Close ${esc(i.title)}">✕</button>`;
     el.onclick = e => { if (e.target.type === "checkbox") { t.sel = e.target.checked; sendUI(); renderTabbar(); renderMultibar(); return; } if (e.target.classList.contains("x")) return closeTab(id); activate(id); };
     el.oncontextmenu = e => { e.preventDefault(); tabMenu(e, t); };
     el.ondblclick = () => renameTab(t);
@@ -941,7 +942,7 @@ function tabMenu(e, t) {
     ["Start logging", async () => { const r = await tabAction(t.id, "log_start"); r && toast("Logging to " + r.file, "ok"); }],
     ["Stop logging", () => tabAction(t.id, "log_stop")],
     ["📷 Screenshot", () => shoot("tab", t)],
-    ["Save scrollback…", () => window.open(`/api/tabs/${t.id}/scrollback`)],
+    ["Export output…", () => exportTerminals("this", t.id)],
     ["Save as session…", () => tabAction(t.id, "save_as_session", { name: prompt("Session name", i.title) })],
     ["Open SFTP", () => { S.sftp.tab = t.id; S.sftp.path = "."; showPanel("sftp"); }],
     "-",
@@ -1135,7 +1136,7 @@ function renderSnippets() {
   const groups = {};
   S.state.snippets.filter(s => !q || (s.name + s.command + s.folder).toLowerCase().includes(q)).forEach(s => (groups[s.folder || "General"] ||= []).push(s));
   box.innerHTML = Object.keys(groups).sort().map(g => `<div class="folder ${S.collapsed.has("sn:" + g) && !q ? "collapsed" : ""}" data-g="${esc(g)}"><div class="row">📁 <b>${esc(g)}</b> <span class="muted small">${groups[g].length}</span></div><div class="children">` +
-    groups[g].map(s => `<div class="item" data-id="${s.id}" title="${esc(s.command)}"><span>${s.pinned ? "★" : "☆"}</span><span>${esc(s.name)}</span><span class="meta">${esc(s.command)}</span></div>`).join("") + `</div></div>`).join("");
+    groups[g].map(s => `<div class="item" data-id="${s.id}" title="${esc(s.command)}"><span>${s.pinned ? "★" : "☆"}</span><span>${esc(s.name)}</span><span class="meta" data-risk>${esc(s.command)}</span></div>`).join("") + `</div></div>`).join("");
 }
 $("#snip-filter").oninput = renderSnippets;
 $("#snip-list").addEventListener("click", e => {
@@ -1224,7 +1225,7 @@ function renderTunnels() {
 $("#tunnel-list").addEventListener("click", guard(async e => {
   const a = e.target.dataset.ta, id = e.target.dataset.id; if (!a) return;
   const t = S.state.tunnels.find(x => x.id === id);
-  if (a === "start" || a === "stop") { const r = await api(`/api/tunnels/${id}/${a}`, { body: {}, throws: false }); if (r && r.error) { toast(r.error + " — running Tunnel Doctor…", "error"); diagnoseTunnel(id); } }
+  if (a === "start" || a === "stop") { const r = await api(`/api/tunnels/${id}/${a}`, { body: {}, throws: false }); if (r && r.error) { toast(r.error + " — running Tunnel Doctor…", "error"); diagnoseTunnel(id, r.error); } }
   if (a === "diagnose") diagnoseTunnel(id);
   if (a === "ai") askAgent(`Tunnel "${t.name}" (id ${id}) has a problem. Run diagnose_tunnel, explain the root cause and which port/config is right, propose fixes with impact, and ask me before applying anything.`);
   if (a === "edit") editTunnel(t);
@@ -1247,21 +1248,25 @@ function editTunnel(t) {
       const spec = { ...t, name: $("#tn-name").value, session: $("#tn-sess").value, type: $("#tn-type").value, listen_host: $("#tn-lh").value, listen_port: +$("#tn-lp").value, dest_host: $("#tn-dh").value, dest_port: +$("#tn-dp").value, autostart: $("#tn-auto").checked };
       const saved = await post("/api/tunnels", spec);
       const r = await api(`/api/tunnels/${saved.id}/start`, { body: {}, throws: false });
-      if (r.error) { toast("Start failed: " + r.error, "error"); diagnoseTunnel(saved.id); } else toast(`Tunnel listening on ${r.listen_host}:${r.listen_port}`, "ok");
+      if (r.error) { toast("Start failed: " + r.error, "error"); diagnoseTunnel(saved.id, r.error); } else toast(`Tunnel listening on ${r.listen_host}:${r.listen_port}`, "ok");
       refreshTunnels(); return true;
     }]], { onopen: () => { $("#tn-type").value = t.type || "L"; $("#tn-free").onclick = guard(async () => { $("#tn-lp").value = (await post("/api/net", { tool: "find_free_port", port: +$("#tn-lp").value || 10000 })).result.free_port; }); } });
 }
-async function diagnoseTunnel(id) {
+async function diagnoseTunnel(id, failed = "") {
+  const plan = await post(`/api/tunnels/${id}/diagnose`, { plan: true }).catch(() => ({}));
+  const server = !!plan.tab && confirm(`Check the SSH server too?\n\nThis read-only command will be typed into the tab "${plan.title}", where you can see it:\n\n${plan.command}\n\nCancel checks this PC only.`);
   const m = modal("🩺 DVSynq Insight — Tunnel Doctor", `<p><span class="spinner"></span> Running checks…</p>`, [], { wide: true });
   try {
-    const d = await post(`/api/tunnels/${id}/diagnose`);
+    const d = await post(`/api/tunnels/${id}/diagnose`, { server });
     S.diag[id] = d;
     const body = `<p><b>${d.status === "ok" ? '<span class="ok-t">✔ Healthy</span>' : '<span class="fail-t">✖ Problems found</span>'}</b> — ${esc(d.summary)} <span class="muted small">(${esc(d.checked_at)})</span></p>
+      ${failed ? `<h4>What the server answered</h4><div class="diag-cause">${esc(failed)}</div>` : ""}
       <table class="grid"><tr><th>Check</th><th>Result</th><th>Detail</th></tr>${d.checks.map(c => `<tr><td>${esc(c.name)}</td><td class="${c.ok ? "ok-t" : "fail-t"}">${c.ok ? "PASS" : "FAIL"}</td><td>${esc(c.detail)}</td></tr>`).join("")}</table>
       ${d.root_causes.length ? `<h4>Root cause${d.root_causes.length > 1 ? "s" : ""}</h4>${d.root_causes.map(c => `<div class="diag-cause">${esc(c)}</div>`).join("")}` : ""}
+      ${d.server_unchecked ? `<p class="warn-t">The server side was not checked. ${plan.tab ? "" : `Open <b>${esc(plan.session || "the tunnel's session")}</b>, then diagnose again.`}</p>` : ""}
       ${Object.keys(d.recommended || {}).length ? `<h4>Recommended configuration</h4><pre class="out">${esc(JSON.stringify(d.recommended, null, 2))}</pre>` : ""}
       ${d.fixes.length ? `<h4>Proposed fixes (each needs your confirmation)</h4>${d.fixes.map(f => `<div class="fix"><b>${esc(f.title)}</b>${f.optional ? ' <span class="badge">optional</span>' : ""}<div class="small">${esc(f.why)}</div>
-        ${f.command ? `<pre class="out">${esc(f.command)}</pre>` : `<pre class="out">${esc(JSON.stringify(f.patch))}</pre>`}
+        ${f.command ? `<pre class="out" data-risk>${esc(f.command)}</pre>` : `<pre class="out">${esc(JSON.stringify(f.patch))}</pre>`}
         ${(f.impact || []).map(i => `<div class="imp">⚠ ${esc(i)}</div>`).join("")}
         <div style="text-align:right"><button class="btn primary" data-fix="${esc(f.id)}">Apply this fix</button></div></div>`).join("")}` : ""}`;
     $(".mb", m.el).innerHTML = body;
@@ -1270,7 +1275,7 @@ async function diagnoseTunnel(id) {
     $("#dg-mop", m.el).onclick = () => { m.close(); askAgent(`Create a MOP (txt + pdf) to fix tunnel id ${id} based on diagnose_tunnel results: pre-checks, each fix as a step with literal commands, impact, expected result and rollback.`); };
     $$("[data-fix]", m.el).forEach(b => b.onclick = guard(async () => {
       const f = d.fixes.find(x => x.id === b.dataset.fix);
-      if (!confirm(`Apply "${f.title}"?\n\n${(f.impact || []).join("\n")}`)) return;
+      if (!confirm(`Apply "${f.title}"?\n\n${f.command ? `This command runs in a terminal you can see:\n${f.command}\n\n` : ""}${(f.impact || []).join("\n")}`)) return;
       b.disabled = true;
       const r = await post(`/api/tunnels/${id}/fix`, { fix_id: f.id });
       toast(r.restart_error ? "Applied, restart failed: " + r.restart_error : `Applied ${f.id}${r.exit_code != null ? " (exit " + r.exit_code + ")" : ""}`, r.restart_error || r.exit_code ? "warn" : "ok");
@@ -1303,6 +1308,12 @@ async function renderSftp() {
   box.innerHTML = `<p style="padding:10px"><span class="spinner"></span></p>`;
   try {
     const d = await api(`/api/sftp/${t.id}/list?path=${encodeURIComponent(S.sftp.path)}${via('&')}`);
+    if (d.need_scp) {
+      S.sftp.entries = []; S.sftp.via = ""; $("#rm-status").textContent = "";
+      box.innerHTML = `<div style="padding:10px"><p><b>${esc(t.info.title)}</b> has no SFTP.</p><p>SCP works too. Its folder commands (<code>ls</code>, <code>mkdir</code>, <code>mv</code>, <code>rm</code>) are typed into the terminal of this tab, where you see them.</p><button class="btn primary" id="use-scp">Use SCP for this tab</button></div>`;
+      $("#use-scp").onclick = guard(async () => { await api(`/api/sftp/${t.id}/list?use_scp=1&path=${encodeURIComponent(S.sftp.path)}`); renderSftp(); });
+      return;
+    }
     S.sftp.path = d.path; $("#sftp-path").value = d.path;
     const sz = n => n > 1073741824 ? (n / 1073741824).toFixed(1) + "G" : n > 1048576 ? (n / 1048576).toFixed(1) + "M" : n > 1024 ? (n / 1024).toFixed(0) + "K" : n;
     S.sftp.entries = d.entries; S.sftp.via = d.via || "";
@@ -1527,7 +1538,7 @@ $("#agent-log").addEventListener("click", e => {
   if (kind === "copy") { clipWrite(code); toast("Copied", "ok", "", 1500); }
   if (kind === "wrap") pre.classList.toggle("wrap");
   if (kind === "save") download("snippet_" + Date.now() + ({ bash: ".sh", sh: ".sh", powershell: ".ps1", ps1: ".ps1", yaml: ".yaml", json: ".json", python: ".py" }[pre.dataset.lang] || ".txt"), code);
-  if (kind === "run") { if (!S.active) return toast("No active tab", "warn"); if (confirm("Send to " + S.tabs.get(S.active).info.title + "?\n\n" + code)) sendText(code.split("\n").join("\r") + "\r"); }
+  if (kind === "run") { if (!S.active) return toast("No active tab", "warn"); if (confirm((pre.classList.contains("risk-danger") ? "⛔ NOT SAFE: this can delete, stop or restart something.\n\n" : "") + "Send to " + S.tabs.get(S.active).info.title + "?\n\n" + code)) sendText(code.split("\n").join("\r") + "\r"); }
 });
 
 // ---- attachments (📎, drag & drop, paste screenshots, terminal capture)
@@ -1674,7 +1685,7 @@ $("#agent-mop").onclick = () => askAgent("Create a MOP of everything done in thi
 $("#agent-mode").onchange = guard(async e => { await post("/api/settings", { ai: { mode: e.target.value } }); });
 $$("#agent-quick button[data-q]").forEach(b => b.onclick = () => askAgent(b.dataset.q));
 $("#agent-explain").onclick = () => explainSelection();
-$("#agent-export").onclick = e => menu(e, [["Export… (this chat, chosen or all chats)", () => exportChats()], "-", ["Save whole chat to Downloads (Markdown)", () => saveDoc({ what: "chat", format: "md" })], ["Save whole chat to Downloads (text)", () => saveDoc({ what: "chat", format: "txt" })], ["Save whole chat to Downloads (JSON)", () => saveDoc({ what: "chat", format: "json" })], "-", ["Save all commands + summaries to Downloads", () => saveDoc({ what: "commands", format: "md" })], ["Copy whole chat", guard(async () => { const r = await post("/api/agent/doc", { what: "chat" }); await clipWrite(r.text); toast("Chat copied", "ok", "", 1500); })]]);
+$("#agent-export").onclick = e => menu(e, [["Copy whole chat to the clipboard", guard(async () => { const r = await post("/api/agent/doc", { what: "chat" }); await clipWrite(r.text); toast("Chat copied", "ok", "", 1500); })], ["Export… (this chat, chosen or all chats)", () => exportChats()], ["Add this chat to a log file…", () => exportChats("this", "", "append")], "-", ["Save whole chat to Downloads (Markdown)", () => saveDoc({ what: "chat", format: "md" })], ["Save whole chat to Downloads (text)", () => saveDoc({ what: "chat", format: "txt" })], ["Save whole chat to Downloads (JSON)", () => saveDoc({ what: "chat", format: "json" })], "-", ["Save all commands + summaries to Downloads", () => saveDoc({ what: "commands", format: "md" })]]);
 $("#agent-history").onclick = guard(async () => {
   let d = await api("/api/agent/conversations");
   const rows = f => d.items.filter(c => (c.title || "").toLowerCase().includes(f)).map(c => `<tr data-cid="${esc(c.id)}"><td><button class="icon" data-star title="${c.starred ? "Remove star" : "Star: keep on top"}" aria-label="Star">${c.starred ? "★" : "☆"}</button> ${c.id === d.current ? "▶ " : ""}${esc(c.title || "(empty)")}</td><td class="muted small">${new Date(c.updated * 1000).toLocaleString()}</td><td><button class="btn" data-load>Open</button> <button class="btn" data-ren>Rename</button> <button class="btn" data-del aria-label="Delete">🗑</button></td></tr>`).join("") || "<tr><td class='muted'>No conversations found</td></tr>";
@@ -1706,7 +1717,7 @@ $("#agent-model").onclick = guard(async () => {
 // Export: this chat, one question, chosen chats or all chats, with the sections the user ticks.
 const EXPORT_PARTS = [["messages", "Questions and answers", "What you asked and what Brain answered"], ["commands", "Commands", "Exactly as proposed, with terminal, risk, time and outcome"],
   ["summaries", "Summaries", "What each command does, why it was needed, and its impact"], ["steps", "Step by step", "DVSynq's own reading of each command, without AI"], ["results", "Results", "What the terminal returned"]];
-const exportChats = guard(async (scope = "this", uid = "") => {
+const exportChats = guard(async (scope = "this", uid = "", where = "downloads") => {
   const d = await api("/api/agent/conversations"), last = (() => { try { return JSON.parse(localStorage.getItem("dt_export")) || {}; } catch (e) { return {}; } })();
   const parts = last.parts || EXPORT_PARTS.map(p => p[0]), here = d.items.some(c => c.id === d.current);
   if (scope === "this" && !here) scope = "all";
@@ -1718,13 +1729,15 @@ const exportChats = guard(async (scope = "this", uid = "") => {
       <label><input type="radio" name="xs" value="all" ${d.items.length ? "" : "disabled"}> All chats (${d.items.length})</label></fieldset>
     <fieldset><legend>Sections</legend>${EXPORT_PARTS.map(([k, l, h]) => `<label title="${esc(h)}"><input type="checkbox" class="xp-p" value="${k}" ${parts.includes(k) ? "checked" : ""}> <span><b>${l}</b><br><span class="muted small">${h}</span></span></label>`).join("")}
       <div class="row wrap"><button class="btn small" type="button" data-pre="all">Everything</button><button class="btn small" type="button" data-pre="cmd">Commands + summaries</button><button class="btn small" type="button" data-pre="chat">Only the conversation</button></div></fieldset>
-    <fieldset><legend>File</legend><label>Format <select id="xp-f"><option value="html">HTML: read, print, open in Word</option><option value="md">Markdown</option><option value="txt">Text (Notepad)</option><option value="json">JSON</option></select></label>
+    <fieldset><legend>File</legend><label>Format <select id="xp-f"><option value="html">HTML: read, print, open in Word</option><option value="md">Markdown</option><option value="log">Log file (.log)</option><option value="txt">Text (.txt)</option><option value="json">JSON</option></select></label>
       <label id="xp-z"><input type="checkbox" id="xp-b"> One file per chat, in a ZIP</label></fieldset>
+    ${whereHtml()}
     <p class="muted small">Exports can contain host names, user names and terminal output. Read them before you share them.</p></div>`,
-    [["Copy", "", () => run(false)], ["Save to Downloads", "primary", () => run(true)]], { wide: true });
+    [["Copy to clipboard", "", () => run(false)], ["Save", "primary", () => run(true)]], { wide: true });
   const $m = s => $(s, m.el), sc = () => $m("[name=xs]:checked").value, picked = () => $$("#xp-list input:checked", m.el).map(x => x.value);
   const show = () => { $m("#xp-list").classList.toggle("hidden", sc() !== "pick"); $m("#xp-z").classList.toggle("hidden", !["pick", "all"].includes(sc())); };
   $m(`[name=xs][value=${scope}]`).checked = true; $m("#xp-f").value = last.format || "html"; show();
+  const place = whereInit(m.el, where, () => $m("#xp-b").checked && ["pick", "all"].includes(sc()) ? "dvsynq_chats.zip" : `dvsynq_chat.${$m("#xp-f").value}`);
   $$("[name=xs]", m.el).forEach(x => x.onchange = show);
   $$("[data-pre]", m.el).forEach(b => b.onclick = () => { const on = { all: EXPORT_PARTS.map(p => p[0]), cmd: ["commands", "summaries", "steps"], chat: ["messages"] }[b.dataset.pre]; $$(".xp-p", m.el).forEach(x => x.checked = on.includes(x.value)); });
   async function run(save) {
@@ -1732,9 +1745,11 @@ const exportChats = guard(async (scope = "this", uid = "") => {
     if (!p.length) { toast("Choose at least one section", "warn"); return false; }
     if (s === "pick" && !picked().length) { toast("Choose at least one chat", "warn"); return false; }
     try { localStorage.setItem("dt_export", JSON.stringify({ parts: p, format })); } catch (e) { }
-    const r = await api("/api/agent/export", { body: { ids: s === "all" ? "all" : s === "pick" ? picked() : ["current"], uid: s === "turn" ? uid : "", parts: p, format: save || format !== "html" ? format : "md", bundle: save && $m("#xp-b").checked && ["pick", "all"].includes(s), save }, throws: false });
-    if (r.error) { toast(r.error, "error"); return false; }
-    if (save) toast("Saved: " + r.path, "ok", "launch:pc-downloads"); else { await clipWrite(r.text); toast("Copied", "ok", "", 1500); }
+    const to = save ? place() : null; if (save && !to) return false;
+    const typed = to?.mode === "file" && (to.path.match(/\.(html|md|txt|log|json)$/i)?.[1] || "").toLowerCase();      // the chosen file name decides
+    const r = await saveAsk("/api/agent/export", { to, ids: s === "all" ? "all" : s === "pick" ? picked() : ["current"], uid: s === "turn" ? uid : "", parts: p, format: typed || (save || format !== "html" ? format : "md"), bundle: save && $m("#xp-b").checked && ["pick", "all"].includes(s) && to.mode !== "append", save });
+    if (!r) return false;
+    if (save) savedToast(r, to); else { await clipWrite(r.text); toast("Copied", "ok", "", 1500); }
     return save;
   }
 });
@@ -1782,7 +1797,7 @@ function settleCard(id, how, extra = "") {
   const [cls, txt] = HOW[how] || HOW.rejected; c.live = false;
   c.el.className = "step"; c.el.innerHTML = `<span class="${cls}">${txt}</span> ${esc(c.title)}${extra ? `<div class="small muted">${esc(extra)}</div>` : ""}${c.tab ? "" : ` <button class="btn cb" type="button" data-doc="copy">⧉ Copy</button> <button class="btn cb" type="button" data-doc="save">⇩ Save</button>`}`;
   c.el.onclick = e => { if (e.target.dataset.doc) approvalDoc(id, e.target.dataset.doc); };
-  composerState();
+  composerState(); renderTabbar();
 }
 // Copy or save an approval card, all commands or the whole chat. The engine writes the file straight to the PC's Downloads folder.
 const saveDoc = guard(async body => {
@@ -1797,43 +1812,54 @@ const approvalDoc = guard(async (id, how, command = "") => {
   if (r.error) return toast(r.error, "error");
   await clipWrite(r.text); toast("Command and summary copied", "ok", "", 1500);
 });
+// Which tabs a card is about: spelled out on the card, and marked in the tab bar for as long as the card waits.
+function whereList(m, read) {
+  const n = m.where.length, tabs = m.where.filter(w => w.id).length;
+  return `<div class="where"><b>${read ? "Will use" : m.terminal ? "Will run in" : "Will use"}${tabs > 1 ? ` these ${n} tabs` : ""}</b><ul>${m.where.map(w => {
+    const i = S.order.indexOf(w.id) + 1;
+    return `<li${w.id ? ` data-goto="${esc(w.id)}" title="Click to look at this tab"` : ""}>${i ? `<span class="tn">${i}</span>` : ""}<b>${esc(w.title)}</b>${w.host ? ` <span class="muted">${esc(w.host)}</span>` : ""}${
+      w.id ? w.current ? ' <span class="wtag cur">Current tab</span>' : ' <span class="wtag oth">Other tab</span>' : ""}${w.prod ? ' <span class="wtag prod">PRODUCTION</span>' : ""}</li>`; }).join("")}</ul></div>`;
+}
+const waitingTabs = () => new Set([...S.cards.values()].filter(c => c.live).flatMap(c => c.where || []));
 function approvalCard(m) {
   const args = { ...m.args }; delete args.reason; delete args._impact;
   const d = document.createElement("div"), title = m.title || m.tool, live = !S.replaying || S.livePending?.has(m.id);
-  const other = m.other || [], names = other.map(esc).join(", "), tabAsk = m.kind === "tab";
+  const other = m.other || [], names = other.map(esc).join(", "), tabAsk = m.kind === "tab", ses = m.kind === "sessions" ? m.sessions : null;
   const lg = $("#agent-log"), follow = lg.scrollHeight - lg.scrollTop - lg.clientHeight < 260;      // measured before the card makes the log longer
-  S.cards.set(m.id, { el: d, title, risk: m.risk, live, other: other.length > 0, tab: tabAsk });
+  S.cards.set(m.id, { el: d, title, risk: m.risk, live, other: other.length > 0, tab: tabAsk, where: (m.where || []).map(w => w.id) });
   (S.run || newRun()).steps.append(d);
   if (!live) { d.className = "step"; d.innerHTML = `<span class="muted">Approval asked: ${esc(title)}</span>`; return; }
-  S.run.el.open = true; d.className = "approval " + m.risk; d.dataset.aid = m.id;
+  S.run.el.open = true; d.className = "approval risk-" + (ses ? "check" : riskOf(m.risk)) + " " + m.risk; d.dataset.aid = m.id;
   if (other.length) d.classList.add("othertab");
-  d.innerHTML = `<div><b>${m.risk === "dangerous" ? "⛔ Dangerous action" : tabAsk ? "↗ Use another tab?" : "⚠ Approval needed"}</b>: ${esc(title)} ${tabAsk ? "" : `<span class="badge ${m.risk}">${m.risk === "safe" ? "read-only" : m.risk}</span>`}${m.prod ? ` <span class="badge prod">PRODUCTION</span>` : ""}</div>
+  d.innerHTML = `<div><b>${m.risk === "dangerous" ? "⛔ Dangerous action" : tabAsk ? "↗ Use another tab?" : ses ? `🖥 Open ${ses.length > 1 ? ses.length + " sessions" : "a new tab"}?` : "⚠ Approval needed"}</b>${ses ? "" : ": " + esc(title)} ${tabAsk || ses ? "" : riskTag(m.risk)}${m.prod ? ` <span class="badge prod">PRODUCTION</span>` : ""}</div>
     ${other.length ? `<div class="otherwarn">↗ <b>Not your current tab.</b> This task belongs to <b>${esc(m.home || "no tab")}</b>; this step wants to use <b>${names}</b>.</div>` : ""}
     ${(m.impact || []).length ? `<ul class="warnlist">${m.impact.map(i => `<li>${esc(i)}</li>`).join("")}</ul>` : ""}
-    ${m.editable ? `<textarea class="cmd" aria-label="Command" rows="${Math.min(8, (args.command || "").split("\n").length + 1)}" spellcheck="false">${esc(args.command || "")}</textarea>` : tabAsk ? "" : `<div class="args out">${esc(JSON.stringify(args, null, 1))}</div>`}
-    ${m.targets?.length ? `<div class="review-target">${tabAsk ? "Tab" : "Run in"} · ${m.targets.map(esc).join(" · ")}</div>` : args.tab ? `<div class="small muted">target: ${esc(args.tab)}</div>` : ""}
-    ${tabAsk ? "" : `<div class="apx"><button class="btn cb" type="button" data-doc="copy" title="Command, summary, reason, steps, target and risk, to check somewhere else">⧉ Copy command + summary</button>${args.command ? `<button class="btn cb" type="button" data-doc="cmd">⧉ Command only</button>` : ""}<button class="btn cb" type="button" data-doc="save" title="Saves a Markdown file in the Downloads folder of this PC">⇩ Save to Downloads</button>${(args.command || args.text) && (!m.summary || !m.reason) ? `<button class="btn cb" type="button" data-ok="0" data-scope="explain" title="Not run. The AI proposes it again with an explanation.">Ask AI to explain first</button>` : ""}</div>`}
-    ${tabAsk ? (m.reason ? `<div class="aps"><b>Why</b><div>${esc(m.reason)}</div></div>` : "") : `<div class="aps"><b>What it does</b> <span class="muted">· from the AI</span><div>${esc(m.summary || (args.command || args.text ? "The AI gave no description." : title))}</div></div>
+    ${m.editable ? `<textarea class="cmd" aria-label="Command" rows="${Math.min(8, (args.command || "").split("\n").length + 1)}" spellcheck="false">${esc(args.command || "")}</textarea>` : tabAsk ? "" : ses ? `<div class="seslist">${ses.map(r => `<label><input type="checkbox" value="${esc(r.id)}" checked ${ses.length > 1 ? "" : "disabled"}> <span><b>${esc(r.name)}</b>${r.prod ? ` <span class="badge prod">PRODUCTION</span>` : ""} <span class="muted">${esc(r.address)}${r.folder ? " · " + esc(r.folder) : ""}</span>${r.open ? `<br><span class="small">Already open in ${r.open} tab${r.open > 1 ? "s" : ""}. This opens another one.</span>` : ""}${r.first ? `<br><span class="small muted">through ${esc(r.first)}</span>` : ""}${r.runs.length ? `<br><span class="small">Runs on opening: <code>${esc(r.runs.join("; "))}</code></span>` : ""}${r.logon ? `<br><span class="small">Then answers ${r.logon} login prompt${r.logon > 1 ? "s" : ""} automatically</span>` : ""}</span></label>`).join("")}</div>` : `<div class="args out">${esc(JSON.stringify(args, null, 1))}</div>`}
+    ${m.where?.length && !ses ? whereList(m, tabAsk) : m.targets?.length && !ses ? `<div class="review-target">${tabAsk ? "Tab" : "Run in"} · ${m.targets.map(esc).join(" · ")}</div>` : args.tab ? `<div class="small muted">target: ${esc(args.tab)}</div>` : ""}
+    ${tabAsk || ses ? "" : `<div class="apx"><button class="btn cb" type="button" data-doc="copy" title="Command, summary, reason, steps, target and risk, to check somewhere else">⧉ Copy command + summary</button>${args.command ? `<button class="btn cb" type="button" data-doc="cmd">⧉ Command only</button>` : ""}<button class="btn cb" type="button" data-doc="save" title="Saves a Markdown file in the Downloads folder of this PC">⇩ Save to Downloads</button>${(args.command || args.text) && (!m.summary || !m.reason) ? `<button class="btn cb" type="button" data-ok="0" data-scope="explain" title="Not run. The AI proposes it again with an explanation.">Ask AI to explain first</button>` : ""}</div>`}
+    ${tabAsk || ses ? (m.reason ? `<div class="aps"><b>Why</b><div>${esc(m.reason)}</div></div>` : "") : `<div class="aps"><b>What it does</b> <span class="muted">· from the AI</span><div>${esc(m.summary || (args.command || args.text ? "The AI gave no description." : title))}</div></div>
     <div class="aps"><b>Why it is needed</b> <span class="muted">· from the AI</span><div>${esc(m.reason || "The AI gave no reason.")}</div></div>
-    ${m.steps?.length ? `<details class="aps steps" ${!m.summary || m.steps.length < 4 ? "open" : ""}><summary><b>Step by step</b> <span class="muted">· read by DVSynq from the command, without AI</span></summary><ol>${m.steps.map(x => `<li><code>${esc(x.cmd)}</code><div>${esc(x.text)}</div></li>`).join("")}</ol><div class="muted">${esc(m.why_risk || "")}</div></details>` : ""}`}
+    ${m.steps?.length ? `<details class="aps steps" ${!m.summary || m.steps.length < 4 ? "open" : ""}><summary><b>Step by step</b> <span class="muted">· read by DVSynq from the command, without AI</span></summary><ol>${m.steps.map(x => `<li><code class="rk" data-risk>${esc(x.cmd)}</code><div>${esc(x.text)}</div></li>`).join("")}</ol><div class="muted">${esc(m.why_risk || "")}</div></details>` : ""}`}
     <textarea class="fb hidden" rows="2" placeholder="What should it do instead? Enter sends" aria-label="What should it do instead"></textarea>
-    <div class="row">${tabAsk ? "" : `<button class="btn" data-fb title="Reject and tell the AI what to do instead">Reject with a note…</button><button class="btn" data-ok="0" title="Alt+N">Reject</button>`}${other.length && (tabAsk || m.home) ? `<button class="btn" data-ok="0" data-scope="home" title="Keep this task on the current tab. Brain does not ask for ${names} again in this task.">${tabAsk ? (m.home ? "Stay on " + esc(m.home) : "No") : m.tool === "run_command" ? "Use " + esc(m.home) + " instead" : "Stay on " + esc(m.home)}</button>` : ""}${m.can_grant ? `<button class="btn" data-ok="1" data-scope="task" title="Also approve further read-only commands on this terminal until this task ends. Changes, dangerous commands and secrets still ask.">Approve read-only for this task</button>` : ""}<button class="btn ${m.risk === "dangerous" ? "danger" : "primary"}" data-ok="1" title="${m.risk === "dangerous" ? "" : "Alt+Y"}">${m.risk === "dangerous" ? "I understand – run it" + (other.length ? " on " + names : "") : tabAsk ? `Allow ${names} for this task` : other.length ? `Run on ${names}` : "Approve"}</button></div>`;
+    <div class="row">${tabAsk ? "" : `<button class="btn" data-fb title="Reject and tell the AI what to do instead">Reject with a note…</button><button class="btn" data-ok="0" title="Alt+N">Reject</button>`}${other.length && (tabAsk || m.home) ? `<button class="btn" data-ok="0" data-scope="home" title="Keep this task on the current tab. Brain does not ask for ${names} again in this task.">${tabAsk ? (m.home ? "Stay on " + esc(m.home) : "No") : m.tool === "run_command" ? "Use " + esc(m.home) + " instead" : "Stay on " + esc(m.home)}</button>` : ""}${m.can_grant ? `<button class="btn" data-ok="1" data-scope="task" title="Also approve further read-only commands on this terminal until this task ends. Changes, dangerous commands and secrets still ask.">Approve read-only for this task</button>` : ""}<button class="btn ${m.risk === "dangerous" ? "danger" : "primary"}" data-ok="1" title="${m.risk === "dangerous" ? "" : "Alt+Y"}">${m.risk === "dangerous" ? "I understand – run it" + (other.length ? " on " + names : "") : tabAsk ? `Allow ${names} for this task` : ses ? (ses.length > 1 ? `Open ${ses.length} sessions` : "Open") : other.length ? `Run on ${names}` : "Approve"}</button></div>`;
   const ta = $(".cmd", d), fb = $(".fb", d);
   const answer = (ok, scope = "", feedback = "") => {
     if (ok && ta && !ta.value.trim()) return ta.focus();
     if (!wsSendOk()) return toast("Not connected to the DVSynq engine. Try again in a moment.", "error");
     const edited = ok && ta && ta.value !== args.command;
-    wsSend({ t: "approve", id: m.id, ok, scope: edited ? "" : scope, feedback, edited: edited ? { command: ta.value } : null });
+    wsSend({ t: "approve", id: m.id, ok, scope: edited ? "" : scope, feedback, edited: edited ? { command: ta.value } : ok && ses?.length > 1 ? { sessions: $$(".seslist input:checked", d).map(x => x.value) } : null });
     settleCard(m.id, ok ? "approved" : scope || "rejected", feedback || (edited ? "Edited. The new command is checked again." : ""));
   };
+  if (ses?.length > 1) $(".seslist", d).onchange = () => { const n = $$(".seslist input:checked", d).length, b = $(".row [data-ok='1']", d); b.disabled = !n; b.textContent = n ? `Open ${n} session${n > 1 ? "s" : ""}` : "Open"; };
   if (ta) ta.addEventListener("input", () => { const ed = ta.value !== args.command; $$(".aps", d).forEach(x => x.classList.toggle("stale", ed)); d.classList.toggle("edited", ed); });
   d.onclick = e => {
+    const go = e.target.closest("[data-goto]"); if (go && S.tabs.get(go.dataset.goto)) return activate(go.dataset.goto);
     if (e.target.dataset.doc) return approvalDoc(m.id, e.target.dataset.doc, ta ? ta.value : "");
     if (e.target.dataset.fb !== undefined) { if (fb.classList.contains("hidden") || !fb.value.trim()) { fb.classList.remove("hidden"); d.scrollIntoView({ block: "nearest" }); fb.focus(); } else answer(false, "", fb.value.trim()); }
     else if (e.target.dataset.ok !== undefined) answer(e.target.dataset.ok === "1", e.target.dataset.scope || "", e.target.dataset.ok === "0" ? fb.value.trim() : "");
   };
   fb.onkeydown = e => { if (e.key === "Enter" && !e.shiftKey && !e.isComposing && fb.value.trim()) { e.preventDefault(); answer(false, "", fb.value.trim()); } };
-  composerState();
+  composerState(); renderTabbar();
   if (follow) d.offsetHeight > lg.clientHeight ? d.scrollIntoView({ block: "start" }) : lg.scrollTop = 1e9;   // long card: read from the command down; the answer buttons stay in view
   if (!S.replaying) { if (!panelVisible("agent")) { showPanel("agent"); toast(`AI needs approval: ${title}`, m.risk === "dangerous" ? "error" : "warn"); } }   // no pop-up over the open chat: it would cover the message box
 }
@@ -1898,7 +1924,7 @@ function agentEvent(m) {
     case "note": addStep(`<div class="note">ℹ ${esc(m.text)}</div>`, "noteStep"); break;
     case "tool_call": {
       const args = { ...m.args }; delete args.reason;
-      const st = addStep(`<div class="sh"><span class="st"><span class="spinner"></span></span> <span class="t">${esc(m.title || m.tool)}</span> <span class="badge ${m.risk}">${m.risk}</span>${m.granted ? ` <span class="badge" title="You approved read-only commands for this task">pre-approved</span>` : ""}<span class="grow"></span><span class="secs muted small"></span></div>
+      const st = addStep(`<div class="sh"><span class="st"><span class="spinner"></span></span> <span class="t">${esc(m.title || m.tool)}</span> ${riskTag(m.risk)}${m.granted ? ` <span class="badge" title="You approved read-only commands for this task">pre-approved</span>` : ""}<span class="grow"></span><span class="secs muted small"></span></div>
         <details class="sd"><summary class="muted small">${esc(m.tool)} · input</summary><pre class="args">${esc(JSON.stringify(args, null, 1).slice(0, 4000))}</pre></details>`, "tool");
       st.id = "tc-" + m.id; break;
     }
@@ -2464,6 +2490,7 @@ function palette() {
     { label: "Screenshot of this terminal", k: "screenshot Ctrl+Shift+J", fn: () => shoot("tab") },
     { label: "Screenshots of all tabs", k: "screenshot", fn: () => shoot("all") },
     { label: "Screenshot of the DVSynq window", k: "screenshot", fn: () => shoot("window") },
+    { label: "Export terminal output…", k: "export output log all tabs", fn: () => exportTerminals() },
     { label: "Export chats…", k: "export chats commands summaries", fn: () => exportChats() },
     { label: "Find in all tabs…", k: "search Ctrl+Shift+H", fn: () => globalShortcutsExtra.h() },
     { label: "Filter lines (grep output)…", k: "tool Ctrl+Shift+L", fn: () => filterDlg() },

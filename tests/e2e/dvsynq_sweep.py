@@ -309,7 +309,7 @@ async def run(out: Path):
             await pg.select_option("#sftp-via", "scp")
             await W.js("renderSftp()"); await pg.wait_for_timeout(900)
             lst = await W.js(f"api('/api/sftp/{T['alpha'].id}/list?via=scp&path=/home/opsuser/uploads')")
-            S(r, "SCP mode lists the folder (ls over the exec channel)", lst.get("via") == "scp" and any(e["name"] == "transfer_sftp.bin" and e["size"] == 300000 for e in lst["entries"]), str(lst)[:300])
+            S(r, "SCP mode lists the folder (ls, visible in the terminal)", lst.get("via") == "scp" and any(e["name"] == "transfer_sftp.bin" and e["size"] == 300000 for e in lst["entries"]), str(lst)[:300])
             f = out / "fixtures" / "transfer_scp.bin"; f.write_bytes(os.urandom(450_000))
             await pg.set_input_files("#sftp-upload", str(f))
             await pg.wait_for_selector("#sftp-list >> text=transfer_scp.bin", timeout=15000)
@@ -336,12 +336,14 @@ async def run(out: Path):
             sf = await W.js(f"fetch('/api/sftp/{T['delta'].id}/list?via=sftp&path=/home/opsuser').then(async r=>[r.status, await r.text()])")
             S(r, "the DELTA host really has no SFTP subsystem (SFTP-only request fails)", sf[0] >= 400 and "SFTP subsystem not available" in sf[1], sf)
             await W.js(f"S.sftp.tab = '{T['delta'].id}'; S.sftp.path = '/home/opsuser/logs'; renderSftp()")
+            await pg.click("#use-scp", timeout=10000)
             await pg.wait_for_selector("#sftp-list >> text=fileserver6.log", timeout=10000)
+            S(r, "the folder command is visible in the terminal", "ls -la" in W.lines(T["delta"].id, 200))
             lst = await W.js(f"api('/api/sftp/{T['delta'].id}/list?path=/home/opsuser/logs')")
-            S(r, "Auto mode falls back to SCP and lists the folder", lst.get("via") == "scp" and any(e["name"] == "fileserver6.log" for e in lst["entries"]))
+            S(r, "Auto mode uses SCP once the user chose it", lst.get("via") == "scp" and any(e["name"] == "fileserver6.log" for e in lst["entries"]))
             d = await W.js(f"fetch('/api/sftp/{T['delta'].id}/download?path=/home/opsuser/logs/fileserver6.log').then(async r=>[r.headers.get('X-DVSynq-Via'), await r.text()])")
             S(r, "download works on the no-SFTP host (via SCP)", d[0] == "scp" and d[1] == Path("/home/opsuser/logs/fileserver6.log").read_text())
-        await W.step("DVSynq Transfer: host without SFTP subsystem -> automatic SCP fallback", m_transfer_fallback)
+        await W.step("DVSynq Transfer: host without SFTP subsystem -> SCP after the user chooses it", m_transfer_fallback)
 
         # =========================================================== Kube
         async def m_kube(r):
@@ -408,7 +410,16 @@ async def run(out: Path):
         async def m_pulse(r):
             T["bravo"] = await open_tab("BRAVO9")
             await W.js("showPanel('pulse')")
+            await pg.wait_for_timeout(1500)
+            S(r, "opening Pulse runs nothing", await pg.locator(".pcard").count() == 0 and not await W.js("PS.last"))
+            asked = []
+            async def yes(d):
+                asked.append(d.message)
+                await d.accept()
+            pg.once("dialog", yes)
+            await pg.click("#pulse-refresh")
             await pg.wait_for_selector(".pcard", timeout=30000)
+            S(r, "Probe now shows the hosts and the exact command first", asked and "ALPHA9" in asked[0] and "/proc/loadavg" in asked[0], asked)
             await pg.wait_for_timeout(500)
             d = await W.js("PS.last")
             tr = host_truth()
@@ -419,7 +430,7 @@ async def run(out: Path):
             S(r, "memory used % within 5 points of /proc/meminfo", abs((h.get("mem_pct") or 0) - tr["mem_pct"]) <= 5, f"{h.get('mem_pct')} vs {tr['mem_pct']}")
             S(r, "root disk % matches df", h.get("disks", {}).get("/") in (tr["disk_root"], tr["disk_root"] - 1, tr["disk_root"] + 1), f"{h.get('disks')} vs {tr['disk_root']}")
             S(r, "hostname and uptime reported", h.get("hostname") == tr["hostname"] and (h.get("uptime_s") or 0) > 0, h.get("hostname"))
-            S(r, "Pulse probes on the exec channel - nothing typed into the terminal", "loadavg" not in W.lines(T["alpha"].id, 400))
+            S(r, "the probe is visible in the terminal, not hidden", "loadavg" in W.lines(T["alpha"].id, 400))
             S(r, "overall state pill shown", (await pg.inner_text("#pulse-overall")).strip() in ("all healthy", "attention", "problem"))
         await W.step("DVSynq Pulse: host health checked against /proc and df on the host", m_pulse)
 
@@ -594,7 +605,7 @@ async def run(out: Path):
               and ld.strip() == Path("/home/delta/prod/app.conf").read_text().strip(), ld[:200])
             S(r, "differences against the first tab are highlighted", await W.js("document.querySelectorAll('#mr-grid .dl').length") >= 3)
             S(r, "'outputs differ' summary", "differ" in await pg.inner_text("#mr-pill"))
-            S(r, "nothing was typed into the terminals (exec channel)", "prod/app.conf" not in W.lines(T["sitebs"].id))
+            S(r, "the command is visible in each terminal, not hidden", all("prod/app.conf" in W.lines(T[k].id, 200) for k in ("siteas", "sitebs", "alpha")))
             await pg.check("#mr-diff"); await pg.wait_for_timeout(200)
             S(r, "'differences only' hides identical lines", await W.js("[...document.querySelectorAll('#mr-grid .mr-card')][1].querySelectorAll('.mr-out div:not(.dl)').length") == 0)
             await pg.uncheck("#mr-diff")
@@ -836,6 +847,7 @@ async def run(out: Path):
         async def x_scp(r):
             await W.js(f"S.sftp.tab = '{T['delta'].id}'; S.sftp.path = '/home/opsuser'; renderSftp()")
             await pg.wait_for_selector("#sftp-list >> text=logs", timeout=8000)
+            S(r, "the folder command is visible in the terminal", "ls -la" in W.lines(T["delta"].id, 200))
             S(r, "no-SFTP host browses over SCP", "SCP" in await pg.inner_text("#rm-status"))
             (LOC / "scpdl").mkdir(exist_ok=True)
             await W.js(f"renderLocal({json.dumps(str(LOC / 'scpdl'))})"); await pg.wait_for_timeout(400)

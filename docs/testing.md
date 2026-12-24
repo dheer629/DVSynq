@@ -1,13 +1,13 @@
 # Testing
 
-## Results for 1.1.39
+## Results for 1.1.40
 
 Run on 24 December 2026 on Linux, with real OpenSSH servers and the app in a real browser.
 
 | Suite | Result |
 |---|---|
-| Unit and integration tests | 320 passed, 4 skipped |
-| App scenarios in ten suites | 219 passed, 1 skipped, 0 failed (903 checks) |
+| Unit and integration tests | 388 passed, 4 skipped |
+| App scenarios in ten suites | 223 passed, 1 skipped, 0 failed |
 
 The skipped tests need Windows or IPv6. GitHub Actions runs them for each release, together with the Windows build, the native window and a real Kubernetes cluster.
 
@@ -20,8 +20,8 @@ The skipped tests need Windows or IPv6. GitHub Actions runs them for each releas
 | `tests/` | Logic, imports, keys, risk rules, sign-in, storage |
 | `dvsynq_sweep` | Every panel and the `dvsynq` command |
 | `ui_sweep` | Sessions, tabs, search, text tools, themes, settings |
-| `chat_sweep` | Queue, Send now, approval cards, versions, reload |
-| `capture_sweep` | Screenshots, hiding and blacking out, export of chats |
+| `chat_sweep` | Queue, Send now, approval cards, colours, opening sessions, versions, reload |
+| `capture_sweep` | Screenshots, hiding and blacking out, export of chats and terminal output |
 | `ai_helpers_sweep` | All 16 provider protocols, approval modes, attachments |
 | `features_130_sweep` | Formatting, Page view, MultiExec, Safe diagnosis |
 | `tunnel_import_sweep`, `tunnel_matrix_sweep` | Imports and every kind of tunnel, with real traffic |

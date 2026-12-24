@@ -526,47 +526,6 @@ class SSHTransport(Transport):
         except Exception:
             pass
 
-    def exec(self, command: str, timeout: float = 60, max_bytes: int = 4_000_000,
-             stdin: bytes | None = None) -> tuple[int | None, bytes, bytes, bool]:
-        """Run a command on a separate channel. Returns (exit, stdout, stderr, timed_out)."""
-        tr = self.client.get_transport()
-        if not tr or not tr.is_active():
-            raise TransportError("SSH transport is not active")
-        ch = tr.open_session(timeout=15)
-        ch.settimeout(0.5)
-        ch.exec_command(command)
-        if stdin:
-            ch.sendall(stdin)
-            ch.shutdown_write()
-        out, err = bytearray(), bytearray()
-        t0 = time.time()
-        timed_out = False
-        while True:
-            got = False
-            try:
-                if ch.recv_ready():
-                    b = ch.recv(65536)
-                    if len(out) < max_bytes:
-                        out += b
-                    got = True
-                if ch.recv_stderr_ready():
-                    b = ch.recv_stderr(65536)
-                    if len(err) < max_bytes:
-                        err += b
-                    got = True
-            except socket.timeout:
-                pass
-            if ch.exit_status_ready() and not ch.recv_ready() and not ch.recv_stderr_ready():
-                break
-            if time.time() - t0 > timeout:
-                timed_out = True
-                break
-            if not got:
-                time.sleep(0.02)
-        code = ch.recv_exit_status() if not timed_out else None
-        ch.close()
-        return code, bytes(out), bytes(err), timed_out
-
     def sftp(self):
         with self._sftp_lock:
             if self._sftp is None or self._sftp.sock.closed:
@@ -915,10 +874,6 @@ class LocalTransport(Transport):
                 self.proc.setwinsize(rows, cols)
         except Exception:
             pass
-
-    def exec(self, command: str, timeout: float = 60, max_bytes: int = 4_000_000,
-             stdin: bytes | None = None) -> tuple[int | None, bytes, bytes, bool]:
-        return run_local(command, timeout, max_bytes, stdin)
 
     def close(self) -> None:
         super().close()

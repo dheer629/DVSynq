@@ -19,7 +19,7 @@ If a transfer fails, check permissions and free space, and look for a partial fi
 
 ## SFTP or SCP
 
-**Auto** uses SFTP and falls back to SCP when the server has no SFTP. You can also choose one yourself. Both support folders, renaming, deleting and editing.
+**Auto** uses SFTP. If the server has none, DVSynq offers **Use SCP for this tab**. In SCP mode the folder commands, such as `ls` and `mkdir`, are typed into the tab's terminal, where you see them. Both support folders, renaming, deleting and editing.
 
 ## Edit a remote file
 

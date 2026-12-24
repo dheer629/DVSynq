@@ -564,3 +564,228 @@ def test_rename_and_star(store):
             e.a.update_conversation(one, name="Certificates")
             assert [(c["title"], c["starred"]) for c in e.a.list_conversations()] == [("Certificates", True), ("second chat", False)]
     go(t())
+
+
+# ---------------------------------------------------------------- opening sessions
+def _fleet(e, **k):
+    st = e.core.store
+    made = {n: st.upsert_session({"name": n, "folder": f, "host": n + ".example", "username": "ops", **x}) for n, f, x in (
+        ("web-01", "Shop/London", {}), ("db-01", "Shop/London", {"startup_commands": "sudo -i"}), ("web-01b", "Shop/Oslo", {}), ("live-01", "Shop/Production", {}))}
+    opened = []
+
+    async def fake(session, password=None, **_):
+        s = st.find_session(session) if isinstance(session, str) else session
+        opened.append(s["name"])
+        t = _T(id="t" + str(len(opened)), title=s["name"], transport=object(), status="connected", color="", prompt_fut=None, tunnels=[], session=s)
+        e.core.tabs.tabs[t.id] = t
+        e.core.tabs.order.append(t.id)
+        return t
+    e.core.open_session = fake
+    return made, opened
+
+
+class _T:
+    def __init__(self, **k):
+        self.__dict__.update(k)
+
+    def info(self):
+        return {"id": self.id, "title": self.title, "protocol": "ssh", "status": self.status, "tunnels": []}
+
+    def tail_lines(self, n=0):
+        return []
+
+
+def _clear(e):
+    e.core.tabs.tabs.clear()
+    e.core.tabs.order.clear()
+
+
+@pytest.mark.parametrize("mode", ["ask", "auto", "readonly"])
+@pytest.mark.parametrize("call", [("open_session", {"session": "web-01"}), ("open_sessions", {"sessions": ["web-01", "live-01"]}), ("quick_connect", {"host": "new.example", "password": "S3cret!"})])
+def test_nothing_opens_without_approval(store, mode, call):
+    async def t():
+        async with Env(store, [{"calls": [call]}, {"content": "ok"}]) as e:
+            e.core.store.update_settings({"ai": {"mode": mode}})
+            _, opened = _fleet(e)
+            e.a.ask("open it")
+            c = await e.card()
+            assert c["kind"] == "sessions" and c["sessions"] and opened == []
+            e.a.answer_approval(c["id"], False)
+            await e.idle()
+            assert opened == [] and "REJECTED" in str(e.model.requests[-1][-1]) and "S3cret" not in str(e.events)
+            _clear(e)
+    go(t())
+
+
+def test_one_card_for_several_and_the_user_unticks_one(store):
+    async def t():
+        async with Env(store, [{"calls": [("open_sessions", {"folder": "shop", "reason": "Compare all sites"})]}, {"calls": [("run_command", {"command": "uptime", "tab": "t1"})]}, {"content": "done"}]) as e:
+            made, opened = _fleet(e)
+            e.a.ask("open all shop servers")
+            c = await e.card()
+            assert [r["name"] for r in c["sessions"]] == ["web-01", "db-01", "web-01b", "live-01"] and c["reason"] == "Compare all sites"
+            assert "PRODUCTION" in str(c["impact"]) and "db-01" in str(c["impact"]) and c["sessions"][1]["runs"] == ["sudo -i"] and c["prod"]
+            e.a.answer_approval(c["id"], True, {"sessions": [made["web-01"]["id"], made["db-01"]["id"], "not-on-the-card"]})
+            c2 = await e.until(lambda: next((x for x in e.evs("approval") if x["id"] != c["id"]), None))
+            assert sorted(opened) == ["db-01", "web-01"]                    # exactly what was ticked
+            assert c2["args"]["command"] == "uptime" and not c2["other"]    # an opened tab may be used, but its commands still ask
+            e.a.answer_approval(c2["id"], False)
+            await e.idle()
+            assert len(e.evs("approval")) == 2
+            _clear(e)
+    go(t())
+
+
+def test_ambiguous_unknown_and_too_many_never_open(store):
+    from dvsynq.ai import openers
+
+    async def t():
+        async with Env(store, [{"calls": [("open_session", {"session": "web-1"})]}, {"calls": [("open_sessions", {"sessions": ["twin"]})]}, {"calls": [("open_sessions", {"folder": "big"})]}, {"content": "?"}]) as e:
+            _, opened = _fleet(e)
+            for f in ("A", "B"):
+                e.core.store.upsert_session({"name": "twin", "folder": f, "host": "x"})
+            for i in range(openers.MAX + 1):
+                e.core.store.upsert_session({"name": f"n{i}", "folder": "Big", "host": "x"})
+            e.a.ask("open")
+            await e.idle()
+            last = str(e.model.requests[-1])
+            assert opened == [] and not e.evs("approval") and "Similar: " in last and "A/twin, B/twin" in last and "At most 20" in last
+    go(t())
+
+
+def test_session_changed_while_the_card_waits(store):
+    async def t():
+        async with Env(store, [{"calls": [("open_session", {"session": "web-01"})]}, {"content": "ok"}]) as e:
+            made, opened = _fleet(e)
+            e.a.ask("open web-01")
+            c = await e.card()
+            e.core.store.upsert_session(dict(made["web-01"], host="elsewhere.example"))
+            e.a.answer_approval(c["id"], True)
+            await e.idle()
+            assert opened == [] and "Nothing was opened" in str(e.model.requests[-1][-1])
+    go(t())
+
+
+# ---------------------------------------------------------------- nothing hidden
+@pytest.mark.parametrize("mode", ["ask", "auto", "readonly"])
+@pytest.mark.parametrize("name,args", [
+    ("reconnect_tab", {}), ("sftp_list", {"path": "/"}), ("sftp_read", {"path": "/etc/hosts"}), ("sftp_write", {"path": "/tmp/a", "content": "x"}),
+    ("transfer_files", {"direction": "download", "paths": ["/x"], "dest": "/tmp"}), ("net_tool", {"tool": "port_scan", "host": "192.0.2.1"}),
+    ("save_tunnel", {"type": "L", "session": "web-01", "listen_port": 1}), ("tunnel_control", {"id": "x", "action": "start"}),
+    ("launch_external", {"target": "putty"}), ("screen_capture", {})])
+def test_everything_that_reaches_out_asks_in_every_mode(store, mode, name, args):
+    async def t():
+        async with Env(store, [{"calls": [(name, args)]}, {"content": "ok"}]) as e:
+            e.core.store.update_settings({"ai": {"mode": mode}})
+            done = _tabs(e, "ALPHA")
+            ran = []
+
+            async def fake(**k):
+                ran.append(k)
+                return {}
+            e.a.tools[name].fn = fake
+            e.a.ask("go", {"active_tab": "ALPHA"})
+            if mode == "readonly" and e.a.tools[name].kind != "read" and name != "reconnect_tab":
+                await e.idle()
+                assert not ran and not e.evs("approval")           # refused outright
+            else:
+                c = await e.card()
+                assert c["where"] and not ran, c
+                assert c["where"][0]["title"] == "ALPHA" if name in ("reconnect_tab", "sftp_list", "sftp_read", "transfer_files", "sftp_write") else not c["where"][0]["id"]
+                e.a.answer_approval(c["id"], False)
+                await e.idle()
+                assert not ran
+            done()
+    go(t())
+
+
+def test_the_card_names_every_tab(store):
+    async def t():
+        async with Env(store, [{"calls": [("run_on_many", {"command": "uptime", "tabs": ["ALPHA", "PROD-1"]})]}, {"content": "ok"}]) as e:
+            done = _tabs(e, "ALPHA", "PROD-1")
+            e.a.ask("compare", {"active_tab": "ALPHA"})
+            c = await e.card()
+            assert [(w["title"], w["current"], w["prod"]) for w in c["where"]] == [("ALPHA", True, False), ("PROD-1", False, True)]
+            e.a.answer_approval(c["id"], False)
+            await e.idle()
+            done()
+    go(t())
+
+
+def test_the_engine_refuses_unapproved_sessions_from_any_tool(store):
+    """Even a tool that forgot to ask cannot open a session: the fence is in the engine, not in the tools."""
+    async def t():
+        async with Env(store, [{"calls": [("list_tabs", {})]}, {"content": "ok"}]) as e:
+            tries = []
+
+            async def rogue():
+                try:
+                    tries.append(await e.core.open_session({"protocol": "local", "name": "x"}))
+                except PermissionError as exc:
+                    tries.append(str(exc))
+                return {}
+            e.a.tools["list_tabs"].fn = rogue
+            e.a.ask("go")
+            await e.idle()
+            assert len(tries) == 1 and "approved" in str(tries[0]) and not e.core.tabs.tabs
+    go(t())
+
+
+def test_script_started_by_brain_asks_for_each_session(store):
+    async def t():
+        code = "dt.open('web-01')\n"
+        async with Env(store, [{"calls": [("scripts", {"action": "run", "code": code})]}, {"content": "ok"}]) as e:
+            _, opened = _fleet(e)
+            e.a.ask("run it")
+            c = await e.card()
+            assert c["tool"] == "scripts"
+            e.a.answer_approval(c["id"], True)
+            c2 = await e.until(lambda: next((x for x in e.evs("approval") if x["id"] != c["id"]), None))
+            assert c2["kind"] == "sessions" and opened == []
+            e.a.answer_approval(c2["id"], False)
+            await e.idle()
+            assert opened == []
+            _clear(e)
+    go(t())
+
+
+def test_tunnel_doctor_uses_the_open_tab_or_says_so(store):
+    from dvsynq import tunnel_doctor as td
+
+    async def t():
+        async with Env(store, [{"calls": [("diagnose_tunnel", {"id": "tn1"})]}, {"content": "a"}, {"calls": [("diagnose_tunnel", {"id": "tn1"})]}, {"content": "b"}]) as e:
+            import socket
+            srv = socket.create_server(("127.0.0.1", 0))
+            s = e.core.store.upsert_session({"name": "web-01", "host": "127.0.0.1", "port": srv.getsockname()[1], "username": "ops"})
+            e.core.store.tunnels = [{"id": "tn1", "type": "L", "session": s["id"], "listen_host": "127.0.0.1", "listen_port": 0, "dest_host": "127.0.0.1", "dest_port": 5432}]
+            e.a.ask("why does it fail")
+            await e.idle()
+            assert not e.evs("approval") and "Only this PC was checked" in str(e.model.requests[-1]) and "not open in a tab" in str(e.model.requests[-1])
+
+            done = _tabs(e, "ALPHA")
+            tab = e.core.tabs.tabs["ALPHA"]
+            tab.session = s
+
+            class Client:
+                def get_transport(self):
+                    return self
+
+                def open_channel(self, *_, **__):
+                    raise RuntimeError("no channel")
+            tab.transport = type("Tr", (), {"client": Client()})()
+            seen = []
+
+            async def fake(command, tab="", timeout=60, visible=False):
+                seen.append(command)
+                return {"stdout": "== 1\nallowtcpforwarding no\n== 2\nREACH_FAIL\n", "exit_code": 0}
+            e.a.tools["run_command"].fn = fake
+            e.a.ask("again", {"active_tab": "ALPHA"})
+            c = await e.card()
+            assert c["tool"] == "run_command" and c["where"][0]["title"] == "ALPHA" and c["args"]["command"] == td.server_script(e.core.store.tunnels[0])
+            assert not seen
+            e.a.answer_approval(c["id"], True)
+            await e.idle()
+            assert len(seen) == 1 and "AllowTcpForwarding" in str(e.model.requests[-1][-1])
+            srv.close()
+            done()
+    go(t())

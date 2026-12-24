@@ -38,7 +38,7 @@ Press **Ctrl+Shift+U** to test the proxy and every forward of the current tab th
 
 ## Repair a tunnel
 
-In the **Tunnels** panel, choose **Diagnose** to start the Tunnel Doctor. It finds the cause and proposes a fix with its impact. Nothing changes until you choose **Apply fix**.
+In the **Tunnels** panel, choose **Diagnose** to start the Tunnel Doctor. It finds the cause and proposes a fix with its impact. To check the server as well, open the tunnel's session first: the read-only command then runs in that tab, after you agree. Nothing changes until you choose **Apply fix**.
 
 | Message | What to do |
 |---|---|

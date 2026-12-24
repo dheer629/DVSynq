@@ -1,8 +1,8 @@
 """DVSynq Pulse - infrastructure monitoring for every open session.
 
-One read-only probe per host on the SSH exec channel (nothing is typed into your terminal):
+One read-only probe per host, typed into its terminal, only when the user presses Probe now:
 load vs CPU count, memory, root/var disk, uptime, failed systemd units. Plus link latency, tunnel state
-and thresholds -> ok / warn / crit. Used by the Pulse panel (auto refresh) and `dvsynq monitor`."""
+and thresholds -> ok / warn / crit. Used by the Pulse panel and `dvsynq monitor`."""
 from __future__ import annotations
 
 import re

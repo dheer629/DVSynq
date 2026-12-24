@@ -28,7 +28,9 @@ Your messages, and the terminal output, files and documents Brain reads for your
 
 ## How commands are controlled
 
+- **No hidden commands.** Every command DVSynq runs on a host is typed into a terminal where you see it. There is no background command channel. Two things use the open SSH connection without a command line: SFTP, and the data of an SCP copy, which is announced in the terminal.
 - Every shell command from Brain needs your approval, in every mode and in the console. The only exception is one you give yourself for read-only commands, in one terminal, until the task ends.
+- Brain opens a session only after you approve it. The engine refuses any other attempt.
 - DVSynq classifies commands with its own rules, not with the AI. Unknown commands count as changes.
 - Brain cannot change its own approval, masking or provider settings.
 - The rules reduce mistakes. They do not replace reading the command.

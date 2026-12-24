@@ -9,7 +9,7 @@ import time
 import zipfile
 
 PARTS = {"messages": "Questions and answers", "commands": "Commands", "summaries": "What each command does and why", "steps": "Step-by-step reading", "results": "Results"}
-FORMATS = ("html", "md", "txt", "json")
+FORMATS = ("html", "md", "txt", "log", "json")
 RISK = {"safe": "read-only", "normal": "change or unknown", "dangerous": "dangerous"}
 
 
@@ -183,7 +183,7 @@ def render(convs: list[dict], fmt: str) -> str:
         return to_html(convs)
     if fmt == "json":
         return json.dumps({"exported": time.strftime("%Y-%m-%dT%H:%M:%S"), "chats": convs}, indent=1, ensure_ascii=False)
-    return ("\n\n" + ("=" * 72 if fmt == "txt" else "---") + "\n\n").join(to_markdown(c, fmt == "txt") for c in convs)
+    return ("\n\n" + ("=" * 72 if fmt in ("txt", "log") else "---") + "\n\n").join(to_markdown(c, fmt in ("txt", "log")) for c in convs)
 
 
 def export(convs: list[dict], parts: list[str], fmt: str = "html", bundle: bool = False, uid: str = "") -> tuple[str, bytes]:
@@ -198,7 +198,7 @@ def export(convs: list[dict], parts: list[str], fmt: str = "html", bundle: bool 
         raise ValueError("There is no conversation to export.")
 
     def enc(s):
-        return (s.replace("\n", "\r\n").encode("utf-8-sig") if fmt == "txt" else s.encode("utf-8"))      # .txt opens well in Notepad
+        return (s.replace("\n", "\r\n").encode("utf-8-sig") if fmt in ("txt", "log") else s.encode("utf-8"))      # .txt opens well in Notepad
     if not bundle:
         return fmt, enc(render(cut, fmt))
     buf, names = io.BytesIO(), set()

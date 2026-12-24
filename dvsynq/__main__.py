@@ -282,6 +282,19 @@ def main(argv=None) -> int:
                 except Exception:
                     pass
             core.on_focus = _focus
+
+            def _pick(kind: str, name: str) -> str:
+                """Windows' own file dialog. Returns "" when the user cancels."""
+                D = getattr(webview, "FileDialog", None)
+                typ = {"save": D.SAVE, "open": D.OPEN, "folder": D.FOLDER}[kind] if D else {"save": webview.SAVE_DIALOG, "open": webview.OPEN_DIALOG, "folder": webview.FOLDER_DIALOG}[kind]
+                kw = {} if kind == "folder" else {"file_types": ("Log and text files (*.log;*.txt;*.md)", "All files (*.*)")}
+                if kind == "save":
+                    kw["save_filename"] = name or "dvsynq.log"
+                    if name.endswith((".html", ".json", ".zip")):
+                        kw["file_types"] = (f"{name.rsplit('.', 1)[1].upper()} (*.{name.rsplit('.', 1)[1]})", "All files (*.*)")
+                r = win.create_file_dialog(typ, **kw)
+                return (r if isinstance(r, str) else r[0]) if r else ""
+            core.on_pick = _pick
             _stage(f"opening WebView2 window (pywebview {getattr(webview, '__version__', '?')})")
             _window_watchdog(core, url, float(os.environ.get("DVSYNQ_WINDOW_WAIT") or 40))
             webview.start(private_mode=False, storage_path=os.path.join(core.store.root, "webview"))

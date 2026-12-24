@@ -2,7 +2,27 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
-## 1.1.39
+## 1.1.40 (2026-12-24)
+
+**Added**
+
+- **Export terminal output** of one, chosen or all tabs: a separate file for each, or all in one file. Everything DVSynq still has, the last lines, or only what is visible. From ⇩ above the terminal, the File menu or the tab menu.
+- Save any export to Downloads, to a file or folder you choose, or **add it to the end of a log file**.
+- **Copy** the whole chat, or the output of all terminals, to the clipboard.
+- `.log` as a file type for chats.
+- **Brain can open sessions**, one or several, after you approve them on a card that lists each one. Untick what you do not want.
+- **Colours for every suggested command:** green *SAFE*, amber *CHECK FIRST*, red *NOT SAFE*. On approval cards, in Brain's answers, in the command bar, snippets and the command history. DVSynq's own rules decide, not the AI.
+- Approval cards list the exact tabs, marked *Current tab*, *Other tab* or *PRODUCTION*. The tab bar marks them while the card waits.
+
+**Changed**
+
+- **No hidden commands.** DVSynq has no background command channel any more. Kube, Collect, Pulse, Tunnel Doctor, scripts, ping and the folder commands of SCP all run in a terminal, where you see them.
+- Pulse no longer refreshes by itself. It runs when you choose **Probe now**, and shows the command first.
+- Tunnel Doctor no longer signs in to a server by itself. It uses an open tab, or checks only your PC and says so.
+- A host without SFTP no longer switches to SCP by itself. You choose it.
+- In every mode, Brain asks before it reads or copies files on a host, reconnects a tab, starts a tunnel, checks the network, opens another program or looks at your screen.
+
+## 1.1.39 (2026-12-24)
 
 **Added**
 
