@@ -1,0 +1,39 @@
+name: Keep only the latest release
+# Started by hand only (Actions > this workflow > Run workflow). Needs write access to the repository.
+# Keeps the newest release that was built from the current history of main and has an installer. Deletes all other releases and their tags.
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: Type DELETE to remove all older releases and tags. This cannot be undone.
+        required: true
+permissions:
+  contents: write
+jobs:
+  cleanup:
+    if: github.ref == 'refs/heads/main' && inputs.confirm == 'DELETE'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Choose the release to keep, delete the rest
+        run: |
+          set -euo pipefail
+          keep=""
+          for tag in $(gh release list --limit 200 --exclude-drafts --json tagName,publishedAt --jq 'sort_by(.publishedAt) | reverse | .[].tagName'); do
+            if git merge-base --is-ancestor "$tag" origin/main 2>/dev/null && gh release view "$tag" --json assets --jq '.assets[].name' | grep -q '^DVSynq-Setup-.*\.exe$'; then keep="$tag"; break; fi
+          done
+          echo "Keeping: ${keep:-none, the next build publishes a new release}" | tee -a "$GITHUB_STEP_SUMMARY"
+          for tag in $(gh release list --limit 200 --json tagName --jq '.[].tagName'); do
+            [ "$tag" = "$keep" ] && continue
+            gh release delete "$tag" --cleanup-tag --yes && echo "- deleted $tag" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+          for tag in $(git ls-remote --tags --refs origin | sed 's#.*refs/tags/##'); do
+            [ "$tag" = "$keep" ] && continue
+            git push origin --delete "refs/tags/$tag" && echo "- deleted tag $tag" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+          if [ -n "$keep" ]; then gh release edit "$keep" --latest; fi
