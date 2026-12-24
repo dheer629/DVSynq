@@ -40,7 +40,7 @@ jobs:
           $old = "$env:APPDATA\DheerTerm"
           New-Item -ItemType Directory -Force "$old\webview\EBWebView\Default", "$old\logs", "$old\kb" | Out-Null
           '{"theme":"windows-light"}' | Set-Content "$old\settings.json"
-          '{"folders":["PROD/ALPHA"],"sessions":[{"id":"a1","name":"ALPHA9","folder":"PROD/ALPHA","host":"10.20.30.40","port":22}]}' | Set-Content "$old\sessions.json"
+          '{"folders":["PROD/ALPHA"],"sessions":[{"id":"a1","name":"LONDON","folder":"PROD/ALPHA","host":"10.20.30.40","port":22}]}' | Set-Content "$old\sessions.json"
           'x' | Set-Content "$old\webview\EBWebView\Default\Preferences"
           'lock' | Set-Content "$old\webview\EBWebView\lockfile"
           ./tests/windows/gui_launch.ps1 -Exe dist\DVSynq\DVSynq.exe -Label 3-upgrade

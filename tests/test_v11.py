@@ -39,7 +39,7 @@ def _docx(text):
 def _xlsx():
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as z:
-        z.writestr("xl/sharedStrings.xml", "<sst><si><t>pod</t></si><si><t>restarts</t></si><si><t>fileserver6-abc</t></si></sst>")
+        z.writestr("xl/sharedStrings.xml", "<sst><si><t>pod</t></si><si><t>restarts</t></si><si><t>shop-files-abc</t></si></sst>")
         z.writestr("xl/worksheets/sheet1.xml", '<worksheet><sheetData><row><c t="s"><v>0</v></c><c t="s"><v>1</v></c></row>'
                                               '<row><c t="s"><v>2</v></c><c><v>17</v></c></row></sheetData></worksheet>')
     return buf.getvalue()
@@ -55,10 +55,10 @@ def test_attachment_extraction(tmp_path):
     assert "oom-killer" in st.text(gz["id"])
     img = st.add("shot.png", _png())
     assert img["kind"] == "image" and img["width"] == 64 and st.data_url(img["id"]).startswith("data:image/png;base64,")
-    d = st.add("runbook.docx", _docx("Restart fileserver6 carefully"))
-    assert "Restart fileserver6" in st.text(d["id"])
+    d = st.add("runbook.docx", _docx("Restart shop-files carefully"))
+    assert "Restart shop-files" in st.text(d["id"])
     x = st.add("pods.xlsx", _xlsx())
-    assert "fileserver6-abc\t17" in st.text(x["id"])
+    assert "shop-files-abc\t17" in st.text(x["id"])
     zbuf = io.BytesIO()
     with zipfile.ZipFile(zbuf, "w") as z:
         z.writestr("logs/a.log", "zip member ERROR line")

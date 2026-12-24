@@ -90,7 +90,7 @@ def echo_server():
 
 # ---------------------------------------------------------------- unit: policy / privacy / logs / mop / kb
 def test_policy():
-    assert classify("kubectl --context alpha9-11-k8s2-oidc -n alpha9-prod-app-1152 get pods | grep -v Running") == "safe"
+    assert classify("kubectl --context london-cluster2 -n london-shop-52 get pods | grep -v Running") == "safe"
     assert classify("journalctl -u kubelet --since '1 hour ago' | tail -50") == "safe"
     assert classify("kubectl -n x delete pod y") == "dangerous"
     assert classify("helm upgrade x y") == "dangerous"

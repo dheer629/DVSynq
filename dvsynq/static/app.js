@@ -283,7 +283,7 @@ function fitTab(t) {
 function removeTab(id) {
   const t = S.tabs.get(id); if (!t) return;
   if (S.active === id && !$("#modal-root .overlay")) SearchUI.close(false);
-  t.term.dispose(); t.wrap.remove(); S.tabs.delete(id); S.order = S.order.filter(x => x !== id); clearTimeout(S._liveT); S._liveT = setTimeout(renderSessions, 150);
+  t.term.dispose(); t.wrap.remove(); S.tabs.delete(id); delete S.bookmarks[id]; S.order = S.order.filter(x => x !== id); clearTimeout(S._liveT); S._liveT = setTimeout(renderSessions, 150);
   if (S.active === id) {
     const next = S.tabs.has(S.prevActive) ? S.prevActive : S.order.at(-1);
     S.prevActive = null;
@@ -441,9 +441,10 @@ const closeTab = guard(async id => {
   const t = S.tabs.get(id);
   const cc = (t.info.view || {}).confirm_close;
   if ((cc ? cc === "on" : S.settings.confirm_close_tab) && t.info.status === "connected" && !confirm(`Close "${t.info.title}"?`)) return;
-  await post(`/api/tabs/${id}/action`, { action: "close" });
+  await post(`/api/tabs/${id}/action`, { action: "close" }).catch(e => { if (!/tab not found/.test(e.message)) throw e; removeTab(id); });
 });
 const tabAction = guard(async (id, action, extra = {}) => post(`/api/tabs/${id}/action`, { action, ...extra }));
+function saveAsSession(t) { const name = prompt("Name of the new session", t.info.title); if (name && name.trim()) tabAction(t.id, "save_as_session", { name }); }
 function renameTab(t) { const n = prompt("Tab title", t.info.title); if (n) tabAction(t.id, "rename", { title: n }); }
 function renderStatus() {
   if (S.cards) composerState();
@@ -471,6 +472,20 @@ function parseQuick(str, proto) {
   let m = str.match(/^(ssh|telnet|raw|serial|local):\/\/(.*)$/i);
   if (m) { proto = m[1].toLowerCase(); str = m[2]; }
   const s = { protocol: proto };
+  if (/^ssh\s/i.test(str)) {                                // a pasted "ssh -p 2222 user@host" command line
+    let port = "", key = "", user = "", jump = "", host = "";
+    const w = str.split(/\s+/).slice(1);
+    for (let i = 0; i < w.length; i++) {
+      const f = w[i].match(/^-([pilJ])(.*)$/);
+      if (f) { const v = f[2] || w[++i] || ""; if (f[1] === "p") port = v; else if (f[1] === "i") key = v; else if (f[1] === "l") user = v; else jump = v; }
+      else if (w[i].startsWith("-")) throw new Error(`Quick connect does not know the option ${w[i]}. Use New session for more settings.`);
+      else if (!host) host = w[i];
+      else throw new Error("Quick connect opens a terminal. It does not run a command after the host name.");
+    }
+    if (jump) throw new Error("Use New session > Proxy > SSH jump host for -J.");
+    str = (user && !host.includes("@") ? user + "@" : "") + host + (port && !/:\d+$/.test(host) ? ":" + port : "");
+    s.protocol = proto = "ssh"; if (key) { s.auth = "key"; s.key_file = key; }
+  }
   if (proto === "local") { s.name = "Local shell"; s.shell = str; return s; }
   if (proto === "serial") { const [p, b] = str.split("@"); s.serial_port = p || "COM1"; s.baud = +b || 115200; s.name = `${s.serial_port}@${s.baud}`; return s; }
   m = str.match(/^(?:([^@\s]+)@)?(\[[^\]]+\]|[^:\s]+)(?::(\d+))?$/);
@@ -707,7 +722,7 @@ function editSession(s, opt = {}) {
     <label>Exclude hosts/IPs</label><input id="f-pxx" value="${esc(px.exclude || "")}">
     <label></label><label class="chk"><input type="checkbox" id="f-pxl" ${px.localhost ? "checked" : ""}> consider proxying local host connections</label>
     <label>Username</label><input id="f-pxu" value="${esc(px.username || "")}">
-    <label>Password</label><input id="f-pxw" type="password" value="${esc(px.password || "")}">
+    <label>Password</label><input id="f-pxw" type="password" value="${esc(px.password || "")}" placeholder="${px.has_password ? "(saved – leave empty to keep)" : ""}">
     <label>Telnet / local command</label><input id="f-pxc" value="${esc(px.command || "")}" placeholder="plink -load jump -nc %host:%port">
     <label></label><div class="row"><button type="button" id="f-pxtest">Test proxy now</button><span class="small" id="f-pxres"></span></div>
     <h4>Interdependent sessions</h4>
@@ -943,7 +958,7 @@ function tabMenu(e, t) {
     ["Stop logging", () => tabAction(t.id, "log_stop")],
     ["📷 Screenshot", () => shoot("tab", t)],
     ["Export output…", () => exportTerminals("this", t.id)],
-    ["Save as session…", () => tabAction(t.id, "save_as_session", { name: prompt("Session name", i.title) })],
+    ["Save as session…", () => saveAsSession(t)],
     ["Open SFTP", () => { S.sftp.tab = t.id; S.sftp.path = "."; showPanel("sftp"); }],
     "-",
     ["Ask AI: analyze this screen", () => askAgent(`Analyze the last 300 lines of tab "${i.title}" (id ${t.id}): what is happening, any errors, and what should I do?`)],
@@ -994,7 +1009,7 @@ async function pasteInto(t) {
     const txt = await clipRead();
     if (epoch !== routeEpoch || S.active !== t.id || S.tabs.get(t.id)?.info.connection_id !== connection || S.mirror !== mirror)
       return toast("Destination changed. Paste cancelled.", "warn");
-    if (allowPaste(t, txt)) t.term.paste(txt);
+    if (allowPaste(t, txt)) { t.term.paste(txt); t.term.focus(); }        // from a menu too: the next key goes to the terminal
   } catch (e) { toast("Clipboard read blocked - use Ctrl+Shift+V", "warn"); }
 }
 function findBox(t) { SearchUI.open(false,t); }
@@ -1464,8 +1479,8 @@ function newCheatsheet() {
       $("#cs-items").value.split("\n").map(x => x.trim()).filter(Boolean).forEach(l => {
         if (l.startsWith("#")) { sections.push({ title: l.replace(/^#+\s*/, ""), items: [] }); return; }
         if (!sections.length) sections.push({ title: "Commands", items: [] });
-        const i = l.lastIndexOf("::");
-        sections[sections.length - 1].items.push(i < 0 ? { command: l } : { command: l.slice(0, i).trim(), description: l.slice(i + 2).trim() });
+        const i = l.lastIndexOf(" :: ");                  // with spaces: "::" alone is part of an IPv6 address
+        sections[sections.length - 1].items.push(i < 0 ? { command: l } : { command: l.slice(0, i).trim(), description: l.slice(i + 4).trim() });
       });
       const cheatsheet = { title: $("#cs-title").value, environment: $("#cs-env").value, audience: $("#cs-aud").value, intro: $("#cs-intro").value, sections,
         tips: $("#cs-tips").value.split("\n").map(x => x.trim()).filter(Boolean) };
@@ -1490,7 +1505,7 @@ function newMop() {
     ["Create", "primary", async () => {
       const lines = id => $(id).value.split("\n").map(x => x.trim()).filter(Boolean);
       const mop = { title: $("#m-title").value, environment: $("#m-env").value, purpose: $("#m-purpose").value, impact: $("#m-impact").value, prerequisites: lines("#m-pre"),
-        steps: lines("#m-steps").map(l => { const [t, c] = l.split("::"); return { title: t.trim(), commands: (c || "").split(";;").map(x => x.trim()).filter(Boolean) }; }),
+        steps: lines("#m-steps").map(l => { const i = l.indexOf("::"), t = i < 0 ? l : l.slice(0, i), c = i < 0 ? "" : l.slice(i + 2); return { title: t.trim(), commands: c.split(";;").map(x => x.trim()).filter(Boolean) }; }),
         verification: lines("#m-ver"), rollback: lines("#m-rb") };
       const r = await post("/api/mop", { mop, formats: $$(".m-fmt:checked").map(x => x.value), memory: $("#m-mem").checked });
       toast("Created " + r.files.join(", ") + (r.memory ? ". Saved to Memory: " + r.memory.path : ""), "ok");
@@ -1681,7 +1696,7 @@ $("#agent-queue").onclick = e => {
 };
 $("#agent-stop").onclick = () => wsSend({ t: "agent_stop" });
 $("#agent-reset").onclick = () => post("/api/agent/conversations", { action: "new" });
-$("#agent-mop").onclick = () => askAgent("Create a MOP of everything done in this conversation (use command_history): prerequisites, pre-checks, steps with literal commands, expected results, impact, verification and rollback. Formats txt, pdf, html.");
+$("#agent-mop").onclick = () => askAgent("Create a MOP of everything done in this conversation (use commands_run): prerequisites, pre-checks, steps with literal commands, expected results, impact, verification and rollback. Formats txt, pdf, html.");
 $("#agent-mode").onchange = guard(async e => { await post("/api/settings", { ai: { mode: e.target.value } }); });
 $$("#agent-quick button[data-q]").forEach(b => b.onclick = () => askAgent(b.dataset.q));
 $("#agent-explain").onclick = () => explainSelection();
@@ -1937,7 +1952,7 @@ function agentEvent(m) {
       if (!m.ok) $(".sd", d).open = true;
       break;
     }
-    case "approval": approvalCard(m); break;
+    case "approval": approvalCard(m); if (!panelVisible("agent")) showPanel("agent"); break;      // a question must not wait unseen
     case "error": addMsg("err", "⚠ " + esc(m.message)); if (S.nl2cmdPending) { S.nl2cmdPending = false; $("#cmd-input").placeholder = "Command bar"; } break;
     case "done": {
       if (!S.replaying) setBusy(false);
@@ -2099,7 +2114,7 @@ function networkDlg() {
   modal("📡 Network tools", `<div class="form"><label>Tool</label><select id="n-t"><option value="tcp_check">TCP port check</option><option value="port_scan">Port scan</option><option value="ping">Ping</option><option value="dns">DNS lookup</option><option value="who_uses_port">Which process uses local port</option><option value="find_free_port">Find free local port</option></select>
     <label>Host</label><input id="n-h" placeholder="10.0.0.1"><label>Port</label><input id="n-p" type="number" placeholder="22"><label>Ports (scan)</label><input id="n-ps" placeholder="22,80,443,6443,8000-8100"></div>
     <pre class="out" id="n-out">Ready.</pre>`, [["✦ Ask AI", "", async () => { askAgent(`Use net_tool ${$("#n-t").value} host=${$("#n-h").value} port=${$("#n-p").value} ports=${$("#n-ps").value} and interpret the result.`); return true; }],
-    ["Run", "primary", async () => { $("#n-out").textContent = "Running…"; const r = await post("/api/net", { tool: $("#n-t").value, host: $("#n-h").value, port: +$("#n-p").value, ports: $("#n-ps").value }); $("#n-out").textContent = typeof r.result === "string" ? r.result : JSON.stringify(r.result, null, 2); return false; }]]);
+    ["Run", "primary", async () => { $("#n-out").textContent = "Running…"; const r = await api("/api/net", { throws: false, body: { tool: $("#n-t").value, host: $("#n-h").value, port: +$("#n-p").value, ports: $("#n-ps").value } }).catch(e => ({ error: e.message })); $("#n-out").textContent = r.error ? "⚠ " + r.error : typeof r.result === "string" ? r.result : JSON.stringify(r.result, null, 2); return false; }]]);
 }
 function jwtDlg() {
   modal("🔒 JWT decoder (offline)", `<textarea id="j-t" rows="5" style="width:100%" placeholder="Paste token (eyJ...) or 'Bearer eyJ...'"></textarea><div id="j-out"></div>`,

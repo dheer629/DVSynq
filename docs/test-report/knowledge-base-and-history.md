@@ -1,0 +1,512 @@
+# Knowledge base and history
+
+[Test report](README.md) · 28 test cases
+
+## TC-200 Knowledge base panel
+
+**✅ Passed** · 1.8 s
+
+**Steps**
+
+1. Open the Memory panel
+
+**Checked results**
+
+- ✅ KB panel open with built-in guide indexed
+- ✅ upload takes multiple files of any type (PDF/Office/images/any Notepad++ text file); the server decides
+
+![TC-200: Knowledge base panel](images/tc-200.webp)
+
+## TC-201 Upload real runbooks in 6 formats + a scanned PDF
+
+**✅ Passed** · 6.3 s
+
+**Steps**
+
+1. Upload runbooks in six formats and a scanned PDF
+
+**Checked results**
+
+- ✅ ALPHA_k8s1_operations_runbook.pdf: indexed (6 passages), original kept
+- ✅ CHARLIE_GenericDB_failover_MOP.docx: indexed (1 passages), original kept
+- ✅ PROD_port_matrix.xlsx: indexed (1 passages), original kept
+- ✅ PROD_architecture_overview.pptx: indexed (2 passages), original kept
+- ✅ scanned_handover_notes.pdf: image-only PDF read by local OCR and indexed
+- ✅ delta_gr_site_notes.md: indexed (3 passages), original kept
+- ✅ node_housekeeping.log.txt: indexed (80 passages), original kept
+- ✅ document list shows types, passage counts and the OCR badge for the scanned PDF
+
+![TC-201: Upload real runbooks in 6 formats + a scanned PDF](images/tc-201.webp)
+
+## TC-202 Golden question set: retrieval quality (hit@1 / hit@3)
+
+**✅ Passed** · 7.4 s
+
+**Steps**
+
+1. Ask ten questions with known answers
+2. Count the right first and top-three results
+
+**Checked results**
+
+- ✅ 'how do I recover shop-files crashloopbackoff on alpha' -> ALPHA_k8s1_operations_runbook.pdf (rank 0, answer text in excerpt)
+- ✅ 'patroni shopdb failover candidate command' -> CHARLIE_GenericDB_failover_MOP.docx (rank 0, answer text in excerpt)
+- ✅ 'which port does shop-login keycloak admin use' -> PROD_port_matrix.xlsx (rank 0, answer text in excerpt)
+- ✅ 'WEB STORE to PROD data flow order sync ingest' -> PROD_architecture_overview.pptx (rank 0, answer text in excerpt)
+- ✅ 'certificate expiry renew ingress tls secret' -> ALPHA_k8s1_operations_runbook.pdf (rank 0, answer text in excerpt)
+- ✅ 'delta GR site stopped flows expected' -> delta_gr_site_notes.md (rank 0, answer text in excerpt)
+- ✅ 'disk pressure evicted pods housekeeping var log' -> node_housekeeping.log.txt (rank 1, answer text in excerpt)
+- ✅ 'rollback helm release shop' -> CHARLIE_GenericDB_failover_MOP.docx (rank 0, answer text in excerpt)
+- ✅ 'oidc login token expired kubelogin' -> ALPHA_k8s1_operations_runbook.pdf (rank 0, answer text in excerpt)
+- ✅ 'who owns tunnel jump host bravo bastion port' -> PROD_port_matrix.xlsx (rank 0, answer text in excerpt)
+- ✅ hit@3 = 10/10 (required 100%)
+- ✅ hit@1 = 9/10 (required >= 80%)
+- ✅ matched words highlighted in excerpts
+
+![TC-202: Golden question set: retrieval quality (hit@1 / hit@3)](images/tc-202.webp)
+
+## TC-203 Citations: open the document at the cited line + original file
+
+**✅ Passed** · 1.3 s
+
+**Steps**
+
+1. Click a citation
+2. Open the original file
+
+**Checked results**
+
+- ✅ citation opens the PDF text at the cited line (highlighted)
+- ✅ page marker visible for PDF citations
+- ✅ 'Open original .pdf' serves the uploaded PDF unchanged
+
+![TC-203: Citations: open the document at the cited line + original file](images/tc-203.webp)
+
+## TC-204 Live folder sync: drop, edit, delete
+
+**✅ Passed** · 6.1 s
+
+**Steps**
+
+1. Put a file in the knowledge folder
+2. Change it
+3. Delete it
+
+**Checked results**
+
+- ✅ file dropped into the KB folder is searchable without restart
+- ✅ edited file re-indexed automatically
+- ✅ Delete in the UI removes it from disk and the index
+
+![TC-204: Live folder sync: drop, edit, delete](images/tc-204.webp)
+
+## TC-205 Security: traversal, file-name sanitising, unsupported types
+
+**✅ Passed** · 0.1 s
+
+**Steps**
+
+1. Upload files with bad names and types
+2. Ask for a path outside the folder
+
+**Checked results**
+
+- ✅ path traversal / absolute paths / cache refused (404)
+- ✅ upload file name sanitised into the KB folder
+- ✅ unsupported type rejected with a clear message
+
+![TC-205: Security: traversal, file-name sanitising, unsupported types](images/tc-205.webp)
+
+## TC-206 Agent RAG answer with citation (OpenRouter / OpenAI protocol)
+
+**✅ Passed** · 1.5 s
+
+**Steps**
+
+1. Ask Brain a question that a runbook answers
+
+**Checked results**
+
+- ✅ Ask the agent: run finished
+- ✅ answer quotes the literal command from the DOCX MOP
+- ✅ answer cites the source passage [doc:line]
+- ✅ agent used kb_search then kb_read (line range)
+
+![TC-206: Agent RAG answer with citation (OpenRouter / OpenAI protocol)](images/tc-206.webp)
+
+## TC-207 Agent RAG from the compressed PDF (Anthropic protocol)
+
+**✅ Passed** · 1.5 s
+
+**Steps**
+
+1. Ask about a compressed PDF with another AI protocol
+
+**Checked results**
+
+- ✅ Anthropic protocol run finished
+- ✅ answer quotes the PDF command and cites the page
+
+![TC-207: Agent RAG from the compressed PDF (Anthropic protocol)](images/tc-207.webp)
+
+## TC-208 Agent RAG: question not covered by the KB
+
+**✅ Passed** · 1.5 s
+
+**Steps**
+
+1. Ask something that no document covers
+
+**Checked results**
+
+- ✅ no matching passage -> agent says it is not in the KB (no invented runbook)
+
+![TC-208: Agent RAG: question not covered by the KB](images/tc-208.webp)
+
+## TC-209 Learned fixes join the RAG index
+
+**✅ Passed** · 1.1 s
+
+**Steps**
+
+1. Save a fix
+2. Search for it
+
+**Checked results**
+
+- ✅ agent-learned fix is searchable and ranked first (learned boost)
+
+![TC-209: Learned fixes join the RAG index](images/tc-209.webp)
+
+## TC-210 User cheat sheets are filed in the RAG folder automatically
+
+**✅ Passed** · 4.4 s
+
+**Steps**
+
+1. Create a cheat sheet
+2. Search for it
+
+**Checked results**
+
+- ✅ New cheat sheet dialog: 'also save to the local RAG folder' is ticked by default
+- ✅ cheat sheet saved in Documents (md, html, pdf)
+- ✅ Markdown copy filed in the RAG folder kb\Cheatsheets
+- ✅ HTML cheat sheet shows sections and commands
+- ✅ Memory search finds the cheat sheet first
+- ✅ Brain's create_cheatsheet files it in the RAG folder and returns its Memory id
+- ✅ the Brain-made cheat sheet is searchable right away
+
+![TC-210: User cheat sheets are filed in the RAG folder automatically](images/tc-210.webp)
+
+## TC-211 Persistence across restart (extraction cache reused)
+
+**✅ Passed** · 0.02 s
+
+**Steps**
+
+1. Restart
+2. Search again
+
+**Checked results**
+
+- ✅ all uploaded documents still indexed after restart
+- ✅ restart re-index 20 ms using cached PDF/Office text
+- ✅ same answer after restart
+
+![TC-211: Persistence across restart (extraction cache reused)](images/tc-211.webp)
+
+## TC-212 Scale: 300 runbooks (3.4 MB, 5605 passages)
+
+**✅ Passed** · 0.61 s
+
+**Steps**
+
+1. Add 300 runbooks
+2. Measure the search time
+
+**Checked results**
+
+- ✅ full index built in 0.6 s
+- ✅ median search 6 ms
+- ✅ needle-in-haystack: 20/20 unique markers found at rank 1
+
+![TC-212: Scale: 300 runbooks (3.4 MB, 5605 passages)](images/tc-212.webp)
+
+## TC-213 Knowledge base search + article
+
+**✅ Passed** · 0.5 s
+
+**Steps**
+
+1. Type a word in the Memory panel
+2. Open an article
+
+**Checked results**
+
+- ✅ offline knowledge base finds the tunnel guide
+
+![TC-213: Knowledge base search + article](images/tc-213.webp)
+
+## TC-214 A new MOP is searchable in Memory (automatic RAG folder)
+
+**✅ Passed** · 0.1 s
+
+**Steps**
+
+1. Create a MOP
+2. Search for it in Memory
+
+**Checked results**
+
+- ✅ Memory finds the new MOP at once, no upload needed
+
+![TC-214: A new MOP is searchable in Memory (automatic RAG folder)](images/tc-214.webp)
+
+## TC-215 Upload 26 Notepad++ files at once (KB panel)
+
+**✅ Passed** · 3.7 s
+
+**Steps**
+
+1. Upload 26 text files at once
+
+**Checked results**
+
+- ✅ upload picker accepts any file (hosts, *.bak, *.log.1 have no/odd extensions)
+- ✅ all 22 Notepad++ files indexed (22/22)
+- ✅ summary toast instead of 26 toasts
+
+![TC-215: Upload 26 Notepad++ files at once (KB panel)](images/tc-215.webp)
+
+## TC-216 Every Notepad++ encoding: UTF-8, UTF-8-BOM, ANSI, UCS-2 LE/BE BOM, UTF-16 without BOM
+
+**✅ Passed** · 1.8 s
+
+**Steps**
+
+1. Upload files in every encoding of Notepad++
+2. Search their text
+
+**Checked results**
+
+- ✅ npp_utf8.txt: found by search and decoded correctly ('€1200')
+- ✅ npp_utf8_bom.txt: found by search and decoded correctly ('“approval”')
+- ✅ npp_ansi_cp1252.txt: found by search and decoded correctly ('€1200 — owner’s “approval”')
+- ✅ npp_ucs2_le_bom.txt: found by search and decoded correctly ('€1200')
+- ✅ npp_ucs2_be_bom.txt: found by search and decoded correctly ('€1200')
+- ✅ npp_utf16le_nobom.txt: found by search and decoded correctly ('€1200')
+- ✅ ANSI file shows € — ’ “ ” correctly in the viewer
+
+![TC-216: Every Notepad++ encoding: UTF-8, UTF-8-BOM, ANSI, UCS-2 LE/BE BOM, UTF-16 without BOM](images/tc-216.webp)
+
+## TC-217 Every EOL: Windows CR LF, Unix LF, Macintosh CR, mixed
+
+**✅ Passed** · 1.4 s
+
+**Steps**
+
+1. Upload files with Windows, Unix, old Mac and mixed line ends
+
+**Checked results**
+
+- ✅ eol_windows_crlf.txt: searchable, split into 4 lines
+- ✅ eol_unix_lf.txt: searchable, split into 4 lines
+- ✅ eol_old_mac_cr.txt: searchable, split into 4 lines
+- ✅ eol_mixed.txt: searchable, split into 4 lines
+- ✅ old-Mac CR-only file shows as separate numbered lines
+
+![TC-217: Every EOL: Windows CR LF, Unix LF, Macintosh CR, mixed](images/tc-217.webp)
+
+## TC-218 Odd / no extensions: .bak .cfg .conf .log.1 .out .nfo .text .config hosts
+
+**✅ Passed** · 1.9 s
+
+**Steps**
+
+1. Upload files with odd or no extensions
+
+**Checked results**
+
+- ✅ sshd_config.bak: indexed and found
+- ✅ hosts: indexed and found
+- ✅ server.cfg: indexed and found
+- ✅ nginx.conf: indexed and found
+- ✅ app.log.1: indexed and found
+- ✅ job.out: indexed and found
+- ✅ readme.nfo: indexed and found
+- ✅ notes.text: indexed and found
+- ✅ kube.config: indexed and found
+
+![TC-218: Odd / no extensions: .bak .cfg .conf .log.1 .out .nfo .text .config hosts](images/tc-218.webp)
+
+## TC-219 Content corner cases: Hindi/emoji, tabs, 5 MB single line
+
+**✅ Passed** · 0.7 s
+
+**Steps**
+
+1. Upload Hindi, emoji, tabs and a line of 5 MB
+
+**Checked results**
+
+- ✅ Hindi + emoji text searchable
+- ✅ tab-separated file indexed
+- ✅ 5 MB single-line minified JSON: needle found in 4 ms, cited as line 1
+
+![TC-219: Content corner cases: Hindi/emoji, tabs, 5 MB single line](images/tc-219.webp)
+
+## TC-220 Edge files: empty, whitespace, renamed binary, NUL bytes, duplicate upload
+
+**✅ Passed** · 2.5 s
+
+**Steps**
+
+1. Upload empty, renamed binary and duplicate files
+
+**Checked results**
+
+- ✅ empty file flagged 'empty file' (not a silent 0-passage doc)
+- ✅ whitespace-only file flagged
+- ✅ renamed binary (.exe as .txt) rejected, not indexed as garbage
+- ✅ upload API explains the rejection
+- ✅ log with NUL bytes indexed (NULs stripped)
+- ✅ uploading the same file again replaces it (no duplicate)
+
+![TC-220: Edge files: empty, whitespace, renamed binary, NUL bytes, duplicate upload](images/tc-220.webp)
+
+## TC-221 Drop a Notepad++ file (UTF-16, no extension) into the KB folder
+
+**✅ Passed** · 2.5 s
+
+**Steps**
+
+1. Copy a UTF-16 file without extension into the folder
+
+**Checked results**
+
+- ✅ UTF-16 file without extension dropped into the KB folder is picked up live
+
+![TC-221: Drop a Notepad++ file (UTF-16, no extension) into the KB folder](images/tc-221.webp)
+
+## TC-222 Upload images and scans: PNG, JPG photo, thin-font photo, GIF, BMP, WEBP, TIFF, tiny, huge, transparent, EXIF, blank, corrupt, scanned PDF
+
+**✅ Passed** · 41.4 s
+
+**Steps**
+
+1. Upload photos, screenshots and scans in many formats
+
+**Checked results**
+
+- ✅ 14 images / scanned docs uploaded and OCR'd in 40.6 s
+- ✅ terminal_screenshot.png: OCR text found by search (rank 1)
+- ✅ whiteboard_photo.jpg: OCR text found by search (rank 1)
+- ✅ whiteboard_thin_font.jpg: OCR text found by search (rank 1)
+- ✅ network_diagram.gif: OCR text found by search (rank 1)
+- ✅ legacy_capture.bmp: OCR text found by search (rank 1)
+- ✅ teams_paste.webp: OCR text found by search (rank 1)
+- ✅ scanned_mop_2pages.tiff: OCR text found by search (rank 1)
+- ✅ tiny_crop.png: OCR text found by search (rank 1)
+- ✅ huge_phone_photo.jpg: OCR text found by search (rank 1)
+- ✅ transparent_overlay.png: OCR text found by search (rank 1)
+- ✅ rotated_exif.jpg: OCR text found by search (rank 1)
+- ✅ blank_image.png: flagged with a clear reason
+- ✅ corrupt.png: flagged with a clear reason
+- ✅ scanned_handover.pdf: OCR text found by search (rank 1)
+
+![TC-222: Upload images and scans: PNG, JPG photo, thin-font photo, GIF, BMP, WEBP, TIFF, tiny, huge, transparent, EXIF, blank, corrupt, scanned PDF](images/tc-222.webp)
+
+## TC-223 Image search results, image viewer with OCR text, scanned PDF and TIFF pages
+
+**✅ Passed** · 1.3 s
+
+**Steps**
+
+1. Search text that is only in pictures
+2. Open the viewer
+
+**Checked results**
+
+- ✅ whiteboard photo found, marked OCR
+- ✅ viewer shows the image and its OCR text
+- ✅ scanned PDF (image only) OCR'd and cited with its page
+- ✅ multi-page TIFF: page 2 cited
+
+![TC-223: Image search results, image viewer with OCR text, scanned PDF and TIFF pages](images/tc-223.webp)
+
+## TC-224 Restart: OCR results cached (no re-OCR), everything still searchable
+
+**✅ Passed** · 0.42 s
+
+**Steps**
+
+1. Restart
+2. Search for text in pictures
+3. Check that no picture is read again
+
+**Checked results**
+
+- ✅ re-index after restart 0.42 s (13 images would take ~15 s to OCR again)
+- ✅ image + Notepad++ needles still found
+
+![TC-224: Restart: OCR results cached (no re-OCR), everything still searchable](images/tc-224.webp)
+
+## TC-225 AI: screenshot to a text-only model (OCR), RAG answer from a whiteboard photo
+
+**✅ Passed** · 6.0 s
+
+**Steps**
+
+1. Attach a screenshot for a model without vision
+2. Ask about a whiteboard photo
+
+**Checked results**
+
+- ✅ text-only model: screenshot answered from local OCR text
+- ✅ agent RAG answer quotes the whiteboard photo and cites it [OCR]
+
+![TC-225: AI: screenshot to a text-only model (OCR), RAG answer from a whiteboard photo](images/tc-225.webp)
+
+## TC-226 DVSynq Memory: command history in dvsynq.db (command bar, Flow, Kube, Transfer)
+
+**✅ Passed** · 1.9 s
+
+**Steps**
+
+1. Send commands from several places
+2. Open Memory > History
+
+**Checked results**
+
+- ✅ clicking the Flow tab opens Flow (never closes it)
+- ✅ command bar command recorded (source cmdbar, session LONDON, host)
+- ✅ Flow snippet recorded (source flow)
+- ✅ Kube commands recorded with exit codes (source kube)
+- ✅ Transfer operations recorded (source transfer)
+- ✅ search filters the history
+- ✅ click puts the command back in the command bar
+
+![TC-226: DVSynq Memory: command history in dvsynq.db (command bar, Flow, Kube, Transfer)](images/tc-226.webp)
+
+## TC-227 Memory panel: write an article, re-index, open, delete
+
+**✅ Passed** · 2.2 s
+
+**Steps**
+
+1. Write an article
+2. Upload an unreadable file
+3. Re-index
+4. Open the article
+5. Delete it
+
+**Checked results**
+
+- ✅ a written article is saved
+- ✅ an unreadable file is explained
+- ✅ Re-index reports the passages
+- ✅ the article is found
+- ✅ Delete removes the article from the search
+
+![TC-227: Memory panel: write an article, re-index, open, delete](images/tc-227.webp)

@@ -17,7 +17,7 @@ from typing import Any, Awaitable, Callable
 
 from .. import nettools, tunnel_doctor
 from ..terminal_mgr import BRAIN
-from ..config import IS_WINDOWS, PROVIDER_DEFAULT_URLS, custom_api
+from ..config import hide_proxy_password, IS_WINDOWS, PROVIDER_DEFAULT_URLS, custom_api
 
 from . import logtools
 from .llm import LLMClient, LLMError, model_gone, rank_models
@@ -1334,6 +1334,8 @@ class Agent:
         TAB = {"type": "string", "description": "tab id, title, session name or 1-based index; default = CURRENT TAB of this task"}
 
         def add(name, desc, props, req, kind, fn, risk=None):
+            if name in self.tools:
+                raise ValueError(f"two tools are called {name}: the second would hide the first")
             self.tools[name] = Tool(name, desc, props, req, kind, fn, risk)
 
         # ---------------- sessions / vault
@@ -1350,14 +1352,16 @@ class Agent:
 
         async def get_session(session: str):
             s = A.store.find_session(session)
-            return s or {"error": "not found"}
+            return hide_proxy_password(s) if s else {"error": "not found"}
         add("get_session", "Get full settings of a saved session.", {"session": S}, ["session"], "read", get_session)
 
         async def save_session(session: dict):
-            s = A.store.upsert_session(session)
+            old = A.store.find_session(session.get("id") or "")
+            # a change names only some fields: the rest, tunnels and saved password included, stays
+            s = A.store.upsert_session({**hide_proxy_password(old), **session} if old else session)
             A.broadcast_sessions()
-            return s
-        add("save_session", "Create or update a saved session. Pass the full object (id to update). Fields: name, folder (a/b), "
+            return hide_proxy_password(s)
+        add("save_session", "Create or update a saved session. To change one, pass its id and only the fields that change. Fields: name, folder (a/b), "
             "protocol ssh|telnet|raw|serial|local|rdp|vnc, host, port, username, auth auto|password|key|agent, key_file, identity, "
             "jump_session, startup_commands, logon_actions [{expect,send}], tunnels [{type L|R|D,listen_host,listen_port,dest_host,dest_port}], "
             "x11, agent_forward, auto_reconnect, log_session, color, serial_port, baud.",
@@ -1673,9 +1677,13 @@ class Agent:
                   f" --since={_q(since)} --tail={int(tail)} --timestamps" + (" --previous" if previous else "")
             if grep:
                 cmd += f" | grep -Ei -- {_q(grep)}"
-            if digest:
-                return await log_digest(command=cmd, tab=tab)
-            return await self._exec(tab, cmd, 120)
+            async def read(c):
+                return await (log_digest(command=c, tab=tab) if digest else self._exec(tab, c, 120))
+            r = await read(cmd)
+            if previous and "unable to retrieve container logs" in json.dumps(r):      # the runtime threw the old log away
+                r = await read(cmd.replace(" --previous", ""))
+                r["note"] = "The log of the previous container is gone. This is the current container, which holds the last crash."
+            return r
         add("k8s_logs", "Kubernetes pod logs by pod or label selector (all containers, timestamps, --previous for crash loops), "
             "optional grep and digest. Literal context/namespace names.",
             {"namespace": S, "pod": S, "selector": S, "container": S, "context": S, "since": S, "tail": I, "previous": B,
@@ -1803,10 +1811,14 @@ class Agent:
             t, sf = self._sftp(tab)
             dl = A.store.root / "downloads"
             if direction == "download":
-                dest = Path(local) if local else dl / posixpath.basename(remote)
+                dest = Path(os.path.expandvars(os.path.expanduser(local))) if local else dl
+                if dest.is_dir():
+                    dest = dest / posixpath.basename(remote)
                 await self._io(sf.get, remote, str(dest))
                 return {"downloaded": str(dest), "bytes": dest.stat().st_size}
-            src = Path(local)
+            src = Path(os.path.expandvars(os.path.expanduser(local)))
+            if remote.endswith("/"):
+                remote += src.name
             await self._io(sf.put, str(src), remote)
             return {"uploaded": remote, "bytes": src.stat().st_size}
         add("sftp_transfer", "Download (remote->this PC downloads folder or local path) or upload (local->remote) a file.",
@@ -2093,10 +2105,10 @@ class Agent:
             {"cheatsheet": {"type": "object"}, "formats": {"type": "array", "items": S}}, ["cheatsheet"], "write", create_cheatsheet,
             risk=lambda a: "safe")
 
-        async def command_history(limit: int = 200):
+        async def commands_run(limit: int = 200):
             return self.run_log[-limit:]
-        add("command_history", "Commands executed by the agent in this conversation (host, exit code) - use to build a MOP of what was done.",
-            {"limit": I}, [], "read", command_history)
+        add("commands_run", "Commands executed by the agent in this conversation (host, exit code) - use to build a MOP of what was done.",
+            {"limit": I}, [], "read", commands_run)
 
         async def html_report(title: str, sections: list):
             p = A.write_html_report(title, sections)
@@ -2162,7 +2174,9 @@ class Agent:
 
         async def save_attachment(id: str, path: str = ""):
             src = A.attachments.path(id)
-            dest = Path(os.path.expandvars(os.path.expanduser(path))) if path else A.store.root / "downloads" / A.attachments.get(id)["name"]
+            dest = Path(os.path.expandvars(os.path.expanduser(path))) if path else A.store.root / "downloads"
+            if dest.is_dir() or path.endswith(("/", "\\")):
+                dest = dest / A.attachments.get(id)["name"]
             dest.parent.mkdir(parents=True, exist_ok=True)
             dest.write_bytes(src.read_bytes())
             return {"saved": str(dest)}

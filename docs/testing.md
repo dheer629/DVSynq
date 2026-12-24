@@ -1,23 +1,14 @@
 # Testing
 
-## Results for 1.1.40
-
-Run on 24 December 2026 on Linux, with real OpenSSH servers and the app in a real browser.
-
-| Suite | Result |
-|---|---|
-| Unit and integration tests | 388 passed, 4 skipped |
-| App scenarios in ten suites | 223 passed, 1 skipped, 0 failed |
-
-The skipped tests need Windows or IPv6. GitHub Actions runs them for each release, together with the Windows build, the native window and a real Kubernetes cluster.
-
-**Not covered:** answers from live AI models. A scripted model answered here, so the quality of real answers was not tested.
+The [test report](test-report/README.md) shows every feature, every test case with its steps, the checked results and pictures. It also says what is not covered.
 
 ## The suites
 
 | Suite | Covers |
 |---|---|
 | `tests/` | Logic, imports, keys, risk rules, sign-in, storage |
+| `complete_sweep` | Every menu entry, shortcut, setting, session page, text tool, button and connection type |
+| `brain_tools_sweep` | Every tool of the AI assistant, with its real effect |
 | `dvsynq_sweep` | Every panel and the `dvsynq` command |
 | `ui_sweep` | Sessions, tabs, search, text tools, themes, settings |
 | `chat_sweep` | Queue, Send now, approval cards, colours, opening sessions, versions, reload |
@@ -26,7 +17,9 @@ The skipped tests need Windows or IPv6. GitHub Actions runs them for each releas
 | `features_130_sweep` | Formatting, Page view, MultiExec, Safe diagnosis |
 | `tunnel_import_sweep`, `tunnel_matrix_sweep` | Imports and every kind of tunnel, with real traffic |
 | `rag_sweep`, `npp_ocr_sweep` | Document search, encodings, text recognition |
-| `run_e2e` | Questions to a live AI model. Needs an API key. |
+| `run_e2e` | Questions to a live AI model. Needs an API key |
+
+`complete_sweep` and `brain_tools_sweep` read the list of menu entries and tools from the running app, and fail when one of them has no test.
 
 ## Run the tests
 
@@ -37,12 +30,12 @@ python -m pip install -r requirements-dev.txt
 python -m pytest -q tests
 ```
 
-The scenario suites need a Linux machine you can discard. They create accounts and start SSH servers.
+The scenario suites need a Linux machine you can discard. They create accounts and start SSH servers. [The test report](test-report/README.md#run-it-yourself) lists the packages.
 
 ```bash
-sudo bash tests/e2e/setup_sshd.sh
-python tests/e2e/chat_sweep.py --out out/chat
-python tests/e2e/make_ui_report.py out/chat
+bash tests/e2e/run_all.sh /tmp/results                  # everything, about 25 minutes
+bash tests/e2e/run_all.sh /tmp/results chat_sweep       # one suite
+python tools/make_test_report.py /tmp/results           # writes docs/test-report
 ```
 
-Each suite writes a screenshot of every step and a report. GitHub Actions runs all of them for every push and attaches the report to the release.
+A new scenario needs a line in `tests/test_cases.txt`. GitHub Actions runs all suites for every push, with a real Kubernetes cluster, and attaches the results to the release.

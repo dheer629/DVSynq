@@ -111,10 +111,17 @@ def _mask_quotes(c: str, keep_double: bool = False) -> str | None:
     return "".join(out)
 
 
+# The user's own patterns (Settings > AI agent > Advanced). Set by the App; used wherever a command is judged: cards, colours,
+# Collect, snippets, typed keys and edited commands.
+own_patterns = lambda: ([], [])  # noqa: E731
+
+
 def classify(cmd: str, extra_danger: list[str] | None = None, extra_safe: list[str] | None = None) -> str:
     c = (cmd or "").strip()
     if not c:
         return "safe"
+    if extra_danger is None and extra_safe is None:
+        extra_danger, extra_safe = own_patterns()
     for rx in DANGER_RX:
         if rx.search(c):
             return "dangerous"

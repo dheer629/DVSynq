@@ -1,0 +1,327 @@
+# The complete test catalogue. One line per test case:   area | suite | start of the scenario title | steps, separated by ;
+# The expected results and pictures come from the run itself. tools/make_test_report.py fails when a scenario of a suite is
+# missing here or a line here has no scenario, so this list and the tests cannot drift apart.
+
+[Start, look and window]
+ui|Start DVSynq|Start DVSynq with an empty data folder;Look at the title and the status bar
+dvsynq|Brand: home screen|Start with no sessions;Read the start page and its three buttons
+dvsynq|Brand: subtle toolbar|Look at the toolbar and the status bar;Search the window for the developer's name
+dvsynq|Brand: About dialog|Choose Help > About;Read the module table and open the link
+dvsynq|Brand: ecosystem rows|In About, click every module row;Check that its panel opens with its name
+dvsynq|Brand: theme|Look at the default colours of the window and the terminal
+dvsynq|Migration: DheerTerm data|Put a data folder of the old product in place;Start DVSynq for the first time
+dvsynq|Configuration dvsynq.yaml|Change settings;Open dvsynq.yaml and the database file on disk
+dvsynq|Minimal look|Start in the minimal look;Choose View > Quick-access toolbar;Press Ctrl+F1
+ui|Theme menu: Windows light|Choose View > Theme > Windows light
+ui|Settings: theme swatches|Open Settings > General;Click several app and terminal colour swatches;Save
+ui|Theme gallery: dvsynq|Choose the theme;Look at window, panels, dialogs and terminal
+ui|Theme gallery: windows-light|Choose the theme;Look at window, panels and terminal
+ui|Theme gallery: system|Choose the theme;Look at window, panels and terminal
+ui|Theme gallery: windows-dark|Choose the theme;Look at window, panels and terminal
+ui|Theme gallery: light|Choose the theme;Look at window, panels and terminal
+ui|Theme gallery: midnight|Choose the theme;Look at window, panels and terminal
+ui|Theme gallery: solarized-light|Choose the theme;Look at window, panels and terminal
+ui|Theme gallery: solarized-dark|Choose the theme;Look at window, panels and terminal
+ui|Theme gallery: dracula|Choose the theme;Look at window, panels and terminal
+ui|Theme gallery: nord|Choose the theme;Look at window, panels and terminal
+ui|Theme gallery: high-contrast|Choose the theme;Look at window, panels and terminal
+ui|Theme gallery: matrix|Choose the theme;Look at window, panels and terminal
+ui|System theme follows|Choose System;Switch the operating system between light and dark
+ui|Windows High Contrast|Switch on High Contrast in the operating system
+ui|Workspace: resize docks|Drag the splitters of the left, right and bottom docks
+ui|Workspace: drag panels|Drag a panel's tab to the bottom dock;Drag it onto another group
+ui|Workspace: split a dock|Drag a panel to the edge of a dock;Resize both parts
+ui|Workspace: float a panel|Drag a panel out;Move and resize its window
+ui|Workspace: layout persists|Arrange panels;Restart;Open the View menu
+ui|Workspace: focus mode|Press Ctrl+Shift+Z twice;Press Ctrl+Shift+0
+ui|Hot-button toolbar|Show the hot-button toolbar;Use its buttons
+complete|Menu File|Open the File menu;Choose each of its entries, one after the other
+complete|Menu Edit|Open a terminal with output;Choose each entry of the Edit menu
+complete|Menu Session|Open a session with a tunnel;Choose each entry of the Session menu
+complete|Menu View|Choose each entry of the View menu, twice for the ones that switch on and off
+complete|Menu Tools|Choose each entry of the Tools menu
+complete|Menu AI|Put an error in the terminal;Choose each entry of the AI menu
+complete|Menu Window|Open two tabs;Choose each entry of the Window menu
+complete|Menu Help|Choose each entry of the Help menu
+complete|Menus with the keyboard|Press Alt+F, the arrow keys and Enter;Press Alt with E, V, S, T, A, W, H;Press Escape
+complete|Check: no menu entry|Read all menu entries from the running app;Compare them with the entries used above
+ui|Command palette (Ctrl|Press Ctrl+Shift+P;Type part of a name;Press Enter
+complete|Command palette: every entry|Run every entry of the command palette;Type a theme name;Open a session;Type ? and a question
+features_130|Searchable keyboard guide|Press Ctrl+/;Type in the filter
+complete|Keyboard shortcuts|Open two tabs;Press every shortcut of the shortcut list and check its effect
+complete|Panel menu: dock|Right-click a panel;Choose each entry: dock, add as tab, split, float, close, reset
+complete|Quick-access toolbar|Show the toolbar;Press every button;Press every button of the search results
+complete|The window loses|Cut the link between the window and DVSynq while typing in all tabs;Wait;Type again;Paste
+
+[Sessions and settings]
+dvsynq|DVSynq Connect: sessions|Expand a folder;Double-click a session
+ui|New session editor|Press Ctrl+N;Fill in host, user, password, logon action, startup command, logging;Save
+complete|Session settings: all 25|Press Ctrl+N;Open each of the 25 pages and fill in every field;Save;Open the session again and compare;Save again without typing the passwords
+complete|Session options work|Create a session with fixed size, compression, terminal type, environment variables, Control-H, own font, colours and log;Connect;Ask the server for each value
+complete|Character set, server title|Use ISO-8859-1;Print and type accented letters;Let the server set the title;Test line ends and paste
+complete|Close on exit|Set each "Close window on exit" choice;Type exit 0 and exit 1;Close a tab with the warning switched on
+ui|Credential vault identity|Create an identity;Use it in two sessions
+ui|Connect using the vault identity|Open a session that uses the identity
+complete|Credential vault: add|Choose File > Credential vault;Add an identity;Sign in with it;Delete it
+dvsynq|DVSynq Vault +|Open the vault and the Brain panel;Look at the names and icons
+complete|Folder menu|Right-click a folder;Use New subfolder, New session here, Rename, Connect all, Connect all in grid, Delete with and without sessions
+complete|Session menu, hover|Right-click a session;Use every entry;Point at a session;Drag it to another folder;Type in the filter
+ui|Session context menu: delete|Right-click a session;Choose Delete;Confirm
+ui|Import SuperPuTTY|Choose File > Import;Select Sessions.XML
+ui|Import OpenSSH config|Choose File > Import;Select an OpenSSH config with LocalForward
+complete|Import from MobaXterm|Choose File > Import;Select a MobaXterm, a SecureCRT and an OpenSSH file together
+tunnel_import|Import SuperPuTTY Sessions.XML + PuTTY|Choose File > Import;Select Sessions.XML and a PuTTY .reg file together
+tunnel_import|Imported fields mapped|Compare each imported session with its source: folder, port, forwards, keepalive, proxy, serial line
+tunnel_import|Session editor shows|Open an imported session;Open the Tunnels page
+ui|Export sessions as OpenSSH|Export the sessions as an OpenSSH config;Let ssh -G read it
+tunnel_import|Export to OpenSSH config and re-import|Export;Import the file in an empty DVSynq;Compare
+dvsynq|Configuration export|Press Ctrl+Shift+X;Type a passphrase;Export everything
+dvsynq|Configuration import|Open the export on an empty installation;Try a wrong passphrase;Import with the right one
+dvsynq|CLI: dvsynq config --export|Export on one PC with the console;Import on another
+ui|Layouts: save|Open tabs;Save a layout;Close all;Load it
+complete|Layouts: save|Save a grid with two tabs;Close them;Load the layout;Delete it
+complete|Restart: the last|Open a tab;Restart DVSynq;Choose Restore last workspace;Keep both windows open
+complete|Settings: all four|Open Settings;Change every setting on the four pages;Save;Open again and compare;Print text for the new highlight rule
+complete|Settings that act|Switch on SFTP on connect, log all sessions, confirm, latency and a default user, one by one;Connect
+complete|Session window: saved|Open the session window;Search, load, save and delete in the saved list;Change the connection type;Add, move, edit forwards;Test a proxy that works and one that does not
+
+[Connections]
+ui|Connect (double-click)|Double-click a session with logon actions and startup commands
+ui|Quick connect user@host|Type user@host:port in the quick connect box;Type the password in the terminal
+complete|Quick connect understands|Type user@host:port, "ssh user@host -p 2223" and "ssh -p 2224 user@host"
+complete|Telnet to a real|Connect to a telnet server;Run commands;Ask for the terminal type and the window size
+complete|Raw TCP|Connect to a raw TCP service with local echo;Type a line
+complete|Serial line|Open a serial line at 9600 8N1;Exchange text with the device
+complete|Local shell|Open a local shell;Run a command
+complete|RDP, VNC|Open an RDP and a VNC session;Choose Open in PuTTY and Open in WinSCP;Open the data folder
+complete|SSH agent|Load a key in the SSH agent;Connect with method Agent;List the forwarded key on the server
+complete|X11 forwarding|Start an X server;Connect with X11 forwarding;Run an X program on the server
+tunnel_import|PuTTY .ppk keys|Import PuTTY .ppk keys and an EC2 .pem;Connect to a server that accepts keys only
+complete|Automatic reconnect|Switch on automatic reconnect;Kill the connection on the server
+ui|Duplicate tab + reconnect|Duplicate a tab;Reconnect it
+features_130|Commands stay pinned|Prepare a command for a tab;Reconnect that tab;Send the command
+
+[Terminal]
+features_130|Two real SSH tabs|Open two sessions;Print sample output
+ui|Keyword highlighting|Print a real log;Look at errors, warnings and addresses
+ui|Terminal fits above|Open the bars at the bottom;Look at the last line
+ui|Active tab stands out|Open several tabs;Let a background tab print text
+complete|Tab menu|Right-click a tab;Use every entry
+complete|Terminal menu|Right-click in the terminal;Use every entry;Test right-click paste and Shift+right-click
+dvsynq|Tab colours: every tab|Open several tabs;Compare tab, frame and status bar;Press Alt+number
+dvsynq|Tab colours: colour picker|Choose a colour, Auto, and one colour per folder
+ui|Views: grid|Open several tabs;Choose grid, split vertical and split horizontal
+features_130|Switch terminal|Press Ctrl+Shift+Space;Type part of a name
+dvsynq|Terminal typography|Change font and spacing;Open the page view;Type a misspelt word
+features_130|Format bar: −|Use −, +, the size box, Ctrl with + and −, Ctrl+wheel and Reset
+features_130|Format bar: bold|Use bold, italic, underline, strike, fonts, spacing and colours;Choose Save default
+features_130|Page view|Open the page view;Change its font;Look at the formatted copy
+ui|Windows search shortcuts|Press Ctrl+F, F3, Ctrl+H and Ctrl+G in a terminal
+ui|Find in scrollback|Press Ctrl+Shift+F;Search a word from earlier output
+features_130|Find and Replace|Open an editor;Find and replace words
+ui|Find in all tabs|Press Ctrl+Shift+H;Type a word;Click a hit
+ui|Mark all + bookmarks|Mark all matches;Set bookmarks with Ctrl+F2;Jump with F2
+ui|Filter lines|Press Ctrl+Shift+L;Filter, invert, add context lines
+ui|Compare two tabs|Press Ctrl+Shift+K;Choose two tabs
+ui|Regex tester|Open the regex tester;Type a pattern;Save and copy the output
+ui|Session logging|Connect a session with logging;Open the log
+complete|Session logs: open|Choose File > Session logs;Open one;Choose Analyze;Open the folder
+capture|Screenshot of the current|Press Ctrl+Shift+J;Save the picture;Read the saved file with OCR
+capture|Hide addresses|Tick Hide addresses;Black out a part;Save;Read the file with OCR
+capture|Screenshots of all tabs|Take all tabs;Save as PNG and PDF;Attach to the chat
+capture|Terminal with earlier|Take the terminal with its earlier output;Copy it
+capture|Terminal output: one file|Choose File > Export output;Save one file, then one file per terminal
+capture|Add to a log file|Add output to a log file;Choose another file;Copy to the clipboard
+complete|Filter, compare, text|Press every button of the filter, compare, text and colour windows
+
+[Several terminals at once]
+ui|Command bar broadcast|Tick two tabs;Type a command in the command bar
+features_130|Command bar shows|Look at the recipients in the command bar;Send with no tab connected
+ui|MultiExec|Tick two tabs;Switch on MultiExec;Type
+features_130|MultiExec needs|Try MultiExec without ticked tabs;Confirm a group;Change the group
+dvsynq|Multi-tab mode - Type|Press Ctrl+Shift+B;Tick three terminals;Type one command
+dvsynq|Multi-tab mode - Collect|Choose Collect;Run one command on three sites;Compare the results
+dvsynq|Multi-tab mode: dangerous|Collect a dangerous command;Select by folder, All, Invert
+dvsynq|Multi-tab with DVSynq Brain|Type # and a wish with several tabs ticked
+dvsynq|Multi-tab mode keyboard|Press Ctrl+Shift+B twice
+complete|Collect, Pulse and history|Collect one command from two tabs;Press every button of the results, of Pulse and of the history
+
+[Automation]
+dvsynq|DVSynq Flow|Open the Flow panel;Use a snippet, a macro, MultiExec and a script
+ui|Button bar snippet|Pin a snippet;Click its button
+ui|Command builder|Run a snippet with placeholders;Choose the values
+ui|Snippet stops|Start a multi-line snippet;Change the tab while it runs
+complete|Snippet menu|Create a snippet;Use every entry of its menu;Delete a macro
+ui|Macro record|Record keys;Play them in another tab
+ui|SecureCRT-style|Write a Python script with dt.open, dt.run and dt.log;Run it
+complete|Scripts window|Create a script;Save, run, open and delete it;Let Brain write one
+
+[Files]
+ui|SFTP browser|Open the transfer panel;List, upload and download a file
+ui|SFTP remote editor|Edit a remote file;Rename it;Delete it
+dvsynq|DVSynq Transfer: SFTP|Upload and download a file;Compare checksums
+dvsynq|DVSynq Transfer: SCP mode|Choose SCP;List, upload, download, make a folder, move, edit, delete
+dvsynq|DVSynq Transfer: host without|Connect to a server without SFTP;Choose Use SCP for this tab
+dvsynq|DVSynq Transfer: WinSCP-style|Open the wide view with both panes;Walk through folders
+dvsynq|DVSynq Transfer: drag a local|Drag a local folder to the remote pane
+dvsynq|DVSynq Transfer: drag a remote|Drag a remote file and a folder to the local pane
+dvsynq|DVSynq Transfer: multi-select|Select several files;Upload;Confirm overwriting;Press F5
+dvsynq|DVSynq Transfer: double-click|Double-click folders;Make a folder;Drop files from Explorer;Drag files out
+dvsynq|DVSynq Transfer: folder download|Drag a folder from the server without SFTP
+dvsynq|DVSynq Transfer with DVSynq Brain|Ask Brain to copy files;Approve
+complete|Transfer panel: Up|Type a path;Go up;Drop a file on the list;Save a remote file with Ctrl+S
+
+[Tunnels and proxies]
+ui|Create -L tunnel|Choose New tunnel;Press Find free;Save and start;Send traffic
+ui|Create SOCKS5|Create a dynamic tunnel;Fetch a page through it
+ui|Tunnel manager|Open the tunnel panel;Look at every tunnel
+ui|Tunnel Doctor on real|Start a tunnel on a server that forbids forwarding;Read the diagnosis
+ui|Tunnel Doctor: port|Start a tunnel on a used port;Apply the proposed fix
+tunnel_import|PuTTY session: -L|Open an imported PuTTY session with three forwards;Send traffic through each
+tunnel_import|Change Settings on an open|Open Change Settings;Add a forward;Remove it
+tunnel_import|SuperPuTTY session using|Open a SuperPuTTY session that loads a PuTTY session;Send traffic
+tunnel_import|SuperPuTTY ExtraArgs|Open a session with -L, -D and -R in ExtraArgs;Send traffic
+tunnel_import|PuTTY session on hardened|Open the session on a server that forbids forwarding
+tunnel_import|Saved tunnel|Create a tunnel through an imported session;Send traffic
+tunnel_import|Tunnel overview|Look at all tunnels after the imports
+tunnel_matrix|-L, -D|Open a gateway with local, dynamic and remote forwards;Send traffic by address and by name
+tunnel_matrix|Data integrity|Copy 32 MB through a tunnel;Open 30 connections at once;Compare checksums
+tunnel_matrix|Session behind another|Open a session whose proxy is another session's tunnel
+tunnel_matrix|Missing proxy provider|Open a session whose proxy nobody provides
+tunnel_matrix|HTTP CONNECT|Connect through an HTTP proxy
+tunnel_matrix|Jump host|Connect through a jump host;Use the target's forwards
+tunnel_matrix|Forwards over a key-only|Connect with a .ppk key;Send traffic through the forwards
+tunnel_matrix|Forwarding refused|Ask for a forward that the server refuses
+tunnel_matrix|Busy local port|Occupy one of the ports;Connect
+tunnel_matrix|Saved tunnels: free|Create a tunnel on a free port;Stop it;Start it again
+tunnel_matrix|Change Settings adds|Add and remove a forward on an open session
+tunnel_matrix|Reconnect restarts|Reconnect;Send traffic through every forward
+tunnel_matrix|IPv6 loopback|Listen on ::1;Connect to it
+tunnel_matrix|Closing tabs|Close the tabs;Check the ports here and on the server
+complete|Open session: forwards list|Open the forwards of a connected session;Choose Check tunnels now;Delete a saved tunnel in the panel;Export the sessions as JSON and as an OpenSSH config
+
+[Kubernetes and monitoring]
+dvsynq|DVSynq Kube: health|Open the Kube panel;Type a namespace;Choose Health and Pods
+dvsynq|DVSynq Kube: previous|Type a pod name;Choose Previous logs
+dvsynq|DVSynq Kube: changing|Choose Rollout restart;Look at the terminal;Try a namespace with a hidden command
+dvsynq|DVSynq Pulse: host|Open Pulse;Choose Probe now;Compare with /proc and df on the host
+dvsynq|DVSynq Pulse: thresholds|Give values over the limits;Look at the colours
+
+[Tools and documents]
+ui|Network tools: port|Scan a range of ports
+complete|Network tools: all six|Use every network tool;Type a command after a host name
+ui|JWT decoder|Paste a token;Choose Decode
+ui|Text workbench|Load terminal text;Use sort, unique, JSON and extract tools
+complete|Text workbench: every|Use each of the 36 text tools with a known input;Use Column and Replace all;Type a wrong pattern
+npp_ocr|Text workbench: open|Open Notepad++ files;Save as UTF-8-BOM with CR LF
+ui|MOP generator|Choose New MOP;Fill it in;Create txt, pdf, html and md;Open the documents panel
+complete|Documents: new MOP|Create a MOP and a cheat sheet with an IPv6 address in a command;Open, delete, open the folder
+npp_ocr|MOP .txt|Export a MOP as text;Check encoding and line ends
+dvsynq|Brand on MOP|Create a MOP as txt, html and sh;Read header and footer
+dvsynq|DVSynq Insight|Open Insight;Choose a workflow
+features_130|Safe diagnosis|Choose AI > Safe diagnosis;Review the masked evidence;Read the report
+
+[Knowledge base and history]
+rag|Knowledge base panel|Open the Memory panel
+rag|Upload real runbooks|Upload runbooks in six formats and a scanned PDF
+rag|Golden question set|Ask ten questions with known answers;Count the right first and top-three results
+rag|Citations|Click a citation;Open the original file
+rag|Live folder sync|Put a file in the knowledge folder;Change it;Delete it
+rag|Security: traversal|Upload files with bad names and types;Ask for a path outside the folder
+rag|Agent RAG answer|Ask Brain a question that a runbook answers
+rag|Agent RAG from|Ask about a compressed PDF with another AI protocol
+rag|Agent RAG: question|Ask something that no document covers
+rag|Learned fixes|Save a fix;Search for it
+rag|User cheat sheets|Create a cheat sheet;Search for it
+rag|Persistence|Restart;Search again
+rag|Scale|Add 300 runbooks;Measure the search time
+ui|Knowledge base search|Type a word in the Memory panel;Open an article
+ui|A new MOP|Create a MOP;Search for it in Memory
+npp_ocr|Upload 26|Upload 26 text files at once
+npp_ocr|Every Notepad++|Upload files in every encoding of Notepad++;Search their text
+npp_ocr|Every EOL|Upload files with Windows, Unix, old Mac and mixed line ends
+npp_ocr|Odd /|Upload files with odd or no extensions
+npp_ocr|Content corner|Upload Hindi, emoji, tabs and a line of 5 MB
+npp_ocr|Edge files|Upload empty, renamed binary and duplicate files
+npp_ocr|Drop a Notepad++|Copy a UTF-16 file without extension into the folder
+npp_ocr|Upload images|Upload photos, screenshots and scans in many formats
+npp_ocr|Image search|Search text that is only in pictures;Open the viewer
+npp_ocr|Restart: OCR results|Restart;Search for text in pictures;Check that no picture is read again
+npp_ocr|AI: screenshot|Attach a screenshot for a model without vision;Ask about a whiteboard photo
+dvsynq|DVSynq Memory: command history|Send commands from several places;Open Memory > History
+complete|Memory panel: write|Write an article;Upload an unreadable file;Re-index;Open the article;Delete it
+
+[AI assistant: chat]
+chat|Type and send while|Let Brain ask for approval;Type another message and send it
+chat|Queue messages|Queue three messages;Edit one;Move one;Remove one
+chat|Send now|Send a message with Send now during a task
+chat|Stop pauses|Press Stop;Look at the queue;Choose Resume
+chat|Edit any message|Edit an earlier message;Switch between the versions
+chat|Reload the window|Reload during a task
+chat|Two windows|Open the same chat in two windows
+chat|Conversations: rename|Rename, star, search and open conversations;Choose a model
+chat|Lost connection|Cut the connection;Make the window small
+ai_helpers|Two real SSH tabs|Open two sessions;Print pod output
+ai_helpers|Quick chips|Click the quick buttons;Start a new conversation
+ai_helpers|Conversation history|Open the history;Export;Press Stop
+ai_helpers|AI helper ✦🩺|Choose Diagnose on a tab with errors
+ai_helpers|AI helper ✦?|Select text;Choose Explain
+ai_helpers|AI helper ✦🔎|Search in all tabs;Choose Analyse
+ai_helpers|AI helpers in Filter|Use the AI buttons in Filter lines and Compare tabs
+ai_helpers|AI helper #|Type # and a wish in the command bar
+ai_helpers|Attachments|Attach a picture and a log;Use a model without vision
+ui|AI chat attachments|Attach an image, a log, a PDF, an Excel file, a ZIP and terminal text
+features_130|Brain spelling|Type misspelt words and DevOps words
+capture|Export all chats|Choose Export chats;Take all chats, only commands and summaries;Save as ZIP
+capture|Export chosen chats|Export two chosen chats;Export one question
+complete|Chat: drop|Drop and paste files;Remove one;Send;Copy the answer and its table;Regenerate;Choose MOP;Save the chat
+
+[AI assistant: safety]
+chat|Reject with a note|Reject a command and write why
+chat|Approve read-only|Choose Allow read-only commands for this task;Let Brain try a change
+chat|Every command explained|Read the explanation of each step;Copy it;Save it;Save the chat
+chat|Brain opens sessions|Ask Brain to open one session, then several;Untick one;Reject
+chat|Stay on the current|Let Brain ask for another tab;Look at the card and the tab bar;Choose Use this tab instead
+chat|Colour code|Ask for commands;Look at each line;Type commands in the command bar;Look at the cards
+features_130|AI commands are shown|Use Ask and Auto mode;Approve a command;Look at the terminal
+ai_helpers|Approval modes|Use Read-only, Ask and Auto;Try a dangerous command in each
+ai_helpers|Privacy masking|Send text with secrets, with masking on and off;Read what the provider received
+complete|Access: start token|Call every address without the start token;Look for passwords in the data and on disk;Ask for paths outside the folders
+
+[AI assistant: every tool]
+brain_tools|Tools: sessions|Let Brain save, read, list, import and delete sessions;Reject one deletion
+brain_tools|Tools: open, connect|Let Brain open one, several, a new host, a duplicate;Reconnect;Close
+brain_tools|Tools: drive the window|Let Brain rename and colour a tab, change views, show, float and hide panels
+brain_tools|Tools: commands|Let Brain run a command here, on two tabs and on this PC;Type keys;Wait for output;Compare tabs
+brain_tools|Tools: text|Use all 30 text operations with known inputs;Decode a token
+brain_tools|Tools: logs|Find, read, search and digest logs;Check certificates;Follow one request over two services
+brain_tools|Tools: Kubernetes|Ask for a health check and the logs of a crashed pod
+brain_tools|Tools: network|Check and scan ports;Create, stop and break a tunnel;Diagnose;Apply the fix;Delete
+brain_tools|Tools: files on the server|List, read, write, copy folders both ways, rename, change rights, delete
+brain_tools|Tools: files on this|Find, inspect, read and write local files
+brain_tools|Tools: attachments|Attach files;Read, digest, view, upload and save them;Take the screen
+brain_tools|Tools: snippets|Save and run snippets, macros, scripts and layouts;Change a setting;Try to change the AI's own permissions
+brain_tools|Tools: knowledge|Save and find a fix;Create a MOP, a cheat sheet and a report;Search the history
+brain_tools|Tools: read a web|Read a web page;Search the web
+brain_tools|Check: no tool|Read all tools from the running app;Compare them with the tools used above
+ai_helpers|Agent drives|Ask for a search in all tabs, a docked panel and a layout reset
+ai_helpers|AI helper: Tunnel doctor|Click the Tunnel doctor button;Approve the server check
+ai_helpers|AI helper: apply|Ask for the fix;Approve it
+ai_helpers|AI helper: create|Ask for a tunnel in one sentence;Approve
+
+[AI providers]
+ai_helpers|Provider matrix|Choose each of the 16 providers;Press Test connection;Check address and sign-in header
+ui|Settings: AI providers|Open Settings > AI agent;Choose providers;Start the OpenRouter sign-in
+features_130|AI settings: provider|Look at the provider list;Start and cancel a browser sign-in
+ai_helpers|Custom AI APIs|Find a local AI server;Add a custom API;Test it;Use it in the chat
+ai_helpers|Custom AI API with company|Add an API with company sign-in;Sign in in the browser;Ask a question
+complete|AI settings: own API|Add an API;Browse its models;Save;Delete it;Clear a saved key
+
+[Command line]
+dvsynq|CLI: dvsynq sessions|Run dvsynq sessions, dvsynq version and dvsynq help
+dvsynq|CLI: dvsynq connect|Run dvsynq connect while the window is open
+dvsynq|CLI: dvsynq monitor|Run dvsynq monitor
+dvsynq|CLI: dvsynq sftp|Run dvsynq sftp and dvsynq scp with put and get;Compare checksums
+dvsynq|CLI: dvsynq kube|Run dvsynq kube
+dvsynq|CLI: dvsynq ask|Run dvsynq ask and dvsynq ai
+dvsynq|CLI: dvsynq history|Run dvsynq history and dvsynq config

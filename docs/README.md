@@ -1,6 +1,6 @@
 # DVSynq AI documentation
 
-Start with [Getting started](getting-started.md) if DVSynq is new to you. Every guide is also in the [PDF](releases/DVSynq-User-Guide-1.1.40.pdf).
+Start with [Getting started](getting-started.md) if DVSynq is new to you. Every guide is also in the [PDF](releases/DVSynq-User-Guide-1.1.41.pdf).
 
 ## Guides
 
@@ -32,7 +32,8 @@ Start with [Getting started](getting-started.md) if DVSynq is new to you. Every 
 | Page | What it covers |
 |---|---|
 | [Deployment](deployment.md) | Qualifying, signing and rolling out a build |
-| [Testing](testing.md) | What is tested, how, and what is not |
+| [Test report](test-report/README.md) | Every feature and test case, with steps, results and pictures |
+| [Testing](testing.md) | How to run the tests |
 | [Contributing](../CONTRIBUTING.md) | Building from source, project layout, releases |
 | [Security and privacy](../SECURITY.md) | Secrets, approvals, data sent to AI, reporting a vulnerability |
 

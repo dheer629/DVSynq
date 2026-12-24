@@ -176,7 +176,7 @@ async def run(out: Path):
         await W.step("Edge files: empty, whitespace, renamed binary, NUL bytes, duplicate upload", s_edge)
 
         async def s_drop(r):
-            (kb.user_dir / "dropped_hosts").write_bytes(b"\xff\xfe" + "10.20.30.40 alpha9-bastion  # quokka-dropped\r\n".encode("utf-16-le"))
+            (kb.user_dir / "dropped_hosts").write_bytes(b"\xff\xfe" + "10.20.30.40 london-bastion  # quokka-dropped\r\n".encode("utf-16-le"))
             await pg.wait_for_timeout(1400)
             h = await kbq("quokka-dropped")
             S(r, "UTF-16 file without extension dropped into the KB folder is picked up live", h and h[0]["doc"] == "user:dropped_hosts", h[:1])
@@ -213,7 +213,7 @@ async def run(out: Path):
               {"hits": h[:1], "ocr_text": kb.read("user:whiteboard_photo.jpg")})
             await pg.screenshot(path=str(W.shots / f"S{W.n:02d}a_image_search.png"))
             txt = await open_doc("user:terminal_screenshot.png")
-            S(r, "viewer shows the image and its OCR text", await W.js("!!document.querySelector('.overlay img.kbimg') && document.querySelector('.overlay img.kbimg').naturalWidth > 0") and "fileserver6" in txt)
+            S(r, "viewer shows the image and its OCR text", await W.js("!!document.querySelector('.overlay img.kbimg') && document.querySelector('.overlay img.kbimg').naturalWidth > 0") and "shop-files" in txt)
             await pg.screenshot(path=str(W.shots / f"S{W.n:02d}b_image_viewer.png"))
             await W.close_modal()
             h = await kbq("heron scanned pdf DELTA")
@@ -279,9 +279,9 @@ async def run(out: Path):
 
         async def s_mop(r):
             await W.js("newMop()")
-            await pg.fill("#m-title", "Restart sec-access-mgmt — ALPHA")
-            await pg.fill("#m-env", "alpha9-11-k8s1-oidc / alpha9-prod-app-1131")
-            await pg.fill("#m-steps", "Restart :: kubectl --context alpha9-11-k8s1-oidc -n alpha9-prod-app-1131 rollout restart deploy/app-sec-access-mgmt")
+            await pg.fill("#m-title", "Restart shop-login — ALPHA")
+            await pg.fill("#m-env", "london-cluster1 / london-shop-31")
+            await pg.fill("#m-steps", "Restart :: kubectl --context london-cluster1 -n london-shop-31 rollout restart deploy/shop-login")
             await W.js("document.querySelectorAll('.m-fmt').forEach(c=>c.checked=c.value==='txt')")
             await pg.screenshot(path=str(W.shots / f"S{W.n:02d}a_mop_dialog.png"))
             await pg.click(".overlay .mf >> text=Create")
@@ -294,7 +294,7 @@ async def run(out: Path):
             S(r, "MOP .txt uses Windows CR LF only", raw and raw.count(b"\n") == raw.count(b"\r\n"))
             body = raw.decode("utf-8-sig")
             S(r, "typographic dash/quotes folded to ASCII (copy-paste safe into a shell), command literal",
-              "—" not in body and "RESTART SEC-ACCESS-MGMT - ALPHA" in body and "rollout restart deploy/app-sec-access-mgmt" in body, [ln for ln in body.splitlines() if "ALPHA" in ln][:2])
+              "—" not in body and "RESTART SHOP-LOGIN - ALPHA" in body and "rollout restart deploy/shop-login" in body, [ln for ln in body.splitlines() if "ALPHA" in ln][:2])
             S(r, "same bytes from the MOP generator", mop.render({"title": "x — y", "steps": []}, "txt").startswith(b"\xef\xbb\xbf"))
             await pg.screenshot(path=str(W.shots / f"S{W.n:02d}b_mop_documents.png"))
         await W.step("MOP .txt export opens cleanly in Notepad++ (UTF-8-BOM, CR LF)", s_mop)

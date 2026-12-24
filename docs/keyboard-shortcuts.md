@@ -75,6 +75,6 @@ Press **Ctrl+/** in DVSynq for a searchable list.
 | Ctrl+Shift+Z | Terminals only |
 | Ctrl+Shift+0 | Reset panels |
 | Ctrl+comma | Settings |
-| F1 | Help |
+| F1 | Help. In a full-screen program, such as `htop`, the program gets the key |
 
 If a terminal program needs a Ctrl key that DVSynq uses, turn on **Edit → Pass Ctrl keys to shell**.

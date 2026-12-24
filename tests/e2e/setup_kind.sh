@@ -16,7 +16,7 @@ spec:
   containers:
   - name: app
     image: busybox:1.36
-    command: ["sh", "-c", "echo 'starting fileserver6'; sleep 2; echo 'ERROR: cannot connect to postgres-db:5432 (connection refused)'; exit 1"]
+    command: ["sh", "-c", "echo 'starting shop-files'; sleep 2; echo 'ERROR: cannot connect to postgres-db:5432 (connection refused)'; exit 1"]
 YAML
 kubectl -n prod-demo rollout status deployment/web --timeout=180s
 for i in $(seq 1 60); do

@@ -18,6 +18,9 @@ AllowTcpForwarding yes
 GatewayPorts no
 UsePAM yes
 PidFile /run/sshd_2222.pid
+X11Forwarding yes
+X11UseLocalhost yes
+AcceptEnv LANG LC_* DVS_*
 Subsystem sftp internal-sftp
 CONF
 sed -e 's/^Port 2222/Port 2223/' -e 's/^AllowTcpForwarding yes/AllowTcpForwarding no/' -e 's#/run/sshd_2222.pid#/run/sshd_2223.pid#' \
@@ -78,14 +81,14 @@ done
 cat > /home/alpha/prod/app.conf <<'C'
 site=ALPHA
 role=production
-db_host=alpha9-pg-01.prod.local
+db_host=london-pg-01.prod.local
 tls_min_version=1.3
-max_sftp_sessions=200
-file_mediation=running
+max_sessions=200
+order_sync=running
 retention_days=30
 C
-sed -e 's/site=ALPHA/site=BRAVO/' -e 's/alpha9-pg-01/bravo9-pg-01/' /home/alpha/prod/app.conf > /home/bravo/prod/app.conf
-sed -e 's/site=ALPHA/site=CHARLIE/' -e 's/alpha9-pg-01/charlie9-pg-01/' -e 's/tls_min_version=1.3/tls_min_version=1.2/' -e 's/role=production/role=preprod/' /home/alpha/prod/app.conf > /home/charlie/prod/app.conf
-sed -e 's/site=ALPHA/site=DELTA/' -e 's/alpha9-pg-01/delta9-pg-01/' -e 's/role=production/role=geo-redundant/' -e 's/file_mediation=running/file_mediation=stopped/' -e 's/max_sftp_sessions=200/max_sftp_sessions=50/' /home/alpha/prod/app.conf > /home/delta/prod/app.conf
+sed -e 's/site=ALPHA/site=BRAVO/' -e 's/london-pg-01/oslo-pg-01/' /home/alpha/prod/app.conf > /home/bravo/prod/app.conf
+sed -e 's/site=ALPHA/site=CHARLIE/' -e 's/london-pg-01/berlin-pg-01/' -e 's/tls_min_version=1.3/tls_min_version=1.2/' -e 's/role=production/role=preprod/' /home/alpha/prod/app.conf > /home/charlie/prod/app.conf
+sed -e 's/site=ALPHA/site=DELTA/' -e 's/london-pg-01/dublin-pg-01/' -e 's/role=production/role=standby/' -e 's/order_sync=running/order_sync=stopped/' -e 's/max_sessions=200/max_sessions=50/' /home/alpha/prod/app.conf > /home/delta/prod/app.conf
 for site in alpha bravo charlie delta; do chown -R "$site:$site" "/home/$site"; done
 echo "sshd 2222 (forwarding yes), 2223 (forwarding no), 2224 (no SFTP subsystem), 2225 (key-only, ec2-user) running"

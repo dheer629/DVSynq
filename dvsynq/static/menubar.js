@@ -65,7 +65,7 @@ const MENUS = {
       ["Reconnect", need(t => tabAction(t.id, "reconnect"))],
       ["Rename tab…", need(t => renameTab(t))],
       ["Tab colour…", need(t => colourPicker(t))],
-      ["Save as session…", need(t => tabAction(t.id, "save_as_session", { name: prompt("Session name", t.info.title) }))],
+      ["Save as session…", need(saveAsSession)],
       "-",
       ["Open file transfer for this session", need(t => { S.sftp.tab = t.id; S.sftp.path = "."; showPanel("sftp"); })],
       [i && i.recording ? "■ Stop macro recording" : "● Record macro", need(t => t.info.recording ? tabAction(t.id, "record_stop", { name: prompt("Macro name", "macro-" + Date.now() % 100000) || "" }) : tabAction(t.id, "record_start"))],
@@ -188,7 +188,13 @@ document.addEventListener("keydown", e => {
 }, true);
 new MutationObserver(() => { if ($("#ctxmenu").classList.contains("hidden")) { openMenuName = null; $$("#menubar button").forEach(x => x.classList.remove("open")); } })
   .observe($("#ctxmenu"), { attributes: true, attributeFilter: ["class"] });
-document.addEventListener("keydown", e => { if (e.key === "F1" && !e.ctrlKey && !e.altKey && !e.shiftKey) { e.preventDefault(); tool("help"); } });
+// captured before the terminal takes it; full-screen programs (mc, htop, vim) and "Pass Ctrl keys to shell" keep their F1
+document.addEventListener("keydown", e => {
+  if (e.key !== "F1" || e.ctrlKey || e.altKey || e.shiftKey) return;
+  const t = e.target.closest?.(".xterm") && curTab();
+  if (t && (shellKeys() || t.term.buffer.active.type === "alternate")) return;
+  e.preventDefault(); e.stopImmediatePropagation(); tool("help");
+}, true);
 
 // quick-access toolbar: one click (or Ctrl+F1, or double-click the empty menu-bar area) expands / minimises it - like a ribbon
 function toggleQuickbar() { setUiMode(L.minimal ? "full" : "minimal"); }

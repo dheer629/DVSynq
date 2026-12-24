@@ -30,6 +30,7 @@ class ScriptAPI:
         self._loop = app.loop
         self._run_id = run_id
         self.cancelled = False
+        self.lines: list[str] = []
 
     def _call(self, coro, timeout: float | None = None):
         fut = asyncio.run_coroutine_threadsafe(coro, self._loop)
@@ -41,6 +42,7 @@ class ScriptAPI:
 
     def log(self, *a: Any) -> None:
         msg = " ".join(str(x) for x in a)
+        self.lines.append(msg)
         self._loop.call_soon_threadsafe(self._app.emit, {"t": "script_log", "run": self._run_id, "msg": msg})
 
     def tabs(self) -> list[dict]:
@@ -187,6 +189,7 @@ class ScriptRunner:
                 rec["status"] = "error"
                 buf.write(traceback.format_exc())
             rec["output"] = buf.getvalue()[-20000:]
+            rec["log"] = "\n".join(api.lines)[-20000:]        # dt.log(): shown live in the window, and returned to Brain
             done.set()
             self.app.loop.call_soon_threadsafe(self.app.emit, {"t": "script_done", "run": run_id,
                                                                "status": rec["status"], "output": rec["output"]})

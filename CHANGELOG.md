@@ -2,6 +2,33 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.1.41 (2026-12-24)
+
+**Added**
+
+- A published [test report](docs/test-report/README.md): every feature, every test case with its steps, checked results and pictures.
+- Quick connect accepts a whole command, such as `ssh -p 2222 user@host`.
+
+**Security**
+
+- Proxy passwords of sessions were stored readable in `sessions.json`. They are encrypted now, like all other passwords. Existing ones are converted at the first start. **Old copies of the data folder can still contain them.** Exported configurations never did.
+- Your own "dangerous" patterns count everywhere now. Before, some places, such as the command bar, did not know them.
+
+**Fixed**
+
+- **Save as session** on an open tab replaced the original session. It creates a new one now.
+- A tab with *Close only on clean exit* could close after an error, when the server sent the exit code late.
+- Closing a tab while it was still connecting left the connection open without a tab, and a tab in the window that could not be closed. The connection is dropped now.
+- A command that ran on several tabs waited up to two minutes when one of the tabs was closed.
+- The terminal size was wrong when the window changed while a session was connecting. A session's fixed size was not used at the start.
+- Two DVSynq windows in one browser locked each other out.
+- **F1** opens the help from the terminal, except in full-screen programs.
+- A `::` inside a command, such as an IPv6 address, cut the steps of a procedure or cheat sheet.
+- An import from MobaXterm skipped sessions with a space after `=`.
+- Network tools did not show why they failed. An empty macro recording gave no message.
+- The approval card opens the Brain panel when it is hidden.
+- Brain: changing one field of a session lost the others, folders could not be copied over SFTP or saved from a ZIP, `dt.log` lines of scripts were missing, two tools had the same name, and logs of a pod that never restarted gave an error.
+
 ## 1.1.40 (2026-12-24)
 
 **Added**

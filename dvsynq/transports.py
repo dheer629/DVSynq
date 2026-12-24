@@ -511,8 +511,9 @@ class SSHTransport(Transport):
             if not data:
                 break
             self.on_data(data)
-        if self.chan.exit_status_ready():
-            self._fire_close(f"remote shell exited ({self.chan.recv_exit_status()})")
+        self.chan.status_event.wait(3)                  # the server may send the exit code a moment after the end of the output
+        code = self.chan.exit_status if self.chan.status_event.is_set() else -1
+        self._fire_close(f"remote shell exited ({code})" if code >= 0 else "connection closed without an exit code")
 
     def write(self, data: bytes) -> None:
         if not self.closed:

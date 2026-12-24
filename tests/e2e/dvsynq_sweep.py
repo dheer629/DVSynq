@@ -54,7 +54,7 @@ case "$a" in
   *"get pods"*) echo "NAME                    READY   STATUS             RESTARTS      AGE"; echo "crashy                  0/1     CrashLoopBackOff   4 (30s ago)   3m"; echo "web-6d4cf56db6-abcde    1/1     Running            0             3m"; echo "web-6d4cf56db6-fghij    1/1     Running            0             3m";;
   *"get events"*) echo "LAST SEEN   TYPE      REASON    OBJECT       MESSAGE"; echo "20s         Warning   BackOff   pod/crashy   Back-off restarting failed container app in pod crashy";;
   *"logs crashy"*"--previous"*) echo "unable to retrieve container logs for containerd://3283fd3831ac33c3" >&2; exit 1;;
-  *"logs crashy"*) echo "2026-12-16T05:00:01Z starting fileserver6"; echo "2026-12-16T05:00:03Z ERROR: cannot connect to postgres-db:5432 (connection refused)";;
+  *"logs crashy"*) echo "2026-12-16T05:00:01Z starting shop-files"; echo "2026-12-16T05:00:03Z ERROR: cannot connect to postgres-db:5432 (connection refused)";;
   *"get deploy"*) echo "NAME   READY   UP-TO-DATE   AVAILABLE   AGE"; echo "web    2/2     2            2           3m";;
   *"config get-contexts"*) echo "CURRENT   NAME          CLUSTER       AUTHINFO      NAMESPACE"; echo "*         kind-dvsynq   kind-dvsynq   kind-dvsynq";;
   *) echo "No resources found";;
@@ -100,11 +100,11 @@ async def run(out: Path):
     write_runtime(core.store.root, port, core.token)        # what DVSynq.exe does at start - lets `dvsynq connect` find the window
     W.core, W.base = core, link.split("/?")[0]
     st = core.store
-    st.upsert_session({"name": "ALPHA9", "folder": "PROD/ALPHA", "host": "127.0.0.1", "port": 2222, "username": "opsuser", "auth": "password", "save_password": True}, PW)
-    st.upsert_session({"name": "BRAVO9", "folder": "PROD/BRAVO", "host": "127.0.0.1", "port": 2222, "username": "opsuser", "auth": "password", "save_password": True}, PW)
-    st.upsert_session({"name": "DELTA9-nosftp", "folder": "PROD/DELTA", "host": "127.0.0.1", "port": 2224, "username": "opsuser", "auth": "password", "save_password": True}, PW)
-    st.upsert_session({"name": "ALPHA9-site", "folder": "SITES/ALPHA", "host": "127.0.0.1", "port": 2222, "username": "alpha", "auth": "password", "save_password": True}, PW)
-    st.upsert_session({"name": "DELTA9-site", "folder": "SITES/DELTA", "host": "127.0.0.1", "port": 2222, "username": "delta", "auth": "password", "save_password": True}, PW)
+    st.upsert_session({"name": "LONDON", "folder": "PROD/ALPHA", "host": "127.0.0.1", "port": 2222, "username": "opsuser", "auth": "password", "save_password": True}, PW)
+    st.upsert_session({"name": "OSLO", "folder": "PROD/BRAVO", "host": "127.0.0.1", "port": 2222, "username": "opsuser", "auth": "password", "save_password": True}, PW)
+    st.upsert_session({"name": "DUBLIN-nosftp", "folder": "PROD/DELTA", "host": "127.0.0.1", "port": 2224, "username": "opsuser", "auth": "password", "save_password": True}, PW)
+    st.upsert_session({"name": "LONDON-site", "folder": "SITES/ALPHA", "host": "127.0.0.1", "port": 2222, "username": "alpha", "auth": "password", "save_password": True}, PW)
+    st.upsert_session({"name": "DUBLIN-site", "folder": "SITES/DELTA", "host": "127.0.0.1", "port": 2222, "username": "delta", "auth": "password", "save_password": True}, PW)
     st.update_settings({"ai": {"provider": "openrouter", "base_url": burl, "model": "test/model-vision", "stream": True, "mode": "ask"}})
     st.secrets.set("ai_key:openrouter", "test-key-openrouter")
     chrome = os.environ.get("E2E_CHROME") or shutil.which("google-chrome") or shutil.which("chromium")
@@ -214,7 +214,7 @@ async def run(out: Path):
             legacy = home / ".config" / "dheerterm"
             legacy.mkdir(parents=True)
             (legacy / "settings.json").write_text(json.dumps({"theme": "midnight", "font_size": 15, "ai": {"provider": "openrouter", "model": "auto"}}))
-            (legacy / "sessions.json").write_text(json.dumps({"folders": ["PROD/ALPHA"], "sessions": [{"id": "a1", "name": "ALPHA9-old", "folder": "PROD/ALPHA", "host": "10.20.30.40", "port": 22}]}))
+            (legacy / "sessions.json").write_text(json.dumps({"folders": ["PROD/ALPHA"], "sessions": [{"id": "a1", "name": "LONDON-old", "folder": "PROD/ALPHA", "host": "10.20.30.40", "port": 22}]}))
             (legacy / "kb").mkdir(); (legacy / "kb" / "runbook.md").write_text("# kept\n")
             env = {k: v for k, v in os.environ.items() if k not in ("DVSYNQ_HOME", "DHEERTERM_HOME")}
             env.update(HOME=str(home), PYTHONPATH=str(ROOT))
@@ -224,7 +224,7 @@ async def run(out: Path):
             d = json.loads(res.stdout.strip().splitlines()[-1]) if res.returncode == 0 else {}
             new = home / ".config" / "dvsynq"
             S(r, "DheerTerm data folder copied to the DVSynq folder on first start", d.get("root") == str(new) and (new / "MIGRATED_FROM.txt").exists(), d or res.stderr[-300:])
-            S(r, "sessions carried over", d.get("sessions") == ["ALPHA9-old"], d.get("sessions"))
+            S(r, "sessions carried over", d.get("sessions") == ["LONDON-old"], d.get("sessions"))
             S(r, "settings carried over (font 15) and old default theme -> DVSynq brand theme", d.get("font") == 15 and d.get("theme") == "dvsynq", d)
             S(r, "KB documents carried over", (new / "kb" / "runbook.md").exists())
             S(r, "settings now live in dvsynq.yaml", (new / "dvsynq.yaml").exists() and "font_size: 15" in (new / "dvsynq.yaml").read_text())
@@ -255,11 +255,11 @@ async def run(out: Path):
             await pg.click("[data-side=sessions]")
             await pg.evaluate("expandAllSessions()")
             tree = await pg.inner_text("#sess-tree")
-            S(r, "Connect panel lists the PROD sessions by folder", all(x in tree for x in ("ALPHA9", "BRAVO9", "DELTA9-nosftp")), tree)
-            T["alpha"] = await open_tab("ALPHA9")
+            S(r, "Connect panel lists the PROD sessions by folder", all(x in tree for x in ("LONDON", "OSLO", "DUBLIN-nosftp")), tree)
+            T["alpha"] = await open_tab("LONDON")
             await W.type_term("echo CONNECT_OK_$((6*7))\r")
-            S(r, "ALPHA9 connected to the real SSH host", await W.wait_text(T["alpha"].id, "CONNECT_OK_42"))
-        await W.step("DVSynq Connect: sessions by folder, open ALPHA9 over SSH", m_connect)
+            S(r, "LONDON connected to the real SSH host", await W.wait_text(T["alpha"].id, "CONNECT_OK_42"))
+        await W.step("DVSynq Connect: sessions by folder, open LONDON over SSH", m_connect)
         async def m_reading(r):
             await W.js("showPanel('agent')")
             await pg.fill("#agent-input", "Plese check kubectl --namespace=prod")
@@ -331,18 +331,18 @@ async def run(out: Path):
         await W.step("DVSynq Transfer: SCP mode - list, upload, download, mkdir, move, edit, delete", m_transfer_scp)
 
         async def m_transfer_fallback(r):
-            T["delta"] = await open_tab("DELTA9-nosftp")
+            T["delta"] = await open_tab("DUBLIN-nosftp")
             await pg.select_option("#sftp-via", "auto")
             sf = await W.js(f"fetch('/api/sftp/{T['delta'].id}/list?via=sftp&path=/home/opsuser').then(async r=>[r.status, await r.text()])")
             S(r, "the DELTA host really has no SFTP subsystem (SFTP-only request fails)", sf[0] >= 400 and "SFTP subsystem not available" in sf[1], sf)
             await W.js(f"S.sftp.tab = '{T['delta'].id}'; S.sftp.path = '/home/opsuser/logs'; renderSftp()")
             await pg.click("#use-scp", timeout=10000)
-            await pg.wait_for_selector("#sftp-list >> text=fileserver6.log", timeout=10000)
+            await pg.wait_for_selector("#sftp-list >> text=shop-files.log", timeout=10000)
             S(r, "the folder command is visible in the terminal", "ls -la" in W.lines(T["delta"].id, 200))
             lst = await W.js(f"api('/api/sftp/{T['delta'].id}/list?path=/home/opsuser/logs')")
-            S(r, "Auto mode uses SCP once the user chose it", lst.get("via") == "scp" and any(e["name"] == "fileserver6.log" for e in lst["entries"]))
-            d = await W.js(f"fetch('/api/sftp/{T['delta'].id}/download?path=/home/opsuser/logs/fileserver6.log').then(async r=>[r.headers.get('X-DVSynq-Via'), await r.text()])")
-            S(r, "download works on the no-SFTP host (via SCP)", d[0] == "scp" and d[1] == Path("/home/opsuser/logs/fileserver6.log").read_text())
+            S(r, "Auto mode uses SCP once the user chose it", lst.get("via") == "scp" and any(e["name"] == "shop-files.log" for e in lst["entries"]))
+            d = await W.js(f"fetch('/api/sftp/{T['delta'].id}/download?path=/home/opsuser/logs/shop-files.log').then(async r=>[r.headers.get('X-DVSynq-Via'), await r.text()])")
+            S(r, "download works on the no-SFTP host (via SCP)", d[0] == "scp" and d[1] == Path("/home/opsuser/logs/shop-files.log").read_text())
         await W.step("DVSynq Transfer: host without SFTP subsystem -> SCP after the user chooses it", m_transfer_fallback)
 
         # =========================================================== Kube
@@ -408,7 +408,7 @@ async def run(out: Path):
 
         # =========================================================== Pulse
         async def m_pulse(r):
-            T["bravo"] = await open_tab("BRAVO9")
+            T["bravo"] = await open_tab("OSLO")
             await W.js("showPanel('pulse')")
             await pg.wait_for_timeout(1500)
             S(r, "opening Pulse runs nothing", await pg.locator(".pcard").count() == 0 and not await W.js("PS.last"))
@@ -416,11 +416,11 @@ async def run(out: Path):
             pg.once("dialog", lambda d: asked.append(d.message))          # the harness accepts it
             await pg.click("#pulse-refresh")
             await pg.wait_for_selector(".pcard", timeout=30000)
-            S(r, "Probe now shows the hosts and the exact command first", asked and "ALPHA9" in asked[0] and "/proc/loadavg" in asked[0], asked)
+            S(r, "Probe now shows the hosts and the exact command first", asked and "LONDON" in asked[0] and "/proc/loadavg" in asked[0], asked)
             await pg.wait_for_timeout(500)
             d = await W.js("PS.last")
             tr = host_truth()
-            h = next(x for x in d["hosts"] if x["title"] == "ALPHA9")
+            h = next(x for x in d["hosts"] if x["title"] == "LONDON")
             S(r, f"{len(d['hosts'])} open tabs monitored", len(d["hosts"]) >= 3 and all("level" in x for x in d["hosts"]))
             S(r, "CPU count matches the host", h.get("cpus") == tr["cpus"], f"{h.get('cpus')} vs {tr['cpus']}")
             S(r, "memory total matches /proc/meminfo", abs(h.get("mem_total_mb", 0) - tr["mem_total_mb"]) <= 2, f"{h.get('mem_total_mb')} vs {tr['mem_total_mb']}")
@@ -433,7 +433,7 @@ async def run(out: Path):
 
         async def m_pulse_grade(r):
             from dvsynq import pulse as P
-            g = P.parse("7.90 6.00 5.00 2/300 1\n@\n4\n@\n16000 15500 300\n@\n/ 97%\n/var 40%\n@\n86400.0 1.0\n@\nrke2-agent.service\n@\nalpha9-dir-01\n")
+            g = P.parse("7.90 6.00 5.00 2/300 1\n@\n4\n@\n16000 15500 300\n@\n/ 97%\n/var 40%\n@\n86400.0 1.0\n@\nrke2-agent.service\n@\nlondon-dir-01\n")
             S(r, "load 7.9 on 4 CPU -> warn", g["load_per_cpu"] == 1.98)
             S(r, "98% memory and 97% disk -> crit", g["level"] == "crit" and g["mem_pct"] == 98.1 and g["disk_pct"] == 97, g)
             S(r, "failed systemd unit reported", "rke2-agent.service" in " ".join(g["issues"]), g["issues"])
@@ -455,7 +455,7 @@ async def run(out: Path):
             await pg.wait_for_selector(".hist-row", timeout=10000)
             rows = core.history.search("", limit=500)
             src = {x["source"] for x in rows}
-            S(r, "command bar command recorded (source cmdbar, session ALPHA9, host)", any(x["command"] == "echo MEMORY_CMDBAR_$((2+3))" and x["source"] == "cmdbar" and x["session"] == "ALPHA9" and x["host"] == "127.0.0.1" for x in rows))
+            S(r, "command bar command recorded (source cmdbar, session LONDON, host)", any(x["command"] == "echo MEMORY_CMDBAR_$((2+3))" and x["source"] == "cmdbar" and x["session"] == "LONDON" and x["host"] == "127.0.0.1" for x in rows))
             S(r, "Flow snippet recorded (source flow)", any(x["command"] == "df -h" and x["source"] == "flow" for x in rows))
             S(r, "Kube commands recorded with exit codes (source kube)", any(x["source"] == "kube" and "kubectl" in x["command"] for x in rows))
             S(r, "Transfer operations recorded (source transfer)", "transfer" in src, src)
@@ -526,7 +526,7 @@ async def run(out: Path):
 
         async def m_mop(r):
             from dvsynq import mop
-            m = {"title": "Restart fileserver6", "steps": [{"title": "Restart", "commands": ["kubectl -n prod-demo rollout restart deployment web"]}]}
+            m = {"title": "Restart shop-files", "steps": [{"title": "Restart", "commands": ["kubectl -n prod-demo rollout restart deployment web"]}]}
             txt, html_, sh = mop.render(m, "txt").decode("utf-8-sig"), mop.render(m, "html").decode(), mop.render(m, "sh").decode()
             S(r, "MOP .txt footer: Generated by DVSynq AI (no personal name in documents)", "Generated by DVSynq AI" in txt and "Dheeraj" not in txt)
             S(r, "MOP .html and .sh carry the product brand only", "DVSynq AI" in html_ and "Dheeraj" not in html_ and "DVSynq AI" in sh and "Dheeraj" not in sh)
@@ -537,8 +537,8 @@ async def run(out: Path):
 
         # =========================================================== tab colours + multi-tab command mode
         async def t_colours(r):
-            T["siteas"] = await open_tab("ALPHA9-site")
-            T["sitebs"] = await open_tab("DELTA9-site")
+            T["siteas"] = await open_tab("LONDON-site")
+            T["sitebs"] = await open_tab("DUBLIN-site")
             await W.js("setView('tabs')")
             cols = [t.color for t in core.tabs.tabs.values()]
             S(r, f"{len(cols)} open tabs, every one with its own colour", len(cols) >= 5 and len(set(c.upper() for c in cols)) == len(cols), cols)
@@ -563,7 +563,7 @@ async def run(out: Path):
             others = {t.color for t in core.tabs.tabs.values() if t.id != T["siteas"].id}
             S(r, "'Auto' picks a colour no other open tab uses", core.tabs.get(T["siteas"].id).color not in others and core.tabs.get(T["siteas"].id).color)
             await W.js("post('/api/settings', {tab_colors: 'folder'})")
-            c1 = core.tabs.pick_color(st.find_session("ALPHA9")); c2 = core.tabs.pick_color(st.find_session("ALPHA9-site"))
+            c1 = core.tabs.pick_color(st.find_session("LONDON")); c2 = core.tabs.pick_color(st.find_session("LONDON-site"))
             S(r, "'one colour per site folder' mode: same folder -> same colour", core.tabs.pick_color({"folder": "PROD/ALPHA"}) == c1 and c1 != c2)
             await W.js("post('/api/settings', {tab_colors: 'distinct'})")
         await W.step("Tab colours: colour picker, Auto, and 'one colour per site folder' mode", t_picker)
@@ -580,7 +580,7 @@ async def run(out: Path):
             await pg.press("#cmd-input", "Enter")
             ok = [await W.wait_text(T[k].id, "MULTITAB_TYPE_42 from", 8) for k in ("alpha", "bravo", "siteas")]
             S(r, "typed into all 3 selected terminals", all(ok), ok)
-            S(r, "... and not into the unselected DELTA9-site tab", "MULTITAB_TYPE_42" not in W.lines(T["sitebs"].id))
+            S(r, "... and not into the unselected DUBLIN-site tab", "MULTITAB_TYPE_42" not in W.lines(T["sitebs"].id))
             S(r, "the alpha site tab ran it as its own user", "MULTITAB_TYPE_42 from alpha" in W.lines(T["siteas"].id))
             S(r, "recorded in the command history (source multitab)", any(x["source"] == "multitab" for x in core.history.search("MULTITAB_TYPE")))
             await W.js("setView('grid')"); await pg.wait_for_timeout(700)
@@ -596,9 +596,9 @@ async def run(out: Path):
             await pg.press("#cmd-input", "Enter")
             await pg.wait_for_selector("#mr-grid .mr-card .mr-out", timeout=20000); await pg.wait_for_timeout(400)
             cards = await W.js("[...document.querySelectorAll('#mr-grid .mr-card')].map(c=>[c.querySelector('b').innerText, c.querySelector('.mr-out').innerText])")
-            S(r, "3 result cards, one per selected tab", sorted(c[0] for c in cards) == sorted(["ALPHA9-site", "DELTA9-site", "ALPHA9"]), [c[0] for c in cards])
-            ld = next((c[1] for c in cards if c[0] == "DELTA9-site"), "")
-            S(r, "each card shows that host's real file (DELTA: geo-redundant, file_mediation=stopped)", "role=geo-redundant" in ld and "file_mediation=stopped" in ld
+            S(r, "3 result cards, one per selected tab", sorted(c[0] for c in cards) == sorted(["LONDON-site", "DUBLIN-site", "LONDON"]), [c[0] for c in cards])
+            ld = next((c[1] for c in cards if c[0] == "DUBLIN-site"), "")
+            S(r, "each card shows that host's real file (DELTA: standby, order_sync=stopped)", "role=standby" in ld and "order_sync=stopped" in ld
               and ld.strip() == Path("/home/delta/prod/app.conf").read_text().strip(), ld[:200])
             S(r, "differences against the first tab are highlighted", await W.js("document.querySelectorAll('#mr-grid .dl').length") >= 3)
             S(r, "'outputs differ' summary", "differ" in await pg.inner_text("#mr-pill"))
@@ -619,9 +619,9 @@ async def run(out: Path):
             S(r, "Cancel: nothing ran on any tab", not core.history.search("systemctl restart sshd"))
             await pg.select_option("#mt-folder", "SITES"); await pg.wait_for_timeout(200)
             sel = await W.js("selectedTabs().map(id=>S.tabs.get(id).info.title).sort()")
-            S(r, "site folder 'SITES' selects every open tab of that folder", sel == ["ALPHA9-site", "DELTA9-site"], sel)
+            S(r, "site folder 'SITES' selects every open tab of that folder", sel == ["DUBLIN-site", "LONDON-site"], sel)
             await pg.click("#mt-inv"); await pg.wait_for_timeout(100)
-            S(r, "Invert selects the other connected tabs", "ALPHA9-site" not in await W.js("selectedTabs().map(id=>S.tabs.get(id).info.title)"))
+            S(r, "Invert selects the other connected tabs", "LONDON-site" not in await W.js("selectedTabs().map(id=>S.tabs.get(id).info.title)"))
             await pg.click("#mt-all")
         await W.step("Multi-tab mode: dangerous commands ask first; select by site folder, All, Invert", t_danger)
 
@@ -634,7 +634,7 @@ async def run(out: Path):
             await pg.click(".approval [data-ok='1']", timeout=30000)
             await pg.wait_for_selector("#agent-log .msg.ai >> text=MULTI-AI-OK", timeout=40000)
             ans = await pg.inner_text("#agent-log .msg.ai >> text=MULTI-AI-OK")
-            S(r, "'#' in multi-tab mode: Brain ran on exactly the selected tabs and compared them", "file_mediation=stopped" in ans and "max_sftp_sessions=50" in ans, ans)
+            S(r, "'#' in multi-tab mode: Brain ran on exactly the selected tabs and compared them", "order_sync=stopped" in ans and "max_sessions=50" in ans, ans)
             S(r, "Brain's run appears in the Multi-run panel", "run by DVSynq Brain" in await pg.inner_text("#mr-cmd"))
             await W.js("askAgent('Please select the ALPHA and DELTA site tabs and compare their roles')")
             await pg.wait_for_selector(".approval.othertab", timeout=30000)
@@ -643,8 +643,8 @@ async def run(out: Path):
             await pg.click(".approval:not(.othertab) [data-ok='1']", timeout=30000)
             await pg.wait_for_selector("#agent-log .msg.ai >> text=SELECT-AI-OK", timeout=40000)
             S(r, "Brain ticked the site tabs and switched the bar to Collect (select_tabs)",
-              sorted(await W.js("selectedTabs().map(id=>S.tabs.get(id).info.title)")) == ["ALPHA9-site", "DELTA9-site"] and await W.js("S.multiMode") == "collect")
-            S(r, "Brain's comparison shows both roles", "role=geo-redundant" in await pg.inner_text("#agent-log .msg.ai >> text=SELECT-AI-OK"))
+              sorted(await W.js("selectedTabs().map(id=>S.tabs.get(id).info.title)")) == ["DUBLIN-site", "LONDON-site"] and await W.js("S.multiMode") == "collect")
+            S(r, "Brain's comparison shows both roles", "role=standby" in await pg.inner_text("#agent-log .msg.ai >> text=SELECT-AI-OK"))
             await W.js("showPanel('multirun')"); await pg.wait_for_timeout(300)
         await W.step("Multi-tab with DVSynq Brain: '#' on selected tabs, Brain selects tabs and runs side by side", t_ai)
 
@@ -665,9 +665,9 @@ async def run(out: Path):
         async def c_sessions(r):
             rc, o = await cli("sessions")
             card(r, "dvsynq sessions", rc, o)
-            S(r, "dvsynq sessions lists all three PROD sessions by folder", rc == 0 and all(x in o for x in ("PROD/ALPHA/", "ALPHA9", "BRAVO9", "DELTA9-nosftp")), o[-400:])
+            S(r, "dvsynq sessions lists all three PROD sessions by folder", rc == 0 and all(x in o for x in ("PROD/ALPHA/", "LONDON", "OSLO", "DUBLIN-nosftp")), o[-400:])
             rc, o = await cli("sessions", "--json")
-            S(r, "--json is machine-readable", rc == 0 and {x["name"] for x in json.loads(o)} >= {"ALPHA9", "BRAVO9"})
+            S(r, "--json is machine-readable", rc == 0 and {x["name"] for x in json.loads(o)} >= {"LONDON", "OSLO"})
             rc, o = await cli("version")
             card(r, "dvsynq version", rc, o)
             S(r, f"dvsynq version -> DVSynq AI {__version__}", o.strip() == f"DVSynq AI {__version__}", o)
@@ -678,61 +678,61 @@ async def run(out: Path):
 
         async def c_connect(r):
             n0 = len(core.tabs.tabs)
-            rc, o = await cli("connect", "BRAVO9")
-            card(r, "dvsynq connect BRAVO9", rc, o)
+            rc, o = await cli("connect", "OSLO")
+            card(r, "dvsynq connect OSLO", rc, o)
             await pg.wait_for_timeout(1500)
             S(r, "dvsynq connect hands the session to the running window", rc == 0 and "running DVSynq window" in o, o)
-            S(r, "a new BRAVO9 tab opened in the window", len(core.tabs.tabs) == n0 + 1 and await W.js("S.tabs.get(S.active).info.title") == "BRAVO9",
+            S(r, "a new OSLO tab opened in the window", len(core.tabs.tabs) == n0 + 1 and await W.js("S.tabs.get(S.active).info.title") == "OSLO",
               await W.js("[...S.tabs.values()].map(t=>t.info.title)"))
             rc, o = await cli("connect", "NOPE")
             S(r, "unknown session -> clear error, exit 2", rc == 2 and "no saved session named 'NOPE'" in o, o)
-        await W.step("CLI: dvsynq connect ALPHA9-style -> tab opens in the running window", c_connect)
+        await W.step("CLI: dvsynq connect LONDON-style -> tab opens in the running window", c_connect)
 
         async def c_monitor(r):
-            rc, o = await cli("monitor", "ALPHA9", "DELTA9-nosftp")
-            card(r, "dvsynq monitor ALPHA9 DELTA9-nosftp", rc, o)
+            rc, o = await cli("monitor", "LONDON", "DUBLIN-nosftp")
+            card(r, "dvsynq monitor LONDON DUBLIN-nosftp", rc, o)
             tr = host_truth()
-            S(r, "Pulse table for both hosts", rc in (0, 1, 2) and "ALPHA9" in o and "DELTA9-nosftp" in o and "load/cpu" in o, o[-500:])
-            line = next((ln for ln in o.splitlines() if ln.strip().startswith("ALPHA9")), "")
+            S(r, "Pulse table for both hosts", rc in (0, 1, 2) and "LONDON" in o and "DUBLIN-nosftp" in o and "load/cpu" in o, o[-500:])
+            line = next((ln for ln in o.splitlines() if ln.strip().startswith("LONDON")), "")
             S(r, f"memory % / disk % columns match the host (~{tr['mem_pct']}% / {tr['disk_root']}%)", str(tr["disk_root"]) in line.split() or str(tr["disk_root"] + 1) in line.split() or str(tr["disk_root"] - 1) in line.split(), line)
         await W.step("CLI: dvsynq monitor (DVSynq Pulse in the console)", c_monitor)
 
         async def c_transfer(r):
             f = out / "fixtures" / "cli_up.bin"; f.write_bytes(os.urandom(200_000))
             for proto in ("sftp", "scp"):
-                rc, o = await cli(proto, "ALPHA9", "put", str(f), f"/home/opsuser/uploads/cli_{proto}.bin")
-                card(r, f"dvsynq {proto} ALPHA9 put cli_up.bin /home/opsuser/uploads/cli_{proto}.bin", rc, o)
+                rc, o = await cli(proto, "LONDON", "put", str(f), f"/home/opsuser/uploads/cli_{proto}.bin")
+                card(r, f"dvsynq {proto} LONDON put cli_up.bin /home/opsuser/uploads/cli_{proto}.bin", rc, o)
                 S(r, f"{proto}: put is byte-identical", rc == 0 and sha(Path(f"/home/opsuser/uploads/cli_{proto}.bin")) == sha(f), o)
                 dl = out / "fixtures" / f"cli_dl_{proto}.bin"
-                rc, o = await cli(proto, "ALPHA9", "get", f"/home/opsuser/uploads/cli_{proto}.bin", str(dl))
-                card(r, f"dvsynq {proto} ALPHA9 get ...", rc, o)
+                rc, o = await cli(proto, "LONDON", "get", f"/home/opsuser/uploads/cli_{proto}.bin", str(dl))
+                card(r, f"dvsynq {proto} LONDON get ...", rc, o)
                 S(r, f"{proto}: get is byte-identical ({'via ' + proto})", rc == 0 and dl.exists() and sha(dl) == sha(f) and f", {proto}," in o, o)
-            rc, o = await cli("sftp", "DELTA9-nosftp", "ls", "/home/opsuser/logs")
-            card(r, "dvsynq sftp DELTA9-nosftp ls /home/opsuser/logs", rc, o)
-            S(r, "no-SFTP host: dvsynq sftp falls back to SCP and lists files", rc == 0 and "using SCP" in o and "fileserver6.log" in o, o[-300:])
+            rc, o = await cli("sftp", "DUBLIN-nosftp", "ls", "/home/opsuser/logs")
+            card(r, "dvsynq sftp DUBLIN-nosftp ls /home/opsuser/logs", rc, o)
+            S(r, "no-SFTP host: dvsynq sftp falls back to SCP and lists files", rc == 0 and "using SCP" in o and "shop-files.log" in o, o[-300:])
         await W.step("CLI: dvsynq sftp / scp put + get (SHA-256) and SCP fallback", c_transfer)
 
         async def c_kube(r):
-            rc, o = await cli("kube", "ALPHA9", "-n", "prod-demo")
-            card(r, "dvsynq kube ALPHA9 -n prod-demo", rc, o)
+            rc, o = await cli("kube", "LONDON", "-n", "prod-demo")
+            card(r, "dvsynq kube LONDON -n prod-demo", rc, o)
             S(r, "health sweep in the console: crashy found, exit 1 (problem)", rc == 1 and "crashy" in o and "not running" in o, o[-500:])
-            rc, o = await cli("kube", "ALPHA9", "previous", "-n", "prod-demo", "--pod", "crashy")
-            card(r, "dvsynq kube ALPHA9 previous -n prod-demo --pod crashy", rc, o)
+            rc, o = await cli("kube", "LONDON", "previous", "-n", "prod-demo", "--pod", "crashy")
+            card(r, "dvsynq kube LONDON previous -n prod-demo --pod crashy", rc, o)
             S(r, "previous logs show the root cause", "cannot connect to postgres-db:5432" in o, o[-300:])
         await W.step("CLI: dvsynq kube (health sweep + previous logs)" + (" - real kind cluster" if kube_real else " - kubectl stand-in"), c_kube)
 
         async def c_ask(r):
             n0 = len(brain.requests)
-            rc, o = await cli("ask", "Why are my Kubernetes pods restarting?", "--session", "ALPHA9", "--yes", timeout=240)
-            card(r, 'dvsynq ask "Why are my Kubernetes pods restarting?" --session ALPHA9', rc, o)
+            rc, o = await cli("ask", "Why are my Kubernetes pods restarting?", "--session", "LONDON", "--yes", timeout=240)
+            card(r, 'dvsynq ask "Why are my Kubernetes pods restarting?" --session LONDON', rc, o)
             S(r, "Noninteractive --yes cannot authorize a terminal command", "APPROVAL NEEDED" in o and "no interactive console" in o, o[-500:])
             S(r, "the tool step is shown in the console", "› " in o and "health" in o.lower())
-            rc, o = await cli("ask", "Find certificates expiring in 30 days", "--session", "ALPHA9", "--yes", timeout=240)
-            card(r, 'dvsynq ask "Find certificates expiring in 30 days" --session ALPHA9 --yes', rc, o)
+            rc, o = await cli("ask", "Find certificates expiring in 30 days", "--session", "LONDON", "--yes", timeout=240)
+            card(r, 'dvsynq ask "Find certificates expiring in 30 days" --session LONDON --yes', rc, o)
             S(r, "Certificate command requires interactive approval", "APPROVAL NEEDED" in o and "no interactive console" in o, o[-500:])
             S(r, "model received real tool output from the host", len(brain.requests) > n0 + 2)
-            rc, o = await cli("ai", "--session", "ALPHA9", stdin="Kubernetes health sweep please\n/exit\n", timeout=240)
-            card(r, "dvsynq ai --session ALPHA9   (typed: 'Kubernetes health sweep please', then /exit)", rc, o)
+            rc, o = await cli("ai", "--session", "LONDON", stdin="Kubernetes health sweep please\n/exit\n", timeout=240)
+            card(r, "dvsynq ai --session LONDON   (typed: 'Kubernetes health sweep please', then /exit)", rc, o)
             S(r, "dvsynq ai: interactive chat answers and exits cleanly", rc == 0 and "brain ›" in o and "you ›" in o, o[-300:])
         await W.step("CLI: dvsynq ask / ai (DVSynq Brain in the console, tools on the real host)", c_ask)
 
@@ -754,7 +754,7 @@ async def run(out: Path):
         # =========================================================== DVSynq Transfer - WinSCP-style dual pane
         LOC = Path(tempfile.mkdtemp(prefix="dvs_local_"))
         (LOC / "deploy-bundle" / "manifests").mkdir(parents=True)
-        (LOC / "deploy-bundle" / "README.txt").write_text("bundle for ALPHA9\n")
+        (LOC / "deploy-bundle" / "README.txt").write_text("bundle for LONDON\n")
         (LOC / "deploy-bundle" / "manifests" / "app.yaml").write_text("apiVersion: v1\nkind: ConfigMap\nmetadata: {name: app}\n")
         (LOC / "deploy-bundle" / "manifests" / "big.bin").write_bytes(os.urandom(400_000))
         (LOC / "notes.txt").write_text("local notes\n")
@@ -887,7 +887,7 @@ async def run(out: Path):
             CFG["file"], CFG["doc"] = (files[0] if files else None), doc
             names = {x["name"] for x in doc.get("sessions", [])}
             S(r, "all sessions, folders, settings, snippets and layouts are in it",
-              names >= {"ALPHA9", "BRAVO9", "DELTA9-nosftp", "ALPHA9-site", "DELTA9-site"} and "PROD/ALPHA" in doc.get("folders", [])
+              names >= {"LONDON", "OSLO", "DUBLIN-nosftp", "LONDON-site", "DUBLIN-site"} and "PROD/ALPHA" in doc.get("folders", [])
               and doc.get("settings", {}).get("ai", {}).get("model") == "test/model-vision" and doc.get("snippets"), sorted(names))
             blob = json.dumps(doc)
             S(r, "passwords and the API key are encrypted, never in plain text", PW not in blob and "test-key-openrouter" not in blob
@@ -896,29 +896,29 @@ async def run(out: Path):
         await W.step("Configuration export: everything to one file, passwords encrypted with a passphrase", cfg_export)
 
         async def cfg_import(r):
-            gone = st.find_session("BRAVO9")
+            gone = st.find_session("OSLO")
             await W.js(f"api('/api/sessions/{gone['id']}', {{method: 'DELETE'}})")
             await pg.wait_for_timeout(500)
             st.update_settings({"theme": "dracula"})
-            S(r, "BRAVO9 deleted and theme changed (to be restored)", not st.find_session("BRAVO9") and st.settings["theme"] == "dracula")
+            S(r, "OSLO deleted and theme changed (to be restored)", not st.find_session("OSLO") and st.settings["theme"] == "dracula")
             await W.js("document.querySelectorAll('.overlay').forEach(o => o.remove())")
             await W.js("tool('import')")
             await pg.wait_for_selector("#cfg-imp-file", state="attached")
             await pg.fill("#cfg-imp-pass", "wrong-pass")
             await pg.set_input_files("#cfg-imp-file", str(CFG["file"]))
             await pg.wait_for_selector("#cfg-imp-res >> text=wrong passphrase", timeout=20000)
-            S(r, "a wrong passphrase is refused and nothing is imported", not st.find_session("BRAVO9"))
+            S(r, "a wrong passphrase is refused and nothing is imported", not st.find_session("OSLO"))
             await pg.fill("#cfg-imp-pass", "Backup-Pass-2026")
             await pg.set_input_files("#cfg-imp-file", str(CFG["file"]))
             await pg.wait_for_function("document.querySelector('#cfg-imp-res').innerText.startsWith('✔ Imported')", timeout=20000)
-            b9 = st.find_session("BRAVO9")
-            S(r, "merge restored BRAVO9 with its saved password", bool(b9) and st.session_password(b9["id"]) == PW)
-            S(r, "existing sessions updated, not duplicated", sum(1 for x in st.sessions if x["name"] == "ALPHA9") == 1)
+            b9 = st.find_session("OSLO")
+            S(r, "merge restored OSLO with its saved password", bool(b9) and st.session_password(b9["id"]) == PW)
+            S(r, "existing sessions updated, not duplicated", sum(1 for x in st.sessions if x["name"] == "LONDON") == 1)
             S(r, "settings restored (theme back from dracula)", st.settings["theme"] != "dracula", st.settings["theme"])
             bk = sorted((st.root / "backups").glob("dvsynq-config-*.json"), key=lambda x: x.stat().st_mtime)
             S(r, "the configuration before the import was backed up", bk and "dracula" in bk[-1].read_text(), [x.name for x in bk])
             await pg.evaluate("expandAllSessions()")
-            await pg.wait_for_function("document.querySelector('#sess-tree') && document.querySelector('#sess-tree').innerText.includes('BRAVO9')", timeout=10000)
+            await pg.wait_for_function("document.querySelector('#sess-tree') && document.querySelector('#sess-tree').innerText.includes('OSLO')", timeout=10000)
             S(r, "Connect panel shows the restored session at once", True)
         await W.step("Configuration import: preview, wrong passphrase refused, merge restores sessions + passwords + settings, backup first", cfg_import)
 
@@ -937,10 +937,10 @@ async def run(out: Path):
             (rc1, o1), (rc2, o2), (rc3, o3) = CFG["cli"]
             S(r, "dvsynq config --export writes the same configuration", rc1 == 0 and "passwords/keys (encrypted)" in o1 and exp.exists(), o1[-300:])
             S(r, "dvsynq config --import on a new PC (merge)", rc2 == 0 and "sessions added" in o2, o2[-300:])
-            S(r, "the new PC has every session", rc3 == 0 and all(x in o3 for x in ("ALPHA9", "BRAVO9", "DELTA9-nosftp")), o3[-400:])
+            S(r, "the new PC has every session", rc3 == 0 and all(x in o3 for x in ("LONDON", "OSLO", "DUBLIN-nosftp")), o3[-400:])
             from dvsynq.config import Store as _St
             nst = _St(fresh)
-            S(r, "passwords decrypted on the new PC", nst.session_password(nst.find_session("ALPHA9")["id"]) == PW)
+            S(r, "passwords decrypted on the new PC", nst.session_password(nst.find_session("LONDON")["id"]) == PW)
         await W.step("CLI: dvsynq config --export / --import (move to a new PC)", cfg_cli)
 
         async def ui_minimal(r):

@@ -6,7 +6,7 @@ Your data is in `%APPDATA%\DVSynq`. **File → Open data folder** opens it. To u
 |---|---|
 | `dvsynq.yaml` | Settings. You can edit it while DVSynq is closed. A damaged file is set aside and DVSynq starts with defaults. |
 | `sessions.json`, `identities.json`, `tunnels.json`, `snippets.json`, `macros.json`, `layouts.json` | Your sessions and what belongs to them |
-| `secrets.json` | Passwords and API keys, encrypted with Windows DPAPI |
+| `secrets.json` | Passwords (also of proxies) and API keys, encrypted with Windows DPAPI |
 | `known_hosts` | Keys of the servers you connected to |
 | `keys\` | Private keys you imported |
 | `dvsynq.db` | Command history |
@@ -16,6 +16,8 @@ Your data is in `%APPDATA%\DVSynq`. **File → Open data folder** opens it. To u
 | `logs\` | Session logs and the start-up log |
 | `agent\` | Conversations with Brain |
 | `backups\` | Configuration saved before each import |
+
+**Logon actions, startup commands and notes of a session are stored readable** in `sessions.json`. Do not put a password there. Save it in the session or in the credential vault.
 
 DPAPI ties secrets to your Windows account. Copying the folder to another PC does not carry your passwords with it. Use [export and import](sessions.md#back-up-and-move-to-another-pc) with a passphrase instead.
 

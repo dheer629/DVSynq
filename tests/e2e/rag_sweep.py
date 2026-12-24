@@ -141,12 +141,12 @@ async def run(out: Path):
         await W.step("Golden question set: retrieval quality (hit@1 / hit@3)", s_golden)
 
         async def s_cite(r):
-            await kbq("scale statefulset fileserver6")
+            await kbq("scale statefulset shop-files")
             await pg.click("#kb-results .kbhit >> nth=0")
             await pg.wait_for_selector(".overlay pre.kbdoc")
             await pg.wait_for_timeout(400)
             hl = await W.js("[...document.querySelectorAll('.overlay pre.kbdoc span.hl')].map(s=>s.innerText).join('\\n')")
-            S(r, "citation opens the PDF text at the cited line (highlighted)", "app-data-fileserver6" in hl, hl[:300])
+            S(r, "citation opens the PDF text at the cited line (highlighted)", "shop-files" in hl, hl[:300])
             S(r, "page marker visible for PDF citations", "page 2" in await pg.inner_text(".overlay .kbdoc"))
             await pg.screenshot(path=str(W.shots / f"S{W.n:02d}a_citation_viewer.png"))
             resp = await pg.request.get(W.base + "/api/kb/doc?doc=" + "user:ALPHA_k8s1_operations_runbook.pdf" + "&raw=1")
@@ -193,10 +193,10 @@ async def run(out: Path):
 
         async def s_agent_openai(r):
             set_ai("openrouter", stream=True)
-            ok = await ask_kb_button("patronictl failover candidate genericdb")
+            ok = await ask_kb_button("patronictl failover candidate shopdb")
             ans = await last_answer()
             S(r, "Ask the agent: run finished", ok)
-            S(r, "answer quotes the literal command from the DOCX MOP", "patronictl -c /etc/patroni.yml failover --candidate genericdb-1" in ans, ans)
+            S(r, "answer quotes the literal command from the DOCX MOP", "patronictl -c /etc/patroni.yml failover --candidate shopdb-1" in ans, ans)
             S(r, "answer cites the source passage [doc:line]", "user:CHARLIE_GenericDB_failover_MOP.docx:" in ans, ans)
             calls = [t.get("function", {}).get("name") for q in brain.requests[-3:] for m in q["body"]["messages"] if m["role"] == "assistant" for t in (m.get("tool_calls") or [])]
             S(r, "agent used kb_search then kb_read (line range)", "kb_search" in calls and "kb_read" in calls, calls)
@@ -205,10 +205,10 @@ async def run(out: Path):
 
         async def s_agent_pdf_anthropic(r):
             set_ai("anthropic", model="claude-test", stream=False)
-            ok = await ask_kb_button("delete secret app-tls-ingress certificate renew")
+            ok = await ask_kb_button("delete secret shop-ingress certificate renew")
             ans = await last_answer()
             S(r, "Anthropic protocol run finished", ok)
-            S(r, "answer quotes the PDF command and cites the page", "delete secret app-tls-ingress" in ans and "(page 3)" in ans, ans)
+            S(r, "answer quotes the PDF command and cites the page", "delete secret shop-ingress" in ans and "(page 3)" in ans, ans)
         await W.step("Agent RAG from the compressed PDF (Anthropic protocol)", s_agent_pdf_anthropic)
 
         async def s_agent_nomatch(r):
@@ -219,9 +219,9 @@ async def run(out: Path):
         await W.step("Agent RAG: question not covered by the KB", s_agent_nomatch)
 
         async def s_learned(r):
-            doc = core.kb.add("ALPHA fileserver6 lock fix", "Symptom: fileserver6 CrashLoopBackOff\nFix: remove /var/lib/fs6/lock then scale to 2", learned=True)
+            doc = core.kb.add("ALPHA shop-files lock fix", "Symptom: shop-files CrashLoopBackOff\nFix: remove /var/lib/fs6/lock then scale to 2", learned=True)
             await pg.wait_for_timeout(300)
-            hits = await kbq("fileserver6 lock")
+            hits = await kbq("shop-files lock")
             S(r, "agent-learned fix is searchable and ranked first (learned boost)", hits and hits[0]["doc"] == doc, hits[:2])
         await W.step("Learned fixes join the RAG index", s_learned)
 
@@ -232,10 +232,10 @@ async def run(out: Path):
             await pg.wait_for_timeout(300)
             S(r, "New cheat sheet dialog: 'also save to the local RAG folder' is ticked by default", await pg.is_checked("#cs-mem"))
             await pg.fill("#cs-title", "BRAVO Kubernetes quick reference")
-            await pg.fill("#cs-env", "BRAVO PROD - bravo9-11-k8s2-oidc")
+            await pg.fill("#cs-env", "BRAVO PROD - oslo-cluster2")
             await pg.fill("#cs-aud", "On-call engineers")
-            await pg.fill("#cs-items", "## Pods\nkubectl --context bravo9-11-k8s2-oidc -n bravo9-prod-app get pods -o wide :: List pods with their nodes\n"
-                          "## Logs\nkubectl --context bravo9-11-k8s2-oidc -n bravo9-prod-app logs deploy/fileserver6 --tail=200 :: Last 200 log lines")
+            await pg.fill("#cs-items", "## Pods\nkubectl --context oslo-cluster2 -n oslo-shop get pods -o wide :: List pods with their nodes\n"
+                          "## Logs\nkubectl --context oslo-cluster2 -n oslo-shop logs deploy/shop-files --tail=200 :: Last 200 log lines")
             await pg.fill("#cs-tips", "Add --previous to read a crashed container's last run")
             await pg.screenshot(path=str(W.shots / f"S{W.n:02d}a_cheatsheet_dialog.png"))
             await pg.click(".modal .btn.primary")
@@ -251,7 +251,7 @@ async def run(out: Path):
             S(r, "HTML cheat sheet shows sections and commands", "Last 200 log lines" in await pg.inner_text("body"))
             await pg.goto(link)
             await pg.wait_for_timeout(900)
-            hits = await kbq("bravo quick reference logs fileserver6")
+            hits = await kbq("bravo quick reference logs shop-files")
             S(r, "Memory search finds the cheat sheet first", hits and hits[0]["doc"].startswith("user:Cheatsheets/"), hits[:2])
             await pg.screenshot(path=str(W.shots / f"S{W.n:02d}c_cheatsheet_in_memory.png"))
             t = await core.agent.tools["create_cheatsheet"].fn(cheatsheet={"title": "DELTA SFTP quick reference", "sections": [{"title": "Sessions", "items": [

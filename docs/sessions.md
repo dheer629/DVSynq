@@ -7,6 +7,7 @@ Press **Ctrl+T** and type an address. Select **save** to keep it as a session.
 | Address | Opens |
 |---|---|
 | `user@host` or `user@host:2222` | SSH |
+| `ssh -p 2222 user@host` | SSH. The options `-p`, `-l` and `-i` work |
 | `telnet://host:23` | Telnet (not encrypted) |
 | `raw://host:7000` | A raw TCP connection |
 | `serial://COM3@115200` | A serial port |

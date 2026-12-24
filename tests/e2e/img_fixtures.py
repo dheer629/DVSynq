@@ -37,9 +37,9 @@ def _save(im, fmt, **kw):
 def make() -> list[tuple[str, bytes, str | None]]:
     random.seed(7)
     out = []
-    term = _canvas(["opsuser@alpha9-dir:~$ kubectl -n alpha9-prod-app-1131 get pods",
-                    "app-data-fileserver6-0   0/1   CrashLoopBackOff   14   2h",
-                    "walrus screenshot marker: scale statefulset app-data-fileserver6"])
+    term = _canvas(["opsuser@london-dir:~$ kubectl -n london-shop-31 get pods",
+                    "shop-files-0   0/1   CrashLoopBackOff   14   2h",
+                    "walrus screenshot marker: scale statefulset shop-files"])
     out.append(("terminal_screenshot.png", _save(term, "PNG"), "walrus screenshot marker"))
     wb = _canvas(["CHANGE FREEZE 20-24 DEC", "kangaroo whiteboard: CAB approval needed for BRAVO"], size=(1400, 360),
                  bg=(232, 230, 222), fg=(30, 40, 90), fs=44, mono=False).rotate(2.5, expand=True, fillcolor=(232, 230, 222))
@@ -64,7 +64,7 @@ def make() -> list[tuple[str, bytes, str | None]]:
             px[x, y] = tuple(max(0, c - random.randrange(60)) for c in px[x, y])
         out.append(("whiteboard_thin_font.jpg", _save(hw, "JPEG", quality=72), "wombat thin marker"))
     out.append(("network_diagram.gif", _save(_canvas(["platypus gif: bastion 10.20.30.40 port 2222"], size=(900, 120), bg=(255, 255, 255), fg=(0, 0, 0)).convert("P"), "GIF"), "platypus gif"))
-    out.append(("legacy_capture.bmp", _save(_canvas(["narwhal bmp: genericdb failover drill"], size=(900, 120)), "BMP"), "narwhal bmp"))
+    out.append(("legacy_capture.bmp", _save(_canvas(["narwhal bmp: shopdb failover drill"], size=(900, 120)), "BMP"), "narwhal bmp"))
     out.append(("teams_paste.webp", _save(_canvas(["axolotl webp: rollback helm release 41"], size=(900, 120)), "WEBP", quality=85), "axolotl webp"))
     p1 = _canvas(["SCANNED MOP PAGE 1", "pelican tiff page one: pre-checks"], size=(1000, 200), bg=(255, 255, 255), fg=(0, 0, 0))
     p2 = _canvas(["SCANNED MOP PAGE 2", "flamingo tiff page two: verification"], size=(1000, 200), bg=(255, 255, 255), fg=(0, 0, 0))

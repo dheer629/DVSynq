@@ -37,7 +37,7 @@ THEME_SHOTS = ["dvsynq", "windows-light", "system", "windows-dark", "light", "mi
 LIGHT_THEMES = {"windows-light": "#ffffff", "light": "#fafafa", "solarized-light": "#fdf6e3"}
 ANSI_DEMO = ("printf '\\033[31mred \\033[32mgreen \\033[33myellow \\033[34mblue \\033[35mmagenta \\033[36mcyan "
              "\\033[91mbright-red \\033[92mbright-green \\033[93mbright-yellow \\033[94mbright-blue \\033[0m\\n'; "
-             "printf 'ERROR pod app-fm-fileserver-7d9f5 CrashLoopBackOff\\nWARN retrying in 30s\\nOK 10.20.30.40:443 healthy Running\\n'; ls --color=always / | head -8\r")
+             "printf 'ERROR pod shop-files-7d9f5 CrashLoopBackOff\\nWARN retrying in 30s\\nOK 10.20.30.40:443 healthy Running\\n'; ls --color=always / | head -8\r")
 
 
 EVIDENCE_CSS = """body{font:14px 'Segoe UI',system-ui,Arial;margin:0;background:#f3f3f3;color:#1b1b1b}
@@ -107,6 +107,9 @@ class Sweep:
         rec["seconds"] = round(time.time() - t0, 1)
         print(f"     -> {rec['status']}  " + "; ".join(("✓ " if c["ok"] else "✗ ") + c["name"] for c in rec["checks"]) +
               (f"  ERR {rec.get('error')}" if rec.get("error") else ""), flush=True)
+        for c in rec["checks"]:
+            if not c["ok"] and c.get("evidence"):
+                print(f"        ✗ {c['name']}: {c['evidence']}", flush=True)
         self.steps.append(rec)
 
     @staticmethod
@@ -281,7 +284,7 @@ async def run(out: Path):
         await W.step("Connect (double-click) + logon actions + startup commands", s_connect)
 
         async def s_highlight(r):
-            await W.type_term("tail -n 6 /home/opsuser/logs/fileserver6.log\r")
+            await W.type_term("tail -n 6 /home/opsuser/logs/shop-files.log\r")
             await W.wait_text(W.t1, "housekeeping freed")
             raw = "".join(core.tabs.get(W.t1).replay)
             S(r, "ERROR highlighted red (SecureCRT keyword rules)", "\x1b[1;31mERROR" in raw)
@@ -710,31 +713,31 @@ async def run(out: Path):
             await W.close_modal()
             await pg.click("[data-side=tools]")
             await pg.click("[data-tool=mop]")
-            await pg.fill("#m-title", "Recover fileserver6 quota")
-            await pg.fill("#m-env", "ALPHA PROD - alpha9-11-k8s2-oidc / alpha9-prod-app-1152")
-            await pg.fill("#m-steps", "Check quota :: kubectl --context alpha9-11-k8s2-oidc -n alpha9-prod-app-1152 exec app-fm-fileserver6-0 -- df -h /data/ftp\n"
-                                      "Restart pod :: kubectl --context alpha9-11-k8s2-oidc -n alpha9-prod-app-1152 delete pod app-fm-fileserver6-0")
+            await pg.fill("#m-title", "Recover shop-files quota")
+            await pg.fill("#m-env", "ALPHA PROD - london-cluster2 / london-shop-52")
+            await pg.fill("#m-steps", "Check quota :: kubectl --context london-cluster2 -n london-shop-52 exec shop-files-0 -- df -h /data/ftp\n"
+                                      "Restart pod :: kubectl --context london-cluster2 -n london-shop-52 delete pod shop-files-0")
             await pg.check(".m-fmt[value=md]")
             await pg.click(".mf >> text=Create")
-            await pg.wait_for_selector("#docs-list >> text=Recover_fileserver6_quota")
+            await pg.wait_for_selector("#docs-list >> text=Recover_shop_files_quota")
             docs = data / "documents"
-            txt = next(docs.glob("*Recover_fileserver6_quota.txt")).read_bytes()
-            pdf = next(docs.glob("*Recover_fileserver6_quota.pdf")).read_bytes()
-            S(r, "Notepad++ txt (CRLF) with literal commands", b"\r\n" in txt and b"alpha9-prod-app-1152 delete pod" in txt)
+            txt = next(docs.glob("*Recover_shop_files_quota.txt")).read_bytes()
+            pdf = next(docs.glob("*Recover_shop_files_quota.pdf")).read_bytes()
+            S(r, "Notepad++ txt (CRLF) with literal commands", b"\r\n" in txt and b"london-shop-52 delete pod" in txt)
             S(r, "native PDF valid", pdf.startswith(b"%PDF") and b"%%EOF" in pdf[-20:])
             S(r, "html + md also written", any(docs.glob("*.html")) and any(docs.glob("*.md")))
-            art = data / "kb" / "MOP" / "Recover fileserver6 quota.md"
-            S(r, "the MOP is also filed in the local RAG folder (kb/MOP)", art.exists() and "delete pod app-fm-fileserver6-0" in art.read_text(encoding="utf-8"))
+            art = data / "kb" / "MOP" / "Recover shop-files quota.md"
+            S(r, "the MOP is also filed in the local RAG folder (kb/MOP)", art.exists() and "delete pod shop-files-0" in art.read_text(encoding="utf-8"))
             shutil.copytree(docs, out / "documents", dirs_exist_ok=True)
         await W.step("MOP generator (txt / pdf / html / md) + Documents panel", s_mop)
 
         async def s_mop_memory(r):
             await W.js("showPanel('kb')")
-            await pg.fill("#kb-q", "restart fileserver6 quota ftp")
+            await pg.fill("#kb-q", "restart shop-files quota ftp")
             await pg.press("#kb-q", "Enter")
-            await pg.wait_for_selector("text=Recover fileserver6 quota.md", timeout=10000)
-            hits = core.kb.search("recover fileserver6 quota")
-            S(r, "Memory finds the new MOP at once, no upload needed", any(h["doc"] == "user:MOP/Recover fileserver6 quota.md" for h in hits[:3]), hits[:1])
+            await pg.wait_for_selector("text=Recover shop-files quota.md", timeout=10000)
+            hits = core.kb.search("recover shop-files quota")
+            S(r, "Memory finds the new MOP at once, no upload needed", any(h["doc"] == "user:MOP/Recover shop-files quota.md" for h in hits[:3]), hits[:1])
         await W.step("A new MOP is searchable in Memory (automatic RAG folder)", s_mop_memory)
 
         async def s_attach(r):
@@ -750,12 +753,12 @@ async def run(out: Path):
             kinds = sorted(m["kind"] for m in metas.values())
             S(r, "uploaded + classified", kinds == ["archive", "image", "office", "pdf", "text", "text"], kinds)
             x = next(m for m in metas.values() if m["kind"] == "office")
-            S(r, "XLSX text extracted locally", "fileserver6-7d9f5\t14" in core.attachments.text(x["id"]))
+            S(r, "XLSX text extracted locally", "shop-files-7d9f5\t14" in core.attachments.text(x["id"]))
             p_ = next(m for m in metas.values() if m["kind"] == "pdf")
             S(r, "PDF text extracted locally", "rollout status" in core.attachments.text(p_["id"]))
             for f in (fx["png"], fx["log"]):
                 await pg.set_input_files("#agent-file", str(f))
-            await pg.fill("#agent-input", "Why is fileserver6 failing? (attached screenshot + log)")
+            await pg.fill("#agent-input", "Why is shop-files failing? (attached screenshot + log)")
         await W.step("AI chat attachments: image, log, PDF, XLSX, ZIP, terminal capture", s_attach)
 
         async def s_palette(r):
@@ -822,10 +825,10 @@ async def run(out: Path):
             live = [t.id for t in core.tabs.tabs.values() if t.status == "connected" and t.session.get("protocol", "ssh") == "ssh"]
             W.t1, W.t2 = live[0], live[1]
             await W.js(f"activate('{W.t1}')")
-            await W.type_term("printf 'NAME READY STATUS\\napp-gen-7d9f8b6c5d-x2k4q 0/1 CrashLoopBackOff\\nTS 1765862590 ERROR refused 10.20.30.40:8443\\nHB_%s\\n' DONE\r")
+            await W.type_term("printf 'NAME READY STATUS\\nshop-web-7d9f8b6c5d-x2k4q 0/1 CrashLoopBackOff\\nTS 1765862590 ERROR refused 10.20.30.40:8443\\nHB_%s\\n' DONE\r")
             await W.wait_text(W.t1, "HB_DONE")
             await W.js(f"activate('{W.t2}')")
-            await W.type_term("printf 'NAME READY STATUS\\napp-gen-5c6b7d8e9f-p9z8y 1/1 Running\\nHB_%s\\n' DONE\r")
+            await W.type_term("printf 'NAME READY STATUS\\nshop-web-5c6b7d8e9f-p9z8y 1/1 Running\\nHB_%s\\n' DONE\r")
             await W.wait_text(W.t2, "HB_DONE")
             ids = await W.js("[...document.querySelectorAll('#hotbar .hbt[id]')].map(b=>b.id)")
             S(r, "hot-button toolbar above the terminals (>= 25 buttons)", len(ids) >= 25, ids)
@@ -908,7 +911,7 @@ async def run(out: Path):
             for op in ("K8s pod names", "IP addresses", "Epoch → date", "Error / warning lines", "Count duplicates (uniq -c)", "Stats"):
                 await pg.click(f"[data-op='{op}']"); await pg.wait_for_timeout(150)
                 results[op] = await pg.input_value("#tw-out")
-            S(r, "extract pod names", "app-gen-7d9f8b6c5d-x2k4q" in results["K8s pod names"])
+            S(r, "extract pod names", "shop-web-7d9f8b6c5d-x2k4q" in results["K8s pod names"])
             S(r, "extract IPs", "10.20.30.40:8443" in results["IP addresses"])
             S(r, "epoch -> date", "2025-12-16T05:23:10" in results["Epoch → date"])
             S(r, "error/warning lines", "ERROR refused" in results["Error / warning lines"])
@@ -917,8 +920,8 @@ async def run(out: Path):
             S(r, "JSON pretty", '"restarts": 3' in await pg.input_value("#tw-out"))
             await pg.click("[data-op='JSON → YAML']")
             S(r, "JSON -> YAML", "restarts: 3" in await pg.input_value("#tw-out"))
-            await pg.fill("#tw-in", "alpha9-k8s1"); await pg.click("[data-op='Base64 encode']"); await pg.click("#tw-use"); await pg.click("[data-op='Base64 decode']")
-            S(r, "Base64 round-trip (chained)", await pg.input_value("#tw-out") == "alpha9-k8s1")
+            await pg.fill("#tw-in", "london-k8s1"); await pg.click("[data-op='Base64 encode']"); await pg.click("#tw-use"); await pg.click("[data-op='Base64 decode']")
+            S(r, "Base64 round-trip (chained)", await pg.input_value("#tw-out") == "london-k8s1")
             await pg.fill("#tw-in", "pod-1 pod-2"); await pg.fill("#tw-f", "pod-(\\d)"); await pg.fill("#tw-r", "node-$1"); await pg.click("#tw-rep")
             S(r, "regex replace with groups", await pg.input_value("#tw-out") == "node-1 node-2")
             await pg.click("[data-op='SHA-256']"); await pg.wait_for_timeout(200)

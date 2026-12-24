@@ -119,8 +119,12 @@ const multiSend = guard(async cmd => {
   showPanel("multirun");
   $("#mr-cmd").textContent = `$ ${cmd}   ·   running on ${ids.length} tab(s)…`;
   $("#mr-grid").innerHTML = ids.map(id => { const i = S.tabs.get(id).info; return `<div class="mr-card" style="--tc:${esc(i.color || "var(--mut)")}"><div class="mr-h"><b>${esc(i.title)}</b><span class="spinner"></span></div></div>`; }).join("");
-  const r = await post("/api/multirun", { tabs: ids, connections, command: cmd, confirmed: true });
-  showMultirun(r);
+  try { showMultirun(await post("/api/multirun", { tabs: ids, connections, command: cmd, confirmed: true })); }
+  catch (e) {
+    $("#mr-cmd").textContent = `$ ${cmd}   ·   did not run: ${e.message}`;
+    $$("#mr-grid .spinner").forEach(x => x.remove());
+    throw e;
+  }
 });
 function multiAsk(q) {
   const ids = selectedTabs().filter(id => S.tabs.get(id).info.status === "connected");

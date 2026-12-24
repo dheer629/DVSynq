@@ -56,7 +56,7 @@ Secrets are never written there (they stay encrypted in secrets.json).
 - Footer status bar: connection status, latency (SSH keepalive RTT), bytes, log/recording indicators.
 
 ## Quick connect
-Type `user@host:port` in the quick connect box and press Enter. Prefix with `telnet://`, `raw://`, `serial://COM3@115200` or `local://` for other protocols. Tick "save" to store it as a session.
+Type `user@host:port` or `ssh -p 2222 user@host` in the quick connect box and press Enter. Prefix with `telnet://`, `raw://`, `serial://COM3@115200` or `local://` for other protocols. Tick "save" to store it as a session.
 
 ## Sessions and folders
 - New session: sidebar "+" button or Ctrl+N. Fields: name, folder (use `/` for nesting, e.g. `PROD/ALPHA`), protocol, host, port, username, authentication (auto, password, key, agent/Pageant), key file (PuTTY .ppk, OpenSSH or .pem, no conversion needed), identity (credential vault), jump host (another saved SSH session used as bastion).

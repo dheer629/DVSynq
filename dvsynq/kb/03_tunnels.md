@@ -29,7 +29,7 @@ Need root on Linux for remote listeners. Use a high port (e.g. 10000 + port).
 Bind listen_host to 0.0.0.0 and allow the port in Windows Firewall: `netsh advfirewall firewall add rule name="DVSynq tunnel 16443" dir=in action=allow protocol=TCP localport=16443` (admin).
 
 ## Kubernetes API through a tunnel
-- Tunnel: L 127.0.0.1:16443 -> 127.0.0.1:6443 via the director host.
+- Tunnel: L 127.0.0.1:16443 -> 127.0.0.1:6443 via the SSH gateway.
 - kubeconfig: `server: https://127.0.0.1:16443`. The API certificate is not issued for 127.0.0.1, so add `tls-server-name: <original api host name>` to the cluster entry instead of disabling TLS verification.
 
 ## Common service ports

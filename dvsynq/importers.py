@@ -311,7 +311,7 @@ def import_mobaxterm(text: str) -> list[dict]:
         if "=" not in line or "#" not in line:
             continue
         name, val = line.split("=", 1)
-        m = re.match(r"^#(\d+)#\d+%(.*)$", val)
+        m = re.match(r"^\s*#(\d+)#\d+%(.*)$", val)        # MobaXterm writes "name= #109#…", with a space
         if not m:
             continue
         proto = MOBA_TYPES.get(m.group(1))

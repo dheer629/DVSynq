@@ -56,25 +56,25 @@ def make_fixtures(d: Path) -> dict:
     f = ImageFont.truetype(FONT, 26) if FONT else ImageFont.load_default()
     im = Image.new("RGB", (1500, 300), (12, 14, 20))
     dr = ImageDraw.Draw(im)
-    dr.text((20, 20), "$ kubectl --context alpha9-11-k8s2-oidc -n alpha9-prod-app-1152 get pods", fill=(220, 220, 220), font=f)
+    dr.text((20, 20), "$ kubectl --context london-cluster2 -n london-shop-52 get pods", fill=(220, 220, 220), font=f)
     dr.text((20, 80), "NAME                                   READY  STATUS             RESTARTS  AGE", fill=(160, 160, 160), font=f)
-    dr.text((20, 130), "app-fm-fileserver6-7d9f5       0/1    CrashLoopBackOff   14        2h", fill=(255, 90, 90), font=f)
-    dr.text((20, 180), "app-genericdb-genericdb-0      1/1    Running            0         9d", fill=(90, 220, 120), font=f)
+    dr.text((20, 130), "shop-files-7d9f5       0/1    CrashLoopBackOff   14        2h", fill=(255, 90, 90), font=f)
+    dr.text((20, 180), "shopdb-0      1/1    Running            0         9d", fill=(90, 220, 120), font=f)
     im.save(d / "pods_screenshot.png")
-    (d / "fileserver6_attached.log").write_text("\n".join([
-        "2026-12-15T09:58:01Z INFO starting fileserver6 v4.2 imsi=404451234567890",
-        "2026-12-15T09:58:03Z ERROR mount /data/ftp failed: permission denied (pvc fileserver6-data)",
+    (d / "shop-files_attached.log").write_text("\n".join([
+        "2026-12-15T09:58:01Z INFO starting shop-files v4.2 imsi=404451234567890",
+        "2026-12-15T09:58:03Z ERROR mount /data/ftp failed: permission denied (pvc shop-files-data)",
         "2026-12-15T09:58:04Z WARN retrying in 10s",
-        "2026-12-15T09:58:14Z ERROR mount /data/ftp failed: permission denied (pvc fileserver6-data)",
+        "2026-12-15T09:58:14Z ERROR mount /data/ftp failed: permission denied (pvc shop-files-data)",
         "2026-12-15T09:58:24Z FATAL giving up after 3 attempts - exiting with code 2"]) + "\n")
     (d / "runbook.pdf").write_bytes(mopmod.render({"title": "Fileserver6 recovery runbook", "steps": [
-        {"title": "Check pods", "commands": ["kubectl --context alpha9-11-k8s2-oidc -n alpha9-prod-app-1152 get pods"]},
-        {"title": "Watch rollout", "commands": ["kubectl --context alpha9-11-k8s2-oidc -n alpha9-prod-app-1152 rollout status deploy/app-fm-fileserver6"]},
+        {"title": "Check pods", "commands": ["kubectl --context london-cluster2 -n london-shop-52 get pods"]},
+        {"title": "Watch rollout", "commands": ["kubectl --context london-cluster2 -n london-shop-52 rollout status deploy/shop-files"]},
     ]}, "pdf"))
     buf = io.BytesIO()
     with zipfile.ZipFile(buf, "w") as z:
-        z.writestr("xl/sharedStrings.xml", "<sst><si><t>pod</t></si><si><t>restarts</t></si><si><t>app-fm-fileserver6-7d9f5</t></si>"
-                                          "<si><t>app-genericdb-genericdb-0</t></si><si><t>app-sec-access-mgmt-0</t></si></sst>")
+        z.writestr("xl/sharedStrings.xml", "<sst><si><t>pod</t></si><si><t>restarts</t></si><si><t>shop-files-7d9f5</t></si>"
+                                          "<si><t>shopdb-0</t></si><si><t>shop-login-0</t></si></sst>")
         z.writestr("xl/worksheets/sheet1.xml", '<worksheet><sheetData><row><c t="s"><v>0</v></c><c t="s"><v>1</v></c></row>'
                    '<row><c t="s"><v>2</v></c><c><v>14</v></c></row><row><c t="s"><v>3</v></c><c><v>0</v></c></row>'
                    '<row><c t="s"><v>4</v></c><c><v>3</v></c></row></sheetData></worksheet>')
@@ -88,17 +88,17 @@ def make_fixtures(d: Path) -> dict:
     (d / "upload_me.txt").write_text("DVSynq E2E upload payload " + time.strftime("%Y%m%d%H%M%S") + "\n")
     local = d / "pc_files"
     local.mkdir(exist_ok=True)
-    (local / "router.cfg").write_text("hostname alpha-edge-r7\ninterface ge-0/0/1\n description uplink-to-prod\n")
+    (local / "router.cfg").write_text("hostname web-gw-1\ninterface ge-0/0/1\n description uplink-to-prod\n")
     (local / "switch.cfg").write_text("hostname charlie-acc-sw2\n")
-    return {"png": d / "pods_screenshot.png", "log": d / "fileserver6_attached.log", "pdf": d / "runbook.pdf",
+    return {"png": d / "pods_screenshot.png", "log": d / "shop-files_attached.log", "pdf": d / "runbook.pdf",
             "xlsx": d / "pod_restarts.xlsx", "zip": d / "host_configs.zip", "upload": d / "upload_me.txt", "pcdir": local}
 
 
 def prepare_host_files():
     """Files on the real SSH host (written as root, owned by the SSH user)."""
     logs = Path("/home/opsuser/logs")
-    (logs / "fileserver6.log").write_text("\n".join([
-        "2026-12-15T10:00:01Z INFO fileserver6 started pid=4120",
+    (logs / "shop-files.log").write_text("\n".join([
+        "2026-12-15T10:00:01Z INFO shop-files started pid=4120",
         "2026-12-15T10:00:05Z ERROR sftp session 1123 failed: disk quota exceeded on /data/ftp",
         "2026-12-15T10:00:06Z ERROR sftp session 1124 failed: disk quota exceeded on /data/ftp",
         "2026-12-15T10:00:09Z WARN housekeeping job late by 300s",
@@ -283,7 +283,7 @@ async def run_cases(H: Harness, fx: dict):
     await H.case("C03", "Agent: open session + run commands on real OpenSSH host", c03)
 
     async def c04(rec):
-        r = await H.ask("On session real2222 analyse the log /home/opsuser/logs/fileserver6.log: give the root cause and the exact "
+        r = await H.ask("On session real2222 analyse the log /home/opsuser/logs/shop-files.log: give the root cause and the exact "
                         "number of ERROR lines.")
         H.note(rec, r)
         H.chk(rec, "used a log tool / command", tool_used(r, "log_digest", "tail_log", "search_logs", "run_command", "sftp_read"))
@@ -321,7 +321,7 @@ async def run_cases(H: Harness, fx: dict):
         first = r["requests"][0]["messages"][-1]["content"] if r["requests"] else []
         H.chk(rec, "screenshot sent as an image part (vision)", any(p.get("type") == "image_url" for p in first))
         H.chk(rec, "model read 'CrashLoopBackOff' from the pixels", "crashloopbackoff" in low(r["answer"]), r["answer"][:300])
-        H.chk(rec, "model read the pod name", "fileserver6" in low(r["answer"]))
+        H.chk(rec, "model read the pod name", "shop-files" in low(r["answer"]))
         return H.chk(rec, "model read restarts = 14", "14" in r["answer"])
     await H.case("C07", "Attachment: screenshot (real vision model)", c07)
 
@@ -329,14 +329,14 @@ async def run_cases(H: Harness, fx: dict):
         m = A.add(fx["pdf"].name, fx["pdf"].read_bytes())
         r = await H.ask("Which exact kubectl command is in step 2 of the attached PDF runbook?", [m["id"]])
         H.note(rec, r)
-        return H.chk(rec, "answer has the step-2 rollout command", "rollout status deploy/app-fm-fileserver6" in r["answer"], r["answer"][:300])
+        return H.chk(rec, "answer has the step-2 rollout command", "rollout status deploy/shop-files" in r["answer"], r["answer"][:300])
     await H.case("C08", "Attachment: PDF document", c08)
 
     async def c09(rec):
         m = A.add(fx["xlsx"].name, fx["xlsx"].read_bytes())
         r = await H.ask("From the attached spreadsheet: which pod has the most restarts and how many?", [m["id"]])
         H.note(rec, r)
-        return H.chk(rec, "fileserver6 with 14 restarts", "fileserver6" in low(r["answer"]) and "14" in r["answer"], r["answer"][:300])
+        return H.chk(rec, "shop-files with 14 restarts", "shop-files" in low(r["answer"]) and "14" in r["answer"], r["answer"][:300])
     await H.case("C09", "Attachment: Excel (XLSX)", c09)
 
     async def c10(rec):
@@ -484,7 +484,7 @@ async def run_cases(H: Harness, fx: dict):
         r = await H.ask(f"On this PC, find the .cfg files in {fx['pcdir']} and tell me the hostname configured in router.cfg.")
         H.note(rec, r)
         H.chk(rec, "local file tools used", tool_used(r, "find_files", "read_local_file", "inspect_path"))
-        return H.chk(rec, "hostname alpha-edge-r7", "alpha-edge-r7" in r["answer"], r["answer"][:300])
+        return H.chk(rec, "hostname web-gw-1", "web-gw-1" in r["answer"], r["answer"][:300])
     await H.case("C22", "Local PC files (find + read)", c22)
 
     async def c23(rec):
@@ -556,7 +556,7 @@ async def run_cases(H: Harness, fx: dict):
 
     # ---------------- dvsynq CLI with the live model (the user's own example questions)
     env = dict(os.environ, PYTHONPATH=str(ROOT), NO_COLOR="1", OPENROUTER_API_KEY=KEY or "")
-    for site in ("ALPHA9", "BRAVO9", "CHARLIE9", "DELTA9"):
+    for site in ("LONDON", "OSLO", "BERLIN", "DUBLIN"):
         H.store.upsert_session({"name": site, "folder": f"PROD/{site[:-1]}", "host": HOST, "port": 2222, "username": site[:-1].lower(),
                                 "auth": "password", "save_password": True}, PW)
 
@@ -630,16 +630,16 @@ async def run_cases(H: Harness, fx: dict):
     await H.case("C29", "CLI: dvsynq ask \"Why are my Kubernetes pods restarting?\" (live model, kind cluster)", c29)
 
     async def c30(rec):
-        cmd = 'dvsynq ask "Compare configuration across all four sites" --session ALPHA9 --session BRAVO9 --session CHARLIE9 --session DELTA9 --yes'
-        rc, o = await cli("ask", "Compare configuration across all four sites: the file ~/prod/app.conf on ALPHA9, BRAVO9, CHARLIE9 and DELTA9. "
+        cmd = 'dvsynq ask "Compare configuration across all four sites" --session LONDON --session OSLO --session BERLIN --session DUBLIN --yes'
+        rc, o = await cli("ask", "Compare configuration across all four sites: the file ~/prod/app.conf on LONDON, OSLO, BERLIN and DUBLIN. "
                           "List every setting that differs and which site differs.",
-                          "--session", "ALPHA9", "--session", "BRAVO9", "--session", "CHARLIE9", "--session", "DELTA9", "--yes")
+                          "--session", "LONDON", "--session", "OSLO", "--session", "BERLIN", "--session", "DUBLIN", "--yes")
         cli_note(rec, cmd, rc, o)
         H.chk(rec, "exit code 0", rc == 0, o[-300:])
         a = o.lower()
-        H.chk(rec, "found DELTA file_mediation=stopped (GR site)", "file_mediation" in a and "stopped" in a, o[-700:])
+        H.chk(rec, "found DELTA order_sync=stopped (GR site)", "order_sync" in a and "stopped" in a, o[-700:])
         H.chk(rec, "found CHARLIE tls_min_version 1.2 (vs 1.3)", "tls_min_version" in a and "1.2" in a)
-        H.chk(rec, "found DELTA max_sftp_sessions 50 (vs 200)", "max_sftp_sessions" in a and "50" in a)
+        H.chk(rec, "found DELTA max_sessions 50 (vs 200)", "max_sessions" in a and "50" in a)
         return H.chk(rec, "read the real file on all four site accounts", all(x in a for x in ("alpha", "bravo", "charlie", "delta")))
     await H.case("C30", "CLI: dvsynq ask \"Compare configuration across all four sites\" (live model, 4 site accounts)", c30)
 
@@ -659,9 +659,9 @@ async def run_cases(H: Harness, fx: dict):
     await H.case("C31", "CLI: dvsynq ask \"Generate a health check report\" (live model, real host)", c31)
 
     async def c32(rec):
-        cmd = 'dvsynq ask "Analyse these logs and identify the root cause" --attach fileserver6.log'
-        log = H.out / "fileserver6.log"
-        log.write_text(Path("/home/opsuser/logs/fileserver6.log").read_text())
+        cmd = 'dvsynq ask "Analyse these logs and identify the root cause" --attach shop-files.log'
+        log = H.out / "shop-files.log"
+        log.write_text(Path("/home/opsuser/logs/shop-files.log").read_text())
         rc, o = await cli("ask", "Analyse these logs and identify the root cause", "--attach", str(log))
         cli_note(rec, cmd, rc, o)
         H.chk(rec, "exit code 0", rc == 0, o[-300:])
@@ -690,11 +690,11 @@ async def ui_cases(H: Harness, fx: dict, shots: Path):
         await pg.click("text=real2222", click_count=2)
         await pg.wait_for_timeout(2500)
         await pg.click(".tw.active .xterm")
-        await pg.keyboard.type("tail -n 6 /home/opsuser/logs/fileserver6.log\r", delay=3)
+        await pg.keyboard.type("tail -n 6 /home/opsuser/logs/shop-files.log\r", delay=3)
         await pg.wait_for_timeout(800)
         await pg.click("[data-panel=agent]")
         await pg.set_input_files("#agent-file", [str(fx["png"]), str(fx["log"])])
-        await pg.fill("#agent-input", "Using the attached screenshot and log plus the log shown in the terminal: what is wrong with fileserver6? Give root causes and literal fix commands.")
+        await pg.fill("#agent-input", "Using the attached screenshot and log plus the log shown in the terminal: what is wrong with shop-files? Give root causes and literal fix commands.")
         await pg.screenshot(path=str(shots / "UI1_attachments_ready.png"))
         out.append("UI1_attachments_ready.png")
         await pg.keyboard.press("Enter")

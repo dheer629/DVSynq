@@ -29,30 +29,30 @@ def kb(tmp_path):
 
 
 def test_tokenizer_stems_and_splits():
-    t = _tok("Restarting app-data-fileserver6 pods")
-    assert "restart" in t and "fileserver6" in t and "pod" in t and "app-data-fileserver6" in t
+    t = _tok("Restarting shop-web-files6 pods")
+    assert "restart" in t and "shop-web-files6" in t and "pod" in t and "files6" in t
 
 
 def test_long_text_answer_found_with_line_citation(kb):
-    filler = "\n".join(f"Step {i}: check dashboards for cluster alpha9 item {i}." for i in range(80))
-    kb.add_file("runbook.txt", (filler + "\nTo recover fileserver6 scale statefulset app-data-fileserver6 to 0 then 2.\n" + filler).encode())
-    hit = kb.search("recover fileserver6")[0]
-    assert hit["doc"] == "user:runbook.txt" and "scale statefulset app-data-fileserver6" in hit["excerpt"]
+    filler = "\n".join(f"Step {i}: check dashboards for cluster london item {i}." for i in range(80))
+    kb.add_file("runbook.txt", (filler + "\nTo recover shop-files scale statefulset shop-files to 0 then 2.\n" + filler).encode())
+    hit = kb.search("recover shop-files")[0]
+    assert hit["doc"] == "user:runbook.txt" and "scale statefulset shop-files" in hit["excerpt"]
     line = int(hit["cite"].rsplit(":", 1)[1])
     text = kb.read("user:runbook.txt", line, 15)
     assert "scale statefulset" in text                                   # citation points at the answer
 
 
 def test_pdf_and_docx_kept_as_original_and_indexed(kb):
-    pdf = mop.render({"title": "CHARLIE GenericDB failover", "steps": [{"title": "Promote", "commands": ["patronictl failover --candidate genericdb-1"]}]}, "pdf")
+    pdf = mop.render({"title": "CHARLIE GenericDB failover", "steps": [{"title": "Promote", "commands": ["patronictl failover --candidate shopdb-1"]}]}, "pdf")
     r = kb.add_file("CHARLIE failover.pdf", pdf)
     assert r["chunks"] >= 1 and not r["error"]
     assert (kb.user_dir / "CHARLIE failover.pdf").read_bytes()[:5] == b"%PDF-"     # original kept
-    hit = kb.search("patronictl failover genericdb")[0]
+    hit = kb.search("patronictl failover shopdb")[0]
     assert hit["doc"] == "user:CHARLIE failover.pdf" and "page 1" in hit["cite"]
-    kb.add_file("rollback.docx", _docx(["Rollback", "helm rollback app-bss-em 41"]))
-    assert kb.search("helm rollback bss-em")[0]["doc"] == "user:rollback.docx"
-    assert "helm rollback app-bss-em 41" in kb.read("user:rollback.docx")
+    kb.add_file("rollback.docx", _docx(["Rollback", "helm rollback shop 41"]))
+    assert kb.search("helm rollback shop")[0]["doc"] == "user:rollback.docx"
+    assert "helm rollback shop 41" in kb.read("user:rollback.docx")
     assert list(kb.cache_dir.glob("*.txt"))                               # extraction cached
 
 
@@ -103,8 +103,8 @@ def test_agent_kb_tools_cite_and_read_range(tmp_path):
 
     async def go():
         core, _ = await make_core(store)
-        core.kb.add_file("ops.txt", ("\n".join(f"filler {i}" for i in range(50)) + "\nrestart sec-access-mgmt with kubectl rollout restart\n").encode())
-        script = [{"tool_calls": [{"name": "kb_search", "arguments": {"query": "restart sec-access-mgmt"}},
+        core.kb.add_file("ops.txt", ("\n".join(f"filler {i}" for i in range(50)) + "\nrestart shop-login with kubectl rollout restart\n").encode())
+        script = [{"tool_calls": [{"name": "kb_search", "arguments": {"query": "restart shop-login"}},
                                   {"name": "kb_search", "arguments": {"query": "zzqqxx nonexistent"}},
                                   {"name": "kb_read", "arguments": {"doc": "user:ops.txt", "start_line": 49, "lines": 5}}]},
                   {"content": "done"}]
@@ -129,19 +129,19 @@ def test_every_mop_is_filed_in_the_rag_folder(tmp_path):
     from dvsynq.server import App
     core = App(Store(tmp_path))
     core.kb = KnowledgeBase(tmp_path)          # normally loaded when the server starts
-    mop = {"title": "Restart fileserver6 pods", "environment": "ALPHA PROD", "purpose": "clear a stuck mediation flow",
-           "steps": [{"title": "Restart", "commands": ["kubectl --context alpha9-11-k8s2-oidc -n prod-demo rollout restart deploy/fileserver6"]}]}
+    mop = {"title": "Restart shop-files pods", "environment": "ALPHA PROD", "purpose": "clear a stuck mediation flow",
+           "steps": [{"title": "Restart", "commands": ["kubectl --context london-cluster2 -n prod-demo rollout restart deploy/shop-files"]}]}
     r = core.create_mop(mop, ["txt"])
-    art = tmp_path / "kb" / "MOP" / "Restart fileserver6 pods.md"
+    art = tmp_path / "kb" / "MOP" / "Restart shop-files pods.md"
     assert r["files"] and r["memory"]["path"] == str(art) and r["memory"]["chunks"] >= 1 and not r["memory"]["replaced"]
-    hit = core.kb.search("restart fileserver6 rollout")[0]
-    assert hit["doc"] == "user:MOP/Restart fileserver6 pods.md" and "rollout restart deploy/fileserver6" in core.kb.read(hit["doc"])
+    hit = core.kb.search("restart shop-files rollout")[0]
+    assert hit["doc"] == "user:MOP/Restart shop-files pods.md" and "rollout restart deploy/shop-files" in core.kb.read(hit["doc"])
     # the same MOP again replaces its article; another site keeps its own
-    mop["steps"][0]["commands"] = ["kubectl -n prod-demo delete pod fileserver6-0"]
+    mop["steps"][0]["commands"] = ["kubectl -n prod-demo delete pod shop-files-0"]
     assert core.create_mop(mop, ["txt"])["memory"]["replaced"]
-    assert "rollout restart" not in art.read_text(encoding="utf-8") and "delete pod fileserver6-0" in art.read_text(encoding="utf-8")
+    assert "rollout restart" not in art.read_text(encoding="utf-8") and "delete pod shop-files-0" in art.read_text(encoding="utf-8")
     other = core.create_mop(dict(mop, environment="BRAVO PROD"), ["txt"])["memory"]
-    assert other["path"].endswith("Restart fileserver6 pods 2.md") and "ALPHA PROD" in art.read_text(encoding="utf-8")
+    assert other["path"].endswith("Restart shop-files pods 2.md") and "ALPHA PROD" in art.read_text(encoding="utf-8")
     # an article the user edited is never overwritten
     art.write_text(art.read_text(encoding="utf-8").replace("ALPHA PROD", "ALPHA PROD (checked by me)", 1), encoding="utf-8")
     assert core.create_mop(mop, ["txt"])["memory"]["path"].endswith(" 3.md") and "checked by me" in art.read_text(encoding="utf-8")

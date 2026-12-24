@@ -341,9 +341,13 @@ class TabManager:
             tabs.append(tab)
         return tabs
 
+    def _changed(self, tab: Tab) -> None:
+        if tab.id in self.tabs:                       # a late event must not bring a closed tab back into the window
+            self.emit({"t": "tab", "tab": tab.info()})
+
     def _status(self, tab: Tab, status: str, reason: str = "") -> None:
         tab.status, tab.reason = status, reason
-        self.emit({"t": "tab", "tab": tab.info()})
+        self._changed(tab)
 
     # --------------------------------------------------------------- open
     async def open(self, session: dict, password: str | None = None, cols: int = 120, rows: int = 32,
@@ -354,6 +358,9 @@ class TabManager:
         tab = reuse or Tab(self, session, title)
         if not reuse and not tab.color:
             tab.color = self.pick_color(session)
+        # PuTTY "Window": a fixed size of the session wins over the size of the pane
+        if int(session.get("cols") or 0) > 0 and int(session.get("rows") or 0) > 0:
+            cols, rows = int(session["cols"]), int(session["rows"])
         tab.cols, tab.rows = cols, rows
         if not reuse:
             self.tabs[tab.id] = tab
@@ -651,7 +658,7 @@ class TabManager:
             before = len(tab.tunnels)
             await self._start_session_tunnels(tab, tab.transport, add)
             started = len(tab.tunnels) - before
-        self.emit({"t": "tab", "tab": tab.info()})
+        self._changed(tab)
         return {"started": started, "stopped": stopped, "errors": tab.tunnel_errors or []}
 
     def _needs_username(self, tab: Tab) -> bool:
@@ -723,10 +730,20 @@ class TabManager:
             tr.preauth = pre                     # try the password on the connection that asked for it
         tab.connection_id = uuid.uuid4().hex
         tab.transport = tr
+
+        def gone() -> bool:                                # closed or reconnected while this connection was being made
+            return tab.id not in self.tabs or tab.transport is not tr
         try:
             await loop.run_in_executor(None, tr.connect)
+            if gone():
+                await loop.run_in_executor(None, tr.close)      # never keep a connection that has no tab
+                return "closed"
             tab.preauth = None
         except NeedPassword as e:
+            if gone():
+                if getattr(e, "client", None) is not None:
+                    await loop.run_in_executor(None, e.client.close)
+                return "closed"
             if getattr(e, "client", None) is not None:
                 self._drop_preauth(tab)
                 tab.preauth = (e.client, e.username)
@@ -735,6 +752,8 @@ class TabManager:
             self.emit({"t": "need_password", "tab": tab.id, "reason": str(e), "session": tab.session.get("name"), "inline": True})
             return "need_password"
         except Exception as e:
+            if gone():
+                return "closed"
             if password and "authentication failed" in str(e).lower():
                 tab.reason = "password required"
                 if "closed the connection" in str(e):
@@ -752,6 +771,8 @@ class TabManager:
             self.start_log(tab)
         tr.start_reader()
         self._status(tab, "connected")
+        if (tr.cols, tr.rows) != (tab.cols, tab.rows):     # the window was resized while the connection was being made
+            self.resize(tab, tab.cols, tab.rows)
         if tab.session.get("protocol") == "ssh" and tab.session.get("tunnels"):
             await self._start_session_tunnels(tab, tr)
         asyncio.ensure_future(self._post_login(tab))
@@ -782,6 +803,9 @@ class TabManager:
                 tn.on_event = lambda m, tab=tab: self.loop.call_soon_threadsafe(
                     self.emit, {"t": "toast", "level": "warn", "msg": f"{tab.title}: {m}"})
                 await self.loop.run_in_executor(None, tn.start)
+                if tab.id not in self.tabs or tab.transport is not tr:      # closed meanwhile: leave no open port behind
+                    await self.loop.run_in_executor(None, tn.stop)
+                    return
                 tab.tunnels.append(tn)
             except Exception as e:
                 failed.append((spec, str(e)))
@@ -809,7 +833,7 @@ class TabManager:
                 msg += ("\x1b[2m   Another program (often PuTTY/SuperPuTTY with the same session open) already has these ports."
                         " Close it, or change the local port in the session's Tunnels tab.\x1b[0m\r\n")
             tab.ingest(msg.encode())
-        self.emit({"t": "tab", "tab": tab.info()})
+        self._changed(tab)
 
     async def _post_login(self, tab: Tab) -> None:
         for act in tab.session.get("logon_actions") or []:
@@ -819,6 +843,8 @@ class TabManager:
                     await self.wait_for(tab, exp, float(act.get("timeout") or 15), since=0)
                 except asyncio.TimeoutError:
                     tab.ingest(f"\r\n[DVSynq] logon action: '{exp}' not seen, stopping actions\r\n".encode())
+                    return
+                except TransportError:                           # the tab was closed meanwhile
                     return
             if send:
                 self.write(tab, _unescape(send))
@@ -830,6 +856,13 @@ class TabManager:
                 self.write(tab, c + "\r")
                 await asyncio.sleep(0.25)
 
+    @staticmethod
+    def _fail_waiters(tab: Tab, why: str, commands_only: bool = False) -> None:
+        """Whoever waits for output of this tab gets an answer now, not after the time limit."""
+        for rx, _, f in tab.waiters:
+            if not f.done() and (not commands_only or rx.pattern.startswith("__DT")):
+                f.set_exception(TransportError(why))
+
     def _on_closed(self, tab: Tab, reason: str) -> None:
         for tn in tab.tunnels:
             tn.stop()
@@ -839,6 +872,7 @@ class TabManager:
         if tab.user_closed:
             return
         self._status(tab, "closed", reason)
+        self._fail_waiters(tab, "The connection closed while the command was running.", commands_only=True)
         tab.ingest(f"\r\n\x1b[33m[DVSynq] session closed: {reason}\x1b[0m\r\n".encode())
         if tab.session.get("auto_reconnect"):
             self._schedule_reconnect(tab)
@@ -883,9 +917,7 @@ class TabManager:
         self.tabs.pop(tab.id, None)
         if tab.id in self.order:
             self.order.remove(tab.id)
-        for _, _, f in tab.waiters:
-            if not f.done():
-                f.cancel()
+        self._fail_waiters(tab, "The tab was closed.")
         self.emit({"t": "tab_closed", "tab": tab.id})
 
     # --------------------------------------------------------------- io
@@ -974,7 +1006,7 @@ class TabManager:
         path = self.store.root / "logs" / f"{dt.datetime.now():%Y%m%d-%H%M%S}_{safe}.log"
         tab.log_fh = open(path, "a", encoding="utf-8")
         tab.log_line_start = True
-        self.emit({"t": "tab", "tab": tab.info()})
+        self._changed(tab)
         return str(path)
 
     def stop_log(self, tab: Tab) -> None:
@@ -986,7 +1018,7 @@ class TabManager:
     def start_recording(self, tab: Tab) -> None:
         tab.recording = []
         tab.rec_t = time.time()
-        self.emit({"t": "tab", "tab": tab.info()})
+        self._changed(tab)
 
     def stop_recording(self, tab: Tab, name: str) -> dict:
         steps = tab.recording or []
@@ -995,7 +1027,9 @@ class TabManager:
         if steps:
             self.store.macros[name] = macro
             self.store.save_macros()
-        self.emit({"t": "tab", "tab": tab.info()})
+        else:
+            self.emit({"t": "toast", "level": "warn", "msg": "Nothing was typed while recording, so no macro was saved."})
+        self._changed(tab)
         return macro
 
     async def play_macro(self, tab: Tab, name: str, speed: float = 1.0) -> int:
@@ -1022,7 +1056,7 @@ class TabManager:
                 tab.latency_ms = round(await asyncio.wait_for(self.loop.run_in_executor(None, ping), 8), 1)
             except Exception:
                 tab.latency_ms = None
-            self.emit({"t": "tab", "tab": tab.info()})
+            self._changed(tab)
 
 
 def _unescape(s: str) -> str:

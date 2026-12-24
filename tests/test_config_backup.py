@@ -20,7 +20,7 @@ def _populated(root: Path) -> Store:
     ident = st.upsert_identity({"name": "ops", "username": "opsuser", "auth": "password"}, "Id-Secret-1")
     st.ensure_folder("PROD/EMPTY")
     jump = st.upsert_session({"name": "JUMP1", "folder": "PROD", "host": "10.0.0.1", "save_password": True}, "Jump-Pw-1")
-    a = st.upsert_session({"name": "ALPHA9", "folder": "PROD/ALPHA", "host": "10.20.30.40", "identity": ident["id"],
+    a = st.upsert_session({"name": "LONDON", "folder": "PROD/ALPHA", "host": "10.20.30.40", "identity": ident["id"],
                            "jump_session": jump["id"], "tunnels": [{"type": "L", "listen_port": 15432, "dest_host": "db", "dest_port": 5432}]})
     st.tunnels.append({"id": "t1", "name": "pg-alpha", "session": a["id"], "type": "L", "listen_port": 25432,
                        "dest_host": "db", "dest_port": 5432})
@@ -46,7 +46,7 @@ def test_round_trip_to_a_new_pc(tmp_path):
     assert r["sessions_added"] == 2 and r["identities"] == 1 and r["tunnels"] == 1 and r["settings"] is True
     assert Path(r["backup"]).is_file()
     assert "PROD/EMPTY" in dst.folders                                    # empty folders survive
-    a, j = dst.find_session("ALPHA9"), dst.find_session("JUMP1")
+    a, j = dst.find_session("LONDON"), dst.find_session("JUMP1")
     assert a["jump_session"] == j["id"] and dst.find_identity(a["identity"])["username"] == "opsuser"
     assert a["tunnels"][0]["listen_port"] == 15432
     assert dst.tunnels[0]["session"] == a["id"]
@@ -55,7 +55,7 @@ def test_round_trip_to_a_new_pc(tmp_path):
     assert dst.settings["theme"] == "windows-light" and dst.settings["font_size"] == 15
     assert dst.session_password(j["id"]) is None and not dst.ai_api_key()      # nothing secret without a passphrase
     st3 = Store(tmp_path / "pc2")                                               # persisted to disk
-    assert st3.find_session("ALPHA9") and st3.settings["theme"] == "windows-light" and "PROD/EMPTY" in st3.folders
+    assert st3.find_session("LONDON") and st3.settings["theme"] == "windows-light" and "PROD/EMPTY" in st3.folders
 
 
 def test_passwords_travel_encrypted(tmp_path):
@@ -72,7 +72,7 @@ def test_passwords_travel_encrypted(tmp_path):
     r = backup.apply(dst, doc, passphrase="correct horse")
     j = dst.find_session("JUMP1")
     assert r["passwords"] >= 2 and dst.session_password(j["id"]) == "Jump-Pw-1"
-    ident = dst.find_identity(dst.find_session("ALPHA9")["identity"])
+    ident = dst.find_identity(dst.find_session("LONDON")["identity"])
     assert dst.secrets.get("idpw:" + ident["id"]) == "Id-Secret-1"
     other = Store(tmp_path / "pc3")
     backup.apply(other, doc, skip_secrets=True)                  # or without them
@@ -83,11 +83,11 @@ def test_merge_keeps_mine_and_replace_replaces(tmp_path):
     doc = backup.build(_populated(tmp_path / "pc1"))
     dst = Store(tmp_path / "pc2")
     mine = dst.upsert_session({"name": "MINE", "folder": "LAB", "host": "192.168.1.5"})
-    dst.upsert_session({"name": "ALPHA9", "folder": "PROD/ALPHA", "host": "1.1.1.1"})
+    dst.upsert_session({"name": "LONDON", "folder": "PROD/ALPHA", "host": "1.1.1.1"})
     r = backup.apply(dst, doc, "merge")
     assert r["sessions_added"] == 1 and r["sessions_updated"] == 1
-    assert dst.find_session(mine["id"]) and dst.find_session("ALPHA9")["host"] == "10.20.30.40"
-    assert len([s for s in dst.sessions if s["name"] == "ALPHA9"]) == 1          # updated, not duplicated
+    assert dst.find_session(mine["id"]) and dst.find_session("LONDON")["host"] == "10.20.30.40"
+    assert len([s for s in dst.sessions if s["name"] == "LONDON"]) == 1          # updated, not duplicated
     backup.apply(dst, doc, "merge")                                               # idempotent
     assert len(dst.sessions) == 3
     r = backup.apply(dst, doc, "replace")
@@ -115,7 +115,7 @@ def test_partial_export_and_session_importer_accepts_it(tmp_path):
     doc = backup.build(src, ["sessions"])
     assert "settings" not in doc and "identities" not in doc and len(doc["sessions"]) == 2
     items = detect_and_import("DVSynq-config.json", json.dumps(doc).encode())     # Import sessions understands it too
-    assert {i["name"] for i in items} == {"ALPHA9", "JUMP1"}
+    assert {i["name"] for i in items} == {"LONDON", "JUMP1"}
 
 
 def test_cli_export_import(tmp_path):

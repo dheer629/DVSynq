@@ -6,9 +6,9 @@ import pytest
 from dvsynq.config import Store
 
 CS = {"title": "BRAVO Kubernetes quick reference", "environment": "BRAVO PROD", "audience": "On-call",
-      "sections": [{"title": "Pods", "items": [{"command": "kubectl --context bravo9-11-k8s2-oidc -n bravo9-prod-app get pods -o wide",
+      "sections": [{"title": "Pods", "items": [{"command": "kubectl --context oslo-cluster2 -n oslo-shop get pods -o wide",
                                                   "description": "List pods with nodes"}]},
-                   {"title": "Logs", "items": ["kubectl --context bravo9-11-k8s2-oidc -n bravo9-prod-app logs deploy/fileserver6 --tail=200 :: Last 200 lines"]}],
+                   {"title": "Logs", "items": ["kubectl --context oslo-cluster2 -n oslo-shop logs deploy/shop-files --tail=200 :: Last 200 lines"]}],
       "tips": ["Add --previous for a crashed container"]}
 
 
@@ -22,9 +22,9 @@ def test_cheatsheet_formats(tmp_path):
     files = cheatsheet.save(CS, tmp_path, cheatsheet.FORMATS)
     assert [f.rsplit(".", 1)[1] for f in files] == ["md", "txt", "html", "pdf"]
     md = (tmp_path / files[0]).read_text(encoding="utf-8")
-    assert "## Logs" in md and "deploy/fileserver6 --tail=200" in md and "**Last 200 lines**" in md
+    assert "## Logs" in md and "deploy/shop-files --tail=200" in md and "**Last 200 lines**" in md
     txt = (tmp_path / files[1]).read_bytes()
-    assert txt.startswith(b"\xef\xbb\xbf") and b"\r\n  $ kubectl --context bravo9-11-k8s2-oidc -n bravo9-prod-app get pods -o wide\r\n" in txt
+    assert txt.startswith(b"\xef\xbb\xbf") and b"\r\n  $ kubectl --context oslo-cluster2 -n oslo-shop get pods -o wide\r\n" in txt
     assert "<section><h2>Pods</h2>" in (tmp_path / files[2]).read_text(encoding="utf-8")
     pdf = (tmp_path / files[3]).read_bytes()
     assert pdf.startswith(b"%PDF-1.4") and pdf.rstrip().endswith(b"%%EOF")

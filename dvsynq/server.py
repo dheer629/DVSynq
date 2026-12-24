@@ -23,7 +23,7 @@ from .ai.agent import Agent
 from .ai import browser_auth as authn
 from .ai.privacy import Masker, decode_jwt
 from .attachments import AttachmentStore
-from .config import IS_WINDOWS, PROVIDERS, Store
+from .config import IS_WINDOWS, PROVIDERS, Store, hide_proxy_password, keep_proxy_password
 from .history import History
 from .kb import KnowledgeBase
 from .scripting import ScriptRunner
@@ -44,6 +44,9 @@ class App:
         self.cli = cli                      # True for the dvsynq CLI: no tunnel autostart, never touches the GUI layout
         self.history = History(self.store.root / "dvsynq.db")
         self.token = secrets.token_urlsafe(24)
+        from .ai import policy
+        policy.own_patterns = lambda: (list(self.store.settings["ai"].get("extra_dangerous_patterns") or []),
+                                       list(self.store.settings["ai"].get("extra_safe_prefixes") or []))
         self.clients: set[web.WebSocketResponse] = set()
         self.ui_state: dict = {}
         self.last_tunnel_diag: dict = {}
@@ -388,7 +391,7 @@ class App:
             if not t:
                 continue
             saved = self.store.find_session(t.session.get("id", ""))
-            tabs.append({"session_id": saved["id"]} if saved else {"session": t.session, "title": t.title})
+            tabs.append({"session_id": saved["id"]} if saved else {"session": hide_proxy_password(t.session, flag=False), "title": t.title})
         lay = {"tabs": tabs, "view": self.ui_state.get("view", "tabs"), "saved": time.time(),
                "active_index": self.tabs.order.index(self.ui_state["active_tab"]) if self.ui_state.get("active_tab") in self.tabs.order else 0}
         self.store.layouts[name] = lay
@@ -579,12 +582,15 @@ def build_app(core: App) -> web.Application:
             return await handler(request)
         if request.path.startswith("/static/") or request.path in ("/favicon.ico", "/oauth/openrouter/callback") or request.path.startswith("/oauth/openrouter/callback/"):
             return await handler(request)
-        tok = request.cookies.get("dt_token") or request.query.get("t") or request.headers.get("X-DT-Token")
-        if not tok or not secrets.compare_digest(tok, core.token):
+        # One cookie per port: browsers share cookies between all ports of 127.0.0.1, so a second DVSynq, or the cookie of an
+        # earlier start, must not lock this one out. The token in the start link counts too, also next to an old cookie.
+        name = "dvsynq_token_" + str(request.url.port or 0)
+        given = (request.cookies.get(name), request.query.get("t"), request.headers.get("X-DT-Token"))
+        if not any(t and secrets.compare_digest(t.encode(), core.token.encode()) for t in given):
             return web.Response(status=403, text="DVSynq: invalid or missing session token. Start the app again.")
         resp = await handler(request)
         if request.query.get("t") and isinstance(resp, web.StreamResponse) and not resp.prepared:
-            resp.set_cookie("dt_token", core.token, httponly=True, samesite="Strict")
+            resp.set_cookie(name, core.token, httponly=True, samesite="Strict")
         return resp
 
     @web.middleware
@@ -772,7 +778,7 @@ def build_app(core: App) -> web.Application:
         """Settings -> Proxy -> Test: is the proxy reachable now, and which session provides it."""
         from .transports import _is_loopback
         sess = core.store._norm((await body(req)).get("session") or {})
-        px = sess.get("proxy") or {}
+        px = keep_proxy_password(sess, core.store.find_session(sess.get("id", "")) or {}).get("proxy") or {}
         if not px.get("type"):
             return J({"ok": True, "detail": "no proxy - connects directly"})
         if px["type"] == "cmd":
@@ -839,7 +845,7 @@ def build_app(core: App) -> web.Application:
         elif a == "session":
             # the saved session is the truth (password saved since the tab opened, etc.); the tab's live edits on top
             stored = core.store.find_session(t.session.get("id", "")) or {}
-            res = {k: v for k, v in dict(t.session, **{k: stored[k] for k in ("save_password", "name", "folder") if k in stored}).items()
+            res = {k: v for k, v in dict(hide_proxy_password(t.session), **{k: stored[k] for k in ("save_password", "name", "folder") if k in stored}).items()
                    if k not in ("password", "_identity_pw")}
         elif a == "settings":
             # PuTTY "Change Settings": apply to the open tab now and, for a saved session, save it too
@@ -850,7 +856,7 @@ def build_app(core: App) -> web.Application:
             stored = core.store.find_session(t.session.get("id", "")) or {}
             base = dict(t.session)
             base["save_password"] = stored.get("save_password", base.get("save_password"))
-            base.update(upd)
+            base.update(keep_proxy_password(upd, base))
             new = core.store._norm(base)
             res = await core.tabs.apply_settings(t, new)
             if b.get("save") and core.store.find_session(new.get("id", "")):
@@ -862,7 +868,11 @@ def build_app(core: App) -> web.Application:
                 t.title = upd["window_title"]
                 core.tabs.emit({"t": "tab", "tab": t.info()})
         elif a == "save_as_session":
-            s = core.store.upsert_session(dict(t.session, name=b.get("name") or t.title))
+            name = str(b.get("name") or "").strip()
+            if not name:
+                return J({"error": "Type a name for the session."}, status=400)
+            # a new session: the one this tab was opened from stays as it is
+            s = core.store.upsert_session(dict(t.session, id="", name=name), core.store.session_password(t.session.get("id", "")))
             core.broadcast_sessions()
             res = s
         else:

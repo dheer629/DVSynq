@@ -7,7 +7,7 @@ import json
 from pathlib import Path
 
 TEXT = ("ALPHA k8s1 handover - shift notes\n"
-        "Restart sec-access-mgmt only after draining sessions: kubectl --context alpha9-11-k8s1-oidc -n alpha9-prod-app-1131 rollout restart deploy/app-sec-access-mgmt\n"
+        "Restart shop-login only after draining sessions: kubectl --context london-cluster1 -n london-shop-31 rollout restart deploy/shop-login\n"
         "Cost centre budget €1200 — owner’s “approval” required\n")
 
 
@@ -32,8 +32,8 @@ def corpus() -> list[tuple[str, bytes, str, str]]:
         tag = "pinguin-" + name.replace(".", "-")
         c.append((name, u.encode(), tag, "rollout restart"))
     # --- content corner cases
-    c.append(("unicode_hindi_emoji.txt", "पुनः आरंभ: सत्र समाप्त करें 🚀 sec-access-mgmt\n".encode("utf-8"), "pinguin-hindi", "पुनः आरंभ"))
-    c.append(("tabs_and_long_paths.tsv", "pod\tns\tstatus\napp-gen-0\tsite9-prod-app-1131\tCrashLoopBackOff\n".encode(), "pinguin-tsv", "CrashLoopBackOff"))
+    c.append(("unicode_hindi_emoji.txt", "पुनः आरंभ: सत्र समाप्त करें 🚀 shop-login\n".encode("utf-8"), "pinguin-hindi", "पुनः आरंभ"))
+    c.append(("tabs_and_long_paths.tsv", "pod\tns\tstatus\nshop-web-0\tsite9-prod-shop-31\tCrashLoopBackOff\n".encode(), "pinguin-tsv", "CrashLoopBackOff"))
     big = {"items": [{"name": f"svc-{i}", "port": 8000 + i, "note": "x" * 40} for i in range(60000)]}
     big["items"][45678]["note"] = "zeppelin-needle in the middle of a minified single line"
     c.append(("minified_one_line.json", json.dumps(big, separators=(",", ":")).encode(), "pinguin-json", "zeppelin-needle"))

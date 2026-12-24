@@ -301,6 +301,23 @@ SESSION_FIELDS: dict[str, Any] = {
 }
 
 
+def hide_proxy_password(session: dict, flag: bool = True) -> dict:
+    """A copy without the proxy password: for the file on disk, the window and Brain. flag: say that there is one."""
+    s = copy.deepcopy(session)
+    px = s.get("proxy") or {}
+    if px.pop("password", None) and flag:
+        px["has_password"] = True
+    return s
+
+
+def keep_proxy_password(new: dict, old: dict) -> dict:
+    """An edited session comes back with "has_password" instead of the password: keep the saved one for the same proxy user."""
+    px, was = new.get("proxy") or {}, old.get("proxy") or {}
+    if px.pop("has_password", None) and not px.get("password") and px.get("username") == was.get("username"):
+        px["password"] = was.get("password") or ""
+    return new
+
+
 CONFIG_NAME = "dvsynq.yaml"
 DB_NAME = "dvsynq.db"
 
@@ -468,6 +485,7 @@ class Store:
         db = self._load("sessions.json", {"folders": [], "sessions": []})
         self.folders: list[str] = db.get("folders", [])
         self.sessions: list[dict] = [self._norm(s) for s in db.get("sessions", [])]
+        self._unlock_proxies()
         self.layouts: dict[str, dict] = self._load("layouts.json", {})
         self.identities: list[dict] = self._load("identities.json", [])
         self.tunnels: list[dict] = self._load("tunnels.json", [])
@@ -520,7 +538,23 @@ class Store:
 
     def save_sessions(self) -> None:
         with self._lock:
-            _atomic_write(self.root / "sessions.json", {"folders": self.folders, "sessions": self.sessions})
+            out = [hide_proxy_password(s, flag=False) for s in self.sessions]
+            for s in self.sessions:                       # proxy passwords are encrypted like every other password
+                pw, key = (s.get("proxy") or {}).get("password") or None, "proxypw:" + s["id"]
+                if pw != self.secrets.get(key):
+                    self.secrets.set(key, pw)
+            _atomic_write(self.root / "sessions.json", {"folders": self.folders, "sessions": out})
+
+    def _unlock_proxies(self) -> None:
+        plain = False
+        for s in self.sessions:
+            px = s.get("proxy") or {}
+            if px.get("password"):
+                plain = True                              # written by 1.1.40 or older: encrypt it now
+            elif px.get("type") and self.secrets.has("proxypw:" + s["id"]):
+                px["password"] = self.secrets.get("proxypw:" + s["id"])
+        if plain:
+            self.save_sessions()
 
     def save_layouts(self) -> None:
         with self._lock:
@@ -730,6 +764,7 @@ class Store:
             s = self._norm(data)
             for i, cur in enumerate(self.sessions):
                 if cur["id"] == s["id"]:
+                    keep_proxy_password(s, cur)
                     self.sessions[i] = s
                     break
             else:
@@ -748,6 +783,7 @@ class Store:
             n = len(self.sessions)
             self.sessions = [s for s in self.sessions if s["id"] != sid]
             self.secrets.set("pw:" + sid, None)
+            self.secrets.set("proxypw:" + sid, None)
             self.save_sessions()
             return len(self.sessions) != n
 
@@ -785,6 +821,7 @@ class Store:
                 if inside(s["folder"]):
                     if delete_sessions:
                         self.secrets.set("pw:" + s["id"], None)
+                        self.secrets.set("proxypw:" + s["id"], None)
                         continue
                     s["folder"] = parent
                 keep.append(s)
@@ -798,7 +835,7 @@ class Store:
         with self._lock:
             out = []
             for s in self.sessions:
-                d = copy.deepcopy(s)
+                d = hide_proxy_password(s)
                 d["has_password"] = self.secrets.has("pw:" + s["id"])
                 out.append(d)
             return {"folders": list(self.folders), "sessions": out}
