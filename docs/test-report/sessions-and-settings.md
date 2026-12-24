@@ -448,7 +448,7 @@
 
 ## TC-071 Configuration export: everything to one file, passwords encrypted with a passphrase
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -467,7 +467,7 @@
 
 ## TC-072 Configuration import: preview, wrong passphrase refused, merge restores sessions + passwords + settings, backup first
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 

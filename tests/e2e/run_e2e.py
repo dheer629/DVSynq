@@ -556,8 +556,8 @@ async def run_cases(H: Harness, fx: dict):
 
     # ---------------- dvsynq CLI with the live model (the user's own example questions)
     env = dict(os.environ, PYTHONPATH=str(ROOT), NO_COLOR="1", OPENROUTER_API_KEY=KEY or "")
-    for site in ("LONDON", "OSLO", "BERLIN", "DUBLIN"):
-        H.store.upsert_session({"name": site, "folder": f"PROD/{site[:-1]}", "host": HOST, "port": 2222, "username": site[:-1].lower(),
+    for site, user in (("LONDON", "alpha"), ("OSLO", "bravo"), ("BERLIN", "charlie"), ("DUBLIN", "delta")):
+        H.store.upsert_session({"name": site, "folder": f"PROD/{site}", "host": HOST, "port": 2222, "username": user,
                                 "auth": "password", "save_password": True}, PW)
 
     def _cli_tty(args, timeout):
@@ -637,7 +637,7 @@ async def run_cases(H: Harness, fx: dict):
         cli_note(rec, cmd, rc, o)
         H.chk(rec, "exit code 0", rc == 0, o[-300:])
         a = o.lower()
-        H.chk(rec, "found DELTA order_sync=stopped (GR site)", "order_sync" in a and "stopped" in a, o[-700:])
+        H.chk(rec, "found DELTA order_sync=stopped (standby site)", "order_sync" in a and "stopped" in a, o[-700:])
         H.chk(rec, "found CHARLIE tls_min_version 1.2 (vs 1.3)", "tls_min_version" in a and "1.2" in a)
         H.chk(rec, "found DELTA max_sessions 50 (vs 200)", "max_sessions" in a and "50" in a)
         return H.chk(rec, "read the real file on all four site accounts", all(x in a for x in ("alpha", "bravo", "charlie", "delta")))

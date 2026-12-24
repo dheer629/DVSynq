@@ -201,7 +201,7 @@
 
 ## TC-198 DVSynq Insight: root-cause workflows -> Brain
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 

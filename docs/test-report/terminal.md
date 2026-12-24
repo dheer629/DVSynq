@@ -128,7 +128,7 @@
 
 ## TC-100 Tab colours: every tab its own colour (tab, terminal frame, status bar) + Alt+number
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -200,7 +200,7 @@
 
 ## TC-104 Terminal typography, page view and local spelling
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 

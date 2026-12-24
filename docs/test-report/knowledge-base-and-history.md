@@ -4,7 +4,7 @@
 
 ## TC-200 Knowledge base panel
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -19,7 +19,7 @@
 
 ## TC-201 Upload real runbooks in 6 formats + a scanned PDF
 
-**✅ Passed** · 6.3 s
+**✅ Passed** · 5.7 s
 
 **Steps**
 
@@ -32,7 +32,7 @@
 - ✅ PROD_port_matrix.xlsx: indexed (1 passages), original kept
 - ✅ PROD_architecture_overview.pptx: indexed (2 passages), original kept
 - ✅ scanned_handover_notes.pdf: image-only PDF read by local OCR and indexed
-- ✅ delta_gr_site_notes.md: indexed (3 passages), original kept
+- ✅ delta_standby_site_notes.md: indexed (3 passages), original kept
 - ✅ node_housekeeping.log.txt: indexed (80 passages), original kept
 - ✅ document list shows types, passage counts and the OCR badge for the scanned PDF
 
@@ -40,7 +40,7 @@
 
 ## TC-202 Golden question set: retrieval quality (hit@1 / hit@3)
 
-**✅ Passed** · 7.4 s
+**✅ Passed** · 7.3 s
 
 **Steps**
 
@@ -54,7 +54,7 @@
 - ✅ 'which port does shop-login keycloak admin use' -> PROD_port_matrix.xlsx (rank 0, answer text in excerpt)
 - ✅ 'WEB STORE to PROD data flow order sync ingest' -> PROD_architecture_overview.pptx (rank 0, answer text in excerpt)
 - ✅ 'certificate expiry renew ingress tls secret' -> ALPHA_k8s1_operations_runbook.pdf (rank 0, answer text in excerpt)
-- ✅ 'delta GR site stopped flows expected' -> delta_gr_site_notes.md (rank 0, answer text in excerpt)
+- ✅ 'delta standby site stopped flows expected' -> delta_standby_site_notes.md (rank 0, answer text in excerpt)
 - ✅ 'disk pressure evicted pods housekeeping var log' -> node_housekeeping.log.txt (rank 1, answer text in excerpt)
 - ✅ 'rollback helm release shop' -> CHARLIE_GenericDB_failover_MOP.docx (rank 0, answer text in excerpt)
 - ✅ 'oidc login token expired kubelogin' -> ALPHA_k8s1_operations_runbook.pdf (rank 0, answer text in excerpt)
@@ -102,7 +102,7 @@
 
 ## TC-205 Security: traversal, file-name sanitising, unsupported types
 
-**✅ Passed** · 0.1 s
+**✅ Passed** · 0.0 s
 
 **Steps**
 
@@ -180,7 +180,7 @@
 
 ## TC-210 User cheat sheets are filed in the RAG folder automatically
 
-**✅ Passed** · 4.4 s
+**✅ Passed** · 4.3 s
 
 **Steps**
 
@@ -218,7 +218,7 @@
 
 ## TC-212 Scale: 300 runbooks (3.4 MB, 5605 passages)
 
-**✅ Passed** · 0.61 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 
@@ -228,7 +228,7 @@
 **Checked results**
 
 - ✅ full index built in 0.6 s
-- ✅ median search 6 ms
+- ✅ median search 4 ms
 - ✅ needle-in-haystack: 20/20 unique markers found at rank 1
 
 ![TC-212: Scale: 300 runbooks (3.4 MB, 5605 passages)](images/tc-212.webp)

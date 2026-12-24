@@ -123,7 +123,7 @@
 
 ## TC-131 Multi-tab mode: dangerous commands ask first; select by site folder, All, Invert
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -141,7 +141,7 @@
 
 ## TC-132 Multi-tab with DVSynq Brain: '#' on selected tabs, Brain selects tabs and runs side by side
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 0.7 s
 
 **Steps**
 
@@ -159,7 +159,7 @@
 
 ## TC-133 Multi-tab mode keyboard toggle (Ctrl+Shift+B)
 
-**✅ Passed** · 0.6 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 

@@ -484,9 +484,9 @@ def _brain(a) -> tuple[Headless, ConsoleBrain, list[str]]:
         h.core.agent.cfg.update(provider=hit, model=prof["model"], base_url=prof["base_url"])   # this run only; not saved
     prov = h.core.agent.cfg["provider"]
     from .config import custom_api
-    c = custom_api(h.store.settings["ai"], prov)
-    keyless = prov in ("ollama", "lmstudio", "custom") or (c is not None and (c["auth"] == "none" or c["local"]
-                                                                              or c.get("key_source") in ("sso", "command")))
+    own = custom_api(h.store.settings["ai"], prov)
+    keyless = prov in ("ollama", "lmstudio", "custom") or (own is not None and (own["auth"] == "none" or own["local"]
+                                                                              or own.get("key_source") in ("sso", "command")))
     if not keyless and not h.store.ai_api_key(prov) and not h.store.public_settings()["ai"]["has_key"]:
         h.close()
         raise SystemExit("dvsynq: sign in or add an API key in Settings -> AI agent")

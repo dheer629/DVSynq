@@ -69,7 +69,7 @@ Screenshots show the current version with an invented demo company. Cluster data
 
 ## Tested
 
-The [test report](docs/test-report/README.md) lists every feature and each of the 292 test cases, with steps, checked results and pictures.
+The [test report](docs/test-report/README.md) lists every feature and each of the 293 test cases, with steps, checked results and pictures.
 
 ## Command line
 

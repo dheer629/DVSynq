@@ -750,6 +750,52 @@ async def run(out: Path):
             S(r, "dvsynq config shows the YAML without secrets", "theme:" in o and "test-key" not in o)
         await W.step("CLI: dvsynq history + dvsynq config", c_history_config)
 
+        async def c_options(r):
+            f = out / "fixtures" / "attached.log"
+            f.write_text("2026-12-24 ERROR payment timeout ATTACH-7731\n")
+            n0 = len(brain.requests)
+            rc, o = await cli("ask", "What is in the attached file?", "--attach", str(f), "--mode", "readonly", "--provider", st.settings["ai"]["provider"], timeout=240)
+            card(r, 'dvsynq ask "What is in the attached file?" --attach attached.log --mode readonly', rc, o)
+            S(r, "ask --attach sends the file", rc == 0 and "attached attached.log" in o and "ATTACH-7731" in str(brain.requests[n0:]), o[-500:])
+            rc, o = await cli("ask", "hi", "--provider", "no-such-ai")
+            S(r, "ask --provider with an unknown name is explained", rc != 0 and "unknown AI provider" in o and "Traceback" not in o, o[-300:])
+            rc, o = await cli("sessions", "LONDON", "--json")
+            S(r, "sessions --json with a filter", rc == 0 and {x["name"] for x in json.loads(o)} >= {"LONDON"} and "OSLO" not in o, o[:300])
+            rc, o = await cli("history", "--json", "--limit", "2")
+            S(r, "history --json --limit", rc == 0 and len(json.loads(o)) == 2, o[:300])
+            rc, o = await cli("sftp", "LONDON", "ls", "/home/opsuser/logs", "--scp")
+            S(r, "sftp --scp uses SCP", rc == 0 and "(scp)" in o and "shop-files.log" in o, o[-300:])
+            for act, want in (("nodes", "STATUS"), ("pods", "crashy"), ("notrunning", "crashy"), ("restarts", "crashy"), ("events", ""), ("deploy", ""), ("svc", ""), ("pvc", ""), ("top", ""), ("contexts", ""), ("describe", "crashy"), ("logs", "")):
+                rc, o = await cli("kube", "LONDON", act, "-n", "prod-demo", "--pod", "crashy", "--tail", "20")
+                S(r, f"kube {act}", "Traceback" not in o and "$ kubectl" in o and want in o, o[-300:])
+            p = await asyncio.create_subprocess_exec(sys.executable, "-m", "dvsynq", "--data-dir", str(data), "monitor", "--max", "1", "--watch", "5", cwd=str(ROOT), env=cli_env,
+                                                     stdin=asyncio.subprocess.DEVNULL, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.STDOUT)
+            await asyncio.sleep(16)
+            p.send_signal(2)
+            o = (await asyncio.wait_for(p.communicate(), 20))[0].decode("utf-8", "replace")
+            S(r, "monitor --max 1 --watch repeats until Ctrl+C, and ends cleanly", o.count("DVSynq Pulse ·") >= 2 and "Traceback" not in o, o[-600:])
+            z, other = out / "fixtures" / "all.json", out / "fixtures" / "other_pc"
+            shutil.rmtree(other, ignore_errors=True)
+            rc, o = await cli("config", "--export", str(z), "--passphrase", "correct horse")
+            S(r, "config --export --passphrase", rc == 0 and z.exists() and PW not in z.read_text(), o[-300:])
+
+            async def there(*a):
+                p = await asyncio.create_subprocess_exec(sys.executable, "-m", "dvsynq", "--data-dir", str(other), *a, cwd=str(ROOT), env=cli_env, stdin=asyncio.subprocess.DEVNULL,
+                                                         stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.STDOUT)
+                o, _ = await asyncio.wait_for(p.communicate(), 60)
+                return p.returncode, o.decode("utf-8", "replace")
+            rc, o = await there("config", "--import", str(z), "--passphrase", "wrong one")
+            S(r, "config --import with a wrong passphrase is explained", rc != 0 and "Traceback" not in o, (rc, o[-300:]))
+            rc, o = await there("config", "--import", str(z), "--skip-secrets")
+            n = json.loads((await there("sessions", "--json"))[1])
+            S(r, "config --import --skip-secrets", rc == 0 and len(n) == len(st.sessions), (rc, len(n), o[-300:]))
+            rc, o = await there("config", "--import", str(z), "--passphrase", "correct horse", "--replace")
+            n = json.loads((await there("sessions", "--json"))[1])
+            S(r, "config --import --replace does not double the sessions", rc == 0 and len(n) == len(st.sessions), (rc, len(n), o[-300:]))
+            rc, o = await cli("login", "--status")
+            S(r, "login --status without a sign-in is explained", "Traceback" not in o and o.strip(), o[-300:])
+        await W.step("CLI: every other option of every command", c_options)
+
 
         # =========================================================== DVSynq Transfer - WinSCP-style dual pane
         LOC = Path(tempfile.mkdtemp(prefix="dvs_local_"))

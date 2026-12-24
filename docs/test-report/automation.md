@@ -4,7 +4,7 @@
 
 ## TC-135 DVSynq Flow: snippets, macros, MultiExec and scripts in one panel
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 

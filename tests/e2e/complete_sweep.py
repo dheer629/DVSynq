@@ -418,7 +418,7 @@ async def run(out: Path, only: str = ""):
             t = await opened(ssh("Drop", auto_reconnect=True))
             await send(t, "echo PID=$$", "PID=")
             first = t.transport
-            pids = subprocess.run("pgrep -u opsuser -f 'sshd: opsuser@' ", shell=True, capture_output=True, text=True).stdout.split()
+            pids = subprocess.run("pgrep -u opsuser -f 'sshd(-session)?: opsuser@' ", shell=True, capture_output=True, text=True).stdout.split()
             subprocess.run(["kill", "-9", *pids], check=False)
             S(r, "the drop is noticed", await until(lambda: t.status != "connected", 10), t.status)
             await shot("a_dropped")

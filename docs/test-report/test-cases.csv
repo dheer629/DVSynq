@@ -7,7 +7,7 @@ TC-002,"Start, look and window","Brand: home screen (logo, tagline, Import / Exp
 OK: logo shown (toolbar, home, status bar)
 OK: home screen: product name and tagline
 OK: home screen is clean: no developer name, LinkedIn or module blurbs
-OK: home screen: Import / Export / New session buttons",PASS,0.4
+OK: home screen: Import / Export / New session buttons",PASS,0.3
 TC-003,"Start, look and window",Brand: subtle toolbar + status bar (name and LinkedIn only in About),"1. Look at the toolbar and the status bar
 2. Search the window for the developer's name","OK: status bar: just 'DVSynq AI v1.1.41' (opens About)
 OK: toolbar: no name or LinkedIn; Import and Export visible with their words
@@ -30,7 +30,7 @@ TC-005,"Start, look and window",Brand: ecosystem rows open their module; module 
 2. Check that its panel opens with its name","OK: clicking 'DVSynq Kube' opens the Kube panel
 OK: clicking 'DVSynq Memory' opens the Memory panel
 OK: panel names: Connect, Flow, Brain, Transfer, Kube, Pulse, Memory
-OK: Brain panel header 'DVSynq Brain', Vault and Insight in Tools",PASS,0.9
+OK: Brain panel header 'DVSynq Brain', Vault and Insight in Tools",PASS,0.8
 TC-006,"Start, look and window","Brand: theme (Midnight Black, Electric Cyan, Neon Violet)",1. Look at the default colours of the window and the terminal,"OK: DVSynq brand theme is the default
 OK: Midnight Black / Electric Cyan / Neon Violet
 OK: terminal colours follow the brand (background #07090D)
@@ -60,7 +60,7 @@ OK: arrow keys move to the next menu (View)
 OK: Window menu lists the open tabs
 OK: the ▾ Toolbar button expands the quick-access toolbar (menus stay)
 OK: Ctrl+F1 minimises it again
-OK: full toolbar restored",PASS,3.2
+OK: full toolbar restored",PASS,3.1
 TC-010,"Start, look and window","Theme menu: Windows light (white background, system colours)",1. Choose View > Theme > Windows light,"OK: Windows light theme applied (white, system colours)
 OK: panels are white (Canvas system colour)",PASS,0.5
 TC-011,"Start, look and window",Settings: theme swatches (app + terminal colours),"1. Open Settings > General
@@ -513,7 +513,7 @@ TC-071,Sessions and settings,"Configuration export: everything to one file, pass
 3. Export everything","OK: one file saved to Downloads (native window safe - no browser download needed)
 OK: all sessions, folders, settings, snippets and layouts are in it
 OK: passwords and the API key are encrypted, never in plain text
-OK: dialog shows what was exported",PASS,0.4
+OK: dialog shows what was exported",PASS,0.3
 TC-072,Sessions and settings,"Configuration import: preview, wrong passphrase refused, merge restores sessions + passwords + settings, backup first","1. Open the export on an empty installation
 2. Try a wrong passphrase
 3. Import with the right one","OK: OSLO deleted and theme changed (to be restored)
@@ -522,7 +522,7 @@ OK: merge restored OSLO with its saved password
 OK: existing sessions updated, not duplicated
 OK: settings restored (theme back from dracula)
 OK: the configuration before the import was backed up
-OK: Connect panel shows the restored session at once",PASS,1.0
+OK: Connect panel shows the restored session at once",PASS,0.9
 TC-073,Sessions and settings,CLI: dvsynq config --export / --import (move to a new PC),"1. Export on one PC with the console
 2. Import on another","OK: dvsynq config --export writes the same configuration
 OK: dvsynq config --import on a new PC (merge)
@@ -697,7 +697,7 @@ TC-100,Terminal,"Tab colours: every tab its own colour (tab, terminal frame, sta
 OK: the tab bar shows each tab's colour
 OK: the active terminal is framed in its tab colour
 OK: status bar shows the active tab's colour chip
-OK: Alt+2 switches to the second tab",PASS,1.8
+OK: Alt+2 switches to the second tab",PASS,1.6
 TC-101,Terminal,"Tab colours: colour picker, Auto, and 'one colour per site folder' mode","1. Choose a colour, Auto, and one colour per folder","OK: picked colour applied to the tab
 OK: 'Auto' picks a colour no other open tab uses
 OK: 'one colour per site folder' mode: same folder -> same colour",PASS,1.2
@@ -718,7 +718,7 @@ OK: Zoom and emphasis
 OK: Formatting retains earlier output and updates the terminal
 OK: Read-only page
 OK: Page typography follows through to live output
-OK: Session font restored",PASS,1.7
+OK: Session font restored",PASS,1.5
 TC-105,Terminal,Format bar: − / + / size box / Ctrl± / Ctrl+wheel / Reset,"1. Use −, +, the size box, Ctrl with + and −, Ctrl+wheel and Reset","OK: + twice: 14 -> 16 px on the active tab
 OK: zoom applies to every open tab (All tabs)
 OK: size field shows the new size
@@ -898,14 +898,14 @@ TC-131,Several terminals at once,"Multi-tab mode: dangerous commands ask first; 
 2. Select by folder, All, Invert","OK: dangerous multi-tab command needs confirmation, with impact
 OK: Cancel: nothing ran on any tab
 OK: site folder 'SITES' selects every open tab of that folder
-OK: Invert selects the other connected tabs",PASS,1.1
+OK: Invert selects the other connected tabs",PASS,1.0
 TC-132,Several terminals at once,"Multi-tab with DVSynq Brain: '#' on selected tabs, Brain selects tabs and runs side by side",1. Type # and a wish with several tabs ticked,"OK: '#' in multi-tab mode: Brain ran on exactly the selected tabs and compared them
 OK: Brain's run appears in the Multi-run panel
 OK: ticking tabs other than the current one is asked first
 OK: Brain ticked the site tabs and switched the bar to Collect (select_tabs)
-OK: Brain's comparison shows both roles",PASS,0.8
+OK: Brain's comparison shows both roles",PASS,0.7
 TC-133,Several terminals at once,Multi-tab mode keyboard toggle (Ctrl+Shift+B),1. Press Ctrl+Shift+B twice,"OK: Ctrl+Shift+B toggles Multi-tab mode off
-OK: ... and on again",PASS,0.6
+OK: ... and on again",PASS,0.5
 TC-134,Several terminals at once,"Collect, Pulse and history: every button","1. Collect one command from two tabs
 2. Press every button of the results, of Pulse and of the history","OK: one command on two tabs, collected
 OK: Copy the results
@@ -923,7 +923,7 @@ OK: switching Flow/Tools tabs repeatedly never closes a panel
 OK: Flow panel: snippets, macros, scripts & automation
 OK: empty selection cannot broadcast
 OK: MultiExec toggled from Flow
-OK: Python scripts opened from Flow",PASS,2.3
+OK: Python scripts opened from Flow",PASS,2.2
 TC-136,Automation,Button bar snippet,"1. Pin a snippet
 2. Click its button",OK: button-bar snippet ran df -h,PASS,0.2
 TC-137,Automation,Command builder snippet with {{placeholder}} choices,"1. Run a snippet with placeholders
@@ -969,7 +969,7 @@ OK: no error toasts
 OK: delete on host",PASS,2.7
 TC-145,Files,DVSynq Transfer: SFTP upload + download (byte-identical),"1. Upload and download a file
 2. Compare checksums","OK: upload over SFTP: byte-identical on the host
-OK: download over SFTP returns the same size",PASS,1.0
+OK: download over SFTP returns the same size",PASS,0.9
 TC-146,Files,"DVSynq Transfer: SCP mode - list, upload, download, mkdir, move, edit, delete","1. Choose SCP
 2. List, upload, download, make a folder, move, edit, delete","OK: SCP mode lists the folder (ls, visible in the terminal)
 OK: upload over SCP: byte-identical on the host
@@ -977,12 +977,12 @@ OK: download over SCP: same SHA-256
 OK: mkdir in SCP mode
 OK: rename/move in SCP mode
 OK: remote editor read/write in SCP mode
-OK: delete in SCP mode",PASS,2.8
+OK: delete in SCP mode",PASS,2.7
 TC-147,Files,DVSynq Transfer: host without SFTP subsystem -> SCP after the user chooses it,"1. Connect to a server without SFTP
 2. Choose Use SCP for this tab","OK: the DELTA host really has no SFTP subsystem (SFTP-only request fails)
 OK: the folder command is visible in the terminal
 OK: Auto mode uses SCP once the user chose it
-OK: download works on the no-SFTP host (via SCP)",PASS,1.0
+OK: download works on the no-SFTP host (via SCP)",PASS,0.9
 TC-148,Files,"DVSynq Transfer: WinSCP-style dual pane - Local (this PC) | Remote, wide view","1. Open the wide view with both panes
 2. Walk through folders","OK: Wide view docks Transfer full-width at the bottom
 OK: Local pane lists this PC's folder
@@ -1000,7 +1000,7 @@ TC-151,Files,"DVSynq Transfer: multi-select, Upload ->, overwrite confirm, F5","
 4. Press F5","OK: Ctrl+click selects several local items
 OK: Upload -> copies the selection to the remote folder
 OK: re-upload asks before overwriting and overwrites after OK
-OK: F5 in the Remote pane downloads the selection",PASS,5.8
+OK: F5 in the Remote pane downloads the selection",PASS,5.7
 TC-152,Files,"DVSynq Transfer: double-click navigation, New folder, drop from Explorer, drag out to Explorer","1. Double-click folders
 2. Make a folder
 3. Drop files from Explorer
@@ -1010,7 +1010,7 @@ OK: double-click opens a remote folder
 OK: double-click on a remote file downloads it
 OK: New local folder
 OK: files dropped from Windows Explorer onto Local are copied into that folder
-OK: remote files can be dragged out to Explorer/desktop (DownloadURL)",PASS,6.4
+OK: remote files can be dragged out to Explorer/desktop (DownloadURL)",PASS,6.3
 TC-153,Files,DVSynq Transfer: folder download by drag on the host without SFTP (SCP),1. Drag a folder from the server without SFTP,"OK: the folder command is visible in the terminal
 OK: no-SFTP host browses over SCP
 OK: whole remote folder downloaded over SCP (drag)",PASS,3.1
@@ -1153,11 +1153,11 @@ TC-183,Kubernetes and monitoring,DVSynq Kube: health sweep + pods (kubectl stand
 3. Choose Health and Pods","OK: health sweep summary: nodes Ready, crashy not running
 OK: crashy shown in CrashLoopBackOff / Error
 OK: pods view runs the literal command (no variables)
-OK: pods: web Running",PASS,0.4
+OK: pods: web Running",PASS,0.3
 TC-184,Kubernetes and monitoring,DVSynq Kube: previous logs of the crash-looping pod (root cause),"1. Type a pod name
 2. Choose Previous logs","OK: previous logs of the crashed container show the root cause
 OK: runtime had discarded the previous log -> fell back to the current container and said so
-OK: commands are literal (kubectl -n prod-demo logs crashy ...)",PASS,0.5
+OK: commands are literal (kubectl -n prod-demo logs crashy ...)",PASS,0.4
 TC-185,Kubernetes and monitoring,"DVSynq Kube: changing actions are typed for review, never run; injection refused","1. Choose Rollout restart
 2. Look at the terminal
 3. Try a namespace with a hidden command","OK: rollout restart is typed into the terminal for review
@@ -1252,7 +1252,7 @@ TC-198,Tools and documents,DVSynq Insight: root-cause workflows -> Brain,"1. Ope
 2. Choose a workflow","OK: Insight offers 6 root-cause workflows
 OK: Safe diagnosis masks evidence before approval
 OK: Local review detects memory and restart signals without a model request
-OK: Insight hands the question to DVSynq Brain",PASS,0.5
+OK: Insight hands the question to DVSynq Brain",PASS,0.4
 TC-199,Tools and documents,"Safe diagnosis: local review, masking, signals and report","1. Choose AI > Safe diagnosis
 2. Review the masked evidence
 3. Read the report","OK: 'Use last 300 lines' loads the terminal output
@@ -1261,29 +1261,29 @@ OK: local signals find the error and the crash loop
 OK: nothing was sent to the AI before approval
 OK: Save report writes a plain-text incident report",PASS,0.7
 TC-200,Knowledge base and history,Knowledge base panel,1. Open the Memory panel,"OK: KB panel open with built-in guide indexed
-OK: upload takes multiple files of any type (PDF/Office/images/any Notepad++ text file); the server decides",PASS,1.8
+OK: upload takes multiple files of any type (PDF/Office/images/any Notepad++ text file); the server decides",PASS,1.7
 TC-201,Knowledge base and history,Upload real runbooks in 6 formats + a scanned PDF,1. Upload runbooks in six formats and a scanned PDF,"OK: ALPHA_k8s1_operations_runbook.pdf: indexed (6 passages), original kept
 OK: CHARLIE_GenericDB_failover_MOP.docx: indexed (1 passages), original kept
 OK: PROD_port_matrix.xlsx: indexed (1 passages), original kept
 OK: PROD_architecture_overview.pptx: indexed (2 passages), original kept
 OK: scanned_handover_notes.pdf: image-only PDF read by local OCR and indexed
-OK: delta_gr_site_notes.md: indexed (3 passages), original kept
+OK: delta_standby_site_notes.md: indexed (3 passages), original kept
 OK: node_housekeeping.log.txt: indexed (80 passages), original kept
-OK: document list shows types, passage counts and the OCR badge for the scanned PDF",PASS,6.3
+OK: document list shows types, passage counts and the OCR badge for the scanned PDF",PASS,5.7
 TC-202,Knowledge base and history,Golden question set: retrieval quality (hit@1 / hit@3),"1. Ask ten questions with known answers
 2. Count the right first and top-three results","OK: 'how do I recover shop-files crashloopbackoff on alpha' -> ALPHA_k8s1_operations_runbook.pdf (rank 0, answer text in excerpt)
 OK: 'patroni shopdb failover candidate command' -> CHARLIE_GenericDB_failover_MOP.docx (rank 0, answer text in excerpt)
 OK: 'which port does shop-login keycloak admin use' -> PROD_port_matrix.xlsx (rank 0, answer text in excerpt)
 OK: 'WEB STORE to PROD data flow order sync ingest' -> PROD_architecture_overview.pptx (rank 0, answer text in excerpt)
 OK: 'certificate expiry renew ingress tls secret' -> ALPHA_k8s1_operations_runbook.pdf (rank 0, answer text in excerpt)
-OK: 'delta GR site stopped flows expected' -> delta_gr_site_notes.md (rank 0, answer text in excerpt)
+OK: 'delta standby site stopped flows expected' -> delta_standby_site_notes.md (rank 0, answer text in excerpt)
 OK: 'disk pressure evicted pods housekeeping var log' -> node_housekeeping.log.txt (rank 1, answer text in excerpt)
 OK: 'rollback helm release shop' -> CHARLIE_GenericDB_failover_MOP.docx (rank 0, answer text in excerpt)
 OK: 'oidc login token expired kubelogin' -> ALPHA_k8s1_operations_runbook.pdf (rank 0, answer text in excerpt)
 OK: 'who owns tunnel jump host bravo bastion port' -> PROD_port_matrix.xlsx (rank 0, answer text in excerpt)
 OK: hit@3 = 10/10 (required 100%)
 OK: hit@1 = 9/10 (required >= 80%)
-OK: matched words highlighted in excerpts",PASS,7.4
+OK: matched words highlighted in excerpts",PASS,7.3
 TC-203,Knowledge base and history,Citations: open the document at the cited line + original file,"1. Click a citation
 2. Open the original file","OK: citation opens the PDF text at the cited line (highlighted)
 OK: page marker visible for PDF citations
@@ -1296,7 +1296,7 @@ OK: Delete in the UI removes it from disk and the index",PASS,6.1
 TC-205,Knowledge base and history,"Security: traversal, file-name sanitising, unsupported types","1. Upload files with bad names and types
 2. Ask for a path outside the folder","OK: path traversal / absolute paths / cache refused (404)
 OK: upload file name sanitised into the KB folder
-OK: unsupported type rejected with a clear message",PASS,0.1
+OK: unsupported type rejected with a clear message",PASS,0.0
 TC-206,Knowledge base and history,Agent RAG answer with citation (OpenRouter / OpenAI protocol),1. Ask Brain a question that a runbook answers,"OK: Ask the agent: run finished
 OK: answer quotes the literal command from the DOCX MOP
 OK: answer cites the source passage [doc:line]
@@ -1313,15 +1313,15 @@ OK: Markdown copy filed in the RAG folder kb\Cheatsheets
 OK: HTML cheat sheet shows sections and commands
 OK: Memory search finds the cheat sheet first
 OK: Brain's create_cheatsheet files it in the RAG folder and returns its Memory id
-OK: the Brain-made cheat sheet is searchable right away",PASS,4.4
+OK: the Brain-made cheat sheet is searchable right away",PASS,4.3
 TC-211,Knowledge base and history,Persistence across restart (extraction cache reused),"1. Restart
 2. Search again","OK: all uploaded documents still indexed after restart
 OK: restart re-index 20 ms using cached PDF/Office text
 OK: same answer after restart",PASS,0.02
 TC-212,Knowledge base and history,"Scale: 300 runbooks (3.4 MB, 5605 passages)","1. Add 300 runbooks
 2. Measure the search time","OK: full index built in 0.6 s
-OK: median search 6 ms
-OK: needle-in-haystack: 20/20 unique markers found at rank 1",PASS,0.61
+OK: median search 4 ms
+OK: needle-in-haystack: 20/20 unique markers found at rank 1",PASS,0.6
 TC-213,Knowledge base and history,Knowledge base search + article,"1. Type a word in the Memory panel
 2. Open an article",OK: offline knowledge base finds the tunnel guide,PASS,0.5
 TC-214,Knowledge base and history,A new MOP is searchable in Memory (automatic RAG folder),"1. Create a MOP
@@ -1820,26 +1820,52 @@ OK: the search box and Enter take the model",PASS,1.4
 TC-286,Command line,CLI: dvsynq sessions / version / help,"1. Run dvsynq sessions, dvsynq version and dvsynq help","OK: dvsynq sessions lists all three PROD sessions by folder
 OK: --json is machine-readable
 OK: dvsynq version -> DVSynq AI 1.1.41
-OK: help lists connect, sessions, kube, monitor, sftp, ai, ask",PASS,0.3
+OK: help lists connect, sessions, kube, monitor, sftp, ai, ask",PASS,0.2
 TC-287,Command line,CLI: dvsynq connect LONDON-style -> tab opens in the running window,1. Run dvsynq connect while the window is open,"OK: dvsynq connect hands the session to the running window
 OK: a new OSLO tab opened in the window
 OK: unknown session -> clear error, exit 2",PASS,1.9
 TC-288,Command line,CLI: dvsynq monitor (DVSynq Pulse in the console),1. Run dvsynq monitor,"OK: Pulse table for both hosts
-OK: memory % / disk % columns match the host (~11.4% / 29%)",PASS,0.7
+OK: memory % / disk % columns match the host (~11.4% / 30%)",PASS,0.6
 TC-289,Command line,CLI: dvsynq sftp / scp put + get (SHA-256) and SCP fallback,"1. Run dvsynq sftp and dvsynq scp with put and get
 2. Compare checksums","OK: sftp: put is byte-identical
 OK: sftp: get is byte-identical (via sftp)
 OK: scp: put is byte-identical
 OK: scp: get is byte-identical (via scp)
-OK: no-SFTP host: dvsynq sftp falls back to SCP and lists files",PASS,2.3
+OK: no-SFTP host: dvsynq sftp falls back to SCP and lists files",PASS,2.2
 TC-290,Command line,CLI: dvsynq kube (health sweep + previous logs) - kubectl stand-in,1. Run dvsynq kube,"OK: health sweep in the console: crashy found, exit 1 (problem)
-OK: previous logs show the root cause",PASS,1.0
+OK: previous logs show the root cause",PASS,0.9
 TC-291,Command line,"CLI: dvsynq ask / ai (DVSynq Brain in the console, tools on the real host)",1. Run dvsynq ask and dvsynq ai,"OK: Noninteractive --yes cannot authorize a terminal command
 OK: the tool step is shown in the console
 OK: Certificate command requires interactive approval
 OK: model received real tool output from the host
-OK: dvsynq ai: interactive chat answers and exits cleanly",PASS,1.4
+OK: dvsynq ai: interactive chat answers and exits cleanly",PASS,1.3
 TC-292,Command line,CLI: dvsynq history + dvsynq config,1. Run dvsynq history and dvsynq config,"OK: CLI runs are in the shared history (dvsynq.db)
 OK: history search finds the Kube panel's kubectl commands
 OK: dvsynq config --path -> dvsynq.yaml
 OK: dvsynq config shows the YAML without secrets",PASS,0.3
+TC-293,Command line,CLI: every other option of every command,"1. Run each command with each of its other options
+2. Attach a file to a question
+3. Stop dvsynq monitor --watch with Ctrl+C
+4. Export and import with right, wrong and no passphrase","OK: ask --attach sends the file
+OK: ask --provider with an unknown name is explained
+OK: sessions --json with a filter
+OK: history --json --limit
+OK: sftp --scp uses SCP
+OK: kube nodes
+OK: kube pods
+OK: kube notrunning
+OK: kube restarts
+OK: kube events
+OK: kube deploy
+OK: kube svc
+OK: kube pvc
+OK: kube top
+OK: kube contexts
+OK: kube describe
+OK: kube logs
+OK: monitor --max 1 --watch repeats until Ctrl+C, and ends cleanly
+OK: config --export --passphrase
+OK: config --import with a wrong passphrase is explained
+OK: config --import --skip-secrets
+OK: config --import --replace does not double the sessions
+OK: login --status without a sign-in is explained",PASS,23.2

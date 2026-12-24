@@ -4,7 +4,7 @@
 
 ## TC-183 DVSynq Kube: health sweep + pods (kubectl stand-in: no cluster on this machine)
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -23,7 +23,7 @@
 
 ## TC-184 DVSynq Kube: previous logs of the crash-looping pod (root cause)
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 

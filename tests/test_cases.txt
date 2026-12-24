@@ -325,3 +325,4 @@ dvsynq|CLI: dvsynq sftp|Run dvsynq sftp and dvsynq scp with put and get;Compare 
 dvsynq|CLI: dvsynq kube|Run dvsynq kube
 dvsynq|CLI: dvsynq ask|Run dvsynq ask and dvsynq ai
 dvsynq|CLI: dvsynq history|Run dvsynq history and dvsynq config
+dvsynq|CLI: every other option|Run each command with each of its other options;Attach a file to a question;Stop dvsynq monitor --watch with Ctrl+C;Export and import with right, wrong and no passphrase

@@ -234,3 +234,16 @@ def test_collect_does_not_wait_for_a_tab_that_is_gone(store, how):
         assert r[0]["error"] and "clos" in r[0]["stderr"] and "DONE_2" in r[1]["stdout"], r
         core.tabs.close(b)
     go(t())
+
+
+def test_console_question_with_an_attached_file(store, tmp_path, monkeypatch, capsys):
+    """dvsynq ask --attach always crashed: a variable hid the function that colours the text."""
+    import argparse
+
+    from dvsynq import cli
+    store.update_settings({"ai": {"provider": "custom", "base_url": "http://127.0.0.1:9/v1"}})
+    f = tmp_path / "app.log"
+    f.write_text("ERROR x")
+    h, _, atts = cli._brain(argparse.Namespace(data_dir=str(store.root), provider=None, session=None, attach=[str(f)], yes=False, mode=None))
+    h.close()
+    assert len(atts) == 1 and "attached app.log" in capsys.readouterr().out

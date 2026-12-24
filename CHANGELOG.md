@@ -20,6 +20,7 @@ Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [rel
 - A tab with *Close only on clean exit* could close after an error, when the server sent the exit code late.
 - Closing a tab while it was still connecting left the connection open without a tab, and a tab in the window that could not be closed. The connection is dropped now.
 - A command that ran on several tabs waited up to two minutes when one of the tabs was closed.
+- `dvsynq ask --attach` always failed.
 - The terminal size was wrong when the window changed while a session was connecting. A session's fixed size was not used at the start.
 - Two DVSynq windows in one browser locked each other out.
 - **F1** opens the help from the terminal, except in full-screen programs.

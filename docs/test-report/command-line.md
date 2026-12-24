@@ -1,10 +1,10 @@
 # Command line
 
-[Test report](README.md) · 7 test cases
+[Test report](README.md) · 8 test cases
 
 ## TC-286 CLI: dvsynq sessions / version / help
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 
@@ -37,7 +37,7 @@
 
 ## TC-288 CLI: dvsynq monitor (DVSynq Pulse in the console)
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 
@@ -46,13 +46,13 @@
 **Checked results**
 
 - ✅ Pulse table for both hosts
-- ✅ memory % / disk % columns match the host (~11.4% / 29%)
+- ✅ memory % / disk % columns match the host (~11.4% / 30%)
 
 ![TC-288: CLI: dvsynq monitor (DVSynq Pulse in the console)](images/tc-288.webp)
 
 ## TC-289 CLI: dvsynq sftp / scp put + get (SHA-256) and SCP fallback
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -71,7 +71,7 @@
 
 ## TC-290 CLI: dvsynq kube (health sweep + previous logs) - kubectl stand-in
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -86,7 +86,7 @@
 
 ## TC-291 CLI: dvsynq ask / ai (DVSynq Brain in the console, tools on the real host)
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.3 s
 
 **Steps**
 
@@ -118,3 +118,42 @@
 - ✅ dvsynq config shows the YAML without secrets
 
 ![TC-292: CLI: dvsynq history + dvsynq config](images/tc-292.webp)
+
+## TC-293 CLI: every other option of every command
+
+**✅ Passed** · 23.2 s
+
+**Steps**
+
+1. Run each command with each of its other options
+2. Attach a file to a question
+3. Stop dvsynq monitor --watch with Ctrl+C
+4. Export and import with right, wrong and no passphrase
+
+**Checked results**
+
+- ✅ ask --attach sends the file
+- ✅ ask --provider with an unknown name is explained
+- ✅ sessions --json with a filter
+- ✅ history --json --limit
+- ✅ sftp --scp uses SCP
+- ✅ kube nodes
+- ✅ kube pods
+- ✅ kube notrunning
+- ✅ kube restarts
+- ✅ kube events
+- ✅ kube deploy
+- ✅ kube svc
+- ✅ kube pvc
+- ✅ kube top
+- ✅ kube contexts
+- ✅ kube describe
+- ✅ kube logs
+- ✅ monitor --max 1 --watch repeats until Ctrl+C, and ends cleanly
+- ✅ config --export --passphrase
+- ✅ config --import with a wrong passphrase is explained
+- ✅ config --import --skip-secrets
+- ✅ config --import --replace does not double the sessions
+- ✅ login --status without a sign-in is explained
+
+![TC-293: CLI: every other option of every command](images/tc-293.webp)

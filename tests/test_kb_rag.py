@@ -57,9 +57,9 @@ def test_pdf_and_docx_kept_as_original_and_indexed(kb):
 
 
 def test_live_folder_sync_add_change_delete(kb):
-    (kb.user_dir / "dropped.md").write_text("# Dropped\n\nDELTA is the GR site.", encoding="utf-8")
+    (kb.user_dir / "dropped.md").write_text("# Dropped\n\nDELTA is the standby site.", encoding="utf-8")
     time.sleep(1.05)
-    assert kb.search("DELTA GR site")[0]["doc"] == "user:dropped.md"
+    assert kb.search("DELTA standby site")[0]["doc"] == "user:dropped.md"
     time.sleep(1.05)
     (kb.user_dir / "dropped.md").write_text("# Dropped\n\nBRAVO is a production site with quokka flows.", encoding="utf-8")
     time.sleep(1.05)

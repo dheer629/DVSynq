@@ -12,7 +12,7 @@ GOLDEN = [
     ("which port does shop-login keycloak admin use", "PROD_port_matrix.xlsx", "8443"),
     ("WEB STORE to PROD data flow order sync ingest", "PROD_architecture_overview.pptx", "Order Sync ingests WEB STORE"),
     ("certificate expiry renew ingress tls secret", "ALPHA_k8s1_operations_runbook.pdf", "kubectl --context london-cluster1 -n london-shop-31 delete secret shop-ingress"),
-    ("delta GR site stopped flows expected", "delta_gr_site_notes.md", "DELTA is the GR site"),
+    ("delta standby site stopped flows expected", "delta_standby_site_notes.md", "DELTA is the standby site"),
     ("disk pressure evicted pods housekeeping var log", "node_housekeeping.log.txt", "journalctl --vacuum-size=500M"),
     ("rollback helm release shop", "CHARLIE_GenericDB_failover_MOP.docx", "helm rollback shop 41"),
     ("oidc login token expired kubelogin", "ALPHA_k8s1_operations_runbook.pdf", "kubectl oidc-login get-token"),
@@ -111,13 +111,13 @@ def make(out: Path) -> dict[str, Path]:
     for name, fn in files.items():
         fn(out / name)
         res[name] = out / name
-    (out / "delta_gr_site_notes.md").write_text(
-        "# DELTA GR site notes\n\n## Expected state\n\nDELTA is the GR site: stopped Order Sync flows there are expected and are not an incident.\n\n"
+    (out / "delta_standby_site_notes.md").write_text(
+        "# DELTA standby site notes\n\n## Expected state\n\nDELTA is the standby site: stopped Order Sync flows there are expected and are not an incident.\n\n"
         "## Switch-over\n\nOnly the duty manager can start DELTA flows during a declared disaster.\n", encoding="utf-8")
     filler = "\n".join(f"2026-12-1{i % 10}T0{i % 10}:00:00Z node-{i % 7} INFO housekeeping cycle {i} completed in {i % 13} s" for i in range(400))
     (out / "node_housekeeping.log.txt").write_text(
         filler + "\nDISK PRESSURE: pods evicted on node-3 because /var/log filled up. Fix: journalctl --vacuum-size=500M and rotate /var/log/containers.\n"
         + filler, encoding="utf-8")
-    res["delta_gr_site_notes.md"] = out / "delta_gr_site_notes.md"
+    res["delta_standby_site_notes.md"] = out / "delta_standby_site_notes.md"
     res["node_housekeeping.log.txt"] = out / "node_housekeeping.log.txt"
     return res
