@@ -11,6 +11,7 @@ import json
 import shutil
 import sys
 import tempfile
+import time
 import zipfile
 from pathlib import Path
 
@@ -38,7 +39,7 @@ def read(p) -> str:
 
 async def run(out: Path):
     from playwright.async_api import async_playwright
-    model = Model([])
+    model, started = Model([]), time.strftime("%Y-%m-%d %H:%M:%S")
     app = web.Application()
     app.router.add_post("/v1/chat/completions", model.chat)
     runner = web.AppRunner(app, shutdown_timeout=0.1)
@@ -243,7 +244,7 @@ async def run(out: Path):
     stop()
     await runner.cleanup()
     tot = {k: sum(1 for s in W.steps if s["status"] == k) for k in ("PASS", "FAIL", "SKIP")}
-    (out / "ui_results.json").write_text(json.dumps({"version": __version__, "steps": W.steps, "counts": tot, "page_errors": errors}, indent=1, default=str), encoding="utf-8")
+    (out / "ui_results.json").write_text(json.dumps({"version": __version__, "started": started, "title": f"DVSynq {__version__}: screenshots and chat export", "platform": sys.platform, "steps": W.steps, "counts": tot, "page_errors": errors}, indent=1, default=str), encoding="utf-8")
     print("CAPTURE:", tot, " page errors:", len(errors), errors[:3])
     return 1 if tot["FAIL"] or errors else 0
 
