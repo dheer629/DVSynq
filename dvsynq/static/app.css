@@ -288,6 +288,14 @@ body.is-light .approval.dangerous{background:#ffecec}
 .form label{color:var(--mut);font-size:12px}
 .form .full{grid-column:1/-1}
 .form input,.form select,.form textarea{width:100%}
+.modal .row{display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.modal .row.wrap{flex-wrap:wrap;gap:6px 14px}
+.modal .row.hidden{display:none}
+.modal .row textarea{flex:1;min-width:0}
+.modal .form-grid{display:grid;grid-template-columns:90px 1fr;gap:8px 12px;align-items:center;margin-bottom:8px}
+.modal .form-grid>input{width:100%}.modal .form-grid>select{justify-self:start;min-width:220px}
+.modal .form-grid .row{margin:0}
+.modal .mb>textarea{width:100%;display:block}
 .mtab[data-mt=ai] .chk input[type=checkbox]{width:auto;flex:none;margin:0}
 .mtab[data-mt=ai] .chk{gap:7px;white-space:normal;color:var(--fg)}
 #a-eric-opt{margin-top:9px}

@@ -2,7 +2,7 @@
 
   DVSynq.exe                 native window (pywebview / Edge WebView2)
   dvsynq <command> ...       command line (connect, sessions, kube, monitor, sftp, ai, ask, history, config, login) - see cli.py
-  DVSynq.exe --open ALPHA9     open the window with a session tab
+  DVSynq.exe --open web-01     open the window with a session tab
   DVSynq.exe --browser       open in Edge/Chrome app window instead
   DVSynq.exe --port 8822     fixed port (default random)
   DVSynq.exe --smoke         installation checks (exit code 0 = all pass)

@@ -1,0 +1,105 @@
+# Terminal
+
+## Tabs and views
+
+| To | Do this |
+|---|---|
+| Switch tabs | **Ctrl+Tab**, or **Alt+1** to **Alt+9** |
+| Find an open terminal | **Ctrl+Shift+Space**, then type a name, host or state |
+| See all terminals | **Ctrl+Shift+G** |
+| Duplicate, close | **Ctrl+Shift+D**, **Ctrl+W** |
+| Rename, colour, reconnect, record, log | Right-click the tab |
+
+![Three terminals in the grid view](images/grid-view.webp)
+
+Three marks tell you where you are. They are independent of each other.
+
+| Mark | Meaning |
+|---|---|
+| **CURRENT** | The terminal that receives your typing |
+| **NEW** | Output you have not seen yet |
+| Check mark | The tab is selected for commands to several hosts |
+
+![Switch terminal: type part of a name or host](images/switch-terminal.webp)
+
+## Copy and paste
+
+Selecting text copies it, and a right-click pastes, as in PuTTY. **Shift+right-click** opens the menu. **Ctrl+C** copies a selection, or interrupts the running command when nothing is selected. **Edit → Pass Ctrl keys to shell** sends all Ctrl keys to the shell, for terminal editors.
+
+## Send one command to several hosts
+
+1. Press **Ctrl+Shift+B** and select the tabs. **Site folder** selects every open tab of a folder.
+2. Choose a mode:
+
+   | Mode | What Enter does |
+   |---|---|
+   | **Collect** | Runs the command on all selected hosts at once and shows the results side by side. Nothing is typed into the terminals. |
+   | **Type** | Types the command into every selected terminal, for menus and interactive tools |
+
+3. Check the number of targets, type the command and press Enter.
+
+![The same file on three hosts, with the lines that differ highlighted](images/multi-run.webp)
+
+Lines that differ from the first host are highlighted. **Differences only** hides the rest. Read the exit codes first: a missing file is not the same as a stopped service.
+
+![The multi-tab bar in Type mode with three targets](images/multi-tab.webp)
+
+Dangerous commands ask for confirmation. If a connection fails, check each terminal before you repeat a command, because some hosts may already have run it.
+
+To mirror every key you type, see [MultiExec](automation.md#multiexec).
+
+## Find and replace
+
+| To | Press |
+|---|---|
+| Find in this tab | **Ctrl+F**, then **F3** and **Shift+F3** |
+| Find in all tabs | **Ctrl+Shift+H**, then **F4** and **Shift+F4** |
+| Replace in a copy of the output | **Ctrl+H** |
+| Go to a line | **Ctrl+G** |
+| Set or visit a bookmark | **Ctrl+F2**, **F2** |
+
+![Find in one terminal](images/find.webp)
+
+![Search results from all tabs, grouped by terminal](images/find-all-tabs.webp)
+
+Matching can use case, whole words and regular expressions. In a replacement, `$1` stands for the first group.
+
+## Filter lines
+
+**Ctrl+Shift+L** shows only the lines that match, with presets for errors, Kubernetes problems, HTTP errors and IP addresses. It can also invert the match and add lines of context.
+
+![Filter lines with the Errors preset](images/filter-lines.webp)
+
+## Compare two terminals
+
+**Ctrl+Shift+K** compares the output of two tabs. Select **ignore numbers / ages / timestamps** to compare the same `kubectl` output from two sites.
+
+![Two configuration files compared line by line](images/compare-tabs.webp)
+
+## Text tools
+
+**Ctrl+Shift+Y** opens the text workbench. It sorts, removes duplicates, formats JSON and YAML, encodes, converts times, and extracts IP addresses, pod names and errors. It opens and saves files in any common encoding and line ending.
+
+![JSON formatted in the text workbench](images/text-workbench.webp)
+
+**Tools → Regex tester** shows matches and groups while you type, and writes the matching `grep` command.
+
+![The regex tester with two matches](images/regex-tester.webp)
+
+**Tools** also has a JWT decoder and network tools such as ping, port check and DNS lookup. The JWT decoder shows the claims of a token but does not verify its signature.
+
+## Read and format
+
+- **Ctrl+plus**, **Ctrl+minus** or **Ctrl+mouse wheel** changes the text size of all tabs. **Ctrl+0** resets it.
+- The format bar sets font, bold, italic, spacing and colours for earlier and new output. **Format → Save default** keeps them.
+- **Page view** shows the last 5,000 lines, or your selection, as a page with a reading font. It is a snapshot and does not update.
+
+![Terminal output in Page view](images/page-view.webp)
+
+Each tab keeps 100,000 lines. You can raise this to 1,000,000 in **Settings → Terminal**. A full tab of that size can use several hundred MB of memory.
+
+## Session logs
+
+Right-click a tab and start logging, or turn it on for a session in **Change Settings → Logging**. **File → Session logs** lists the recordings. They are stored in `%APPDATA%\DVSynq\logs`.
+
+Logs can contain passwords that someone typed or printed. Read them before you share them.

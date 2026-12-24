@@ -1420,7 +1420,7 @@ class Agent:
                 A.tabs.write(t, text.replace("\\r", "\r").replace("\\x03", "\x03") + ("\r" if enter else ""))
             return {"sent_to": [t.title for t in targets]}
         add("send_keys", "Type text into terminal(s) as the user would (interactive programs, sudo prompts, menus like "
-            "Sentinel/PG_MENU). Use \\x03 for Ctrl+C. Multi-tab typing: broadcast=true (all connected), tabs=[...], folder='PROD/ALPHA' "
+            "menu-driven scripts). Use \\x03 for Ctrl+C. Multi-tab typing: broadcast=true (all connected), tabs=[...], folder='PROD/ALPHA' "
             "or selected=true (the tabs the user ticked).",
             {"text": S, "tab": TAB, "enter": B, "broadcast": B, "tabs": {"type": "array", "items": S}, "folder": S, "selected": B},
             ["text"], "cmd", send_keys,

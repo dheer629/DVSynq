@@ -1,6 +1,6 @@
 # DVSynq AI User Guide
 
-DVSynq AI ("Think. Connect. Command.", by Dheeraj Vishwakarma) is an intelligent terminal for Windows (SuperPuTTY-style)
+DVSynq AI ("Think. Connect. Command.") is an intelligent terminal for Windows (SuperPuTTY-style)
 with MobaXterm/SecureCRT features and a built-in AI brain. Modules: DVSynq Connect (sessions), Transfer (SFTP/SCP),
 Kube (Kubernetes), Flow (snippets, macros, scripts), Pulse (monitoring), Insight (AI root cause), Vault (credentials),
 Memory (local RAG + command history), Brain (natural language to CLI) and Agents (approval-gated operations).
@@ -20,19 +20,19 @@ Open with the Kube toolbar button. Fill context (optional) and namespace (empty 
 Not running, Restarting, Warnings, Top pods, Deployments, Services, PVCs, Logs / Prev. logs / Describe (pod name; double-click
 a pod in the output to pick it). Commands run on the active tab's SSH exec channel and are shown literally.
 Rollout restart / Delete pod / Scale are only typed into the terminal - review and press Enter yourself.
-CLI: `dvsynq kube ALPHA9 -n <namespace>` and `dvsynq kube ALPHA9 previous -n <namespace> --pod <pod>`.
+CLI: `dvsynq kube web-01 -n <namespace>` and `dvsynq kube web-01 previous -n <namespace> --pod <pod>`.
 
 ## DVSynq Pulse
 Pulse shows every open host: load per CPU, memory, disk (/ and /var), uptime, failed systemd units and latency, plus
 tunnel state. Warn at load 1.0/CPU, 85% memory or disk; critical at 2.0/CPU or 95%. Auto refresh every 30 s while visible.
-"Insight" asks DVSynq Brain for the root cause of anything not OK. CLI: `dvsynq monitor ALPHA9 BRAVO9 --watch 30`.
+"Insight" asks DVSynq Brain for the root cause of anything not OK. CLI: `dvsynq monitor web-01 web-02 --watch 30`.
 
 ## DVSynq Transfer (SFTP and SCP) - WinSCP style
 Two panes: Local (this PC) and Remote (the tab's host). Drag files/folders between them (recursive), drop files from Explorer onto either
 pane, drag remote files out to Explorer. Ctrl/Shift multi-select, Upload -> / <- Download buttons, F5, double-click to open a folder or
 transfer a file. Wide view docks Transfer full-width. Existing files are never overwritten without asking.
 Protocol selector: Auto (SFTP, falling back to SCP when the server has no SFTP subsystem), SFTP, or SCP.
-CLI: `dvsynq sftp ALPHA9 ls|get|put ...`, `dvsynq scp ...` forces SCP.
+CLI: `dvsynq sftp web-01 ls|get|put ...`, `dvsynq scp ...` forces SCP.
 
 ## DVSynq Memory - command history
 Memory panel -> Command history: every command sent from the command bar, Flow snippets, Brain/Agents, Kube, Transfer
@@ -40,8 +40,8 @@ and the CLI, with session, host and exit code (stored in dvsynq.db). Click to re
 CLI: `dvsynq history <words> [--source agent|cmdbar|kube|transfer|cli|flow] [--unique]`.
 
 ## Command line (dvsynq)
-`dvsynq` opens the window; `dvsynq connect ALPHA9` opens a tab in the running window; `dvsynq sessions`;
-`dvsynq ask "Why are my Kubernetes pods restarting?" --session ALPHA9`; `dvsynq ai` for a console chat;
+`dvsynq` opens the window; `dvsynq connect web-01` opens a tab in the running window; `dvsynq sessions`;
+`dvsynq ask "Why are my Kubernetes pods restarting?" --session web-01`; `dvsynq ai` for a console chat;
 `dvsynq config` shows dvsynq.yaml. AI shell commands require interactive approval even with `--yes`. That flag covers eligible non-terminal steps only.
 
 ## Configuration
@@ -59,7 +59,7 @@ Secrets are never written there (they stay encrypted in secrets.json).
 Type `user@host:port` in the quick connect box and press Enter. Prefix with `telnet://`, `raw://`, `serial://COM3@115200` or `local://` for other protocols. Tick "save" to store it as a session.
 
 ## Sessions and folders
-- New session: sidebar "+" button or Ctrl+N. Fields: name, folder (use `/` for nesting, e.g. `PROD/ALPHA`), protocol, host, port, username, authentication (auto, password, key, agent/Pageant), key file (.pem/.key/OpenSSH; convert .ppk with PuTTYgen), identity (credential vault), jump host (another saved SSH session used as bastion).
+- New session: sidebar "+" button or Ctrl+N. Fields: name, folder (use `/` for nesting, e.g. `PROD/ALPHA`), protocol, host, port, username, authentication (auto, password, key, agent/Pageant), key file (PuTTY .ppk, OpenSSH or .pem, no conversion needed), identity (credential vault), jump host (another saved SSH session used as bastion).
 - Advanced: startup commands (one per line, sent after login), logon actions (SecureCRT expect/send pairs), SSH tunnels started with the session, X11 forwarding (needs VcXsrv/Xming on the PC, display `localhost:0`), agent forwarding, auto-reconnect, session logging, keyword highlighting, tab color, environment variables, terminal type, encoding.
 - Right-click a session: Connect, Connect in new window, Edit, Duplicate, Delete, Move to folder, Open in PuTTY/WinSCP, Copy as ssh command.
 - Drag & drop sessions between folders.
@@ -100,7 +100,7 @@ Tools → Import:
 
 ## Snippets, command builder and button bar
 - Snippets panel: saved commands in folders. Click to send to the active tab, Shift+click to send to selected tabs.
-- Placeholders: `{{namespace}}`, `{{pod}}`, `{{context:alpha9-11-k8s2-oidc|alpha9-11-k8s1-oidc|charlie9-11-k8s1-oidc}}` open a form before sending (choices after `:` separated by `|`).
+- Placeholders: `{{namespace}}`, `{{pod}}`, `{{context:prod-cluster|test-cluster}}` open a form before sending (choices after `:` separated by `|`).
 - Pin a snippet to the button bar (star icon) for one-click access.
 
 ## Macros
@@ -112,7 +112,7 @@ Tools → Scripts. Python scripts with the `dt` object:
 Scripts are stored in `%APPDATA%\DVSynq\scripts`.
 
 ## SFTP browser
-Opens automatically for SSH tabs (setting "SFTP side panel on connect"). Navigate, upload (button or drag files in), download, rename, delete, mkdir, chmod, open a file in the built-in editor (Ctrl+S saves back), "Tail in terminal", "Analyze with AI".
+Open it with Ctrl+Shift+S, or let it open with every SSH tab (Settings). Navigate, upload (button or drag files in), download, rename, delete, mkdir, chmod, open a file in the built-in editor (Ctrl+S saves back), "Tail in terminal", "Analyze with AI".
 
 ## Tunnels (MobaSSHTunnel)
 Sidebar → Tunnels. Types: Local (-L), Remote (-R), Dynamic SOCKS5 (-D). Start/stop, autostart at launch, Diagnose (Tunnel Doctor). Tunnels can also be attached to a session (start with the tab).
@@ -171,7 +171,7 @@ Use − and + to zoom all open and future tabs, including previous output. Ctrl+
 - Open **KB** (toolbar) and press ⤒ to upload your runbooks and MOPs: PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx), Markdown, text, logs, YAML/JSON, scripts. Several files at once are fine.
 - You can also copy files into the KB folder (hover the counter next to "Knowledge base" to see it); they are indexed automatically.
 - Extraction, indexing and search run locally. AI features can send retrieved passages to your selected provider. Review sensitive documents before using them with AI.
-- Search shows passages with highlighted words and a citation such as `user:ALPHA_runbook.pdf:43 (page 2)`. Click it to open the document at that line; "Open original" opens the PDF or Office file.
+- Search shows passages with highlighted words and a citation such as `user:runbook.pdf:43 (page 2)`. Click it to open the document at that line; "Open original" opens the PDF or Office file.
 - **Ask the agent about …** answers from your documents and cites the passage. Check each citation against the original document before acting.
 - Scanned PDFs and images (PNG/JPG/GIF/BMP/WEBP/TIFF screenshots, whiteboard photos) are read with **local OCR**, offline, and get an OCR badge. Recognition can contain small errors (0/O, l/1).
 - Any Notepad++ text file works: UTF-8, UTF-8-BOM, ANSI, UCS-2/UTF-16, any line ending, any extension (hosts, .bak, .log.1, .cfg ...).

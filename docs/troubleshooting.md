@@ -1,0 +1,52 @@
+# Troubleshooting
+
+## DVSynq does not start
+
+| Symptom | What to do |
+|---|---|
+| Nothing appears | Start **DVSynq AI (debug start - shows errors)** from the Start menu. It shows every message. The log is `%APPDATA%\DVSynq\logs\startup.log`. |
+| "Native window unavailable" | Install the Microsoft Edge WebView2 Runtime, or run `DVSynq.exe --browser` |
+| `dvsynq` is not found | Run Setup again, select **Add the dvsynq command to PATH**, and open a new console |
+
+## Connecting
+
+| Symptom | What to do |
+|---|---|
+| Authentication failed | Check the user name first. For cloud servers, see [the user of each image](sessions.md#keys-and-cloud-servers). |
+| "Server accepts only keys" | Set a key in **Change Settings → SSH → Auth** |
+| The host key changed | Stop. Ask the owner of the server whether it was rebuilt. Then remove its line from `known_hosts`. |
+| Timeout | Check VPN, firewall and address with **Tools → Network tools** |
+| The proxy is not reachable | See [Sessions that depend on a gateway](tunnels.md#sessions-that-depend-on-a-gateway) |
+| The connection drops when idle | Set a keepalive in **Change Settings → Connection** |
+| A serial port is busy | Close the other program that uses it |
+
+## Terminal
+
+| Symptom | What to do |
+|---|---|
+| Strange characters | Set the encoding of the session. Older devices may need `latin-1`. |
+| Ctrl keys do not reach vim or nano | Turn on **Edit → Pass Ctrl keys to shell** |
+| A panel disappeared | Open it from **View**, or press **Ctrl+Shift+0** |
+| X11 programs show nothing | Start an X server such as VcXsrv, and turn on X11 in the session |
+
+## Files, tunnels and clusters
+
+| Symptom | What to do |
+|---|---|
+| SFTP is not available | Choose **Auto** or **SCP** in Transfer |
+| Permission denied | Your account may not write there. Copy to a folder you own first. |
+| A tunnel does not start | Choose **Diagnose** in the Tunnels panel. See [Repair a tunnel](tunnels.md#repair-a-tunnel). |
+| Kubernetes says "Forbidden" | Your account lacks the permission. See [Missing permissions](kubernetes-and-monitoring.md#missing-permissions). |
+| No CPU or memory values for pods | The cluster has no metrics service, or you may not read it |
+
+## Brain
+
+| Symptom | What to do |
+|---|---|
+| No API key, HTTP 401 to 404 | See [AI providers](ai-providers.md#if-it-does-not-work) |
+| An approved command seems to hang | Look at the terminal. A prompt or running program may be waiting. |
+| The queue does not continue | Choose **Resume**. It pauses after an error or Stop. |
+
+## Report a problem
+
+Open an [issue](https://github.com/dheer629/DVSynq/issues) with the version from **Help → About**, the steps, and what you saw. Remove host names, user names, addresses and keys first.

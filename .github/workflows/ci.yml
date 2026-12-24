@@ -24,6 +24,8 @@ jobs:
           python -m pip install -r requirements-dev.txt
       - name: Lint
         run: python -m pyflakes dvsynq tests tools/provider_probe.py tools/session_probe.py
+      - name: Documentation links, anchors and pictures
+        run: python tools/make_guide.py --check
       - name: Unit + integration tests
         run: python -m pytest -q -rs tests
       - name: Build exe

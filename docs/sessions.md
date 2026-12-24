@@ -1,0 +1,107 @@
+# Sessions
+
+## Quick connect
+
+Press **Ctrl+T** and type an address. Select **save** to keep it as a session.
+
+| Address | Opens |
+|---|---|
+| `user@host` or `user@host:2222` | SSH |
+| `telnet://host:23` | Telnet (not encrypted) |
+| `raw://host:7000` | A raw TCP connection |
+| `serial://COM3@115200` | A serial port |
+| `local://` | A shell on this PC |
+
+If the session has no user name, the terminal asks `login as:`, as PuTTY does. A wrong password can be tried again, up to three times. **Ctrl+C** cancels, and Enter on a closed tab reconnects.
+
+## The session tree
+
+![Session tree with a card showing the address, user, proxy and notes of a session](images/session-tree.webp)
+
+- Folders start closed. Type in **Filter sessions** to open every folder with a match.
+- Point at a session to see its address. After a moment a card shows the user, proxy, tunnels and notes.
+- A green bar marks sessions that are open.
+- Right-click a session to connect, edit, duplicate, move or delete it, open it in PuTTY or WinSCP, or copy it as an `ssh` command.
+- **View → Always show host/IP in the session tree** keeps the addresses visible.
+
+## Save and change a session
+
+**Ctrl+N** creates a session. Use `/` in the folder name for subfolders, for example `Shop/London`. To change one, right-click it and choose **Change Settings**, or press **Ctrl+Shift+O** in an open tab. The pages follow PuTTY's names.
+
+![Change Settings, Session page](images/session-settings.webp)
+
+| Page | Settings |
+|---|---|
+| **Session** | Host, port, connection type, tab colour, notes, and the list of saved sessions |
+| **Logging** | Write the session to a file |
+| **Terminal, Keyboard, Bell, Features** | Backspace key, bell and terminal behaviour |
+| **Window, Appearance, Colours** | Size, lines of scrollback, font, cursor and colours of this session |
+| **Connection, Data** | Keepalive, automatic reconnect, user name, terminal type, environment variables |
+| **Proxy** | SOCKS 4 and 5, HTTP, Telnet, a local command, or a jump host |
+| **SSH** | Key exchange, host keys, authentication, X11 and [tunnels](tunnels.md) |
+| **Automation** | Commands to run after login, and answers to login prompts |
+
+In an open tab, **Apply** changes fonts, colours and tunnels immediately. Other changes take effect at the next connection.
+
+## Import from another program
+
+Choose **File → Import sessions**, or press **Ctrl+Shift+I**.
+
+![The import window](images/import.webp)
+
+| Source | What is imported |
+|---|---|
+| **PuTTY** | Saved sessions from this PC or a `.reg` file, with port forwards, keys, proxy, X11, agent forwarding and serial settings |
+| **SuperPuTTY** | `Sessions.XML` with its folders. Sessions keep the tunnels and key of the PuTTY session they load. |
+| **MobaXterm** | `.mxtsessions` or `MobaXterm.ini` |
+| **SecureCRT** | The Sessions folder, or a ZIP of it |
+| **OpenSSH** | `~/.ssh/config`, including forwards and `ProxyJump` |
+
+You can choose several files at once. Import your PuTTY and SuperPuTTY files together so that they are linked.
+
+## Keys and cloud servers
+
+DVSynq reads PuTTY `.ppk` (versions 2 and 3), OpenSSH and `.pem` keys directly. RSA, Ed25519 and ECDSA are supported, with or without a passphrase.
+
+![The Auth page with a key file and the Import key button](images/session-key.webp)
+
+To connect to a cloud server such as AWS EC2:
+
+1. Create a session with the public address of the server and port 22.
+2. In **Connection → Data**, enter the user of the image:
+
+   | Image | User |
+   |---|---|
+   | Amazon Linux, RHEL | `ec2-user` |
+   | Ubuntu | `ubuntu` |
+   | Debian | `admin` |
+
+3. In **SSH → Auth**, choose **Import key** and select the `.pem` or `.ppk`. DVSynq copies it to its data folder and shows its fingerprint. You can also type the path of a key that stays where it is.
+4. Choose **Open**.
+
+If the server accepts only keys and none is set, DVSynq says so instead of asking for a password. If the key is refused, check the user name first.
+
+## Shared credentials
+
+**File → Credential vault** stores a user name with a password or key as an *identity*. Point several sessions to one identity and you change the password in one place. Passwords are encrypted with Windows DPAPI for your Windows account.
+
+![The credential vault with two identities](images/vault.webp)
+
+## Back up and move to another PC
+
+**File → Export configuration** (**Ctrl+Shift+X**) writes one file to your Downloads folder.
+
+![The export window](images/export.webp)
+
+- Passwords and API keys are left out unless you select them and set a passphrase. They are then encrypted with it.
+- Host names, notes and startup commands stay readable in the file, so store it safely.
+- The same window can export only the sessions, or an OpenSSH config.
+
+On the other PC, choose **File → Import sessions** and select the file under **DVSynq configuration**:
+
+| Choice | Result |
+|---|---|
+| **Merge** | Keeps your sessions and updates those with the same folder and name |
+| **Replace** | Makes the configuration identical to the file |
+
+Your current configuration is saved to `%APPDATA%\DVSynq\backups` before every import. To undo an import, import that file with **Replace**.

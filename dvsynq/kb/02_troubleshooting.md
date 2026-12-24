@@ -3,7 +3,7 @@
 ## SSH: authentication failed
 - Check username and authentication method in the session. "auto" tries agent/Pageant, keys in `~/.ssh`, then password.
 - RHEL hosts with PAM often use keyboard-interactive; DVSynq falls back to it automatically when a password is known.
-- Private key in PuTTY `.ppk` format: convert with PuTTYgen → Conversions → Export OpenSSH key.
+- PuTTY `.ppk`, OpenSSH and `.pem` keys work as they are, no conversion needed. If the key is refused, check the user name (cloud images use `ec2-user`, `ubuntu`, `admin` ...).
 - Encrypted key: you are asked for the passphrase.
 - Account locked / expired password: log in once with PuTTY to change it.
 

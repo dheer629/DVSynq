@@ -1,13 +1,13 @@
 """dvsynq - the DVSynq AI command line.
 
   dvsynq                                   open the DVSynq window
-  dvsynq connect ALPHA9                      open a session tab (in the running window, or start one)
+  dvsynq connect web-01                      open a session tab (in the running window, or start one)
   dvsynq sessions [--json]                 list saved sessions (DVSynq Connect)
-  dvsynq kube ALPHA9 [-n NS] [--context C]   Kubernetes health sweep over SSH (DVSynq Kube)
-  dvsynq monitor [ALPHA9 ...] [--watch 30]   load / memory / disk / latency of hosts (DVSynq Pulse)
-  dvsynq sftp ALPHA9 ls [PATH]               DVSynq Transfer: ls | get REMOTE [LOCAL] | put LOCAL [REMOTE]  (--scp forces SCP)
-  dvsynq ai [--session ALPHA9]               interactive DVSynq Brain chat in this console
-  dvsynq ask "Why are my pods restarting?" [--session ALPHA9 ...] [--attach FILE] [--mode readonly|ask|auto]
+  dvsynq kube web-01 [-n NS] [--context C]   Kubernetes health sweep over SSH (DVSynq Kube)
+  dvsynq monitor [web-01 ...] [--watch 30]   load / memory / disk / latency of hosts (DVSynq Pulse)
+  dvsynq sftp web-01 ls [PATH]               DVSynq Transfer: ls | get REMOTE [LOCAL] | put LOCAL [REMOTE]  (--scp forces SCP)
+  dvsynq ai [--session web-01]               interactive DVSynq Brain chat in this console
+  dvsynq ask "Why are my pods restarting?" [--session web-01 ...] [--attach FILE] [--mode readonly|ask|auto]
   dvsynq history [QUERY] [--source agent]  DVSynq Memory command history (dvsynq.db)
   dvsynq config [--path]                   show dvsynq.yaml (settings) location / contents
   dvsynq version

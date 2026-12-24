@@ -484,7 +484,7 @@ async function runTextOp(name, text) { const f = TEXT_OPS.flatMap(g => g[1]).fin
 
 // ------------------------------------------------------------------ Regex tester
 function regexDlg(pat = "", sample) {
-  sample = sample ?? (selOrBuffer(S.tabs.get(S.active)) || "2026-12-16 05:43:10 ERROR pod app-gen-7d9f8b6c5d-x2k4q restarted 3 times\n2026-12-16 05:43:12 INFO  connected to 10.20.30.40:8443\n2026-12-16 05:44:01 WARN  disk 91% on /var/lib");
+  sample = sample ?? (selOrBuffer(S.tabs.get(S.active)) || "2026-12-16 05:43:10 ERROR pod web-7d9f8b6c5d-x2k4q restarted 3 times\n2026-12-16 05:43:12 INFO  connected to 10.20.30.40:8443\n2026-12-16 05:44:01 WARN  disk 91% on /var/lib");
   const m = modal(".* Regex tester", `<div class="row wrap"><input id="rx-p" class="mono grow" value="${esc(pat)}" placeholder="pattern e.g. (ERROR|WARN)\\s+(.*)" spellcheck="false" style="min-width:320px">
       <label><input type="checkbox" id="rx-i" checked> i</label><label><input type="checkbox" id="rx-m" checked> m</label><label><input type="checkbox" id="rx-s"> s</label></div>
     <div class="muted small" id="rx-stat"></div>

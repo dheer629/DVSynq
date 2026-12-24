@@ -2,7 +2,7 @@
 
 Scripts live in <data>/scripts/*.py and get a ready `dt` object:
 
-    tab = dt.open("alpha9-director")          # open saved session -> tab id
+    tab = dt.open("web-01")          # open saved session -> tab id
     dt.send(tab, "kubectl get nodes\\r")
     dt.wait_for(tab, r"\\$ $", timeout=20)
     r = dt.run(tab, "uptime")               # {'exit_code', 'stdout', ...}

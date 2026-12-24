@@ -1,9 +1,0 @@
-{"time":1797691497.7416594,"version":"1.1.30","platform":"Windows","rss_mb":87.6,"threads":518,"event":"connected","sessions":100,"startup_s":1.61}
-{"time":1797691498.485717,"version":"1.1.30","platform":"Windows","rss_mb":88.6,"threads":518,"event":"sample","cycle":1,"sessions":100,"elapsed_s":0.73,"p95_ms":594,"max_ms":594}
-{"time":1797691509.2606666,"version":"1.1.30","platform":"Windows","rss_mb":89.1,"threads":518,"event":"sample","cycle":2,"sessions":100,"elapsed_s":11.51,"p95_ms":640,"max_ms":640}
-{"time":1797691520.0335915,"version":"1.1.30","platform":"Windows","rss_mb":89.3,"threads":518,"event":"sample","cycle":3,"sessions":100,"elapsed_s":22.28,"p95_ms":625,"max_ms":641}
-{"time":1797691530.812616,"version":"1.1.30","platform":"Windows","rss_mb":89.3,"threads":518,"event":"sample","cycle":4,"sessions":100,"elapsed_s":33.06,"p95_ms":625,"max_ms":640}
-{"time":1797691541.597274,"version":"1.1.30","platform":"Windows","rss_mb":89.4,"threads":518,"event":"sample","cycle":5,"sessions":100,"elapsed_s":43.84,"p95_ms":625,"max_ms":625}
-{"time":1797691552.3472,"version":"1.1.30","platform":"Windows","rss_mb":89.4,"threads":518,"event":"sample","cycle":6,"sessions":100,"elapsed_s":54.59,"p95_ms":578,"max_ms":578}
-{"time":1797691558.5195186,"version":"1.1.30","platform":"Windows","rss_mb":89.5,"threads":515,"event":"sample","cycle":7,"sessions":100,"elapsed_s":60.76,"p95_ms":641,"max_ms":641}
-{"time":1797691558.9666512,"version":"1.1.30","platform":"Windows","rss_mb":77.2,"threads":14,"event":"completed","probes":700,"sessions":100,"duration_s":60.76}

@@ -1,46 +1,56 @@
-# PROD Quick Reference (snippet pack)
+# Operations Quick Reference
 
-Literal commands per site. Context / namespace pairs:
-| Site | Context | Namespace |
-|---|---|---|
-| ALPHA k8s2 | alpha9-11-k8s2-oidc | alpha9-prod-app-1152 |
-| ALPHA k8s1 | alpha9-11-k8s1-oidc | alpha9-prod-app-1131 |
-| CHARLIE k8s1 | charlie9-11-k8s1-oidc | charlie9-prod-app-1131 |
+Everyday commands for Linux and Kubernetes. Replace `prod-cluster`, `shop` and `web` with your own context, namespace and workload.
+Everything on this page only reads, except the section "Changes".
 
 ## Pod health
 ```
-kubectl --context alpha9-11-k8s2-oidc -n alpha9-prod-app-1152 get pods -o wide | grep -vE 'Running|Completed'
-kubectl --context alpha9-11-k8s1-oidc -n alpha9-prod-app-1131 get pods -o wide | grep -vE 'Running|Completed'
-kubectl --context charlie9-11-k8s1-oidc -n charlie9-prod-app-1131 get pods -o wide | grep -vE 'Running|Completed'
+kubectl --context prod-cluster -n shop get pods -o wide
+kubectl --context prod-cluster -n shop get pods -o wide | grep -vE 'Running|Completed'
+kubectl --context prod-cluster -n shop describe pod web-0
 ```
 
-## Resource usage (kdash style)
+## Logs
 ```
-kubectl --context alpha9-11-k8s2-oidc -n alpha9-prod-app-1152 top pods --containers | sort -k3 -h -r | head -30
-kubectl --context alpha9-11-k8s2-oidc -n alpha9-prod-app-1152 top pods | grep -E '^app-fm-fileserver6-'
+kubectl --context prod-cluster -n shop logs deploy/web --since=30m --timestamps
+kubectl --context prod-cluster -n shop logs web-0 --previous --tail=200
+```
+
+## Resource usage
+```
+kubectl --context prod-cluster top nodes
+kubectl --context prod-cluster -n shop top pods --containers | sort -k3 -h -r | head -30
 ```
 
 ## Warning events
 ```
-kubectl --context alpha9-11-k8s2-oidc -n alpha9-prod-app-1152 get events --field-selector type=Warning --sort-by=.lastTimestamp | tail -40
+kubectl --context prod-cluster -n shop get events --field-selector type=Warning --sort-by=.lastTimestamp | tail -40
 ```
 
-## GenericDB (PG_MENU style, no host psql)
+## What may I do here?
 ```
-kubectl --context alpha9-11-k8s2-oidc -n alpha9-prod-app-1152 get pods | grep app-genericdb-genericdb
-```
-Then exec into the genericdb pod name shown and run psql against fm_db_master.
-
-## BRO backups (read-only)
-```
-kubectl --context alpha9-11-k8s2-oidc -n alpha9-prod-app-1152 get pods | grep -i bro
+kubectl --context prod-cluster -n shop auth can-i --list
 ```
 
-## SEC access management (Keycloak) logs
+## Linux host
 ```
-kubectl --context alpha9-11-k8s2-oidc -n alpha9-prod-app-1152 logs -l app.kubernetes.io/name=app-sec-access-mgmt --all-containers --since=30m --timestamps | grep -Ei 'LOGIN|ERROR'
+df -h
+free -h
+uptime
+systemctl --failed
+journalctl -p err --since '30 min ago' --no-pager | tail -100
+ss -ltnp
 ```
 
-## Notes
-- BRAVO and DELTA are production sites; DELTA is the GR site where stopped File Mediation flows are expected.
-- Data flow: UPSTREAM (FEEDER) sends data to PROD, PROD processes it.
+## Certificates
+```
+openssl x509 -enddate -noout -in /etc/ssl/certs/site.pem
+```
+
+## Changes
+Check the context and namespace before you press Enter.
+```
+kubectl --context prod-cluster -n shop rollout restart deploy/web
+kubectl --context prod-cluster -n shop rollout status deploy/web
+kubectl --context prod-cluster -n shop rollout undo deploy/web
+```

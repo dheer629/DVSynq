@@ -1437,11 +1437,11 @@ $("#docs-new-cs") && ($("#docs-new-cs").onclick = () => newCheatsheet());
 $("#docs-folder").onclick = () => launch("explorer", "documents");
 function newCheatsheet() {
   modal("New cheat sheet", `<div class="form">
-    <label>Title</label><input id="cs-title" placeholder="BRAVO Kubernetes quick reference">
-    <label>Environment</label><input id="cs-env" placeholder="BRAVO PROD - bravo9-11-k8s2-oidc">
+    <label>Title</label><input id="cs-title" placeholder="Kubernetes quick reference">
+    <label>Environment</label><input id="cs-env" placeholder="Production, context prod-cluster">
     <label>For</label><input id="cs-aud" placeholder="On-call engineers">
     <label>Intro</label><textarea id="cs-intro" rows="2"></textarea>
-    <label>Commands</label><textarea id="cs-items" rows="10" placeholder="## Pods&#10;kubectl --context bravo9-11-k8s2-oidc -n bravo9-prod-app get pods :: List pods&#10;## Logs&#10;kubectl --context bravo9-11-k8s2-oidc -n bravo9-prod-app logs deploy/fileserver6 --tail=200 :: Last 200 log lines"></textarea>
+    <label>Commands</label><textarea id="cs-items" rows="10" placeholder="## Pods&#10;kubectl --context prod-cluster -n shop get pods :: List pods&#10;## Logs&#10;kubectl --context prod-cluster -n shop logs deploy/web --tail=200 :: Last 200 log lines"></textarea>
     <label>Tips</label><textarea id="cs-tips" rows="2" placeholder="one per line"></textarea>
     <label>Formats</label><div>${["md", "txt", "html", "pdf"].map(f => `<label class="chk" style="display:inline-flex;margin-right:8px"><input type="checkbox" class="cs-fmt" value="${f}" ${["md", "html", "pdf"].includes(f) ? "checked" : ""}> ${f}</label>`).join("")}</div>
     <label>Memory</label><div><label class="chk" style="display:inline-flex;gap:6px"><input type="checkbox" id="cs-mem" ${S.settings.cheatsheet_to_memory !== false ? "checked" : ""}> also save to the local RAG folder (Memory → Cheatsheets), so Brain can find and cite it</label></div>
@@ -1464,12 +1464,12 @@ function newCheatsheet() {
 }
 function newMop() {
   modal("New MOP / command list", `<div class="form">
-    <label>Title</label><input id="m-title" placeholder="Restart fileserver6 pods on ALPHA">
-    <label>Environment</label><input id="m-env" placeholder="ALPHA PROD - alpha9-11-k8s2-oidc / alpha9-prod-app-1152">
+    <label>Title</label><input id="m-title" placeholder="Restart the web pods">
+    <label>Environment</label><input id="m-env" placeholder="Production, context prod-cluster, namespace shop">
     <label>Purpose</label><textarea id="m-purpose" rows="2"></textarea>
     <label>Impact</label><input id="m-impact">
     <label>Prerequisites</label><textarea id="m-pre" rows="2" placeholder="one per line"></textarea>
-    <label>Steps</label><textarea id="m-steps" rows="8" placeholder="Step title :: command one ;; command two&#10;Verify pods :: kubectl --context alpha9-11-k8s2-oidc -n alpha9-prod-app-1152 get pods"></textarea>
+    <label>Steps</label><textarea id="m-steps" rows="8" placeholder="Step title :: command one ;; command two&#10;Verify pods :: kubectl --context prod-cluster -n shop get pods"></textarea>
     <label>Verification</label><textarea id="m-ver" rows="2"></textarea>
     <label>Rollback</label><textarea id="m-rb" rows="2"></textarea>
     <label>Formats</label><div>${["txt", "pdf", "html", "md", "sh", "ps1"].map(f => `<label class="chk" style="display:inline-flex;margin-right:8px"><input type="checkbox" class="m-fmt" value="${f}" ${["txt", "pdf", "html"].includes(f) ? "checked" : ""}> ${f}</label>`).join("")}</div>
@@ -1479,7 +1479,7 @@ function newMop() {
       const lines = id => $(id).value.split("\n").map(x => x.trim()).filter(Boolean);
       const mop = { title: $("#m-title").value, environment: $("#m-env").value, purpose: $("#m-purpose").value, impact: $("#m-impact").value, prerequisites: lines("#m-pre"),
         steps: lines("#m-steps").map(l => { const [t, c] = l.split("::"); return { title: t.trim(), commands: (c || "").split(";;").map(x => x.trim()).filter(Boolean) }; }),
-        verification: lines("#m-ver"), rollback: lines("#m-rb"), author: "Dheeraj" };
+        verification: lines("#m-ver"), rollback: lines("#m-rb") };
       const r = await post("/api/mop", { mop, formats: $$(".m-fmt:checked").map(x => x.value), memory: $("#m-mem").checked });
       toast("Created " + r.files.join(", ") + (r.memory ? ". Saved to Memory: " + r.memory.path : ""), "ok");
       if (r.memory_error) toast("Not saved to Memory: " + r.memory_error, "warn"); showPanel("docs"); return true;
@@ -2104,7 +2104,7 @@ function settingsDlg() {
   <div class="mtab active" data-mt="g"><div class="form">
     <label>App theme</label><div>${swatches(st.theme || "midnight", "app")}<input type="hidden" id="s-theme" value="${esc(st.theme || "midnight")}"></div>
     <label>Terminal colours</label><div>${swatches(st.term_theme || "auto", "term")}<input type="hidden" id="s-termtheme" value="${esc(st.term_theme || "auto")}"></div>
-    <label>Tab colours</label><select id="s-tabcolors"><option value="distinct">Every tab its own colour (default)</option><option value="folder">One colour per site folder (all ALPHA tabs alike)</option><option value="off">Off</option></select>
+    <label>Tab colours</label><select id="s-tabcolors"><option value="distinct">Every tab its own colour (default)</option><option value="folder">One colour per site folder (tabs of one folder alike)</option><option value="off">Off</option></select>
     <label>Backup &amp; restore</label><div><button class="btn" type="button" id="s-export">⤒ Export configuration</button> <button class="btn" type="button" id="s-import">⤓ Import / restore</button> <span class="muted small">sessions, vault, tunnels, snippets, macros, layouts, settings (Ctrl+Shift+X / I)</span></div>
     <label>Window layout</label><div><button class="btn" type="button" id="s-resetview">⟲ Reset view to default</button> <span class="muted small">panels, docks, sizes and floating windows (Ctrl+Shift+0)</span></div>
     <label>Default protocol</label><select id="s-proto"><option>ssh</option><option>telnet</option><option>serial</option><option>local</option></select>

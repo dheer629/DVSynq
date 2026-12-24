@@ -308,7 +308,7 @@ def text_pdf(txt: str, footer: str, title: str) -> bytes:
         objs[k - 1] = (f"<< /Type /Page /Parent {pages_id} 0 R /MediaBox [0 0 {page_w} {page_h}] "
                        f"/Resources << /Font << /F1 {f_reg} 0 R /F2 {f_bold} 0 R >> >> /Contents {cid} 0 R >>").encode()
     objs[pages_id - 1] = f"<< /Type /Pages /Kids [{' '.join(f'{k} 0 R' for k in kids)}] /Count {len(kids)} >>".encode()
-    info = add(f"<< /Title ({_pdf_escape(title)}) /Producer (DVSynq AI - Dheeraj Vishwakarma) >>".encode())
+    info = add(f"<< /Title ({_pdf_escape(title)}) /Producer (DVSynq AI) >>".encode())
     catalog = add(f"<< /Type /Catalog /Pages {pages_id} 0 R >>".encode())
     out = bytearray(b"%PDF-1.4\n%\xe2\xe3\xcf\xd3\n")
     offs = []

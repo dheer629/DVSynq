@@ -39,7 +39,7 @@ PORTALS = {
     "cerebras": "https://cloud.cerebras.ai/",
     "ollama": "https://docs.ollama.com/api/authentication",
     "lmstudio": "https://lmstudio.ai/docs/developer/core/authentication",
-    "custom": "https://github.com/dheer629/DVSynq/blob/main/docs/BROWSER_SIGN_IN.md",
+    "custom": "https://github.com/dheer629/DVSynq/blob/main/docs/ai-providers.md",
 }
 SETUP = {"gemini": "https://console.cloud.google.com/apis/credentials",
          "azure": "https://portal.azure.com/#view/Microsoft_AAD_RegisteredApps/ApplicationsListBlade"}

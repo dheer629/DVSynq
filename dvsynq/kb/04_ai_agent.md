@@ -25,7 +25,7 @@ Sessions and folders, quick connect, open/close/duplicate tabs, run approved com
 Review prompts, logs, attachments and retrieved passages before sharing them. Masking can miss secrets and subscriber identifiers. Keep sensitive data out of prompts and exports.
 
 ## Good prompts
-- "Check pods in alpha9-prod-app-1152 on context alpha9-11-k8s2-oidc and explain any CrashLoopBackOff"
+- "Check pods in namespace shop on context prod-cluster and explain any CrashLoopBackOff"
 - "My tunnel to 6443 fails, fix it"
 - "Trace session id abc123 across all open tabs"
 - "Analyze /var/log/messages on this host for the last hour"

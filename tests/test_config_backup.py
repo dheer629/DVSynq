@@ -132,3 +132,10 @@ def test_cli_export_import(tmp_path):
     env["DVSYNQ_PASSPHRASE"] = "nope"
     r = run("--data-dir", str(tmp_path / "pc3"), "config", "--import", str(f))
     assert r.returncode == 2 and "wrong passphrase" in r.stderr
+
+
+def test_default_snippets_can_be_clicked():
+    from dvsynq.config import default_snippets
+    sn = default_snippets()
+    assert len({x["id"] for x in sn}) == len(sn) >= 10 and all(x["name"] and x["command"] and x["folder"] for x in sn)
+    assert "{{namespace}}" in " ".join(x["command"] for x in sn)

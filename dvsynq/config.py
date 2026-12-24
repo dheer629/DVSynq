@@ -331,25 +331,18 @@ def default_snippets() -> list[dict]:
         {"name": "Journal for unit", "command": "journalctl -u {{unit:kubelet|rke2-server|rke2-agent|sshd|containerd}} --since '30 min ago' --no-pager | tail -100", "folder": "Linux"},
         {"name": "Unhealthy pods (all ns)", "command": "kubectl get pods -A | grep -vE 'Running|Completed'", "folder": "Kubernetes", "pinned": True},
         {"name": "Warning events (all ns)", "command": "kubectl get events -A --field-selector type=Warning --sort-by=.lastTimestamp | tail -40", "folder": "Kubernetes"},
-        {"name": "Pod logs (builder)", "command": "kubectl --context {{context:alpha9-11-k8s2-oidc|alpha9-11-k8s1-oidc|charlie9-11-k8s1-oidc}} -n {{namespace:alpha9-prod-app-1152|alpha9-prod-app-1131|charlie9-prod-app-1131}} logs {{pod}} --all-containers --since={{since:15m|1h|6h|24h}} --timestamps | tail -300", "folder": "Kubernetes"},
-        {"name": "Describe pod (builder)", "command": "kubectl --context {{context:alpha9-11-k8s2-oidc|alpha9-11-k8s1-oidc|charlie9-11-k8s1-oidc}} -n {{namespace:alpha9-prod-app-1152|alpha9-prod-app-1131|charlie9-prod-app-1131}} describe pod {{pod}}", "folder": "Kubernetes"},
+        {"name": "Pod logs (builder)", "command": "kubectl --context {{context}} -n {{namespace}} logs {{pod}} --all-containers --since={{since:15m|1h|6h|24h}} --timestamps | tail -300", "folder": "Kubernetes"},
+        {"name": "Describe pod (builder)", "command": "kubectl --context {{context}} -n {{namespace}} describe pod {{pod}}", "folder": "Kubernetes"},
         {"name": "Flux not ready", "command": "flux get all -A --status-selector ready=false", "folder": "Kubernetes"},
         {"name": "Helm failed releases", "command": "helm list -A --failed --pending", "folder": "Kubernetes"},
     ]
-    for ctx, ns, site in (("alpha9-11-k8s2-oidc", "alpha9-prod-app-1152", "ALPHA k8s2"),
-                          ("alpha9-11-k8s1-oidc", "alpha9-prod-app-1131", "ALPHA k8s1"),
-                          ("charlie9-11-k8s1-oidc", "charlie9-prod-app-1131", "CHARLIE k8s1")):
-        f = f"PROD/{site}"
-        k = f"kubectl --context {ctx} -n {ns}"
-        out += [
-            {"name": f"{site} pods not running", "command": f"{k} get pods -o wide | grep -vE 'Running|Completed'", "folder": f},
-            {"name": f"{site} top pods", "command": f"{k} top pods --containers | sort -k3 -h -r | head -30", "folder": f},
-            {"name": f"{site} warning events", "command": f"{k} get events --field-selector type=Warning --sort-by=.lastTimestamp | tail -40", "folder": f},
-            {"name": f"{site} restarts > 3", "command": f"{k} get pods --no-headers | awk '$4+0>3'", "folder": f},
-            {"name": f"{site} fileserver6 usage", "command": f"{k} top pods --containers | grep -E '^app-fm-fileserver6-'", "folder": f},
-            {"name": f"{site} genericdb pods", "command": f"{k} get pods | grep app-genericdb-genericdb", "folder": f},
-            {"name": f"{site} sec-access-mgmt logins", "command": f"{k} logs -l app.kubernetes.io/name=app-sec-access-mgmt --all-containers --since=30m --timestamps | grep -Ei 'LOGIN|ERROR' | tail -100", "folder": f},
-        ]
+    k = "kubectl --context {{context}} -n {{namespace}}"
+    out += [
+        {"name": "Pods not running (builder)", "command": f"{k} get pods -o wide | grep -vE 'Running|Completed'", "folder": "Kubernetes"},
+        {"name": "Top pods (builder)", "command": f"{k} top pods --containers | sort -k3 -h -r | head -30", "folder": "Kubernetes"},
+        {"name": "Warning events (builder)", "command": f"{k} get events --field-selector type=Warning --sort-by=.lastTimestamp | tail -40", "folder": "Kubernetes"},
+        {"name": "Restarts > 3 (builder)", "command": f"{k} get pods --no-headers | awk '$4+0>3'", "folder": "Kubernetes"},
+    ]
     for i, sn in enumerate(out):
         sn["id"] = f"s{i:03d}"
     return out
