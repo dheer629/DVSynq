@@ -275,5 +275,5 @@ jobs:
           [ -d e2e_out ] || exit 0
           grep -rl "sk-or-v1-[0-9a-f]\{20,\}" e2e_out && { echo "::error::API key found in report files"; exit 1; }
           (cd e2e_out && zip -qr ../DVSynq-E2E-report.zip .)
-          gh release view "v$VER" >/dev/null 2>&1 || gh release create "v$VER" --latest --title "DVSynq AI $VER" --notes "DVSynq AI CI build" --target "$GITHUB_SHA"
+          gh release view "v$VER" >/dev/null 2>&1 || { echo "No release yet (the Windows build publishes it): report not attached."; exit 0; }
           gh release upload "v$VER" DVSynq-E2E-report.zip --clobber

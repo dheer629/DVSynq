@@ -23,11 +23,15 @@ jobs:
       - name: Choose the release to keep, delete the rest
         run: |
           set -euo pipefail
+          # Look at main as it is now. "Re-run" of an old run checks out the old main, and newer releases would look foreign.
+          git fetch --quiet --force --tags origin +refs/heads/main:refs/remotes/origin/main
           keep=""
           for tag in $(gh release list --limit 200 --exclude-drafts --json tagName,publishedAt --jq 'sort_by(.publishedAt) | reverse | .[].tagName'); do
             if git merge-base --is-ancestor "$tag" origin/main 2>/dev/null && gh release view "$tag" --json assets --jq '.assets[].name' | grep -q '^DVSynq-Setup-.*\.exe$'; then keep="$tag"; break; fi
           done
-          echo "Keeping: ${keep:-none, the next build publishes a new release}" | tee -a "$GITHUB_STEP_SUMMARY"
+          newest=$(gh release list --limit 1 --exclude-drafts --json tagName --jq '.[].tagName')
+          if [ -n "$newest" ] && [ -z "$keep" ]; then echo "No release has an installer. Nothing was deleted." | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          echo "Keeping: ${keep:-none}" | tee -a "$GITHUB_STEP_SUMMARY"
           for tag in $(gh release list --limit 200 --json tagName --jq '.[].tagName'); do
             [ "$tag" = "$keep" ] && continue
             gh release delete "$tag" --cleanup-tag --yes && echo "- deleted $tag" | tee -a "$GITHUB_STEP_SUMMARY"
