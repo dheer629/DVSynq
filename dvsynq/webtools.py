@@ -1,0 +1,92 @@
+"""Web search (DuckDuckGo HTML endpoint, no key needed) and page reading for the AI agent."""
+from __future__ import annotations
+
+import html
+import re
+import urllib.parse
+from html.parser import HTMLParser
+
+import aiohttp
+
+UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36 DVSynq/1.0"
+
+
+class _Text(HTMLParser):
+    SKIP = {"script", "style", "noscript", "svg", "head", "nav", "footer", "form"}
+    BLOCK = {"p", "div", "br", "li", "tr", "h1", "h2", "h3", "h4", "h5", "pre", "section", "article", "table", "dt", "dd"}
+
+    def __init__(self):
+        super().__init__()
+        self.out, self.skip, self.title, self._in_title = [], 0, "", False
+
+    def handle_starttag(self, tag, attrs):
+        if tag in self.SKIP:
+            self.skip += 1
+        if tag == "title":
+            self._in_title = True
+        if tag in self.BLOCK:
+            self.out.append("\n")
+        if tag == "li":
+            self.out.append("- ")
+
+    def handle_endtag(self, tag):
+        if tag in self.SKIP and self.skip:
+            self.skip -= 1
+        if tag == "title":
+            self._in_title = False
+        if tag in ("td", "th"):
+            self.out.append(" | ")
+
+    def handle_data(self, data):
+        if self._in_title:
+            self.title += data
+        elif not self.skip:
+            self.out.append(data)
+
+
+def html_to_text(src: str) -> tuple[str, str]:
+    p = _Text()
+    try:
+        p.feed(src)
+    except Exception:
+        pass
+    txt = re.sub(r"[ \t\r\f\v]+", " ", "".join(p.out))
+    txt = re.sub(r"\n\s*\n+", "\n\n", txt).strip()
+    return p.title.strip(), txt
+
+
+async def fetch(url: str, max_chars: int = 20000, proxy: str | None = None) -> dict:
+    if not re.match(r"^https?://", url):
+        url = "https://" + url
+    async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=40), trust_env=True,
+                                     headers={"User-Agent": UA}) as s:
+        async with s.get(url, proxy=proxy, allow_redirects=True) as r:
+            ctype = r.headers.get("Content-Type", "")
+            raw = await r.content.read(5_000_000)
+            body = raw.decode(r.charset or "utf-8", "replace")
+            status, final = r.status, str(r.url)
+    if "html" in ctype or body.lstrip()[:15].lower().startswith(("<!doctype", "<html")):
+        title, text = html_to_text(body)
+    else:
+        title, text = "", body
+    return {"url": final, "status": status, "title": title, "content_type": ctype, "chars": len(text),
+            "text": text[:max_chars], "truncated": len(text) > max_chars}
+
+
+async def search(query: str, max_results: int = 8, proxy: str | None = None) -> dict:
+    url = "https://html.duckduckgo.com/html/?" + urllib.parse.urlencode({"q": query})
+    async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=30), trust_env=True,
+                                     headers={"User-Agent": UA}) as s:
+        async with s.get(url, proxy=proxy) as r:
+            page = await r.text()
+    results = []
+    for m in re.finditer(r'<a[^>]+class="result__a"[^>]+href="([^"]+)"[^>]*>(.*?)</a>(.*?)(?=<a[^>]+class="result__a"|$)', page, re.S):
+        href, title, rest = m.groups()
+        if "uddg=" in href:
+            href = urllib.parse.unquote(urllib.parse.parse_qs(urllib.parse.urlparse(href).query).get("uddg", [href])[0])
+        sn = re.search(r'class="result__snippet"[^>]*>(.*?)</a>', rest, re.S)
+        results.append({"title": html.unescape(re.sub(r"<[^>]+>", "", title)).strip(), "url": href,
+                        "snippet": html.unescape(re.sub(r"<[^>]+>", "", sn.group(1))).strip() if sn else ""})
+        if len(results) >= max_results:
+            break
+    return {"query": query, "results": results, "engine": "duckduckgo"}

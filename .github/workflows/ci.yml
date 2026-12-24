@@ -1,0 +1,264 @@
+name: ci
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  workflow_dispatch:
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  POWERSHELL_TELEMETRY_OPTOUT: "1"
+  AZURE_CORE_COLLECT_TELEMETRY: "no"
+permissions:
+  contents: write   # DVSynq publishes each passing build to GitHub Releases (unsigned; see tools/Sign-Windows.ps1 for signed packages)
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+      - name: Lint
+        run: python -m pyflakes dvsynq tests tools/provider_probe.py tools/session_probe.py
+      - name: Unit + integration tests
+        run: python -m pytest -q -rs tests
+      - name: Build exe
+        run: pyinstaller --noconfirm DVSynq.spec
+      - name: Smoke test exe
+        shell: cmd
+        run: |
+          dist\DVSynq\DVSynq.exe --smoke
+          type "%TEMP%\dvsynq_selftest.txt"
+      - name: CLI smoke on Windows (dvsynq version / sessions / config through the installer's dvsynq.cmd, piped output)
+        shell: cmd
+        run: |
+          copy installer\dvsynq.cmd dist\DVSynq\dvsynq.cmd
+          call dist\DVSynq\dvsynq.cmd version > cli_version.txt
+          type cli_version.txt
+          findstr /C:"DVSynq AI" cli_version.txt || exit /b 1
+          call dist\DVSynq\dvsynq.cmd --data-dir "%TEMP%\dvs_cli" sessions --json > cli_sessions.txt
+          type cli_sessions.txt
+          findstr /L /C:"[]" cli_sessions.txt || exit /b 1
+          call dist\DVSynq\dvsynq.cmd --data-dir "%TEMP%\dvs_cli" config --path > cli_config.txt
+          type cli_config.txt
+          findstr /C:"dvsynq.yaml" cli_config.txt || exit /b 1
+          call dist\DVSynq\dvsynq.cmd --data-dir "%TEMP%\dvs_cli" connect NOPE > cli_connect.txt
+          if not errorlevel 2 exit /b 1
+          type cli_connect.txt
+          del dist\DVSynq\dvsynq.cmd
+      - name: Bundled runtime + BuildKit (source + runtime\ - Build_EXE.bat needs no Python install, venv, pip or internet)
+        shell: pwsh
+        run: |
+          $ver = python -c "import dvsynq;print(dvsynq.__version__)"
+          ./tools/make_runtime.ps1 -Out runtime
+          Compress-Archive runtime "dist\DVSynq-runtime-win64-py312.zip" -CompressionLevel Optimal
+          New-Item -ItemType Directory kit | Out-Null
+          git archive --format=zip -o kit_src.zip HEAD
+          Expand-Archive kit_src.zip "kit\DVSynq-BuildKit-$ver"
+          Move-Item runtime "kit\DVSynq-BuildKit-$ver\runtime"
+          Compress-Archive "kit\DVSynq-BuildKit-$ver" "dist\DVSynq-BuildKit-$ver.zip" -CompressionLevel Optimal
+      - name: Installer (Inno Setup)
+        run: |
+          choco install innosetup -y --no-progress
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\DVSynq.iss
+      - name: Package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory pkg | Out-Null
+          Copy-Item dist\DVSynq pkg\DVSynq -Recurse
+          Copy-Item installer\dvsynq.cmd, Smoke_Test.bat, DVSynq_Debug.bat, README.md, CHANGELOG.md pkg\DVSynq\
+          $ver = python -c "import dvsynq;print(dvsynq.__version__)"
+          Compress-Archive pkg\DVSynq "dist\DVSynq-Windows-$ver.zip"
+          if (Test-Path "docs/releases/DVSynq-User-Guide-$ver.pdf") {
+            Copy-Item "docs/releases/DVSynq-User-Guide-$ver.*" dist/
+          }
+          $sums = Get-ChildItem dist -File | Where-Object { $_.Name -ne 'SHA256SUMS.txt' } | Get-FileHash -Algorithm SHA256 |
+            ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" }
+          $sums | Set-Content dist\SHA256SUMS.txt -Encoding ascii
+      - name: Check signing scripts and reject unsigned files
+        shell: pwsh
+        run: |
+          foreach ($file in @('tools/Sign-Windows.ps1','tools/Package-Signed.ps1')) {
+            $errors = $null
+            [void][Management.Automation.Language.Parser]::ParseFile((Resolve-Path $file).Path,[ref]$null,[ref]$errors)
+            if ($errors) { throw $errors }
+          }
+          $rejected = $false
+          try {
+            ./tools/Sign-Windows.ps1 -VerifyOnly -Thumbprint ('0' * 40) -TimestampUrl 'https://invalid.example' -Path dist/DVSynq/DVSynq.exe
+          } catch {
+            if ($_.Exception.Message -ne 'Authenticode verification failed.') { throw }
+            $rejected = $true
+          }
+          if (!$rejected) { throw 'Unsigned binary accepted.' }
+          $global:LASTEXITCODE = 0
+      - name: Windows SSH capacity check
+        run: python -m tools.session_probe --sessions 100 --seconds 60 --output sessions.jsonl
+      - name: Publish to release v<version> (unsigned build; every check above passed)
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VER=$(python -c "import dvsynq;print(dvsynq.__version__)")
+          NOTES="DVSynq AI $VER - Windows x64 (unsigned). Built by CI from ${GITHUB_SHA::7}. See CHANGELOG.md."
+          [ -f "docs/releases/v$VER.md" ] && NOTES_FILE="docs/releases/v$VER.md" || NOTES_FILE=""
+          if ! gh release view "v$VER" >/dev/null 2>&1; then
+            if [ -n "$NOTES_FILE" ]; then gh release create "v$VER" --latest --title "DVSynq AI $VER" --notes-file "$NOTES_FILE" --target "$GITHUB_SHA"
+            else gh release create "v$VER" --latest --title "DVSynq AI $VER" --notes "$NOTES" --target "$GITHUB_SHA"; fi
+          fi
+          shopt -s nullglob
+          gh release upload "v$VER" dist/DVSynq-Setup-*.exe dist/DVSynq-Windows-*.zip dist/DVSynq-BuildKit-*.zip dist/DVSynq-runtime-win64-py312.zip dist/DVSynq-User-Guide-* dist/SHA256SUMS.txt --clobber
+
+  e2e-real:
+    # Real end-to-end: real OpenSSH host + real OpenRouter model calls (secret OPENROUTER_API_KEY)
+    runs-on: ubuntu-latest
+    env:
+      DVSYNQ_UI: full        # the sweeps drive the full toolbar; the minimal look has its own step
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q openssh-server netcat-openbsd putty-tools
+          python -m pip install -r requirements-dev.txt playwright reportlab python-docx openpyxl python-pptx
+          python -m playwright install --with-deps chromium
+      - name: Real OpenSSH hosts (2222 forwarding on, 2223 forwarding off, 2224 no SFTP subsystem) + 4 site accounts
+        run: sudo bash tests/e2e/setup_sshd.sh
+      - name: Exercise Linux-only cases and forwarding with a real SSH agent endpoint
+        run: |
+          set -euo pipefail
+          python -m pytest -q -rs tests/test_all.py -k "agent_forwarding_never_hangs or tunnel_doctor_port_in_use_and_fix or tunnel_doctor_dest_unreachable or http_api_and_ws" --junitxml=platform.xml
+          python -c "import xml.etree.ElementTree as ET; cases=ET.parse('platform.xml').findall('.//testcase'); assert len(cases)==4 and all(c.find('skipped') is None for c in cases)"
+      - name: Real Kubernetes (kind) with a healthy deployment and a crash-looping pod
+        run: sudo bash tests/e2e/setup_kind.sh
+      - name: DVSynq AI brand + product ecosystem (Connect, Transfer SFTP/SCP, Kube, Pulse, Memory, Flow, Insight, Vault) + dvsynq CLI
+        if: always()
+        run: |
+          set +e
+          sudo -E env "PATH=$PATH" python tests/e2e/dvsynq_sweep.py --out e2e_out/dvsynq
+          rc=$?
+          sudo chown -R "$USER" e2e_out
+          python tests/e2e/make_ui_report.py e2e_out/dvsynq
+          exit $rc
+      - name: Real-data UI feature sweep (no API key needed)
+        if: always()
+        run: |
+          set +e
+          sudo -E env "PATH=$PATH" python tests/e2e/ui_sweep.py --out e2e_out/ui
+          rc=$?
+          sudo chown -R "$USER" e2e_out
+          python tests/e2e/make_ui_report.py e2e_out/ui
+          exit $rc
+      - name: AI helper validation - 16 providers, approval modes, helpers (local protocol server)
+        if: always()
+        run: |
+          set +e
+          sudo -E env "PATH=$PATH" python tests/e2e/ai_helpers_sweep.py --out e2e_out/ai
+          rc=$?
+          sudo chown -R "$USER" e2e_out
+          python tests/e2e/make_ui_report.py e2e_out/ai
+          exit $rc
+      - name: 1.1.19-1.1.30 features in the real UI (format bar, Page view, spelling, review before run, MultiExec, Safe diagnosis)
+        if: always()
+        run: |
+          set +e
+          sudo -E env "PATH=$PATH" python tests/e2e/features_130_sweep.py --out e2e_out/features
+          rc=$?
+          sudo chown -R "$USER" e2e_out
+          python tests/e2e/make_ui_report.py e2e_out/features
+          exit $rc
+      - name: Brain chat while a task runs (queue, send now, approvals, versions, reload)
+        if: always()
+        run: |
+          set +e
+          sudo -E env "PATH=$PATH" python tests/e2e/chat_sweep.py --out e2e_out/chat
+          rc=$?
+          sudo chown -R "$USER" e2e_out
+          python tests/e2e/make_ui_report.py e2e_out/chat
+          exit $rc
+      - name: SuperPuTTY / PuTTY import + tunnelling with real traffic
+        if: always()
+        run: |
+          set +e
+          sudo -E env "PATH=$PATH" python tests/e2e/tunnel_import_sweep.py --out e2e_out/tunnels
+          rc=$?
+          sudo chown -R "$USER" e2e_out
+          python tests/e2e/make_ui_report.py e2e_out/tunnels
+          exit $rc
+      - name: Tunnelling matrix (-L/-R/-D integrity, gateway + site, HTTP proxy, jump host, .ppk key-only, reconnect)
+        if: always()
+        run: |
+          set +e
+          sudo -E env "PATH=$PATH" python tests/e2e/tunnel_matrix_sweep.py --out e2e_out/tunnel_matrix
+          rc=$?
+          sudo chown -R "$USER" e2e_out
+          python tests/e2e/make_ui_report.py e2e_out/tunnel_matrix
+          exit $rc
+      - name: Local document RAG (PDF/DOCX/XLSX/PPTX/MD/logs, golden questions, agent citations, scale)
+        if: always()
+        run: |
+          set +e
+          sudo -E env "PATH=$PATH" python tests/e2e/rag_sweep.py --out e2e_out/rag
+          rc=$?
+          sudo chown -R "$USER" e2e_out
+          python tests/e2e/make_ui_report.py e2e_out/rag
+          exit $rc
+      - name: Notepad++ files (encodings / EOL / extensions / corner cases) + images with local OCR
+        if: always()
+        run: |
+          set +e
+          sudo -E env "PATH=$PATH" python tests/e2e/npp_ocr_sweep.py --out e2e_out/npp_ocr
+          rc=$?
+          sudo chown -R "$USER" e2e_out
+          python tests/e2e/make_ui_report.py e2e_out/npp_ocr
+          exit $rc
+      - name: Real E2E with a live OpenRouter model (secret OPENROUTER_API_KEY or DHEERTERM)
+        if: always()
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY || secrets.DHEERTERM }}
+        run: |
+          if [ -z "$OPENROUTER_API_KEY" ]; then echo "::warning::OpenRouter key secret not set - real-model E2E skipped"; exit 0; fi
+          set +e
+          sudo --preserve-env=OPENROUTER_API_KEY env "PATH=$PATH" python tests/e2e/run_e2e.py --out e2e_out/real_model --ui
+          rc=$?
+          sudo chown -R "$USER" e2e_out
+          [ -f e2e_out/real_model/e2e_results.json ] && python tests/e2e/make_report.py e2e_out/real_model
+          grep -rl "sk-or-v1-[0-9a-f]\{20,\}" e2e_out && { echo "::error::API key found in report files"; exit 1; }
+          exit $rc
+      - name: Summarize end-to-end evidence
+        if: always()
+        run: |
+          sudo chown -R "$USER" e2e_out
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
+              for suite in ('ui', 'ai', 'chat', 'features', 'dvsynq', 'tunnels', 'tunnel_matrix', 'npp_ocr', 'rag'):
+                  data = json.loads((Path('e2e_out') / suite / 'ui_results.json').read_text())
+                  steps = data['steps']
+                  checks = [c for step in steps for c in step['checks']]
+                  assert steps and checks and all(s['status']=='PASS' for s in steps)
+                  assert all(c['ok'] for c in checks) and not data.get('page_errors')
+                  print(f"Verified {suite} scenarios={len(steps)} checks={len(checks)} page_errors=0")
+                  print(f"- {suite} passed {len(steps)} scenarios and {len(checks)} checks", file=summary)
+          PY
+      - name: Publish E2E report to release v<version>
+        if: always() && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VER=$(python -c "import dvsynq;print(dvsynq.__version__)")
+          sudo chown -R "$USER" e2e_out || true
+          [ -d e2e_out ] || exit 0
+          grep -rl "sk-or-v1-[0-9a-f]\{20,\}" e2e_out && { echo "::error::API key found in report files"; exit 1; }
+          (cd e2e_out && zip -qr ../DVSynq-E2E-report.zip .)
+          gh release view "v$VER" >/dev/null 2>&1 || gh release create "v$VER" --latest --title "DVSynq AI $VER" --notes "DVSynq AI CI build" --target "$GITHUB_SHA"
+          gh release upload "v$VER" DVSynq-E2E-report.zip --clobber

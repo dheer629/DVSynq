@@ -1,0 +1,1009 @@
+"""Tab / terminal manager. All tab state is mutated on the asyncio loop thread;
+transport reader threads hand bytes over with call_soon_threadsafe.
+
+Features: scrollback text model (for AI + search), keyword highlighting (SecureCRT),
+logon actions expect/send, startup commands, auto-reconnect, timestamped logging,
+macro recording, wait_for(regex), command exec (SSH exec channel / local / marker).
+"""
+from __future__ import annotations
+
+import asyncio
+import codecs
+import collections
+import datetime as dt
+import itertools
+import sys
+import re
+import time
+import uuid
+from typing import Any, Callable
+
+from .config import Store
+from .transports import TRANSPORTS, NeedPassword, Transport, TransportError
+
+ANSI_RE = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)|\x1b[PX^_][^\x1b]*\x1b\\|\x1b[()][0-9A-Za-z]|\x1b[=>78DEHMNOZc]")
+# tokenizer for highlight: escape sequences vs text; incomplete escape at tail is held back
+ESC_TOKEN = re.compile(r"(\x1b\[[0-?]*[ -/]*[@-~]|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)|\x1b[PX^_][^\x1b]*\x1b\\|\x1b[()][0-9A-Za-z]|\x1b[^\[\]PX^_()])")
+ALT_ON = ("\x1b[?1049h", "\x1b[?47h", "\x1b[?1047h")
+ALT_OFF = ("\x1b[?1049l", "\x1b[?47l", "\x1b[?1047l")
+
+_counter = itertools.count(1)
+
+
+# 16 well-separated tab colours (readable on dark and light themes); open tabs never share one while a free one exists
+TAB_PALETTE = ["#00E5FF", "#A855F7", "#2EE59D", "#FFB020", "#FF5D7A", "#3B82F6", "#F472B6", "#A3E635",
+               "#FB923C", "#22D3EE", "#C084FC", "#FACC15", "#14B8A6", "#F87171", "#818CF8", "#4ADE80"]
+
+
+def _hash_idx(key: str) -> int:
+    h = 0
+    for ch in key:
+        h = (h * 131 + ord(ch)) & 0xFFFFFFFF
+    return h % len(TAB_PALETTE)
+
+
+def strip_ansi(s: str) -> str:
+    return ANSI_RE.sub("", s)
+
+
+def _typed_echo(body: str, typed: str) -> int:
+    """Where the shell's echo of a typed line ends in raw terminal output (0 = not found). At the right-hand edge of
+    the terminal readline repeats a character and returns ("N\\rN" or " \\rN"), so the text is not simply contained."""
+    tail = typed[-24:]
+    gap = r"(?:\x1b\[[0-9;?]*[A-Za-z])*"
+    rx = "".join(rf"{gap}(?:(?:{re.escape(ch)}| )?\r+\n?{gap})?{re.escape(ch)}" for ch in tail)
+    m = re.search(rx + rf"{gap}[ ]?\r*{gap}\r*\n", body)
+    return m.end() if m else 0
+
+
+def _clean_line(line: str) -> str:
+    if "\r" in line:
+        parts = [p for p in line.split("\r") if p]
+        line = parts[-1] if parts else ""
+    while "\b" in line:
+        i = line.index("\b")
+        line = line[: max(0, i - 1)] + line[i + 1:]
+    return "".join(ch for ch in line if ch == "\t" or ch >= " ")
+
+
+class Highlighter:
+    def __init__(self, rules: list[dict]):
+        self.rules = []
+        for r in rules or []:
+            if not r.get("enabled", True) or not r.get("pattern"):
+                continue
+            try:
+                rx = re.compile(r["pattern"], re.I if r.get("ignore_case", True) else 0)
+            except re.error:
+                continue
+            self.rules.append((rx, r.get("color") or "1;31"))
+
+    def apply(self, text: str) -> str:
+        if not self.rules or not text.strip():
+            return text
+        spans: list[tuple[int, int, str]] = []
+        for rx, color in self.rules:
+            for m in rx.finditer(text):
+                if m.end() > m.start() and not any(a < m.end() and m.start() < b for a, b, _ in spans):
+                    spans.append((m.start(), m.end(), color))
+        if not spans:
+            return text
+        spans.sort()
+        out, pos = [], 0
+        for a, b, c in spans:
+            out.append(text[pos:a])
+            out.append(f"\x1b[{c}m{text[a:b]}\x1b[22;39m")
+            pos = b
+        out.append(text[pos:])
+        return "".join(out)
+
+
+VIEW_KEYS = ("font_family", "font_size", "cols", "rows", "scrollback", "cursor_style", "cursor_blink", "term_theme",
+             "bell", "backspace", "close_on_exit", "convert_eol", "no_bracketed_paste", "remote_title",
+             "confirm_close", "right_click", "copy_on_select", "local_echo")
+
+
+class Tab:
+    def __init__(self, mgr: "TabManager", session: dict, title: str | None = None):
+        self.mgr = mgr
+        self.id = "t" + uuid.uuid4().hex[:8]
+        self.session = dict(session)
+        self.title = title or session.get("window_title") or session.get("name") or session.get("host") or "tab"
+        self.status = "connecting"
+        self.reason = ""
+        self.transport: Transport | None = None
+        self.created = time.time()
+        self.connection_id = uuid.uuid4().hex
+        self.connected_at = 0.0
+        self.bytes_in = 0
+        self.bytes_out = 0
+        self.cols, self.rows = 120, 32
+        self.replay: collections.deque[str] = collections.deque()
+        self.replay_size = 0
+        self.lines: collections.deque[str] = collections.deque(maxlen=int(mgr.store.settings.get("scrollback", 20000)))
+        self.partial = ""
+        self.stream = ""          # tail of stripped text for wait_for
+        self.stream_off = 0        # absolute offset of stream[0]
+        self.waiters: list[tuple[re.Pattern, int, asyncio.Future]] = []
+        self.decoder = codecs.getincrementaldecoder(session.get("encoding") or "utf-8")("replace")
+        self.alt = False
+        self.esc_hold = ""
+        self.log_fh = None
+        self.log_line_start = True
+        self.user_closed = False
+        self.reconnects = 0
+        self.recording: list[dict] | None = None
+        self.rec_t = 0.0
+        self.color = session.get("color", "")
+        self.prompt_fut = None        # PuTTY-style inline prompt ("login as:", "password:") waiting for keystrokes
+        self.prompt_buf = ""
+        self.prompt_echo = True
+        self.conn_gen = 0
+        self.tunnel_errors = []
+        self.preauth = None           # (open SSH connection, user) waiting for the password
+        self.exec_lock = asyncio.Lock()
+        self.tunnels: list[Any] = []
+        self.latency_ms: float | None = None
+
+    # --------------------------------------------------------------- info
+    def info(self) -> dict:
+        t = self.transport
+        return {
+            "id": self.id, "title": self.title, "status": self.status, "reason": self.reason,
+            "session_id": self.session.get("id"), "session_name": self.session.get("name"),
+            "protocol": self.session.get("protocol"), "host": self.session.get("host"),
+            "username": self.session.get("username"), "color": self.color,
+            "connection_id": self.connection_id, "connected_at": self.connected_at, "bytes_in": self.bytes_in, "bytes_out": self.bytes_out,
+            "supports_sftp": bool(t and t.supports_sftp and self.status == "connected"),
+            "supports_exec": bool(t and self.status == "connected"),
+            "recording": self.recording is not None, "latency_ms": self.latency_ms,
+            "tunnels": [tn.info() for tn in self.tunnels],
+            "view": {k: self.session.get(k) for k in VIEW_KEYS if self.session.get(k)},
+            "lines": len(self.lines),
+        }
+
+    @property
+    def stream_end(self) -> int:
+        return self.stream_off + len(self.stream)
+
+    # --------------------------------------------------------------- data in
+    def ingest(self, data: bytes) -> None:
+        self.bytes_in += len(data)
+        text = self.decoder.decode(data)
+        if not text:
+            return
+        # alt-screen tracking (vim/top/less): don't highlight inside full-screen apps
+        for s in ALT_ON:
+            if s in text:
+                self.alt = True
+        for s in ALT_OFF:
+            if s in text:
+                self.alt = False
+        shown = text
+        hl = self.mgr.highlighter
+        if hl and self.session.get("highlight", True) and self.mgr.store.settings.get("highlight_enabled") and not self.alt:
+            shown = self._highlight(text, hl)
+        self._push_replay(shown)
+        self.mgr.emit({"t": "out", "tab": self.id, "d": shown})
+        self._model(text)
+        self._log(text)
+
+    def _highlight(self, text: str, hl: Highlighter) -> str:
+        text = self.esc_hold + text
+        self.esc_hold = ""
+        k = text.rfind("\x1b")
+        if k != -1 and not ESC_TOKEN.match(text, k) and len(text) - k < 64:
+            self.esc_hold, text = text[k:], text[:k]
+        parts = ESC_TOKEN.split(text)
+        return "".join(p if (i % 2 == 1) else hl.apply(p) for i, p in enumerate(parts))
+
+    def _push_replay(self, s: str) -> None:
+        self.replay.append(s)
+        self.replay_size += len(s)
+        while self.replay_size > 400_000 and len(self.replay) > 1:
+            self.replay_size -= len(self.replay.popleft())
+
+    def _model(self, text: str) -> None:
+        plain = strip_ansi(text)
+        if not plain:
+            return
+        self.stream += plain
+        if len(self.stream) > 300_000:
+            cut = len(self.stream) - 200_000
+            self.stream = self.stream[cut:]
+            self.stream_off += cut
+        buf = self.partial + plain
+        parts = buf.split("\n")
+        self.partial = parts.pop()
+        for p in parts:
+            self.lines.append(_clean_line(p))
+        if self.waiters:
+            self._check_waiters()
+
+    def _check_waiters(self) -> None:
+        keep = []
+        for rx, start, fut in self.waiters:
+            if fut.done():
+                continue
+            rel = max(0, start - self.stream_off)
+            m = rx.search(self.stream, rel)
+            if m:
+                fut.set_result((m, self.stream_off + m.start(), self.stream_off + m.end()))
+            else:
+                keep.append((rx, start, fut))
+        self.waiters = keep
+
+    def _log(self, text: str) -> None:
+        if not self.log_fh:
+            return
+        plain = strip_ansi(text).replace("\r\n", "\n").replace("\r", "")
+        if not plain:
+            return
+        if self.mgr.store.settings.get("log_timestamps", True):
+            out = []
+            for ch in plain.splitlines(keepends=True):
+                if self.log_line_start:
+                    out.append(dt.datetime.now().strftime("[%Y-%m-%d %H:%M:%S] "))
+                out.append(ch)
+                self.log_line_start = ch.endswith("\n")
+            plain = "".join(out)
+        try:
+            self.log_fh.write(plain)
+            self.log_fh.flush()
+        except Exception:
+            pass
+
+    def text_between(self, a: int, b: int) -> str:
+        a = max(a, self.stream_off)
+        return self.stream[a - self.stream_off: b - self.stream_off]
+
+    def tail_lines(self, n: int = 200) -> list[str]:
+        out = list(self.lines)[-n:] if n else list(self.lines)
+        if self.partial:
+            out.append(_clean_line(self.partial))
+        return out
+
+
+class TabManager:
+    def __init__(self, store: Store, loop: asyncio.AbstractEventLoop, emit: Callable[[dict], None]):
+        self.store = store
+        self.loop = loop
+        self._emit = emit
+        self.tabs: dict[str, Tab] = {}
+        self.order: list[str] = []
+        self.reload_highlighter()
+
+    def reload_highlighter(self) -> None:
+        self.highlighter = Highlighter(self.store.settings.get("highlight_rules", []))
+
+    def emit(self, ev: dict) -> None:
+        self._emit(ev)
+
+    def list(self) -> list[dict]:
+        return [self.tabs[i].info() for i in self.order if i in self.tabs]
+
+    def get(self, key: str) -> Tab | None:
+        if not key:
+            return None
+        if key in self.tabs:
+            return self.tabs[key]
+        low = key.lower()
+        for t in self.tabs.values():
+            if t.title.lower() == low or (t.session.get("name") or "").lower() == low or (t.session.get("id") == key):
+                return t
+        try:  # 1-based index
+            idx = int(key) - 1
+            if 0 <= idx < len(self.order):
+                return self.tabs[self.order[idx]]
+        except ValueError:
+            pass
+        return None
+
+    def resolve_route(self, ids, connections):
+        """Resolve every exact tab and transport before sending any batch input."""
+        if (not isinstance(ids, list) or not ids or not all(isinstance(i, str) for i in ids)
+                or len(set(ids)) != len(ids) or not isinstance(connections, dict)
+                or set(connections) != set(ids)):
+            raise ValueError("Invalid recipient list. Select connected terminals again.")
+        tabs = []
+        for tid in ids:
+            tab = self.tabs.get(tid)  # Never fall back to name, session alias or index.
+            if (not tab or tab.status != "connected" or not tab.transport or tab.transport.closed
+                    or tab.prompt_fut is not None or tab.connection_id != connections[tid]):
+                raise ValueError("Terminal connection changed. Stopped sending. Verify all recipients.")
+            tabs.append(tab)
+        return tabs
+
+    def _status(self, tab: Tab, status: str, reason: str = "") -> None:
+        tab.status, tab.reason = status, reason
+        self.emit({"t": "tab", "tab": tab.info()})
+
+    # --------------------------------------------------------------- open
+    async def open(self, session: dict, password: str | None = None, cols: int = 120, rows: int = 32,
+                   title: str | None = None, reuse: Tab | None = None) -> Tab:
+        proto = session.get("protocol", "ssh")
+        if proto not in TRANSPORTS:
+            raise TransportError(f"protocol '{proto}' cannot be opened in a tab (use launch_external)")
+        tab = reuse or Tab(self, session, title)
+        if not reuse and not tab.color:
+            tab.color = self.pick_color(session)
+        tab.cols, tab.rows = cols, rows
+        if not reuse:
+            self.tabs[tab.id] = tab
+            self.order.append(tab.id)
+            self.emit({"t": "tab_opened", "tab": tab.info()})
+        else:
+            self._status(tab, "connecting")
+        await self._run_connect(tab, password)
+        return tab
+
+    async def _run_connect(self, tab: Tab, password: str | None) -> None:
+        """Run the connection; return once it is finished or is waiting for the user at an inline prompt."""
+        task = asyncio.ensure_future(self._connect(tab, password))
+        while not task.done() and tab.prompt_fut is None:
+            await asyncio.sleep(0.05)
+        if task.done():
+            task.result()
+
+    def pick_color(self, session: dict) -> str:
+        """DevOps-friendly tab colours. settings.tab_colors: distinct (default: every open tab its own colour, stable
+        per session where possible) | folder (one colour per site folder, e.g. all PROD/ALPHA tabs alike) | off."""
+        mode = self.store.settings.get("tab_colors", "distinct")
+        if mode == "off":
+            return ""
+        if mode == "folder":
+            return TAB_PALETTE[_hash_idx(session.get("folder") or session.get("host") or "")]
+        used = {t.color.upper() for t in self.tabs.values() if t.color}
+        for c in TAB_PALETTE:             # palette order: the 8 most distinct hues come first, then their variants
+            if c.upper() not in used:
+                return c
+        return TAB_PALETTE[len(self.tabs) % len(TAB_PALETTE)]
+
+    # ---- PuTTY-style inline prompts: typed straight into the terminal, no dialogs, nothing else running
+    async def ask_inline(self, tab: Tab, prompt: str, echo: bool = True):
+        self.cancel_inline(tab)
+        tab.prompt_buf, tab.prompt_echo = "", echo
+        tab.prompt_fut = self.loop.create_future()
+        tab.ingest(prompt.encode())
+        fut = tab.prompt_fut
+        try:
+            return await fut
+        finally:
+            if tab.prompt_fut is fut:
+                tab.prompt_fut = None
+
+    def cancel_inline(self, tab: Tab) -> None:
+        fut, tab.prompt_fut = tab.prompt_fut, None
+        if fut and not fut.done():
+            fut.set_result(None)
+
+    def _inline_key(self, tab: Tab, data: str) -> None:
+        for ch in data:
+            if ch in "\r\n":
+                tab.ingest(b"\r\n")
+                if not tab.prompt_fut.done():
+                    tab.prompt_fut.set_result(tab.prompt_buf)
+                return
+            if ch == "\x03":                                   # Ctrl+C: give up
+                tab.ingest(b"^C\r\n")
+                self.cancel_inline(tab)
+                return
+            if ch in "\x7f\b":
+                if tab.prompt_buf:
+                    tab.prompt_buf = tab.prompt_buf[:-1]
+                    if tab.prompt_echo:
+                        tab.ingest(b"\b \b")
+                continue
+            if ch == "\x15":                                   # Ctrl+U clears the line
+                if tab.prompt_echo:
+                    tab.ingest(b"\b \b" * len(tab.prompt_buf))
+                tab.prompt_buf = ""
+                continue
+            if ch == "\x1b" or ord(ch) < 32:
+                continue
+            tab.prompt_buf += ch
+            if tab.prompt_echo:
+                tab.ingest(ch.encode("utf-8", "replace"))
+
+    # ---- interdependent sessions (SuperPuTTY habit): B reaches its host through A's tunnel (SOCKS proxy on A's D1080,
+    # or host 127.0.0.x:port on A's L forward), or uses A as its SSH jump host. Connect A first - like doing it by hand.
+    def _tab_for(self, sid: str):
+        return next((t for t in self.tabs.values() if t.session.get("id") == sid and not t.user_closed), None)
+
+    @staticmethod
+    def _port_open(port: int, host: str = "127.0.0.1") -> bool:
+        import socket as _s
+        try:
+            with _s.create_connection((host, int(port)), timeout=0.4):
+                return True
+        except OSError:
+            return False
+
+    @staticmethod
+    def _forwards_port(sess: dict, port: int) -> bool:
+        return any(str(t.get("type", "L")).upper()[:1] in ("L", "D") and int(t.get("listen_port") or 0) == int(port)
+                   for t in sess.get("tunnels") or [])
+
+    def _repair_from_putty(self, s: dict) -> bool:
+        """Sessions imported from PuTTY/SuperPuTTY get anything the import missed (e.g. dynamic D1080 forwards)
+        from the PuTTY saved session in the registry - the settings SuperPuTTY itself uses."""
+        from . import importers
+        if int(s.get("putty_rev") or 0) >= 2:
+            return False                                  # already repaired once: later edits in DVSynq win
+        try:
+            p = importers.putty_for(s)
+        except Exception:
+            p = None
+        if not p:
+            return False
+        importers.merge_putty_into(s, p)
+        s["putty_rev"] = 2
+        if s.get("id") and self.store.find_session(s["id"]):
+            self.store.upsert_session(dict(s))
+        return True
+
+    def _provider_of(self, port: int, me: dict):
+        """The session whose tunnel provides 127.0.0.1:port. An open tab wins, then the session's own
+        'connect first' choice, then one in the same folder, then any saved session, then a PuTTY saved session."""
+        from . import importers
+        mid = me.get("id", "")
+        for t in self.tabs.values():
+            if t.user_closed or t.session.get("id") == mid and mid:
+                continue
+            if self._forwards_port(t.session, port):
+                return t.session
+        first = me.get("connect_first")
+        if first:
+            fs = self.store.find_session(first)
+            if fs:
+                self._repair_from_putty(fs)
+                if self._forwards_port(fs, port):
+                    return fs
+        allp = {}
+        try:
+            allp = importers.putty_all()
+        except Exception:
+            pass
+        cands = []
+        for s in self.store.sessions:
+            if s.get("id") == mid or s.get("protocol", "ssh") != "ssh":
+                continue
+            if self._forwards_port(s, port):
+                cands.append(s)
+                continue
+            p = allp.get(s.get("putty_session") or "") or allp.get(s.get("name") or "")
+            if p and int(s.get("putty_rev") or 0) < 2 and self._forwards_port(p, port):
+                cands.append(s)
+        if cands:
+            open_ids = {t.session.get("id") for t in self.tabs.values() if not t.user_closed}
+            cands.sort(key=lambda x: (x.get("id") not in open_ids, x.get("folder") != me.get("folder"), x.get("name", "").lower()))
+            best = cands[0]
+            if not self._forwards_port(best, port):
+                p = allp.get(best.get("putty_session") or "") or allp.get(best.get("name") or "")
+                p and importers.merge_putty_into(best, p)
+                best["putty_rev"] = 2
+                if best.get("id") and self.store.find_session(best["id"]):
+                    self.store.upsert_session(dict(best))
+            return best
+        for name, p in sorted(allp.items()):                         # only in PuTTY: open it as an unsaved tab
+            if name != me.get("name") and p.get("protocol", "ssh") == "ssh" and self._forwards_port(p, port):
+                return dict(p, id="putty:" + name)
+        return None
+
+    async def _ensure_dependencies(self, tab: Tab, gen: int) -> bool:
+        from .transports import _is_loopback, _live_client, proxy_applies
+        s = tab.session
+        # PuTTY / SuperPuTTY sessions: pick up what the import missed from the PuTTY saved session (live registry)
+        if s.get("putty_session") or s.get("folder") or s.get("name"):
+            if await self.loop.run_in_executor(None, self._repair_from_putty, s):
+                tab.session = s
+        need_port, why = 0, ""
+        px = s.get("proxy")
+        if proxy_applies(px, s.get("host", "")) and _is_loopback(px.get("host", "127.0.0.1")) and px.get("type") != "cmd":
+            need_port, why = int(px.get("port") or 0), f"{px.get('type', '').upper()} proxy {px.get('host')}:{px.get('port')}"
+        elif not s.get("jump_session") and _is_loopback(str(s.get("host", "")).rsplit("@", 1)[-1]):
+            need_port, why = int(s.get("port") or 22), f"{s.get('host')}:{s.get('port') or 22}"
+        provider = await self.loop.run_in_executor(None, self._provider_of, need_port, s) if need_port else None
+        if need_port and not provider and s.get("connect_first"):
+            provider = self.store.find_session(s["connect_first"])       # the user's explicit choice, even if its forward is unknown
+        if provider and await self.loop.run_in_executor(None, self._port_open, need_port):
+            provider = None                                   # already up (that session is open, or another program)
+        elif need_port and not provider and px and px.get("type") and px.get("type") != "cmd" \
+                and not await self.loop.run_in_executor(None, self._port_open, need_port):
+            tab.ingest(f"\x1b[33m[DVSynq] '{s.get('name')}' uses {why}, but no saved session or PuTTY session "
+                       f"forwards port {need_port} (D{need_port} or L{need_port}). Connect the session that provides it, "
+                       f"or pick it in Change Settings -> Connection -> Proxy -> 'Connect this session first'.\x1b[0m\r\n".encode())
+        elif s.get("connect_first") and not need_port:
+            cf = self.store.find_session(s["connect_first"])
+            if cf and not self._tab_for(cf["id"]):
+                provider, why = cf, "the session it depends on"
+        js = None
+        if s.get("jump_session"):
+            js = self.store.find_session(s["jump_session"])
+            if js and _live_client(js["id"]) is not None:
+                js = None                                     # already open: shared
+        dep = provider or js
+        if not dep:
+            return True
+        other = self._tab_for(dep["id"])
+        what = why if provider else "its SSH jump host"
+        tab.ingest(f"\x1b[36m[DVSynq] '{s.get('name')}' needs {what} from session '{dep['name']}' - "
+                   f"{'waiting for' if other else 'connecting'} that session first...\x1b[0m\r\n".encode())
+        self._status(tab, "connecting", f"waiting for {dep['name']}")
+        if not other:
+            other = await self.open(dict(dep))
+            self.emit({"t": "ui", "action": "tab_note", "tab": other.id})
+        elif provider and need_port and other.status == "connected" and not self._forwards_port(other.session, need_port) \
+                and self._forwards_port(provider, need_port):
+            # the provider tab is already open but was started without that forward (older import): add it live
+            spec = next(t for t in provider["tunnels"] if int(t.get("listen_port") or 0) == need_port)
+            await self.apply_settings(other, dict(other.session, tunnels=list(other.session.get("tunnels") or []) + [dict(spec)]))
+        for _ in range(600):                                  # up to 5 minutes (time to type a password there)
+            await asyncio.sleep(0.5)
+            if gen != tab.conn_gen or tab.id not in self.tabs or tab.user_closed:
+                return False
+            if provider and need_port and await self.loop.run_in_executor(None, self._port_open, need_port):
+                tab.ingest(f"\x1b[36m[DVSynq] {why} is up - connecting\x1b[0m\r\n".encode())
+                return True
+            if provider and not need_port and other.status == "connected":
+                return True
+            if js and _live_client(js["id"]) is not None:
+                tab.ingest(f"\x1b[36m[DVSynq] jump host '{js['name']}' is connected - connecting through it\x1b[0m\r\n".encode())
+                return True
+            if other.id not in self.tabs or other.status in ("error", "closed"):
+                tab.ingest(f"\x1b[31m[DVSynq] '{dep['name']}' did not connect ({other.reason or other.status}) - "
+                           f"connect it, then press Enter here to retry\x1b[0m\r\n".encode())
+                self._status(tab, "error", f"{dep['name']} not connected")
+                return False
+            if provider and need_port and other.status == "connected" and not any(
+                    int(getattr(t, "listen_port", 0) or 0) == need_port and getattr(t, "running", False) for t in other.tunnels) \
+                    and any(int((e.get("spec") or {}).get("listen_port") or 0) == need_port for e in (other.tunnel_errors or [])):
+                err = next(e for e in other.tunnel_errors if int((e.get("spec") or {}).get("listen_port") or 0) == need_port)
+                tab.ingest(f"\x1b[31m[DVSynq] '{dep['name']}' is connected but could not open {why}: {err.get('reason')}\x1b[0m\r\n".encode())
+                self._status(tab, "error", "tunnel not available")
+                return False
+        self._status(tab, "error", f"timed out waiting for {dep['name']}")
+        return False
+
+    async def check_tunnels(self, tab: Tab) -> dict:
+        """Quick check of everything this tab's connection depends on and provides: the proxy it goes through,
+        and each forward - is it listening here, and does the server let it reach its destination."""
+        from .transports import _is_loopback, proxy_applies
+        from .tunnel_doctor import probe_forwarding
+        s, out = tab.session, {"connected": tab.status == "connected", "proxy": None, "tunnels": []}
+        px = s.get("proxy") or {}
+        if proxy_applies(px, s.get("host", "")) and px.get("type") != "cmd":
+            ph, pp = px.get("host") or "127.0.0.1", int(px.get("port") or 0)
+            up = await self.loop.run_in_executor(None, self._port_open, pp, "127.0.0.1" if _is_loopback(ph) else ph)
+            prov = await self.loop.run_in_executor(None, self._provider_of, pp, s) if _is_loopback(ph) else None
+            out["proxy"] = {"what": f"{px.get('type', '').upper()} {ph}:{pp}", "ok": up,
+                            "detail": ("reachable" if up else "not reachable") + (f" - provided by session '{prov['name']}'" if prov else
+                                                                                   (" - no session forwards this port" if _is_loopback(ph) else ""))}
+        client = getattr(tab.transport, "client", None) if tab.status == "connected" else None
+        live = {(str(getattr(t, "type", "")).upper(), int(getattr(t, "listen_port", 0) or 0)): t for t in tab.tunnels}
+        errs = {int((e.get("spec") or {}).get("listen_port") or 0): e.get("reason") for e in (tab.tunnel_errors or [])}
+        for spec in s.get("tunnels") or []:
+            typ, lp = str(spec.get("type", "L")).upper()[:1], int(spec.get("listen_port") or 0)
+            tn = live.get((typ, lp))
+            row = {"type": typ, "listen": f"{spec.get('listen_host') or ('127.0.0.1' if typ != 'R' else '')}:{lp}",
+                   "dest": "SOCKS (any destination)" if typ == "D" else f"{spec.get('dest_host')}:{spec.get('dest_port')}",
+                   "running": bool(tn and getattr(tn, "running", False)), "connections": getattr(tn, "connections", 0) if tn else 0}
+            if not client:
+                row.update(ok=False, detail="session not connected")
+            elif not row["running"]:
+                row.update(ok=False, detail=errs.get(lp) or "not running - Apply in Change Settings starts it")
+            elif typ == "L":
+                r = await self.loop.run_in_executor(None, probe_forwarding, client, "L", spec.get("dest_host"), spec.get("dest_port"))
+                row.update(ok=bool(r.get("dest_ok")), detail=r.get("detail"))
+            elif typ == "D":
+                row.update(ok=True, detail="SOCKS listener running - each connection is opened through the server on demand")
+            else:
+                row.update(ok=True, detail="the server is listening and forwarding back to this PC")
+            out["tunnels"].append(row)
+        return out
+
+    async def apply_settings(self, tab: Tab, new: dict) -> dict:
+        """PuTTY 'Change Settings' on an open tab: new forwards start now, removed ones stop; the rest applies
+        to the next connection (or at once for display settings, which the window handles)."""
+        def key(t):
+            return (str(t.get("type", "L")).upper()[:1], str(t.get("listen_host") or ""), int(t.get("listen_port") or 0),
+                    str(t.get("dest_host") or ""), int(t.get("dest_port") or 0))
+        old_keys = {key(t) for t in tab.session.get("tunnels") or []}
+        new_tunnels = list(new.get("tunnels") or [])
+        new_keys = {key(t) for t in new_tunnels}
+        tab.session = dict(new)
+        started, stopped = 0, 0
+        for tn in list(tab.tunnels):
+            if key(tn.spec if hasattr(tn, "spec") else tn.info()) not in new_keys:
+                tn.stop()
+                tab.tunnels.remove(tn)
+                stopped += 1
+        add = [t for t in new_tunnels if key(t) not in old_keys or not any(
+            key(getattr(x, "spec", None) or x.info()) == key(t) for x in tab.tunnels)]
+        if add and tab.status == "connected" and tab.transport is not None and getattr(tab.transport, "client", None):
+            before = len(tab.tunnels)
+            await self._start_session_tunnels(tab, tab.transport, add)
+            started = len(tab.tunnels) - before
+        self.emit({"t": "tab", "tab": tab.info()})
+        return {"started": started, "stopped": stopped, "errors": tab.tunnel_errors or []}
+
+    def _needs_username(self, tab: Tab) -> bool:
+        s = tab.session
+        if s.get("protocol", "ssh") != "ssh" or s.get("username") or self.store.settings.get("default_username"):
+            return False
+        try:
+            return not self.store.resolve_credentials(dict(s)).get("username")
+        except Exception:
+            return True
+
+    async def _connect(self, tab: Tab, password: str | None) -> None:
+        """Connect like PuTTY: ask "login as:" in the terminal when there is no user name, and
+        "user@host's password:" when the server wants one (3 tries). Nothing else runs in the background."""
+        tab.conn_gen += 1
+        gen = tab.conn_gen
+        if tab.session.get("protocol", "ssh") == "ssh":
+            ok = await self._ensure_dependencies(tab, gen)
+            if not ok or gen != tab.conn_gen or tab.id not in self.tabs:
+                return
+        if self._needs_username(tab):
+            self._status(tab, "connecting", "login")
+            user = await self.ask_inline(tab, "login as: ")
+            if gen != tab.conn_gen or tab.id not in self.tabs:
+                return                                          # superseded by Reconnect / closed
+            if not user or not user.strip():
+                self._status(tab, "closed", "no user name")
+                tab.ingest(b"\x1b[33m[DVSynq] no user name - press Enter or Reconnect to try again\x1b[0m\r\n")
+                return
+            tab.session = dict(tab.session, username=user.strip())
+        for attempt in range(4):
+            res = await self._connect_once(tab, password)
+            if res not in ("need_password", "denied") or tab.user_closed or tab.id not in self.tabs:
+                return
+            if attempt == 3:
+                break
+            if res == "denied":
+                tab.ingest(b"Access denied\r\n")
+            s = tab.session
+            who = f"{s.get('username') or self.store.settings.get('default_username') or ''}@{s.get('host')}"
+            label = "Passphrase for the private key: " if "passphrase" in (tab.reason or "") else f"{who}'s password: "
+            self._status(tab, "need_password", tab.reason or "password required")
+            pw = await self.ask_inline(tab, label, echo=False)
+            if gen != tab.conn_gen or tab.id not in self.tabs:
+                return
+            if pw is None:
+                self._drop_preauth(tab)
+                self._status(tab, "closed", "cancelled")
+                return
+            password = pw
+            self._status(tab, "connecting")
+        self._drop_preauth(tab)
+        self._status(tab, "error", "authentication failed")
+        tab.ingest(b"\x1b[1;31m[DVSynq] authentication failed - use Session -> Reconnect to try again\x1b[0m\r\n")
+
+    async def _connect_once(self, tab: Tab, password: str | None):
+        cls = TRANSPORTS[tab.session.get("protocol", "ssh")]
+        loop = self.loop
+
+        def on_data(b: bytes) -> None:
+            loop.call_soon_threadsafe(tab.ingest, b)
+
+        def on_close(reason: str) -> None:
+            loop.call_soon_threadsafe(self._on_closed, tab, reason)
+
+        tr = cls(tab.session, self.store, on_data, on_close, password=password, cols=tab.cols, rows=tab.rows)
+        pre = getattr(tab, "preauth", None)
+        if pre is not None and password:
+            tr.preauth = pre                     # try the password on the connection that asked for it
+        tab.connection_id = uuid.uuid4().hex
+        tab.transport = tr
+        try:
+            await loop.run_in_executor(None, tr.connect)
+            tab.preauth = None
+        except NeedPassword as e:
+            if getattr(e, "client", None) is not None:
+                self._drop_preauth(tab)
+                tab.preauth = (e.client, e.username)
+            tab.reason = str(e)
+            self._status(tab, "need_password", str(e))
+            self.emit({"t": "need_password", "tab": tab.id, "reason": str(e), "session": tab.session.get("name"), "inline": True})
+            return "need_password"
+        except Exception as e:
+            if password and "authentication failed" in str(e).lower():
+                tab.reason = "password required"
+                if "closed the connection" in str(e):
+                    self._drop_preauth(tab)
+                return "denied"
+            self._drop_preauth(tab)
+            self._status(tab, "error", str(e))
+            tab.ingest(f"\r\n\x1b[1;31m[DVSynq] connection failed: {e}\x1b[0m\r\n".encode())
+            if tab.session.get("auto_reconnect") and not tab.user_closed:
+                self._schedule_reconnect(tab)
+            return "error"
+        tab.connected_at = time.time()
+        tab.reconnects = 0
+        if (tab.session.get("log_session") or self.store.settings.get("log_all_sessions")) and not tab.log_fh:
+            self.start_log(tab)
+        tr.start_reader()
+        self._status(tab, "connected")
+        if tab.session.get("protocol") == "ssh" and tab.session.get("tunnels"):
+            await self._start_session_tunnels(tab, tr)
+        asyncio.ensure_future(self._post_login(tab))
+        return "connected"
+
+    @staticmethod
+    def _drop_preauth(tab: Tab) -> None:
+        pre, tab.preauth = getattr(tab, "preauth", None), None
+        if pre is not None:
+            try:
+                j = getattr(pre[0], "_dt_jump", None)
+                pre[0].close()
+                j and j.close()
+            except Exception:
+                pass
+
+    async def _start_session_tunnels(self, tab: Tab, tr, specs: list | None = None) -> None:
+        """Start the session's port forwards like PuTTY: silently when they work; one short, readable block when some can't."""
+        from . import nettools
+        from .tunnels import Tunnel
+        failed = []
+        specs = tab.session["tunnels"] if specs is None else specs
+        for spec in specs:
+            try:
+                tn = Tunnel(spec, client=tr.client, owner=tab.id)
+                # like PuTTY's event log: a problem on a forwarded connection never writes into your shell session -
+                # it shows as a notification and on the tab's tunnel list
+                tn.on_event = lambda m, tab=tab: self.loop.call_soon_threadsafe(
+                    self.emit, {"t": "toast", "level": "warn", "msg": f"{tab.title}: {m}"})
+                await self.loop.run_in_executor(None, tn.start)
+                tab.tunnels.append(tn)
+            except Exception as e:
+                failed.append((spec, str(e)))
+        tab.tunnel_errors = []
+        if failed:
+            owners = await self.loop.run_in_executor(None, nettools.listeners)
+            lines = []
+            for spec, err in failed:
+                typ = (spec.get("type") or "L").upper()[0]
+                lh = spec.get("listen_host") or "127.0.0.1"
+                lp = spec.get("listen_port")
+                dest = f"{spec.get('dest_host')}:{spec.get('dest_port')}" if typ != "D" else "SOCKS"
+                mine = next((t for t in self.tabs.values() if t is not tab and any(
+                    int(getattr(x, "listen_port", 0) or 0) == int(lp or 0) and getattr(x, "running", False) for x in t.tunnels)), None)
+                if mine is not None:
+                    why = f"port {lp} is already forwarded by DVSynq tab '{mine.title}' - the forward is shared, nothing to do"
+                else:
+                    why = await self.loop.run_in_executor(None, nettools.explain_bind_failure, int(lp or 0), err, owners) if typ in "LD" else err
+                tab.tunnel_errors.append({"spec": spec, "reason": why})
+                lines.append(f"   {typ} {lh}:{lp} -> {dest}  -  {why}")
+            ok = len(specs) - len(failed)
+            msg = (f"\r\n\x1b[33m[DVSynq] {len(failed)} of {len(specs)} port forwards not started"
+                   + (f" ({ok} running)" if ok else "") + ":\x1b[0m\r\n" + "\r\n".join(lines) + "\r\n")
+            if any("in use" in (x["reason"] or "") for x in tab.tunnel_errors):
+                msg += ("\x1b[2m   Another program (often PuTTY/SuperPuTTY with the same session open) already has these ports."
+                        " Close it, or change the local port in the session's Tunnels tab.\x1b[0m\r\n")
+            tab.ingest(msg.encode())
+        self.emit({"t": "tab", "tab": tab.info()})
+
+    async def _post_login(self, tab: Tab) -> None:
+        for act in tab.session.get("logon_actions") or []:
+            exp, send = act.get("expect", ""), act.get("send", "")
+            if exp:
+                try:
+                    await self.wait_for(tab, exp, float(act.get("timeout") or 15), since=0)
+                except asyncio.TimeoutError:
+                    tab.ingest(f"\r\n[DVSynq] logon action: '{exp}' not seen, stopping actions\r\n".encode())
+                    return
+            if send:
+                self.write(tab, _unescape(send))
+                await asyncio.sleep(0.15)
+        cmds = [c for c in (tab.session.get("startup_commands") or "").splitlines() if c.strip()]
+        if cmds:
+            await asyncio.sleep(0.6)
+            for c in cmds:
+                self.write(tab, c + "\r")
+                await asyncio.sleep(0.25)
+
+    def _on_closed(self, tab: Tab, reason: str) -> None:
+        for tn in tab.tunnels:
+            tn.stop()
+        tab.tunnels = []
+        if tab.id not in self.tabs:
+            return
+        if tab.user_closed:
+            return
+        self._status(tab, "closed", reason)
+        tab.ingest(f"\r\n\x1b[33m[DVSynq] session closed: {reason}\x1b[0m\r\n".encode())
+        if tab.session.get("auto_reconnect"):
+            self._schedule_reconnect(tab)
+
+    def _schedule_reconnect(self, tab: Tab) -> None:
+        if tab.reconnects >= 20:
+            return
+        tab.reconnects += 1
+        delay = min(30, 2 * tab.reconnects)
+        tab.ingest(f"\r\n[DVSynq] auto-reconnect #{tab.reconnects} in {delay}s...\r\n".encode())
+
+        async def go():
+            await asyncio.sleep(delay)
+            if tab.id in self.tabs and not tab.user_closed and tab.status in ("closed", "error"):
+                self._status(tab, "connecting")
+                await self._connect(tab, None)
+        asyncio.ensure_future(go())
+
+    async def reconnect(self, tab: Tab, password: str | None = None) -> None:
+        self.cancel_inline(tab)
+        if tab.transport and not tab.transport.closed:
+            tab.user_closed = True
+            tab.transport.close()
+        tab.user_closed = False
+        self._status(tab, "connecting")
+        await self._run_connect(tab, password)
+
+    def close(self, tab: Tab) -> None:
+        tab.user_closed = True
+        self.cancel_inline(tab)
+        self._drop_preauth(tab)
+        for tn in tab.tunnels:
+            tn.stop()
+        if tab.transport:
+            try:
+                tab.transport.close()
+            except Exception:
+                pass
+        if tab.log_fh:
+            tab.log_fh.close()
+            tab.log_fh = None
+        self.tabs.pop(tab.id, None)
+        if tab.id in self.order:
+            self.order.remove(tab.id)
+        for _, _, f in tab.waiters:
+            if not f.done():
+                f.cancel()
+        self.emit({"t": "tab_closed", "tab": tab.id})
+
+    # --------------------------------------------------------------- io
+    def write(self, tab: Tab, data: str) -> None:
+        if tab.prompt_fut is not None:          # answering "login as:" / "password:"
+            self._inline_key(tab, data)
+            return
+        if not tab.transport or tab.status != "connected":
+            if tab.status in ("closed", "error") and data in ("\r", "\n") and not tab.user_closed and tab.session.get("protocol", "ssh") == "ssh":
+                asyncio.ensure_future(self.reconnect(tab))        # PuTTY "press Enter to reconnect"
+            return
+        raw = data.encode(tab.session.get("encoding") or "utf-8", "replace")
+        tab.bytes_out += len(raw)
+        if tab.recording is not None:
+            now = time.time()
+            tab.recording.append({"d": data, "dt": round(now - tab.rec_t, 3)})
+            tab.rec_t = now
+        try:
+            tab.transport.write(raw)
+        except Exception as e:
+            self._on_closed(tab, f"write failed: {e}")
+
+    def resize(self, tab: Tab, cols: int, rows: int) -> None:
+        cols, rows = max(10, int(cols)), max(3, int(rows))
+        tab.cols, tab.rows = cols, rows
+        if tab.transport and tab.status == "connected":
+            try:
+                tab.transport.resize(cols, rows)
+            except Exception:
+                pass
+
+    async def wait_for(self, tab: Tab, pattern: str, timeout: float = 30, since: int | None = None):
+        rx = re.compile(pattern, re.M)
+        start = tab.stream_end if since is None else since
+        fut = self.loop.create_future()
+        tab.waiters.append((rx, start, fut))
+        tab._check_waiters()
+        return await asyncio.wait_for(fut, timeout)
+
+    async def exec(self, tab: Tab, command: str, timeout: float = 60, visible: bool = False) -> dict:
+        """Run a command and capture output. SSH/local: separate exec channel (clean output,
+        real exit code). Telnet/serial/raw (or visible=True): typed into the terminal and
+        delimited with an echo marker."""
+        tr = tab.transport
+        if not tr or tab.status != "connected":
+            raise TransportError(f"tab {tab.id} is not connected ({tab.status})")
+        if tr.supports_exec and not visible:
+            t0 = time.time()
+            code, out, err, to = await self.loop.run_in_executor(None, lambda: tr.exec(command, timeout))
+            enc = tab.session.get("encoding") or "utf-8"
+            return {"exit_code": code, "stdout": out.decode(enc, "replace"), "stderr": err.decode(enc, "replace"),
+                    "timed_out": to, "seconds": round(time.time() - t0, 2), "via": "exec-channel"}
+        async with tab.exec_lock:
+            n = next(_counter)
+            marker = f"__DT{n}END"
+            start = tab.stream_end
+            if tab.transport is not tr or tab.status != "connected":
+                raise TransportError("Connection changed while waiting for terminal")
+            shell = str(tab.session.get("shell") or "").lower()
+            if sys.platform == "win32" and tab.session.get("protocol") == "local":
+                if "cmd.exe" in shell:
+                    line = f"{command}\recho {marker}_%errorlevel%_"
+                else:
+                    line = f'{command}\rWrite-Output "{marker}_$(if ($?) {{0}} else {{1}})_"'
+            else:
+                sep = " " if command.rstrip().endswith((";", "&")) else "; "
+                line = f"{command}{sep}echo {marker}_$?_"
+            self.write(tab, line + "\r")
+            t0 = time.time()
+            try:
+                m, a, _ = await self.wait_for(tab, rf"{marker}_(\d+)_", timeout, since=start)
+                body = tab.text_between(start, a)
+                code = int(m.group(1))
+                to = False
+            except asyncio.TimeoutError:
+                body = tab.text_between(start, tab.stream_end)
+                code, to = None, True
+            lines = body.replace("\r\n", "\n").replace("\r", "").split("\n")
+            if "\n" not in command.strip() and (echo := _typed_echo(body, line)):
+                lines = body[echo:].replace("\r\n", "\n").replace("\r", "").split("\n")
+            elif lines and marker in lines[0]:
+                lines = lines[1:]  # drop echoed command
+            out = "\n".join(_clean_line(x) for x in lines).rstrip()
+            out = re.sub(r"\n?[^\n]*$", "", out) if out.endswith(marker) else out
+            return {"exit_code": code, "stdout": out, "stderr": "", "timed_out": to,
+                    "seconds": round(time.time() - t0, 2), "via": "terminal"}
+
+    # --------------------------------------------------------------- logging
+    def start_log(self, tab: Tab) -> str:
+        if tab.log_fh:
+            return tab.log_fh.name
+        safe = re.sub(r"[^A-Za-z0-9._-]+", "_", tab.title)[:60]
+        path = self.store.root / "logs" / f"{dt.datetime.now():%Y%m%d-%H%M%S}_{safe}.log"
+        tab.log_fh = open(path, "a", encoding="utf-8")
+        tab.log_line_start = True
+        self.emit({"t": "tab", "tab": tab.info()})
+        return str(path)
+
+    def stop_log(self, tab: Tab) -> None:
+        if tab.log_fh:
+            tab.log_fh.close()
+            tab.log_fh = None
+
+    # --------------------------------------------------------------- macros
+    def start_recording(self, tab: Tab) -> None:
+        tab.recording = []
+        tab.rec_t = time.time()
+        self.emit({"t": "tab", "tab": tab.info()})
+
+    def stop_recording(self, tab: Tab, name: str) -> dict:
+        steps = tab.recording or []
+        tab.recording = None
+        macro = {"name": name, "steps": steps, "created": time.time()}
+        if steps:
+            self.store.macros[name] = macro
+            self.store.save_macros()
+        self.emit({"t": "tab", "tab": tab.info()})
+        return macro
+
+    async def play_macro(self, tab: Tab, name: str, speed: float = 1.0) -> int:
+        m = self.store.macros.get(name)
+        if not m:
+            raise KeyError(f"macro '{name}' not found")
+        route = {tab.id: tab.connection_id}
+        for st in m["steps"]:
+            await asyncio.sleep(min(2.0, float(st.get("dt", 0))) / max(0.1, speed))
+            self.resolve_route([tab.id], route)
+            self.write(tab, st["d"])
+        return len(m["steps"])
+
+    async def measure_latency(self) -> None:
+        for tab in list(self.tabs.values()):
+            tr = tab.transport
+            if tab.status != "connected" or not tr or tr.protocol != "ssh":
+                continue
+            def ping():
+                t0 = time.time()
+                tr.client.get_transport().global_request("keepalive@openssh.com", wait=True)
+                return (time.time() - t0) * 1000
+            try:
+                tab.latency_ms = round(await asyncio.wait_for(self.loop.run_in_executor(None, ping), 8), 1)
+            except Exception:
+                tab.latency_ms = None
+            self.emit({"t": "tab", "tab": tab.info()})
+
+
+def _unescape(s: str) -> str:
+    return s.replace("\\r", "\r").replace("\\n", "\n").replace("\\t", "\t").replace("\\e", "\x1b")

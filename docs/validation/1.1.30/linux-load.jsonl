@@ -1,0 +1,21 @@
+{"time": 1797690846.0948308, "version": "1.1.30", "platform": "Linux", "rss_mb": 81.1, "threads": 515, "event": "connected", "sessions": 100, "startup_s": 2.05}
+{"time": 1797690846.4769804, "version": "1.1.30", "platform": "Linux", "rss_mb": 81.8, "threads": 515, "event": "sample", "cycle": 1, "sessions": 100, "elapsed_s": 0.38, "p95_ms": 317.1, "max_ms": 319.2}
+{"time": 1797690856.8704643, "version": "1.1.30", "platform": "Linux", "rss_mb": 82.2, "threads": 515, "event": "sample", "cycle": 2, "sessions": 100, "elapsed_s": 10.78, "p95_ms": 320.5, "max_ms": 322.7}
+{"time": 1797690867.2986674, "version": "1.1.30", "platform": "Linux", "rss_mb": 82.2, "threads": 515, "event": "sample", "cycle": 3, "sessions": 100, "elapsed_s": 21.2, "p95_ms": 370.1, "max_ms": 372.4}
+{"time": 1797690877.703917, "version": "1.1.30", "platform": "Linux", "rss_mb": 82.2, "threads": 515, "event": "sample", "cycle": 4, "sessions": 100, "elapsed_s": 31.61, "p95_ms": 339.7, "max_ms": 342.0}
+{"time": 1797690888.096219, "version": "1.1.30", "platform": "Linux", "rss_mb": 82.3, "threads": 515, "event": "sample", "cycle": 5, "sessions": 100, "elapsed_s": 42.0, "p95_ms": 303.0, "max_ms": 304.6}
+{"time": 1797690898.5623236, "version": "1.1.30", "platform": "Linux", "rss_mb": 82.4, "threads": 515, "event": "sample", "cycle": 6, "sessions": 100, "elapsed_s": 52.47, "p95_ms": 388.3, "max_ms": 389.5}
+{"time": 1797690909.02257, "version": "1.1.30", "platform": "Linux", "rss_mb": 82.4, "threads": 515, "event": "sample", "cycle": 7, "sessions": 100, "elapsed_s": 62.93, "p95_ms": 403.8, "max_ms": 406.7}
+{"time": 1797690919.4432192, "version": "1.1.30", "platform": "Linux", "rss_mb": 82.5, "threads": 515, "event": "sample", "cycle": 8, "sessions": 100, "elapsed_s": 73.35, "p95_ms": 346.9, "max_ms": 349.4}
+{"time": 1797690929.9054267, "version": "1.1.30", "platform": "Linux", "rss_mb": 82.6, "threads": 515, "event": "sample", "cycle": 9, "sessions": 100, "elapsed_s": 83.81, "p95_ms": 421.5, "max_ms": 426.3}
+{"time": 1797690940.4264822, "version": "1.1.30", "platform": "Linux", "rss_mb": 82.6, "threads": 515, "event": "sample", "cycle": 10, "sessions": 100, "elapsed_s": 94.33, "p95_ms": 374.1, "max_ms": 387.1}
+{"time": 1797690950.861515, "version": "1.1.30", "platform": "Linux", "rss_mb": 82.6, "threads": 515, "event": "sample", "cycle": 11, "sessions": 100, "elapsed_s": 104.77, "p95_ms": 367.4, "max_ms": 372.3}
+{"time": 1797690961.3257356, "version": "1.1.30", "platform": "Linux", "rss_mb": 82.7, "threads": 515, "event": "sample", "cycle": 12, "sessions": 100, "elapsed_s": 115.23, "p95_ms": 373.8, "max_ms": 381.4}
+{"time": 1797690971.7460501, "version": "1.1.30", "platform": "Linux", "rss_mb": 82.7, "threads": 515, "event": "sample", "cycle": 13, "sessions": 100, "elapsed_s": 125.65, "p95_ms": 330.8, "max_ms": 335.1}
+{"time": 1797690982.2231376, "version": "1.1.30", "platform": "Linux", "rss_mb": 82.8, "threads": 515, "event": "sample", "cycle": 14, "sessions": 100, "elapsed_s": 136.13, "p95_ms": 395.5, "max_ms": 397.7}
+{"time": 1797690992.680254, "version": "1.1.30", "platform": "Linux", "rss_mb": 82.8, "threads": 515, "event": "sample", "cycle": 15, "sessions": 100, "elapsed_s": 146.59, "p95_ms": 357.1, "max_ms": 359.9}
+{"time": 1797691003.080802, "version": "1.1.30", "platform": "Linux", "rss_mb": 82.8, "threads": 515, "event": "sample", "cycle": 16, "sessions": 100, "elapsed_s": 156.99, "p95_ms": 327.1, "max_ms": 328.3}
+{"time": 1797691013.49136, "version": "1.1.30", "platform": "Linux", "rss_mb": 82.9, "threads": 515, "event": "sample", "cycle": 17, "sessions": 100, "elapsed_s": 167.4, "p95_ms": 326.5, "max_ms": 328.2}
+{"time": 1797691023.9281003, "version": "1.1.30", "platform": "Linux", "rss_mb": 82.9, "threads": 515, "event": "sample", "cycle": 18, "sessions": 100, "elapsed_s": 177.83, "p95_ms": 350.1, "max_ms": 350.9}
+{"time": 1797691026.52893, "version": "1.1.30", "platform": "Linux", "rss_mb": 83.0, "threads": 515, "event": "sample", "cycle": 19, "sessions": 100, "elapsed_s": 180.43, "p95_ms": 376.6, "max_ms": 379.4}
+{"time": 1797691026.8095326, "version": "1.1.30", "platform": "Linux", "rss_mb": 80.1, "threads": 315, "event": "completed", "probes": 1900, "sessions": 100, "duration_s": 180.43}

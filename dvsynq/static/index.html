@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DVSynq AI</title>
+<link rel="stylesheet" href="/static/vendor/xterm.css">
+<link rel="stylesheet" href="/static/app.css">
+<link rel="icon" type="image/svg+xml" href="/static/logo.svg">
+</head>
+<body class="theme-dvsynq">
+<header id="toolbar">
+  <button class="brand" id="brand" title="About DVSynq AI"><img src="/static/logo.svg" alt="" class="logo-img"><span class="bname">DVSynq</span><span class="bai">AI</span></button>
+  <nav id="menubar" aria-label="Menu"><button data-menu="file" title="Alt+F">File</button><button data-menu="edit" title="Alt+E">Edit</button><button data-menu="view" title="Alt+V">View</button><button data-menu="session" title="Alt+S">Session</button><button data-menu="tools" title="Alt+T">Tools</button><button data-menu="ai" title="Alt+A">AI</button><button data-menu="window" title="Alt+W">Window</button><button data-menu="help" title="Alt+H">Help</button></nav>
+  <form id="qc" autocomplete="off">
+    <select id="qc-proto" title="Protocol">
+      <option value="ssh">SSH</option><option value="telnet">Telnet</option><option value="raw">Raw</option>
+      <option value="serial">Serial</option><option value="local">Local shell</option>
+    </select>
+    <input id="qc-target" placeholder="Quick connect: user@host:port   (Ctrl+T)" spellcheck="false">
+    <label class="chk" title="Save as session"><input type="checkbox" id="qc-save"> save</label>
+    <button class="btn primary" type="submit">Connect</button>
+  </form>
+  <span class="tb-break" aria-hidden="true"></span>
+  <div class="tb-group" id="viewbtns">
+    <button class="icon" data-view="tabs" title="Tabs view">&#9636;</button>
+    <button class="icon" data-view="grid" title="Grid view (Ctrl+Shift+G)">&#9638;</button>
+    <button class="icon" data-view="split-v" title="Split vertical">&#9707;</button>
+    <button class="icon" data-view="split-h" title="Split horizontal">&#9636;&#xFE0E;</button>
+  </div>
+  <button class="btn toggle" id="btn-multiexec" title="MultiExec · Check the current terminal and at least one other, then confirm (Ctrl+Shift+M)">&#8649;<span class="lbl"> MultiExec</span></button>
+  <div class="tb-group">
+    <button class="btn" id="btn-import" data-keeplbl="1" title="Import / restore: DVSynq configuration, PuTTY, SuperPuTTY, MobaXterm, SecureCRT, ssh_config (Ctrl+Shift+I)">&#8615;<span class="lbl"> Import</span></button>
+    <button class="btn" id="btn-export" data-keeplbl="1" title="Export configuration: sessions, folders, vault, tunnels, snippets, macros, layouts, settings (Ctrl+Shift+X)">&#8613;<span class="lbl"> Export</span></button>
+    <button class="btn" id="btn-view" title="View: show/hide panels and docks, focus mode, reset view">View ▾</button>
+    <button class="btn" id="btn-focus" title="Focus terminals: hide all panels (Ctrl+Shift+Z)">⛶</button>
+    <button class="btn" id="btn-resetview" title="Reset view to the default layout (Ctrl+Shift+0)">⟲</button>
+    <button class="btn" id="btn-layouts" title="Session layouts (open tabs)">&#9638;<span class="lbl"> Layouts</span></button>
+    <button class="btn" id="btn-palette" title="Command palette (Ctrl+Shift+P)">&#8984;<span class="lbl"> Palette</span></button>
+    <button class="btn" id="btn-theme" title="Theme: Windows light (white, system colours), system, dark, high contrast...">&#9680;</button>
+    <button class="btn" id="btn-settings" title="Settings">&#9881;</button>
+  </div>
+  <div class="tb-group right-toggles">
+    <button class="btn toggle" data-panel="agent" title="DVSynq Brain — AI assistant: natural language to CLI; DVSynq Agents run approval-gated operations (Ctrl+Shift+A)">&#10022; Brain</button>
+    <button class="btn toggle" data-panel="sftp" title="DVSynq Transfer — SFTP and SCP (Ctrl+Shift+S)">Transfer</button>
+    <button class="btn toggle" data-panel="kube" title="DVSynq Kube — Kubernetes cluster management">&#9784; Kube</button>
+    <button class="btn toggle" data-panel="pulse" title="DVSynq Pulse — infrastructure monitoring">Pulse</button>
+    <button class="btn toggle" data-panel="kb" title="DVSynq Memory — local RAG knowledge base and command history">Memory</button>
+    <button class="btn toggle" data-panel="docs" title="Documents / MOPs">Docs</button>
+  </div>
+  <button class="btn" id="btn-quickbar" title="Show / hide the quick-access toolbar (Ctrl+F1)"><span class="qb-more">&#9662;<span class="lbl"> Toolbar</span></span><span class="qb-less">&#9652;</span></button>
+</header>
+
+<div id="main">
+  <div class="dock" id="dock-left"></div>
+  <div class="dsplit vsp" data-dock="left" title="Drag to resize · double-click: default size"></div>
+
+  <section id="center">
+    <div id="session-strip" hidden>
+      <div id="tabbar" role="group" aria-label="Open terminals"></div>
+      <button id="tab-finder" class="btn" title="Find a tab (Ctrl+Shift+Space)" aria-keyshortcuts="Control+Shift+Space"></button>
+    </div>
+    <button id="broadcast-stop" hidden title="Turn off MultiExec"></button>
+    <div id="typebar" class="typebar" role="group" aria-label="All terminal formatting" hidden></div>
+    <div id="hotbar" role="toolbar" aria-label="Hot buttons"></div>
+    <div id="terms" class="view-tabs">
+      <div id="empty" class="empty">
+        <div class="hero">
+          <img src="/static/logo.svg" alt="DVSynq logo" class="hero-logo">
+          <div class="hero-name">DVSynq <span>AI</span></div>
+          <div class="hero-tag">Think. Connect. Command.</div>
+        </div>
+        <p>Double-click a session in <b>Connect</b>, use quick connect, or press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>.</p>
+        <p class="muted">Ask DVSynq Brain anything: "why are my pods restarting?", "my tunnel to 6443 fails - fix it", "make a MOP of what we did".</p>
+        <div class="hero-actions"><button class="btn primary" id="hero-import">&#8615; Import sessions / restore configuration</button><button class="btn" id="hero-export">&#8613; Export configuration</button><button class="btn" id="hero-new">+ New session</button></div>
+        <div id="restore-box"></div>
+      </div>
+    </div>
+    <div class="dsplit hsp" data-dock="bottom" title="Drag to resize · double-click: default size"></div>
+    <div class="dock dock-bottom" id="dock-bottom"></div>
+    <div id="buttonbar"></div>
+    <div id="multibar" hidden>
+      <b class="mb-title" title="Multi-tab command mode (Ctrl+Shift+B)">&#10697; Multi-tab</b>
+      <div class="seg" id="mt-mode" role="radiogroup" aria-label="Multi-tab mode">
+        <button type="button" data-m="type" class="on" title="Type: Enter sends the command as keystrokes into every selected terminal">&#9000; Type</button>
+        <button type="button" data-m="collect" title="Collect: run on every selected tab in parallel (exec channel) and show the results side by side">&#9638; Collect</button>
+      </div>
+      <div id="mt-chips" class="mt-chips"></div>
+      <span class="grow"></span>
+      <select id="mt-folder" title="Select every open tab of a site folder"><option value="">Site folder…</option></select>
+      <button type="button" class="btn small" id="mt-all" title="Select all connected tabs">All</button>
+      <button type="button" class="btn small" id="mt-none" title="Clear selection">None</button>
+      <button type="button" class="btn small" id="mt-inv" title="Invert selection">Invert</button>
+      <span class="muted small" id="mt-count"></span>
+    </div>
+    <form id="cmdbar" autocomplete="off">
+      <button class="btn toggle" type="button" id="btn-multitab" title="Multi-tab command mode: type into or run on several tabs at once (Ctrl+Shift+B)">&#10697; Multi-tab</button>
+      <select id="cmd-target" title="Send to">
+        <option value="active">Active tab</option><option value="selected">Selected tabs</option><option value="all">All tabs</option>
+      </select>
+      <input id="cmd-input" placeholder="Command bar - Enter sends to target.  Start with # to ask AI for a command." spellcheck="false">
+      <span id="cmd-tabdot" role="status" class="cmd-tabdot" title="Target"></span>
+      <label class="chk"><input type="checkbox" id="cmd-enter" checked> &#8629;</label>
+      <button class="btn" type="submit">Send</button>
+    </form>
+  </section>
+
+  <div class="dsplit vsp" data-dock="right" title="Drag to resize · double-click: default size"></div>
+  <div class="dock" id="dock-right"></div>
+</div>
+
+<div id="panel-store" hidden>
+    <div class="panel" id="sr-panel">
+      <div class="row sr-bar"><b>🔎 Search results</b><span class="grow"></span>
+        <button class="btn small" data-sr="expand" title="Expand all">⊞</button><button class="btn small" data-sr="collapse" title="Collapse all">⊟</button>
+        <button class="btn small" data-sr="copy" title="Copy latest results">📋 Copy</button><button class="btn small" data-sr="save" title="Save latest results (.txt)">💾 Save</button>
+        <button class="btn small" data-sr="ai" title="Ask AI to analyse the latest results">✦ Ask AI</button><button class="btn small" data-sr="clear" title="Clear results and marks">🧹</button></div>
+      <div id="sr-list" class="sr-list"></div>
+    </div>
+    <div class="panel" id="side-sessions">
+      <div class="side-head">
+        <input id="sess-filter" placeholder="Filter sessions..." spellcheck="false">
+        <button class="icon" id="btn-new-session" title="New session (Ctrl+Shift+N)">+</button>
+        <button class="icon" id="btn-new-folder" title="New folder">&#128193;</button>
+        <button class="icon" id="btn-sess-import" title="Import sessions / restore configuration">&#8615;</button>
+        <button class="icon" id="btn-sess-export" title="Export configuration">&#8613;</button>
+      </div>
+      <div id="sess-tree" class="tree"></div>
+    </div>
+    <div class="panel" id="side-tunnels">
+      <div class="side-head"><span class="muted">SSH tunnels (MobaSSHTunnel)</span><button class="icon" id="btn-new-tunnel" title="New tunnel">+</button></div>
+      <div id="tunnel-list"></div>
+    </div>
+    <div class="panel" id="side-snippets">
+      <div class="side-head">
+        <input id="snip-filter" placeholder="Filter snippets..." spellcheck="false">
+        <button class="icon" id="btn-new-snippet" title="New snippet">+</button>
+      </div>
+      <div id="snip-list" class="tree"></div>
+      <h4 class="sub">Macros</h4>
+      <div id="macro-list"></div>
+      <h4 class="sub">Scripts &amp; automation</h4>
+      <div class="row wrap" style="padding:0 8px 8px"><button class="btn small" id="flow-scripts">&#128220; Python scripts</button><button class="btn small" id="flow-multiexec">MultiExec</button><button class="btn small" id="flow-record">&#9210; Record macro</button></div>
+    </div>
+    <div class="panel" id="side-tools">
+      <div class="tools-grid">
+        <button class="tool" data-tool="import" title="PuTTY, SuperPuTTY, MobaXterm, SecureCRT, ssh_config - or a DVSynq configuration file">&#8615; Import / restore</button>
+        <button class="tool" data-tool="export" title="Sessions, folders, vault, tunnels, snippets, macros, layouts and settings in one file">&#8613; Export config</button>
+        <button class="tool" data-tool="identities" title="DVSynq Vault — secure credential storage">&#128273; DVSynq Vault</button>
+        <button class="tool" data-tool="network">&#128225; Network tools</button>
+        <button class="tool" data-tool="jwt">&#128274; JWT decoder</button>
+        <button class="tool" data-tool="scripts">&#128220; Scripts</button>
+        <button class="tool" data-tool="logs">&#128462; Session logs</button>
+        <button class="tool" data-tool="layouts">&#9638; Layouts</button>
+        <button class="tool" data-tool="mop">&#128203; New MOP</button>
+        <button class="tool" data-tool="cheatsheet">&#128466; New cheat sheet</button>
+        <button class="tool" data-tool="datadir">&#128194; Data folder</button>
+        <button class="tool" data-tool="help">&#10067; User guide</button>
+        <button class="tool" data-tool="insight" title="DVSynq Insight — AI root cause analysis">&#128269; Insight</button>
+        <button class="tool" data-tool="about">&#8505; About DVSynq</button>
+      </div>
+    </div>
+  
+    <div class="panel" id="rp-agent">
+      <div class="rp-head">
+        <b>&#10022; DVSynq Brain</b>
+        <select id="agent-mode" title="DVSynq Agents approval mode">
+          <option value="readonly">Read-only</option><option value="ask">Ask before changes</option><option value="auto">Auto · CLI asks</option>
+        </select>
+        <span class="grow"></span>
+        <button class="icon" id="agent-history" title="Conversation history">&#128338;</button>
+        <button class="icon" id="agent-export" title="Save the chat or its commands to Downloads">&#8681;</button>
+        <button class="icon" id="agent-mop" title="Create MOP from this conversation">&#128203;</button>
+        <button class="icon" id="agent-reset" title="New conversation">&#65291;</button>
+      </div>
+      <button type="button" id="agent-model" class="muted small"></button>
+      <div id="agent-log" tabindex="0" aria-label="Conversation"></div>
+      <button class="btn cb hidden" type="button" id="agent-latest">↓ Latest</button>
+      <div id="agent-quick">
+        <button id="agent-diagnosis" type="button">Safe diagnosis</button>
+        <button data-q="Run a Kubernetes health sweep on the active tab and summarise problems in a table.">K8s health</button>
+        <button data-q="Analyze the last 300 lines of the active terminal and tell me what is wrong.">Analyze screen</button>
+        <button data-q="List my tunnels, diagnose any that are not running, and propose fixes.">Tunnel doctor</button>
+        <button data-q="Create a MOP (txt and pdf) of everything we ran in this conversation with literal commands, expected results and rollback.">MOP</button>
+      </div>
+      <form id="agent-form">
+        <div id="agent-target" class="muted small"></div>
+        <div id="agent-status" role="status" hidden></div>
+        <div id="agent-queue" hidden></div>
+        <div id="agent-atts"></div>
+        <div id="spelling" role="status" hidden></div>
+        <textarea lang="en" spellcheck="true" autocorrect="on" aria-label="Message DVSynq Brain" id="agent-input" rows="3" placeholder="Ask the agent… attach logs, screenshots (Ctrl+V), PDFs, configs. Enter = send, Shift+Enter = new line"></textarea>
+        <div class="row">
+          <label class="btn" title="Attach files (any type) - or drag &amp; drop / paste screenshots"><input type="file" id="agent-file" multiple hidden>&#128206;</label>
+          <button class="btn" type="button" id="agent-attach-term" title="Attach the active terminal's output (selection or last 2000 lines)">&#8862; term</button>
+          <button class="btn" type="button" id="agent-explain" title="Explain selected terminal text">Explain</button>
+          <span class="grow"></span>
+          <button class="btn danger" type="button" id="agent-stop" title="Stop (Esc in an empty message box)" disabled>Stop</button>
+          <button class="btn hidden" type="button" id="agent-alt">Send now</button>
+          <button class="btn primary" type="submit" id="agent-send">Send</button>
+        </div>
+      </form>
+    </div>
+    <div class="panel" id="rp-sftp">
+      <div class="rp-head"><b>DVSynq Transfer</b> <span id="sftp-tab" class="muted small"></span><span class="grow"></span>
+        <select id="sftp-via" title="Protocol: Auto uses SFTP and falls back to SCP when the server has no SFTP subsystem"><option value="auto">Auto</option><option value="sftp">SFTP</option><option value="scp">SCP</option></select>
+        <button class="icon" id="xf-wide" title="Wide view: dock Transfer full-width at the bottom (WinSCP style)">&#8660;</button>
+      </div>
+      <div class="xf-panes" id="xf-panes">
+        <div class="xf-pane" id="xf-local" data-side="local" tabindex="0">
+          <div class="xf-bar"><b>&#128187; Local</b>
+            <select id="lc-places" title="Places and drives"></select><span class="grow"></span>
+            <button class="icon" id="lc-up" title="Up">&#8593;</button>
+            <button class="icon" id="lc-refresh" title="Refresh">&#10227;</button>
+            <button class="icon" id="lc-mkdir" title="New folder">&#128193;</button>
+            <button class="icon" id="lc-open" title="Open this folder in Explorer">&#8599;</button>
+          </div>
+          <input id="lc-path" spellcheck="false" title="Local folder - type a path and press Enter">
+          <div id="lc-list" class="xf-list droppable" title="Drag files here to download them; drop files from Explorer to copy them here"></div>
+          <div class="xf-status muted small" id="lc-status"></div>
+        </div>
+        <div class="xf-mid">
+          <button class="btn small" id="xf-upload" title="Upload the selected local files/folders to the remote folder (F5 in the Local pane)">Upload &#8594;</button>
+          <button class="btn small" id="xf-download" title="Download the selected remote files/folders to the local folder (F5 in the Remote pane)">&#8592; Download</button>
+        </div>
+        <div class="xf-pane" id="xf-remote" data-side="remote" tabindex="0">
+          <div class="xf-bar"><b>&#128423; Remote</b> <span id="rm-host" class="muted small"></span><span class="grow"></span>
+            <button class="icon" id="sftp-up" title="Up">&#8593;</button>
+            <button class="icon" id="sftp-refresh" title="Refresh">&#10227;</button>
+            <button class="icon" id="sftp-mkdir" title="New folder">&#128193;</button>
+            <label class="icon" title="Upload files from this PC"><input type="file" id="sftp-upload" multiple hidden>&#8613;</label>
+          </div>
+          <input id="sftp-path" spellcheck="false">
+          <div id="sftp-list" class="xf-list droppable" title="Drag files here to upload them; drag remote files to the Local pane or out to Explorer to download"></div>
+          <div class="xf-status muted small" id="rm-status"></div>
+        </div>
+      </div>
+      <div id="xf-queue" class="xf-queue"></div>
+    </div>
+    <div class="panel" id="rp-kb">
+      <div class="subtabs" id="mem-tabs"><button class="on" data-mt="kb">&#128214; Knowledge (RAG)</button><button data-mt="hist">&#8986; Command history</button></div>
+      <div id="mem-hist" hidden>
+        <div class="row" style="padding:6px 8px"><input id="hist-q" placeholder="Search commands, sessions, hosts..." spellcheck="false" style="flex:1">
+          <select id="hist-src"><option value="">All sources</option><option value="cmdbar">Command bar</option><option value="agent">Agents</option><option value="kube">Kube</option><option value="transfer">Transfer</option><option value="cli">CLI</option></select>
+          <label class="chk" title="Show each command once"><input type="checkbox" id="hist-uniq" checked> unique</label></div>
+        <div class="muted small" id="hist-stats" style="padding:0 8px"></div>
+        <div id="hist-list" class="hist-list"></div>
+      </div>
+      <div id="mem-kb">
+      <div class="rp-head"><b>DVSynq Memory</b> <span class="muted small" id="kb-stats"></span><span class="grow"></span>
+        <button class="icon" id="kb-add" title="Write a markdown article">+</button>
+        <label class="icon" title="Upload runbooks / MOPs / screenshots: PDF (scanned ones are OCR'd), DOCX, XLSX, PPTX, images (PNG/JPG/GIF/BMP/WEBP/TIFF - local OCR), and any Notepad++ text file (any encoding, any extension: .txt .log .cfg .conf .bak hosts ...)"><input type="file" id="kb-upload" hidden multiple>&#8613;</label>
+        <button class="icon" id="kb-reindex" title="Re-index (files dropped into the KB folder are also picked up automatically)">&#10227;</button>
+      </div>
+      <input id="kb-q" placeholder="Search your runbooks, MOPs, guide, learned fixes..." spellcheck="false">
+      <div id="kb-results"></div>
+      </div>
+    </div>
+    <div class="panel" id="rp-multirun">
+      <div class="rp-head"><b>&#10697; Multi-run results</b> <span id="mr-pill" class="pill"></span><span class="grow"></span>
+        <label class="chk small" title="Show only lines that differ between tabs"><input type="checkbox" id="mr-diff"> differences only</label>
+        <button class="btn small" id="mr-copy" title="Copy all results">&#128203; Copy</button>
+        <button class="btn small" id="mr-save" title="Save all results (.txt)">&#128190; Save</button>
+        <button class="btn small" id="mr-ai" title="Ask DVSynq Brain to compare the results">&#10022; Compare with Brain</button></div>
+      <div class="kube-cmd muted small" id="mr-cmd"></div>
+      <div id="mr-grid" class="mr-grid"><p class="muted" style="padding:8px">Turn on <b>Multi-tab</b> (Ctrl+Shift+B), pick tabs, choose <b>Collect</b> and press Enter - every tab's result appears here side by side. DVSynq Brain's multi-tab runs show here too.</p></div>
+    </div>
+    <div class="panel" id="rp-kube">
+      <div class="rp-head"><b>&#9784; DVSynq Kube</b> <span id="kube-tab" class="muted small"></span><span class="grow"></span>
+        <button class="btn small" id="kube-ai" title="Ask DVSynq Brain to explain the result">&#10022; Ask Brain</button></div>
+      <div class="kube-form">
+        <input id="kube-ctx" placeholder="context (required for changes)" spellcheck="false" list="kube-ctx-list"><datalist id="kube-ctx-list"></datalist>
+        <input id="kube-ns" placeholder="namespace (empty = all)" spellcheck="false">
+        <input id="kube-pod" placeholder="pod (logs / describe / delete)" spellcheck="false">
+        <input id="kube-deploy" placeholder="deployment (restart / scale)" spellcheck="false">
+      </div>
+      <div class="kube-acts" id="kube-acts"></div>
+      <div class="kube-cmd muted small" id="kube-cmd"></div>
+      <div id="kube-out" class="kube-out"></div>
+    </div>
+    <div class="panel" id="rp-pulse">
+      <div class="rp-head"><b>DVSynq Pulse</b> <span id="pulse-overall" class="pill"></span><span class="grow"></span>
+        <label class="chk small" title="Refresh every 30 s while the panel is visible"><input type="checkbox" id="pulse-auto" checked> auto</label>
+        <button class="btn small" id="pulse-refresh">&#10227; Probe now</button>
+        <button class="btn small" id="pulse-ai" title="DVSynq Insight: ask Brain for the root cause of anything not OK">&#10022; Insight</button></div>
+      <div class="muted small" id="pulse-when" style="padding:0 8px"></div>
+      <div id="pulse-hosts" class="pulse-grid"></div>
+      <h4 class="sub">Tunnels</h4>
+      <div id="pulse-tunnels"></div>
+    </div>
+    <div class="panel" id="rp-docs">
+      <div class="rp-head"><b>Documents &amp; MOPs</b><span class="grow"></span>
+        <button class="icon" id="docs-new" title="New MOP">+</button>
+        <button class="icon" id="docs-new-cs" title="New cheat sheet">&#128466;</button>
+        <button class="icon" id="docs-folder" title="Open folder">&#128194;</button>
+      </div>
+      <div id="docs-list"></div>
+    </div>
+  </div>
+<div id="floats"></div>
+
+<footer id="status">
+  <span id="st-tab">No tab</span>
+  <span class="grow"></span>
+  <span id="st-ai"></span>
+  <span class="brandline"><button class="linkish" id="st-about" title="About DVSynq AI"><img src="/static/logo.svg" alt="" class="st-logo"> DVSynq AI <span id="st-ver"></span></button></span>
+</footer>
+
+<div id="modal-root"></div>
+<div id="toasts"></div>
+<div id="ctxmenu" class="hidden"></div>
+
+<script src="/static/vendor/xterm.js"></script>
+<script src="/static/vendor/addon-fit.js"></script>
+<script src="/static/vendor/addon-search.js"></script>
+<script src="/static/vendor/addon-web-links.js"></script>
+<script src="/static/layout.js"></script>
+<script src="/static/reading.js"></script>
+<script src="/static/app.js"></script>
+<script src="/static/customai.js"></script>
+<script src="/static/diagnosis.js"></script>
+<script src="/static/modules.js"></script>
+<script src="/static/multitab.js"></script>
+<script src="/static/xfer.js"></script>
+<script src="/static/tools.js"></script>
+<script src="/static/shortcuts.js"></script>
+<script src="/static/menubar.js"></script>
+</body>
+</html>

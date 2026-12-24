@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.venv/
+build/
+dist/
+pkg/
+.pytest_cache/
+e2e_out/
+*.or_key

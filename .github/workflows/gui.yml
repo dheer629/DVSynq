@@ -1,0 +1,120 @@
+name: windows-gui-launch
+# Builds DVSynq.exe and launches it the way a user does (double-click, no arguments), then the installed copy.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: "1"
+  POWERSHELL_TELEMETRY_OPTOUT: "1"
+  AZURE_CORE_COLLECT_TELEMETRY: "no"
+permissions:
+  contents: read
+jobs:
+  launch:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+      - name: Build exe
+        run: pyinstaller --noconfirm DVSynq.spec
+      - name: 1. Fresh user - double-click DVSynq.exe
+        if: always()
+        shell: pwsh
+        run: ./tests/windows/gui_launch.ps1 -Exe dist\DVSynq\DVSynq.exe -Label 1-fresh
+      - name: 2. Second launch (single instance hand-over, existing data)
+        if: always()
+        shell: pwsh
+        run: ./tests/windows/gui_launch.ps1 -Exe dist\DVSynq\DVSynq.exe -Label 2-relaunch
+      - name: 3. Upgrade from DheerTerm (legacy data folder incl. a WebView2 profile)
+        if: always()
+        shell: pwsh
+        run: |
+          Remove-Item "$env:APPDATA\DVSynq" -Recurse -Force -ErrorAction SilentlyContinue
+          $old = "$env:APPDATA\DheerTerm"
+          New-Item -ItemType Directory -Force "$old\webview\EBWebView\Default", "$old\logs", "$old\kb" | Out-Null
+          '{"theme":"windows-light"}' | Set-Content "$old\settings.json"
+          '{"folders":["PROD/ALPHA"],"sessions":[{"id":"a1","name":"ALPHA9","folder":"PROD/ALPHA","host":"10.20.30.40","port":22}]}' | Set-Content "$old\sessions.json"
+          'x' | Set-Content "$old\webview\EBWebView\Default\Preferences"
+          'lock' | Set-Content "$old\webview\EBWebView\lockfile"
+          ./tests/windows/gui_launch.ps1 -Exe dist\DVSynq\DVSynq.exe -Label 3-upgrade
+      - name: 4. Orphaned copy (server running, no window) - a double-click must still open a window
+        if: always()
+        shell: pwsh
+        run: |
+          $orphan = Start-Process dist\DVSynq\DVSynq.exe -ArgumentList "--headless" -PassThru
+          Start-Sleep 35
+          ./tests/windows/gui_launch.ps1 -Exe dist\DVSynq\DVSynq.exe -Label 4-orphan -KeepRuntime
+          if (Get-Process -Id $orphan.Id -ErrorAction SilentlyContinue) { Write-Host "orphan still running"; exit 1 }
+      - name: 4b. An OLDER version left running in the background (the 1.1.x upgrade case) - must be replaced
+        if: always()
+        shell: pwsh
+        run: |
+          $old = Start-Process dist\DVSynq\DVSynq.exe -ArgumentList "--headless" -PassThru
+          Start-Sleep 8
+          $rt = "$env:APPDATA\DVSynq\runtime.json"
+          $d = Get-Content $rt -Raw | ConvertFrom-Json
+          $d.version = "1.1.0"; $d.started = $d.started - 3600
+          $d | ConvertTo-Json | Set-Content $rt
+          ./tests/windows/gui_launch.ps1 -Exe dist\DVSynq\DVSynq.exe -Label 4b-old-version -KeepRuntime
+          if (Get-Process -Id $old.Id -ErrorAction SilentlyContinue) { Write-Host "old copy still running"; exit 1 }
+          Select-String -Path "$env:APPDATA\DVSynq\logs\startup.log" -Pattern "older version" | Select-Object -Last 1
+      - name: 5. WebView2 cannot load the page - the watchdog must notice and offer the Edge app window
+        if: always()
+        shell: pwsh
+        run: |
+          # simulate a PC where WebView2 cannot reach the app (dead proxy forced even for 127.0.0.1)
+          $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = "--proxy-server=http://127.0.0.1:9 --proxy-bypass-list=<-loopback>"
+          $env:DVSYNQ_WINDOW_WAIT = "20"
+          ./tests/windows/gui_launch.ps1 -Exe dist\DVSynq\DVSynq.exe -Label 5-no-webview2 -AllowFallback
+          Get-Content "$env:APPDATA\DVSynq\logs\startup.log" -Tail 12
+          Get-Process msedge -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+      - name: Installer
+        if: always()
+        run: |
+          choco install innosetup -y --no-progress
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\DVSynq.iss
+      - name: 6. Install silently and launch the installed app
+        if: always()
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem dist\DVSynq-Setup-*.exe | Select-Object -First 1
+          Start-Process $setup.FullName -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/LOG=gui_check\setup.log" -Wait
+          $installed = @("$env:LOCALAPPDATA\Programs\DVSynq AI\DVSynq.exe", "$env:ProgramFiles\DVSynq AI\DVSynq.exe", "${env:ProgramFiles(x86)}\DVSynq AI\DVSynq.exe") + (Get-ChildItem "$env:LOCALAPPDATA\Programs", "$env:ProgramFiles" -Recurse -Filter DVSynq.exe -ErrorAction SilentlyContinue | ForEach-Object FullName)
+          $exe = $installed | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
+          Write-Host "installed exe: $exe"
+          ./tests/windows/gui_launch.ps1 -Exe $exe -Label 6-installed
+      - name: Summarize Windows launch evidence
+        if: always()
+        shell: pwsh
+        run: |
+          $count = @(Get-ChildItem gui_check -Recurse -Filter *.png -ErrorAction SilentlyContinue).Count
+          "Windows launch screenshots captured on the test runner: $count" >> $env:GITHUB_STEP_SUMMARY
+
+  build-bat:
+    # the user's own build route, exactly as in DVSynq-BuildKit-<version>.zip: source + bundled runtime\, Build_EXE.bat
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Make the BuildKit (git archive + bundled runtime)
+        shell: pwsh
+        run: |
+          git archive --format=zip -o kit_src.zip HEAD
+          Expand-Archive kit_src.zip "$env:RUNNER_TEMP\kit"
+          Push-Location "$env:RUNNER_TEMP\kit"; & "$env:GITHUB_WORKSPACE\tools\make_runtime.ps1" -Out runtime; Pop-Location
+      - name: Build_EXE.bat in the kit (bundled runtime only, no Python on PATH)
+        shell: cmd
+        run: |
+          set "PATH=%SystemRoot%\System32;%SystemRoot%;%SystemRoot%\System32\WindowsPowerShell\v1.0"
+          cd /d "%RUNNER_TEMP%\kit"
+          call Build_EXE.bat /quiet
+          if not exist dist\DVSynq\DVSynq.exe exit /b 1
+      - name: Launch the self-built app
+        shell: pwsh
+        run: ./tests/windows/gui_launch.ps1 -Exe "$env:RUNNER_TEMP\kit\dist\DVSynq\DVSynq.exe" -Label self-built

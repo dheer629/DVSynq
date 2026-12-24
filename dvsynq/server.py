@@ -1,0 +1,1863 @@
+"""aiohttp backend: REST API + one multiplexed WebSocket. Binds to 127.0.0.1 only and
+requires a per-launch random token (cookie) for every request."""
+from __future__ import annotations
+
+import asyncio
+import datetime as dt
+import html
+import json
+import os
+import re
+import secrets
+import shutil
+import subprocess
+import time
+import webbrowser
+from pathlib import Path
+
+import aiohttp
+from aiohttp import WSMsgType, web
+
+from . import __version__, brand, cheatsheet as cheatmod, importers, transfer as xfer, kube as kubemod, mop as mopmod, nettools, pulse as pulsemod, scp as scpmod
+from .ai.agent import Agent
+from .ai import browser_auth as authn
+from .ai.privacy import Masker, decode_jwt
+from .attachments import AttachmentStore
+from .config import IS_WINDOWS, PROVIDERS, Store
+from .history import History
+from .kb import KnowledgeBase
+from .scripting import ScriptRunner
+from .terminal_mgr import TabManager
+from .transports import list_serial_ports
+from .tunnel_doctor import apply_fix, diagnose
+from .tunnels import TunnelManager
+
+STATIC = Path(__file__).parent / "static"
+
+
+class App:
+    def __init__(self, store: Store | None = None, cli: bool = False):
+        self.store = store or Store()
+        self.cli = cli                      # True for the dvsynq CLI: no tunnel autostart, never touches the GUI layout
+        self.history = History(self.store.root / "dvsynq.db")
+        self.token = secrets.token_urlsafe(24)
+        self.clients: set[web.WebSocketResponse] = set()
+        self.ui_state: dict = {}
+        self.last_tunnel_diag: dict = {}
+        self.loop: asyncio.AbstractEventLoop | None = None
+        self._layout_dirty = False
+
+    # ------------------------------------------------------------------ lifecycle
+    async def startup(self, _app=None) -> None:
+        self.loop = asyncio.get_running_loop()
+        self.tabs = TabManager(self.store, self.loop, self.emit)
+        self.tunnels = TunnelManager(self.store)
+        self.scripts = ScriptRunner(self)
+        self.kb = KnowledgeBase(self.store.root)
+        self.attachments = AttachmentStore(self.store.root)
+        self.oauth: dict = {}
+        self.pending_login = {}
+        self.agent = Agent(self)
+        (self.store.root / "documents").mkdir(exist_ok=True)
+        if self.cli:
+            self._bg = []
+            return
+        self._bg = [asyncio.ensure_future(self._latency_loop()), asyncio.ensure_future(self._layout_loop()),
+                    # tunnels marked "start automatically" connect AFTER the window is up - never delay the start
+                    asyncio.ensure_future(self._autostart_later())]
+
+    async def _autostart_later(self) -> None:
+        await asyncio.sleep(3)
+        if any(t.get("autostart") for t in self.store.tunnels):
+            await self.loop.run_in_executor(None, self.tunnels.autostart)
+            self.emit({"t": "tunnels", "data": self.tunnels.list()})
+
+    async def shutdown(self, _app=None) -> None:
+        for t in getattr(self, "_bg", []):
+            t.cancel()
+        if not self.cli:
+            try:
+                self.save_layout("__last__")
+            except Exception:
+                pass
+        for t in list(self.tabs.tabs.values()):
+            self.tabs.close(t)
+        self.tunnels.stop_all()
+        for ws in list(self.clients):
+            await ws.close()
+
+    async def _latency_loop(self) -> None:
+        while True:
+            await asyncio.sleep(20)
+            if not self.store.settings.get("show_latency"):      # off by default: no background traffic on sessions
+                continue
+            try:
+                await self.tabs.measure_latency()
+            except Exception:
+                pass
+
+    async def _layout_loop(self) -> None:
+        last = None
+        while True:
+            await asyncio.sleep(5)
+            cur = [(t.session.get("id"), t.title) for t in self.tabs.tabs.values()]
+            if cur != last and self.store.settings.get("restore_last_layout"):
+                last = cur
+                try:
+                    self.save_layout("__last__")
+                except Exception:
+                    pass
+
+    # ------------------------------------------------------------------ events
+    def emit(self, ev: dict) -> None:
+        if not self.clients:
+            return
+        data = json.dumps(ev, default=str)
+        for ws in list(self.clients):
+            if not ws.closed:
+                asyncio.ensure_future(self._send(ws, data))
+
+    @staticmethod
+    async def _send(ws, data):
+        try:
+            await ws.send_str(data)
+        except Exception:
+            pass
+
+    def remember(self, command: str, source: str, tab=None, exit_code=None, seconds=None) -> None:
+        """DVSynq Memory: record a command in dvsynq.db (and tell open windows)."""
+        try:
+            sess = tab.title if tab is not None else ""
+            host = (tab.session.get("host") or "") if tab is not None else ""
+            rid = self.history.add(command, source, sess, host, exit_code, seconds)
+            if rid:
+                self.emit({"t": "history", "id": rid})
+        except Exception:
+            pass
+
+    async def kube(self, tab, action: str, namespace: str = "", context: str = "", pod: str = "", deploy: str = "",
+                   replicas=None, tail: int = 300) -> dict:
+        """DVSynq Kube. Read actions run on the exec channel; write actions are typed (no Enter) for review."""
+        # Pin the entire sweep, including follow-up reads after an await.
+        route = {tab.id: tab.connection_id}
+
+        def check_target():
+            self.tabs.resolve_route([tab.id], route)
+
+        check_target()
+        if action == "health":
+            cmds = kubemod.health_commands(namespace, context)
+            out, t0 = {}, time.time()
+            for key, c in cmds.items():
+                check_target()
+                r = await self.tabs.exec(tab, c, 90)
+                out[key] = r.get("stdout", "").strip() or r.get("stderr", "").strip()[:500] or "(none)"
+            self.remember(cmds["not_running_pods"], "kube", tab, 0, round(time.time() - t0, 2))
+            return {"action": action, "sections": out, "commands": cmds, "summary": kubemod.summarize(out)}
+        cmd = kubemod.command(action, namespace, context, pod, deploy, replicas, tail)
+        if action in kubemod.WRITE_ACTIONS:
+            self.tabs.write(tab, cmd)          # typed, NOT executed: the user reviews and presses Enter
+            self.remember(cmd, "kube", tab)
+            return {"action": action, "command": cmd, "typed": True}
+        r = await self.tabs.exec(tab, cmd, 120)
+        self.remember(cmd, "kube", tab, r.get("exit_code"), r.get("seconds"))
+        txt = (r.get("stdout", "") + r.get("stderr", "")).lower()
+        if action == "previous" and (r.get("exit_code") not in (0, None) or "unable to retrieve container logs" in txt
+                                     or "previous terminated container" in txt or not txt.strip()):
+            # CrashLoopBackOff: the runtime may already have discarded the previous container's log - the last
+            # crash is then the current (terminated, waiting to restart) container. Show that instead, and say so.
+            cmd2 = kubemod.command("logs", namespace, context, pod, tail=tail)
+            check_target()
+            r2 = await self.tabs.exec(tab, cmd2, 120)
+            self.remember(cmd2, "kube", tab, r2.get("exit_code"), r2.get("seconds"))
+            note = ("previous container log not available from the runtime (already rotated/garbage-collected); "
+                    "showing the current container, which holds the last crash")
+            return {"action": action, "command": cmd2, "fallback_from": cmd, "note": note, **r2,
+                    "stderr": (r2.get("stderr") or "")}
+        return {"action": action, "command": cmd, **r}
+
+    async def multirun(self, tab_ids: list[str], command: str, timeout: float = 120, source: str = "multirun",
+                       confirmed: bool = False) -> dict:
+        """Multi-tab command mode (Collect): run one command on many tabs in parallel on the exec channel and return
+        every result side by side. Dangerous commands need confirmed=True (the UI shows the impact first)."""
+        from .ai.policy import classify, impact
+        route = {i: self.tabs.tabs[i].connection_id for i in tab_ids if i in self.tabs.tabs}
+        tabs = self.tabs.resolve_route(tab_ids, route)
+        risk = classify(command)
+        if risk == "dangerous" and not confirmed:
+            return {"needs_confirm": True, "risk": risk, "impact": impact(command), "command": command,
+                    "targets": [t.title for t in tabs]}
+
+        async def one(t):
+            t0 = time.time()
+            row = {"id": t.id, "title": t.title, "host": t.session.get("host") or "", "color": t.color}
+            try:
+                self.tabs.resolve_route(tab_ids, route)
+                r = await self.tabs.exec(t, command, timeout, visible=source == "agent")
+                row.update(exit_code=r.get("exit_code"), stdout=r.get("stdout", "")[-200000:], stderr=r.get("stderr", "")[-20000:],
+                           timed_out=r.get("timed_out"), via=r.get("via"))
+            except Exception as e:
+                row.update(exit_code=None, stdout="", stderr=str(e), error=True)
+            row["seconds"] = round(time.time() - t0, 2)
+            self.remember(command, source, t, row.get("exit_code"), row["seconds"])
+            return row
+        rows = await asyncio.gather(*(one(t) for t in tabs))
+        outs = [r["stdout"] for r in rows if not r.get("error")]
+        res = {"command": command, "risk": risk, "ts": time.time(), "results": rows,
+               "identical": len(set(outs)) <= 1 and len(outs) == len(rows), "source": source}
+        self.emit({"t": "ui", "action": "multirun", "data": res})
+        return res
+
+    async def transfer(self, tab_id: str, direction: str, items: list[str], dest: str, via: str = "auto",
+                       overwrite: bool = False) -> dict:
+        """WinSCP-style copy between this PC and a tab's host (files and folders, recursive), SFTP or SCP."""
+        if direction not in ("upload", "download"):
+            raise ValueError("direction must be upload or download")
+        t = self.tabs.get(tab_id)
+        if not t or t.status != "connected" or getattr(t.transport, "protocol", "") != "ssh":
+            raise ValueError("Transfer needs a connected SSH tab")
+        loop = asyncio.get_running_loop()
+
+        def mk():
+            if via == "scp" or (via == "auto" and getattr(t, "no_sftp", False)):
+                return xfer.Remote(t.transport)
+            try:
+                return xfer.Remote(t.transport, t.transport.sftp())
+            except Exception:
+                if via == "sftp":
+                    raise
+                t.no_sftp = True
+                return xfer.Remote(t.transport)
+        remote = await loop.run_in_executor(None, mk)
+        jobs = await loop.run_in_executor(None, xfer.plan, direction, remote, items, dest)
+        if not overwrite:
+            hits = await loop.run_in_executor(None, xfer.conflicts, direction, remote, jobs)
+            if hits:
+                return {"conflicts": hits[:50], "count": len(hits)}
+        jid = "x" + secrets.token_hex(4)
+
+        def progress(p):
+            loop.call_soon_threadsafe(self.emit, {"t": "xfer", "id": jid, "direction": direction, "tab": t.title, **p})
+        res = await loop.run_in_executor(None, xfer.run, direction, remote, jobs, progress)
+        arrow = "->"
+        self.remember(f"{remote.via} {direction} {', '.join(items)[:300]} {arrow} {dest}", "transfer", t, 0, res["seconds"])
+        return {"job": jid, "direction": direction, **res}
+
+    async def pulse(self, probe: bool = True) -> dict:
+        """DVSynq Pulse: health of every open tab (probe over the exec channel) and every tunnel."""
+        async def one(tab):
+            info = tab.info()
+            row = {"id": tab.id, "title": tab.title, "host": tab.session.get("host") or "", "protocol": info.get("protocol"),
+                   "status": tab.status, "latency_ms": getattr(tab, "latency_ms", None)}
+            if probe and tab.status == "connected" and tab.transport and tab.transport.supports_exec:
+                try:
+                    r = await self.tabs.exec(tab, pulsemod.PROBE, 25)
+                    row.update(pulsemod.parse(r.get("stdout", "")))
+                except Exception as e:
+                    row.update({"level": "crit", "issues": [f"probe failed: {str(e)[:120]}"]})
+            elif tab.status != "connected":
+                row.update({"level": "crit", "issues": [f"tab {tab.status}"]})
+            else:
+                row.update({"level": "ok", "issues": ["no exec channel (telnet/serial): status only"]})
+            return row
+        rows = await asyncio.gather(*(one(t) for t in list(self.tabs.tabs.values())))
+        tun = self.tunnels.list()
+        lv = [r.get("level", "ok") for r in rows] + ["warn" for t in tun if t.get("autostart") and t.get("status") != "running"]
+        overall = "crit" if "crit" in lv else ("warn" if "warn" in lv else "ok")
+        return {"ts": time.time(), "overall": overall, "hosts": rows, "tunnels": tun,
+                "thresholds": {"warn": pulsemod.WARN, "crit": pulsemod.CRIT}}
+
+    def broadcast_sessions(self) -> None:
+        self.emit({"t": "sessions", "data": self.store.public_sessions()})
+
+    def masker(self) -> Masker:
+        key = self.store.secrets.get("mask_key")
+        if not key:
+            key = secrets.token_hex(32)
+            self.store.secrets.set("mask_key", key)
+        return Masker(bytes.fromhex(key), bool(self.store.settings["ai"].get("mask_subscriber", True)))
+
+    # ------------------------------------------------------------------ actions
+    async def open_session(self, session, password: str | None = None, cols: int = 120, rows: int = 32, wait: float = 30):
+        if isinstance(session, str):
+            s = self.store.find_session(session)
+            if not s:
+                raise ValueError(f"session '{session}' not found")
+        else:
+            s = self.store._norm(session)
+        if s["protocol"] in ("rdp", "vnc"):
+            return {"launched": self.launch_external(s["protocol"], s["id"] if self.store.find_session(s["id"]) else s)}
+        tab = await self.tabs.open(s, password, cols, rows)
+        t0 = time.time()
+        while tab.status == "connecting" and time.time() - t0 < wait:
+            await asyncio.sleep(0.1)
+        if tab.status == "connected" and s["protocol"] == "ssh" and self.store.settings.get("sftp_auto_open"):
+            self.emit({"t": "ui", "action": "sftp_ready", "tab": tab.id})
+        return tab
+
+    async def import_sessions(self, source: str, path: str = "", data: bytes | None = None, filename: str = "") -> dict:
+        if source == "putty_registry":
+            items = importers.import_putty_registry()
+        elif source == "securecrt_dir":
+            items = importers.import_securecrt(path or os.path.expandvars(r"%APPDATA%\VanDyke\Config\Sessions"))
+        elif source == "ssh_config":
+            p = Path(path or Path.home() / ".ssh" / "config").expanduser()
+            items = importers.import_ssh_config(p.read_text("utf-8", "replace"))
+        else:
+            if data is None:
+                p = Path(path).expanduser()
+                data, filename = p.read_bytes(), p.name
+            items = importers.detect_and_import(filename, data)
+        existing = {(s["folder"], s["name"]) for s in self.store.sessions}
+        added = 0
+        jumps = []
+        new_sessions = []
+        for it in items:
+            if (it.get("folder", ""), it.get("name")) in existing:
+                continue
+            jump = it.pop("jump_session", "")
+            s = self.store.upsert_session(it)
+            new_sessions.append(s)
+            if jump:
+                jumps.append((s, jump))
+            added += 1
+        for s, j in jumps:
+            js = self.store.find_session(j) or next((x for x in self.store.sessions if x["host"] == j), None)
+            if js:
+                s["jump_session"] = js["id"]
+                self.store.upsert_session(s)
+        linked = self._link_putty_sessions()
+        self.broadcast_sessions()
+        new_ids = {s["id"] for s in new_sessions}
+        detail = [{"name": s["name"], "folder": s["folder"], "protocol": s["protocol"], "host": s["host"], "port": s["port"],
+                   "username": s["username"], "putty_session": s.get("putty_session", ""), "key_file": s.get("key_file", ""),
+                   "serial_port": s.get("serial_port", ""), "baud": s.get("baud", 0),
+                   "tunnels": s.get("tunnels") or []} for s in self.store.sessions if s["id"] in new_ids or s["id"] in linked]
+        return {"found": len(items), "added": added, "skipped_duplicates": len(items) - added, "linked_putty": len(linked),
+                "tunnels": sum(len(d["tunnels"]) for d in detail), "sessions": detail}
+
+    def _link_putty_sessions(self) -> set:
+        """SuperPuTTY sessions load a PuTTY saved session (PuttySession / -load): copy its tunnels, key, user and
+        forwarding flags. Works whichever file is imported first; on Windows the live registry is used too."""
+        refs = [s for s in self.store.sessions if s.get("putty_session")]
+        if not refs:
+            return set()
+        putty = {s["name"]: s for s in self.store.sessions if s.get("folder") == "PuTTY"}
+        if IS_WINDOWS:
+            try:
+                for p in importers.import_putty_registry():
+                    putty.setdefault(p["name"], p)
+            except Exception:
+                pass
+        linked = set()
+        for s in refs:
+            p = putty.get(s["putty_session"])
+            if not p:
+                continue
+            if importers.merge_putty_into(s, p):   # idempotent: only counts real changes
+                self.store.upsert_session(s)
+                linked.add(s["id"])
+        return linked
+
+    def save_layout(self, name: str) -> dict:
+        tabs = []
+        for tid in self.tabs.order:
+            t = self.tabs.tabs.get(tid)
+            if not t:
+                continue
+            saved = self.store.find_session(t.session.get("id", ""))
+            tabs.append({"session_id": saved["id"]} if saved else {"session": t.session, "title": t.title})
+        lay = {"tabs": tabs, "view": self.ui_state.get("view", "tabs"), "saved": time.time(),
+               "active_index": self.tabs.order.index(self.ui_state["active_tab"]) if self.ui_state.get("active_tab") in self.tabs.order else 0}
+        self.store.layouts[name] = lay
+        self.store.save_layouts()
+        if name != "__last__":
+            self.emit({"t": "layouts", "data": list(self.store.layouts)})
+        return {"saved": name, "tabs": len(tabs)}
+
+    async def load_layout(self, name: str) -> dict:
+        lay = self.store.layouts.get(name)
+        if not lay:
+            return {"error": f"layout '{name}' not found"}
+        opened = []
+        for item in lay["tabs"]:
+            sess = self.store.find_session(item["session_id"]) if "session_id" in item else item.get("session")
+            if sess:
+                try:
+                    t = await self.tabs.open(sess)
+                    opened.append(t.id)
+                except Exception:
+                    pass
+        self.emit({"t": "ui", "action": "set_view", "value": lay.get("view", "tabs")})
+        if opened:
+            self.emit({"t": "ui", "action": "focus_tab", "tab": opened[min(lay.get("active_index", 0), len(opened) - 1)]})
+        return {"loaded": name, "opened": len(opened)}
+
+    def launch_external(self, target: str, session=None) -> str:
+        s = session if isinstance(session, dict) else (self.store.find_session(session) if session else None)
+        st = self.store.settings
+        if target == "explorer":
+            where = {"downloads": "downloads", "logs": "logs", "documents": "documents"}.get(str(session), "")
+            p = self.store.root / where
+            if str(session) == "pc-downloads":
+                from .transfer import places
+                p = Path(places().get("Downloads") or Path.home())
+            if IS_WINDOWS:
+                os.startfile(str(p))  # type: ignore[attr-defined]
+            else:
+                subprocess.Popen(["xdg-open", str(p)])
+            return str(p)
+        if target == "browser":
+            url = s["host"] if s else str(session)
+            webbrowser.open(url if "://" in url else "http://" + url)
+            return url
+        if not s:
+            raise ValueError("session required")
+        host, port, user = s["host"], s["port"], s.get("username", "")
+        if target == "rdp":
+            args = ["mstsc", f"/v:{host}:{port or 3389}"] if IS_WINDOWS else ["xfreerdp", f"/v:{host}:{port or 3389}"]
+        elif target == "vnc":
+            exe = shutil.which("vncviewer") or shutil.which("tvnviewer") or "vncviewer"
+            args = [exe, f"{host}::{port or 5900}"]
+        elif target == "putty":
+            args = [st.get("putty_path") or "putty", "-ssh", f"{user + '@' if user else ''}{host}", "-P", str(port or 22)]
+        elif target == "winscp":
+            args = [st.get("winscp_path") or "winscp", f"sftp://{user + '@' if user else ''}{host}:{port or 22}/"]
+        else:
+            raise ValueError("target rdp|vnc|putty|winscp|browser|explorer")
+        subprocess.Popen(args, creationflags=getattr(subprocess, "DETACHED_PROCESS", 0))
+        return " ".join(args)
+
+    def create_mop(self, mop: dict, formats=None, memory: bool | None = None) -> dict:
+        """One way to create a MOP for the window, the API and Brain: files in Documents + an article in the RAG folder.
+        Runs on a worker thread; the caller tells the windows (mop_created)."""
+        fm = [f for f in (formats or ["txt", "pdf", "html", "md"]) if f in mopmod.FORMATS]
+        res = {"files": mopmod.save(mop, self.store.root / "documents", fm), "folder": str(self.store.root / "documents"), "memory": None}
+        if self.store.settings.get("mop_to_memory", True) if memory is None else memory:
+            try:
+                res["memory"] = self.kb.add_mop(mop)
+            except Exception as e:                       # the documents are written; say what failed
+                res["memory_error"] = f"{type(e).__name__}: {e}"
+        return res
+
+    def create_cheatsheet(self, cheatsheet: dict, formats=None, memory: bool | None = None) -> dict:
+        """User cheat sheet: files in Documents + an article in the RAG folder kb/Cheatsheets (worker thread)."""
+        fm = [f for f in (formats or ["md", "html", "pdf"]) if f in cheatmod.FORMATS]
+        res = {"files": cheatmod.save(cheatsheet, self.store.root / "documents", fm), "folder": str(self.store.root / "documents"),
+               "memory": None}
+        if self.store.settings.get("cheatsheet_to_memory", True) if memory is None else memory:
+            try:
+                res["memory"] = self.kb.add_cheatsheet(cheatsheet)
+            except Exception as e:
+                res["memory_error"] = f"{type(e).__name__}: {e}"
+        return res
+
+    def mop_created(self, res: dict) -> None:
+        self.emit({"t": "documents"})
+        if res["memory"]:
+            self.emit({"t": "kb"})
+
+    def write_html_report(self, title: str, sections: list) -> str:
+        e = html.escape
+        parts = []
+        for sec in sections:
+            stt = sec.get("status", "")
+            badge = f"<span class='b {e(stt)}'>{e(stt.upper())}</span>" if stt else ""
+            body = f"<pre>{e(str(sec.get('text', '')))}</pre>" if sec.get("text") else ""
+            tb = sec.get("table")
+            if tb:
+                head = "".join(f"<th>{e(str(c))}</th>" for c in tb.get("columns", []))
+                rows = "".join("<tr>" + "".join(f"<td>{e(str(c))}</td>" for c in r) + "</tr>" for r in tb.get("rows", []))
+                body += f"<table><thead><tr>{head}</tr></thead><tbody>{rows}</tbody></table>"
+            parts.append(f"<section><h2>{e(sec.get('heading', ''))} {badge}</h2>{body}</section>")
+        now = dt.datetime.now()
+        doc = f"""<!DOCTYPE html><html><head><meta charset="utf-8"><title>{e(title)}</title><style>
+body{{font:13px Segoe UI,Arial;background:#0d1117;color:#e6edf3;margin:0}} header{{background:linear-gradient(90deg,#00a3b8,#7c3aed);padding:18px 24px}}
+h1{{margin:0;font-size:20px}} .meta{{opacity:.8;font-size:12px}} main{{padding:18px 24px}} section{{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:12px 16px;margin:12px 0}}
+h2{{font-size:15px;margin:0 0 8px}} table{{border-collapse:collapse;width:100%}} th,td{{border:1px solid #30363d;padding:5px 8px;text-align:left;font-family:Consolas,monospace;font-size:12px}}
+th{{background:#21262d}} pre{{white-space:pre-wrap;font:12px Consolas,monospace}} .b{{font-size:11px;padding:2px 8px;border-radius:10px}}
+.ok{{background:#1f6f3b}} .warn{{background:#9a6700}} .crit{{background:#a40e26}} input{{width:100%;padding:6px;margin-bottom:8px;background:#0d1117;color:#e6edf3;border:1px solid #30363d}}
+footer{{text-align:center;opacity:.6;font-size:11px;padding:16px}}</style></head><body>
+<header><h1>{e(title)}</h1><div class="meta">Generated {now:%Y-%m-%d %H:%M:%S} by {brand.PRODUCT} v{__version__}</div></header>
+<main><input placeholder="Filter rows..." oninput="for(const r of document.querySelectorAll('tbody tr'))r.style.display=r.textContent.toLowerCase().includes(this.value.toLowerCase())?'':'none'">
+{''.join(parts)}</main><footer>{brand.PRODUCT} &middot; {e(brand.TAGLINE)} &middot; by <a style="color:#00E5FF" href="{brand.LINKEDIN}">{brand.DEVELOPER}</a></footer></body></html>"""
+        safe = re.sub(r"[^A-Za-z0-9]+", "_", title).strip("_")[:60]
+        p = self.store.root / "documents" / f"{safe}_{now:%Y%m%d_%H%M%S}.html"
+        p.write_text(doc, encoding="utf-8")
+        self.emit({"t": "documents"})
+        return p.name
+
+    def documents(self) -> list[dict]:
+        d = self.store.root / "documents"
+        return [{"name": p.name, "size": p.stat().st_size, "modified": p.stat().st_mtime}
+                for p in sorted(d.iterdir(), key=lambda p: p.stat().st_mtime, reverse=True) if p.is_file()]
+
+    def state(self) -> dict:
+        return {
+            "version": __version__, "settings": self.store.public_settings(), "sessions": self.store.public_sessions(),
+            "ui_default": os.environ.get("DVSYNQ_UI", "minimal"),
+            "identities": self.store.public_identities(), "tabs": self.tabs.list(), "tunnels": self.tunnels.list(),
+            "snippets": self.store.snippets, "layouts": [k for k in self.store.layouts if k != "__last__"],
+            "has_last_layout": "__last__" in self.store.layouts and bool(self.store.layouts["__last__"]["tabs"]),
+            "macros": [{"name": k, "steps": len(v["steps"])} for k, v in self.store.macros.items()],
+            "scripts": self.scripts.list(), "kb": self.kb.list_docs(), "documents": self.documents(),
+            "serial_ports": list_serial_ports(), "providers": PROVIDERS, "data_dir": str(self.store.root),
+            "is_windows": IS_WINDOWS, "brand": brand.info(__version__), "history": self.history.stats(),
+            "config_error": self.store.config_error,
+        }
+
+
+# ====================================================================== HTTP layer
+async def discover_local_ai(host: str = "127.0.0.1", ports=None, timeout: float = 1.5) -> list[dict]:
+    """Probe one host for OpenAI-compatible model servers (GET /v1/models; Ollama also /api/tags). Only the given host
+    and ports are contacted - never a network range."""
+    import re as _re
+
+    from .config import LOCAL_AI_PORTS
+    if not _re.fullmatch(r"[A-Za-z0-9.\-]{1,253}|\[[0-9a-fA-F:]+\]", host):
+        raise ValueError("bad host")
+    plist = [int(p) for p in (ports or LOCAL_AI_PORTS) if 0 < int(p) < 65536][:40]
+    to = aiohttp.ClientTimeout(total=timeout)
+
+    async def probe(port: int):
+        base = f"http://{host}:{port}"
+        async with aiohttp.ClientSession(timeout=to, trust_env=False) as s:
+            for path, parse in (("/v1/models", "openai"), ("/api/tags", "ollama")):
+                try:
+                    async with s.get(base + path, allow_redirects=False) as r:
+                        if r.status in (401, 403):
+                            return {"port": port, "kind": LOCAL_AI_PORTS.get(port, "API"), "base_url": base + "/v1",
+                                    "models": [], "needs_key": True}
+                        if r.status != 200:
+                            continue
+                        d = await r.json(content_type=None)
+                except Exception:
+                    continue
+                if not isinstance(d, dict):
+                    continue
+                items = d.get("data") if parse == "openai" else d.get("models")
+                if not isinstance(items, list):
+                    continue
+                models = [str(m.get("id") or m.get("name") or m.get("model")) for m in items if isinstance(m, dict)][:200]
+                kind = LOCAL_AI_PORTS.get(port, "OpenAI-compatible server")
+                if parse == "ollama" or port == 11434:
+                    kind = "Ollama"
+                return {"port": port, "kind": kind, "base_url": base + "/v1", "models": [m for m in models if m and m != "None"],
+                        "needs_key": False}
+        return None
+
+    found = await asyncio.gather(*(probe(p) for p in plist))
+    return [f for f in found if f]
+
+
+def build_app(core: App) -> web.Application:
+    @web.middleware
+    async def auth(request, handler):
+        if request.path in {f"/oauth/{p}/callback" for p in authn.PROVIDERS} or request.path == "/auth/callback":   # OpenAI loopback
+            return await handler(request)
+        if request.path.startswith("/static/") or request.path in ("/favicon.ico", "/oauth/openrouter/callback") or request.path.startswith("/oauth/openrouter/callback/"):
+            return await handler(request)
+        tok = request.cookies.get("dt_token") or request.query.get("t") or request.headers.get("X-DT-Token")
+        if not tok or not secrets.compare_digest(tok, core.token):
+            return web.Response(status=403, text="DVSynq: invalid or missing session token. Start the app again.")
+        resp = await handler(request)
+        if request.query.get("t") and isinstance(resp, web.StreamResponse) and not resp.prepared:
+            resp.set_cookie("dt_token", core.token, httponly=True, samesite="Strict")
+        return resp
+
+    @web.middleware
+    async def errors(request, handler):
+        try:
+            return await handler(request)
+        except web.HTTPException:
+            raise
+        except Exception as e:
+            return web.json_response({"error": f"{type(e).__name__}: {e}"}, status=400)
+
+    app = web.Application(middlewares=[errors, auth], client_max_size=1024 ** 3)
+    r = app.router
+    J = web.json_response
+
+    async def body(req):
+        try:
+            return await req.json()
+        except Exception:
+            return {}
+
+    async def index(req):
+        return web.FileResponse(STATIC / "index.html", headers={"Cache-Control": "no-store"})
+
+    async def state(req):
+        return J(core.state())
+
+    async def settings(req):
+        b = await body(req)
+        res = core.store.update_settings(b)
+        core.tabs.reload_highlighter()
+        core.emit({"t": "settings", "settings": res})
+        return J(res)
+
+    async def sessions_post(req):
+        b = await body(req)
+        pw = b.pop("password", None)
+        s = core.store.upsert_session(b.get("session", b), pw)
+        core.broadcast_sessions()
+        return J(s)
+
+    async def sessions_delete(req):
+        core.store.delete_session(req.match_info["sid"])
+        core.broadcast_sessions()
+        return J({"ok": True})
+
+    async def folders(req):
+        b = await body(req)
+        a = b.get("action")
+        if a == "create":
+            core.store.ensure_folder(b["path"])
+        elif a == "rename":
+            core.store.rename_folder(b["path"], b["new_path"])
+        elif a == "delete":
+            core.store.delete_folder(b["path"], bool(b.get("delete_sessions")))
+        elif a == "move":
+            s = core.store.find_session(b["session"])
+            s["folder"] = b.get("new_path", "")
+            core.store.upsert_session(s)
+        core.broadcast_sessions()
+        return J({"ok": True})
+
+    async def identities_post(req):
+        b = await body(req)
+        pw = b.pop("password", None)
+        i = core.store.upsert_identity(b, pw)
+        core.emit({"t": "identities", "data": core.store.public_identities()})
+        return J(i)
+
+    async def identities_delete(req):
+        core.store.delete_identity(req.match_info["iid"])
+        core.emit({"t": "identities", "data": core.store.public_identities()})
+        return J({"ok": True})
+
+    async def do_import(req):
+        if req.content_type.startswith("multipart/"):
+            form = await req.post()
+            f = form["file"]
+            res = await core.import_sessions("file", data=f.file.read(), filename=f.filename)
+        else:
+            b = await body(req)
+            res = await core.import_sessions(b.get("source", "file"), b.get("path", ""))
+        return J(res)
+
+    async def clip(req):
+        """System clipboard for the terminal (copy-on-select, right-click paste) - no WebView permission prompts."""
+        from . import clipboard
+        try:
+            if req.method == "GET":
+                return J({"text": await io(clipboard.read)})
+            b = await body(req)
+            await io(lambda: clipboard.write(str(b.get("text", ""))))
+            return J({"ok": True})
+        except Exception as e:
+            return J({"error": str(e), "fallback": True})
+
+    async def config_export(req):
+        """Full configuration export (sessions, folders, identities, tunnels, snippets (incl. pinned hot buttons), macros, layouts, settings).
+        Saved straight to the Downloads folder - works the same in the native window and in a browser."""
+        from . import backup
+        b = await body(req) if req.method == "POST" else {}
+        secs = b.get("sections") or backup.SECTIONS
+        doc = await io(lambda: backup.build(core.store, secs, b.get("passphrase") or ""))
+        name = f"DVSynq-config-{time.strftime('%Y%m%d-%H%M%S')}.json"
+        if req.method == "GET":
+            return web.Response(text=json.dumps(doc, indent=1), content_type="application/json",
+                                headers={"Content-Disposition": f"attachment; filename={name}"})
+        path = Path(b["path"]).expanduser() if b.get("path") else backup.default_export_path(name)
+        if path.is_dir():
+            path = path / name
+        await io(lambda: path.write_text(json.dumps(doc, indent=1), encoding="utf-8"))
+        return J({"path": str(path), "counts": doc["counts"], "secrets": (doc.get("secrets") or {}).get("count", 0)})
+
+    async def config_import(req):
+        from . import backup
+        if req.content_type.startswith("multipart/"):
+            form = await req.post()
+            raw = form["file"].file.read()
+            opts = {k: form.get(k) for k in ("mode", "passphrase", "preview", "skip_secrets")}
+        else:
+            opts = await body(req)
+            raw = Path(opts["path"]).expanduser().read_bytes()
+        try:
+            doc = json.loads(raw.decode("utf-8-sig"))
+        except Exception:
+            return J({"error": "not a JSON file"}, status=400)
+        if not backup.is_config(doc):
+            return J({"error": "this is not a DVSynq configuration export - use Import sessions for PuTTY, SuperPuTTY, MobaXterm, SecureCRT or ssh_config files"}, status=400)
+        if str(opts.get("preview") or "") in ("1", "true", "True"):
+            return J({"preview": True, "app": doc.get("app"), "exported": doc.get("exported"), "counts": doc.get("counts", {}),
+                      "sections": doc.get("sections", []), "has_secrets": bool(doc.get("secrets"))})
+        try:
+            rep = await io(lambda: backup.apply(core.store, doc, opts.get("mode") or "merge", opts.get("passphrase") or "",
+                                               skip_secrets=str(opts.get("skip_secrets") or "") in ("1", "true", "True")))
+        except PermissionError as e:
+            return J({"error": str(e), "needs_passphrase": True})
+        except ValueError as e:
+            return J({"error": str(e)}, status=400)
+        core.broadcast_sessions()
+        core.emit({"t": "settings", "settings": core.store.public_settings()})
+        core.emit({"t": "identities", "data": core.store.public_identities()})
+        return J(rep)
+
+    async def do_export(req):
+        fmt = req.query.get("fmt", "json")
+        if req.query.get("save"):                       # native window: write to Downloads instead of a browser download
+            from . import backup
+            if fmt == "ssh_config":
+                name, text = "dvsynq_ssh_config", importers.export_ssh_config(core.store.sessions)
+            else:
+                name, text = f"dvsynq_sessions_{time.strftime('%Y%m%d')}.json", json.dumps(core.store.public_sessions(), indent=2)
+            path = backup.default_export_path(name)
+            await io(lambda: path.write_text(text, encoding="utf-8"))
+            return J({"path": str(path)})
+        if fmt == "ssh_config":
+            return web.Response(text=importers.export_ssh_config(core.store.sessions), headers={
+                "Content-Disposition": "attachment; filename=dvsynq_ssh_config"})
+        data = json.dumps(core.store.public_sessions(), indent=2)
+        return web.Response(text=data, content_type="application/json", headers={
+            "Content-Disposition": f"attachment; filename=dvsynq_sessions_{time.strftime('%Y%m%d')}.json"})
+
+    from .diagnosis import Reviews
+    reviews = Reviews()
+
+    async def diagnosis(req):
+        data = await body(req)
+        if not isinstance(data, dict):
+            return J({"error": "Expected a diagnosis request."}, status=400)
+        return J(await reviews.handle(core, data), headers={"Cache-Control": "no-store"})
+
+    async def tab_open(req):
+        b = await body(req)
+        sess = core.store.find_session(b["session_id"]) if b.get("session_id") else b.get("session")
+        if not sess:
+            return J({"error": "session not found"}, status=404)
+        if (sess.get("protocol") in ("rdp", "vnc")):
+            return J({"launched": core.launch_external(sess["protocol"], sess.get("id") if core.store.find_session(sess.get("id", "")) else sess)})
+        s = core.store._norm(sess)
+        tab = await core.tabs.open(s, b.get("password") or None, int(b.get("cols", 120)), int(b.get("rows", 32)))
+        if tab.status == "connected" and s["protocol"] == "ssh" and core.store.settings.get("sftp_auto_open"):
+            core.emit({"t": "ui", "action": "sftp_ready", "tab": tab.id})
+        return J(tab.info())
+
+    async def proxy_test(req):
+        """Settings -> Proxy -> Test: is the proxy reachable now, and which session provides it."""
+        from .transports import _is_loopback
+        sess = core.store._norm((await body(req)).get("session") or {})
+        px = sess.get("proxy") or {}
+        if not px.get("type"):
+            return J({"ok": True, "detail": "no proxy - connects directly"})
+        if px["type"] == "cmd":
+            return J({"ok": bool(px.get("command")), "detail": "local command: " + (px.get("command") or "(empty)")})
+        ph, pp = px.get("host") or "127.0.0.1", int(px.get("port") or 0)
+        loop = asyncio.get_running_loop()
+        up = await loop.run_in_executor(None, core.tabs._port_open, pp, "127.0.0.1" if _is_loopback(ph) else ph)
+        prov = await loop.run_in_executor(None, core.tabs._provider_of, pp, sess) if _is_loopback(ph) else None
+        d = f"{px['type'].upper()} {ph}:{pp} is " + ("reachable" if up else "not reachable")
+        if prov:
+            d += f"; provided by '{prov['name']}'" + ("" if up else " - it is connected first when you open this session")
+        elif _is_loopback(ph):
+            d += "; no saved or PuTTY session forwards this port - pick one under 'Connect this session first'"
+        return J({"ok": up or bool(prov), "detail": d, "provider": prov.get("id") if prov else ""})
+
+    async def ssh_algorithms(req):
+        import paramiko
+        T = paramiko.Transport
+        return J({"kex": list(T._preferred_kex), "ciphers": list(T._preferred_ciphers), "macs": list(T._preferred_macs),
+                  "hostkeys": list(T._preferred_keys), "paramiko": paramiko.__version__})
+
+    async def tab_action(req):
+        t = core.tabs.get(req.match_info["tid"])
+        if not t:
+            return J({"error": "tab not found"}, status=404)
+        b = await body(req)
+        a = b.get("action")
+        res: dict = {"ok": True}
+        if a == "close":
+            core.tabs.close(t)
+        elif a in ("reconnect", "password"):
+            asyncio.ensure_future(core.tabs.reconnect(t, b.get("password") or None))
+            if a == "password" and b.get("save") and core.store.find_session(t.session.get("id", "")):
+                s = core.store.find_session(t.session["id"])
+                s["save_password"] = True
+                core.store.upsert_session(s, b.get("password"))
+        elif a == "duplicate":
+            nt = await core.tabs.open(dict(t.session), b.get("password") or None, t.cols, t.rows)
+            res = nt.info()
+        elif a == "rename":
+            t.title = b.get("title") or t.title
+            core.emit({"t": "tab", "tab": t.info()})
+        elif a == "color":
+            c = b.get("color", "")
+            if c == "auto":
+                t.color = ""
+                c = core.tabs.pick_color(t.session) or ""
+            t.color = c
+            core.emit({"t": "tab", "tab": t.info()})
+        elif a == "log_start":
+            res = {"file": core.tabs.start_log(t)}
+        elif a == "log_stop":
+            core.tabs.stop_log(t)
+        elif a == "record_start":
+            core.tabs.start_recording(t)
+        elif a == "record_stop":
+            res = core.tabs.stop_recording(t, b.get("name") or f"macro-{time.strftime('%H%M%S')}")
+            core.emit({"t": "macros", "data": [{"name": k, "steps": len(v["steps"])} for k, v in core.store.macros.items()]})
+        elif a == "play_macro":
+            core.tabs.resolve_route([req.match_info["tid"]], {t.id: b.get("connection")})
+            res = {"steps": await core.tabs.play_macro(t, b["name"])}
+        elif a == "check_tunnels":
+            res = await core.tabs.check_tunnels(t)
+        elif a == "session":
+            # the saved session is the truth (password saved since the tab opened, etc.); the tab's live edits on top
+            stored = core.store.find_session(t.session.get("id", "")) or {}
+            res = {k: v for k, v in dict(t.session, **{k: stored[k] for k in ("save_password", "name", "folder") if k in stored}).items()
+                   if k not in ("password", "_identity_pw")}
+        elif a == "settings":
+            # PuTTY "Change Settings": apply to the open tab now and, for a saved session, save it too
+            upd = dict(b.get("session") or {})
+            pw = upd.pop("password", None)
+            for k in ("has_password", "id"):
+                upd.pop(k, None)
+            stored = core.store.find_session(t.session.get("id", "")) or {}
+            base = dict(t.session)
+            base["save_password"] = stored.get("save_password", base.get("save_password"))
+            base.update(upd)
+            new = core.store._norm(base)
+            res = await core.tabs.apply_settings(t, new)
+            if b.get("save") and core.store.find_session(new.get("id", "")):
+                saved = core.store.upsert_session(dict(new), pw if pw else None)   # None keeps a saved password
+                t.session = dict(saved)
+                core.broadcast_sessions()
+                res["saved"] = True
+            if upd.get("window_title"):
+                t.title = upd["window_title"]
+                core.tabs.emit({"t": "tab", "tab": t.info()})
+        elif a == "save_as_session":
+            s = core.store.upsert_session(dict(t.session, name=b.get("name") or t.title))
+            core.broadcast_sessions()
+            res = s
+        else:
+            return J({"error": f"unknown action {a}"}, status=400)
+        return J(res)
+
+    async def tab_scrollback(req):
+        t = core.tabs.get(req.match_info["tid"])
+        txt = "\r\n".join(t.tail_lines(0))
+        fn = re.sub(r"[^A-Za-z0-9._-]+", "_", t.title) + time.strftime("_%Y%m%d_%H%M%S.txt")
+        return web.Response(text=txt, headers={"Content-Disposition": f"attachment; filename={fn}"})
+
+    # ---- SFTP
+    async def io(fn, *a):
+        return await asyncio.get_running_loop().run_in_executor(None, fn, *a)
+
+    def transfer_mode(req):
+        """DVSynq Transfer: (tab, sftp-or-None). via=scp forces SCP; via=auto falls back to SCP when the
+        server has no SFTP subsystem."""
+        t = core.tabs.get(req.match_info["tid"])
+        if not t or not t.transport or t.status != "connected" or getattr(t.transport, "protocol", "") != "ssh":
+            raise ValueError("Transfer needs a connected SSH tab")
+        via = req.query.get("via", "auto")
+        if via == "scp" or (via == "auto" and getattr(t, "no_sftp", False)):
+            return t, None
+        try:
+            return t, t.transport.sftp()
+        except Exception as e:
+            if via == "sftp":
+                raise ValueError(f"SFTP subsystem not available: {e}")
+            t.no_sftp = True                     # remember for this connection: go straight to SCP next time
+            return t, None
+
+    async def sftp_list(req):
+        t, sf = await io(transfer_mode, req)
+        import stat as st
+        if sf is None:
+            return J(await io(scpmod.listdir, t.transport, req.query.get("path") or "."))
+
+        def go():
+            p = sf.normalize(req.query.get("path") or ".")
+            ents = []
+            for a in sf.listdir_attr(p):
+                ents.append({"name": a.filename, "dir": st.S_ISDIR(a.st_mode or 0), "link": st.S_ISLNK(a.st_mode or 0),
+                             "size": a.st_size, "mtime": a.st_mtime, "mode": st.filemode(a.st_mode or 0)})
+            ents.sort(key=lambda x: (not x["dir"], x["name"].lower()))
+            return {"path": p, "entries": ents, "via": "sftp"}
+        return J(await io(go))
+
+    async def sftp_download(req):
+        t, sf = await io(transfer_mode, req)
+        path = req.query["path"]
+        if sf is None:
+            tmpd = core.store.root / "downloads" / ".scp"
+            tmpd.mkdir(parents=True, exist_ok=True)
+            tmp = tmpd / f"{int(time.time() * 1000)}.part"
+            t0 = time.time()
+            with open(tmp, "wb") as fh:
+                name, size = await io(scpmod.get, t.transport, path, fh.write)
+            core.remember(f"scp download {path}", "transfer", t, 0, round(time.time() - t0, 2))
+            resp = web.FileResponse(tmp, headers={"Content-Disposition": f'attachment; filename="{name}"',
+                                                  "Content-Type": "application/octet-stream", "X-DVSynq-Via": "scp"})
+            asyncio.get_running_loop().call_later(120, lambda: tmp.unlink(missing_ok=True))
+            return resp
+        size = (await io(sf.stat, path)).st_size
+        resp = web.StreamResponse(headers={"Content-Disposition": f'attachment; filename="{os.path.basename(path)}"',
+                                           "Content-Length": str(size), "Content-Type": "application/octet-stream",
+                                           "X-DVSynq-Via": "sftp"})
+        await resp.prepare(req)
+        f = await io(sf.open, path, "rb")
+        try:
+            f.prefetch(size)
+        except Exception:
+            pass
+        try:
+            while True:
+                chunk = await io(f.read, 262144)
+                if not chunk:
+                    break
+                await resp.write(chunk)
+        finally:
+            f.close()
+        await resp.write_eof()
+        return resp
+
+    async def sftp_upload(req):
+        t, sf = await io(transfer_mode, req)
+        reader = await req.multipart()
+        dest_dir, n, files = ".", 0, 0
+        while True:
+            part = await reader.next()
+            if part is None:
+                break
+            if part.name == "path":
+                dest_dir = (await part.text()) or "."
+                continue
+            if part.name == "file":
+                rp = dest_dir.rstrip("/") + "/" + part.filename
+                files += 1
+                if sf is None:                      # SCP: spool to disk (scp announces the size first)
+                    tmpd = core.store.root / "downloads" / ".scp"
+                    tmpd.mkdir(parents=True, exist_ok=True)
+                    tmp = tmpd / f"up_{int(time.time() * 1000)}.part"
+                    with open(tmp, "wb") as fh:
+                        while True:
+                            chunk = await part.read_chunk(262144)
+                            if not chunk:
+                                break
+                            fh.write(chunk)
+                    size = tmp.stat().st_size
+
+                    def send(tmp=tmp, size=size, rp=rp):
+                        with open(tmp, "rb") as fh:
+                            return scpmod.put(t.transport, iter(lambda: fh.read(262144), b""), size, rp)
+                    try:
+                        n += await io(send)
+                    finally:
+                        tmp.unlink(missing_ok=True)
+                    core.remember(f"scp upload {part.filename} -> {rp}", "transfer", t, 0)
+                    continue
+                f = await io(sf.open, rp, "wb")
+                f.set_pipelined(True)
+                try:
+                    while True:
+                        chunk = await part.read_chunk(262144)
+                        if not chunk:
+                            break
+                        await io(f.write, chunk)
+                        n += len(chunk)
+                finally:
+                    f.close()
+        return J({"ok": True, "bytes": n, "files": files, "via": "sftp" if sf is not None else "scp"})
+
+    async def scp_op(t, a, p, np_, overwrite):
+        """SCP mode (no SFTP subsystem): the same file operations as literal shell commands on the exec channel."""
+        q = scpmod._q
+        if a == "rename" and not overwrite:
+            r = await core.tabs.exec(t, f"test -e {q(np_)}", 20)
+            if r.get("exit_code") == 0:
+                return J({"error": f"'{np_}' already exists", "exists": True}, status=409)
+        if a == "chmod":
+            try:
+                mode = int(str(np_ or ""), 8)
+            except ValueError:
+                return J({"error": f"chmod: '{np_}' is not an octal mode"}, status=400)
+            cmd = f"chmod {mode:o} -- {q(p)}"
+        elif a in ("mkdir", "delete", "rmdir", "rename"):
+            cmd = {"mkdir": f"mkdir -- {q(p)}", "delete": f"rm -f -- {q(p)}", "rmdir": f"rmdir -- {q(p)}",
+                   "rename": f"mv -f -- {q(p)} {q(np_)}"}[a]
+        else:
+            return J({"error": f"unknown action {a}"}, status=400)
+        r = await core.tabs.exec(t, cmd, 30)
+        core.remember(cmd, "transfer", t, r.get("exit_code"), r.get("seconds"))
+        if r.get("exit_code") != 0:
+            return J({"error": f"{a} {p}: {(r.get('stderr') or r.get('stdout') or 'failed').strip()}"}, status=400)
+        return J({"ok": True, "via": "scp"})
+
+    async def sftp_op(req):
+        t, sf = await io(transfer_mode, req)
+        b = await body(req)
+        a, p, np_ = b.get("action"), b.get("path"), b.get("new_path", "")
+        if sf is None:
+            return await scp_op(t, a, p, np_, b.get("overwrite"))
+
+        def exists(x):
+            try:
+                sf.stat(x)
+                return True
+            except IOError:
+                return False
+
+        def rename():
+            if exists(np_):
+                if not b.get("overwrite"):
+                    raise FileExistsError(f"'{np_}' already exists")
+                sf.posix_rename(p, np_)  # atomic overwrite (OpenSSH extension)
+            else:
+                sf.rename(p, np_)
+        fns = {"mkdir": lambda: sf.mkdir(p), "delete": lambda: sf.remove(p), "rmdir": lambda: sf.rmdir(p),
+               "rename": rename, "chmod": lambda: sf.chmod(p, int(np_, 8))}
+        try:
+            await io(fns[a])
+        except FileExistsError as e:
+            return J({"error": str(e), "exists": True}, status=409)
+        except IOError as e:
+            msg = str(e)
+            if msg in ("Failure", "[Errno None] Failure") or not msg.strip():
+                msg = {"rmdir": "folder is not empty (or not removable)", "mkdir": "already exists or parent missing",
+                       "delete": "cannot delete (permission or it is a folder)"}.get(a, "server refused the operation")
+            return J({"error": f"{a} {p}: {msg}"}, status=400)
+        return J({"ok": True})
+
+    async def sftp_read(req):
+        t, sf = await io(transfer_mode, req)
+        if sf is None:
+            import io as _io
+            buf = _io.BytesIO()
+            await io(scpmod.get, t.transport, req.query["path"], buf.write)
+            d = buf.getvalue()[:5_000_000]
+            return J({"path": req.query["path"], "content": d.decode("utf-8", "replace"), "truncated": len(d) >= 5_000_000, "via": "scp"})
+
+        def go():
+            with sf.open(req.query["path"], "rb") as f:
+                d = f.read(5_000_000)
+            return {"path": req.query["path"], "content": d.decode("utf-8", "replace"), "truncated": len(d) >= 5_000_000}
+        return J(await io(go))
+
+    async def sftp_write(req):
+        t, sf = await io(transfer_mode, req)
+        b = await body(req)
+        if sf is None:
+            data = b["content"].encode("utf-8")
+            await io(lambda: scpmod.put(t.transport, [data], len(data), b["path"]))
+            return J({"ok": True, "via": "scp"})
+
+        def go():
+            with sf.open(b["path"], "wb") as f:
+                f.write(b["content"].encode("utf-8"))
+            return {"ok": True}
+        return J(await io(go))
+
+    # ---- tunnels
+    async def tunnels_get(req):
+        return J(core.tunnels.list())
+
+    async def tunnels_post(req):
+        b = await body(req)
+        spec = core.tunnels.upsert(b)
+        core.emit({"t": "tunnels"})
+        return J(spec)
+
+    async def tunnels_delete(req):
+        core.tunnels.delete(req.match_info["id"])
+        core.emit({"t": "tunnels"})
+        return J({"ok": True})
+
+    async def tunnel_action(req):
+        tid, a = req.match_info["id"], req.match_info["action"]
+        spec = next((t for t in core.store.tunnels if t["id"] == tid), None)
+        if not spec:
+            return J({"error": "not found"}, status=404)
+        if a == "start":
+            try:
+                res = await io(core.tunnels.start, tid)
+            except Exception as e:
+                res = {"error": str(e), "hint": "Run Diagnose for root cause and fixes."}
+        elif a == "stop":
+            core.tunnels.stop(tid)
+            res = {"ok": True}
+        elif a == "diagnose":
+            res = await io(lambda: diagnose(spec, core.store, running_tunnel=core.tunnels.active.get(tid)))
+            core.last_tunnel_diag[tid] = (spec, res)
+        elif a == "fix":
+            b = await body(req)
+            if tid not in core.last_tunnel_diag:
+                return J({"error": "diagnose first"})
+            sp, dg = core.last_tunnel_diag[tid]
+            fix = next(f for f in dg["fixes"] if f["id"] == b["fix_id"])
+            res = await io(lambda: apply_fix(fix, sp, core.store, core.tunnels))
+        else:
+            return J({"error": "bad action"}, status=400)
+        core.emit({"t": "tunnels"})
+        return J(res)
+
+    # ---- misc collections
+    async def snippets_post(req):
+        b = await body(req)
+        core.store.snippets = b.get("snippets", [])
+        core.store.save_snippets()
+        core.emit({"t": "snippets"})
+        return J({"ok": True})
+
+    async def macros_delete(req):
+        core.store.macros.pop(req.match_info["name"], None)
+        core.store.save_macros()
+        return J({"ok": True})
+
+    async def scripts_get(req):
+        if req.query.get("name"):
+            return J({"name": req.query["name"], "code": core.scripts.read(req.query["name"])})
+        return J(core.scripts.list())
+
+    async def scripts_post(req):
+        b = await body(req)
+        if b.get("action") == "delete":
+            core.scripts.delete(b["name"])
+            return J({"ok": True})
+        if b.get("action") == "run":
+            rid = core.scripts.start(b.get("name") or None, b.get("code") or None)
+            return J({"run": rid})
+        if b.get("action") == "cancel":
+            core.scripts.cancel(b["run"])
+            return J({"ok": True})
+        return J({"saved": core.scripts.write(b["name"], b["code"])})
+
+    async def layouts_post(req):
+        b = await body(req)
+        a = b.get("action")
+        if a == "save":
+            return J(core.save_layout(b["name"]))
+        if a == "load":
+            return J(await core.load_layout(b["name"]))
+        if a == "delete":
+            core.store.layouts.pop(b["name"], None)
+            core.store.save_layouts()
+            return J({"ok": True})
+        return J({"error": "bad action"})
+
+    async def kb_search(req):
+        return J(await io(core.kb.search, req.query.get("q", ""), int(req.query.get("k", 10)), req.query.get("source", "")))
+
+    async def kb_doc(req):
+        doc = req.query["doc"]
+        try:
+            p = core.kb._path(doc)
+        except (ValueError, FileNotFoundError) as e:
+            return J({"error": str(e)}, status=404)
+        if req.query.get("raw"):
+            return web.FileResponse(p, headers={"Content-Disposition": f'inline; filename="{p.name}"'})
+        return J({"doc": doc, "content": await io(core.kb.read, doc), "ext": p.suffix.lower(), "name": p.name})
+
+    async def kb_stats(req):
+        return J(await io(core.kb.stats))
+
+    async def keys_post(req):
+        """Import a private key (PuTTY .ppk, OpenSSH, or the .pem of a cloud key pair such as AWS EC2) into the data folder
+        keys/ and return its path for the session or vault identity. Validated first; the key itself never comes back."""
+        from . import ppk
+        form = await req.post()
+        f = form.get("file")
+        if f is None or not getattr(f, "filename", ""):
+            return J({"error": "choose a key file"}, status=400)
+        data = f.file.read(1024 * 64 + 1)
+        if len(data) > 1024 * 64:
+            return J({"error": "this is not a private key file (too large)"}, status=400)
+        try:
+            meta = ppk.info(data)
+        except Exception as e:
+            return J({"error": str(e)}, status=400)
+        d = core.store.root / "keys"
+        d.mkdir(exist_ok=True)
+        from urllib.parse import unquote
+        name = re.sub(r"[^A-Za-z0-9._ -]+", "_", Path(unquote(f.filename)).name).strip(" .") or "key"
+        p = d / name
+        if p.exists() and p.read_bytes() != data:
+            stem, ext, n = p.stem, p.suffix, 2
+            while (d / f"{stem}-{n}{ext}").exists():
+                n += 1
+            p = d / f"{stem}-{n}{ext}"
+        p.write_bytes(data)
+        try:
+            os.chmod(p, 0o600)
+        except OSError:
+            pass
+        return J({"path": str(p), **meta})
+
+    async def kb_post(req):
+        if req.content_type.startswith("multipart/"):
+            form = await req.post()
+            folder = form.get("folder") or ""
+            res = []
+            for f in form.getall("file"):
+                try:
+                    res.append(await io(core.kb.add_file, f.filename, f.file.read(), folder))
+                except ValueError as e:
+                    res.append({"doc": f.filename, "chunks": 0, "error": str(e)})
+            core.emit({"t": "kb"})
+            return J({"files": res, "doc": res[0]["doc"] if res else ""})
+        b = await body(req)
+        if b.get("action") == "delete":
+            core.kb.delete(b["doc"])
+            core.emit({"t": "kb"})
+            return J({"ok": True})
+        if b.get("action") == "reindex":
+            return J({"chunks": await io(core.kb.reindex)})
+        doc = core.kb.add(b["title"], b["content"])
+        core.emit({"t": "kb"})
+        return J({"doc": doc})
+
+    async def documents_get(req):
+        name = req.match_info.get("name")
+        if not name:
+            return J(core.documents())
+        p = core.store.root / "documents" / Path(name).name
+        disp = "inline" if p.suffix in (".html", ".pdf", ".txt", ".md") and req.query.get("inline") else "attachment"
+        return web.FileResponse(p, headers={"Content-Disposition": f'{disp}; filename="{p.name}"'})
+
+    async def documents_delete(req):
+        (core.store.root / "documents" / Path(req.match_info["name"]).name).unlink(missing_ok=True)
+        return J({"ok": True})
+
+    async def mop_post(req):
+        """Write a MOP to Documents and, unless turned off, file it in the local RAG folder (kb/MOP)."""
+        b = await body(req)
+        res = await io(core.create_mop, b["mop"], b.get("formats"), b.get("memory"))
+        core.mop_created(res)
+        return J(res)
+
+    async def cheatsheet_post(req):
+        """Write a user cheat sheet to Documents and, unless turned off, file it in the RAG folder (kb/Cheatsheets)."""
+        b = await body(req)
+        res = await io(core.create_cheatsheet, b["cheatsheet"], b.get("formats"), b.get("memory"))
+        core.mop_created(res)
+        return J(res)
+
+    async def net(req):
+        b = await body(req)
+        tool = b.get("tool")
+        fns = {"tcp_check": lambda: nettools.tcp_check(b["host"], int(b["port"])),
+               "port_scan": lambda: nettools.port_scan(b["host"], b.get("ports") or "22,80,443,3389,6443,8080,8443"),
+               "ping": lambda: nettools.ping(b["host"], int(b.get("count", 4))),
+               "dns": lambda: nettools.dns_lookup(b["host"]),
+               "who_uses_port": lambda: nettools.who_uses_port(int(b["port"])),
+               "find_free_port": lambda: {"free_port": nettools.find_free_port(int(b.get("port") or 10000))}}
+        return J({"result": await io(fns[tool])})
+
+    async def jwt(req):
+        b = await body(req)
+        return J(decode_jwt(b.get("token", "")))
+
+    async def ai_key(req):
+        b = await body(req)
+        core.store.secrets.set("ai_key:" + (b.get("provider") or core.store.settings["ai"]["provider"]), b.get("api_key") or None)
+        return J(core.store.public_settings()["ai"])
+
+    async def ai_custom(req):
+        """Add / edit / delete a custom AI API. Keys go to the vault; the window gets names and masked headers only."""
+        b = await body(req)
+        act = b.get("action", "save")
+        if act == "delete":
+            core.store.delete_custom_api(str(b.get("id", "")))
+            res = {"ok": True}
+        else:
+            try:
+                api = core.store.save_custom_api(b.get("api") or {}, b.get("api_key"), b.get("sso_client_secret"))
+            except ValueError as e:
+                return J({"error": str(e)}, status=400)
+            res = {"ok": True, "id": "custom:" + api["id"]}
+            if b.get("use"):
+                core.store.update_settings({"ai": {"provider": "custom:" + api["id"], "model": api.get("model") or "auto"}})
+        pub = core.store.public_settings()
+        core.emit({"t": "settings", "settings": pub})
+        return J({**res, "ai": pub["ai"]})
+
+    async def ai_sso(req):
+        """Browser sign-in (OAuth/OIDC) for a custom API: start | status | signout. Tokens never reach the window."""
+        from .ai import sso
+        from .config import custom_api
+        b = await body(req)
+        cid = str(b.get("id", "")).removeprefix("custom:")
+        c = custom_api(core.store.settings["ai"], "custom:" + cid)
+        if c is None:
+            return J({"error": "Save the custom API first."}, status=400)
+        act = b.get("action", "status")
+        if act == "signout":
+            sso.forget(core.store, cid)
+        elif act == "start":
+            if c.get("key_source") != "sso":
+                return J({"error": "This API does not use browser sign-in."}, status=400)
+            proxy = None if c["local"] else core.store.settings["ai"].get("proxy") or None
+
+            async def run():
+                try:
+                    await sso.sign_in(core.store, c, proxy=proxy)
+                    core.emit({"t": "toast", "level": "ok", "msg": f"{c['name']}: signed in"})
+                except Exception as e:                         # shown in the window via status
+                    core.emit({"t": "toast", "level": "error", "msg": f"{c['name']}: {e}"})
+            sso._signins[cid] = {"state": "running", "message": "Opening the browser…"}
+            core.loop.create_task(run())
+            for _ in range(50):                                # until the URL is known or it failed early
+                if sso._signins.get(cid, {}).get("url") or sso._signins.get(cid, {}).get("state") != "running":
+                    break
+                await asyncio.sleep(0.1)
+        st = sso.status(core.store, c)
+        live = sso._signins.get(cid, {})
+        return J({**st, "url": live.get("url", "") if live.get("state") == "running" else ""})
+
+    async def ai_discover(req):
+        """Find model servers on this PC (or one host the user names): Ollama, LM Studio, llama.cpp, vLLM, Jan, ..."""
+        b = await body(req)
+        return J({"found": await discover_local_ai(str(b.get("host") or "127.0.0.1"), b.get("ports"))})
+
+    async def ai_models(req):
+        try:
+            return J({"models": await core.agent.client(await body(req)).list_models()})
+        except Exception as e:
+            return J({"error": str(e), "models": []})
+
+    async def ai_test(req):
+        t0 = time.time()
+        try:
+            from .ai.llm import LLMError, model_gone
+            client = core.agent.client(await body(req))
+            if client.model == "auto":
+                client.model = await core.agent.choose_model(client, "auto")
+            messages = [{"role": "user", "content": "Reply with exactly: DVSynq OK"}]
+            try:
+                r = await client.chat(messages)
+            except LLMError as e:
+                if not model_gone(str(e)) or client.provider in ("azure", "custom", "custom-anthropic"):
+                    raise
+                client.model = await core.agent.choose_model(client, "retired model")
+                r = await client.chat(messages)
+            return J({"ok": True, "model": client.model, "reply": r.get("content", "")[:200], "reasoning": bool(r.get("reasoning")),
+                      "seconds": round(time.time() - t0, 2)})
+        except Exception as e:
+            return J({"ok": False, "error": str(e)})
+
+    async def launch(req):
+        b = await body(req)
+        return J({"launched": await io(core.launch_external, b["target"], b.get("session"))})
+
+    async def logs_get(req):
+        d = core.store.root / "logs"
+        name = req.match_info.get("name")
+        if not name:
+            files = sorted(d.glob("*.log"), key=lambda p: p.stat().st_mtime, reverse=True)
+            return J([{"name": p.name, "size": p.stat().st_size, "modified": p.stat().st_mtime} for p in files])
+        p = d / Path(name).name
+        return web.FileResponse(p, headers={"Content-Type": "text/plain; charset=utf-8",
+                                            "Content-Disposition": f'{"inline" if req.query.get("inline") else "attachment"}; filename="{p.name}"'})
+
+    # ---- attachments
+    async def att_post(req):
+        metas = []
+        if req.content_type.startswith("multipart/"):
+            reader = await req.multipart()
+            while True:
+                part = await reader.next()
+                if part is None:
+                    break
+                if part.name in ("file", "files"):
+                    data = await part.read(decode=False)
+                    metas.append(await io(lambda d=data, n=part.filename: core.attachments.add(n or "pasted.png", bytes(d))))
+        else:
+            b = await body(req)
+            if b.get("text") is not None:
+                metas.append(await io(lambda: core.attachments.add(b.get("name") or "note.txt", b["text"].encode("utf-8"), b.get("source", "paste"))))
+            elif b.get("tab"):
+                t = core.tabs.get(b["tab"])
+                txt = "\n".join(t.tail_lines(int(b.get("lines", 0) or 0)))
+                name = re.sub(r"[^A-Za-z0-9._-]+", "_", t.title) + time.strftime("_terminal_%H%M%S.txt")
+                metas.append(await io(lambda: core.attachments.add(name, txt.encode("utf-8"), "terminal")))
+        return J([dict(m, summary=core.attachments.summary_line(m)) for m in metas])
+
+    async def att_get(req):
+        aid = req.match_info.get("id")
+        if not aid:
+            return J(core.attachments.list())
+        m = core.attachments.get(aid)
+        if req.query.get("text"):
+            return J(core.attachments.read(aid, int(req.query.get("start", 1)), int(req.query.get("lines", 400)), req.query.get("grep", "")))
+        disp = "inline" if req.query.get("inline") else "attachment"
+        return web.FileResponse(core.attachments.path(aid), headers={"Content-Type": m["mime"], "Content-Disposition": f'{disp}; filename="{m["name"]}"'})
+
+    async def att_delete(req):
+        core.attachments.delete(req.match_info["id"])
+        return J({"ok": True})
+
+    # ---- conversations
+    async def conv_get(req):
+        if req.query.get("export"):
+            fmt = req.query["export"]
+            data = core.agent.export(fmt)
+            ext = {"md": "md", "txt": "txt", "json": "json"}.get(fmt, "md")
+            return web.Response(text=data, content_type="application/json" if ext == "json" else "text/plain", headers={
+                "Content-Disposition": f"attachment; filename=dvsynq_chat_{time.strftime('%Y%m%d_%H%M%S')}.{ext}"})
+        return J({"current": core.agent.conv_id, "items": core.agent.list_conversations()})
+
+    async def agent_new():
+        await core.agent.halt()
+        core.agent.reset()
+
+    async def agent_state(req):
+        """The conversation as it stands, for a window that has just opened or lost its connection."""
+        return J(core.agent.snapshot())
+
+    async def agent_doc(req):
+        """An approval card, all commands, or the whole chat: as text to copy, or saved in the Downloads folder of this PC."""
+        from .transfer import places
+        b = await body(req)
+        what, fmt = b.get("what", "chat"), b.get("format", "md")
+        if what not in ("chat", "commands", "approval") or fmt not in ("md", "txt", "json"):
+            return J({"error": "what: chat | commands | approval, format: md | txt | json"}, status=400)
+        try:
+            text = core.agent.approval_doc(str(b.get("id", "")), str(b.get("command") or "")) if what == "approval" else core.agent.export(fmt, what)
+        except ValueError as e:
+            return J({"error": str(e)}, status=400)
+        if not b.get("save"):
+            return J({"text": text})
+        stem = f"dvsynq_{ {'chat': 'chat', 'commands': 'commands', 'approval': 'command'}[what] }_{time.strftime('%Y%m%d_%H%M%S')}".replace(" ", "")
+
+        def write():
+            folder = Path(places().get("Downloads") or Path.home())
+            for n in range(1, 1000):
+                p = folder / f"{stem}{'' if n == 1 else f'_{n}'}.{fmt}"
+                try:
+                    with open(p, "x", encoding="utf-8-sig" if fmt == "txt" else "utf-8", newline="\r\n" if IS_WINDOWS else "\n") as fh:
+                        fh.write(text)
+                    return p
+                except FileExistsError:
+                    continue
+            raise OSError("no free file name")
+        try:
+            p = await io(write)
+        except OSError as e:
+            return J({"error": f"Could not write to the Downloads folder: {e}"}, status=500)
+        return J({"path": str(p)})
+
+    async def conv_post(req):
+        b = await body(req)
+        a = b.get("action")
+        if a in ("rename", "star"):
+            core.agent.update_conversation(b["id"], b.get("name") if a == "rename" else None, b.get("starred") if a == "star" else None)
+            return J({"ok": True})
+        if a == "load":
+            await core.agent.halt()
+            return J(core.agent.load_conversation(b["id"]))
+        if a == "delete":
+            core.agent.delete_conversation(b["id"])
+            return J({"ok": True})
+        if a == "new":
+            await agent_new()
+            return J({"id": core.agent.conv_id})
+        return J({"error": "action load|delete|new"})
+
+    def account_event(provider, msg, ok=True):
+        core.emit({"t": "settings", "settings": core.store.public_settings()})
+        core.emit({"t": "browser_auth", "provider": provider, "ok": ok})
+        core.emit({"t": "toast", "level": "ok" if ok else "error", "msg": msg})
+
+    async def provider_browser(req):
+        b = await body(req)
+        provider = b.get("provider")
+        action = b.get("action")
+        if action in ("portal", "setup"):
+            url = (authn.PORTALS if action == "portal" else authn.SETUP).get(provider)
+            if not url:
+                raise web.HTTPBadRequest()
+        elif provider not in authn.PROVIDERS:
+            raise web.HTTPBadRequest()
+        elif action == "start":
+            url = authn.begin(core.store, core.pending_login, provider, req.transport.get_extra_info("sockname")[1], b)
+            for state, flow in core.pending_login.items():
+                if flow["provider"] == provider:
+                    asyncio.get_running_loop().call_later(600, core.pending_login.pop, state, None)
+        elif action in ("disconnect", "switch"):
+            for state, flow in list(core.pending_login.items()):
+                if flow["provider"] == provider:
+                    core.pending_login.pop(state)
+            if action == "disconnect":
+                msg = await authn.disconnect(core.store, provider)
+            else:
+                async with authn.locked(core.store, provider):
+                    db = authn.read(core.store, provider)
+                    if provider != "openai" or not db.get("accounts", {}).get(b.get("account"), {}).get("access_token"):
+                        raise web.HTTPBadRequest()
+                    db["active"] = b["account"]
+                    authn.write(core.store, provider, db)
+                msg = "ChatGPT account selected. Start a new conversation."
+            account_event(provider, msg)
+            return J({"ok": True})
+        else:
+            raise web.HTTPBadRequest()
+        if not os.environ.get("DVSYNQ_NO_BROWSER"):
+            await io(webbrowser.open, url)
+        return J({"url": url})
+
+    async def browser_callback(req):
+        provider = req.match_info.get("provider", "openai")      # /auth/callback is OpenAI's required loopback path
+        ok = False
+        try:
+            await authn.complete(core.store, core.pending_login, provider, req.query)
+            ok = True
+            msg = "Signed in. Return to DVSynq, verify the model, then save."
+        except authn.LLMError as e:
+            msg = str(e)
+        except Exception:
+            msg = "Sign-in could not be verified. Check the registration and try again."
+        account_event(provider, msg, ok)
+        return web.Response(text=msg, status=200 if ok else 400,
+                            headers={"Cache-Control": "no-store", "Referrer-Policy": "no-referrer"})
+
+    # ---- OpenRouter sign-in (OAuth PKCE, loopback callback)
+    async def or_start(req):
+        import base64
+        import hashlib
+        verifier = secrets.token_urlsafe(48)
+        challenge = base64.urlsafe_b64encode(hashlib.sha256(verifier.encode()).digest()).decode().rstrip("=")
+        state = secrets.token_urlsafe(16)
+        core.oauth[state] = {"verifier": verifier, "t": time.time()}
+        # state goes in the PATH: OpenRouter replaces the callback's query string with ?code=...
+        cb = f"http://127.0.0.1:{req.url.port}/oauth/openrouter/callback/{state}"
+        import urllib.parse
+        url = "https://openrouter.ai/auth?" + urllib.parse.urlencode({"callback_url": cb, "code_challenge": challenge,
+                                                                     "code_challenge_method": "S256"})
+        if (await body(req)).get("open", True):
+            webbrowser.open(url)
+        return J({"url": url})
+
+    async def or_callback(req):
+        state = req.match_info.get("state") or req.query.get("s", "")
+        st = core.oauth.pop(state, None) if state else None
+        if st is None and not state:
+            # older sign-ins (and providers that drop the query): use the one recent pending sign-in;
+            # the PKCE verifier still binds the code to this app
+            now = time.time()
+            live = [k for k, v in core.oauth.items() if now - v["t"] <= 900]
+            if len(live) == 1:
+                st = core.oauth.pop(live[0])
+        code = req.query.get("code")
+        if not st or not code or time.time() - st["t"] > 900:
+            return web.Response(status=400, text="DVSynq: sign-in link expired or invalid. Start again from Settings -> AI.")
+        import aiohttp as _ah
+        from .ai.llm import LLMError
+        try:
+            async with _ah.ClientSession(trust_env=True, timeout=_ah.ClientTimeout(total=20)) as session:
+                async with session.post("https://openrouter.ai/api/v1/auth/keys",
+                                        json={"code": code, "code_verifier": st["verifier"],
+                                              "code_challenge_method": "S256"},
+                                        **authn.auth_network(core.store)) as response:
+                    data = await response.json(content_type=None) if response.status == 200 else None
+            key = data.get("key") if isinstance(data, dict) else None
+            if not isinstance(key, str) or not key.strip():
+                raise ValueError("No key returned")
+        except (_ah.ClientError, asyncio.TimeoutError, ValueError, LLMError):
+            return web.Response(status=400, text="DVSynq: Authorization failed. Check your proxy and CA settings and retry.")
+        core.store.secrets.set("ai_key:openrouter", key)
+        res = core.store.update_settings({"ai": {"provider": "openrouter", "base_url": ""}})
+        core.emit({"t": "settings", "settings": res})
+        core.emit({"t": "browser_auth", "provider": "openrouter", "ok": True})
+        core.emit({"t": "toast", "level": "ok", "msg": "Signed in with OpenRouter - key saved (DPAPI)."})
+        return web.Response(content_type="text/html", text="<html><body style='font-family:Segoe UI;padding:40px'>"
+                            "<h2>Signed in to OpenRouter</h2><p>You can close this tab and return to DVSynq.</p></body></html>")
+
+    # ---- dockable window layout (replaced wholesale, never merged)
+    async def ui_layout(req):
+        f = core.store.root / "ui_layout.json"
+        if req.method == "GET":
+            try:
+                return J(json.loads(f.read_text("utf-8")))
+            except Exception:
+                return J({})
+        b = await body(req)
+        if b.get("reset"):
+            f.unlink(missing_ok=True)
+            return J({"ok": True})
+        tmp = f.with_suffix(".tmp")
+        tmp.write_text(json.dumps(b), encoding="utf-8")
+        tmp.replace(f)
+        return J({"ok": True})
+
+    async def ws_handler(req):
+        ws = web.WebSocketResponse(heartbeat=25, max_msg_size=64 * 1024 * 1024)
+        await ws.prepare(req)
+        core.clients.add(ws)
+        # replay terminal buffers
+        for tid in core.tabs.order:
+            t = core.tabs.tabs[tid]
+            await ws.send_str(json.dumps({"t": "replay", "tab": t.info(), "d": "".join(t.replay)}))
+        try:
+            async for msg in ws:
+                if msg.type != WSMsgType.TEXT:
+                    continue
+                try:
+                    m = json.loads(msg.data)
+                except json.JSONDecodeError:
+                    continue
+                try:
+                    await handle_ws(m)
+                except ValueError as exc:
+                    if m.get("t") != "in":
+                        raise
+                    await ws.send_json({"t": "input_rejected", "msg": str(exc)})
+        finally:
+            core.clients.discard(ws)
+        return ws
+
+    # ---- DVSynq Kube / Pulse / Memory history / brand
+    async def kube_post(req):
+        b = await body(req)
+        tid = req.match_info["tid"]
+        t, = core.tabs.resolve_route([tid], {tid: b.get("connection")})
+        if b.get("action") in kubemod.WRITE_ACTIONS and not (b.get("context") or "").strip():
+            raise ValueError("Choose an explicit Kubernetes context before staging a change.")
+        return J(await core.kube(t, b.get("action", "pods"), b.get("namespace", ""), b.get("context", ""), b.get("pod", ""),
+                                 b.get("deploy", ""), b.get("replicas"), int(b.get("tail") or 300)))
+
+    async def multirun_post(req):
+        b = await body(req)
+        core.tabs.resolve_route(b.get("tabs"), b.get("connections"))
+        return J(await core.multirun(b.get("tabs") or [], b.get("command", ""), float(b.get("timeout") or 120),
+                                     "multirun", bool(b.get("confirmed"))))
+
+    # ---- DVSynq Transfer: local filesystem + WinSCP-style local <-> remote transfers
+    async def local_list(req):
+        return J(await io(xfer.list_local, req.query.get("path", "")))
+
+    async def local_op(req):
+        b = await body(req)
+        return J(await io(xfer.local_op, b.get("action", ""), b.get("path", ""), b.get("new_name", "")))
+
+    async def local_upload(req):
+        """Files dropped from Windows Explorer onto the Local pane: copy them into that folder."""
+        reader = await req.multipart()
+        dest, n = "", 0
+        while True:
+            part = await reader.next()
+            if part is None:
+                break
+            if part.name == "path":
+                dest = await part.text()
+                continue
+            if part.name == "file":
+                target = Path(dest) / Path(part.filename).name
+                if target.exists():
+                    return J({"error": f"'{target.name}' already exists in {dest}", "exists": True}, status=409)
+                with open(target, "wb") as fh:
+                    while True:
+                        chunk = await part.read_chunk(262144)
+                        if not chunk:
+                            break
+                        fh.write(chunk)
+                n += 1
+        return J({"ok": True, "files": n})
+
+    async def transfer_post(req):
+        b = await body(req)
+        res = await core.transfer(b.get("tab", ""), b.get("direction", ""), b.get("items") or [], b.get("dest", ""),
+                                  b.get("via", "auto"), bool(b.get("overwrite")))
+        return J(res)          # conflicts come back as data so the UI can ask "overwrite?"
+
+    async def classify_post(req):
+        from .ai.policy import classify, impact
+        c = (await body(req)).get("command", "")
+        return J({"risk": classify(c), "impact": impact(c)})
+
+    async def pulse_post(req):
+        b = await body(req)
+        return J(await core.pulse(bool(b.get("probe", True))))
+
+    async def history_get(req):
+        q = req.query
+        rows = await io(lambda: core.history.search(q.get("q", ""), q.get("source", ""), q.get("session", ""),
+                                                     int(q.get("limit", 200)), q.get("unique") == "1"))
+        return J({"items": rows, "stats": core.history.stats()})
+
+    async def history_post(req):
+        b = await body(req)
+        if b.get("action") == "clear":
+            await io(core.history.clear)
+        elif b.get("action") == "add":
+            core.remember(b.get("command", ""), b.get("source", "terminal"), core.tabs.get(b.get("tab", "")))
+        return J(core.history.stats())
+
+    async def brand_get(req):
+        return J(brand.info(__version__))
+
+    OPEN_OK = (brand.LINKEDIN, "https://github.com/dheer629/", "https://openrouter.ai/")
+
+    async def open_url(req):
+        url = (await body(req)).get("url", "")
+        if not any(url == p or url.startswith(p) for p in OPEN_OK):
+            return J({"error": "only DVSynq's own links can be opened from here"}, status=400)
+        if not os.environ.get("DVSYNQ_NO_BROWSER"):
+            await io(webbrowser.open, url)
+        core.emit({"t": "toast", "level": "ok", "msg": f"Opened {url}"})
+        return J({"opened": url})
+
+    async def focus(req):
+        b = await body(req)
+        if b.get("session"):
+            tab = await core.open_session(b["session"])
+            res = {"tab": tab.id if hasattr(tab, "id") else None}
+        else:
+            res = {}
+        core.emit({"t": "ui", "action": "focus", **res})
+        cb = getattr(core, "on_focus", None)
+        if cb:
+            try:
+                cb()
+            except Exception:
+                pass
+        # "window": a UI is attached - lets a new launch tell a live app from an orphaned one (server up, no window)
+        return J({"ok": True, "window": bool(core.clients), **res})
+
+    async def handle_ws(m: dict):
+        t = m.get("t")
+        if t == "in":
+            if "tabs" in m:
+                recipients = core.tabs.resolve_route(m["tabs"], m.get("connections"))
+            else:
+                # Single interactive input also carries inline login and reconnect keys.
+                tab = core.tabs.tabs.get(m.get("tab"))
+                if not tab or m.get("connection") != tab.connection_id:
+                    raise ValueError("Terminal changed. Input cancelled.")
+                recipients = [tab]
+            for tab in recipients:
+                core.tabs.write(tab, m.get("d", ""))
+                if m.get("hist"):
+                    source = m["hist"] if isinstance(m["hist"], str) else "cmdbar"
+                    core.remember(m.get("d", "").rstrip("\r\n"), source, tab)
+        elif t == "resize":
+            tab = core.tabs.get(m.get("tab"))
+            if tab:
+                core.tabs.resize(tab, m.get("cols", 80), m.get("rows", 24))
+        elif t == "ui_state":
+            core.ui_state.update({k: v for k, v in m.items() if k != "t"})
+        elif t == "agent_ask":
+            core.ui_state.update(m.get("ui") or {})
+            send = {"queue": core.agent.enqueue, "now": core.agent.steer}.get(m.get("mode"), core.agent.ask)
+            send(m.get("text", ""), m.get("ui") or {}, m.get("attachments") or [])
+        elif t == "agent_state":
+            core.agent.emit("restore", **core.agent.snapshot())
+        elif t == "agent_queue":
+            core.agent.queue_action(str(m.get("action", "")), str(m.get("id", "")), str(m.get("text", "")))
+        elif t == "agent_regenerate":
+            asyncio.ensure_future(core.agent.edit(str(m.get("uid") or ""), m.get("text"), m.get("ui") or {}))
+        elif t == "agent_version":
+            core.agent.switch_version(str(m.get("uid", "")), int(m.get("index", -1)))
+        elif t == "agent_stop":
+            core.agent.stop()
+        elif t == "agent_reset":
+            asyncio.ensure_future(agent_new())
+        elif t == "approve":
+            core.agent.answer_approval(m["id"], m.get("ok") is True, m.get("edited"),
+                                       m.get("feedback") or "", m.get("scope") or "")
+
+    r.add_get("/", index)
+    r.add_get("/api/state", state)
+    r.add_post("/api/settings", settings)
+    r.add_post("/api/sessions", sessions_post)
+    r.add_delete("/api/sessions/{sid}", sessions_delete)
+    r.add_get("/api/ssh_algorithms", ssh_algorithms)
+    r.add_post("/api/proxy_test", proxy_test)
+    r.add_post("/api/folders", folders)
+    r.add_post("/api/identities", identities_post)
+    r.add_delete("/api/identities/{iid}", identities_delete)
+    r.add_post("/api/import", do_import)
+    r.add_get("/api/export", do_export)
+    r.add_post("/api/export", do_export)
+    r.add_get("/api/clipboard", clip)
+    r.add_post("/api/clipboard", clip)
+    r.add_get("/api/config/export", config_export)
+    r.add_post("/api/config/export", config_export)
+    r.add_post("/api/config/import", config_import)
+    r.add_post("/api/insight/diagnosis", diagnosis)
+    r.add_post("/api/tabs/open", tab_open)
+    r.add_post("/api/tabs/{tid}/action", tab_action)
+    r.add_get("/api/tabs/{tid}/scrollback", tab_scrollback)
+    r.add_get("/api/sftp/{tid}/list", sftp_list)
+    r.add_get("/api/sftp/{tid}/download", sftp_download)
+    r.add_post("/api/sftp/{tid}/upload", sftp_upload)
+    r.add_post("/api/sftp/{tid}/op", sftp_op)
+    r.add_get("/api/sftp/{tid}/read", sftp_read)
+    r.add_post("/api/sftp/{tid}/write", sftp_write)
+    r.add_get("/api/tunnels", tunnels_get)
+    r.add_post("/api/tunnels", tunnels_post)
+    r.add_delete("/api/tunnels/{id}", tunnels_delete)
+    r.add_post("/api/tunnels/{id}/{action}", tunnel_action)
+    r.add_post("/api/snippets", snippets_post)
+    r.add_delete("/api/macros/{name}", macros_delete)
+    r.add_get("/api/scripts", scripts_get)
+    r.add_post("/api/scripts", scripts_post)
+    r.add_post("/api/layouts", layouts_post)
+    r.add_get("/api/kb/search", kb_search)
+    r.add_get("/api/kb/doc", kb_doc)
+    r.add_get("/api/kb/stats", kb_stats)
+    r.add_post("/api/kb", kb_post)
+    r.add_get("/api/documents", documents_get)
+    r.add_get("/api/documents/{name}", documents_get)
+    r.add_delete("/api/documents/{name}", documents_delete)
+    r.add_post("/api/mop", mop_post)
+    r.add_post("/api/keys", keys_post)
+    r.add_post("/api/cheatsheet", cheatsheet_post)
+    r.add_post("/api/net", net)
+    r.add_post("/api/jwt", jwt)
+    r.add_post("/api/ai/key", ai_key)
+    r.add_post("/api/ai/models", ai_models)
+    r.add_post("/api/ai/custom", ai_custom)
+    r.add_post("/api/ai/discover", ai_discover)
+    r.add_post("/api/ai/sso", ai_sso)
+    r.add_post("/api/ai/test", ai_test)
+    r.add_post("/api/launch", launch)
+    r.add_post("/api/attachments", att_post)
+    r.add_get("/api/attachments", att_get)
+    r.add_get("/api/attachments/{id}", att_get)
+    r.add_delete("/api/attachments/{id}", att_delete)
+    r.add_post("/api/agent/doc", agent_doc)
+    r.add_get("/api/agent/state", agent_state)
+    r.add_get("/api/agent/conversations", conv_get)
+    r.add_post("/api/agent/conversations", conv_post)
+    r.add_post("/api/ai/browser", provider_browser)
+    r.add_get("/oauth/{provider:openai|gemini|azure}/callback", browser_callback)
+    r.add_get("/auth/callback", browser_callback)
+    r.add_post("/api/ai/oauth/openrouter/start", or_start)
+    r.add_get("/oauth/openrouter/callback", or_callback)
+    r.add_get("/oauth/openrouter/callback/{state}", or_callback)
+    r.add_get("/api/ui_layout", ui_layout)
+    r.add_post("/api/ui_layout", ui_layout)
+    r.add_get("/api/logs", logs_get)
+    r.add_get("/api/logs/{name}", logs_get)
+    r.add_post("/api/kube/{tid}", kube_post)
+    r.add_post("/api/pulse", pulse_post)
+    r.add_post("/api/multirun", multirun_post)
+    r.add_post("/api/classify", classify_post)
+    r.add_get("/api/local/list", local_list)
+    r.add_post("/api/local/op", local_op)
+    r.add_post("/api/local/upload", local_upload)
+    r.add_post("/api/transfer", transfer_post)
+    r.add_get("/api/history", history_get)
+    r.add_post("/api/history", history_post)
+    r.add_get("/api/brand", brand_get)
+    r.add_post("/api/open_url", open_url)
+    r.add_post("/api/focus", focus)
+    r.add_get("/ws", ws_handler)
+    r.add_static("/static/", STATIC)
+    app.on_startup.append(core.startup)
+    app.on_shutdown.append(core.shutdown)
+    return app
