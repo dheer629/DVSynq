@@ -413,10 +413,7 @@ async def run(out: Path):
             await pg.wait_for_timeout(1500)
             S(r, "opening Pulse runs nothing", await pg.locator(".pcard").count() == 0 and not await W.js("PS.last"))
             asked = []
-            async def yes(d):
-                asked.append(d.message)
-                await d.accept()
-            pg.once("dialog", yes)
+            pg.once("dialog", lambda d: asked.append(d.message))          # the harness accepts it
             await pg.click("#pulse-refresh")
             await pg.wait_for_selector(".pcard", timeout=30000)
             S(r, "Probe now shows the hosts and the exact command first", asked and "ALPHA9" in asked[0] and "/proc/loadavg" in asked[0], asked)
