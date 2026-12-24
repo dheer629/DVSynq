@@ -1420,7 +1420,6 @@ def build_app(core: App) -> web.Application:
 
     async def agent_doc(req):
         """An approval card, all commands, or the whole chat: as text to copy, or saved in the Downloads folder of this PC."""
-        from .transfer import places
         b = await body(req)
         what, fmt = b.get("what", "chat"), b.get("format", "md")
         if what not in ("chat", "commands", "approval") or fmt not in ("md", "txt", "json"):
@@ -1431,24 +1430,93 @@ def build_app(core: App) -> web.Application:
             return J({"error": str(e)}, status=400)
         if not b.get("save"):
             return J({"text": text})
-        stem = f"dvsynq_{ {'chat': 'chat', 'commands': 'commands', 'approval': 'command'}[what] }_{time.strftime('%Y%m%d_%H%M%S')}".replace(" ", "")
+        name = {"chat": "chat", "commands": "commands", "approval": "command"}[what]
+        data = text.replace("\n", "\r\n").encode("utf-8-sig") if fmt == "txt" else text.encode("utf-8")
+        return await to_downloads([(name, fmt, data)])
+
+    async def to_downloads(files):
+        """[(name, extension, bytes)] -> new files in the Downloads folder of this PC. Nothing is ever overwritten."""
+        from .transfer import places
+        stamp = time.strftime("%Y%m%d_%H%M%S")
 
         def write():
-            folder = Path(places().get("Downloads") or Path.home())
-            for n in range(1, 1000):
-                p = folder / f"{stem}{'' if n == 1 else f'_{n}'}.{fmt}"
-                try:
-                    with open(p, "x", encoding="utf-8-sig" if fmt == "txt" else "utf-8", newline="\r\n" if IS_WINDOWS else "\n") as fh:
-                        fh.write(text)
-                    return p
-                except FileExistsError:
-                    continue
-            raise OSError("no free file name")
+            folder, out = Path(places().get("Downloads") or Path.home()), []
+            for name, ext, data in files:
+                stem = f"dvsynq_{re.sub(r'[^A-Za-z0-9_-]+', '_', name).strip('_')[:60] or 'file'}_{stamp}"
+                for n in range(1, 1000):
+                    p = folder / f"{stem}{'' if n == 1 else f'_{n}'}.{ext}"
+                    try:
+                        with open(p, "xb") as fh:
+                            fh.write(data)
+                        out.append(str(p))
+                        break
+                    except FileExistsError:
+                        continue
+                else:
+                    raise OSError("no free file name")
+            return out
         try:
-            p = await io(write)
+            paths = await io(write)
         except OSError as e:
             return J({"error": f"Could not write to the Downloads folder: {e}"}, status=500)
-        return J({"path": str(p)})
+        return J({"path": paths[0], "paths": paths})
+
+    async def agent_export(req):
+        """This chat, chosen chats or all chats, with the chosen sections."""
+        b = await body(req)
+        ids = "all" if b.get("ids") == "all" else [str(x) for x in b.get("ids") or ["current"]]
+        try:
+            ext, data = await io(lambda: core.agent.export_chats(ids, b.get("parts") or [], b.get("format", "html"), bool(b.get("bundle")), str(b.get("uid") or "")))
+        except ValueError as e:
+            return J({"error": str(e)}, status=400)
+        if not b.get("save"):
+            return J({"text": data.decode("utf-8-sig") if ext != "zip" else ""})
+        return await to_downloads([("commands" if "messages" not in b["parts"] else "all_chats" if ids == "all" else "chats" if len(ids) > 1 else "chat", ext, data)])
+
+    async def screenshot_window(req):
+        from . import winshot
+        try:
+            return web.Response(body=await io(winshot.capture), content_type="image/png")
+        except Exception as e:
+            return J({"error": str(e), "fallback": True}, status=409)
+
+    async def screenshots_post(req):
+        """Pictures made in the window: save them in Downloads (PNG each, or one PDF), or put one on the clipboard."""
+        import io as _io
+
+        from PIL import Image
+        shots, action = [], ""
+        async for part in await req.multipart():
+            if part.name == "action":
+                action = (await part.text()).strip()
+            elif part.name == "shot":
+                data = bytes(await part.read())
+                try:
+                    im = Image.open(_io.BytesIO(data))
+                    im.verify()
+                except Exception:
+                    return J({"error": "this is not a picture"}, status=400)
+                if im.format != "PNG" or len(shots) >= 100:
+                    return J({"error": "up to 100 PNG pictures"}, status=400)
+                shots.append((part.filename or "screenshot", data))
+        if not shots or action not in ("png", "pdf", "copy"):
+            return J({"error": "action png | pdf | copy, with at least one picture"}, status=400)
+        if action == "copy":
+            from . import clipboard
+            try:
+                await io(lambda: clipboard.write_image(shots[0][1]))
+                return J({"ok": True})
+            except Exception as e:
+                return J({"error": str(e), "fallback": True})
+        if action == "png":
+            return await to_downloads([("screen_" + n.rsplit(".png", 1)[0], "png", d) for n, d in shots])
+
+        def pdf():
+            pages = [Image.open(_io.BytesIO(d)).convert("RGB") for _, d in shots]
+            out = _io.BytesIO()
+            pages[0].save(out, "PDF", save_all=True, append_images=pages[1:], resolution=144)
+            return out.getvalue()
+        return await to_downloads([("screens", "pdf", await io(pdf))])
 
     async def conv_post(req):
         b = await body(req)
@@ -1830,6 +1898,9 @@ def build_app(core: App) -> web.Application:
     r.add_get("/api/attachments/{id}", att_get)
     r.add_delete("/api/attachments/{id}", att_delete)
     r.add_post("/api/agent/doc", agent_doc)
+    r.add_post("/api/agent/export", agent_export)
+    r.add_post("/api/screenshot/window", screenshot_window)
+    r.add_post("/api/screenshots", screenshots_post)
     r.add_get("/api/agent/state", agent_state)
     r.add_get("/api/agent/conversations", conv_get)
     r.add_post("/api/agent/conversations", conv_post)

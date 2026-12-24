@@ -13,7 +13,7 @@ DVSynq runs on 64-bit Windows. Download one of these from the [latest release](h
 Compare the hash of your download with its line in `SHA256SUMS.txt` before you open it:
 
 ```powershell
-Get-FileHash .\DVSynq-Setup-1.1.38.exe -Algorithm SHA256
+Get-FileHash .\DVSynq-Setup-1.1.39.exe -Algorithm SHA256
 ```
 
 The builds are not code-signed, so Windows may show a SmartScreen warning.

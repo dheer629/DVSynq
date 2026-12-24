@@ -58,7 +58,18 @@ if ($ok) {
       if ($AllowFallback -and $log -match "pid $($d.pid) NO WINDOW") { Write-Host "watchdog fired: no WebView2 page - fallback offered"; $page = $true; break }
       Start-Sleep 1
     }
-    if (-not $page) { $win = $false; $why = "a window opened but the page never loaded (blank WebView2)" }
+    if ($page -and -not $AllowFallback) {      # the app's own "screenshot of the window" must return a real picture
+      try {
+        $shot = "$Out\$Label-own-window.png"
+        Start-Sleep 3
+        Invoke-WebRequest -Method Post -Uri "http://127.0.0.1:$($d.port)/api/screenshot/window" -Headers @{ "X-DT-Token" = $d.token } -OutFile $shot -TimeoutSec 20 -UseBasicParsing
+        $img = [System.Drawing.Image]::FromFile((Resolve-Path $shot).Path); $size = "$($img.Width)x$($img.Height)"; $wide = $img.Width; $img.Dispose()
+        $kb = [int]((Get-Item $shot).Length / 1KB)
+        Write-Host "own window screenshot: $size, $kb KB"
+        if ($wide -lt 600 -or $kb -lt 8) { throw "picture too small or blank" }
+      } catch { $page = $false; $win = $false; $why = "screenshot of the own window failed: $_"; Write-Host $why }
+    }
+    if (-not $page -and $win) { $win = $false; $why = "a window opened but the page never loaded (blank WebView2)" }
   }
   Start-Sleep 6
 }

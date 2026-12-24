@@ -42,6 +42,7 @@ Press **Ctrl+/** in DVSynq for a searchable list.
 | Ctrl+Shift+L | Filter lines |
 | Ctrl+Shift+K | Compare tabs |
 | Ctrl+Shift+Y | Text workbench |
+| Ctrl+Shift+J | Screenshot of this terminal |
 | Ctrl+C | Copy the selection, or interrupt when nothing is selected |
 | Ctrl+V | Paste |
 | Ctrl+Shift+C, Ctrl+Shift+V | Copy, paste |

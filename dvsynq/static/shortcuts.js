@@ -274,7 +274,8 @@ function shortcutGuide() {
       ["Ctrl+Shift+H","Search all terminal tabs"],
       ["F4 / Shift+F4","Next / previous result"],
       ["Ctrl+G","Go to line"],["Ctrl+F2 / F2 / Shift+F2","Toggle / next / previous bookmark"],
-      ["Ctrl+Shift+L / K / Y","Filter / compare / text workbench"]
+      ["Ctrl+Shift+L / K / Y","Filter / compare / text workbench"],
+      ["Ctrl+Shift+J","Screenshot of this terminal"]
     ],
     "Files and tabs": [
       ["Ctrl+N / Ctrl+T","New session / quick connect"],

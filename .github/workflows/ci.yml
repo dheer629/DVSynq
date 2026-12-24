@@ -9,10 +9,12 @@ env:
   POWERSHELL_TELEMETRY_OPTOUT: "1"
   AZURE_CORE_COLLECT_TELEMETRY: "no"
 permissions:
-  contents: write   # DVSynq publishes each passing build to GitHub Releases (unsigned; see tools/Sign-Windows.ps1 for signed packages)
+  contents: read
 jobs:
   build:
     runs-on: windows-latest
+    permissions:
+      contents: write   # publishes the release (unsigned; see tools/Sign-Windows.ps1 for signed packages)
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -119,6 +121,8 @@ jobs:
   e2e-real:
     # Real end-to-end: real OpenSSH host + real OpenRouter model calls (secret OPENROUTER_API_KEY)
     runs-on: ubuntu-latest
+    permissions:
+      contents: write   # attaches the test report to the release
     env:
       DVSYNQ_UI: full        # the sweeps drive the full toolbar; the minimal look has its own step
     steps:
@@ -186,6 +190,15 @@ jobs:
           sudo chown -R "$USER" e2e_out
           python tests/e2e/make_ui_report.py e2e_out/chat
           exit $rc
+      - name: Screenshots and chat export
+        if: always()
+        run: |
+          set +e
+          sudo -E env "PATH=$PATH" python tests/e2e/capture_sweep.py --out e2e_out/capture
+          rc=$?
+          sudo chown -R "$USER" e2e_out
+          python tests/e2e/make_ui_report.py e2e_out/capture
+          exit $rc
       - name: SuperPuTTY / PuTTY import + tunnelling with real traffic
         if: always()
         run: |
@@ -243,7 +256,7 @@ jobs:
           import json, os
           from pathlib import Path
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
-              for suite in ('ui', 'ai', 'chat', 'features', 'dvsynq', 'tunnels', 'tunnel_matrix', 'npp_ocr', 'rag'):
+              for suite in ('ui', 'ai', 'chat', 'capture', 'features', 'dvsynq', 'tunnels', 'tunnel_matrix', 'npp_ocr', 'rag'):
                   data = json.loads((Path('e2e_out') / suite / 'ui_results.json').read_text())
                   steps = data['steps']
                   checks = [c for step in steps for c in step['checks']]

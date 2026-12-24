@@ -131,7 +131,7 @@ function mountFormatBar(bar, page=false) {
     ${button("strike","Strikethrough","<s>S</s>")}
     ${button("more","Spacing, colours and defaults","Format ▾")}
     ${button("reset","Restore session settings on all tabs","Reset")}
-    ${page ? button("copy","Copy text","Copy text") : button("read","Read a snapshot of selected text or recent output","Page view")}
+    ${page ? button("copy","Copy text","Copy text") : button("read","Read a snapshot of selected text or recent output","Page view") + `<button type="button" data-type="shot" title="Screenshots: this terminal, all tabs or the window (Ctrl+Shift+J)" aria-label="Screenshots" aria-haspopup="menu">📷 ▾</button>`}
     <span class="type-scope">All tabs</span></div>
     <div class="type-extra" hidden>
       <label>Line spacing <select data-type="height">${[1,1.15,1.25,1.5,1.75,2].map(n=>`<option value="${n}">${n}×</option>`).join("")}</select></label>
@@ -146,8 +146,9 @@ function mountFormatBar(bar, page=false) {
   bar.dataset.ready = "true";
   const more = $('[data-type="more"]',bar), extra = $(".type-extra",bar);
   more.setAttribute("aria-expanded","false");
-  for (const b of $$("button",bar)) b.onclick = guard(async () => {
+  for (const b of $$("button",bar)) b.onclick = guard(async e => {
     const key = b.dataset.type;
+    if (key === "shot") return shotMenu(e);
     if (key === "more") {
       extra.hidden = !extra.hidden;
       more.setAttribute("aria-expanded",!extra.hidden);

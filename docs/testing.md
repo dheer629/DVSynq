@@ -1,20 +1,17 @@
 # Testing
 
-## Results for 1.1.38
+## Results for 1.1.39
 
 Run on 24 December 2026 on Linux, with real OpenSSH servers and the app in a real browser.
 
 | Suite | Result |
 |---|---|
-| Unit and integration tests | 311 passed, 1 skipped |
-| App scenarios in nine suites | 213 passed, 1 skipped, 0 failed (883 checks) |
+| Unit and integration tests | 320 passed, 4 skipped |
+| App scenarios in ten suites | 219 passed, 1 skipped, 0 failed (903 checks) |
 
-**Not covered by this run**
+The skipped tests need Windows or IPv6. GitHub Actions runs them for each release, together with the Windows build, the native window and a real Kubernetes cluster.
 
-- The Windows build and the native window. These are tested by GitHub Actions for each release.
-- A real Kubernetes cluster. A stand-in answered `kubectl`. GitHub Actions uses a real one.
-- Live AI models. A scripted model answered, so the quality of real answers was not tested.
-- IPv6 tunnels, because the test machine has no IPv6.
+**Not covered:** answers from live AI models. A scripted model answered here, so the quality of real answers was not tested.
 
 ## The suites
 
@@ -24,6 +21,7 @@ Run on 24 December 2026 on Linux, with real OpenSSH servers and the app in a rea
 | `dvsynq_sweep` | Every panel and the `dvsynq` command |
 | `ui_sweep` | Sessions, tabs, search, text tools, themes, settings |
 | `chat_sweep` | Queue, Send now, approval cards, versions, reload |
+| `capture_sweep` | Screenshots, hiding and blacking out, export of chats |
 | `ai_helpers_sweep` | All 16 provider protocols, approval modes, attachments |
 | `features_130_sweep` | Formatting, Page view, MultiExec, Safe diagnosis |
 | `tunnel_import_sweep`, `tunnel_matrix_sweep` | Imports and every kind of tunnel, with real traffic |

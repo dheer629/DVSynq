@@ -98,6 +98,28 @@ Matching can use case, whole words and regular expressions. In a replacement, `$
 
 Each tab keeps 100,000 lines. You can raise this to 1,000,000 in **Settings → Terminal**. A full tab of that size can use several hundred MB of memory.
 
+## Screenshots
+
+Press **Ctrl+Shift+J**, or choose 📷 above the terminal.
+
+| Choose | You get |
+|---|---|
+| **This terminal** | What the current terminal shows now |
+| **This terminal with earlier output** | As many earlier lines as fit in one tall picture, about 450 at the normal text size |
+| **All tabs** | One picture per terminal, without switching tabs |
+| **Checked tabs** | One picture per checked terminal |
+| **The whole DVSynq window** | The window with its panels. If DVSynq runs in a browser, the browser asks which window to share. |
+
+![Pictures of three terminals in the Screenshots window](images/screenshots.webp)
+
+The Screenshots window collects your pictures until you remove them or close DVSynq. Select the ones you need, then **Save to Downloads**, **Save as PDF**, **Copy** one, or **Attach to Brain**.
+
+**Before you share a picture**
+
+- **Hide IP addresses and user@host** covers them in terminal pictures. Other names stay visible.
+- Click a picture and drag over anything else that must not be seen. It is removed from the picture, not just covered.
+- Pictures you attach to Brain go to your AI provider. Text in pictures is not masked automatically.
+
 ## Session logs
 
 Right-click a tab and start logging, or turn it on for a session in **Change Settings → Logging**. **File → Session logs** lists the recordings. They are stored in `%APPDATA%\DVSynq\logs`.

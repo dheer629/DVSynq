@@ -26,7 +26,7 @@ You can use everything except Brain without an AI account.
 | | |
 |---|---|
 | **[Connect](docs/sessions.md)** | SSH, Telnet, serial and local shells. Import from PuTTY, SuperPuTTY, MobaXterm, SecureCRT and OpenSSH. PuTTY `.ppk` and AWS `.pem` keys work without conversion. |
-| **[Work in many terminals](docs/terminal.md)** | Tabs, grids and splits. Run one command on several hosts and see the differences side by side. Search all tabs at once. |
+| **[Work in many terminals](docs/terminal.md)** | Tabs, grids and splits. Run one command on several hosts and see the differences side by side. Search all tabs at once. Take screenshots of one or all terminals. |
 | **[Tunnel](docs/tunnels.md)** | Local, remote and SOCKS forwards. Sessions that depend on another session's tunnel open it first. Every forward can be tested. |
 | **[Transfer files](docs/file-transfer.md)** | Two-pane SFTP and SCP with drag and drop, a queue and a remote editor. |
 | **[Check clusters and hosts](docs/kubernetes-and-monitoring.md)** | Kubernetes health sweep, logs and events. CPU, memory and disk of every open host. |
@@ -49,7 +49,7 @@ You can use everything except Brain without an AI account.
 2. Compare the file with `SHA256SUMS.txt` from the same release:
 
    ```powershell
-   Get-FileHash .\DVSynq-Setup-1.1.38.exe -Algorithm SHA256
+   Get-FileHash .\DVSynq-Setup-1.1.39.exe -Algorithm SHA256
    ```
 
 3. Start DVSynq, press **Ctrl+T**, type `user@host` and press Enter.

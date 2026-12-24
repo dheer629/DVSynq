@@ -65,7 +65,7 @@ def dns_lookup(name: str) -> dict:
 
 
 def local_port_free(port: int, host: str = "127.0.0.1") -> bool:
-    s = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    s = socket.socket(socket.AF_INET6 if ":" in host else socket.AF_INET, socket.SOCK_STREAM)
     try:
         if not IS_WINDOWS:
             s.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)

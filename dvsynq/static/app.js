@@ -940,6 +940,7 @@ function tabMenu(e, t) {
     [i.recording ? "■ Stop macro recording" : "● Record macro", () => i.recording ? tabAction(t.id, "record_stop", { name: prompt("Macro name", "macro-" + Date.now() % 100000) || "" }) : tabAction(t.id, "record_start")],
     ["Start logging", async () => { const r = await tabAction(t.id, "log_start"); r && toast("Logging to " + r.file, "ok"); }],
     ["Stop logging", () => tabAction(t.id, "log_stop")],
+    ["📷 Screenshot", () => shoot("tab", t)],
     ["Save scrollback…", () => window.open(`/api/tabs/${t.id}/scrollback`)],
     ["Save as session…", () => tabAction(t.id, "save_as_session", { name: prompt("Session name", i.title) })],
     ["Open SFTP", () => { S.sftp.tab = t.id; S.sftp.path = "."; showPanel("sftp"); }],
@@ -1673,11 +1674,11 @@ $("#agent-mop").onclick = () => askAgent("Create a MOP of everything done in thi
 $("#agent-mode").onchange = guard(async e => { await post("/api/settings", { ai: { mode: e.target.value } }); });
 $$("#agent-quick button[data-q]").forEach(b => b.onclick = () => askAgent(b.dataset.q));
 $("#agent-explain").onclick = () => explainSelection();
-$("#agent-export").onclick = e => menu(e, [["Save whole chat to Downloads (Markdown)", () => saveDoc({ what: "chat", format: "md" })], ["Save whole chat to Downloads (text)", () => saveDoc({ what: "chat", format: "txt" })], ["Save whole chat to Downloads (JSON)", () => saveDoc({ what: "chat", format: "json" })], "-", ["Save all commands + summaries to Downloads", () => saveDoc({ what: "commands", format: "md" })], ["Copy whole chat", guard(async () => { const r = await post("/api/agent/doc", { what: "chat" }); await clipWrite(r.text); toast("Chat copied", "ok", "", 1500); })]]);
+$("#agent-export").onclick = e => menu(e, [["Export… (this chat, chosen or all chats)", () => exportChats()], "-", ["Save whole chat to Downloads (Markdown)", () => saveDoc({ what: "chat", format: "md" })], ["Save whole chat to Downloads (text)", () => saveDoc({ what: "chat", format: "txt" })], ["Save whole chat to Downloads (JSON)", () => saveDoc({ what: "chat", format: "json" })], "-", ["Save all commands + summaries to Downloads", () => saveDoc({ what: "commands", format: "md" })], ["Copy whole chat", guard(async () => { const r = await post("/api/agent/doc", { what: "chat" }); await clipWrite(r.text); toast("Chat copied", "ok", "", 1500); })]]);
 $("#agent-history").onclick = guard(async () => {
   let d = await api("/api/agent/conversations");
   const rows = f => d.items.filter(c => (c.title || "").toLowerCase().includes(f)).map(c => `<tr data-cid="${esc(c.id)}"><td><button class="icon" data-star title="${c.starred ? "Remove star" : "Star: keep on top"}" aria-label="Star">${c.starred ? "★" : "☆"}</button> ${c.id === d.current ? "▶ " : ""}${esc(c.title || "(empty)")}</td><td class="muted small">${new Date(c.updated * 1000).toLocaleString()}</td><td><button class="btn" data-load>Open</button> <button class="btn" data-ren>Rename</button> <button class="btn" data-del aria-label="Delete">🗑</button></td></tr>`).join("") || "<tr><td class='muted'>No conversations found</td></tr>";
-  const m = modal("🕘 Conversations", `<input id="cv-find" placeholder="Search conversations" aria-label="Search conversations" style="width:100%;margin-bottom:8px"><table class="grid" id="cv-list">${rows("")}</table>`, [], { wide: true });
+  const m = modal("🕘 Conversations", `<input id="cv-find" placeholder="Search conversations" aria-label="Search conversations" style="width:100%;margin-bottom:8px"><table class="grid" id="cv-list">${rows("")}</table>`, [["⇩ Export chats…", "", () => { setTimeout(() => exportChats("pick"), 0); return true; }]], { wide: true });
   const find = $("#cv-find", m.el), draw = () => { $("#cv-list", m.el).innerHTML = rows(find.value.trim().toLowerCase()); };
   find.oninput = draw; find.focus();
   const op = async b => { await post("/api/agent/conversations", b); d = await api("/api/agent/conversations"); draw(); };
@@ -1701,6 +1702,41 @@ $("#agent-model").onclick = guard(async () => {
   const draw = () => { const f = $("#mp-find", m.el).value.toLowerCase(); box.innerHTML = ids.filter(x => x.toLowerCase().includes(f)).slice(0, 300).map(x => `<button type="button" class="${x === cur ? "on" : ""}" data-m="${esc(x)}">${esc(x)}${x === cur ? " ✓" : ""}</button>`).join("") || "<p class='muted'>No model found</p>"; };
   $("#mp-find", m.el).oninput = draw; draw(); $("#mp-find", m.el).focus();
   box.onclick = guard(async e => { const id = e.target.dataset.m; if (!id) return; await post("/api/settings", { ai: { model: id } }); m.close(); toast(`Model: ${id}${S.agentBusy ? " (from the next task)" : ""}`, "ok"); });
+});
+// Export: this chat, one question, chosen chats or all chats, with the sections the user ticks.
+const EXPORT_PARTS = [["messages", "Questions and answers", "What you asked and what Brain answered"], ["commands", "Commands", "Exactly as proposed, with terminal, risk, time and outcome"],
+  ["summaries", "Summaries", "What each command does, why it was needed, and its impact"], ["steps", "Step by step", "DVSynq's own reading of each command, without AI"], ["results", "Results", "What the terminal returned"]];
+const exportChats = guard(async (scope = "this", uid = "") => {
+  const d = await api("/api/agent/conversations"), last = (() => { try { return JSON.parse(localStorage.getItem("dt_export")) || {}; } catch (e) { return {}; } })();
+  const parts = last.parts || EXPORT_PARTS.map(p => p[0]), here = d.items.some(c => c.id === d.current);
+  if (scope === "this" && !here) scope = "all";
+  const m = modal("⇩ Export chats", `<div class="xp"><fieldset><legend>Which chats</legend>
+      ${uid ? `<label><input type="radio" name="xs" value="turn"> Only this question, with its answer and commands</label>` : ""}
+      <label><input type="radio" name="xs" value="this" ${here ? "" : "disabled"}> This chat</label>
+      <label><input type="radio" name="xs" value="pick"> Chosen chats</label>
+      <div id="xp-list" class="hidden">${d.items.map(c => `<label><input type="checkbox" value="${esc(c.id)}" ${c.id === d.current ? "checked" : ""}> <span>${c.starred ? "★ " : ""}${esc(c.title || "(empty)")}</span> <span class="muted small">${new Date(c.updated * 1000).toLocaleDateString()}</span></label>`).join("") || `<span class="muted">No saved chats</span>`}</div>
+      <label><input type="radio" name="xs" value="all" ${d.items.length ? "" : "disabled"}> All chats (${d.items.length})</label></fieldset>
+    <fieldset><legend>Sections</legend>${EXPORT_PARTS.map(([k, l, h]) => `<label title="${esc(h)}"><input type="checkbox" class="xp-p" value="${k}" ${parts.includes(k) ? "checked" : ""}> <span><b>${l}</b><br><span class="muted small">${h}</span></span></label>`).join("")}
+      <div class="row wrap"><button class="btn small" type="button" data-pre="all">Everything</button><button class="btn small" type="button" data-pre="cmd">Commands + summaries</button><button class="btn small" type="button" data-pre="chat">Only the conversation</button></div></fieldset>
+    <fieldset><legend>File</legend><label>Format <select id="xp-f"><option value="html">HTML: read, print, open in Word</option><option value="md">Markdown</option><option value="txt">Text (Notepad)</option><option value="json">JSON</option></select></label>
+      <label id="xp-z"><input type="checkbox" id="xp-b"> One file per chat, in a ZIP</label></fieldset>
+    <p class="muted small">Exports can contain host names, user names and terminal output. Read them before you share them.</p></div>`,
+    [["Copy", "", () => run(false)], ["Save to Downloads", "primary", () => run(true)]], { wide: true });
+  const $m = s => $(s, m.el), sc = () => $m("[name=xs]:checked").value, picked = () => $$("#xp-list input:checked", m.el).map(x => x.value);
+  const show = () => { $m("#xp-list").classList.toggle("hidden", sc() !== "pick"); $m("#xp-z").classList.toggle("hidden", !["pick", "all"].includes(sc())); };
+  $m(`[name=xs][value=${scope}]`).checked = true; $m("#xp-f").value = last.format || "html"; show();
+  $$("[name=xs]", m.el).forEach(x => x.onchange = show);
+  $$("[data-pre]", m.el).forEach(b => b.onclick = () => { const on = { all: EXPORT_PARTS.map(p => p[0]), cmd: ["commands", "summaries", "steps"], chat: ["messages"] }[b.dataset.pre]; $$(".xp-p", m.el).forEach(x => x.checked = on.includes(x.value)); });
+  async function run(save) {
+    const p = $$(".xp-p:checked", m.el).map(x => x.value), format = $m("#xp-f").value, s = sc();
+    if (!p.length) { toast("Choose at least one section", "warn"); return false; }
+    if (s === "pick" && !picked().length) { toast("Choose at least one chat", "warn"); return false; }
+    try { localStorage.setItem("dt_export", JSON.stringify({ parts: p, format })); } catch (e) { }
+    const r = await api("/api/agent/export", { body: { ids: s === "all" ? "all" : s === "pick" ? picked() : ["current"], uid: s === "turn" ? uid : "", parts: p, format: save || format !== "html" ? format : "md", bundle: save && $m("#xp-b").checked && ["pick", "all"].includes(s), save }, throws: false });
+    if (r.error) { toast(r.error, "error"); return false; }
+    if (save) toast("Saved: " + r.path, "ok", "launch:pc-downloads"); else { await clipWrite(r.text); toast("Copied", "ok", "", 1500); }
+    return save;
+  }
 });
 function restoreChat(r) {
   log().innerHTML = ""; S.msgs.clear(); S.cards.clear(); S.run = null; S.lastUser = null; S.livePending = new Set(r.pending || []);
@@ -1809,8 +1845,8 @@ function agentEvent(m) {
       const atts = (m.attachments || []).map(a => a.kind === "image"
         ? `<a href="/api/attachments/${a.id}?inline=1" target="_blank"><img class="uimg" src="/api/attachments/${a.id}?inline=1" title="${esc(a.name)}"></a>`
         : `<a class="chip" href="/api/attachments/${a.id}?inline=1" target="_blank">${kindIcon(a.kind)} ${esc(a.name)} <span class="muted">${fmtSize(a.size || 0)}</span></a>`).join("");
-      const u = addMsg("user", `<div>${esc(m.text)}</div>${atts ? `<div class="uatts">${atts}</div>` : ""}<div class="macts">${m.vn > 1 ? `<button class="icon" data-v="-1" title="Previous version" aria-label="Previous version" ${m.vi ? "" : "disabled"}>‹</button><span class="small">${m.vi + 1}/${m.vn}</span><button class="icon" data-v="1" title="Next version" aria-label="Next version" ${m.vi < m.vn - 1 ? "" : "disabled"}>›</button>` : ""}${m.uid ? `<button class="icon" data-edit title="Edit and continue from here">✎</button>` : ""}<button class="icon" data-copyu title="Copy">⧉</button></div>`);
-      if (m.uid) { u.dataset.uid = m.uid; u.dataset.text = m.text; $("[data-edit]", u).onclick = () => startEdit(m.uid, m.text); }
+      const u = addMsg("user", `<div>${esc(m.text)}</div>${atts ? `<div class="uatts">${atts}</div>` : ""}<div class="macts">${m.vn > 1 ? `<button class="icon" data-v="-1" title="Previous version" aria-label="Previous version" ${m.vi ? "" : "disabled"}>‹</button><span class="small">${m.vi + 1}/${m.vn}</span><button class="icon" data-v="1" title="Next version" aria-label="Next version" ${m.vi < m.vn - 1 ? "" : "disabled"}>›</button>` : ""}${m.uid ? `<button class="icon" data-edit title="Edit and continue from here">✎</button><button class="icon" data-exp title="Export this question with its answer and commands">⇩</button>` : ""}<button class="icon" data-copyu title="Copy">⧉</button></div>`);
+      if (m.uid) { u.dataset.uid = m.uid; u.dataset.text = m.text; $("[data-edit]", u).onclick = () => startEdit(m.uid, m.text); $("[data-exp]", u).onclick = () => exportChats("turn", m.uid); }
       $$("[data-v]", u).forEach(v => v.onclick = () => S.agentBusy ? toast("Stop the running task first.", "warn") : wsSend({ t: "agent_version", uid: m.uid, index: m.vi + +v.dataset.v }));
       $("[data-copyu]", u).onclick = () => clipWrite(m.text);
       S.lastUser = u; S.taskHome = m.home || ""; newRun(); composerState();
@@ -2425,6 +2461,10 @@ function palette() {
     { label: "Find…", k: "Ctrl+F", fn: () => SearchUI.open(false, S.tabs.get(S.active)) },
     { label: "Replace in copy…", k: "Ctrl+H", fn: () => SearchUI.open(true, S.tabs.get(S.active)) },
     { label: "Switch terminal…", k: "tabs Ctrl+Shift+Space", fn: findTerminal },
+    { label: "Screenshot of this terminal", k: "screenshot Ctrl+Shift+J", fn: () => shoot("tab") },
+    { label: "Screenshots of all tabs", k: "screenshot", fn: () => shoot("all") },
+    { label: "Screenshot of the DVSynq window", k: "screenshot", fn: () => shoot("window") },
+    { label: "Export chats…", k: "export chats commands summaries", fn: () => exportChats() },
     { label: "Find in all tabs…", k: "search Ctrl+Shift+H", fn: () => globalShortcutsExtra.h() },
     { label: "Filter lines (grep output)…", k: "tool Ctrl+Shift+L", fn: () => filterDlg() },
     { label: "Compare tabs (diff)…", k: "tool Ctrl+Shift+K", fn: () => compareDlg() },

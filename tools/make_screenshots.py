@@ -339,6 +339,14 @@ async def run(only: set[str]) -> int:
             await save("switch-terminal", ".modal")
         await part("views", views)
 
+        async def shots():
+            await js("shoot('all')")
+            await pg.wait_for_selector(".shots figure >> nth=2")
+            await nap(0.5)
+            await save("screenshots", ".modal")
+            await js("SHOTS.length = 0")
+        await part("screenshots", shots)
+
         async def multi():
             await js("setMultiTab(true); S.order.forEach(i => S.tabs.get(i).sel = true); renderTabbar(); renderMultibar(); setMultiMode('collect')")
             await pg.fill("#cmd-input", "cat app.conf")
@@ -541,6 +549,14 @@ async def run(only: set[str]) -> int:
             await idle()
             await js(f"post('/api/tabs/{prod}/action', {{action: 'close'}})")
         await part("brain other tab", brain_other)
+
+        async def export_chats():
+            await js("exportChats('all')")
+            await nap(0.6)
+            await pg.set_viewport_size({"width": 1440, "height": 900})
+            await save("export-chats", ".modal")
+            await pg.set_viewport_size(SIZE)
+        await part("export chats", export_chats)
 
         async def ai_settings():
             await js(f"activate('{lon}'); settingsDlg(); setTimeout(() => $('.mtabs [data-mt=ai]').click(), 50)")

@@ -87,9 +87,26 @@ The message box stays open during a task. The main button always says what Enter
 - 🕘 lists your conversations. Search, rename or star them.
 - If you close or reload the window, the chat, queue and unsent text come back.
 
-## Save the chat
+## Export chats
 
-**⇩** at the top saves the whole chat, or all commands with their summaries and results, to your Downloads folder. Choose Markdown, text or JSON. The file can contain host names and terminal output, so read it before you share it.
+Choose **⇩ → Export** at the top of the panel.
+
+![The Export chats window](images/export-chats.webp)
+
+1. Choose **This chat**, **Chosen chats** or **All chats**. To export a single question with its answer and commands, use ⇩ on that message.
+2. Choose the sections:
+
+   | Section | Contains |
+   |---|---|
+   | **Questions and answers** | What you asked and what Brain answered |
+   | **Commands** | Each command with its terminal, risk, time and outcome |
+   | **Summaries** | What it does, why it was needed, and its impact |
+   | **Step by step** | DVSynq's own reading of the command |
+   | **Results** | What the terminal returned |
+
+3. Choose HTML, Markdown, text or JSON, and **Save to Downloads** or **Copy**. Several chats can be saved as one file, or as a ZIP with one file each.
+
+The ⇩ menu also has the most common exports as single clicks. A file can contain host names and terminal output, so read it before you share it.
 
 ## Attach files
 

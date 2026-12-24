@@ -48,7 +48,7 @@ def anchors(md: str) -> set[str]:
     return {slug(x) for x in re.findall(r"^#{1,6} (.+)$", re.sub(r"(?s)^```.*?^```", "", md, flags=re.M), re.M)}
 
 
-def check() -> list[str]:
+def check(building: str = "") -> list[str]:
     """Broken links and anchors, missing pictures, pictures nobody uses, pages missing in the index."""
     files = [ROOT / x for x in ("README.md", "CONTRIBUTING.md", "SECURITY.md", "CHANGELOG.md")] + sorted(DOCS.glob("*.md"))
     bad, used = [], set()
@@ -59,6 +59,8 @@ def check() -> list[str]:
                 continue
             path, _, frag = target.partition("#")
             p = (f.parent / path).resolve() if path else f
+            if building and p.name == f"DVSynq-User-Guide-{building}.pdf":
+                continue                                   # about to be written
             if not p.exists():
                 bad.append(f"{f.relative_to(ROOT)}: missing {target}")
             elif frag and frag not in anchors(p.read_text(encoding="utf-8")):
@@ -133,7 +135,7 @@ async def to_pdf(src: Path, pdf: Path, version: str) -> int:
 
 
 def main(version: str) -> None:
-    bad = check()
+    bad = check(version)
     if bad:
         raise SystemExit("Fix the documentation first:\n  " + "\n  ".join(bad))
     if not version:

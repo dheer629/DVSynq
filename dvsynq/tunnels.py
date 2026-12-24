@@ -17,6 +17,11 @@ class _Server(socketserver.ThreadingTCPServer):
     daemon_threads = True
     allow_reuse_address = True
 
+    def __init__(self, address, handler, **k):
+        if ":" in (address[0] or ""):                      # ::1 and other IPv6 addresses
+            address, self.address_family = (address[0].strip("[]"), address[1]), socket.AF_INET6
+        super().__init__(address, handler, **k)
+
 
 class Tunnel:
     def __init__(self, spec: dict, client=None, owner: str = "", store=None):

@@ -2,7 +2,23 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
-## 1.1.38
+## 1.1.39
+
+**Added**
+
+- **Screenshots** of the current terminal, all tabs, checked tabs or the whole window, from the camera button, the Tools menu or **Ctrl+Shift+J**. Background tabs and earlier output can be captured without switching tabs.
+- Hide IP addresses and `user@host`, or black out any part, before you save, copy, make a PDF or attach pictures to Brain.
+- **Export chats:** this chat, one question, chosen chats or all chats. Choose the sections: questions and answers, commands, summaries, step by step, results. HTML, Markdown, text or JSON, as one file or a ZIP.
+
+**Changed**
+
+- The automated builds use the least rights they need.
+
+**Fixed**
+
+- A tunnel could not listen on an IPv6 address such as `::1`.
+
+## 1.1.38 (2026-12-24)
 
 **Added**
 

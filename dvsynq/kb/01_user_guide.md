@@ -213,3 +213,14 @@ Edit any earlier message with the pencil; versions are kept (1/2). Conversations
 Current tab first: a task works on the tab that was current when the message was sent (named above the message box), even if the view changes. Brain asks
 before it uses another tab: "Run on X" / "Use <current> instead" for commands, "Allow X for this task" / "Stay on <current>" for reading. Tabs named in the
 message ("tab 2", "all tabs", a tab title) may be read without that question; their commands still ask.
+
+## Screenshots
+
+Ctrl+Shift+J or the camera button above the terminal: this terminal, this terminal with earlier output, all tabs, checked tabs, or the whole DVSynq
+window. The Screenshots window keeps the pictures: Save to Downloads (PNG), Save as PDF, Copy, Attach to Brain. "Hide IP addresses and user@host"
+covers them in terminal pictures; click a picture to black out other parts before sharing.
+
+## Export chats
+
+Brain panel -> save menu -> Export: this chat, chosen chats or all chats; sections: questions and answers, commands, summaries (what and why),
+step by step, results; HTML, Markdown, text or JSON; one file or a ZIP with one file per chat. The arrow on a message exports only that question.

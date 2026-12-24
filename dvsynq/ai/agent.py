@@ -835,6 +835,22 @@ class Agent:
     def delete_conversation(self, cid: str) -> None:
         (self._conv_dir() / f"{Path(cid).name}.json").unlink(missing_ok=True)
 
+    def export_chats(self, ids, parts: list[str], fmt: str = "html", bundle: bool = False, uid: str = "") -> tuple[str, bytes]:
+        """ids: "all", or a list of conversation ids ("current" = the open one)."""
+        from . import chat_export
+        self._save_conversation()
+        if ids == "all":
+            files = sorted(self._conv_dir().glob("*.json"), key=lambda p: p.stat().st_mtime, reverse=True)
+        else:
+            files = [self._conv_dir() / f"{Path(self.conv_id if i == 'current' else str(i)).name}.json" for i in ids]
+        convs = []
+        for p in files:
+            try:
+                convs.append(json.loads(p.read_text("utf-8")))
+            except (OSError, ValueError):
+                continue                                   # deleted meanwhile, or a damaged file
+        return chat_export.export([c for c in convs if c.get("display")], parts, fmt, bundle, uid)
+
     def approval_doc(self, aid: str, command: str = "") -> str:
         """One approval card as Markdown, with its outcome so far."""
         i = next((n for n, e in enumerate(self.display) if e.get("ev") == "approval" and e.get("id") == aid), None)
@@ -844,10 +860,9 @@ class Agent:
         if command and command != (ev.get("args") or {}).get("command"):      # edited in the card, not sent yet
             ev = dict(ev, args=dict(ev["args"], command=command), steps=explain(command), why_risk=verdict_text(command, classify(command)),
                       risk=classify(command), impact=impact(command), reason="", summary="You edited this command; the AI described the original one.")
-        done = next((e for e in self.display[i:] if e.get("ev") == "approval_done" and e.get("id") == aid), None)
-        res = next((e for e in self.display[i:] if done and e.get("ev") == "tool_result" and e.get("id") == ev.get("call_id")), {}) if done and done.get("ok") else {}
-        out = ("approved" if done["ok"] else {"steer": "not run, a new message was sent", "timeout": "not answered, not run"}.get(done.get("how"), "rejected")) if done else ""
-        return approval_text(ev, out + (f", {'finished' if res.get('ok') else 'failed'} in {res.get('seconds')} s" if res.get("seconds") is not None else ""), str(res.get("summary") or ""))
+        from .chat_export import outcome
+        out, res = outcome(self.display, i)
+        return approval_text(ev, out, str(res.get("summary") or ""))
 
     def export(self, fmt: str = "md", what: str = "chat") -> str:
         """what="chat": the conversation with every command and its summaries. what="commands": only the approval cards."""
