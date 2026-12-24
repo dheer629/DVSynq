@@ -44,7 +44,7 @@ def test_long_text_answer_found_with_line_citation(kb):
 
 
 def test_pdf_and_docx_kept_as_original_and_indexed(kb):
-    pdf = mop.render({"title": "CHARLIE GenericDB failover", "steps": [{"title": "Promote", "commands": ["patronictl failover --candidate shopdb-1"]}]}, "pdf")
+    pdf = mop.render({"title": "CHARLIE ShopDB failover", "steps": [{"title": "Promote", "commands": ["patronictl failover --candidate shopdb-1"]}]}, "pdf")
     r = kb.add_file("CHARLIE failover.pdf", pdf)
     assert r["chunks"] >= 1 and not r["error"]
     assert (kb.user_dir / "CHARLIE failover.pdf").read_bytes()[:5] == b"%PDF-"     # original kept

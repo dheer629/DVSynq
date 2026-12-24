@@ -39,7 +39,7 @@
 
 ## TC-137 Command builder snippet with {{placeholder}} choices
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 
@@ -96,7 +96,7 @@
 
 ## TC-140 Macro record + replay
 
-**✅ Passed** · 4.0 s
+**✅ Passed** · 3.9 s
 
 **Steps**
 

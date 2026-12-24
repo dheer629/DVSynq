@@ -4,7 +4,7 @@
 
 ## TC-156 Create -L tunnel in the UI (Find free port)
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -21,7 +21,7 @@
 
 ## TC-157 Create SOCKS5 (-D) tunnel
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -51,7 +51,7 @@
 
 ## TC-159 Tunnel Doctor on real hardened sshd (AllowTcpForwarding no)
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -70,7 +70,7 @@
 
 ## TC-160 Tunnel Doctor: port in use -> Apply fix
 
-**✅ Passed** · 3.0 s
+**✅ Passed** · 2.9 s
 
 **Steps**
 

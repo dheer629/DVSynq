@@ -4,7 +4,7 @@
 
 ## TC-143 SFTP browser: list, upload, download
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 

@@ -314,7 +314,7 @@
 
 ## TC-246 AI chat attachments: image, log, PDF, XLSX, ZIP, terminal capture
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 3.5 s
 
 **Steps**
 

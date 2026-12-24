@@ -8,13 +8,13 @@ from pathlib import Path
 GOLDEN = [
     # (question, expected doc file, literal answer fragment that must appear in a top-3 excerpt)
     ("how do I recover shop-files crashloopbackoff on alpha", "ALPHA_k8s1_operations_runbook.pdf", "scale statefulset shop-files"),
-    ("patroni shopdb failover candidate command", "CHARLIE_GenericDB_failover_MOP.docx", "patronictl -c /etc/patroni.yml failover --candidate shopdb-1"),
+    ("patroni shopdb failover candidate command", "CHARLIE_ShopDB_failover_MOP.docx", "patronictl -c /etc/patroni.yml failover --candidate shopdb-1"),
     ("which port does shop-login keycloak admin use", "PROD_port_matrix.xlsx", "8443"),
     ("WEB STORE to PROD data flow order sync ingest", "PROD_architecture_overview.pptx", "Order Sync ingests WEB STORE"),
     ("certificate expiry renew ingress tls secret", "ALPHA_k8s1_operations_runbook.pdf", "kubectl --context london-cluster1 -n london-shop-31 delete secret shop-ingress"),
     ("delta standby site stopped flows expected", "delta_standby_site_notes.md", "DELTA is the standby site"),
     ("disk pressure evicted pods housekeeping var log", "node_housekeeping.log.txt", "journalctl --vacuum-size=500M"),
-    ("rollback helm release shop", "CHARLIE_GenericDB_failover_MOP.docx", "helm rollback shop 41"),
+    ("rollback helm release shop", "CHARLIE_ShopDB_failover_MOP.docx", "helm rollback shop 41"),
     ("oidc login token expired kubelogin", "ALPHA_k8s1_operations_runbook.pdf", "kubectl oidc-login get-token"),
     ("who owns tunnel jump host bravo bastion port", "PROD_port_matrix.xlsx", "2222"),
 ]
@@ -28,7 +28,7 @@ def _pdf(path: Path):
         ["ALPHA k8s1 operations runbook", "", "1. Daily checks", "Check node health, pod restarts and PVC usage on london-11-k8s1.",
          "kubectl --context london-cluster1 get nodes -o wide", "kubectl --context london-cluster1 -n london-shop-31 get pods"]
         + [f"Routine check item {i}: review dashboard panel {i} and note anomalies." for i in range(30)],
-        ["2. Fileserver6 CrashLoopBackOff", "Symptom: shop-files-0 restarts with exit code 137.",
+        ["2. Shop files CrashLoopBackOff", "Symptom: shop-files-0 restarts with exit code 137.",
          "Root cause: stale lock file after an unclean shutdown.", "Fix:",
          "kubectl --context london-cluster1 -n london-shop-31 scale statefulset shop-files --replicas=0",
          "then scale statefulset shop-files back to 2 replicas and remove /var/lib/fs6/lock",
@@ -60,7 +60,7 @@ def _scanned_pdf(path: Path):
 def _docx(path: Path):
     import docx
     d = docx.Document()
-    d.add_heading("CHARLIE GenericDB failover MOP", 0)
+    d.add_heading("CHARLIE ShopDB failover MOP", 0)
     d.add_heading("Pre-checks", 1)
     d.add_paragraph("Confirm replication lag is below 1 MB on both replicas.")
     d.add_heading("Failover", 1)
@@ -104,7 +104,7 @@ def _pptx(path: Path):
 def make(out: Path) -> dict[str, Path]:
     out.mkdir(parents=True, exist_ok=True)
     files = {
-        "ALPHA_k8s1_operations_runbook.pdf": _pdf, "CHARLIE_GenericDB_failover_MOP.docx": _docx, "PROD_port_matrix.xlsx": _xlsx,
+        "ALPHA_k8s1_operations_runbook.pdf": _pdf, "CHARLIE_ShopDB_failover_MOP.docx": _docx, "PROD_port_matrix.xlsx": _xlsx,
         "PROD_architecture_overview.pptx": _pptx, "scanned_handover_notes.pdf": _scanned_pdf,
     }
     res = {}

@@ -148,7 +148,7 @@
 
 ## TC-101 Tab colours: colour picker, Auto, and 'one colour per site folder' mode
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -164,7 +164,7 @@
 
 ## TC-102 Views: grid, split vertical, split horizontal
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -293,7 +293,7 @@
 
 ## TC-108 Windows search shortcuts in a terminal and scratch copy
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -341,7 +341,7 @@
 
 ## TC-111 Find in all tabs -> Search results panel (Notepad++ style)
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -362,7 +362,7 @@
 
 ## TC-112 Mark all + bookmarks (Ctrl+F2 / F2)
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -382,7 +382,7 @@
 
 ## TC-113 Filter lines (grep the output, invert, context)
 
-**✅ Passed** · 1.3 s
+**✅ Passed** · 1.2 s
 
 **Steps**
 
@@ -416,7 +416,7 @@
 
 ## TC-115 Regex tester + save / copy output
 
-**✅ Passed** · 1.3 s
+**✅ Passed** · 1.2 s
 
 **Steps**
 
@@ -436,7 +436,7 @@
 
 ## TC-116 Session logging + log viewer
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.1 s
 
 **Steps**
 

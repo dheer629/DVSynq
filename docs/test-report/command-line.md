@@ -21,7 +21,7 @@
 
 ## TC-287 CLI: dvsynq connect LONDON-style -> tab opens in the running window
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -46,7 +46,7 @@
 **Checked results**
 
 - ✅ Pulse table for both hosts
-- ✅ memory % / disk % columns match the host (~11.4% / 30%)
+- ✅ memory % / disk % columns match the host (~11.3% / 30%)
 
 ![TC-288: CLI: dvsynq monitor (DVSynq Pulse in the console)](images/tc-288.webp)
 
@@ -121,7 +121,7 @@
 
 ## TC-293 CLI: every other option of every command
 
-**✅ Passed** · 23.2 s
+**✅ Passed** · 23.1 s
 
 **Steps**
 

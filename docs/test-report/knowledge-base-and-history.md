@@ -4,7 +4,7 @@
 
 ## TC-200 Knowledge base panel
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -19,7 +19,7 @@
 
 ## TC-201 Upload real runbooks in 6 formats + a scanned PDF
 
-**✅ Passed** · 5.7 s
+**✅ Passed** · 5.6 s
 
 **Steps**
 
@@ -28,7 +28,7 @@
 **Checked results**
 
 - ✅ ALPHA_k8s1_operations_runbook.pdf: indexed (6 passages), original kept
-- ✅ CHARLIE_GenericDB_failover_MOP.docx: indexed (1 passages), original kept
+- ✅ CHARLIE_ShopDB_failover_MOP.docx: indexed (1 passages), original kept
 - ✅ PROD_port_matrix.xlsx: indexed (1 passages), original kept
 - ✅ PROD_architecture_overview.pptx: indexed (2 passages), original kept
 - ✅ scanned_handover_notes.pdf: image-only PDF read by local OCR and indexed
@@ -50,13 +50,13 @@
 **Checked results**
 
 - ✅ 'how do I recover shop-files crashloopbackoff on alpha' -> ALPHA_k8s1_operations_runbook.pdf (rank 0, answer text in excerpt)
-- ✅ 'patroni shopdb failover candidate command' -> CHARLIE_GenericDB_failover_MOP.docx (rank 0, answer text in excerpt)
+- ✅ 'patroni shopdb failover candidate command' -> CHARLIE_ShopDB_failover_MOP.docx (rank 0, answer text in excerpt)
 - ✅ 'which port does shop-login keycloak admin use' -> PROD_port_matrix.xlsx (rank 0, answer text in excerpt)
 - ✅ 'WEB STORE to PROD data flow order sync ingest' -> PROD_architecture_overview.pptx (rank 0, answer text in excerpt)
 - ✅ 'certificate expiry renew ingress tls secret' -> ALPHA_k8s1_operations_runbook.pdf (rank 0, answer text in excerpt)
 - ✅ 'delta standby site stopped flows expected' -> delta_standby_site_notes.md (rank 0, answer text in excerpt)
 - ✅ 'disk pressure evicted pods housekeeping var log' -> node_housekeeping.log.txt (rank 1, answer text in excerpt)
-- ✅ 'rollback helm release shop' -> CHARLIE_GenericDB_failover_MOP.docx (rank 0, answer text in excerpt)
+- ✅ 'rollback helm release shop' -> CHARLIE_ShopDB_failover_MOP.docx (rank 0, answer text in excerpt)
 - ✅ 'oidc login token expired kubelogin' -> ALPHA_k8s1_operations_runbook.pdf (rank 0, answer text in excerpt)
 - ✅ 'who owns tunnel jump host bravo bastion port' -> PROD_port_matrix.xlsx (rank 0, answer text in excerpt)
 - ✅ hit@3 = 10/10 (required 100%)
@@ -180,7 +180,7 @@
 
 ## TC-210 User cheat sheets are filed in the RAG folder automatically
 
-**✅ Passed** · 4.3 s
+**✅ Passed** · 4.4 s
 
 **Steps**
 
@@ -211,14 +211,14 @@
 **Checked results**
 
 - ✅ all uploaded documents still indexed after restart
-- ✅ restart re-index 20 ms using cached PDF/Office text
+- ✅ restart re-index 19 ms using cached PDF/Office text
 - ✅ same answer after restart
 
 ![TC-211: Persistence across restart (extraction cache reused)](images/tc-211.webp)
 
 ## TC-212 Scale: 300 runbooks (3.4 MB, 5605 passages)
 
-**✅ Passed** · 0.6 s
+**✅ Passed** · 0.61 s
 
 **Steps**
 
@@ -235,7 +235,7 @@
 
 ## TC-213 Knowledge base search + article
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -470,7 +470,7 @@
 
 ## TC-226 DVSynq Memory: command history in dvsynq.db (command bar, Flow, Kube, Transfer)
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 

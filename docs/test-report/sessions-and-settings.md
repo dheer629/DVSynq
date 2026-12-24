@@ -20,7 +20,7 @@
 
 ## TC-051 New session editor (password, logon action, startup command, logging)
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -293,7 +293,7 @@
 
 ## TC-062 Session context menu: delete
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 
@@ -325,7 +325,7 @@
 
 ## TC-064 Import OpenSSH config (with LocalForward)
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.1 s
 
 **Steps**
 
@@ -507,7 +507,7 @@
 
 ## TC-074 Layouts: save, close all, restore
 
-**✅ Passed** · 6.4 s
+**✅ Passed** · 6.3 s
 
 **Steps**
 

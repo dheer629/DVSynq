@@ -67,7 +67,7 @@ def make_fixtures(d: Path) -> dict:
         "2026-12-15T09:58:04Z WARN retrying in 10s",
         "2026-12-15T09:58:14Z ERROR mount /data/ftp failed: permission denied (pvc shop-files-data)",
         "2026-12-15T09:58:24Z FATAL giving up after 3 attempts - exiting with code 2"]) + "\n")
-    (d / "runbook.pdf").write_bytes(mopmod.render({"title": "Fileserver6 recovery runbook", "steps": [
+    (d / "runbook.pdf").write_bytes(mopmod.render({"title": "Shop files recovery runbook", "steps": [
         {"title": "Check pods", "commands": ["kubectl --context london-cluster2 -n london-shop-52 get pods"]},
         {"title": "Watch rollout", "commands": ["kubectl --context london-cluster2 -n london-shop-52 rollout status deploy/shop-files"]},
     ]}, "pdf"))

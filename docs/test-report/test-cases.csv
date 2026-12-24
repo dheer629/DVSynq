@@ -66,7 +66,7 @@ OK: panels are white (Canvas system colour)",PASS,0.5
 TC-011,"Start, look and window",Settings: theme swatches (app + terminal colours),"1. Open Settings > General
 2. Click several app and terminal colour swatches
 3. Save","OK: theme swatch applies live
-OK: terminal follows with white scheme",PASS,0.6
+OK: terminal follows with white scheme",PASS,0.5
 TC-012,"Start, look and window",Theme gallery: dvsynq,"1. Choose the theme
 2. Look at window, panels, dialogs and terminal","OK: dvsynq applied
 OK: terminal (CLI) really renders the scheme background #07090D
@@ -132,13 +132,13 @@ OK: distinct look (toolbar colour + accent differ from every other theme)
 OK: coloured CLI output visible in the terminal",PASS,0.7
 TC-024,"Start, look and window",System theme follows Windows light/dark mode live (white CLI in light mode),"1. Choose System
 2. Switch the operating system between light and dark","OK: System theme + Windows dark mode -> Windows dark (dark CLI)
-OK: System theme + Windows light mode -> Windows light (white CLI)",PASS,1.4
+OK: System theme + Windows light mode -> Windows light (white CLI)",PASS,1.3
 TC-025,"Start, look and window",Windows High Contrast mode: app follows the system colours,1. Switch on High Contrast in the operating system,"OK: Windows High Contrast (forced colours) overrides the app theme with system colours
 OK: the CLI switches to a high-contrast scheme too",PASS,0.8
 TC-026,"Start, look and window",Workspace: resize docks with splitters,"1. Drag the splitters of the left, right and bottom docks","OK: left dock resized by dragging the splitter
 OK: dock width applied on screen
 OK: double-click splitter restores default size
-OK: terminal re-fitted after resize",PASS,1.0
+OK: terminal re-fitted after resize",PASS,0.9
 TC-027,"Start, look and window",Workspace: drag panels to dock bottom / onto another group,"1. Drag a panel's tab to the bottom dock
 2. Drag it onto another group","OK: drop-zone overlay shows 'Dock bottom'
 OK: Snippets dragged into the bottom dock
@@ -158,7 +158,7 @@ TC-030,"Start, look and window",Workspace: layout persists across restart + View
 3. Open the View menu","OK: layout saved to ui_layout.json
 OK: custom layout restored after restart
 OK: floating window restored
-OK: View menu lists panels, docks, focus and Reset view",PASS,3.7
+OK: View menu lists panels, docks, focus and Reset view",PASS,3.6
 TC-031,"Start, look and window",Workspace: focus mode + Reset view (Ctrl+Shift+0),"1. Press Ctrl+Shift+Z twice
 2. Press Ctrl+Shift+0","OK: focus mode hides all docks
 OK: Ctrl+Shift+0 resets to the default layout
@@ -167,7 +167,7 @@ OK: default panels usable again",PASS,1.5
 TC-032,"Start, look and window",Hot-button toolbar above the terminals,"1. Show the hot-button toolbar
 2. Use its buttons","OK: hot-button toolbar above the terminals (>= 25 buttons)
 OK: toolbar sits directly above the terminal area
-OK: every hot button has a tooltip",PASS,1.1
+OK: every hot button has a tooltip",PASS,0.9
 TC-033,"Start, look and window",Menu File: every entry,"1. Open the File menu
 2. Choose each of its entries, one after the other","OK: File > New session
 OK: File > Import sessions
@@ -291,7 +291,7 @@ TC-042,"Start, look and window",Check: no menu entry was left out,"1. Read all m
 TC-043,"Start, look and window",Command palette (Ctrl+Shift+P),"1. Press Ctrl+Shift+P
 2. Type part of a name
 3. Press Enter","OK: typed text went to the palette, not the shell
-OK: palette switched the theme",PASS,1.1
+OK: palette switched the theme",PASS,1.0
 TC-044,"Start, look and window",Command palette: every entry runs,"1. Run every entry of the command palette
 2. Type a theme name
 3. Open a session
@@ -391,7 +391,7 @@ OK: LONDON connected to the real SSH host",PASS,1.0
 TC-051,Sessions and settings,"New session editor (password, logon action, startup command, logging)","1. Press Ctrl+N
 2. Fill in host, user, password, logon action, startup command, logging
 3. Save","OK: session saved in E2E/UI
-OK: password stored encrypted (not in sessions.json)",PASS,1.1
+OK: password stored encrypted (not in sessions.json)",PASS,0.9
 TC-052,Sessions and settings,"Session settings: all 25 pages, every field saved and restored","1. Press Ctrl+N
 2. Open each of the 25 pages and fill in every field
 3. Save
@@ -472,12 +472,12 @@ OK: the filter narrows the tree
 OK: all folders collapsed",PASS,24.7
 TC-062,Sessions and settings,Session context menu: delete,"1. Right-click a session
 2. Choose Delete
-3. Confirm",OK: session deleted via context menu,PASS,0.7
+3. Confirm",OK: session deleted via context menu,PASS,0.6
 TC-063,Sessions and settings,Import SuperPuTTY Sessions.XML,"1. Choose File > Import
 2. Select Sessions.XML","OK: 2 sessions imported from SuperPuTTY XML
 OK: folders preserved (E2E/ALPHA, E2E/CHARLIE)",PASS,0.5
 TC-064,Sessions and settings,Import OpenSSH config (with LocalForward),"1. Choose File > Import
-2. Select an OpenSSH config with LocalForward",OK: ssh_config host imported with its LocalForward,PASS,0.2
+2. Select an OpenSSH config with LocalForward",OK: ssh_config host imported with its LocalForward,PASS,0.1
 TC-065,Sessions and settings,"Import from MobaXterm, SecureCRT and OpenSSH","1. Choose File > Import
 2. Select a MobaXterm, a SecureCRT and an OpenSSH file together","OK: MobaXterm session
 OK: SecureCRT session (hexadecimal port)
@@ -532,7 +532,7 @@ TC-074,Sessions and settings,"Layouts: save, close all, restore","1. Open tabs
 2. Save a layout
 3. Close all
 4. Load it","OK: layout saved
-OK: layout restored 5 tabs",PASS,6.4
+OK: layout restored 5 tabs",PASS,6.3
 TC-075,Sessions and settings,"Layouts: save, load, delete","1. Save a grid with two tabs
 2. Close them
 3. Load the layout
@@ -640,7 +640,7 @@ OK: DVSynq connects again by itself
 OK: the new connection works",PASS,3.3
 TC-092,Connections,Duplicate tab + reconnect,"1. Duplicate a tab
 2. Reconnect it","OK: duplicate tab opened + connected
-OK: reconnect works",PASS,5.3
+OK: reconnect works",PASS,5.2
 TC-093,Connections,Commands stay pinned to the connection they were sent to,"1. Prepare a command for a tab
 2. Reconnect that tab
 3. Send the command","OK: reconnect gives the tab a new connection id
@@ -700,14 +700,14 @@ OK: status bar shows the active tab's colour chip
 OK: Alt+2 switches to the second tab",PASS,1.6
 TC-101,Terminal,"Tab colours: colour picker, Auto, and 'one colour per site folder' mode","1. Choose a colour, Auto, and one colour per folder","OK: picked colour applied to the tab
 OK: 'Auto' picks a colour no other open tab uses
-OK: 'one colour per site folder' mode: same folder -> same colour",PASS,1.2
+OK: 'one colour per site folder' mode: same folder -> same colour",PASS,1.1
 TC-102,Terminal,"Views: grid, split vertical, split horizontal","1. Open several tabs
 2. Choose grid, split vertical and split horizontal","OK: grid view
 OK: split-v view
 OK: split-v switches in place
 OK: split-h view
 OK: split-h switches in place
-OK: one current terminal",PASS,2.2
+OK: one current terminal",PASS,2.0
 TC-103,Terminal,Switch terminal with Ctrl+Shift+Space,"1. Press Ctrl+Shift+Space
 2. Type part of a name","OK: Ctrl+Shift+Space opens the switcher and filters by name
 OK: choosing it makes BRAVO the current terminal",PASS,0.7
@@ -755,7 +755,7 @@ OK: Page view never wrote anything to the shell",PASS,2.1
 TC-108,Terminal,Windows search shortcuts in a terminal and scratch copy,"1. Press Ctrl+F, F3, Ctrl+H and Ctrl+G in a terminal","OK: Find all reveals a hidden toolbar
 OK: F3 selects text in the terminal
 OK: Replace all edits only the copy
-OK: Undo restores the copy",PASS,1.8
+OK: Undo restores the copy",PASS,2.1
 TC-109,Terminal,Find in scrollback (Ctrl+Shift+F),"1. Press Ctrl+Shift+F
 2. Search a word from earlier output",OK: find box opened,PASS,0.4
 TC-110,Terminal,Find and Replace in editable text,"1. Open an editor
@@ -768,18 +768,18 @@ OK: Find all searches every tab (results grouped by tab)
 OK: Search results panel opens docked at the bottom
 OK: clicking a result jumps to the tab and selects the match
 OK: F4 moves to the next result
-OK: previous searches kept (collapsible history)",PASS,2.0
+OK: previous searches kept (collapsible history)",PASS,1.8
 TC-112,Terminal,Mark all + bookmarks (Ctrl+F2 / F2),"1. Mark all matches
 2. Set bookmarks with Ctrl+F2
 3. Jump with F2","OK: Mark all highlights matches
 OK: bookmark added on a line
 OK: next-bookmark scrolls to it
 OK: bookmarks listed in the results panel
-OK: Clear marks",PASS,1.2
+OK: Clear marks",PASS,1.1
 TC-113,Terminal,"Filter lines (grep the output, invert, context)","1. Press Ctrl+Shift+L
 2. Filter, invert, add context lines","OK: Filter lines keeps only matching lines
 OK: invert (grep -v) works
-OK: context lines (±N)",PASS,1.3
+OK: context lines (±N)",PASS,1.2
 TC-114,Terminal,Compare two tabs side by side,"1. Press Ctrl+Shift+K
 2. Choose two tabs","OK: compare two tabs shows added/removed lines
 OK: side-by-side diff rows coloured
@@ -790,11 +790,11 @@ TC-115,Terminal,Regex tester + save / copy output,"1. Open the regex tester
 OK: grep command generated
 OK: Save output downloads the tab text
 OK: Copy output to clipboard
-OK: ⋯ menu lists more tools",PASS,1.3
+OK: ⋯ menu lists more tools",PASS,1.2
 TC-116,Terminal,Session logging + log viewer,"1. Connect a session with logging
 2. Open the log","OK: session log file is being written
 OK: log has timestamped lines with real output
-OK: log viewer lists it",PASS,0.2
+OK: log viewer lists it",PASS,0.1
 TC-117,Terminal,"Session logs: open, analyze, folder","1. Choose File > Session logs
 2. Open one
 3. Choose Analyze
@@ -870,7 +870,7 @@ TC-127,Several terminals at once,MultiExec (MobaXterm-style mirrored typing),"1.
 OK: typed once, ran in tab 1
 OK: mirrored to tab 2
 OK: unchecked terminal excluded
-OK: leaving confirmed group stops mirroring",PASS,1.6
+OK: leaving confirmed group stops mirroring",PASS,1.5
 TC-128,Several terminals at once,"MultiExec needs a checked, confirmed group and stops when it changes","1. Try MultiExec without ticked tabs
 2. Confirm a group
 3. Change the group","OK: MultiExec will not start without a checked group
@@ -927,7 +927,7 @@ OK: Python scripts opened from Flow",PASS,2.2
 TC-136,Automation,Button bar snippet,"1. Pin a snippet
 2. Click its button",OK: button-bar snippet ran df -h,PASS,0.2
 TC-137,Automation,Command builder snippet with {{placeholder}} choices,"1. Run a snippet with placeholders
-2. Choose the values",OK: builder filled placeholder and ran it (real svc-b.log),PASS,0.4
+2. Choose the values",OK: builder filled placeholder and ran it (real svc-b.log),PASS,0.6
 TC-138,Automation,Snippet stops on focus change without retargeting,"1. Start a multi-line snippet
 2. Change the tab while it runs","OK: first line reached original tab
 OK: focus change cancelled remaining lines
@@ -946,7 +946,7 @@ OK: Snippet menu > Delete
 OK: a macro can be deleted",PASS,4.1
 TC-140,Automation,Macro record + replay,"1. Record keys
 2. Play them in another tab","OK: macro recorded
-OK: macro replayed",PASS,4.0
+OK: macro replayed",PASS,3.9
 TC-141,Automation,SecureCRT-style Python script (dt API),"1. Write a Python script with dt.open, dt.run and dt.log
 2. Run it",OK: Python script opened a session and ran a real command,PASS,0.4
 TC-142,Automation,"Scripts window: new, save, run, open, delete, write with AI","1. Create a script
@@ -960,7 +960,7 @@ OK: AI: write script asks Brain, and says not to run it",PASS,1.5
 TC-143,Files,"SFTP browser: list, upload, download","1. Open the transfer panel
 2. List, upload and download a file","OK: SFTP lists /home/opsuser/logs
 OK: upload landed on host byte-identical
-OK: download returns the remote file",PASS,2.2
+OK: download returns the remote file",PASS,2.1
 TC-144,Files,"SFTP remote editor, rename, delete","1. Edit a remote file
 2. Rename it
 3. Delete it","OK: remote file saved via SFTP editor
@@ -1027,9 +1027,9 @@ OK: Ctrl+S in the remote editor saves the file",PASS,1.8
 TC-156,Tunnels and proxies,Create -L tunnel in the UI (Find free port),"1. Choose New tunnel
 2. Press Find free
 3. Save and start
-4. Send traffic",OK: -L tunnel running; real sshd banner through it,PASS,2.2
+4. Send traffic",OK: -L tunnel running; real sshd banner through it,PASS,2.1
 TC-157,Tunnels and proxies,Create SOCKS5 (-D) tunnel,"1. Create a dynamic tunnel
-2. Fetch a page through it",OK: SOCKS5 CONNECT through -D reaches real sshd,PASS,2.1
+2. Fetch a page through it",OK: SOCKS5 CONNECT through -D reaches real sshd,PASS,2.0
 TC-158,Tunnels and proxies,Tunnel manager overview,"1. Open the tunnel panel
 2. Look at every tunnel",OK: tunnel list shows running + failed tunnels,PASS,0.7
 TC-159,Tunnels and proxies,Tunnel Doctor on real hardened sshd (AllowTcpForwarding no),"1. Start a tunnel on a server that forbids forwarding
@@ -1037,10 +1037,10 @@ TC-159,Tunnels and proxies,Tunnel Doctor on real hardened sshd (AllowTcpForwardi
 OK: nothing signed in behind the scenes
 OK: start refused by live probe -> Tunnel Doctor opened automatically
 OK: root cause: AllowTcpForwarding (live probe on real sshd)
-OK: fix offered with impact warning",PASS,2.3
+OK: fix offered with impact warning",PASS,2.2
 TC-160,Tunnels and proxies,Tunnel Doctor: port in use -> Apply fix,"1. Start a tunnel on a used port
 2. Apply the proposed fix","OK: port conflict diagnosed + fix applied after confirm
-OK: tunnel restarted on the free port and works",PASS,3.0
+OK: tunnel restarted on the free port and works",PASS,2.9
 TC-161,Tunnels and proxies,"PuTTY session: -L, -D (SOCKS5), -R tunnels carry real traffic","1. Open an imported PuTTY session with three forwards
 2. Send traffic through each","OK: password asked in the terminal for the imported PuTTY session; connected to real sshd
 OK: PuTTY: 3 tunnels started with the tab
@@ -1203,7 +1203,7 @@ OK: JSON pretty
 OK: JSON -> YAML
 OK: Base64 round-trip (chained)
 OK: regex replace with groups
-OK: SHA-256",PASS,2.1
+OK: SHA-256",PASS,2.0
 TC-192,Tools and documents,Text workbench: every tool with a known result,"1. Use each of the 36 text tools with a known input
 2. Use Column and Replace all
 3. Type a wrong pattern","OK: the test has a case for every tool of the workbench
@@ -1261,24 +1261,24 @@ OK: local signals find the error and the crash loop
 OK: nothing was sent to the AI before approval
 OK: Save report writes a plain-text incident report",PASS,0.7
 TC-200,Knowledge base and history,Knowledge base panel,1. Open the Memory panel,"OK: KB panel open with built-in guide indexed
-OK: upload takes multiple files of any type (PDF/Office/images/any Notepad++ text file); the server decides",PASS,1.7
+OK: upload takes multiple files of any type (PDF/Office/images/any Notepad++ text file); the server decides",PASS,1.8
 TC-201,Knowledge base and history,Upload real runbooks in 6 formats + a scanned PDF,1. Upload runbooks in six formats and a scanned PDF,"OK: ALPHA_k8s1_operations_runbook.pdf: indexed (6 passages), original kept
-OK: CHARLIE_GenericDB_failover_MOP.docx: indexed (1 passages), original kept
+OK: CHARLIE_ShopDB_failover_MOP.docx: indexed (1 passages), original kept
 OK: PROD_port_matrix.xlsx: indexed (1 passages), original kept
 OK: PROD_architecture_overview.pptx: indexed (2 passages), original kept
 OK: scanned_handover_notes.pdf: image-only PDF read by local OCR and indexed
 OK: delta_standby_site_notes.md: indexed (3 passages), original kept
 OK: node_housekeeping.log.txt: indexed (80 passages), original kept
-OK: document list shows types, passage counts and the OCR badge for the scanned PDF",PASS,5.7
+OK: document list shows types, passage counts and the OCR badge for the scanned PDF",PASS,5.6
 TC-202,Knowledge base and history,Golden question set: retrieval quality (hit@1 / hit@3),"1. Ask ten questions with known answers
 2. Count the right first and top-three results","OK: 'how do I recover shop-files crashloopbackoff on alpha' -> ALPHA_k8s1_operations_runbook.pdf (rank 0, answer text in excerpt)
-OK: 'patroni shopdb failover candidate command' -> CHARLIE_GenericDB_failover_MOP.docx (rank 0, answer text in excerpt)
+OK: 'patroni shopdb failover candidate command' -> CHARLIE_ShopDB_failover_MOP.docx (rank 0, answer text in excerpt)
 OK: 'which port does shop-login keycloak admin use' -> PROD_port_matrix.xlsx (rank 0, answer text in excerpt)
 OK: 'WEB STORE to PROD data flow order sync ingest' -> PROD_architecture_overview.pptx (rank 0, answer text in excerpt)
 OK: 'certificate expiry renew ingress tls secret' -> ALPHA_k8s1_operations_runbook.pdf (rank 0, answer text in excerpt)
 OK: 'delta standby site stopped flows expected' -> delta_standby_site_notes.md (rank 0, answer text in excerpt)
 OK: 'disk pressure evicted pods housekeeping var log' -> node_housekeeping.log.txt (rank 1, answer text in excerpt)
-OK: 'rollback helm release shop' -> CHARLIE_GenericDB_failover_MOP.docx (rank 0, answer text in excerpt)
+OK: 'rollback helm release shop' -> CHARLIE_ShopDB_failover_MOP.docx (rank 0, answer text in excerpt)
 OK: 'oidc login token expired kubelogin' -> ALPHA_k8s1_operations_runbook.pdf (rank 0, answer text in excerpt)
 OK: 'who owns tunnel jump host bravo bastion port' -> PROD_port_matrix.xlsx (rank 0, answer text in excerpt)
 OK: hit@3 = 10/10 (required 100%)
@@ -1313,17 +1313,17 @@ OK: Markdown copy filed in the RAG folder kb\Cheatsheets
 OK: HTML cheat sheet shows sections and commands
 OK: Memory search finds the cheat sheet first
 OK: Brain's create_cheatsheet files it in the RAG folder and returns its Memory id
-OK: the Brain-made cheat sheet is searchable right away",PASS,4.3
+OK: the Brain-made cheat sheet is searchable right away",PASS,4.4
 TC-211,Knowledge base and history,Persistence across restart (extraction cache reused),"1. Restart
 2. Search again","OK: all uploaded documents still indexed after restart
-OK: restart re-index 20 ms using cached PDF/Office text
+OK: restart re-index 19 ms using cached PDF/Office text
 OK: same answer after restart",PASS,0.02
 TC-212,Knowledge base and history,"Scale: 300 runbooks (3.4 MB, 5605 passages)","1. Add 300 runbooks
 2. Measure the search time","OK: full index built in 0.6 s
 OK: median search 4 ms
-OK: needle-in-haystack: 20/20 unique markers found at rank 1",PASS,0.6
+OK: needle-in-haystack: 20/20 unique markers found at rank 1",PASS,0.61
 TC-213,Knowledge base and history,Knowledge base search + article,"1. Type a word in the Memory panel
-2. Open an article",OK: offline knowledge base finds the tunnel guide,PASS,0.5
+2. Open an article",OK: offline knowledge base finds the tunnel guide,PASS,0.4
 TC-214,Knowledge base and history,A new MOP is searchable in Memory (automatic RAG folder),"1. Create a MOP
 2. Search for it in Memory","OK: Memory finds the new MOP at once, no upload needed",PASS,0.1
 TC-215,Knowledge base and history,Upload 26 Notepad++ files at once (KB panel),1. Upload 26 text files at once,"OK: upload picker accepts any file (hosts, *.bak, *.log.1 have no/odd extensions)
@@ -1395,7 +1395,7 @@ OK: Flow snippet recorded (source flow)
 OK: Kube commands recorded with exit codes (source kube)
 OK: Transfer operations recorded (source transfer)
 OK: search filters the history
-OK: click puts the command back in the command bar",PASS,1.9
+OK: click puts the command back in the command bar",PASS,1.8
 TC-227,Knowledge base and history,"Memory panel: write an article, re-index, open, delete","1. Write an article
 2. Upload an unreadable file
 3. Re-index
@@ -1484,7 +1484,7 @@ OK: text-only model: auto-retried without the image, still answered",PASS,3.9
 TC-246,AI assistant: chat,"AI chat attachments: image, log, PDF, XLSX, ZIP, terminal capture","1. Attach an image, a log, a PDF, an Excel file, a ZIP and terminal text","OK: 6 attachments pending (5 files + terminal capture)
 OK: uploaded + classified
 OK: XLSX text extracted locally
-OK: PDF text extracted locally",PASS,3.9
+OK: PDF text extracted locally",PASS,3.5
 TC-247,AI assistant: chat,"Brain spelling: offline suggestions, DevOps words ignored",1. Type misspelt words and DevOps words,"OK: spelling suggestions appear under the AI box
 OK: suggestions are correct (plese → please, chek → check)
 OK: commands and DevOps words are not flagged
@@ -1823,9 +1823,9 @@ OK: dvsynq version -> DVSynq AI 1.1.41
 OK: help lists connect, sessions, kube, monitor, sftp, ai, ask",PASS,0.2
 TC-287,Command line,CLI: dvsynq connect LONDON-style -> tab opens in the running window,1. Run dvsynq connect while the window is open,"OK: dvsynq connect hands the session to the running window
 OK: a new OSLO tab opened in the window
-OK: unknown session -> clear error, exit 2",PASS,1.9
+OK: unknown session -> clear error, exit 2",PASS,1.8
 TC-288,Command line,CLI: dvsynq monitor (DVSynq Pulse in the console),1. Run dvsynq monitor,"OK: Pulse table for both hosts
-OK: memory % / disk % columns match the host (~11.4% / 30%)",PASS,0.6
+OK: memory % / disk % columns match the host (~11.3% / 30%)",PASS,0.6
 TC-289,Command line,CLI: dvsynq sftp / scp put + get (SHA-256) and SCP fallback,"1. Run dvsynq sftp and dvsynq scp with put and get
 2. Compare checksums","OK: sftp: put is byte-identical
 OK: sftp: get is byte-identical (via sftp)
@@ -1868,4 +1868,4 @@ OK: config --export --passphrase
 OK: config --import with a wrong passphrase is explained
 OK: config --import --skip-secrets
 OK: config --import --replace does not double the sessions
-OK: login --status without a sign-in is explained",PASS,23.2
+OK: login --status without a sign-in is explained",PASS,23.1

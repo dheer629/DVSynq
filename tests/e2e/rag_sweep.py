@@ -197,7 +197,7 @@ async def run(out: Path):
             ans = await last_answer()
             S(r, "Ask the agent: run finished", ok)
             S(r, "answer quotes the literal command from the DOCX MOP", "patronictl -c /etc/patroni.yml failover --candidate shopdb-1" in ans, ans)
-            S(r, "answer cites the source passage [doc:line]", "user:CHARLIE_GenericDB_failover_MOP.docx:" in ans, ans)
+            S(r, "answer cites the source passage [doc:line]", "user:CHARLIE_ShopDB_failover_MOP.docx:" in ans, ans)
             calls = [t.get("function", {}).get("name") for q in brain.requests[-3:] for m in q["body"]["messages"] if m["role"] == "assistant" for t in (m.get("tool_calls") or [])]
             S(r, "agent used kb_search then kb_read (line range)", "kb_search" in calls and "kb_read" in calls, calls)
             await pg.screenshot(path=str(W.shots / f"S{W.n:02d}a_agent_rag_answer.png"))
