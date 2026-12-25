@@ -118,7 +118,7 @@ async def run(out: Path):
                 return f"{len(texts)} pictures"
             for n, t in zip(names, texts):
                 if kind == "window":
-                    if not all(x in t for x in ("file", "tools", "help", "endlondon")):
+                    if not all(x in t for x in ("file", "window", "help", "layouts", "memory", "endlondon", "londonline")):
                         return t[:300]
                     continue
                 n = n.replace("0", "o")
