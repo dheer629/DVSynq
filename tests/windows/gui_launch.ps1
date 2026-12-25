@@ -4,6 +4,7 @@ param([string]$Exe = "dist\DVSynq\DVSynq.exe", [string]$Label = "portable", [str
 $ErrorActionPreference = "Continue"
 New-Item -ItemType Directory -Force $Out | Out-Null
 Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+Add-Type 'using System; using System.Runtime.InteropServices; public static class Keys { [DllImport("user32.dll")] public static extern void keybd_event(byte vk, byte scan, uint flags, int extra); }'
 function Shot($name) {
   try {
     $b = [System.Windows.Forms.SystemInformation]::VirtualScreen
@@ -68,6 +69,36 @@ if ($ok) {
         Write-Host "own window screenshot: $size, $kb KB"
         if ($wide -lt 600 -or $kb -lt 8) { throw "picture too small or blank" }
       } catch { $page = $false; $win = $false; $why = "screenshot of the own window failed: $_"; Write-Host $why }
+      if ($page) { try {                       # the other places a picture and terminal output can go, on real Windows
+        $u = "http://127.0.0.1:$($d.port)"; $h = "X-DT-Token: $($d.token)"
+        foreach ($a in "png", "pdf") {
+          $r = curl.exe -s -H $h -F "action=$a" -F "shot=@$shot;filename=own.png" "$u/api/screenshots" | ConvertFrom-Json
+          if (-not $r.path -or -not (Test-Path $r.path) -or (Get-Item $r.path).Length -lt 5000) { throw "saving as $a failed: $($r | ConvertTo-Json -Compress)" }
+          Write-Host "saved as ${a}: $($r.path)"; Remove-Item $r.path
+        }
+        $r = curl.exe -s -H $h -F "action=copy" -F "shot=@$shot;filename=own.png" "$u/api/screenshots" | ConvertFrom-Json
+        if (-not $r.ok) { throw "copy failed: $($r.error)" }
+        $c = [System.Windows.Forms.Clipboard]::GetImage()
+        if (-not $c -or $c.Width -ne $wide) { throw "the picture is not on the Windows clipboard" }
+        Write-Host "picture on the clipboard: $($c.Width)x$($c.Height)"
+        $b = @{ items = @(@{ title = "LONDON"; host = "ops@web"; text = "line one`nline two" }); separate = $false; format = "log"; heading = $true; to = @{ mode = "downloads" } } | ConvertTo-Json -Depth 5
+        $r = Invoke-RestMethod -Method Post -Uri "$u/api/export/terminals" -Headers @{ "X-DT-Token" = $d.token } -ContentType "application/json" -Body $b
+        if (-not $r.path -or (Get-Content $r.path -Raw) -notmatch "line one`r`nline two") { throw "terminal export failed" }
+        Write-Host "terminal output saved: $($r.path)"; Remove-Item $r.path
+        # a tap on Alt in the real window must show the yellow keys on the buttons
+        $yellow = 0
+        for ($n = 0; $n -lt 3 -and $yellow -lt 300; $n++) {
+          Invoke-RestMethod -Method Post -Uri "$u/api/focus" -Headers @{ "X-DT-Token" = $d.token } -ContentType "application/json" -Body "{}" | Out-Null
+          $wsh = New-Object -ComObject WScript.Shell; $null = $wsh.AppActivate("DVSynq AI"); Start-Sleep 1
+          [Keys]::keybd_event(0x12, 0, 0, 0); Start-Sleep -Milliseconds 80; [Keys]::keybd_event(0x12, 0, 2, 0); Start-Sleep 1
+          $keys = "$Out\$Label-alt-keys.png"
+          Invoke-WebRequest -Method Post -Uri "$u/api/screenshot/window" -Headers @{ "X-DT-Token" = $d.token } -OutFile $keys -TimeoutSec 20 -UseBasicParsing
+          $img = New-Object System.Drawing.Bitmap (Resolve-Path $keys).Path; $yellow = 0
+          for ($x = 0; $x -lt $img.Width; $x += 2) { for ($y = 0; $y -lt $img.Height; $y += 2) { $q = $img.GetPixel($x, $y); if ($q.R -gt 245 -and $q.G -gt 205 -and $q.G -lt 228 -and $q.B -gt 60 -and $q.B -lt 95) { $yellow++ } } }
+          $img.Dispose(); Write-Host "Alt: $yellow yellow key pixels (try $($n + 1))"
+        }
+        if ($yellow -lt 300) { throw "Alt did not show the keys on the buttons" }
+      } catch { $page = $false; $win = $false; $why = "export or keys on Windows failed: $_"; Write-Host $why } }
     }
     if (-not $page -and $win) { $win = $false; $why = "a window opened but the page never loaded (blank WebView2)" }
   }

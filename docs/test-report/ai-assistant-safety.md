@@ -2,7 +2,7 @@
 
 [Test report](README.md) · 10 test cases
 
-## TC-251 Reject with a note
+## TC-265 Reject with a note
 
 **✅ Passed** · 0.7 s
 
@@ -15,9 +15,9 @@
 - ✅ the note reaches the AI and the command did not run
 - ✅ the note is shown in the chat
 
-![TC-251: Reject with a note](images/tc-251.webp)
+![TC-265: Reject with a note](images/tc-265.webp)
 
-## TC-252 Approve read-only commands for this task
+## TC-266 Approve read-only commands for this task
 
 **✅ Passed** · 1.0 s
 
@@ -33,11 +33,11 @@
 - ✅ a change still asks, without that option
 - ✅ Alt+N rejects
 
-![TC-252: Approve read-only commands for this task](images/tc-252.webp)
+![TC-266: Approve read-only commands for this task](images/tc-266.webp)
 
-## TC-253 Every command explained; copy it, save it, save the chat
+## TC-267 Every command explained; copy it, save it, save the chat
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -59,9 +59,9 @@
 - ✅ Save whole chat to Downloads (Markdown)
 - ✅ Save all commands + summaries
 
-![TC-253: Every command explained; copy it, save it, save the chat](images/tc-253.webp)
+![TC-267: Every command explained; copy it, save it, save the chat](images/tc-267.webp)
 
-## TC-254 Brain opens sessions only after approval, several with one card
+## TC-268 Brain opens sessions only after approval, several with one card
 
 **✅ Passed** · 2.0 s
 
@@ -81,9 +81,9 @@
 - ✅ already open: the card says so
 - ✅ rejected: no new tab
 
-![TC-254: Brain opens sessions only after approval, several with one card](images/tc-254.webp)
+![TC-268: Brain opens sessions only after approval, several with one card](images/tc-268.webp)
 
-## TC-255 Stay on the current tab, ask before another one
+## TC-269 Stay on the current tab, ask before another one
 
 **✅ Passed** · 2.8 s
 
@@ -106,11 +106,11 @@
 - ✅ reading another tab's screen asks too
 - ✅ after Allow it is read
 
-![TC-255: Stay on the current tab, ask before another one](images/tc-255.webp)
+![TC-269: Stay on the current tab, ask before another one](images/tc-269.webp)
 
-## TC-256 Colour code: safe, check first, not safe
+## TC-270 Colour code: safe, check first, not safe
 
-**✅ Passed** · 4.2 s
+**✅ Passed** · 4.3 s
 
 **Steps**
 
@@ -131,9 +131,9 @@
 - ✅ approval card for 'rm -rf /srv/x' is danger
 - ✅ approval card for 'touch /tmp/x' is check
 
-![TC-256: Colour code: safe, check first, not safe](images/tc-256.webp)
+![TC-270: Colour code: safe, check first, not safe](images/tc-270.webp)
 
-## TC-257 AI commands are shown in the target terminal and run only after approval (auto and ask)
+## TC-271 AI commands are shown in the target terminal and run only after approval (auto and ask)
 
 **✅ Passed** · 2.7 s
 
@@ -154,11 +154,11 @@
 - ✅ ask: after approval it runs in the visible terminal
 - ✅ ask: it ran once, only in ALPHA
 
-![TC-257: AI commands are shown in the target terminal and run only after approval (auto and ask)](images/tc-257.webp)
+![TC-271: AI commands are shown in the target terminal and run only after approval (auto and ask)](images/tc-271.webp)
 
-## TC-258 Approval modes: readonly / ask (reject + approve) / auto / dangerous
+## TC-272 Approval modes: readonly / ask (reject + approve) / auto / dangerous
 
-**✅ Passed** · 5.6 s
+**✅ Passed** · 5.7 s
 
 **Steps**
 
@@ -175,9 +175,9 @@
 - ✅ auto: approved command ran
 - ✅ auto: dangerous command (rm -rf) STILL needs approval + impact warning
 
-![TC-258: Approval modes: readonly / ask (reject + approve) / auto / dangerous](images/tc-258.webp)
+![TC-272: Approval modes: readonly / ask (reject + approve) / auto / dangerous](images/tc-272.webp)
 
-## TC-259 Privacy masking on / off
+## TC-273 Privacy masking on / off
 
 **✅ Passed** · 2.2 s
 
@@ -191,9 +191,9 @@
 - ✅ privacy ON: IMSI never leaves the PC (pseudonymised)
 - ✅ privacy OFF: sent as typed
 
-![TC-259: Privacy masking on / off](images/tc-259.webp)
+![TC-273: Privacy masking on / off](images/tc-273.webp)
 
-## TC-260 Access: start token, no secrets in the window's data, no path escape
+## TC-274 Access: start token, no secrets in the window's data, no path escape
 
 **✅ Passed** · 0.0 s
 

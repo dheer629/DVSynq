@@ -576,7 +576,7 @@ function sessionMenu(e, s) {
     ["Ask AI about this host", () => askAgent(`Open session "${s.name}" and give me a quick health overview (uptime, disk, memory, failed services, and Kubernetes status if kubectl exists).`)],
     "-",
     ["Delete", guard(async () => { if (confirm(`Delete session "${s.name}"?`)) await api(`/api/sessions/${s.id}`, { method: "DELETE" }); })],
-  ]);
+  ], false);
 }
 function folderMenu(e, f) {
   const inside = S.state.sessions.sessions.filter(s => s.folder === f || s.folder.startsWith(f + "/"));
@@ -588,7 +588,7 @@ function folderMenu(e, f) {
     ["Rename…", guard(async () => { const n = prompt("New folder path", f); if (n) await post("/api/folders", { action: "rename", path: f, new_path: n }); })],
     ["Delete folder (keep sessions)", guard(async () => post("/api/folders", { action: "delete", path: f }))],
     ["Delete folder AND sessions", guard(async () => { if (confirm(`Delete ${inside.length} sessions?`)) await post("/api/folders", { action: "delete", path: f, delete_sessions: true }); })],
-  ]);
+  ], false);
 }
 const newFolder = guard(async (prefix = "") => { const p = prompt("Folder path (use / for nesting)", typeof prefix === "string" ? prefix : ""); if (p) await post("/api/folders", { action: "create", path: p }); });
 // Session hover card: host/IP, user, proxy and who provides it, tunnels, notes - the tree itself stays clean
@@ -901,18 +901,20 @@ const tabSettings = guard(async (t, cat) => {
 });
 
 // ------------------------------------------------------------------ menus & modals
-function menu(e, items) {
+function menu(e, items, keys = true) {                 // keys: false when the entries act on something else than the current tab
   if (e && e.stopPropagation) e.stopPropagation();  // opened from a button click: don't let the same click close it
   const m = $("#ctxmenu"); m.innerHTML = "";
   for (const it of items) {
     if (it === "-") { m.append(document.createElement("hr")); continue; }
-    const d = document.createElement("div");
-    const [lab, key] = it[0].split(/\s{3,}/);        // "Label   Ctrl+Shift+X" -> label + right-aligned shortcut
-    d.textContent = lab;
-    if (key) { const k = document.createElement("span"); k.className = "mk"; k.textContent = key; d.append(k); }
+    const d = document.createElement("div"), s = document.createElement("span");
+    const [, lab, own] = it[0].match(/^(\s*.*?)(?:\s{3,}(\S.*))?$/);        // "Label   Ctrl+Shift+X" -> label + right-aligned shortcut
+    const key = own || (keys ? directKey(lab) : "");
+    s.textContent = lab; d.append(s);
+    if (key) { const k = document.createElement("span"); k.className = "mk"; k.textContent = key; d.append(k); d.setAttribute("aria-keyshortcuts", key.replace(/Ctrl/g, "Control")); }
     d.onclick = () => { m.classList.add("hidden"); it[1](); };
     m.append(d);
   }
+  underlineKeys($$(":scope > div", m));
   m.classList.remove("hidden");
   const x = Math.min(e.clientX, innerWidth - m.offsetWidth - 8), y = Math.min(e.clientY, innerHeight - m.offsetHeight - 8);
   m.style.left = x + "px"; m.style.top = y + "px";
@@ -945,7 +947,7 @@ function tabMenu(e, t) {
   const i = t.info;
   menu(e, [
     ["Change Settings…", () => tabSettings(t)],
-    ["Tunnels…", () => tabSettings(t, "tunnels")],
+    ["Tunnels / port forwarding…", () => tabSettings(t, "tunnels")],
     ["Check tunnels", () => checkTunnels(t)],
     "-",
     ["Duplicate", () => tabAction(t.id, "duplicate")],
@@ -963,8 +965,8 @@ function tabMenu(e, t) {
     "-",
     ["Ask AI: analyze this screen", () => askAgent(`Analyze the last 300 lines of tab "${i.title}" (id ${t.id}): what is happening, any errors, and what should I do?`)],
     ["Close", () => closeTab(t.id)],
-    ["Close others", () => S.order.filter(x => x !== t.id).forEach(x => tabAction(x, "close"))],
-  ]);
+    ["Close others", () => { const o = S.order.filter(x => x !== t.id); if (o.length && confirm(`Close ${o.length} other tab${o.length > 1 ? "s" : ""}?`)) o.forEach(x => tabAction(x, "close")); }],
+  ], t.id === S.active);
 }
 // ---- clipboard: the system clipboard through DVSynq (works in the native window without permission prompts),
 // falling back to the browser clipboard
@@ -988,7 +990,7 @@ function termMenu(e, t) {
   menu(e, [
     ["Copy", () => clipWrite(sel)], ["Paste", () => pasteInto(t)],
     ["Explain selection with AI", () => explainSelection()],
-    ["Find… (Ctrl+F)", () => findBox(t)], ["Replace in copy… (Ctrl+H)", () => SearchUI.open(true,t)], ["Select all", () => t.term.selectAll()], ["Clear scrollback", () => t.term.clear()],
+    ["Find…", () => findBox(t)], ["Replace in copy…", () => SearchUI.open(true,t)], ["Select all", () => t.term.selectAll()], ["Clear scrollback", () => t.term.clear()],
     ["Send Ctrl+C", () => wsSend({ t: "in", tab: t.id, connection: t.info.connection_id, d: "\x03" })],
     "-",
     ["Change Settings…", () => tabSettings(t)],
@@ -2529,6 +2531,8 @@ function palette() {
       ["AI agent", () => showPanel("agent")], ["SFTP", () => showPanel("sftp")], ["Knowledge base", () => showPanel("kb")], ["Documents", () => showPanel("docs")], ["User guide", () => tool("help")],
       ["Explain selection with AI", explainSelection], ["Save layout", layoutsDlg]].map(([l, f]) => ({ label: l, k: "action", fn: f })),
   ];
+  const palKey = i => { const own = (i.k || "").match(/(?:Ctrl|Alt|Shift)\+\S+|\bF\d+$/), key = own ? own[0] : ["action", "view", "panel", "screenshot", "search", "output", "ai", "tool", "bookmarks"].some(x => (i.k || "").startsWith(x)) || /export/.test(i.k || "") ? directKey(i.label) : "";
+    return esc((i.k || "").replace(own ? own[0] : "", "").trim()) + (key ? ` <kbd>${esc(key)}</kbd>` : ""); };
   const m = modal("", `<input id="pal-q" placeholder="Type a session, tab, snippet, or action…  (prefix ? to ask AI)"><div class="pl" id="pal-l"></div>`, [], { cls: "palette" });
   $(".mh", m.el).remove();
   let sel = 0, cur = [];
@@ -2546,7 +2550,7 @@ function palette() {
         .map(i => [score(i), i]).sort((a, b) => b[0] - a[0]).map(x => x[1]).slice(0, 60);
     }
     sel = Math.min(sel, cur.length - 1);
-    $("#pal-l").innerHTML = cur.map((i, n) => `<div class="pi ${n === sel ? "sel" : ""}" data-i="${n}">${esc(i.label)}<span class="k">${esc(i.k || "")}</span></div>`).join("");
+    $("#pal-l").innerHTML = cur.map((i, n) => `<div class="pi ${n === sel ? "sel" : ""}" data-i="${n}">${esc(i.label)}<span class="k">${palKey(i)}</span></div>`).join("");
   };
   $("#pal-q").oninput = () => { sel = 0; draw(); };
   $("#pal-q").onkeydown = e => {

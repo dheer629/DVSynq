@@ -2,7 +2,7 @@
 
 [Test report](README.md) · 14 test cases
 
-## TC-080 Connect (double-click) + logon actions + startup commands
+## TC-094 Connect (double-click) + logon actions + startup commands
 
 **✅ Passed** · 1.2 s
 
@@ -17,9 +17,9 @@
 - ✅ startup command ran
 - ✅ remote shell works (whoami = opsuser)
 
-![TC-080: Connect (double-click) + logon actions + startup commands](images/tc-080.webp)
+![TC-094: Connect (double-click) + logon actions + startup commands](images/tc-094.webp)
 
-## TC-081 Quick connect user@host:port with password prompt
+## TC-095 Quick connect user@host:port with password prompt
 
 **✅ Passed** · 1.9 s
 
@@ -34,9 +34,9 @@
 - ✅ quick connect + password typed in the terminal -> connected
 - ✅ the password is never shown
 
-![TC-081: Quick connect user@host:port with password prompt](images/tc-081.webp)
+![TC-095: Quick connect user@host:port with password prompt](images/tc-095.webp)
 
-## TC-082 Quick connect understands host, port and ssh command forms
+## TC-096 Quick connect understands host, port and ssh command forms
 
 **✅ Passed** · 1.5 s
 
@@ -50,9 +50,9 @@
 - ✅ quick connect 'ssh opsuser@127.0.0.1 -p 2223'
 - ✅ quick connect 'ssh -p 2224 opsuser@127.0.0.1'
 
-![TC-082: Quick connect understands host, port and ssh command forms](images/tc-082.webp)
+![TC-096: Quick connect understands host, port and ssh command forms](images/tc-096.webp)
 
-## TC-083 Telnet to a real telnet server
+## TC-097 Telnet to a real telnet server
 
 **✅ Passed** · 1.7 s
 
@@ -69,11 +69,11 @@
 - ✅ terminal type is negotiated
 - ✅ window size is negotiated
 
-![TC-083: Telnet to a real telnet server](images/tc-083.webp)
+![TC-097: Telnet to a real telnet server](images/tc-097.webp)
 
-## TC-084 Raw TCP connection with local echo
+## TC-098 Raw TCP connection with local echo
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -86,9 +86,9 @@
 - ✅ typed bytes arrive unchanged
 - ✅ local echo 'Force on' shows what is typed; the server sends no echo
 
-![TC-084: Raw TCP connection with local echo](images/tc-084.webp)
+![TC-098: Raw TCP connection with local echo](images/tc-098.webp)
 
-## TC-085 Serial line (real pseudo-terminal pair)
+## TC-099 Serial line (real pseudo-terminal pair)
 
 **✅ Passed** · 0.9 s
 
@@ -103,11 +103,11 @@
 - ✅ the device's output is shown
 - ✅ typed text reaches the device
 
-![TC-085: Serial line (real pseudo-terminal pair)](images/tc-085.webp)
+![TC-099: Serial line (real pseudo-terminal pair)](images/tc-099.webp)
 
-## TC-086 Local shell
+## TC-100 Local shell
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -119,11 +119,11 @@
 - ✅ local shell runs on this PC
 - ✅ quick connect 'local' is answered (opens a shell or explains)
 
-![TC-086: Local shell](images/tc-086.webp)
+![TC-100: Local shell](images/tc-100.webp)
 
-## TC-087 RDP, VNC, PuTTY, WinSCP and folders open in their own programs (recorded start commands)
+## TC-101 RDP, VNC, PuTTY, WinSCP and folders open in their own programs (recorded start commands)
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 
@@ -139,9 +139,9 @@
 - ✅ started: winscp sftp://opsuser@127.0.0.1:2222/
 - ✅ started: xdg-open &lt;data folder>
 
-![TC-087: RDP, VNC, PuTTY, WinSCP and folders open in their own programs (recorded start commands)](images/tc-087.webp)
+![TC-101: RDP, VNC, PuTTY, WinSCP and folders open in their own programs (recorded start commands)](images/tc-101.webp)
 
-## TC-088 SSH agent sign-in and agent forwarding
+## TC-102 SSH agent sign-in and agent forwarding
 
 **✅ Passed** · 0.9 s
 
@@ -156,11 +156,11 @@
 - ✅ signed in with the key in the SSH agent, no password
 - ✅ agent forwarding: the server can use the key
 
-![TC-088: SSH agent sign-in and agent forwarding](images/tc-088.webp)
+![TC-102: SSH agent sign-in and agent forwarding](images/tc-102.webp)
 
-## TC-089 X11 forwarding with a real X server
+## TC-103 X11 forwarding with a real X server
 
-**✅ Passed** · 10.8 s
+**✅ Passed** · 11.0 s
 
 **Steps**
 
@@ -173,9 +173,9 @@
 - ✅ the server gets a DISPLAY
 - ✅ a real X program on the server reaches the X server here
 
-![TC-089: X11 forwarding with a real X server](images/tc-089.webp)
+![TC-103: X11 forwarding with a real X server](images/tc-103.webp)
 
-## TC-090 PuTTY .ppk keys and an EC2 .pem on a key-only server (EC2 style)
+## TC-104 PuTTY .ppk keys and an EC2 .pem on a key-only server (EC2 style)
 
 **✅ Passed** · 7.0 s
 
@@ -197,11 +197,11 @@
 - ✅ session with the imported .pem: connected as ec2-user
 - ✅ key-only server and no key: clear advice instead of a pointless password prompt
 
-![TC-090: PuTTY .ppk keys and an EC2 .pem on a key-only server (EC2 style)](images/tc-090.webp)
+![TC-104: PuTTY .ppk keys and an EC2 .pem on a key-only server (EC2 style)](images/tc-104.webp)
 
-## TC-091 Automatic reconnect after the server drops the connection
+## TC-105 Automatic reconnect after the server drops the connection
 
-**✅ Passed** · 3.3 s
+**✅ Passed** · 3.1 s
 
 **Steps**
 
@@ -214,9 +214,9 @@
 - ✅ DVSynq connects again by itself
 - ✅ the new connection works
 
-![TC-091: Automatic reconnect after the server drops the connection](images/tc-091.webp)
+![TC-105: Automatic reconnect after the server drops the connection](images/tc-105.webp)
 
-## TC-092 Duplicate tab + reconnect
+## TC-106 Duplicate tab + reconnect
 
 **✅ Passed** · 5.2 s
 
@@ -230,9 +230,9 @@
 - ✅ duplicate tab opened + connected
 - ✅ reconnect works
 
-![TC-092: Duplicate tab + reconnect](images/tc-092.webp)
+![TC-106: Duplicate tab + reconnect](images/tc-106.webp)
 
-## TC-093 Commands stay pinned to the connection they were sent to
+## TC-107 Commands stay pinned to the connection they were sent to
 
 **✅ Passed** · 1.8 s
 
@@ -247,4 +247,4 @@
 - ✅ reconnect gives the tab a new connection id
 - ✅ a command addressed to the old connection is rejected
 
-![TC-093: Commands stay pinned to the connection they were sent to](images/tc-093.webp)
+![TC-107: Commands stay pinned to the connection they were sent to](images/tc-107.webp)

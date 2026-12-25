@@ -39,7 +39,7 @@ def normalize(mop: dict) -> dict:
             st = {"title": st, "commands": []}
         m["steps"].append({
             "n": i, "title": st.get("title") or f"Step {i}", "target": st.get("target") or "",
-            "description": st.get("description") or "", "commands": [c for c in (st.get("commands") or []) if c],
+            "description": st.get("description") or "", "commands": _cmds(st.get("commands") or st.get("command") or []),
             "expected": st.get("expected") or "", "impact": st.get("impact") or "", "rollback": st.get("rollback") or [],
         })
     return m

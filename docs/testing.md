@@ -13,6 +13,8 @@ The [test report](test-report/README.md) shows every feature, every test case wi
 | `ui_sweep` | Sessions, tabs, search, text tools, themes, settings |
 | `chat_sweep` | Queue, Send now, approval cards, colours, opening sessions, versions, reload |
 | `capture_sweep` | Screenshots, hiding and blacking out, export of chats and terminal output |
+| `keys_sweep` | A key on every menu entry, button and option. Types every one of them |
+| `export_sweep` | Every kind of screenshot and export in every type. Opens each file and reads it back |
 | `ai_helpers_sweep` | All 16 provider protocols, approval modes, attachments |
 | `features_130_sweep` | Formatting, Page view, MultiExec, Safe diagnosis |
 | `tunnel_import_sweep`, `tunnel_matrix_sweep` | Imports and every kind of tunnel, with real traffic |

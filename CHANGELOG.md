@@ -2,6 +2,27 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.1.42 (2026-12-25)
+
+**Added**
+
+- **A key for everything.** Tap **Alt** and every button and field shows its key, also in dialogs. Type it to press the button.
+- Every entry of every menu has an underlined letter, as in other Windows programs. Right-click menus work with the keyboard too.
+- Pointing at a button shows its name and its keys.
+- New shortcuts: **Ctrl+Shift+1** to **7** for the panels, **Ctrl+Shift+R** to reconnect, **Ctrl+F9** to record a macro, **Ctrl+F10** and **Ctrl+F11** for screenshots of all tabs and of the window, **Ctrl+F12** to export terminal output.
+- Exported OpenSSH configurations contain jump hosts, proxies and X11 forwarding.
+
+**Changed**
+
+- *Pass Ctrl keys to shell* is now *Pass Ctrl and Alt keys to shell*, so that Alt+F and Alt+B work in the shell.
+- *Close others* asks first.
+
+**Fixed**
+
+- A procedure step with a single command could lose the command.
+- Exported OpenSSH configurations were wrong for key files with spaces in the path and for IPv6 forwards.
+- The marked menu entry was hard to read in some themes.
+
 ## 1.1.41 (2026-12-24)
 
 **Added**

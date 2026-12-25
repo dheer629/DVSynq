@@ -377,9 +377,9 @@ function viewMenu(e) {
     [chk(!L.docks.left.hidden) + "Left dock", () => toggleDock("left")], [chk(!L.docks.right.hidden) + "Right dock", () => toggleDock("right")],
     [chk(!L.docks.bottom.hidden) + "Bottom dock", () => toggleDock("bottom")],
     [chk(L.hotbar) + "Hot-button toolbar", () => toggleBar("hotbar")], [chk(L.buttonbar) + "Button bar", () => toggleBar("buttonbar")], [chk(L.cmdbar) + "Command bar", () => toggleBar("cmdbar")],
-    "-", ...[["tabs", "Tabs"], ["grid", "Grid  Ctrl+Shift+G"], ["split-v", "Split vertical"], ["split-h", "Split horizontal"]].map(([v, l]) => [(S.view === v ? "◉ " : "○ ") + l, () => setView(v)]),
-    "-", [chk(L.focus) + "Focus terminals (hide all panels)  Ctrl+Shift+Z", toggleFocus],
-    ["⟲ Reset view to default  Ctrl+Shift+0", resetLayout],
+    "-", ...[["tabs", "Tabs"], ["grid", "Grid   Ctrl+Shift+G"], ["split-v", "Split vertical"], ["split-h", "Split horizontal"]].map(([v, l]) => [(S.view === v ? "◉ " : "○ ") + l, () => setView(v)]),
+    "-", [chk(L.focus) + "Focus terminals (hide all panels)   Ctrl+Shift+Z", toggleFocus],
+    ["⟲ Reset view to default   Ctrl+Shift+0", resetLayout],
     "-", ["◐ Theme…", () => typeof themeMenu === "function" ? themeMenu() : settingsDlg()],
   ]);
 }

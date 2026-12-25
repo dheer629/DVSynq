@@ -2,7 +2,7 @@
 
 [Test report](README.md) · 30 test cases
 
-## TC-050 DVSynq Connect: sessions by folder, open LONDON over SSH
+## TC-064 DVSynq Connect: sessions by folder, open LONDON over SSH
 
 **✅ Passed** · 1.0 s
 
@@ -16,11 +16,11 @@
 - ✅ Connect panel lists the PROD sessions by folder
 - ✅ LONDON connected to the real SSH host
 
-![TC-050: DVSynq Connect: sessions by folder, open LONDON over SSH](images/tc-050.webp)
+![TC-064: DVSynq Connect: sessions by folder, open LONDON over SSH](images/tc-064.webp)
 
-## TC-051 New session editor (password, logon action, startup command, logging)
+## TC-065 New session editor (password, logon action, startup command, logging)
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -33,11 +33,11 @@
 - ✅ session saved in E2E/UI
 - ✅ password stored encrypted (not in sessions.json)
 
-![TC-051: New session editor (password, logon action, startup command, logging)](images/tc-051.webp)
+![TC-065: New session editor (password, logon action, startup command, logging)](images/tc-065.webp)
 
-## TC-052 Session settings: all 25 pages, every field saved and restored
+## TC-066 Session settings: all 25 pages, every field saved and restored
 
-**✅ Passed** · 7.0 s
+**✅ Passed** · 6.8 s
 
 **Steps**
 
@@ -61,59 +61,59 @@
 - ✅ saving again without typing them keeps both
 - ✅ the stored-session list can be filtered
 
-![TC-052: appearance](images/tc-052-appearance.webp)
+![TC-066: appearance](images/tc-066-appearance.webp)
 
-![TC-052: auth](images/tc-052-auth.webp)
+![TC-066: auth](images/tc-066-auth.webp)
 
-![TC-052: automation](images/tc-052-automation.webp)
+![TC-066: automation](images/tc-066-automation.webp)
 
-![TC-052: behaviour](images/tc-052-behaviour.webp)
+![TC-066: behaviour](images/tc-066-behaviour.webp)
 
-![TC-052: bell](images/tc-052-bell.webp)
+![TC-066: bell](images/tc-066-bell.webp)
 
-![TC-052: colours](images/tc-052-colours.webp)
+![TC-066: colours](images/tc-066-colours.webp)
 
-![TC-052: connection](images/tc-052-connection.webp)
+![TC-066: connection](images/tc-066-connection.webp)
 
-![TC-052: data](images/tc-052-data.webp)
+![TC-066: data](images/tc-066-data.webp)
 
-![TC-052: features](images/tc-052-features.webp)
+![TC-066: features](images/tc-066-features.webp)
 
-![TC-052: hostkeys](images/tc-052-hostkeys.webp)
+![TC-066: hostkeys](images/tc-066-hostkeys.webp)
 
-![TC-052: kex](images/tc-052-kex.webp)
+![TC-066: kex](images/tc-066-kex.webp)
 
-![TC-052: keyboard](images/tc-052-keyboard.webp)
+![TC-066: keyboard](images/tc-066-keyboard.webp)
 
-![TC-052: localsh](images/tc-052-localsh.webp)
+![TC-066: localsh](images/tc-066-localsh.webp)
 
-![TC-052: logging](images/tc-052-logging.webp)
+![TC-066: logging](images/tc-066-logging.webp)
 
-![TC-052: proxy](images/tc-052-proxy.webp)
+![TC-066: proxy](images/tc-066-proxy.webp)
 
-![TC-052: selection](images/tc-052-selection.webp)
+![TC-066: selection](images/tc-066-selection.webp)
 
-![TC-052: serial](images/tc-052-serial.webp)
+![TC-066: serial](images/tc-066-serial.webp)
 
-![TC-052: session](images/tc-052-session.webp)
+![TC-066: session](images/tc-066-session.webp)
 
-![TC-052: ssh](images/tc-052-ssh.webp)
+![TC-066: ssh](images/tc-066-ssh.webp)
 
-![TC-052: telnet](images/tc-052-telnet.webp)
+![TC-066: telnet](images/tc-066-telnet.webp)
 
-![TC-052: terminal](images/tc-052-terminal.webp)
+![TC-066: terminal](images/tc-066-terminal.webp)
 
-![TC-052: translation](images/tc-052-translation.webp)
+![TC-066: translation](images/tc-066-translation.webp)
 
-![TC-052: tunnels](images/tc-052-tunnels.webp)
+![TC-066: tunnels](images/tc-066-tunnels.webp)
 
-![TC-052: window](images/tc-052-window.webp)
+![TC-066: window](images/tc-066-window.webp)
 
-![TC-052: x11](images/tc-052-x11.webp)
+![TC-066: x11](images/tc-066-x11.webp)
 
-## TC-053 Session options work on a live server (size, environment, compression, keys, look, log)
+## TC-067 Session options work on a live server (size, environment, compression, keys, look, log)
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 2.4 s
 
 **Steps**
 
@@ -133,9 +133,9 @@
 - ✅ font size, cursor, colours and scrollback of this session only
 - ✅ session log is written
 
-![TC-053: Session options work on a live server (size, environment, compression, keys, look, log)](images/tc-053.webp)
+![TC-067: Session options work on a live server (size, environment, compression, keys, look, log)](images/tc-067.webp)
 
-## TC-054 Character set, server title, line ends, plain paste
+## TC-068 Character set, server title, line ends, plain paste
 
 **✅ Passed** · 2.1 s
 
@@ -154,9 +154,9 @@
 - ✅ implicit CR in every LF: 'two' starts in the first column
 - ✅ bracketed paste switched off: only the text is sent
 
-![TC-054: Character set, server title, line ends, plain paste](images/tc-054.webp)
+![TC-068: Character set, server title, line ends, plain paste](images/tc-068.webp)
 
-## TC-055 Close on exit and warn before closing
+## TC-069 Close on exit and warn before closing
 
 **✅ Passed** · 6.3 s
 
@@ -174,9 +174,9 @@
 - ✅ 'Only on clean exit': stays after an error
 - ✅ 'Only on clean exit': closes after a normal exit
 
-![TC-055: Close on exit and warn before closing](images/tc-055.webp)
+![TC-069: Close on exit and warn before closing](images/tc-069.webp)
 
-## TC-056 Credential vault identity (shared by sessions)
+## TC-070 Credential vault identity (shared by sessions)
 
 **✅ Passed** · 0.3 s
 
@@ -189,9 +189,9 @@
 
 - ✅ identity saved in vault
 
-![TC-056: Credential vault identity (shared by sessions)](images/tc-056.webp)
+![TC-070: Credential vault identity (shared by sessions)](images/tc-070.webp)
 
-## TC-057 Connect using the vault identity
+## TC-071 Connect using the vault identity
 
 **✅ Passed** · 0.6 s
 
@@ -203,11 +203,11 @@
 
 - ✅ connected with vault identity (no password prompt)
 
-![TC-057: Connect using the vault identity](images/tc-057.webp)
+![TC-071: Connect using the vault identity](images/tc-071.webp)
 
-## TC-058 Credential vault: add, use, delete
+## TC-072 Credential vault: add, use, delete
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -222,9 +222,9 @@
 - ✅ a session signs in with it
 - ✅ identity deleted
 
-![TC-058: Credential vault: add, use, delete](images/tc-058.webp)
+![TC-072: Credential vault: add, use, delete](images/tc-072.webp)
 
-## TC-059 DVSynq Vault + DVSynq Brain / Agents identity
+## TC-073 DVSynq Vault + DVSynq Brain / Agents identity
 
 **✅ Passed** · 0.5 s
 
@@ -240,9 +240,9 @@
 - ✅ approval selector is labelled for DVSynq Agents
 - ✅ agent system prompt carries the brand and every module
 
-![TC-059: DVSynq Vault + DVSynq Brain / Agents identity](images/tc-059.webp)
+![TC-073: DVSynq Vault + DVSynq Brain / Agents identity](images/tc-073.webp)
 
-## TC-060 Folder menu: new, rename, connect all, delete with or without sessions
+## TC-074 Folder menu: new, rename, connect all, delete with or without sessions
 
 **✅ Passed** · 3.9 s
 
@@ -261,11 +261,11 @@
 - ✅ Delete folder keeps its session
 - ✅ Delete folder and sessions asks, then deletes both
 
-![TC-060: Folder menu: new, rename, connect all, delete with or without sessions](images/tc-060.webp)
+![TC-074: Folder menu: new, rename, connect all, delete with or without sessions](images/tc-074.webp)
 
-## TC-061 Session menu, hover card, drag to a folder, filter
+## TC-075 Session menu, hover card, drag to a folder, filter
 
-**✅ Passed** · 24.7 s
+**✅ Passed** · 24.6 s
 
 **Steps**
 
@@ -289,9 +289,9 @@
 - ✅ the filter narrows the tree
 - ✅ all folders collapsed
 
-![TC-061: Session menu, hover card, drag to a folder, filter](images/tc-061.webp)
+![TC-075: Session menu, hover card, drag to a folder, filter](images/tc-075.webp)
 
-## TC-062 Session context menu: delete
+## TC-076 Session context menu: delete
 
 **✅ Passed** · 0.6 s
 
@@ -305,9 +305,9 @@
 
 - ✅ session deleted via context menu
 
-![TC-062: Session context menu: delete](images/tc-062.webp)
+![TC-076: Session context menu: delete](images/tc-076.webp)
 
-## TC-063 Import SuperPuTTY Sessions.XML
+## TC-077 Import SuperPuTTY Sessions.XML
 
 **✅ Passed** · 0.5 s
 
@@ -321,9 +321,9 @@
 - ✅ 2 sessions imported from SuperPuTTY XML
 - ✅ folders preserved (E2E/ALPHA, E2E/CHARLIE)
 
-![TC-063: Import SuperPuTTY Sessions.XML](images/tc-063.webp)
+![TC-077: Import SuperPuTTY Sessions.XML](images/tc-077.webp)
 
-## TC-064 Import OpenSSH config (with LocalForward)
+## TC-078 Import OpenSSH config (with LocalForward)
 
 **✅ Passed** · 0.1 s
 
@@ -336,9 +336,9 @@
 
 - ✅ ssh_config host imported with its LocalForward
 
-![TC-064: Import OpenSSH config (with LocalForward)](images/tc-064.webp)
+![TC-078: Import OpenSSH config (with LocalForward)](images/tc-078.webp)
 
-## TC-065 Import from MobaXterm, SecureCRT and OpenSSH
+## TC-079 Import from MobaXterm, SecureCRT and OpenSSH
 
 **✅ Passed** · 0.3 s
 
@@ -353,11 +353,11 @@
 - ✅ SecureCRT session (hexadecimal port)
 - ✅ OpenSSH config with a jump host
 
-![TC-065: Import from MobaXterm, SecureCRT and OpenSSH](images/tc-065.webp)
+![TC-079: Import from MobaXterm, SecureCRT and OpenSSH](images/tc-079.webp)
 
-## TC-066 Import SuperPuTTY Sessions.XML + PuTTY .reg together (Tools -> Import)
+## TC-080 Import SuperPuTTY Sessions.XML + PuTTY .reg together (Tools -> Import)
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -372,9 +372,9 @@
 - ✅ serial session shown as COM3 @ 9600
 - ✅ results table lists every session with its tunnels
 
-![TC-066: Import SuperPuTTY Sessions.XML + PuTTY .reg together (Tools -> Import)](images/tc-066.webp)
+![TC-080: Import SuperPuTTY Sessions.XML + PuTTY .reg together (Tools -> Import)](images/tc-080.webp)
 
-## TC-067 Imported fields mapped correctly (folders, ports, forwards, keepalive, proxy, serial)
+## TC-081 Imported fields mapped correctly (folders, ports, forwards, keepalive, proxy, serial)
 
 **✅ Passed** · 0.4 s
 
@@ -396,9 +396,9 @@
 - ✅ session tree starts with every folder collapsed
 - ✅ session tree shows PROD/ALPHA\|BRAVO\|DELTA and PuTTY folders
 
-![TC-067: Imported fields mapped correctly (folders, ports, forwards, keepalive, proxy, serial)](images/tc-067.webp)
+![TC-081: Imported fields mapped correctly (folders, ports, forwards, keepalive, proxy, serial)](images/tc-081.webp)
 
-## TC-068 Session editor shows the imported tunnels
+## TC-082 Session editor shows the imported tunnels
 
 **✅ Passed** · 0.2 s
 
@@ -412,9 +412,9 @@
 - ✅ PuTTY-style Tunnels page lists the inherited forwards
 - ✅ settings window has the PuTTY categories
 
-![TC-068: Session editor shows the imported tunnels](images/tc-068.webp)
+![TC-082: Session editor shows the imported tunnels](images/tc-082.webp)
 
-## TC-069 Export sessions as OpenSSH config
+## TC-083 Export sessions as OpenSSH config
 
 **✅ Passed** · 0.0 s
 
@@ -427,9 +427,9 @@
 
 - ✅ ssh_config export
 
-![TC-069: Export sessions as OpenSSH config](images/tc-069.webp)
+![TC-083: Export sessions as OpenSSH config](images/tc-083.webp)
 
-## TC-070 Export to OpenSSH config and re-import (round trip)
+## TC-084 Export to OpenSSH config and re-import (round trip)
 
 **✅ Passed** · 0.0 s
 
@@ -444,11 +444,11 @@
 - ✅ OpenSSH export contains LocalForward / DynamicForward / RemoteForward
 - ✅ re-import of exported config keeps the 3 forwards
 
-![TC-070: Export to OpenSSH config and re-import (round trip)](images/tc-070.webp)
+![TC-084: Export to OpenSSH config and re-import (round trip)](images/tc-084.webp)
 
-## TC-071 Configuration export: everything to one file, passwords encrypted with a passphrase
+## TC-085 Configuration export: everything to one file, passwords encrypted with a passphrase
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 
@@ -463,11 +463,11 @@
 - ✅ passwords and the API key are encrypted, never in plain text
 - ✅ dialog shows what was exported
 
-![TC-071: Configuration export: everything to one file, passwords encrypted with a passphrase](images/tc-071.webp)
+![TC-085: Configuration export: everything to one file, passwords encrypted with a passphrase](images/tc-085.webp)
 
-## TC-072 Configuration import: preview, wrong passphrase refused, merge restores sessions + passwords + settings, backup first
+## TC-086 Configuration import: preview, wrong passphrase refused, merge restores sessions + passwords + settings, backup first
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -485,9 +485,9 @@
 - ✅ the configuration before the import was backed up
 - ✅ Connect panel shows the restored session at once
 
-![TC-072: Configuration import: preview, wrong passphrase refused, merge restores sessions + passwords + settings, backup first](images/tc-072.webp)
+![TC-086: Configuration import: preview, wrong passphrase refused, merge restores sessions + passwords + settings, backup first](images/tc-086.webp)
 
-## TC-073 CLI: dvsynq config --export / --import (move to a new PC)
+## TC-087 CLI: dvsynq config --export / --import (move to a new PC)
 
 **✅ Passed** · 0.5 s
 
@@ -503,11 +503,11 @@
 - ✅ the new PC has every session
 - ✅ passwords decrypted on the new PC
 
-![TC-073: CLI: dvsynq config --export / --import (move to a new PC)](images/tc-073.webp)
+![TC-087: CLI: dvsynq config --export / --import (move to a new PC)](images/tc-087.webp)
 
-## TC-074 Layouts: save, close all, restore
+## TC-088 Layouts: save, close all, restore
 
-**✅ Passed** · 6.3 s
+**✅ Passed** · 6.4 s
 
 **Steps**
 
@@ -521,11 +521,11 @@
 - ✅ layout saved
 - ✅ layout restored 5 tabs
 
-![TC-074: Layouts: save, close all, restore](images/tc-074.webp)
+![TC-088: Layouts: save, close all, restore](images/tc-088.webp)
 
-## TC-075 Layouts: save, load, delete
+## TC-089 Layouts: save, load, delete
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.5 s
 
 **Steps**
 
@@ -540,11 +540,11 @@
 - ✅ layout loaded: both tabs and the grid are back
 - ✅ layout deleted
 
-![TC-075: Layouts: save, load, delete](images/tc-075.webp)
+![TC-089: Layouts: save, load, delete](images/tc-089.webp)
 
-## TC-076 Restart: the last workspace can be restored
+## TC-090 Restart: the last workspace can be restored
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.3 s
 
 **Steps**
 
@@ -559,9 +559,9 @@
 - ✅ sessions, settings and snippets are still there
 - ✅ two DVSynq windows in one browser do not lock each other out
 
-![TC-076: Restart: the last workspace can be restored](images/tc-076.webp)
+![TC-090: Restart: the last workspace can be restored](images/tc-090.webp)
 
-## TC-077 Settings: all four pages, every setting saved, reloaded and used
+## TC-091 Settings: all four pages, every setting saved, reloaded and used
 
 **✅ Passed** · 3.3 s
 
@@ -583,17 +583,17 @@
 - ✅ font size is used at once
 - ✅ your own dangerous and safe patterns change the colour everywhere
 
-![TC-077: ai](images/tc-077-ai.webp)
+![TC-091: ai](images/tc-091-ai.webp)
 
-![TC-077: g](images/tc-077-g.webp)
+![TC-091: g](images/tc-091-g.webp)
 
-![TC-077: h](images/tc-077-h.webp)
+![TC-091: h](images/tc-091-h.webp)
 
-![TC-077: t](images/tc-077-t.webp)
+![TC-091: t](images/tc-091-t.webp)
 
-## TC-078 Settings that act on connecting: SFTP, logging, latency, confirm, default user
+## TC-092 Settings that act on connecting: SFTP, logging, latency, confirm, default user
 
-**✅ Passed** · 7.3 s
+**✅ Passed** · 6.6 s
 
 **Steps**
 
@@ -609,11 +609,11 @@
 - ✅ 'Default username' is used when none is typed
 - ✅ a tab closed while it connects is gone for good
 
-![TC-078: Settings that act on connecting: SFTP, logging, latency, confirm, default user](images/tc-078.webp)
+![TC-092: Settings that act on connecting: SFTP, logging, latency, confirm, default user](images/tc-092.webp)
 
-## TC-079 Session window: saved list, connection type, forwards list, proxy test
+## TC-093 Session window: saved list, connection type, forwards list, proxy test
 
-**✅ Passed** · 3.1 s
+**✅ Passed** · 3.2 s
 
 **Steps**
 
@@ -639,4 +639,4 @@
 - ✅ ... and says when there is none
 - ✅ Delete removes the chosen session
 
-![TC-079: Session window: saved list, connection type, forwards list, proxy test](images/tc-079.webp)
+![TC-093: Session window: saved list, connection type, forwards list, proxy test](images/tc-093.webp)

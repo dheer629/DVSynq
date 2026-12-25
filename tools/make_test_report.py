@@ -80,6 +80,8 @@ def pictures(c: dict, res: dict) -> list[tuple[str, str]]:
     pages = [p for p in extra if re.match(rf"{sid}__?(page|panel|settings)_|{sid}_[a-z]", p.name) and c["suite"] == "complete_sweep"]
     single = [p for p in extra if re.match(rf"{sid}[a-z]_", p.name)]
     main = [shots / c["run"]["shot"]] if c["run"].get("shot") and (shots / c["run"]["shot"]).exists() else []
+    if c["suite"] in ("keys_sweep", "export_sweep") and extra:
+        return [(str(p), re.sub(rf"^{sid}[a-z]?_", "", p.stem).replace("_", " ").replace("-", " ")) for p in extra]
     if pages:
         return [(str(p), p.stem.split("_")[-1].replace("-", " ")) for p in pages]
     if c["suite"] in ("complete_sweep", "brain_tools_sweep", "chat_sweep", "capture_sweep") and single:

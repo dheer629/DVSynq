@@ -2,7 +2,7 @@
 
 [Test report](README.md) · 5 test cases
 
-## TC-183 DVSynq Kube: health sweep + pods (kubectl stand-in: no cluster on this machine)
+## TC-197 DVSynq Kube: health sweep + pods (kubectl stand-in: no cluster on this machine)
 
 **✅ Passed** · 0.3 s
 
@@ -19,9 +19,9 @@
 - ✅ pods view runs the literal command (no variables)
 - ✅ pods: web Running
 
-![TC-183: DVSynq Kube: health sweep + pods (kubectl stand-in: no cluster on this machine)](images/tc-183.webp)
+![TC-197: DVSynq Kube: health sweep + pods (kubectl stand-in: no cluster on this machine)](images/tc-197.webp)
 
-## TC-184 DVSynq Kube: previous logs of the crash-looping pod (root cause)
+## TC-198 DVSynq Kube: previous logs of the crash-looping pod (root cause)
 
 **✅ Passed** · 0.4 s
 
@@ -36,9 +36,9 @@
 - ✅ runtime had discarded the previous log -> fell back to the current container and said so
 - ✅ commands are literal (kubectl -n prod-demo logs crashy ...)
 
-![TC-184: DVSynq Kube: previous logs of the crash-looping pod (root cause)](images/tc-184.webp)
+![TC-198: DVSynq Kube: previous logs of the crash-looping pod (root cause)](images/tc-198.webp)
 
-## TC-185 DVSynq Kube: changing actions are typed for review, never run; injection refused
+## TC-199 DVSynq Kube: changing actions are typed for review, never run; injection refused
 
 **✅ Passed** · 3.7 s
 
@@ -56,9 +56,9 @@
 - ✅ shell injection in a namespace is refused
 - ✅ switching hosts clears the Kubernetes target and result
 
-![TC-185: DVSynq Kube: changing actions are typed for review, never run; injection refused](images/tc-185.webp)
+![TC-199: DVSynq Kube: changing actions are typed for review, never run; injection refused](images/tc-199.webp)
 
-## TC-186 DVSynq Pulse: host health checked against /proc and df on the host
+## TC-200 DVSynq Pulse: host health checked against /proc and df on the host
 
 **✅ Passed** · 2.9 s
 
@@ -81,9 +81,9 @@
 - ✅ the probe is visible in the terminal, not hidden
 - ✅ overall state pill shown
 
-![TC-186: DVSynq Pulse: host health checked against /proc and df on the host](images/tc-186.webp)
+![TC-200: DVSynq Pulse: host health checked against /proc and df on the host](images/tc-200.webp)
 
-## TC-187 DVSynq Pulse: thresholds (warn / crit) and failed units
+## TC-201 DVSynq Pulse: thresholds (warn / crit) and failed units
 
 **✅ Passed** · 0.0 s
 
@@ -98,4 +98,4 @@
 - ✅ 98% memory and 97% disk -> crit
 - ✅ failed systemd unit reported
 
-![TC-187: DVSynq Pulse: thresholds (warn / crit) and failed units](images/tc-187.webp)
+![TC-201: DVSynq Pulse: thresholds (warn / crit) and failed units](images/tc-201.webp)

@@ -1,4 +1,4 @@
-# Features of DVSynq 1.1.41
+# Features of DVSynq 1.1.42
 
 [Test report](README.md)
 
@@ -9,13 +9,13 @@ This list is read from the running application, so nothing is missing. The tests
 | Menu | Entries |
 |---|---|
 | File | New session…, Quick connect, Import sessions / restore configuration…, Export configuration (backup)…, Credential vault…, Session layouts…, Session logs…, Open text file…, Save tab output to file, Export output of terminals…, Open data folder, Settings… |
-| Edit | Copy, Paste, Select all, Find in this tab…, Replace in copy…, Find next, Find previous, Go to line…, Pass Ctrl keys to shell, Find in all tabs…, Toggle bookmark, List bookmarks, Copy all output, Clear scrollback, Send Ctrl+C |
+| Edit | Copy, Paste, Select all, Find in this tab…, Replace in copy…, Find next, Find previous, Go to line…, Pass Ctrl and Alt keys to shell, Find in all tabs…, Toggle bookmark, List bookmarks, Copy all output, Clear scrollback, Send Ctrl+C |
 | Session | New session…, Change Settings…, Tunnels / port forwarding…, Check tunnels, Duplicate session, Reconnect, Rename tab…, Tab colour…, Save as session…, Open file transfer for this session, Record macro, Start logging, Stop logging, Close tab |
 | Window | Tabs, Grid, Split vertical, Split horizontal, Find a tab…, Next tab, Previous tab, Close all tabs |
 | View | Minimal look (SuperPuTTY style), Quick-access toolbar (all buttons), Always show host/IP in the session tree, Command bar (bottom), Always start in the minimal view, Sessions, Tunnels, Snippets / Flow, Transfer (SFTP/SCP), Kube, Pulse (monitoring), Memory (knowledge base, history), Documents / MOPs, Hot-button toolbar, Button bar (snippet buttons), Command bar, Tabs, Grid, Split vertical, Split horizontal, Focus terminals, Reset view to default, Theme… |
 | Tools | Find in all tabs…, Filter lines (grep output)…, Compare tabs (diff)…, Screenshot of this terminal, Screenshots of all tabs, Screenshot of the DVSynq window, Text workbench…, Regex tester…, Multi-tab command mode, MultiExec (mirror keystrokes), New tunnel…, Network tools…, JWT decoder…, Scripts…, New MOP…, New cheat sheet…, Command palette… |
 | AI | DVSynq Brain (AI assistant), Explain selected output, Diagnose the active tab, Safe diagnosis · Evidence only…, Insight - root cause analysis…, AI settings (provider, key, sign in)… |
-| Help | User guide, Keyboard shortcuts, Command palette, Releases and updates on GitHub, Open data and log folder, About DVSynq AI |
+| Help | User guide, Show the key of every button, Keyboard shortcuts, Command palette, Releases and updates on GitHub, Open data and log folder, About DVSynq AI |
 
 ## Panels
 
@@ -84,6 +84,9 @@ This list is read from the running application, so nothing is missing. The tests
 
 | Keys | Action |
 |---|---|
+| `Alt` | Show a key on every button, also in dialogs. Type it to press the button |
+| `Alt+F / E / V / S / T / A / W / H` | Open a menu. Then type the underlined letter |
+| `↑ / ↓ / Enter / Esc` | Move in a menu / choose / close |
 | `Ctrl+F` | Find in the current terminal or editor |
 | `Ctrl+H` | Replace in an editor or a copy of terminal output |
 | `F3 / Shift+F3` | Next / previous match |
@@ -93,6 +96,8 @@ This list is read from the running application, so nothing is missing. The tests
 | `Ctrl+F2 / F2 / Shift+F2` | Toggle / next / previous bookmark |
 | `Ctrl+Shift+L / K / Y` | Filter / compare / text workbench |
 | `Ctrl+Shift+J` | Screenshot of this terminal |
+| `Ctrl+F10 / Ctrl+F11` | Screenshots of all tabs / of the DVSynq window |
+| `Ctrl+F12` | Export output of terminals |
 | `Ctrl+N / Ctrl+T` | New session / quick connect |
 | `Ctrl+O / Ctrl+S` | Open text / save output or editor file |
 | `Ctrl+W / Ctrl+F4` | Close active session |
@@ -102,6 +107,11 @@ This list is read from the running application, so nothing is missing. The tests
 | `Ctrl+1 … 8 / Ctrl+9` | Tab 1–8 / last tab |
 | `Ctrl+Shift+D / B` | Duplicate / multi-tab mode |
 | `Ctrl+Shift+A / S` | AI assistant / transfer |
+| `Ctrl+Shift+1 … 7` | Sessions, Tunnels, Snippets, Kube, Pulse, Memory, Documents |
+| `Ctrl+Shift+R` | Reconnect |
+| `Ctrl+Shift+O / U` | Change settings / check tunnels |
+| `Ctrl+Shift+I / X` | Import / export configuration |
+| `Ctrl+F9` | Start / stop macro recording |
 | `Ctrl+A / Ctrl+C / Ctrl+V` | Select all / copy / paste |
 | `Ctrl+X / Ctrl+Z / Ctrl+Y` | Cut / undo / redo in text fields |
 | `Ctrl+Insert / Shift+Insert` | Copy selection / paste in terminal |

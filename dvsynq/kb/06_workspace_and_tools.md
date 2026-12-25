@@ -2,7 +2,9 @@
 
 ## Windows keyboard shortcuts
 
-Press **Ctrl+/** for a searchable guide. In the desktop app, select **Edit → Pass Ctrl keys to shell** to restore terminal control sequences for shell editors. Browsers may reserve shortcuts such as Ctrl+W and Ctrl+T.
+Tap **Alt** to see a key on every button and field, also in dialogs. Type it to press the button. Esc goes back. Pointing at a button shows its keys, and every menu entry has an underlined letter.
+
+Press **Ctrl+/** for a searchable guide. In the desktop app, select **Edit → Pass Ctrl and Alt keys to shell** to restore terminal control sequences for shell editors. Browsers may reserve shortcuts such as Ctrl+W and Ctrl+T.
 
 | Keys | Action |
 |---|---|
@@ -13,6 +15,10 @@ Press **Ctrl+/** for a searchable guide. In the desktop app, select **Edit → P
 | Ctrl+G | Go to a line in output or an editor |
 | Ctrl+N, Ctrl+T, Ctrl+O | New session, quick connect, open a text file |
 | Ctrl+S | Save terminal output, the current file or the editable copy |
+| Ctrl+Shift+1 to 7 | Show or hide Sessions, Tunnels, Snippets, Kube, Pulse, Memory, Documents |
+| Ctrl+Shift+R | Reconnect |
+| Ctrl+F9 | Record a macro |
+| Ctrl+F10, Ctrl+F11, Ctrl+F12 | Screenshots of all tabs, of the window, export terminal output |
 | Ctrl+Tab, Ctrl+Shift+Tab | Next or previous tab. Ctrl+PgDn and Ctrl+PgUp also work. |
 | Ctrl+1 through Ctrl+8, Ctrl+9 | Jump to a numbered tab or the last tab |
 | Ctrl+W, Ctrl+F4 | Close the active terminal using its confirmation setting |

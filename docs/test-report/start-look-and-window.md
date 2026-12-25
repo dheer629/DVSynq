@@ -48,7 +48,7 @@
 
 **Checked results**
 
-- ✅ status bar: just 'DVSynq AI v1.1.41' (opens About)
+- ✅ status bar: just 'DVSynq AI v1.1.42' (opens About)
 - ✅ toolbar: no name or LinkedIn; Import and Export visible with their words
 - ✅ toolbar module buttons: Brain, Transfer, Kube, Pulse, Memory
 - ✅ every toolbar control fits and nothing overlaps
@@ -156,7 +156,7 @@
 
 ## TC-009 Minimal look (SuperPuTTY style): menu bar + quick connect + sessions; View -> Full toolbar
 
-**✅ Passed** · 3.1 s
+**✅ Passed** · 3.2 s
 
 **Steps**
 
@@ -434,7 +434,7 @@
 
 ## TC-024 System theme follows Windows light/dark mode live (white CLI in light mode)
 
-**✅ Passed** · 1.3 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -465,7 +465,7 @@
 
 ## TC-026 Workspace: resize docks with splitters
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -500,7 +500,7 @@
 
 ## TC-028 Workspace: split a dock into resizable panes
 
-**✅ Passed** · 0.6 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -554,7 +554,7 @@
 
 ## TC-031 Workspace: focus mode + Reset view (Ctrl+Shift+0)
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -572,7 +572,7 @@
 
 ## TC-032 Hot-button toolbar above the terminals
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -630,7 +630,7 @@
 - ✅ Edit > Find, Find next, Find previous move the match
 - ✅ Edit > Replace in copy
 - ✅ Edit > Go to line
-- ✅ Edit > Pass Ctrl keys to shell: Ctrl+N goes to the shell
+- ✅ Edit > Pass Ctrl and Alt keys to shell: Ctrl+N goes to the shell
 - ✅ switched off again: Ctrl+N opens New session
 - ✅ Edit > Find in all tabs
 - ✅ Edit > Toggle bookmark, List bookmarks
@@ -670,7 +670,7 @@
 
 ## TC-036 Menu View: every entry
 
-**✅ Passed** · 11.0 s
+**✅ Passed** · 10.8 s
 
 **Steps**
 
@@ -716,7 +716,7 @@
 
 ## TC-037 Menu Tools: every entry
 
-**✅ Passed** · 19.1 s
+**✅ Passed** · 18.9 s
 
 **Steps**
 
@@ -784,7 +784,7 @@
 
 ## TC-039 Menu Window: every entry
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 3.6 s
 
 **Steps**
 
@@ -807,7 +807,7 @@
 
 ## TC-040 Menu Help: every entry
 
-**✅ Passed** · 3.2 s
+**✅ Passed** · 3.5 s
 
 **Steps**
 
@@ -818,6 +818,7 @@
 - ✅ Help > User guide
 - ✅ Help > Keyboard shortcuts
 - ✅ Help > About DVSynq AI
+- ✅ Help > Show the key of every button
 - ✅ Help > Command palette
 - ✅ Help > Releases and updates opens the project page
 - ✅ Help > Open data and log folder
@@ -865,7 +866,7 @@
 
 **Checked results**
 
-- ✅ all 101 menu entries of the running app were used
+- ✅ all 102 menu entries of the running app were used
 
 ## TC-043 Command palette (Ctrl+Shift+P)
 
@@ -886,7 +887,7 @@
 
 ## TC-044 Command palette: every entry runs
 
-**✅ Passed** · 13.5 s
+**✅ Passed** · 13.7 s
 
 **Steps**
 
@@ -1003,7 +1004,7 @@
 
 ## TC-048 Quick-access toolbar: every button and the search results buttons
 
-**✅ Passed** · 6.8 s
+**✅ Passed** · 7.2 s
 
 **Steps**
 
@@ -1038,7 +1039,7 @@
 
 ## TC-049 The window loses its connection to DVSynq
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 

@@ -329,6 +329,13 @@ async def run(only: set[str]) -> int:
 
         async def views():
             await save("workspace")
+            await js("setUiMode('full'); showPanel('agent')")
+            await nap(1.2)
+            await js("document.querySelectorAll('.toast').forEach(t => t.remove()); KeyTips.show()")
+            await nap()
+            await save("key-tips")
+            await js("KeyTips.hide(); setUiMode('minimal')")
+            await nap(1.0)
             await js("setView('grid')")
             await nap(0.8)
             await save("grid-view")

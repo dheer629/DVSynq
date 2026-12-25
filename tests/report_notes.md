@@ -19,14 +19,14 @@ All names, hosts and people in the pictures are invented.
 - **AI provider accounts.** All 16 providers were tested against a local server that checks the request. No request went to the providers themselves.
 - **Kubernetes.** On this machine, sample cluster data answered `kubectl`. GitHub Actions runs the same tests on a real cluster.
 - **Remote Desktop, VNC, PuTTY and WinSCP.** The test checks that DVSynq starts the program with the right command. The programs were stand-ins.
-- **Windows.** GitHub Actions builds the installer, runs the unit tests on Windows and starts the installed app. The Windows "choose a file" window must be tested by hand.
+- **Windows.** GitHub Actions builds the installer, runs the unit tests on Windows and starts the installed app. There it also taps Alt in the real window, puts a picture on the real clipboard and saves pictures and terminal output in Downloads. The Windows "choose a file" window must be tested by hand.
 
 ## Run it yourself
 
 On a Linux machine you can discard (it creates accounts and starts SSH servers):
 
 ```bash
-sudo apt-get install -y openssh-server netcat-openbsd putty-tools socat inetutils-telnetd xvfb x11-utils xauth
+sudo apt-get install -y openssh-server netcat-openbsd putty-tools socat inetutils-telnetd xvfb x11-utils xauth poppler-utils
 python -m pip install -r requirements-dev.txt playwright reportlab python-docx openpyxl python-pptx
 python -m playwright install --with-deps chromium
 bash tests/e2e/run_all.sh /tmp/results

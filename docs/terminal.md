@@ -24,7 +24,7 @@ Three marks tell you where you are. They are independent of each other.
 
 ## Copy and paste
 
-Selecting text copies it, and a right-click pastes, as in PuTTY. **Shift+right-click** opens the menu. **Ctrl+C** copies a selection, or interrupts the running command when nothing is selected. **Edit → Pass Ctrl keys to shell** sends all Ctrl keys to the shell, for terminal editors.
+Selecting text copies it, and a right-click pastes, as in PuTTY. **Shift+right-click** opens the menu. **Ctrl+C** copies a selection, or interrupts the running command when nothing is selected. **Edit → Pass Ctrl and Alt keys to shell** sends all Ctrl keys to the shell, for terminal editors.
 
 ## Send one command to several hosts
 

@@ -2,7 +2,7 @@
 
 [Test report](README.md) · 8 test cases
 
-## TC-135 DVSynq Flow: snippets, macros, MultiExec and scripts in one panel
+## TC-149 DVSynq Flow: snippets, macros, MultiExec and scripts in one panel
 
 **✅ Passed** · 2.2 s
 
@@ -20,11 +20,11 @@
 - ✅ MultiExec toggled from Flow
 - ✅ Python scripts opened from Flow
 
-![TC-135: DVSynq Flow: snippets, macros, MultiExec and scripts in one panel](images/tc-135.webp)
+![TC-149: DVSynq Flow: snippets, macros, MultiExec and scripts in one panel](images/tc-149.webp)
 
-## TC-136 Button bar snippet
+## TC-150 Button bar snippet
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -35,11 +35,11 @@
 
 - ✅ button-bar snippet ran df -h
 
-![TC-136: Button bar snippet](images/tc-136.webp)
+![TC-150: Button bar snippet](images/tc-150.webp)
 
-## TC-137 Command builder snippet with {{placeholder}} choices
+## TC-151 Command builder snippet with {{placeholder}} choices
 
-**✅ Passed** · 0.6 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -50,9 +50,9 @@
 
 - ✅ builder filled placeholder and ran it (real svc-b.log)
 
-![TC-137: Command builder snippet with {{placeholder}} choices](images/tc-137.webp)
+![TC-151: Command builder snippet with {{placeholder}} choices](images/tc-151.webp)
 
-## TC-138 Snippet stops on focus change without retargeting
+## TC-152 Snippet stops on focus change without retargeting
 
 **✅ Passed** · 0.7 s
 
@@ -67,11 +67,11 @@
 - ✅ focus change cancelled remaining lines
 - ✅ new focus received no lines
 
-![TC-138: Snippet stops on focus change without retargeting](images/tc-138.webp)
+![TC-152: Snippet stops on focus change without retargeting](images/tc-152.webp)
 
-## TC-139 Snippet menu: every entry; delete a macro
+## TC-153 Snippet menu: every entry; delete a macro
 
-**✅ Passed** · 4.1 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -92,11 +92,11 @@
 - ✅ Snippet menu > Delete
 - ✅ a macro can be deleted
 
-![TC-139: Snippet menu: every entry; delete a macro](images/tc-139.webp)
+![TC-153: Snippet menu: every entry; delete a macro](images/tc-153.webp)
 
-## TC-140 Macro record + replay
+## TC-154 Macro record + replay
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -108,9 +108,9 @@
 - ✅ macro recorded
 - ✅ macro replayed
 
-![TC-140: Macro record + replay](images/tc-140.webp)
+![TC-154: Macro record + replay](images/tc-154.webp)
 
-## TC-141 SecureCRT-style Python script (dt API)
+## TC-155 SecureCRT-style Python script (dt API)
 
 **✅ Passed** · 0.4 s
 
@@ -123,9 +123,9 @@
 
 - ✅ Python script opened a session and ran a real command
 
-![TC-141: SecureCRT-style Python script (dt API)](images/tc-141.webp)
+![TC-155: SecureCRT-style Python script (dt API)](images/tc-155.webp)
 
-## TC-142 Scripts window: new, save, run, open, delete, write with AI
+## TC-156 Scripts window: new, save, run, open, delete, write with AI
 
 **✅ Passed** · 1.5 s
 
@@ -144,4 +144,4 @@
 - ✅ Delete removes it
 - ✅ AI: write script asks Brain, and says not to run it
 
-![TC-142: Scripts window: new, save, run, open, delete, write with AI](images/tc-142.webp)
+![TC-156: Scripts window: new, save, run, open, delete, write with AI](images/tc-156.webp)

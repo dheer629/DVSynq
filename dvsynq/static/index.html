@@ -11,13 +11,13 @@
 <body class="theme-dvsynq">
 <header id="toolbar">
   <button class="brand" id="brand" title="About DVSynq AI"><img src="/static/logo.svg" alt="" class="logo-img"><span class="bname">DVSynq</span><span class="bai">AI</span></button>
-  <nav id="menubar" aria-label="Menu"><button data-menu="file" title="Alt+F">File</button><button data-menu="edit" title="Alt+E">Edit</button><button data-menu="view" title="Alt+V">View</button><button data-menu="session" title="Alt+S">Session</button><button data-menu="tools" title="Alt+T">Tools</button><button data-menu="ai" title="Alt+A">AI</button><button data-menu="window" title="Alt+W">Window</button><button data-menu="help" title="Alt+H">Help</button></nav>
+  <nav id="menubar" aria-label="Menu"><button data-menu="file" title="Alt+F"><u>F</u>ile</button><button data-menu="edit" title="Alt+E"><u>E</u>dit</button><button data-menu="view" title="Alt+V"><u>V</u>iew</button><button data-menu="session" title="Alt+S"><u>S</u>ession</button><button data-menu="tools" title="Alt+T"><u>T</u>ools</button><button data-menu="ai" title="Alt+A"><u>A</u>I</button><button data-menu="window" title="Alt+W"><u>W</u>indow</button><button data-menu="help" title="Alt+H"><u>H</u>elp</button></nav>
   <form id="qc" autocomplete="off">
     <select id="qc-proto" title="Protocol">
       <option value="ssh">SSH</option><option value="telnet">Telnet</option><option value="raw">Raw</option>
       <option value="serial">Serial</option><option value="local">Local shell</option>
     </select>
-    <input id="qc-target" placeholder="Quick connect: user@host:port   (Ctrl+T)" spellcheck="false">
+    <input id="qc-target" title="Quick connect (Ctrl+T)" placeholder="Quick connect: user@host:port   (Ctrl+T)" spellcheck="false">
     <label class="chk" title="Save as session"><input type="checkbox" id="qc-save"> save</label>
     <button class="btn primary" type="submit">Connect</button>
   </form>
@@ -38,15 +38,15 @@
     <button class="btn" id="btn-layouts" title="Session layouts (open tabs)">&#9638;<span class="lbl"> Layouts</span></button>
     <button class="btn" id="btn-palette" title="Command palette (Ctrl+Shift+P)">&#8984;<span class="lbl"> Palette</span></button>
     <button class="btn" id="btn-theme" title="Theme: Windows light (white, system colours), system, dark, high contrast...">&#9680;</button>
-    <button class="btn" id="btn-settings" title="Settings">&#9881;</button>
+    <button class="btn" id="btn-settings" title="Settings (Ctrl+,)">&#9881;</button>
   </div>
   <div class="tb-group right-toggles">
     <button class="btn toggle" data-panel="agent" title="DVSynq Brain — AI assistant: natural language to CLI; DVSynq Agents run approval-gated operations (Ctrl+Shift+A)">&#10022; Brain</button>
     <button class="btn toggle" data-panel="sftp" title="DVSynq Transfer — SFTP and SCP (Ctrl+Shift+S)">Transfer</button>
-    <button class="btn toggle" data-panel="kube" title="DVSynq Kube — Kubernetes cluster management">&#9784; Kube</button>
-    <button class="btn toggle" data-panel="pulse" title="DVSynq Pulse — infrastructure monitoring">Pulse</button>
-    <button class="btn toggle" data-panel="kb" title="DVSynq Memory — local RAG knowledge base and command history">Memory</button>
-    <button class="btn toggle" data-panel="docs" title="Documents / MOPs">Docs</button>
+    <button class="btn toggle" data-panel="kube" title="DVSynq Kube — Kubernetes cluster management (Ctrl+Shift+4)">&#9784; Kube</button>
+    <button class="btn toggle" data-panel="pulse" title="DVSynq Pulse — infrastructure monitoring (Ctrl+Shift+5)">Pulse</button>
+    <button class="btn toggle" data-panel="kb" title="DVSynq Memory — local RAG knowledge base and command history (Ctrl+Shift+6)">Memory</button>
+    <button class="btn toggle" data-panel="docs" title="Documents / MOPs (Ctrl+Shift+7)">Docs</button>
   </div>
   <button class="btn" id="btn-quickbar" title="Show / hide the quick-access toolbar (Ctrl+F1)"><span class="qb-more">&#9662;<span class="lbl"> Toolbar</span></span><span class="qb-less">&#9652;</span></button>
 </header>
@@ -123,8 +123,8 @@
         <input id="sess-filter" placeholder="Filter sessions..." spellcheck="false">
         <button class="icon" id="btn-new-session" title="New session (Ctrl+Shift+N)">+</button>
         <button class="icon" id="btn-new-folder" title="New folder">&#128193;</button>
-        <button class="icon" id="btn-sess-import" title="Import sessions / restore configuration">&#8615;</button>
-        <button class="icon" id="btn-sess-export" title="Export configuration">&#8613;</button>
+        <button class="icon" id="btn-sess-import" title="Import sessions / restore configuration (Ctrl+Shift+I)">&#8615;</button>
+        <button class="icon" id="btn-sess-export" title="Export configuration (Ctrl+Shift+X)">&#8613;</button>
       </div>
       <div id="sess-tree" class="tree"></div>
     </div>
@@ -194,7 +194,7 @@
         <div class="row">
           <label class="btn" title="Attach files (any type) - or drag &amp; drop / paste screenshots"><input type="file" id="agent-file" multiple hidden>&#128206;</label>
           <button class="btn" type="button" id="agent-attach-term" title="Attach the active terminal's output (selection or last 2000 lines)">&#8862; term</button>
-          <button class="btn" type="button" id="agent-explain" title="Explain selected terminal text">Explain</button>
+          <button class="btn" type="button" id="agent-explain" title="Explain selected terminal text (Ctrl+Shift+E)">Explain</button>
           <span class="grow"></span>
           <button class="btn danger" type="button" id="agent-stop" title="Stop (Esc in an empty message box)" disabled>Stop</button>
           <button class="btn hidden" type="button" id="agent-alt">Send now</button>
@@ -328,5 +328,6 @@
 <script src="/static/export.js"></script>
 <script src="/static/shortcuts.js"></script>
 <script src="/static/menubar.js"></script>
+<script src="/static/keys.js"></script>
 </body>
 </html>

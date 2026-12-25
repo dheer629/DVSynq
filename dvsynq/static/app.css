@@ -799,3 +799,21 @@ pre>.rtag{float:left;margin:0 8px 4px 0}pre>.rtag+code,pre>.cbtns+.rtag+code{cle
 #cmd-input.risk-safe{border-color:var(--rk-safe)}#cmd-input.risk-check{border-color:var(--rk-check)}#cmd-input.risk-danger{border-color:var(--rk-danger);border-width:2px}
 body .approval.risk-safe{background:color-mix(in srgb,var(--rk-safe) 13%,var(--bg2))}body .approval.risk-check{background:color-mix(in srgb,var(--rk-check) 13%,var(--bg2))}
 body .approval.risk-danger{background:color-mix(in srgb,var(--rk-danger) 16%,var(--bg2))}
+
+/* keys: underlined letters in menus, tooltips, and the Alt key tips */
+#menubar u,#ctxmenu u{text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1.5px}
+#ctxmenu u{color:var(--acc);font-weight:700}
+#ctxmenu>div:hover u,#ctxmenu>div.hl u{color:inherit}
+#ctxmenu{max-height:calc(100vh - 16px);overflow:auto}
+#ctxmenu .mk{opacity:1;color:var(--fg);background:var(--bg3,rgba(127,127,127,.16));border:1px solid var(--bd);border-radius:4px;padding:0 5px;font-size:11px;line-height:17px}
+#ctxmenu>div:hover,#ctxmenu>div.hl{color:var(--bg2)}
+#ctxmenu>div:hover .mk,#ctxmenu>div.hl .mk{color:inherit;background:rgba(127,127,127,.18);border-color:currentColor}
+#tip{position:fixed;z-index:95;max-width:340px;padding:7px 10px;background:var(--bg2);color:var(--fg);border:1px solid var(--bd);border-radius:7px;box-shadow:0 6px 20px rgba(0,0,0,.35);font-size:12.5px;line-height:1.4;pointer-events:none}
+#tip .tip-t{white-space:pre-line;overflow-wrap:anywhere}
+#tip .tip-k{margin-top:5px;font-size:11.5px}
+#tip kbd,.palette .k kbd{font:600 11px/17px "Segoe UI",system-ui,sans-serif;display:inline-block;min-width:17px;text-align:center;padding:0 5px;border-radius:4px;background:var(--acc);color:var(--bg2);border:0;box-shadow:none}
+#keytips{position:fixed;inset:0;z-index:96;pointer-events:none}
+#keytips kbd{position:absolute;font:700 10.5px/14px "Segoe UI",system-ui,sans-serif;min-width:15px;text-align:center;padding:0 3px;border-radius:3px;background:#ffd84d;color:#1b1b1b;border:1px solid #7a6200;box-shadow:0 1px 3px rgba(0,0,0,.5)}
+.palette .pi.sel,.palette .pi:hover{color:var(--bg2)}
+.palette .pi.sel .k,.palette .pi:hover .k{color:inherit}
+.palette .pi.sel kbd,.palette .pi:hover kbd{background:var(--bg2);color:var(--fg)}

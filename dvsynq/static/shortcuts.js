@@ -211,7 +211,7 @@ const SearchUI = (() => {
 function shellKeys() { return localStorage.getItem("dvs-shell-keys") === "1"; }
 function toggleShellKeys() {
   localStorage.setItem("dvs-shell-keys",shellKeys()?"0":"1");
-  toast(shellKeys()?"Terminal Ctrl keys go to the shell":"Windows shortcuts enabled","ok");
+  toast(shellKeys()?"Terminal Ctrl and Alt keys go to the shell":"Windows shortcuts enabled","ok");
 }
 document.addEventListener("keydown", e => {
   if (e.isComposing || e.defaultPrevented || e.altKey || e.metaKey) return;
@@ -267,6 +267,11 @@ document.addEventListener("keydown", e => {
 
 function shortcutGuide() {
   const groups = {
+    "Keys for every button and option": [
+      ["Alt","Show a key on every button, also in dialogs. Type it to press the button"],
+      ["Alt+F / E / V / S / T / A / W / H","Open a menu. Then type the underlined letter"],
+      ["↑ / ↓ / Enter / Esc","Move in a menu / choose / close"]
+    ],
     "Find and replace": [
       ["Ctrl+F","Find in the current terminal or editor"],
       ["Ctrl+H","Replace in an editor or a copy of terminal output"],
@@ -275,7 +280,9 @@ function shortcutGuide() {
       ["F4 / Shift+F4","Next / previous result"],
       ["Ctrl+G","Go to line"],["Ctrl+F2 / F2 / Shift+F2","Toggle / next / previous bookmark"],
       ["Ctrl+Shift+L / K / Y","Filter / compare / text workbench"],
-      ["Ctrl+Shift+J","Screenshot of this terminal"]
+      ["Ctrl+Shift+J","Screenshot of this terminal"],
+      ["Ctrl+F10 / Ctrl+F11","Screenshots of all tabs / of the DVSynq window"],
+      ["Ctrl+F12","Export output of terminals"]
     ],
     "Files and tabs": [
       ["Ctrl+N / Ctrl+T","New session / quick connect"],
@@ -286,7 +293,10 @@ function shortcutGuide() {
       ["Ctrl+PgUp / Ctrl+PgDn","Previous / next tab"],
       ["Ctrl+1 … 8 / Ctrl+9","Tab 1–8 / last tab"],
       ["Ctrl+Shift+D / B","Duplicate / multi-tab mode"],
-      ["Ctrl+Shift+A / S","AI assistant / transfer"]
+      ["Ctrl+Shift+A / S","AI assistant / transfer"],
+      ["Ctrl+Shift+1 … 7","Sessions, Tunnels, Snippets, Kube, Pulse, Memory, Documents"],
+      ["Ctrl+Shift+R","Reconnect"],["Ctrl+Shift+O / U","Change settings / check tunnels"],
+      ["Ctrl+Shift+I / X","Import / export configuration"],["Ctrl+F9","Start / stop macro recording"]
     ],
     "Editing and view": [
       ["Ctrl+A / Ctrl+C / Ctrl+V","Select all / copy / paste"],
@@ -297,7 +307,7 @@ function shortcutGuide() {
       ["Ctrl+F1 / F1 / Ctrl+/","Toggle toolbar / user guide / shortcuts"]
     ]
   };
-  const m = modal("Keyboard shortcuts", '<p>Ctrl+C interrupts the shell when nothing is selected. For shell-first editing, choose Edit → Pass Ctrl keys to shell.</p>' +
+  const m = modal("Keyboard shortcuts", '<p>Ctrl+C interrupts the shell when nothing is selected. For shell-first editing, choose Edit → Pass Ctrl and Alt keys to shell.</p>' +
     '<input id="shortcut-filter" type="search" aria-label="Filter shortcuts" placeholder="Find a command or key…">' +
     Object.entries(groups).map(([name,rows])=>'<section><h3>'+esc(name)+'</h3><table class="grid">'+
       rows.map(([keys,description])=>'<tr><td><kbd>'+esc(keys)+'</kbd></td><td>'+esc(description)+'</td></tr>').join("")+

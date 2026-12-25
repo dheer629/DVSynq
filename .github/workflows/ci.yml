@@ -133,7 +133,7 @@ jobs:
       - name: Install
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q openssh-server netcat-openbsd putty-tools socat inetutils-telnetd xvfb x11-utils xauth
+          sudo apt-get install -y -q openssh-server netcat-openbsd putty-tools socat inetutils-telnetd xvfb x11-utils xauth poppler-utils
           python -m pip install -r requirements-dev.txt playwright reportlab python-docx openpyxl python-pptx
           python -m playwright install --with-deps chromium
       - name: Real OpenSSH hosts (2222 forwarding on, 2223 forwarding off, 2224 no SFTP subsystem) + 4 site accounts
@@ -198,6 +198,24 @@ jobs:
           rc=$?
           sudo chown -R "$USER" e2e_out
           python tests/e2e/make_ui_report.py e2e_out/capture
+          exit $rc
+      - name: A key on every menu entry, button and option, and every key works
+        if: always()
+        run: |
+          set +e
+          sudo -E env "PATH=$PATH" python tests/e2e/keys_sweep.py --out e2e_out/keys
+          rc=$?
+          sudo chown -R "$USER" e2e_out
+          python tests/e2e/make_ui_report.py e2e_out/keys
+          exit $rc
+      - name: Every kind of screenshot and export, each file read back
+        if: always()
+        run: |
+          set +e
+          sudo -E env "PATH=$PATH" python tests/e2e/export_sweep.py --out e2e_out/export
+          rc=$?
+          sudo chown -R "$USER" e2e_out
+          python tests/e2e/make_ui_report.py e2e_out/export
           exit $rc
       - name: Every menu, shortcut, setting, session page, text tool and connection type
         if: always()
@@ -274,7 +292,7 @@ jobs:
           import json, os
           from pathlib import Path
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
-              for suite in ('ui', 'complete', 'brain_tools', 'ai', 'chat', 'capture', 'features', 'dvsynq', 'tunnels', 'tunnel_matrix', 'npp_ocr', 'rag'):
+              for suite in ('ui', 'complete', 'brain_tools', 'ai', 'chat', 'capture', 'keys', 'export', 'features', 'dvsynq', 'tunnels', 'tunnel_matrix', 'npp_ocr', 'rag'):
                   data = json.loads((Path('e2e_out') / suite / 'ui_results.json').read_text())
                   steps = data['steps']
                   checks = [c for step in steps for c in step['checks']]

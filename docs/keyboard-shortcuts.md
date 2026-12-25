@@ -1,6 +1,14 @@
 # Keyboard shortcuts
 
-Press **Ctrl+/** in DVSynq for a searchable list.
+You do not have to learn these. DVSynq shows the keys where you need them:
+
+- **Tap Alt.** Every button and field you can see gets a yellow key. Type it to press the button. This works in every dialog too. Esc goes back.
+- **Point at a button.** The tooltip shows its name and its keys.
+- **Open a menu** with Alt and its underlined letter, such as **Alt+F** for File. Then type the underlined letter of an entry. Right-click menus have letters too.
+
+![Keys on every button after tapping Alt](images/key-tips.webp)
+
+Press **Ctrl+/** for a searchable list.
 
 ![The searchable keyboard guide](images/keyboard-guide.webp)
 
@@ -12,6 +20,7 @@ Press **Ctrl+/** in DVSynq for a searchable list.
 | Ctrl+N | New session |
 | Ctrl+Shift+O | Change settings of the current session |
 | Ctrl+Shift+D | Duplicate tab |
+| Ctrl+Shift+R | Reconnect. Asks first when the session is connected |
 | Ctrl+W, Ctrl+F4 | Close tab |
 | Ctrl+Tab, Ctrl+Shift+Tab | Next, previous tab (also Ctrl+PgDn, Ctrl+PgUp) |
 | Ctrl+1 to Ctrl+8, Ctrl+9 | Tab by number, last tab |
@@ -43,6 +52,9 @@ Press **Ctrl+/** in DVSynq for a searchable list.
 | Ctrl+Shift+K | Compare tabs |
 | Ctrl+Shift+Y | Text workbench |
 | Ctrl+Shift+J | Screenshot of this terminal |
+| Ctrl+F10, Ctrl+F11 | Screenshots of all tabs, of the DVSynq window |
+| Ctrl+F12 | Export output of terminals |
+| Ctrl+F9 | Start, stop recording a macro |
 | Ctrl+C | Copy the selection, or interrupt when nothing is selected |
 | Ctrl+V | Paste |
 | Ctrl+Shift+C, Ctrl+Shift+V | Copy, paste |
@@ -68,7 +80,9 @@ Press **Ctrl+/** in DVSynq for a searchable list.
 |---|---|
 | Ctrl+Shift+P | Command palette |
 | Ctrl+F1 | Toolbar |
+| Alt | Show a key on every button and field |
 | Alt+F, E, V, S, T, A, W, H | Open a menu |
+| Ctrl+Shift+1 to Ctrl+Shift+7 | Show or hide Sessions, Tunnels, Snippets, Kube, Pulse, Memory, Documents |
 | Ctrl+plus, Ctrl+minus, Ctrl+0 | Text size |
 | Ctrl+Shift+S | Transfer |
 | F5 in Transfer | Upload or download the selection |
@@ -77,4 +91,4 @@ Press **Ctrl+/** in DVSynq for a searchable list.
 | Ctrl+comma | Settings |
 | F1 | Help. In a full-screen program, such as `htop`, the program gets the key |
 
-If a terminal program needs a Ctrl key that DVSynq uses, turn on **Edit → Pass Ctrl keys to shell**.
+If a terminal program needs a Ctrl or Alt key that DVSynq uses, turn on **Edit → Pass Ctrl and Alt keys to shell**.

@@ -2,9 +2,9 @@
 
 [Test report](README.md) · 13 test cases
 
-## TC-143 SFTP browser: list, upload, download
+## TC-157 SFTP browser: list, upload, download
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -17,9 +17,9 @@
 - ✅ upload landed on host byte-identical
 - ✅ download returns the remote file
 
-![TC-143: SFTP browser: list, upload, download](images/tc-143.webp)
+![TC-157: SFTP browser: list, upload, download](images/tc-157.webp)
 
-## TC-144 SFTP remote editor, rename, delete
+## TC-158 SFTP remote editor, rename, delete
 
 **✅ Passed** · 2.7 s
 
@@ -36,11 +36,11 @@
 - ✅ no error toasts
 - ✅ delete on host
 
-![TC-144: SFTP remote editor, rename, delete](images/tc-144.webp)
+![TC-158: SFTP remote editor, rename, delete](images/tc-158.webp)
 
-## TC-145 DVSynq Transfer: SFTP upload + download (byte-identical)
+## TC-159 DVSynq Transfer: SFTP upload + download (byte-identical)
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -52,9 +52,9 @@
 - ✅ upload over SFTP: byte-identical on the host
 - ✅ download over SFTP returns the same size
 
-![TC-145: DVSynq Transfer: SFTP upload + download (byte-identical)](images/tc-145.webp)
+![TC-159: DVSynq Transfer: SFTP upload + download (byte-identical)](images/tc-159.webp)
 
-## TC-146 DVSynq Transfer: SCP mode - list, upload, download, mkdir, move, edit, delete
+## TC-160 DVSynq Transfer: SCP mode - list, upload, download, mkdir, move, edit, delete
 
 **✅ Passed** · 2.7 s
 
@@ -73,11 +73,11 @@
 - ✅ remote editor read/write in SCP mode
 - ✅ delete in SCP mode
 
-![TC-146: DVSynq Transfer: SCP mode - list, upload, download, mkdir, move, edit, delete](images/tc-146.webp)
+![TC-160: DVSynq Transfer: SCP mode - list, upload, download, mkdir, move, edit, delete](images/tc-160.webp)
 
-## TC-147 DVSynq Transfer: host without SFTP subsystem -> SCP after the user chooses it
+## TC-161 DVSynq Transfer: host without SFTP subsystem -> SCP after the user chooses it
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -91,9 +91,9 @@
 - ✅ Auto mode uses SCP once the user chose it
 - ✅ download works on the no-SFTP host (via SCP)
 
-![TC-147: DVSynq Transfer: host without SFTP subsystem -> SCP after the user chooses it](images/tc-147.webp)
+![TC-161: DVSynq Transfer: host without SFTP subsystem -> SCP after the user chooses it](images/tc-161.webp)
 
-## TC-148 DVSynq Transfer: WinSCP-style dual pane - Local (this PC) | Remote, wide view
+## TC-162 DVSynq Transfer: WinSCP-style dual pane - Local (this PC) | Remote, wide view
 
 **✅ Passed** · 0.9 s
 
@@ -110,9 +110,9 @@
 - ✅ panes are side by side in wide view
 - ✅ Places menu offers Home (and Desktop/Downloads/Documents where present)
 
-![TC-148: DVSynq Transfer: WinSCP-style dual pane - Local (this PC) \| Remote, wide view](images/tc-148.webp)
+![TC-162: DVSynq Transfer: WinSCP-style dual pane - Local (this PC) \| Remote, wide view](images/tc-162.webp)
 
-## TC-149 DVSynq Transfer: drag a local folder onto Remote -> recursive upload
+## TC-163 DVSynq Transfer: drag a local folder onto Remote -> recursive upload
 
 **✅ Passed** · 0.2 s
 
@@ -126,9 +126,9 @@
 - ✅ byte-identical (400 KB binary)
 - ✅ transfer queue shows files, folders, size and protocol
 
-![TC-149: DVSynq Transfer: drag a local folder onto Remote -> recursive upload](images/tc-149.webp)
+![TC-163: DVSynq Transfer: drag a local folder onto Remote -> recursive upload](images/tc-163.webp)
 
-## TC-150 DVSynq Transfer: drag a remote file/folder onto Local -> download (folder-row targets)
+## TC-164 DVSynq Transfer: drag a remote file/folder onto Local -> download (folder-row targets)
 
 **✅ Passed** · 4.2 s
 
@@ -141,11 +141,11 @@
 - ✅ dragging a remote file onto Local downloads it into the open folder
 - ✅ dropping on a local folder row targets that folder (deploy-bundle/deploy-bundle)
 
-![TC-150: DVSynq Transfer: drag a remote file/folder onto Local -> download (folder-row targets)](images/tc-150.webp)
+![TC-164: DVSynq Transfer: drag a remote file/folder onto Local -> download (folder-row targets)](images/tc-164.webp)
 
-## TC-151 DVSynq Transfer: multi-select, Upload ->, overwrite confirm, F5
+## TC-165 DVSynq Transfer: multi-select, Upload ->, overwrite confirm, F5
 
-**✅ Passed** · 5.7 s
+**✅ Passed** · 5.8 s
 
 **Steps**
 
@@ -161,11 +161,11 @@
 - ✅ re-upload asks before overwriting and overwrites after OK
 - ✅ F5 in the Remote pane downloads the selection
 
-![TC-151: DVSynq Transfer: multi-select, Upload ->, overwrite confirm, F5](images/tc-151.webp)
+![TC-165: DVSynq Transfer: multi-select, Upload ->, overwrite confirm, F5](images/tc-165.webp)
 
-## TC-152 DVSynq Transfer: double-click navigation, New folder, drop from Explorer, drag out to Explorer
+## TC-166 DVSynq Transfer: double-click navigation, New folder, drop from Explorer, drag out to Explorer
 
-**✅ Passed** · 6.3 s
+**✅ Passed** · 6.4 s
 
 **Steps**
 
@@ -184,9 +184,9 @@
 - ✅ files dropped from Windows Explorer onto Local are copied into that folder
 - ✅ remote files can be dragged out to Explorer/desktop (DownloadURL)
 
-![TC-152: DVSynq Transfer: double-click navigation, New folder, drop from Explorer, drag out to Explorer](images/tc-152.webp)
+![TC-166: DVSynq Transfer: double-click navigation, New folder, drop from Explorer, drag out to Explorer](images/tc-166.webp)
 
-## TC-153 DVSynq Transfer: folder download by drag on the host without SFTP (SCP)
+## TC-167 DVSynq Transfer: folder download by drag on the host without SFTP (SCP)
 
 **✅ Passed** · 3.1 s
 
@@ -200,9 +200,9 @@
 - ✅ no-SFTP host browses over SCP
 - ✅ whole remote folder downloaded over SCP (drag)
 
-![TC-153: DVSynq Transfer: folder download by drag on the host without SFTP (SCP)](images/tc-153.webp)
+![TC-167: DVSynq Transfer: folder download by drag on the host without SFTP (SCP)](images/tc-167.webp)
 
-## TC-154 DVSynq Transfer with DVSynq Brain (transfer_files)
+## TC-168 DVSynq Transfer with DVSynq Brain (transfer_files)
 
 **✅ Passed** · 0.2 s
 
@@ -217,11 +217,11 @@
 - ✅ DVSynq Brain downloaded the folder with transfer_files
 - ✅ Brain's transfer is in the command history
 
-![TC-154: DVSynq Transfer with DVSynq Brain (transfer_files)](images/tc-154.webp)
+![TC-168: DVSynq Transfer with DVSynq Brain (transfer_files)](images/tc-168.webp)
 
-## TC-155 Transfer panel: Up, path box, drop files, Ctrl+S in the editor
+## TC-169 Transfer panel: Up, path box, drop files, Ctrl+S in the editor
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -236,4 +236,4 @@
 - ✅ a file dropped on the remote list is uploaded
 - ✅ Ctrl+S in the remote editor saves the file
 
-![TC-155: Transfer panel: Up, path box, drop files, Ctrl+S in the editor](images/tc-155.webp)
+![TC-169: Transfer panel: Up, path box, drop files, Ctrl+S in the editor](images/tc-169.webp)

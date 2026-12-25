@@ -53,6 +53,24 @@ complete|Panel menu: dock|Right-click a panel;Choose each entry: dock, add as ta
 complete|Quick-access toolbar|Show the toolbar;Press every button;Press every button of the search results
 complete|The window loses|Cut the link between the window and DVSynq while typing in all tabs;Wait;Type again;Paste
 
+[Keys on every button and option]
+keys|Menus: an underlined|Open each menu with Alt and its letter;Type the underlined letter of every entry;Check that exactly this entry runs
+keys|Right-click menus|Open nine right-click and button menus;Type the letter of every entry
+keys|Menus and key tips never|Type letters with a menu or the keys open;Look at the terminal;Press Alt twice, Alt+Tab and another shortcut;Switch on Pass Ctrl and Alt keys to shell
+keys|Alt: a key on every|Show all toolbars;Tap Alt;Type the key of each button;Check that exactly this button is pressed;Repeat for each panel
+keys|Alt in dialogs|Open 14 dialogs;Tap Alt;Type the key of each option
+keys|Hovering|Point at every button;Read its tooltip
+keys|New direct shortcuts|Press Ctrl+Shift+1 to 7, Ctrl+Shift+R, Ctrl+F9, Ctrl+F10 and Ctrl+F12;Read the palette and the keyboard guide
+keys|Keys are readable|Choose each of the 12 themes;Measure the contrast of the keys
+
+[Screenshots and exports in every type]
+export|Screenshots: 5 kinds|Take this terminal, earlier output, all tabs, checked tabs and the window;Save each as PNG and PDF, copy it, attach it;Open each file and read its text
+export|Screenshot options|Switch name and hidden addresses on and off;Take pictures in a light and a dark theme
+export|Terminal output: 48|Export with each combination of amount, files, type, heading and hidden addresses;Save to a file, a folder, a log file and the clipboard;Try wrong paths
+export|Chats: 4 choices|Export one question, this chat, chosen chats and all chats as HTML, Markdown, log, text and JSON;Export each section alone;Export as ZIP;Copy
+export|Configuration: all parts|Export everything and each part alone;Export with a passphrase and import on another PC;Export as JSON and OpenSSH config;Let ssh read it
+export|Documents and texts|Create a procedure in 6 types and a cheat sheet in 4;Save a text in each encoding
+
 [Sessions and settings]
 dvsynq|DVSynq Connect: sessions|Expand a folder;Double-click a session
 ui|New session editor|Press Ctrl+N;Fill in host, user, password, logon action, startup command, logging;Save

@@ -43,7 +43,7 @@ const MENUS = {
       ["Find next   F3", () => SearchUI.step(false)],
       ["Find previous   Shift+F3", () => SearchUI.step(true)],
       ["Go to line…   Ctrl+G", SearchUI.goToLine],
-      [ck(shellKeys()) + "Pass Ctrl keys to shell", toggleShellKeys],
+      [ck(shellKeys()) + "Pass Ctrl and Alt keys to shell", toggleShellKeys],
       ["Find in all tabs…   Ctrl+Shift+H", () => { if (!L.hotbar) toggleBar("hotbar"); globalShortcutsExtra.h(); }],
       ["Toggle bookmark   Ctrl+F2", () => toggleBookmark()], ["List bookmarks", () => listBookmarks()],
       "-",
@@ -143,6 +143,7 @@ const MENUS = {
   ],
   help: () => [
     ["User guide   F1", () => tool("help")],
+    ["Show the key of every button   Alt", () => setTimeout(() => KeyTips.show(), 0)],
     ["Keyboard shortcuts   Ctrl+/", shortcutGuide],
     ["Command palette   Ctrl+Shift+P", () => palette()],
     "-",
@@ -169,26 +170,25 @@ function openMenu(name) {
   return true;
 }
 document.addEventListener("keydown", e => {
-  const m = $("#ctxmenu"), open = !m.classList.contains("hidden") && openMenuName;
-  if (e.altKey && !e.ctrlKey && !e.shiftKey && MENU_KEYS[e.key.toLowerCase()] && openMenu(MENU_KEYS[e.key.toLowerCase()])) { e.preventDefault(); e.stopPropagation(); return; }
+  const m = $("#ctxmenu"), open = !m.classList.contains("hidden"), key = e.key.toLowerCase();
+  const toShell = shellKeys() && e.target.closest?.(".xterm");
+  if (!toShell && e.altKey && !e.ctrlKey && !e.shiftKey && MENU_KEYS[key] && !$("#modal-root .overlay") && openMenu(MENU_KEYS[key])) { e.preventDefault(); e.stopPropagation(); return; }
   if (!open) return;
-  const items = $$("#ctxmenu > div"), i = items.findIndex(x => x.classList.contains("hl"));
+  const items = $$("#ctxmenu > div"), i = items.findIndex(x => x.classList.contains("hl")), n = items.length;
   const names = $$("#menubar [data-menu]").map(b => b.dataset.menu), k = names.indexOf(openMenuName);
-  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
-    e.preventDefault(); e.stopPropagation();
-    items.forEach(x => x.classList.remove("hl"));
-    items[(i + (e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length]?.classList.add("hl");
-  } else if (e.key === "ArrowRight" || e.key === "ArrowLeft") {
-    e.preventDefault(); e.stopPropagation(); openMenu(names[(k + (e.key === "ArrowRight" ? 1 : -1) + names.length) % names.length]);
-  } else if (e.key === "Enter") {
-    e.preventDefault(); e.stopPropagation(); items[i]?.click();
-  } else if (e.key === "Escape") {
-    m.classList.add("hidden"); openMenuName = null;
-  }
+  const mark = x => { items.forEach(y => y.classList.toggle("hl", y === x)); x?.scrollIntoView({ block: "nearest" }); };
+  const take = () => { e.preventDefault(); e.stopImmediatePropagation(); };
+  if (e.key === "ArrowDown") { take(); mark(items[(i + 1) % n]); }
+  else if (e.key === "ArrowUp") { take(); mark(items[i < 1 ? n - 1 : i - 1]); }
+  else if (e.key === "Home" || e.key === "End") { take(); mark(items.at(e.key === "Home" ? 0 : -1)); }
+  else if ((e.key === "ArrowRight" || e.key === "ArrowLeft") && openMenuName) { take(); openMenu(names[(k + (e.key === "ArrowRight" ? 1 : -1) + names.length) % names.length]); }
+  else if (e.key === "Enter") { take(); items[i]?.click(); }
+  else if (e.key === "Escape") { take(); m.classList.add("hidden"); openMenuName = null; }
+  else if (e.key.length === 1 && !e.ctrlKey && !e.altKey && !e.metaKey) { take(); items.find(x => x.dataset.key === key)?.click(); }      // the underlined letter; other letters never reach the shell
 }, true);
 new MutationObserver(() => { if ($("#ctxmenu").classList.contains("hidden")) { openMenuName = null; $$("#menubar button").forEach(x => x.classList.remove("open")); } })
   .observe($("#ctxmenu"), { attributes: true, attributeFilter: ["class"] });
-// captured before the terminal takes it; full-screen programs (mc, htop, vim) and "Pass Ctrl keys to shell" keep their F1
+// captured before the terminal takes it; full-screen programs (mc, htop, vim) and "Pass Ctrl and Alt keys to shell" keep their F1
 document.addEventListener("keydown", e => {
   if (e.key !== "F1" || e.ctrlKey || e.altKey || e.shiftKey) return;
   const t = e.target.closest?.(".xterm") && curTab();

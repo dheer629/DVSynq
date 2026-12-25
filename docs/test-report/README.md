@@ -1,8 +1,8 @@
-# Test report: DVSynq 1.1.41
+# Test report: DVSynq 1.1.42
 
-**292 of 293 test cases passed**, 0 failed, 1 skipped. 1508 single results were checked.
+**306 of 307 test cases passed**, 0 failed, 1 skipped. 1687 single results were checked.
 
-Run on 2026-12-24 19:07 on Linux, after commit `4ef6319`. Unit tests: 405 passed, 4 skipped.
+Run on 2026-12-25 11:41 on Linux, after commit `64c0cd6`. Unit tests: 424 passed, 4 skipped.
 
 - [Feature list](features.md): every menu entry, setting, shortcut, AI tool and command
 - [test-cases.csv](test-cases.csv): all test cases with steps and results, for Excel or a test management tool
@@ -11,7 +11,9 @@ Run on 2026-12-24 19:07 on Linux, after commit `4ef6319`. Unit tests: 405 passed
 
 | Area | Test cases | Results checked | Passed | Failed | Skipped |
 |---|---|---|---|---|---|
-| [Start, look and window](start-look-and-window.md) | 49 | 334 | 49 | 0 | 0 |
+| [Start, look and window](start-look-and-window.md) | 49 | 335 | 49 | 0 | 0 |
+| [Keys on every button and option](keys-on-every-button-and-option.md) | 8 | 131 | 8 | 0 | 0 |
+| [Screenshots and exports in every type](screenshots-and-exports-in-every-type.md) | 6 | 47 | 6 | 0 | 0 |
 | [Sessions and settings](sessions-and-settings.md) | 30 | 138 | 30 | 0 | 0 |
 | [Connections](connections.md) | 14 | 48 | 14 | 0 | 0 |
 | [Terminal](terminal.md) | 31 | 167 | 31 | 0 | 0 |
@@ -36,7 +38,7 @@ Measured while the tests ran, not estimated:
 |---|---|
 | Tools of the AI assistant | 76 of 76 (100%) |
 | API addresses | 82 of 94 (87%) |
-| Functions of the interface | 1585 of 1801 (88%) |
+| Functions of the interface | 1812 of 2034 (89%) |
 
 The rest is mostly error handling, rare cases and shortcuts to functions that a test reached another way. The addresses not reached are browser sign-ins with real provider accounts, the Windows file window, and a few that only scripts use. Unit tests cover the sign-ins against a local server.
 
@@ -59,14 +61,14 @@ All names, hosts and people in the pictures are invented.
 - **AI provider accounts.** All 16 providers were tested against a local server that checks the request. No request went to the providers themselves.
 - **Kubernetes.** On this machine, sample cluster data answered `kubectl`. GitHub Actions runs the same tests on a real cluster.
 - **Remote Desktop, VNC, PuTTY and WinSCP.** The test checks that DVSynq starts the program with the right command. The programs were stand-ins.
-- **Windows.** GitHub Actions builds the installer, runs the unit tests on Windows and starts the installed app. The Windows "choose a file" window must be tested by hand.
+- **Windows.** GitHub Actions builds the installer, runs the unit tests on Windows and starts the installed app. There it also taps Alt in the real window, puts a picture on the real clipboard and saves pictures and terminal output in Downloads. The Windows "choose a file" window must be tested by hand.
 
 ## Run it yourself
 
 On a Linux machine you can discard (it creates accounts and starts SSH servers):
 
 ```bash
-sudo apt-get install -y openssh-server netcat-openbsd putty-tools socat inetutils-telnetd xvfb x11-utils xauth
+sudo apt-get install -y openssh-server netcat-openbsd putty-tools socat inetutils-telnetd xvfb x11-utils xauth poppler-utils
 python -m pip install -r requirements-dev.txt playwright reportlab python-docx openpyxl python-pptx
 python -m playwright install --with-deps chromium
 bash tests/e2e/run_all.sh /tmp/results

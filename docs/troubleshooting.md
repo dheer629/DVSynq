@@ -25,7 +25,7 @@
 | Symptom | What to do |
 |---|---|
 | Strange characters | Set the encoding of the session. Older devices may need `latin-1`. |
-| Ctrl keys do not reach vim or nano | Turn on **Edit → Pass Ctrl keys to shell** |
+| Ctrl keys do not reach vim or nano | Turn on **Edit → Pass Ctrl and Alt keys to shell** |
 | A panel disappeared | Open it from **View**, or press **Ctrl+Shift+0** |
 | X11 programs show nothing | Start an X server such as VcXsrv, and turn on X11 in the session |
 

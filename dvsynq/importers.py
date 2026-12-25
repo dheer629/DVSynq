@@ -425,11 +425,11 @@ def import_ssh_config(text: str) -> list[dict]:
                 lh, _, lp = a.rpartition(":")
                 dh, _, dp = b.rpartition(":")
                 cur.setdefault("tunnels", []).append({"type": "L" if k == "localforward" else "R",
-                                                      "listen_host": lh or "127.0.0.1", "listen_port": int(lp),
-                                                      "dest_host": dh, "dest_port": int(dp)})
+                                                      "listen_host": lh.strip("[]") or "127.0.0.1", "listen_port": int(lp),
+                                                      "dest_host": dh.strip("[]"), "dest_port": int(dp)})
             elif k == "dynamicforward":
                 lh, _, lp = v.rpartition(":")
-                cur.setdefault("tunnels", []).append({"type": "D", "listen_host": lh or "127.0.0.1", "listen_port": int(lp)})
+                cur.setdefault("tunnels", []).append({"type": "D", "listen_host": lh.strip("[]") or "127.0.0.1", "listen_port": int(lp)})
     return out
 
 
@@ -457,24 +457,45 @@ def detect_and_import(filename: str, data: bytes) -> list[dict]:
     return import_ssh_config(text)
 
 
+def _hp(host: str, port) -> str:
+    return f"[{host}]:{port}" if ":" in str(host) else f"{host}:{port}"
+
+
 def export_ssh_config(sessions: list[dict]) -> str:
+    """OpenSSH config of all SSH sessions, with forwards, jump hosts and proxies."""
+    def one(v) -> str:                                     # one value on one line; quotes when it has spaces
+        v = " ".join(str(v).split())
+        return f'"{v}"' if " " in v else v
+
+    def alias(s) -> str:
+        return re.sub(r"[\s/*?!,\"#]+", "-", (s["folder"] + "-" if s.get("folder") else "") + s["name"]).strip("-") or s["host"]
+    ssh = [s for s in sessions if s.get("protocol") == "ssh"]
+    known = {k: alias(s) for s in ssh for k in (s["name"], s.get("id")) if k}
     lines = ["# exported by DVSynq"]
-    for s in sessions:
-        if s.get("protocol") != "ssh":
-            continue
-        alias = re.sub(r"\s+", "-", (s["folder"] + "-" if s.get("folder") else "") + s["name"]).replace("/", "-")
-        lines += [f"Host {alias}", f"    HostName {s['host']}", f"    Port {s['port']}"]
+    for s in ssh:
+        lines += [f"Host {alias(s)}", f"    HostName {one(s['host'])}", f"    Port {s['port']}"]
         if s.get("username"):
-            lines.append(f"    User {s['username']}")
+            lines.append(f"    User {one(s['username'])}")
         if s.get("key_file"):
-            lines.append(f"    IdentityFile {s['key_file']}")
+            lines.append(f"    IdentityFile {one(s['key_file'])}")
         if s.get("agent_forward"):
             lines.append("    ForwardAgent yes")
+        if s.get("x11"):
+            lines.append("    ForwardX11 yes")
+        j, px = s.get("jump") or {}, s.get("proxy") or {}
+        if s.get("jump_session"):
+            lines.append(f"    ProxyJump {known.get(s['jump_session'], one(s['jump_session']))}")
+        elif j.get("host"):
+            lines.append(f"    ProxyJump {j['username'] + '@' if j.get('username') else ''}{_hp(j['host'], j.get('port') or 22)}")
+        elif px.get("host") and px.get("type") in ("http", "socks4", "socks5"):
+            how = {"http": "connect", "socks4": "4", "socks5": "5"}[px["type"]]
+            lines += ["    # the proxy needs the program nc (OpenBSD netcat), and asks for its password itself" if px.get("username") else "    # the proxy needs the program nc (OpenBSD netcat)",
+                      f"    ProxyCommand nc -X {how} -x {_hp(px['host'], px.get('port') or 1080)}{' -P ' + px['username'] if px.get('username') else ''} %h %p"]
         for t in s.get("tunnels") or []:
+            here = _hp(t.get("listen_host") or "127.0.0.1", t["listen_port"])
             if t["type"] == "D":
-                lines.append(f"    DynamicForward {t['listen_host']}:{t['listen_port']}")
+                lines.append(f"    DynamicForward {here}")
             else:
-                kw = "LocalForward" if t["type"] == "L" else "RemoteForward"
-                lines.append(f"    {kw} {t['listen_host']}:{t['listen_port']} {t['dest_host']}:{t['dest_port']}")
+                lines.append(f"    {'LocalForward' if t['type'] == 'L' else 'RemoteForward'} {here} {_hp(t['dest_host'], t['dest_port'])}")
         lines.append("")
     return "\n".join(lines)

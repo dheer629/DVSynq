@@ -2,7 +2,7 @@
 
 [Test report](README.md) · 31 test cases
 
-## TC-094 Two real SSH tabs with output
+## TC-108 Two real SSH tabs with output
 
 **✅ Passed** · 3.5 s
 
@@ -17,9 +17,9 @@
 - ✅ BRAVO-gw: real SSH tab connected with sample output
 - ✅ format bar is visible above the terminal
 
-![TC-094: Two real SSH tabs with output](images/tc-094.webp)
+![TC-108: Two real SSH tabs with output](images/tc-108.webp)
 
-## TC-095 Keyword highlighting on a real log
+## TC-109 Keyword highlighting on a real log
 
 **✅ Passed** · 0.2 s
 
@@ -33,9 +33,9 @@
 - ✅ ERROR highlighted red (SecureCRT keyword rules)
 - ✅ WARN highlighted yellow
 
-![TC-095: Keyword highlighting on a real log](images/tc-095.webp)
+![TC-109: Keyword highlighting on a real log](images/tc-109.webp)
 
-## TC-096 Terminal fits above the command bar (no hidden last line)
+## TC-110 Terminal fits above the command bar (no hidden last line)
 
 **✅ Passed** · 3.3 s
 
@@ -51,9 +51,9 @@
 - ✅ 1920x1050: last terminal row is above the command bar and the view is on the newest line
 - ✅ scrollback defaults to 100,000 lines
 
-![TC-096: Terminal fits above the command bar (no hidden last line)](images/tc-096.webp)
+![TC-110: Terminal fits above the command bar (no hidden last line)](images/tc-110.webp)
 
-## TC-097 Active tab stands out; background output is flagged
+## TC-111 Active tab stands out; background output is flagged
 
 **✅ Passed** · 1.6 s
 
@@ -69,11 +69,11 @@
 - ✅ background tab with new output gets the activity marker
 - ✅ the marker clears when you switch to it
 
-![TC-097: Active tab stands out; background output is flagged](images/tc-097.webp)
+![TC-111: Active tab stands out; background output is flagged](images/tc-111.webp)
 
-## TC-098 Tab menu: every entry
+## TC-112 Tab menu: every entry
 
-**✅ Passed** · 10.0 s
+**✅ Passed** · 9.8 s
 
 **Steps**
 
@@ -83,7 +83,7 @@
 **Checked results**
 
 - ✅ Tab menu > Change Settings
-- ✅ Tab menu > Tunnels…
+- ✅ Tab menu > Tunnels / port forwarding
 - ✅ Tab menu > Check tunnels
 - ✅ Tab menu > Export output
 - ✅ Tab menu > Rename
@@ -98,11 +98,11 @@
 - ✅ Tab menu > Close others
 - ✅ Tab menu > Close
 
-![TC-098: Tab menu: every entry](images/tc-098.webp)
+![TC-112: Tab menu: every entry](images/tc-112.webp)
 
-## TC-099 Terminal menu: every entry, right-click paste
+## TC-113 Terminal menu: every entry, right-click paste
 
-**✅ Passed** · 7.0 s
+**✅ Passed** · 7.2 s
 
 **Steps**
 
@@ -124,9 +124,9 @@
 - ✅ this session's 'right button pastes' setting
 - ✅ Shift + right-click opens the menu instead
 
-![TC-099: Terminal menu: every entry, right-click paste](images/tc-099.webp)
+![TC-113: Terminal menu: every entry, right-click paste](images/tc-113.webp)
 
-## TC-100 Tab colours: every tab its own colour (tab, terminal frame, status bar) + Alt+number
+## TC-114 Tab colours: every tab its own colour (tab, terminal frame, status bar) + Alt+number
 
 **✅ Passed** · 1.6 s
 
@@ -144,11 +144,11 @@
 - ✅ status bar shows the active tab's colour chip
 - ✅ Alt+2 switches to the second tab
 
-![TC-100: Tab colours: every tab its own colour (tab, terminal frame, status bar) + Alt+number](images/tc-100.webp)
+![TC-114: Tab colours: every tab its own colour (tab, terminal frame, status bar) + Alt+number](images/tc-114.webp)
 
-## TC-101 Tab colours: colour picker, Auto, and 'one colour per site folder' mode
+## TC-115 Tab colours: colour picker, Auto, and 'one colour per site folder' mode
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.2 s
 
 **Steps**
 
@@ -160,9 +160,9 @@
 - ✅ 'Auto' picks a colour no other open tab uses
 - ✅ 'one colour per site folder' mode: same folder -> same colour
 
-![TC-101: Tab colours: colour picker, Auto, and 'one colour per site folder' mode](images/tc-101.webp)
+![TC-115: Tab colours: colour picker, Auto, and 'one colour per site folder' mode](images/tc-115.webp)
 
-## TC-102 Views: grid, split vertical, split horizontal
+## TC-116 Views: grid, split vertical, split horizontal
 
 **✅ Passed** · 2.0 s
 
@@ -180,11 +180,11 @@
 - ✅ split-h switches in place
 - ✅ one current terminal
 
-![TC-102: Views: grid, split vertical, split horizontal](images/tc-102.webp)
+![TC-116: Views: grid, split vertical, split horizontal](images/tc-116.webp)
 
-## TC-103 Switch terminal with Ctrl+Shift+Space
+## TC-117 Switch terminal with Ctrl+Shift+Space
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -196,11 +196,11 @@
 - ✅ Ctrl+Shift+Space opens the switcher and filters by name
 - ✅ choosing it makes BRAVO the current terminal
 
-![TC-103: Switch terminal with Ctrl+Shift+Space](images/tc-103.webp)
+![TC-117: Switch terminal with Ctrl+Shift+Space](images/tc-117.webp)
 
-## TC-104 Terminal typography, page view and local spelling
+## TC-118 Terminal typography, page view and local spelling
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -217,9 +217,9 @@
 - ✅ Page typography follows through to live output
 - ✅ Session font restored
 
-![TC-104: Terminal typography, page view and local spelling](images/tc-104.webp)
+![TC-118: Terminal typography, page view and local spelling](images/tc-118.webp)
 
-## TC-105 Format bar: − / + / size box / Ctrl± / Ctrl+wheel / Reset
+## TC-119 Format bar: − / + / size box / Ctrl± / Ctrl+wheel / Reset
 
 **✅ Passed** · 2.6 s
 
@@ -240,11 +240,11 @@
 - ✅ zoomed terminal still ends above the command bar
 - ✅ Reset restores the session size
 
-![TC-105: Format bar: − / + / size box / Ctrl± / Ctrl+wheel / Reset](images/tc-105.webp)
+![TC-119: Format bar: − / + / size box / Ctrl± / Ctrl+wheel / Reset](images/tc-119.webp)
 
-## TC-106 Format bar: bold, italic, underline, strike, fonts, spacing, colours, Save default
+## TC-120 Format bar: bold, italic, underline, strike, fonts, spacing, colours, Save default
 
-**✅ Passed** · 6.7 s
+**✅ Passed** · 6.8 s
 
 **Steps**
 
@@ -268,9 +268,9 @@
 - ✅ after reloading the window the saved formatting is back
 - ✅ Reset clears emphasis on all tabs
 
-![TC-106: Format bar: bold, italic, underline, strike, fonts, spacing, colours, Save default](images/tc-106.webp)
+![TC-120: Format bar: bold, italic, underline, strike, fonts, spacing, colours, Save default](images/tc-120.webp)
 
-## TC-107 Page view: snapshot with reading fonts and formatting
+## TC-121 Page view: snapshot with reading fonts and formatting
 
 **✅ Passed** · 2.1 s
 
@@ -289,9 +289,9 @@
 - ✅ closing Page view returns to the live terminal
 - ✅ Page view never wrote anything to the shell
 
-![TC-107: Page view: snapshot with reading fonts and formatting](images/tc-107.webp)
+![TC-121: Page view: snapshot with reading fonts and formatting](images/tc-121.webp)
 
-## TC-108 Windows search shortcuts in a terminal and scratch copy
+## TC-122 Windows search shortcuts in a terminal and scratch copy
 
 **✅ Passed** · 2.1 s
 
@@ -306,9 +306,9 @@
 - ✅ Replace all edits only the copy
 - ✅ Undo restores the copy
 
-![TC-108: Windows search shortcuts in a terminal and scratch copy](images/tc-108.webp)
+![TC-122: Windows search shortcuts in a terminal and scratch copy](images/tc-122.webp)
 
-## TC-109 Find in scrollback (Ctrl+Shift+F)
+## TC-123 Find in scrollback (Ctrl+Shift+F)
 
 **✅ Passed** · 0.4 s
 
@@ -321,9 +321,9 @@
 
 - ✅ find box opened
 
-![TC-109: Find in scrollback (Ctrl+Shift+F)](images/tc-109.webp)
+![TC-123: Find in scrollback (Ctrl+Shift+F)](images/tc-123.webp)
 
-## TC-110 Find and Replace in editable text
+## TC-124 Find and Replace in editable text
 
 **✅ Passed** · 1.1 s
 
@@ -337,11 +337,11 @@
 - ✅ Ctrl+H Replace all changes every match in the editor
 - ✅ the terminal's own output was not changed
 
-![TC-110: Find and Replace in editable text](images/tc-110.webp)
+![TC-124: Find and Replace in editable text](images/tc-124.webp)
 
-## TC-111 Find in all tabs -> Search results panel (Notepad++ style)
+## TC-125 Find in all tabs -> Search results panel (Notepad++ style)
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -358,9 +358,9 @@
 - ✅ F4 moves to the next result
 - ✅ previous searches kept (collapsible history)
 
-![TC-111: Find in all tabs -> Search results panel (Notepad++ style)](images/tc-111.webp)
+![TC-125: Find in all tabs -> Search results panel (Notepad++ style)](images/tc-125.webp)
 
-## TC-112 Mark all + bookmarks (Ctrl+F2 / F2)
+## TC-126 Mark all + bookmarks (Ctrl+F2 / F2)
 
 **✅ Passed** · 1.1 s
 
@@ -378,11 +378,11 @@
 - ✅ bookmarks listed in the results panel
 - ✅ Clear marks
 
-![TC-112: Mark all + bookmarks (Ctrl+F2 / F2)](images/tc-112.webp)
+![TC-126: Mark all + bookmarks (Ctrl+F2 / F2)](images/tc-126.webp)
 
-## TC-113 Filter lines (grep the output, invert, context)
+## TC-127 Filter lines (grep the output, invert, context)
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.3 s
 
 **Steps**
 
@@ -395,9 +395,9 @@
 - ✅ invert (grep -v) works
 - ✅ context lines (±N)
 
-![TC-113: Filter lines (grep the output, invert, context)](images/tc-113.webp)
+![TC-127: Filter lines (grep the output, invert, context)](images/tc-127.webp)
 
-## TC-114 Compare two tabs side by side
+## TC-128 Compare two tabs side by side
 
 **✅ Passed** · 0.8 s
 
@@ -412,9 +412,9 @@
 - ✅ side-by-side diff rows coloured
 - ✅ unified diff available
 
-![TC-114: Compare two tabs side by side](images/tc-114.webp)
+![TC-128: Compare two tabs side by side](images/tc-128.webp)
 
-## TC-115 Regex tester + save / copy output
+## TC-129 Regex tester + save / copy output
 
 **✅ Passed** · 1.2 s
 
@@ -432,11 +432,11 @@
 - ✅ Copy output to clipboard
 - ✅ ⋯ menu lists more tools
 
-![TC-115: Regex tester + save / copy output](images/tc-115.webp)
+![TC-129: Regex tester + save / copy output](images/tc-129.webp)
 
-## TC-116 Session logging + log viewer
+## TC-130 Session logging + log viewer
 
-**✅ Passed** · 0.1 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 
@@ -449,9 +449,9 @@
 - ✅ log has timestamped lines with real output
 - ✅ log viewer lists it
 
-![TC-116: Session logging + log viewer](images/tc-116.webp)
+![TC-130: Session logging + log viewer](images/tc-130.webp)
 
-## TC-117 Session logs: open, analyze, folder
+## TC-131 Session logs: open, analyze, folder
 
 **✅ Passed** · 1.1 s
 
@@ -468,11 +468,11 @@
 - ✅ Analyze sends its name to the AI
 - ✅ Open folder
 
-![TC-117: Session logs: open, analyze, folder](images/tc-117.webp)
+![TC-131: Session logs: open, analyze, folder](images/tc-131.webp)
 
-## TC-118 Screenshot of the current terminal
+## TC-132 Screenshot of the current terminal
 
-**✅ Passed** · 4.4 s
+**✅ Passed** · 4.5 s
 
 **Steps**
 
@@ -486,9 +486,9 @@
 - ✅ the picture has the terminal's text, name and address
 - ✅ only the visible part: line 5 scrolled away
 
-![TC-118: Screenshot of the current terminal](images/tc-118.webp)
+![TC-132: Screenshot of the current terminal](images/tc-132.webp)
 
-## TC-119 Hide addresses, black out a part
+## TC-133 Hide addresses, black out a part
 
 **✅ Passed** · 4.3 s
 
@@ -504,11 +504,11 @@
 - ✅ IP address and user@host are gone, the rest stays
 - ✅ blacked-out part is really black in the file
 
-![TC-119: Hide addresses, black out a part](images/tc-119.webp)
+![TC-133: Hide addresses, black out a part](images/tc-133.webp)
 
-## TC-120 Screenshots of all tabs: PNG, PDF, attach
+## TC-134 Screenshots of all tabs: PNG, PDF, attach
 
-**✅ Passed** · 7.6 s
+**✅ Passed** · 9.2 s
 
 **Steps**
 
@@ -526,11 +526,11 @@
 - ✅ one PDF with a page per tab
 - ✅ Attach to Brain puts them in the message box, not sent
 
-![TC-120: Screenshots of all tabs: PNG, PDF, attach](images/tc-120.webp)
+![TC-134: Screenshots of all tabs: PNG, PDF, attach](images/tc-134.webp)
 
-## TC-121 Terminal with earlier output, copy
+## TC-135 Terminal with earlier output, copy
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -542,9 +542,9 @@
 - ✅ earlier output is in the picture (80 lines and more)
 - ✅ Copy puts a picture on the clipboard
 
-![TC-121: Terminal with earlier output, copy](images/tc-121.webp)
+![TC-135: Terminal with earlier output, copy](images/tc-135.webp)
 
-## TC-122 Terminal output: one file, separate files
+## TC-136 Terminal output: one file, separate files
 
 **✅ Passed** · 0.4 s
 
@@ -562,9 +562,9 @@
 - ✅ one file per terminal, each with its own output
 - ✅ addresses hidden
 
-![TC-122: Terminal output: one file, separate files](images/tc-122.webp)
+![TC-136: Terminal output: one file, separate files](images/tc-136.webp)
 
-## TC-123 Add to a log file, choose a file, copy
+## TC-137 Add to a log file, choose a file, copy
 
 **✅ Passed** · 0.9 s
 
@@ -583,11 +583,11 @@
 - ✅ whole chat on the clipboard
 - ✅ output of all terminals on the clipboard
 
-![TC-123: Add to a log file, choose a file, copy](images/tc-123.webp)
+![TC-137: Add to a log file, choose a file, copy](images/tc-137.webp)
 
-## TC-124 Filter, compare, text and colour windows: every button
+## TC-138 Filter, compare, text and colour windows: every button
 
-**✅ Passed** · 5.9 s
+**✅ Passed** · 5.7 s
 
 **Steps**
 
@@ -611,4 +611,4 @@
 - ✅ Tab colour: none
 - ✅ Tab colour: automatic
 
-![TC-124: Filter, compare, text and colour windows: every button](images/tc-124.webp)
+![TC-138: Filter, compare, text and colour windows: every button](images/tc-138.webp)

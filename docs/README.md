@@ -1,6 +1,6 @@
 # DVSynq AI documentation
 
-Start with [Getting started](getting-started.md) if DVSynq is new to you. Every guide is also in the [PDF](releases/DVSynq-User-Guide-1.1.41.pdf).
+Start with [Getting started](getting-started.md) if DVSynq is new to you. Every guide is also in the [PDF](releases/DVSynq-User-Guide-1.1.42.pdf).
 
 ## Guides
 
@@ -23,7 +23,7 @@ Start with [Getting started](getting-started.md) if DVSynq is new to you. Every 
 | Page | What it covers |
 |---|---|
 | [Command line](command-line.md) | The `dvsynq` command |
-| [Keyboard shortcuts](keyboard-shortcuts.md) | Every shortcut |
+| [Keyboard shortcuts](keyboard-shortcuts.md) | Every shortcut, and how to use every button with the keyboard |
 | [Files and settings](files-and-settings.md) | Where data is stored and how it is protected |
 | [Troubleshooting](troubleshooting.md) | Symptoms and what to do |
 

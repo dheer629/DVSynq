@@ -50,7 +50,7 @@ const HOT = [
   ["grp", "Session"],
   ["hb-new", "＋", "New session (Ctrl+Shift+N)", () => editSession({})],
   ["hb-dup", "⧉", "Duplicate active tab (Ctrl+Shift+D)", () => S.active && tabAction(S.active, "duplicate")],
-  ["hb-recon", "⟳", "Reconnect active tab", () => S.active && tabAction(S.active, "reconnect")],
+  ["hb-recon", "⟳", "Reconnect active tab (Ctrl+Shift+R)", () => S.active && tabAction(S.active, "reconnect")],
   ["hb-close", "✕", "Close active tab (Ctrl+Shift+W)", () => S.active && closeTab(S.active)],
   ["find"],
   ["grp", "Mark"],
@@ -68,7 +68,7 @@ const HOT = [
   ["hb-net", "📡", "Network tools: TCP check, port scan, ping, DNS, who uses a port", () => networkDlg()],
   ["hb-jwt", "🔐", "JWT decoder", () => jwtDlg()],
   ["grp", "Output"],
-  ["hb-save", "💾", "Save the active tab's output to a .txt file", () => saveOutput()],
+  ["hb-save", "💾", "Save the active tab's output to a .txt file (Ctrl+S)", () => saveOutput()],
   ["hb-copy", "📋", "Copy the active tab's whole output", () => copyOutput()],
   ["hb-clear", "🧹", "Clear the active tab's scrollback", () => { const t = S.tabs.get(S.active); t && (t.term.clear(), toast("Scrollback cleared", "ok", "", 1200)); }],
   ["hb-fminus", "A−", "Smaller font (Ctrl+-)", () => changeFont(-1)],
@@ -107,9 +107,9 @@ function renderHotbar() {
   $("#hb-findnext").onclick = () => findStep(1);
   $("#hb-findprev").onclick = () => findStep(-1);
   $("#hb-more").onclick = e => menu(e, [
-    ["🔎 Find in all tabs (Ctrl+Shift+H)", () => SearchUI.allTabs()], ["⧩ Filter lines… (Ctrl+Shift+L)", filterDlg],
-    ["⇋ Compare tabs… (Ctrl+Shift+K)", compareDlg], ["Tт Text workbench… (Ctrl+Shift+Y)", () => textWorkbench()], [".* Regex tester…", () => regexDlg()],
-    "-", ["🔖 Toggle bookmark (Ctrl+F2)", toggleBookmark], ["☰ List bookmarks", listBookmarks], ["Clear all bookmarks", clearBookmarks],
+    ["🔎 Find in all tabs   Ctrl+Shift+H", () => SearchUI.allTabs()], ["⧩ Filter lines…   Ctrl+Shift+L", filterDlg],
+    ["⇋ Compare tabs…   Ctrl+Shift+K", compareDlg], ["Tт Text workbench…   Ctrl+Shift+Y", () => textWorkbench()], [".* Regex tester…", () => regexDlg()],
+    "-", ["🔖 Toggle bookmark   Ctrl+F2", toggleBookmark], ["☰ List bookmarks", listBookmarks], ["Clear all bookmarks", clearBookmarks],
     "-", ["📜 Session logs…", logsDlg], ["🧾 Scripts…", scriptsDlg], ["📋 New MOP", newMop], ["🗒 New cheat sheet", newCheatsheet],
     "-", ["Hide this toolbar (View menu brings it back)", () => toggleBar("hotbar")],
   ]);
