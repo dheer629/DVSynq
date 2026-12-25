@@ -268,9 +268,12 @@ document.addEventListener("keydown", e => {
 function shortcutGuide() {
   const groups = {
     "Keys for every button and option": [
-      ["Alt","Show a key on every button, also in dialogs. Type it to press the button"],
+      ["Alt / F10","Show a key on every button, also in dialogs. Type it to press the button"],
       ["Alt+F / E / V / S / T / A / W / H","Open a menu. Then type the underlined letter"],
-      ["↑ / ↓ / Enter / Esc","Move in a menu / choose / close"]
+      ["↑ / ↓ / Enter / Esc","Move in a menu / choose / close"],
+      ["Shift+F10 / Menu key","Right-click menu of the terminal, session or panel"],
+      ["F6 / Shift+F6","Next / previous part of the window"],
+      ["Tab / Ctrl+Tab / Enter / Esc","In a dialog: next field / next page / main button / close"]
     ],
     "Find and replace": [
       ["Ctrl+F","Find in the current terminal or editor"],
@@ -281,29 +284,34 @@ function shortcutGuide() {
       ["Ctrl+G","Go to line"],["Ctrl+F2 / F2 / Shift+F2","Toggle / next / previous bookmark"],
       ["Ctrl+Shift+L / K / Y","Filter / compare / text workbench"],
       ["Ctrl+Shift+J","Screenshot of this terminal"],
-      ["Ctrl+F10 / Ctrl+F11","Screenshots of all tabs / of the DVSynq window"],
-      ["Ctrl+F12","Export output of terminals"]
+      ["Ctrl+Shift+F10 / F11","Screenshots of all tabs / of the DVSynq window"]
     ],
     "Files and tabs": [
       ["Ctrl+N / Ctrl+T","New session / quick connect"],
       ["Ctrl+O / Ctrl+S","Open text / save output or editor file"],
+      ["Ctrl+Shift+S / Ctrl+P","Save output as (choose type and place) / print"],
+      ["Ctrl+Shift+T","Reopen the closed tab"],
       ["Ctrl+W / Ctrl+F4","Close active session"],
       ["Ctrl+Shift+Space","Find an open terminal"],
       ["Ctrl+Tab / Ctrl+Shift+Tab","Next / previous tab"],
       ["Ctrl+PgUp / Ctrl+PgDn","Previous / next tab"],
       ["Ctrl+1 … 8 / Ctrl+9","Tab 1–8 / last tab"],
       ["Ctrl+Shift+D / B","Duplicate / multi-tab mode"],
-      ["Ctrl+Shift+A / S","AI assistant / transfer"],
-      ["Ctrl+Shift+1 … 7","Sessions, Tunnels, Snippets, Kube, Pulse, Memory, Documents"],
+      ["Ctrl+Shift+A","AI assistant"],
+      ["Ctrl+Shift+1 … 8","Sessions, Tunnels, Snippets, Kube, Pulse, Memory, Documents, Transfer"],
       ["Ctrl+Shift+R","Reconnect"],["Ctrl+Shift+O / U","Change settings / check tunnels"],
-      ["Ctrl+Shift+I / X","Import / export configuration"],["Ctrl+F9","Start / stop macro recording"]
+      ["Ctrl+Shift+I / X","Import / export configuration"],["Ctrl+Shift+F9","Start / stop macro recording"]
+    ],
+    "Session list and file lists": [
+      ["↑ / ↓ / ← / →","Move / close / open a folder"],["Enter","Connect, open or transfer"],["F2 / Del","Rename / delete"],["Alt+Enter","Settings of the session"],
+      ["F5","Refresh"],["Ctrl+C, then Ctrl+V on the other side","Copy files between this PC and the server"],["Backspace / Alt+↑","Folder above"],["Ctrl+Shift+N","New folder in a file list"],["Letters","Go to the name"]
     ],
     "Editing and view": [
       ["Ctrl+A / Ctrl+C / Ctrl+V","Select all / copy / paste"],
       ["Ctrl+X / Ctrl+Z / Ctrl+Y","Cut / undo / redo in text fields"],
       ["Ctrl+Insert / Shift+Insert","Copy selection / paste in terminal"],
       ["Ctrl++ / Ctrl+− / Ctrl+0","Zoom in / out / restore font size"],
-      ["Ctrl+Shift+P / Ctrl+,","Command palette / settings"],
+      ["Ctrl+Shift+P / Ctrl+,","Command palette / settings"],["F11","Full screen"],["Ctrl+Shift+Home / End","Start / end of the terminal output"],
       ["Ctrl+F1 / F1 / Ctrl+/","Toggle toolbar / user guide / shortcuts"]
     ]
   };

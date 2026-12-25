@@ -7,14 +7,14 @@ TC-002,"Start, look and window","Brand: home screen (logo, tagline, Import / Exp
 OK: logo shown (toolbar, home, status bar)
 OK: home screen: product name and tagline
 OK: home screen is clean: no developer name, LinkedIn or module blurbs
-OK: home screen: Import / Export / New session buttons",PASS,0.3
+OK: home screen: Import / Export / New session buttons",PASS,0.4
 TC-003,"Start, look and window",Brand: subtle toolbar + status bar (name and LinkedIn only in About),"1. Look at the toolbar and the status bar
-2. Search the window for the developer's name","OK: status bar: just 'DVSynq AI v1.1.42' (opens About)
+2. Search the window for the developer's name","OK: status bar: just 'DVSynq AI v1.1.43' (opens About)
 OK: toolbar: no name or LinkedIn; Import and Export visible with their words
 OK: toolbar module buttons: Brain, Transfer, Kube, Pulse, Memory
 OK: every toolbar control fits and nothing overlaps
 OK: status bar version opens About
-OK: only DVSynq's own links can be opened (arbitrary URL refused)",PASS,0.1
+OK: only DVSynq's own links can be opened (arbitrary URL refused)",PASS,0.2
 TC-004,"Start, look and window",Brand: About dialog - product ecosystem table + identity + LinkedIn,"1. Choose Help > About
 2. Read the module table and open the link","OK: ecosystem table has the 11 modules exactly as specified
 OK: identity shows DVSynq.exe
@@ -25,12 +25,12 @@ OK: identity shows #00E5FF
 OK: identity shows #A855F7
 OK: identity shows Windows-native, local-first, AI-enabled
 OK: identity shows Dheeraj Vishwakarma
-OK: About -> Connect on LinkedIn opens https://www.linkedin.com/in/dheeraj-vishwakarma-61350918",PASS,0.4
+OK: About -> Connect on LinkedIn opens https://www.linkedin.com/in/dheeraj-vishwakarma-61350918",PASS,0.5
 TC-005,"Start, look and window",Brand: ecosystem rows open their module; module names on every panel,"1. In About, click every module row
 2. Check that its panel opens with its name","OK: clicking 'DVSynq Kube' opens the Kube panel
 OK: clicking 'DVSynq Memory' opens the Memory panel
 OK: panel names: Connect, Flow, Brain, Transfer, Kube, Pulse, Memory
-OK: Brain panel header 'DVSynq Brain', Vault and Insight in Tools",PASS,0.8
+OK: Brain panel header 'DVSynq Brain', Vault and Insight in Tools",PASS,0.9
 TC-006,"Start, look and window","Brand: theme (Midnight Black, Electric Cyan, Neon Violet)",1. Look at the default colours of the window and the terminal,"OK: DVSynq brand theme is the default
 OK: Midnight Black / Electric Cyan / Neon Violet
 OK: terminal colours follow the brand (background #07090D)
@@ -41,7 +41,7 @@ OK: sessions carried over
 OK: settings carried over (font 15) and old default theme -> DVSynq brand theme
 OK: KB documents carried over
 OK: settings now live in dvsynq.yaml
-OK: the DheerTerm folder is left untouched (rollback possible)",PASS,0.0
+OK: the DheerTerm folder is left untouched (rollback possible)",PASS,0.1
 TC-008,"Start, look and window",Configuration dvsynq.yaml + local database dvsynq.db,"1. Change settings
 2. Open dvsynq.yaml and the database file on disk","OK: dvsynq.yaml written with a header and no secrets
 OK: hand-edited dvsynq.yaml is applied (theme nord, font 17, readonly) and defaults fill the rest
@@ -62,7 +62,7 @@ OK: the ▾ Toolbar button expands the quick-access toolbar (menus stay)
 OK: Ctrl+F1 minimises it again
 OK: full toolbar restored",PASS,3.2
 TC-010,"Start, look and window","Theme menu: Windows light (white background, system colours)",1. Choose View > Theme > Windows light,"OK: Windows light theme applied (white, system colours)
-OK: panels are white (Canvas system colour)",PASS,0.5
+OK: panels are white (Canvas system colour)",PASS,0.6
 TC-011,"Start, look and window",Settings: theme swatches (app + terminal colours),"1. Open Settings > General
 2. Click several app and terminal colour swatches
 3. Save","OK: theme swatch applies live
@@ -147,7 +147,7 @@ OK: Tools dropped onto right group as a tab",PASS,1.7
 TC-028,"Start, look and window",Workspace: split a dock into resizable panes,"1. Drag a panel to the edge of a dock
 2. Resize both parts","OK: left dock split into 2 panes
 OK: pane splitter resizes the stacked panes
-OK: panel ⋮ menu offers dock/float/split/close/reset",PASS,0.5
+OK: panel ⋮ menu offers dock/float/split/close/reset",PASS,0.6
 TC-029,"Start, look and window","Workspace: float a panel as a movable, resizable window","1. Drag a panel out
 2. Move and resize its window","OK: SFTP floats as its own window
 OK: window moved by dragging its title bar
@@ -158,12 +158,12 @@ TC-030,"Start, look and window",Workspace: layout persists across restart + View
 3. Open the View menu","OK: layout saved to ui_layout.json
 OK: custom layout restored after restart
 OK: floating window restored
-OK: View menu lists panels, docks, focus and Reset view",PASS,3.6
+OK: View menu lists panels, docks, focus and Reset view",PASS,3.7
 TC-031,"Start, look and window",Workspace: focus mode + Reset view (Ctrl+Shift+0),"1. Press Ctrl+Shift+Z twice
 2. Press Ctrl+Shift+0","OK: focus mode hides all docks
 OK: Ctrl+Shift+0 resets to the default layout
 OK: saved layout file removed
-OK: default panels usable again",PASS,1.4
+OK: default panels usable again",PASS,1.5
 TC-032,"Start, look and window",Hot-button toolbar above the terminals,"1. Show the hot-button toolbar
 2. Use its buttons","OK: hot-button toolbar above the terminals (>= 25 buttons)
 OK: toolbar sits directly above the terminal area
@@ -180,7 +180,7 @@ OK: File > Settings…
 OK: File > Quick connect puts the cursor in the box
 OK: File > Open text file shows it in the workbench
 OK: File > Save tab output to file
-OK: File > Open data folder",PASS,5.0
+OK: File > Open data folder",PASS,5.2
 TC-034,"Start, look and window",Menu Edit: every entry,"1. Open a terminal with output
 2. Choose each entry of the Edit menu","OK: Edit > Copy
 OK: Edit > Paste
@@ -194,7 +194,7 @@ OK: Edit > Find in all tabs
 OK: Edit > Toggle bookmark, List bookmarks
 OK: Edit > Copy all output
 OK: Edit > Send Ctrl+C stops the command
-OK: Edit > Clear scrollback",PASS,6.4
+OK: Edit > Clear scrollback",PASS,6.7
 TC-035,"Start, look and window",Menu Session: every entry,"1. Open a session with a tunnel
 2. Choose each entry of the Session menu","OK: Session > New session
 OK: Session > Change Settings
@@ -209,7 +209,7 @@ OK: Cancel in that question saves nothing
 OK: Session > Open file transfer
 OK: Session > Record macro, Stop macro recording
 OK: Session > Start logging, Stop logging: only what ran between them
-OK: Session > Close tab",PASS,6.2
+OK: Session > Close tab",PASS,6.4
 TC-036,"Start, look and window",Menu View: every entry,"1. Choose each entry of the View menu, twice for the ones that switch on and off","OK: View > Minimal look
 OK: View > Quick-access toolbar
 OK: View > Always show host/IP is saved
@@ -232,7 +232,7 @@ OK: View > Split horizontal
 OK: View > Tabs
 OK: View > Focus terminals
 OK: View > Reset view to default
-OK: View > Theme lists the themes",PASS,10.8
+OK: View > Theme lists the themes",PASS,11.1
 TC-037,"Start, look and window",Menu Tools: every entry,1. Choose each entry of the Tools menu,"OK: Tools > Filter lines
 OK: Tools > Compare tabs
 OK: Tools > Text workbench
@@ -249,16 +249,18 @@ OK: Tools > Screenshot of this terminal
 OK: Tools > Screenshots of all tabs
 OK: Tools > Screenshot of the DVSynq window
 OK: Tools > Multi-tab command mode
-OK: Tools > MultiExec explains that it needs two checked terminals",PASS,18.9
+OK: Tools > MultiExec explains that it needs two checked terminals",PASS,19.1
 TC-038,"Start, look and window",Menu AI: every entry,"1. Put an error in the terminal
 2. Choose each entry of the AI menu","OK: AI > DVSynq Brain shows or hides the panel
 OK: AI > Explain selected output sends the terminal text
 OK: AI > Diagnose the active tab sends the terminal text
 OK: AI > Safe diagnosis
 OK: AI > Insight
-OK: AI > AI settings opens that page",PASS,2.9
+OK: AI > AI settings opens that page",PASS,3.0
 TC-039,"Start, look and window",Menu Window: every entry,"1. Open two tabs
-2. Choose each entry of the Window menu","OK: Window > Previous tab
+2. Choose each entry of the Window menu
+3. Print
+4. Switch full screen on and off","OK: Window > Previous tab
 OK: Window > Next tab
 OK: Window > Grid
 OK: Window > Split vertical
@@ -266,14 +268,19 @@ OK: Window > Split horizontal
 OK: Window > Tabs
 OK: Window > Find a tab
 OK: Window > a tab's name goes to it
-OK: Window > Close all tabs asks, then closes",PASS,3.6
+OK: Window > Next part of the window
+OK: Window > Reopen closed tab
+OK: View > Full screen
+OK: ... and back
+OK: File > Print… prints the terminal
+OK: Window > Close all tabs asks, then closes",PASS,5.8
 TC-040,"Start, look and window",Menu Help: every entry,1. Choose each entry of the Help menu,"OK: Help > User guide
 OK: Help > Keyboard shortcuts
 OK: Help > About DVSynq AI
 OK: Help > Show the key of every button
 OK: Help > Command palette
 OK: Help > Releases and updates opens the project page
-OK: Help > Open data and log folder",PASS,3.5
+OK: Help > Open data and log folder",PASS,3.6
 TC-041,"Start, look and window","Menus with the keyboard (Alt+letter, arrows, Enter, Escape)","1. Press Alt+F, the arrow keys and Enter
 2. Press Alt with E, V, S, T, A, W, H
 3. Press Escape","OK: Alt+F opens File
@@ -286,9 +293,9 @@ OK: Alt+T opens tools
 OK: Alt+A opens ai
 OK: Alt+W opens window
 OK: Alt+H opens help
-OK: Escape closes the menu",PASS,0.2
+OK: Escape closes the menu",PASS,0.3
 TC-042,"Start, look and window",Check: no menu entry was left out,"1. Read all menu entries from the running app
-2. Compare them with the entries used above",OK: all 102 menu entries of the running app were used,PASS,0.0
+2. Compare them with the entries used above",OK: all 106 menu entries of the running app were used,PASS,0.0
 TC-043,"Start, look and window",Command palette (Ctrl+Shift+P),"1. Press Ctrl+Shift+P
 2. Type part of a name
 3. Press Enter","OK: typed text went to the palette, not the shell
@@ -297,11 +304,11 @@ TC-044,"Start, look and window",Command palette: every entry runs,"1. Run every 
 2. Type a theme name
 3. Open a session
 4. Type ? and a question","OK: the palette has an entry for sessions, tabs, snippets, layouts, themes, views and actions
-OK: 139 entries run without an error
+OK: 142 entries run without an error
 OK: typing 'theme nord' and Enter
 OK: typing 'theme dvsynq' and Enter
 OK: a session opens from the palette
-OK: '?' asks the AI",PASS,13.7
+OK: '?' asks the AI",PASS,14.8
 TC-045,"Start, look and window",Searchable keyboard guide,"1. Press Ctrl+/
 2. Type in the filter",OK: keyboard guide lists Windows shortcuts,PASS,0.5
 TC-046,"Start, look and window",Keyboard shortcuts: every one in the shortcut list,"1. Open two tabs
@@ -335,7 +342,7 @@ OK: Ctrl+Shift+G: grid on and off
 OK: Ctrl+Shift+Z: focus terminals on and off
 OK: Ctrl+Shift+B: multi-tab mode on and off
 OK: Control+Shift+A: shows or hides agent
-OK: Control+Shift+S: shows or hides sftp
+OK: Control+Shift+8: shows or hides sftp
 OK: Ctrl+F1: full or minimal look
 OK: Ctrl+F2: bookmark
 OK: Ctrl+S: save the output
@@ -347,7 +354,7 @@ OK: Ctrl+C without a selection stops the command
 OK: Ctrl+Shift+J: screenshot
 OK: Ctrl+Shift+D: duplicate
 OK: Ctrl+W: close
-OK: Ctrl+F4: close",PASS,30.5
+OK: Ctrl+F4: close",PASS,31.0
 TC-047,"Start, look and window","Panel menu: dock, split, float, close, reset","1. Right-click a panel
 2. Choose each entry: dock, add as tab, split, float, close, reset","OK: Dock left (new pane)
 OK: Dock right (new pane)
@@ -385,17 +392,17 @@ TC-049,"Start, look and window",The window loses its connection to DVSynq,"1. Cu
 3. Type again
 4. Paste","OK: when the window loses its link, typing in all tabs stops at once
 OK: the link comes back by itself with the terminals
-OK: a paste event reaches the shell",PASS,1.9
+OK: a paste event reaches the shell",PASS,2.0
 TC-050,Keys on every button and option,Menus: an underlined letter on every entry,"1. Open each menu with Alt and its letter
 2. Type the underlined letter of every entry
 3. Check that exactly this entry runs","OK: the menu names show their letter
-OK: Alt+F, file: each of 12 entries has its own underlined letter
+OK: Alt+F, file: each of 13 entries has its own underlined letter
 OK: Alt+F, file: every letter runs its own entry
 OK: Alt+F, file: the letter is part of the name
 OK: Alt+E, edit: each of 15 entries has its own underlined letter
 OK: Alt+E, edit: every letter runs its own entry
 OK: Alt+E, edit: the letter is part of the name
-OK: Alt+V, view: each of 23 entries has its own underlined letter
+OK: Alt+V, view: each of 24 entries has its own underlined letter
 OK: Alt+V, view: every letter runs its own entry
 OK: Alt+V, view: the letter is part of the name
 OK: Alt+S, session: each of 14 entries has its own underlined letter
@@ -407,14 +414,14 @@ OK: Alt+T, tools: the letter is part of the name
 OK: Alt+A, ai: each of 6 entries has its own underlined letter
 OK: Alt+A, ai: every letter runs its own entry
 OK: Alt+A, ai: the letter is part of the name
-OK: Alt+W, window: each of 10 entries has its own underlined letter
+OK: Alt+W, window: each of 12 entries has its own underlined letter
 OK: Alt+W, window: every letter runs its own entry
 OK: Alt+W, window: the letter is part of the name
 OK: Alt+H, help: each of 7 entries has its own underlined letter
 OK: Alt+H, help: every letter runs its own entry
-OK: Alt+H, help: the letter is part of the name",PASS,8.0
+OK: Alt+H, help: the letter is part of the name",PASS,8.2
 TC-051,Keys on every button and option,Right-click menus: an underlined letter on every entry,"1. Open nine right-click and button menus
-2. Type the letter of every entry","OK: Session in the tree: each of 11 entries has its own underlined letter
+2. Type the letter of every entry","OK: Session in the tree: each of 12 entries has its own underlined letter
 OK: Session in the tree: every letter runs its own entry
 OK: Session in the tree: the letter is part of the name
 OK: Folder: each of 7 entries has its own underlined letter
@@ -443,7 +450,7 @@ OK: Chat export: every letter runs its own entry
 OK: Chat export: the letter is part of the name
 OK: the tab menu shows the direct shortcuts
 OK: the menu of another tab does not, because shortcuts act on the current tab
-OK: Esc closes it",PASS,6.2
+OK: Esc closes it",PASS,6.3
 TC-052,Keys on every button and option,Menus and key tips never type into the terminal,"1. Type letters with a menu or the keys open
 2. Look at the terminal
 3. Press Alt twice, Alt+Tab and another shortcut
@@ -455,7 +462,7 @@ OK: Alt shows the keys, Alt again hides them
 OK: another shortcut still works while the keys are shown
 OK: typing works as before afterwards
 OK: Alt+Tab does not show them
-OK: with 'Pass Ctrl and Alt keys to shell' Alt+F goes to the shell",PASS,2.5
+OK: with 'Pass Ctrl and Alt keys to shell' Alt+F goes to the shell",PASS,2.4
 TC-053,Keys on every button and option,Alt: a key on every button and field,"1. Show all toolbars
 2. Tap Alt
 3. Type the key of each button
@@ -470,7 +477,7 @@ OK: panel sftp: no visible button without a key
 OK: panel kube: no visible button without a key
 OK: panel pulse: no visible button without a key
 OK: panel kb: no visible button without a key
-OK: panel docs: no visible button without a key",PASS,6.0
+OK: panel docs: no visible button without a key",PASS,5.9
 TC-054,Keys on every button and option,Alt in dialogs: a key on every option,"1. Open 14 dialogs
 2. Tap Alt
 3. Type the key of each option","OK: Settings: 37 buttons and fields, each with its own key
@@ -503,7 +510,7 @@ OK: New tunnel: every key presses its own button
 OK: Regex tester: 8 buttons and fields, each with its own key
 OK: Regex tester: every key presses its own button
 OK: JWT decoder: 3 buttons and fields, each with its own key
-OK: JWT decoder: every key presses its own button",PASS,9.6
+OK: JWT decoder: every key presses its own button",PASS,9.8
 TC-055,Keys on every button and option,Hovering: name and keys of every button,"1. Point at every button
 2. Read its tooltip","OK: hovering shows the name and the keys for each of 110 buttons
 OK: the tooltip goes away
@@ -514,7 +521,7 @@ OK: #hb-save: Ctrl+S
 OK: #btn-palette: Ctrl+Shift+P
 OK: #menubar [data-menu=file]: Alt+F
 OK: no second tooltip from the browser, and the title is back afterwards",PASS,17.7
-TC-056,Keys on every button and option,New direct shortcuts,"1. Press Ctrl+Shift+1 to 7, Ctrl+Shift+R, Ctrl+F9, Ctrl+F10 and Ctrl+F12
+TC-056,Keys on every button and option,New direct shortcuts,"1. Press Ctrl+Shift+1 to 8, Ctrl+Shift+R, Ctrl+Shift+F9 and Ctrl+Shift+F10
 2. Read the palette and the keyboard guide","OK: Ctrl+Shift+1: sessions
 OK: Ctrl+Shift+2: tunnels
 OK: Ctrl+Shift+3: snippets
@@ -522,17 +529,87 @@ OK: Ctrl+Shift+4: kube
 OK: Ctrl+Shift+5: pulse
 OK: Ctrl+Shift+6: kb
 OK: Ctrl+Shift+7: docs
+OK: Ctrl+Shift+8: sftp
 OK: Ctrl+Shift+R asks before it ends a live connection
 OK: ... and reconnects
-OK: Ctrl+F9 starts and stops a macro
-OK: Ctrl+F10: screenshots of all tabs
-OK: Ctrl+F12: export output of terminals
+OK: Ctrl+Shift+F9 starts and stops a macro
+OK: Ctrl+Shift+F10: screenshots of all tabs
 OK: the command palette shows the keys
 OK: Esc closes the palette
-OK: the keyboard guide explains Alt and lists the new keys",PASS,6.2
-TC-057,Keys on every button and option,Keys are readable in every theme,"1. Choose each of the 12 themes
+OK: the keyboard guide explains Alt and lists the new keys",PASS,6.0
+TC-057,Keys on every button and option,Session list with the standard keys,"1. Move with the arrow keys, Home, End and letters
+2. Press Enter, F2, Del, Alt+Enter, Shift+F10 and the menu key
+3. Look at the saved sessions","OK: F5 refreshes the list
+OK: Home: the first entry
+OK: → opens a folder
+OK: → again goes into it
+OK: Enter opens a folder, ↓ goes on
+OK: ← goes to the folder
+OK: ← closes it
+OK: End: the last entry
+OK: typing a name goes to it
+OK: F2 renames a session and keeps the rest
+OK: the renamed session stays chosen
+OK: Alt+Enter: its settings
+OK: Esc closes, and the focus is back in the list
+OK: Shift+F10: its right-click menu
+OK: the menu key does the same
+OK: Del asks first
+OK: ... and deletes
+OK: F2 renames a folder, with everything in it
+OK: ↓ goes from the filter to the first session
+OK: Enter connects
+OK: Esc empties the filter
+OK: Esc again goes to the terminal",PASS,6.1
+TC-058,Keys on every button and option,File lists with the keys of Windows Explorer,"1. Select with the arrow keys
+2. Copy with Ctrl+C and Ctrl+V in both directions
+3. Press F2, Del, F5, Enter, Alt+↑ and Ctrl+Shift+N
+4. Look at the files on the server and this PC","OK: Ctrl+Shift+8 opens Transfer
+OK: arrow keys choose a file
+OK: Shift+↓ chooses more
+OK: Ctrl+C here and Ctrl+V on the server side upload both files
+OK: typing a letter chooses, F2 renames on the server
+OK: ... and back to this PC
+OK: F5 refreshes the list
+OK: ... and copies nothing
+OK: Del on several files asks once and names them
+OK: ... and deletes them
+OK: Ctrl+Shift+N: new folder
+OK: Enter opens a folder
+OK: Alt+↑ goes up",PASS,9.7
+TC-059,Keys on every button and option,Dialogs with the standard keys,"1. Press Ctrl+Tab, Tab, Enter and Esc in dialogs
+2. Check where the focus goes","OK: Ctrl+Tab and Ctrl+Shift+Tab change the page
+OK: Ctrl+PgDn too, and the terminal tab stays
+OK: Tab stays inside the dialog
+OK: Esc closes it, also when nothing has the focus
+OK: the focus is back in the terminal
+OK: Enter in a text box of several lines makes a new line
+OK: Enter in a field presses the main button
+OK: in the list of forwards Enter adds the forward",PASS,2.0
+TC-060,Keys on every button and option,"F5, F6, F10, F11, Shift+F10, menu key, scrolling","1. Press each key at the prompt and in a full-screen program
+2. Scroll with the keyboard
+3. Check that F5 never reloads the window","OK: F6 goes through the parts of the window
+OK: Shift+F6 goes back
+OK: Ctrl+F6 and Ctrl+Shift+F6: next and previous tab
+OK: F10 is the same as Alt
+OK: Shift+F10 opens the menu of the terminal
+OK: the menu key too, and it pastes nothing
+OK: F11: full screen on and off
+OK: Ctrl+Shift+Home, End, ↓ and Shift+PgDn scroll
+OK: a full-screen program gets F6, F10 and F11 itself
+OK: F5 and Ctrl+R never reload the window under the terminals",PASS,8.1
+TC-061,Keys on every button and option,"Print, save as, close and reopen","1. Press Ctrl+P with and without a selection
+2. Press Ctrl+Shift+S
+3. Close a tab and press Ctrl+Shift+T","OK: Ctrl+P prints the output of this tab
+OK: ... or only the selection
+OK: Ctrl+Shift+S: save as, with type and place
+OK: Ctrl+W closes
+OK: Ctrl+Shift+T opens the closed tab again
+OK: Alt+Enter: the settings of the current session
+OK: nothing to reopen is explained",PASS,4.0
+TC-062,Keys on every button and option,Keys are readable in every theme,"1. Choose each of the 12 themes
 2. Measure the contrast of the keys",OK: keys and the marked entry are readable in all 12 themes,PASS,6.9
-TC-058,Screenshots and exports in every type,"Screenshots: 5 kinds x PNG, PDF, clipboard, chat","1. Take this terminal, earlier output, all tabs, checked tabs and the window
+TC-063,Screenshots and exports in every type,"Screenshots: 5 kinds x PNG, PDF, clipboard, chat","1. Take this terminal, earlier output, all tabs, checked tabs and the window
 2. Save each as PNG and PDF, copy it, attach it
 3. Open each file and read its text","OK: tab: PNG, 1 file(s), read back
 OK: tab: PDF with one page per picture, read back
@@ -553,15 +630,15 @@ OK: checked: attached to the chat, not sent
 OK: window: PNG, 1 file(s), read back
 OK: window: PDF with one page per picture, read back
 OK: window: the picture is really on the clipboard
-OK: window: attached to the chat, not sent",PASS,119.8
-TC-059,Screenshots and exports in every type,"Screenshot options: name, hidden addresses, light and dark","1. Switch name and hidden addresses on and off
+OK: window: attached to the chat, not sent",PASS,116.0
+TC-064,Screenshots and exports in every type,"Screenshot options: name, hidden addresses, light and dark","1. Switch name and hidden addresses on and off
 2. Take pictures in a light and a dark theme","OK: name and time on, addresses hidden
 OK: name and time on, addresses visible
 OK: name and time off, addresses hidden
 OK: name and time off, addresses visible
 OK: theme windows-light: the picture has its colours and is readable
-OK: theme dvsynq: the picture has its colours and is readable",PASS,28.0
-TC-060,Screenshots and exports in every type,Terminal output: 48 combinations and every place,"1. Export with each combination of amount, files, type, heading and hidden addresses
+OK: theme dvsynq: the picture has its colours and is readable",PASS,27.7
+TC-065,Screenshots and exports in every type,Terminal output: 48 combinations and every place,"1. Export with each combination of amount, files, type, heading and hidden addresses
 2. Save to a file, a folder, a log file and the clipboard
 3. Try wrong paths","OK: 48 combinations of amount, files, type, heading and hidden addresses
 OK: to a file I choose
@@ -571,34 +648,34 @@ OK: to the clipboard
 OK: Ctrl+S: output of this tab
 OK: a wrong place is explained: full path
 OK: a wrong place is explained: not written
-OK: a wrong place is explained: does not exist",PASS,10.5
-TC-061,Screenshots and exports in every type,"Chats: 4 choices x 5 types, 5 sections, ZIP, clipboard","1. Export one question, this chat, chosen chats and all chats as HTML, Markdown, log, text and JSON
+OK: a wrong place is explained: does not exist",PASS,10.7
+TC-066,Screenshots and exports in every type,"Chats: 4 choices x 5 types, 5 sections, ZIP, clipboard","1. Export one question, this chat, chosen chats and all chats as HTML, Markdown, log, text and JSON
 2. Export each section alone
 3. Export as ZIP
 4. Copy","OK: 4 choices of chats x 5 types: the right chats, and each file opens as its type
 OK: 5 sections x 5 types: only the chosen section is in the file
 OK: ZIP with one file per chat, 5 types
-OK: copied to the clipboard",PASS,10.5
-TC-062,Screenshots and exports in every type,"Configuration: all parts, each part, passphrase, JSON, OpenSSH","1. Export everything and each part alone
+OK: copied to the clipboard",PASS,11.1
+TC-067,Screenshots and exports in every type,"Configuration: all parts, each part, passphrase, JSON, OpenSSH","1. Export everything and each part alone
 2. Export with a passphrase and import on another PC
 3. Export as JSON and OpenSSH config
 4. Let ssh read it","OK: everything: a JSON file without any password
 OK: each of the 7 parts alone
 OK: with a passphrase: encrypted in the file, complete on another PC
 OK: sessions only, JSON
-OK: OpenSSH config: ssh itself reads host, user, forward and proxy",PASS,3.4
-TC-063,Screenshots and exports in every type,"Documents and texts: MOP, cheat sheet, encodings","1. Create a procedure in 6 types and a cheat sheet in 4
+OK: OpenSSH config: ssh itself reads host, user, forward and proxy",PASS,3.5
+TC-068,Screenshots and exports in every type,"Documents and texts: MOP, cheat sheet, encodings","1. Create a procedure in 6 types and a cheat sheet in 4
 2. Save a text in each encoding","OK: procedure in 6 types (txt, pdf, html, md, sh, ps1): title and commands unchanged
 OK: cheat sheet in 4 types, commands unchanged
 OK: text workbench: 4 encodings and line ends, byte for byte",PASS,2.0
-TC-064,Sessions and settings,"DVSynq Connect: sessions by folder, open LONDON over SSH","1. Expand a folder
+TC-069,Sessions and settings,"DVSynq Connect: sessions by folder, open LONDON over SSH","1. Expand a folder
 2. Double-click a session","OK: Connect panel lists the PROD sessions by folder
 OK: LONDON connected to the real SSH host",PASS,1.0
-TC-065,Sessions and settings,"New session editor (password, logon action, startup command, logging)","1. Press Ctrl+N
+TC-070,Sessions and settings,"New session editor (password, logon action, startup command, logging)","1. Press Ctrl+N
 2. Fill in host, user, password, logon action, startup command, logging
 3. Save","OK: session saved in E2E/UI
-OK: password stored encrypted (not in sessions.json)",PASS,1.0
-TC-066,Sessions and settings,"Session settings: all 25 pages, every field saved and restored","1. Press Ctrl+N
+OK: password stored encrypted (not in sessions.json)",PASS,1.1
+TC-071,Sessions and settings,"Session settings: all 25 pages, every field saved and restored","1. Press Ctrl+N
 2. Open each of the 25 pages and fill in every field
 3. Save
 4. Open the session again and compare
@@ -612,8 +689,8 @@ OK: all 72 fields are the same after saving and opening again
 OK: both forwards are saved
 OK: no password is stored in readable form
 OK: saving again without typing them keeps both
-OK: the stored-session list can be filtered",PASS,6.8
-TC-067,Sessions and settings,"Session options work on a live server (size, environment, compression, keys, look, log)","1. Create a session with fixed size, compression, terminal type, environment variables, Control-H, own font, colours and log
+OK: the stored-session list can be filtered",PASS,6.6
+TC-072,Sessions and settings,"Session options work on a live server (size, environment, compression, keys, look, log)","1. Create a session with fixed size, compression, terminal type, environment variables, Control-H, own font, colours and log
 2. Connect
 3. Ask the server for each value","OK: window title is used for the tab
 OK: command after login ran
@@ -623,37 +700,37 @@ OK: terminal type
 OK: compression is active
 OK: Backspace sends Control-H
 OK: font size, cursor, colours and scrollback of this session only
-OK: session log is written",PASS,2.4
-TC-068,Sessions and settings,"Character set, server title, line ends, plain paste","1. Use ISO-8859-1
+OK: session log is written",PASS,2.2
+TC-073,Sessions and settings,"Character set, server title, line ends, plain paste","1. Use ISO-8859-1
 2. Print and type accented letters
 3. Let the server set the title
 4. Test line ends and paste","OK: ISO-8859-1 text is shown correctly
 OK: the server may set the tab title when allowed
 OK: typed letters are sent in the chosen character set
 OK: implicit CR in every LF: 'two' starts in the first column
-OK: bracketed paste switched off: only the text is sent",PASS,2.1
-TC-069,Sessions and settings,Close on exit and warn before closing,"1. Set each ""Close window on exit"" choice
+OK: bracketed paste switched off: only the text is sent",PASS,2.0
+TC-074,Sessions and settings,Close on exit and warn before closing,"1. Set each ""Close window on exit"" choice
 2. Type exit 0 and exit 1
 3. Close a tab with the warning switched on","OK: 'Warn before closing' asks
 OK: close on exit 'Always': the tab closes also after an error
 OK: 'Never': the tab stays with its text
 OK: 'Only on clean exit': stays after an error
-OK: 'Only on clean exit': closes after a normal exit",PASS,6.3
-TC-070,Sessions and settings,Credential vault identity (shared by sessions),"1. Create an identity
+OK: 'Only on clean exit': closes after a normal exit",PASS,6.5
+TC-075,Sessions and settings,Credential vault identity (shared by sessions),"1. Create an identity
 2. Use it in two sessions",OK: identity saved in vault,PASS,0.3
-TC-071,Sessions and settings,Connect using the vault identity,1. Open a session that uses the identity,OK: connected with vault identity (no password prompt),PASS,0.6
-TC-072,Sessions and settings,"Credential vault: add, use, delete","1. Choose File > Credential vault
+TC-076,Sessions and settings,Connect using the vault identity,1. Open a session that uses the identity,OK: connected with vault identity (no password prompt),PASS,0.6
+TC-077,Sessions and settings,"Credential vault: add, use, delete","1. Choose File > Credential vault
 2. Add an identity
 3. Sign in with it
 4. Delete it","OK: identity saved, password not shown
 OK: a session signs in with it
-OK: identity deleted",PASS,0.9
-TC-073,Sessions and settings,DVSynq Vault + DVSynq Brain / Agents identity,"1. Open the vault and the Brain panel
+OK: identity deleted",PASS,0.8
+TC-078,Sessions and settings,DVSynq Vault + DVSynq Brain / Agents identity,"1. Open the vault and the Brain panel
 2. Look at the names and icons","OK: Vault dialog opens from 'DVSynq Vault'
 OK: Brain greets as DVSynq Brain with the tagline and Agents
 OK: approval selector is labelled for DVSynq Agents
 OK: agent system prompt carries the brand and every module",PASS,0.5
-TC-074,Sessions and settings,"Folder menu: new, rename, connect all, delete with or without sessions","1. Right-click a folder
+TC-079,Sessions and settings,"Folder menu: new, rename, connect all, delete with or without sessions","1. Right-click a folder
 2. Use New subfolder, New session here, Rename, Connect all, Connect all in grid, Delete with and without sessions","OK: New subfolder
 OK: New session here: the folder is filled in
 OK: Rename moves sessions and subfolders
@@ -661,7 +738,7 @@ OK: Connect all in grid opens both in a grid
 OK: Connect all
 OK: Delete folder keeps its session
 OK: Delete folder and sessions asks, then deletes both",PASS,3.9
-TC-075,Sessions and settings,"Session menu, hover card, drag to a folder, filter","1. Right-click a session
+TC-080,Sessions and settings,"Session menu, hover card, drag to a folder, filter","1. Right-click a session
 2. Use every entry
 3. Point at a session
 4. Drag it to another folder
@@ -675,26 +752,26 @@ OK: pointing at a session shows its card
 OK: drag a session into another folder
 OK: Ask AI about this host starts a chat with its name
 OK: the filter narrows the tree
-OK: all folders collapsed",PASS,24.6
-TC-076,Sessions and settings,Session context menu: delete,"1. Right-click a session
+OK: all folders collapsed",PASS,24.5
+TC-081,Sessions and settings,Session context menu: delete,"1. Right-click a session
 2. Choose Delete
-3. Confirm",OK: session deleted via context menu,PASS,0.6
-TC-077,Sessions and settings,Import SuperPuTTY Sessions.XML,"1. Choose File > Import
+3. Confirm",OK: session deleted via context menu,PASS,0.7
+TC-082,Sessions and settings,Import SuperPuTTY Sessions.XML,"1. Choose File > Import
 2. Select Sessions.XML","OK: 2 sessions imported from SuperPuTTY XML
 OK: folders preserved (E2E/ALPHA, E2E/CHARLIE)",PASS,0.5
-TC-078,Sessions and settings,Import OpenSSH config (with LocalForward),"1. Choose File > Import
+TC-083,Sessions and settings,Import OpenSSH config (with LocalForward),"1. Choose File > Import
 2. Select an OpenSSH config with LocalForward",OK: ssh_config host imported with its LocalForward,PASS,0.1
-TC-079,Sessions and settings,"Import from MobaXterm, SecureCRT and OpenSSH","1. Choose File > Import
+TC-084,Sessions and settings,"Import from MobaXterm, SecureCRT and OpenSSH","1. Choose File > Import
 2. Select a MobaXterm, a SecureCRT and an OpenSSH file together","OK: MobaXterm session
 OK: SecureCRT session (hexadecimal port)
 OK: OpenSSH config with a jump host",PASS,0.3
-TC-080,Sessions and settings,Import SuperPuTTY Sessions.XML + PuTTY .reg together (Tools -> Import),"1. Choose File > Import
+TC-085,Sessions and settings,Import SuperPuTTY Sessions.XML + PuTTY .reg together (Tools -> Import),"1. Choose File > Import
 2. Select Sessions.XML and a PuTTY .reg file together","OK: Sessions.XML imported (3 SuperPuTTY sessions)
 OK: putty_sessions.reg (UTF-16 reg export) imported, Default Settings skipped
 OK: SuperPuTTY session linked to its PuTTY session (file order XML -> REG)
 OK: serial session shown as COM3 @ 9600
-OK: results table lists every session with its tunnels",PASS,1.8
-TC-081,Sessions and settings,"Imported fields mapped correctly (folders, ports, forwards, keepalive, proxy, serial)","1. Compare each imported session with its source: folder, port, forwards, keepalive, proxy, serial line","OK: PuTTY: name URL-decoded, user@host split, port, folder
+OK: results table lists every session with its tunnels",PASS,1.7
+TC-086,Sessions and settings,"Imported fields mapped correctly (folders, ports, forwards, keepalive, proxy, serial)","1. Compare each imported session with its source: folder, port, forwards, keepalive, proxy, serial line","OK: PuTTY: name URL-decoded, user@host split, port, folder
 OK: PuTTY PortForwardings -> L, D (4D), R tunnels
 OK: PuTTY keepalive (PingIntervalSecs) and terminal type
 OK: PuTTY SSH proxy (ProxyMethod 6) -> DVSynq jump host
@@ -705,22 +782,22 @@ OK: SuperPuTTY ExtraArgs -L / -D / -R / -A parsed
 OK: SuperPuTTY telnet session
 OK: session tree starts with every folder collapsed
 OK: session tree shows PROD/ALPHA|BRAVO|DELTA and PuTTY folders",PASS,0.4
-TC-082,Sessions and settings,Session editor shows the imported tunnels,"1. Open an imported session
+TC-087,Sessions and settings,Session editor shows the imported tunnels,"1. Open an imported session
 2. Open the Tunnels page","OK: PuTTY-style Tunnels page lists the inherited forwards
 OK: settings window has the PuTTY categories",PASS,0.2
-TC-083,Sessions and settings,Export sessions as OpenSSH config,"1. Export the sessions as an OpenSSH config
+TC-088,Sessions and settings,Export sessions as OpenSSH config,"1. Export the sessions as an OpenSSH config
 2. Let ssh -G read it",OK: ssh_config export,PASS,0.0
-TC-084,Sessions and settings,Export to OpenSSH config and re-import (round trip),"1. Export
+TC-089,Sessions and settings,Export to OpenSSH config and re-import (round trip),"1. Export
 2. Import the file in an empty DVSynq
 3. Compare","OK: OpenSSH export contains LocalForward / DynamicForward / RemoteForward
 OK: re-import of exported config keeps the 3 forwards",PASS,0.0
-TC-085,Sessions and settings,"Configuration export: everything to one file, passwords encrypted with a passphrase","1. Press Ctrl+Shift+X
+TC-090,Sessions and settings,"Configuration export: everything to one file, passwords encrypted with a passphrase","1. Press Ctrl+Shift+X
 2. Type a passphrase
 3. Export everything","OK: one file saved to Downloads (native window safe - no browser download needed)
 OK: all sessions, folders, settings, snippets and layouts are in it
 OK: passwords and the API key are encrypted, never in plain text
-OK: dialog shows what was exported",PASS,0.2
-TC-086,Sessions and settings,"Configuration import: preview, wrong passphrase refused, merge restores sessions + passwords + settings, backup first","1. Open the export on an empty installation
+OK: dialog shows what was exported",PASS,0.3
+TC-091,Sessions and settings,"Configuration import: preview, wrong passphrase refused, merge restores sessions + passwords + settings, backup first","1. Open the export on an empty installation
 2. Try a wrong passphrase
 3. Import with the right one","OK: OSLO deleted and theme changed (to be restored)
 OK: a wrong passphrase is refused and nothing is imported
@@ -729,29 +806,29 @@ OK: existing sessions updated, not duplicated
 OK: settings restored (theme back from dracula)
 OK: the configuration before the import was backed up
 OK: Connect panel shows the restored session at once",PASS,1.0
-TC-087,Sessions and settings,CLI: dvsynq config --export / --import (move to a new PC),"1. Export on one PC with the console
+TC-092,Sessions and settings,CLI: dvsynq config --export / --import (move to a new PC),"1. Export on one PC with the console
 2. Import on another","OK: dvsynq config --export writes the same configuration
 OK: dvsynq config --import on a new PC (merge)
 OK: the new PC has every session
 OK: passwords decrypted on the new PC",PASS,0.5
-TC-088,Sessions and settings,"Layouts: save, close all, restore","1. Open tabs
+TC-093,Sessions and settings,"Layouts: save, close all, restore","1. Open tabs
 2. Save a layout
 3. Close all
 4. Load it","OK: layout saved
 OK: layout restored 5 tabs",PASS,6.4
-TC-089,Sessions and settings,"Layouts: save, load, delete","1. Save a grid with two tabs
+TC-094,Sessions and settings,"Layouts: save, load, delete","1. Save a grid with two tabs
 2. Close them
 3. Load the layout
 4. Delete it","OK: layout saved
 OK: layout loaded: both tabs and the grid are back
-OK: layout deleted",PASS,2.5
-TC-090,Sessions and settings,Restart: the last workspace can be restored,"1. Open a tab
+OK: layout deleted",PASS,2.3
+TC-095,Sessions and settings,Restart: the last workspace can be restored,"1. Open a tab
 2. Restart DVSynq
 3. Choose Restore last workspace
 4. Keep both windows open","OK: after a restart 'Restore last workspace' opens the tabs again
 OK: sessions, settings and snippets are still there
 OK: two DVSynq windows in one browser do not lock each other out",PASS,1.3
-TC-091,Sessions and settings,"Settings: all four pages, every setting saved, reloaded and used","1. Open Settings
+TC-096,Sessions and settings,"Settings: all four pages, every setting saved, reloaded and used","1. Open Settings
 2. Change every setting on the four pages
 3. Save
 4. Open again and compare
@@ -761,15 +838,15 @@ OK: 38 settings are the same after saving and opening again
 OK: they are in the file on disk
 OK: the new highlight rule colours the terminal (magenta)
 OK: font size is used at once
-OK: your own dangerous and safe patterns change the colour everywhere",PASS,3.3
-TC-092,Sessions and settings,"Settings that act on connecting: SFTP, logging, latency, confirm, default user","1. Switch on SFTP on connect, log all sessions, confirm, latency and a default user, one by one
+OK: your own dangerous and safe patterns change the colour everywhere",PASS,3.5
+TC-097,Sessions and settings,"Settings that act on connecting: SFTP, logging, latency, confirm, default user","1. Switch on SFTP on connect, log all sessions, confirm, latency and a default user, one by one
 2. Connect","OK: 'Open SFTP panel when an SSH session connects'
 OK: 'Log all sessions' with a time on each line
 OK: 'Confirm before closing connected tabs'
 OK: 'Show live latency on tabs'
 OK: 'Default username' is used when none is typed
-OK: a tab closed while it connects is gone for good",PASS,6.6
-TC-093,Sessions and settings,"Session window: saved list, connection type, forwards list, proxy test","1. Open the session window
+OK: a tab closed while it connects is gone for good",PASS,21.3
+TC-098,Sessions and settings,"Session window: saved list, connection type, forwards list, proxy test","1. Open the session window
 2. Search, load, save and delete in the saved list
 3. Change the connection type
 4. Add, move, edit forwards
@@ -786,50 +863,50 @@ OK: a wrong port is explained
 OK: Test proxy reaches the proxy
 OK: ... and says when there is none
 OK: Delete removes the chosen session",PASS,3.2
-TC-094,Connections,Connect (double-click) + logon actions + startup commands,1. Double-click a session with logon actions and startup commands,"OK: connected to real OpenSSH
+TC-099,Connections,Connect (double-click) + logon actions + startup commands,1. Double-click a session with logon actions and startup commands,"OK: connected to real OpenSSH
 OK: logon action (expect/send) ran
 OK: startup command ran
 OK: remote shell works (whoami = opsuser)",PASS,1.2
-TC-095,Connections,Quick connect user@host:port with password prompt,"1. Type user@host:port in the quick connect box
+TC-100,Connections,Quick connect user@host:port with password prompt,"1. Type user@host:port in the quick connect box
 2. Type the password in the terminal","OK: password asked in the terminal (opsuser@127.0.0.1's password:)
 OK: quick connect + password typed in the terminal -> connected
 OK: the password is never shown",PASS,1.9
-TC-096,Connections,"Quick connect understands host, port and ssh command forms","1. Type user@host:port, ""ssh user@host -p 2223"" and ""ssh -p 2224 user@host""","OK: quick connect 'opsuser@127.0.0.1:2222'
+TC-101,Connections,"Quick connect understands host, port and ssh command forms","1. Type user@host:port, ""ssh user@host -p 2223"" and ""ssh -p 2224 user@host""","OK: quick connect 'opsuser@127.0.0.1:2222'
 OK: quick connect 'ssh opsuser@127.0.0.1 -p 2223'
 OK: quick connect 'ssh -p 2224 opsuser@127.0.0.1'",PASS,1.5
-TC-097,Connections,Telnet to a real telnet server,"1. Connect to a telnet server
+TC-102,Connections,Telnet to a real telnet server,"1. Connect to a telnet server
 2. Run commands
 3. Ask for the terminal type and the window size","OK: connected to a real telnet server
 OK: commands run and output returns
 OK: terminal type is negotiated
 OK: window size is negotiated",PASS,1.7
-TC-098,Connections,Raw TCP connection with local echo,"1. Connect to a raw TCP service with local echo
+TC-103,Connections,Raw TCP connection with local echo,"1. Connect to a raw TCP service with local echo
 2. Type a line","OK: banner of the raw service is shown
 OK: typed bytes arrive unchanged
-OK: local echo 'Force on' shows what is typed; the server sends no echo",PASS,1.0
-TC-099,Connections,Serial line (real pseudo-terminal pair),"1. Open a serial line at 9600 8N1
+OK: local echo 'Force on' shows what is typed; the server sends no echo",PASS,0.9
+TC-104,Connections,Serial line (real pseudo-terminal pair),"1. Open a serial line at 9600 8N1
 2. Exchange text with the device","OK: serial line opened at 9600 8N1
 OK: the device's output is shown
 OK: typed text reaches the device",PASS,0.9
-TC-100,Connections,Local shell,"1. Open a local shell
+TC-105,Connections,Local shell,"1. Open a local shell
 2. Run a command","OK: local shell runs on this PC
 OK: quick connect 'local' is answered (opens a shell or explains)",PASS,0.9
-TC-101,Connections,"RDP, VNC, PuTTY, WinSCP and folders open in their own programs (recorded start commands)","1. Open an RDP and a VNC session
+TC-106,Connections,"RDP, VNC, PuTTY, WinSCP and folders open in their own programs (recorded start commands)","1. Open an RDP and a VNC session
 2. Choose Open in PuTTY and Open in WinSCP
 3. Open the data folder","OK: started: xfreerdp /v:192.0.2.10:3390
 OK: started: vncviewer 192.0.2.11::5901
 OK: started: putty -ssh opsuser@127.0.0.1 -P 2222
 OK: started: winscp sftp://opsuser@127.0.0.1:2222/
 OK: started: xdg-open <data folder>",PASS,0.6
-TC-102,Connections,SSH agent sign-in and agent forwarding,"1. Load a key in the SSH agent
+TC-107,Connections,SSH agent sign-in and agent forwarding,"1. Load a key in the SSH agent
 2. Connect with method Agent
 3. List the forwarded key on the server","OK: signed in with the key in the SSH agent, no password
 OK: agent forwarding: the server can use the key",PASS,0.9
-TC-103,Connections,X11 forwarding with a real X server,"1. Start an X server
+TC-108,Connections,X11 forwarding with a real X server,"1. Start an X server
 2. Connect with X11 forwarding
 3. Run an X program on the server","OK: the server gets a DISPLAY
 OK: a real X program on the server reaches the X server here",PASS,11.0
-TC-104,Connections,PuTTY .ppk keys and an EC2 .pem on a key-only server (EC2 style),"1. Import PuTTY .ppk keys and an EC2 .pem
+TC-109,Connections,PuTTY .ppk keys and an EC2 .pem on a key-only server (EC2 style),"1. Import PuTTY .ppk keys and an EC2 .pem
 2. Connect to a server that accepts keys only","OK: PuTTY sessions with .ppk keys imported
 OK: PublicKeyFile -> key file, user ec2-user, port 2225
 OK: Ed25519 .ppk (v3): connected to the key-only server without any password
@@ -839,36 +916,36 @@ OK: passphrase-protected .ppk: terminal asks 'Passphrase for the private key'
 OK: correct passphrase: connected
 OK: Import key… copies the .pem into DVSynq and fills the path; method switches to key
 OK: session with the imported .pem: connected as ec2-user
-OK: key-only server and no key: clear advice instead of a pointless password prompt",PASS,7.0
-TC-105,Connections,Automatic reconnect after the server drops the connection,"1. Switch on automatic reconnect
+OK: key-only server and no key: clear advice instead of a pointless password prompt",PASS,7.1
+TC-110,Connections,Automatic reconnect after the server drops the connection,"1. Switch on automatic reconnect
 2. Kill the connection on the server","OK: the drop is noticed
 OK: DVSynq connects again by itself
-OK: the new connection works",PASS,3.1
-TC-106,Connections,Duplicate tab + reconnect,"1. Duplicate a tab
+OK: the new connection works",PASS,3.4
+TC-111,Connections,Duplicate tab + reconnect,"1. Duplicate a tab
 2. Reconnect it","OK: duplicate tab opened + connected
 OK: reconnect works",PASS,5.2
-TC-107,Connections,Commands stay pinned to the connection they were sent to,"1. Prepare a command for a tab
+TC-112,Connections,Commands stay pinned to the connection they were sent to,"1. Prepare a command for a tab
 2. Reconnect that tab
 3. Send the command","OK: reconnect gives the tab a new connection id
 OK: a command addressed to the old connection is rejected",PASS,1.8
-TC-108,Terminal,Two real SSH tabs with output,"1. Open two sessions
+TC-113,Terminal,Two real SSH tabs with output,"1. Open two sessions
 2. Print sample output","OK: ALPHA-gw: real SSH tab connected with sample output
 OK: BRAVO-gw: real SSH tab connected with sample output
-OK: format bar is visible above the terminal",PASS,3.5
-TC-109,Terminal,Keyword highlighting on a real log,"1. Print a real log
+OK: format bar is visible above the terminal",PASS,3.6
+TC-114,Terminal,Keyword highlighting on a real log,"1. Print a real log
 2. Look at errors, warnings and addresses","OK: ERROR highlighted red (SecureCRT keyword rules)
-OK: WARN highlighted yellow",PASS,0.2
-TC-110,Terminal,Terminal fits above the command bar (no hidden last line),"1. Open the bars at the bottom
+OK: WARN highlighted yellow",PASS,0.3
+TC-115,Terminal,Terminal fits above the command bar (no hidden last line),"1. Open the bars at the bottom
 2. Look at the last line","OK: 1600x940: last terminal row is above the command bar and the view is on the newest line
 OK: 1366x768: last terminal row is above the command bar and the view is on the newest line
 OK: 1920x1050: last terminal row is above the command bar and the view is on the newest line
 OK: scrollback defaults to 100,000 lines",PASS,3.3
-TC-111,Terminal,Active tab stands out; background output is flagged,"1. Open several tabs
+TC-116,Terminal,Active tab stands out; background output is flagged,"1. Open several tabs
 2. Let a background tab print text","OK: current tab has a distinct surface, explicit label and 7:1 text contrast
 OK: window title names the session you are in
 OK: background tab with new output gets the activity marker
 OK: the marker clears when you switch to it",PASS,1.6
-TC-112,Terminal,Tab menu: every entry,"1. Right-click a tab
+TC-117,Terminal,Tab menu: every entry,"1. Right-click a tab
 2. Use every entry","OK: Tab menu > Change Settings
 OK: Tab menu > Tunnels / port forwarding
 OK: Tab menu > Check tunnels
@@ -883,8 +960,8 @@ OK: Tab menu > Ask AI
 OK: Tab menu > Duplicate
 OK: Tab menu > Reconnect
 OK: Tab menu > Close others
-OK: Tab menu > Close",PASS,9.8
-TC-113,Terminal,"Terminal menu: every entry, right-click paste","1. Right-click in the terminal
+OK: Tab menu > Close",PASS,10.2
+TC-118,Terminal,"Terminal menu: every entry, right-click paste","1. Right-click in the terminal
 2. Use every entry
 3. Test right-click paste and Shift+right-click","OK: Terminal menu > Select all
 OK: Terminal menu > Copy
@@ -897,35 +974,35 @@ OK: Terminal menu > Explain selection with AI
 OK: Terminal menu > Clear scrollback
 OK: this session's 'right button pastes' setting
 OK: Shift + right-click opens the menu instead",PASS,7.2
-TC-114,Terminal,"Tab colours: every tab its own colour (tab, terminal frame, status bar) + Alt+number","1. Open several tabs
+TC-119,Terminal,"Tab colours: every tab its own colour (tab, terminal frame, status bar) + Alt+number","1. Open several tabs
 2. Compare tab, frame and status bar
 3. Press Alt+number","OK: 5 open tabs, every one with its own colour
 OK: the tab bar shows each tab's colour
 OK: the active terminal is framed in its tab colour
 OK: status bar shows the active tab's colour chip
-OK: Alt+2 switches to the second tab",PASS,1.6
-TC-115,Terminal,"Tab colours: colour picker, Auto, and 'one colour per site folder' mode","1. Choose a colour, Auto, and one colour per folder","OK: picked colour applied to the tab
+OK: Alt+2 switches to the second tab",PASS,1.7
+TC-120,Terminal,"Tab colours: colour picker, Auto, and 'one colour per site folder' mode","1. Choose a colour, Auto, and one colour per folder","OK: picked colour applied to the tab
 OK: 'Auto' picks a colour no other open tab uses
 OK: 'one colour per site folder' mode: same folder -> same colour",PASS,1.2
-TC-116,Terminal,"Views: grid, split vertical, split horizontal","1. Open several tabs
+TC-121,Terminal,"Views: grid, split vertical, split horizontal","1. Open several tabs
 2. Choose grid, split vertical and split horizontal","OK: grid view
 OK: split-v view
 OK: split-v switches in place
 OK: split-h view
 OK: split-h switches in place
-OK: one current terminal",PASS,2.0
-TC-117,Terminal,Switch terminal with Ctrl+Shift+Space,"1. Press Ctrl+Shift+Space
+OK: one current terminal",PASS,2.1
+TC-122,Terminal,Switch terminal with Ctrl+Shift+Space,"1. Press Ctrl+Shift+Space
 2. Type part of a name","OK: Ctrl+Shift+Space opens the switcher and filters by name
 OK: choosing it makes BRAVO the current terminal",PASS,0.8
-TC-118,Terminal,"Terminal typography, page view and local spelling","1. Change font and spacing
+TC-123,Terminal,"Terminal typography, page view and local spelling","1. Change font and spacing
 2. Open the page view
 3. Type a misspelt word","OK: Spelling leaves flags intact
 OK: Zoom and emphasis
 OK: Formatting retains earlier output and updates the terminal
 OK: Read-only page
 OK: Page typography follows through to live output
-OK: Session font restored",PASS,1.6
-TC-119,Terminal,Format bar: − / + / size box / Ctrl± / Ctrl+wheel / Reset,"1. Use −, +, the size box, Ctrl with + and −, Ctrl+wheel and Reset","OK: + twice: 14 -> 16 px on the active tab
+OK: Session font restored",PASS,1.7
+TC-124,Terminal,Format bar: − / + / size box / Ctrl± / Ctrl+wheel / Reset,"1. Use −, +, the size box, Ctrl with + and −, Ctrl+wheel and Reset","OK: + twice: 14 -> 16 px on the active tab
 OK: zoom applies to every open tab (All tabs)
 OK: size field shows the new size
 OK: − shrinks by 1 px
@@ -934,8 +1011,8 @@ OK: Ctrl + zooms in from the keyboard
 OK: Ctrl − zooms out from the keyboard
 OK: Ctrl + mouse wheel zooms
 OK: zoomed terminal still ends above the command bar
-OK: Reset restores the session size",PASS,2.6
-TC-120,Terminal,"Format bar: bold, italic, underline, strike, fonts, spacing, colours, Save default","1. Use bold, italic, underline, strike, fonts, spacing and colours
+OK: Reset restores the session size",PASS,2.7
+TC-125,Terminal,"Format bar: bold, italic, underline, strike, fonts, spacing, colours, Save default","1. Use bold, italic, underline, strike, fonts, spacing and colours
 2. Choose Save default","OK: B makes the terminal text bold
 OK: B button shows pressed
 OK: I renders the text in italics
@@ -950,7 +1027,7 @@ OK: custom background colour applied
 OK: Save default stores the formatting for future launches
 OK: after reloading the window the saved formatting is back
 OK: Reset clears emphasis on all tabs",PASS,6.8
-TC-121,Terminal,Page view: snapshot with reading fonts and formatting,"1. Open the page view
+TC-126,Terminal,Page view: snapshot with reading fonts and formatting,"1. Open the page view
 2. Change its font
 3. Look at the formatted copy","OK: Page view shows the terminal's real output
 OK: Page view uses a reading font (Georgia, Word-style)
@@ -958,16 +1035,16 @@ OK: Page view bold
 OK: Page view zoom follows the terminal
 OK: closing Page view returns to the live terminal
 OK: Page view never wrote anything to the shell",PASS,2.1
-TC-122,Terminal,Windows search shortcuts in a terminal and scratch copy,"1. Press Ctrl+F, F3, Ctrl+H and Ctrl+G in a terminal","OK: Find all reveals a hidden toolbar
+TC-127,Terminal,Windows search shortcuts in a terminal and scratch copy,"1. Press Ctrl+F, F3, Ctrl+H and Ctrl+G in a terminal","OK: Find all reveals a hidden toolbar
 OK: F3 selects text in the terminal
 OK: Replace all edits only the copy
-OK: Undo restores the copy",PASS,2.1
-TC-123,Terminal,Find in scrollback (Ctrl+Shift+F),"1. Press Ctrl+Shift+F
+OK: Undo restores the copy",PASS,2.2
+TC-128,Terminal,Find in scrollback (Ctrl+Shift+F),"1. Press Ctrl+Shift+F
 2. Search a word from earlier output",OK: find box opened,PASS,0.4
-TC-124,Terminal,Find and Replace in editable text,"1. Open an editor
+TC-129,Terminal,Find and Replace in editable text,"1. Open an editor
 2. Find and replace words","OK: Ctrl+H Replace all changes every match in the editor
 OK: the terminal's own output was not changed",PASS,1.1
-TC-125,Terminal,Find in all tabs -> Search results panel (Notepad++ style),"1. Press Ctrl+Shift+H
+TC-130,Terminal,Find in all tabs -> Search results panel (Notepad++ style),"1. Press Ctrl+Shift+H
 2. Type a word
 3. Click a hit","OK: Ctrl+Shift+H focuses Find in all tabs
 OK: Find all searches every tab (results grouped by tab)
@@ -975,49 +1052,49 @@ OK: Search results panel opens docked at the bottom
 OK: clicking a result jumps to the tab and selects the match
 OK: F4 moves to the next result
 OK: previous searches kept (collapsible history)",PASS,1.9
-TC-126,Terminal,Mark all + bookmarks (Ctrl+F2 / F2),"1. Mark all matches
+TC-131,Terminal,Mark all + bookmarks (Ctrl+F2 / F2),"1. Mark all matches
 2. Set bookmarks with Ctrl+F2
 3. Jump with F2","OK: Mark all highlights matches
 OK: bookmark added on a line
 OK: next-bookmark scrolls to it
 OK: bookmarks listed in the results panel
-OK: Clear marks",PASS,1.1
-TC-127,Terminal,"Filter lines (grep the output, invert, context)","1. Press Ctrl+Shift+L
+OK: Clear marks",PASS,1.2
+TC-132,Terminal,"Filter lines (grep the output, invert, context)","1. Press Ctrl+Shift+L
 2. Filter, invert, add context lines","OK: Filter lines keeps only matching lines
 OK: invert (grep -v) works
 OK: context lines (±N)",PASS,1.3
-TC-128,Terminal,Compare two tabs side by side,"1. Press Ctrl+Shift+K
+TC-133,Terminal,Compare two tabs side by side,"1. Press Ctrl+Shift+K
 2. Choose two tabs","OK: compare two tabs shows added/removed lines
 OK: side-by-side diff rows coloured
 OK: unified diff available",PASS,0.8
-TC-129,Terminal,Regex tester + save / copy output,"1. Open the regex tester
+TC-134,Terminal,Regex tester + save / copy output,"1. Open the regex tester
 2. Type a pattern
 3. Save and copy the output","OK: regex tester highlights matches + groups
 OK: grep command generated
 OK: Save output downloads the tab text
 OK: Copy output to clipboard
-OK: ⋯ menu lists more tools",PASS,1.2
-TC-130,Terminal,Session logging + log viewer,"1. Connect a session with logging
+OK: ⋯ menu lists more tools",PASS,1.3
+TC-135,Terminal,Session logging + log viewer,"1. Connect a session with logging
 2. Open the log","OK: session log file is being written
 OK: log has timestamped lines with real output
 OK: log viewer lists it",PASS,0.2
-TC-131,Terminal,"Session logs: open, analyze, folder","1. Choose File > Session logs
+TC-136,Terminal,"Session logs: open, analyze, folder","1. Choose File > Session logs
 2. Open one
 3. Choose Analyze
 4. Open the folder","OK: a session log opens
 OK: Analyze sends its name to the AI
 OK: Open folder",PASS,1.1
-TC-132,Terminal,Screenshot of the current terminal,"1. Press Ctrl+Shift+J
+TC-137,Terminal,Screenshot of the current terminal,"1. Press Ctrl+Shift+J
 2. Save the picture
 3. Read the saved file with OCR","OK: Ctrl+Shift+J takes the current terminal and opens the gallery
 OK: the picture has the terminal's text, name and address
 OK: only the visible part: line 5 scrolled away",PASS,4.5
-TC-133,Terminal,"Hide addresses, black out a part","1. Tick Hide addresses
+TC-138,Terminal,"Hide addresses, black out a part","1. Tick Hide addresses
 2. Black out a part
 3. Save
 4. Read the file with OCR","OK: IP address and user@host are gone, the rest stays
-OK: blacked-out part is really black in the file",PASS,4.3
-TC-134,Terminal,"Screenshots of all tabs: PNG, PDF, attach","1. Take all tabs
+OK: blacked-out part is really black in the file",PASS,4.4
+TC-139,Terminal,"Screenshots of all tabs: PNG, PDF, attach","1. Take all tabs
 2. Save as PNG and PDF
 3. Attach to the chat","OK: camera menu: this terminal, earlier output, all tabs, window
 OK: one picture per tab, without switching tabs
@@ -1025,18 +1102,18 @@ OK: both are saved
 OK: the background tab's own text is in its picture
 OK: terminal colours are kept (red background)
 OK: one PDF with a page per tab
-OK: Attach to Brain puts them in the message box, not sent",PASS,9.2
-TC-135,Terminal,"Terminal with earlier output, copy","1. Take the terminal with its earlier output
+OK: Attach to Brain puts them in the message box, not sent",PASS,7.7
+TC-140,Terminal,"Terminal with earlier output, copy","1. Take the terminal with its earlier output
 2. Copy it","OK: earlier output is in the picture (80 lines and more)
 OK: Copy puts a picture on the clipboard",PASS,0.3
-TC-136,Terminal,"Terminal output: one file, separate files","1. Choose File > Export output
+TC-141,Terminal,"Terminal output: one file, separate files","1. Choose File > Export output
 2. Save one file, then one file per terminal","OK: every open terminal is listed and chosen
 OK: all terminals in one .log, each with a heading
 OK: earlier output is included (line 1 of 80)
 OK: separate files ask for a folder
 OK: one file per terminal, each with its own output
 OK: addresses hidden",PASS,0.4
-TC-137,Terminal,"Add to a log file, choose a file, copy","1. Add output to a log file
+TC-142,Terminal,"Add to a log file, choose a file, copy","1. Add output to a log file
 2. Choose another file
 3. Copy to the clipboard","OK: added to the end of a log file, only the current terminal, only the last lines
 OK: the last log file is offered again
@@ -1044,7 +1121,7 @@ OK: the chat follows as plain text
 OK: a file of my choice, replaced after a question, format from its name
 OK: whole chat on the clipboard
 OK: output of all terminals on the clipboard",PASS,0.9
-TC-138,Terminal,"Filter, compare, text and colour windows: every button","1. Press every button of the filter, compare, text and colour windows","OK: Filter lines: remove duplicates
+TC-143,Terminal,"Filter, compare, text and colour windows: every button","1. Press every button of the filter, compare, text and colour windows","OK: Filter lines: remove duplicates
 OK: Filter lines: Copy
 OK: Filter lines: Save
 OK: Filter lines: Show as search results
@@ -1058,33 +1135,33 @@ OK: Compare: Copy diff
 OK: Compare: Save
 OK: Tab colour: own colour
 OK: Tab colour: none
-OK: Tab colour: automatic",PASS,5.7
-TC-139,Several terminals at once,Command bar broadcast to selected tabs,"1. Tick two tabs
+OK: Tab colour: automatic",PASS,5.8
+TC-144,Several terminals at once,Command bar broadcast to selected tabs,"1. Tick two tabs
 2. Type a command in the command bar","OK: no implicit recipient
 OK: recipient preview
 OK: tab 1 received
 OK: tab 2 received
 OK: tab 3 (not selected) untouched",PASS,1.4
-TC-140,Several terminals at once,Command bar shows recipients and keeps the command when none is connected,"1. Look at the recipients in the command bar
+TC-145,Several terminals at once,Command bar shows recipients and keeps the command when none is connected,"1. Look at the recipients in the command bar
 2. Send with no tab connected","OK: command bar names its recipient before sending
 OK: no checked tab -> 'No target'
 OK: with no recipient the command stays in the bar
 OK: and nothing was sent to any terminal",PASS,1.2
-TC-141,Several terminals at once,MultiExec (MobaXterm-style mirrored typing),"1. Tick two tabs
+TC-146,Several terminals at once,MultiExec (MobaXterm-style mirrored typing),"1. Tick two tabs
 2. Switch on MultiExec
 3. Type","OK: keyboard broadcast warning
 OK: typed once, ran in tab 1
 OK: mirrored to tab 2
 OK: unchecked terminal excluded
-OK: leaving confirmed group stops mirroring",PASS,1.5
-TC-142,Several terminals at once,"MultiExec needs a checked, confirmed group and stops when it changes","1. Try MultiExec without ticked tabs
+OK: leaving confirmed group stops mirroring",PASS,1.6
+TC-147,Several terminals at once,"MultiExec needs a checked, confirmed group and stops when it changes","1. Try MultiExec without ticked tabs
 2. Confirm a group
 3. Change the group","OK: MultiExec will not start without a checked group
 OK: with both tabs checked and confirmed, MultiExec turns on
 OK: the stop button lists both recipients
 OK: typing is mirrored to both real terminals
 OK: changing the group turns MultiExec off",PASS,1.8
-TC-143,Several terminals at once,"Multi-tab mode - Type: one command typed into 3 selected terminals (grid view, colour-framed)","1. Press Ctrl+Shift+B
+TC-148,Several terminals at once,"Multi-tab mode - Type: one command typed into 3 selected terminals (grid view, colour-framed)","1. Press Ctrl+Shift+B
 2. Tick three terminals
 3. Type one command","OK: Multi-tab bar opens with a chip per tab
 OK: 3 tabs selected via chips
@@ -1092,27 +1169,27 @@ OK: typed into all 3 selected terminals
 OK: ... and not into the unselected DUBLIN-site tab
 OK: the alpha site tab ran it as its own user
 OK: recorded in the command history (source multitab)",PASS,1.4
-TC-144,Several terminals at once,"Multi-tab mode - Collect: one command on 3 site tabs, results side by side, differences highlighted","1. Choose Collect
+TC-149,Several terminals at once,"Multi-tab mode - Collect: one command on 3 site tabs, results side by side, differences highlighted","1. Choose Collect
 2. Run one command on three sites
 3. Compare the results","OK: 3 result cards, one per selected tab
 OK: each card shows that host's real file (DELTA: standby, order_sync=stopped)
 OK: differences against the first tab are highlighted
 OK: 'outputs differ' summary
 OK: the command is visible in each terminal, not hidden
-OK: 'differences only' hides identical lines",PASS,0.9
-TC-145,Several terminals at once,"Multi-tab mode: dangerous commands ask first; select by site folder, All, Invert","1. Collect a dangerous command
+OK: 'differences only' hides identical lines",PASS,1.0
+TC-150,Several terminals at once,"Multi-tab mode: dangerous commands ask first; select by site folder, All, Invert","1. Collect a dangerous command
 2. Select by folder, All, Invert","OK: dangerous multi-tab command needs confirmation, with impact
 OK: Cancel: nothing ran on any tab
 OK: site folder 'SITES' selects every open tab of that folder
-OK: Invert selects the other connected tabs",PASS,1.0
-TC-146,Several terminals at once,"Multi-tab with DVSynq Brain: '#' on selected tabs, Brain selects tabs and runs side by side",1. Type # and a wish with several tabs ticked,"OK: '#' in multi-tab mode: Brain ran on exactly the selected tabs and compared them
+OK: Invert selects the other connected tabs",PASS,1.1
+TC-151,Several terminals at once,"Multi-tab with DVSynq Brain: '#' on selected tabs, Brain selects tabs and runs side by side",1. Type # and a wish with several tabs ticked,"OK: '#' in multi-tab mode: Brain ran on exactly the selected tabs and compared them
 OK: Brain's run appears in the Multi-run panel
 OK: ticking tabs other than the current one is asked first
 OK: Brain ticked the site tabs and switched the bar to Collect (select_tabs)
-OK: Brain's comparison shows both roles",PASS,0.7
-TC-147,Several terminals at once,Multi-tab mode keyboard toggle (Ctrl+Shift+B),1. Press Ctrl+Shift+B twice,"OK: Ctrl+Shift+B toggles Multi-tab mode off
-OK: ... and on again",PASS,0.5
-TC-148,Several terminals at once,"Collect, Pulse and history: every button","1. Collect one command from two tabs
+OK: Brain's comparison shows both roles",PASS,0.8
+TC-152,Several terminals at once,Multi-tab mode keyboard toggle (Ctrl+Shift+B),1. Press Ctrl+Shift+B twice,"OK: Ctrl+Shift+B toggles Multi-tab mode off
+OK: ... and on again",PASS,0.6
+TC-153,Several terminals at once,"Collect, Pulse and history: every button","1. Collect one command from two tabs
 2. Press every button of the results, of Pulse and of the history","OK: one command on two tabs, collected
 OK: Copy the results
 OK: Save the results
@@ -1122,23 +1199,23 @@ OK: Pulse probes both hosts after a question
 OK: a click on a host opens its tab
 OK: Insight asks Brain about the hosts
 OK: the command is in the history
-OK: clear empties the history",PASS,3.4
-TC-149,Automation,"DVSynq Flow: snippets, macros, MultiExec and scripts in one panel","1. Open the Flow panel
+OK: clear empties the history",PASS,3.0
+TC-154,Automation,"DVSynq Flow: snippets, macros, MultiExec and scripts in one panel","1. Open the Flow panel
 2. Use a snippet, a macro, MultiExec and a script","OK: inactive dock tabs' close buttons can't be hit by a click on the tab
 OK: switching Flow/Tools tabs repeatedly never closes a panel
 OK: Flow panel: snippets, macros, scripts & automation
 OK: empty selection cannot broadcast
 OK: MultiExec toggled from Flow
-OK: Python scripts opened from Flow",PASS,2.2
-TC-150,Automation,Button bar snippet,"1. Pin a snippet
-2. Click its button",OK: button-bar snippet ran df -h,PASS,0.4
-TC-151,Automation,Command builder snippet with {{placeholder}} choices,"1. Run a snippet with placeholders
-2. Choose the values",OK: builder filled placeholder and ran it (real svc-b.log),PASS,0.4
-TC-152,Automation,Snippet stops on focus change without retargeting,"1. Start a multi-line snippet
+OK: Python scripts opened from Flow",PASS,2.3
+TC-155,Automation,Button bar snippet,"1. Pin a snippet
+2. Click its button",OK: button-bar snippet ran df -h,PASS,0.2
+TC-156,Automation,Command builder snippet with {{placeholder}} choices,"1. Run a snippet with placeholders
+2. Choose the values",OK: builder filled placeholder and ran it (real svc-b.log),PASS,0.5
+TC-157,Automation,Snippet stops on focus change without retargeting,"1. Start a multi-line snippet
 2. Change the tab while it runs","OK: first line reached original tab
 OK: focus change cancelled remaining lines
 OK: new focus received no lines",PASS,0.7
-TC-153,Automation,Snippet menu: every entry; delete a macro,"1. Create a snippet
+TC-158,Automation,Snippet menu: every entry; delete a macro,"1. Create a snippet
 2. Use every entry of its menu
 3. Delete a macro","OK: new snippet
 OK: Snippet menu > Send to active
@@ -1149,65 +1226,65 @@ OK: Snippet menu > Unpin
 OK: Snippet menu > Edit
 OK: Snippet menu > Ask AI
 OK: Snippet menu > Delete
-OK: a macro can be deleted",PASS,4.0
-TC-154,Automation,Macro record + replay,"1. Record keys
+OK: a macro can be deleted",PASS,4.1
+TC-159,Automation,Macro record + replay,"1. Record keys
 2. Play them in another tab","OK: macro recorded
 OK: macro replayed",PASS,4.0
-TC-155,Automation,SecureCRT-style Python script (dt API),"1. Write a Python script with dt.open, dt.run and dt.log
+TC-160,Automation,SecureCRT-style Python script (dt API),"1. Write a Python script with dt.open, dt.run and dt.log
 2. Run it",OK: Python script opened a session and ran a real command,PASS,0.4
-TC-156,Automation,"Scripts window: new, save, run, open, delete, write with AI","1. Create a script
+TC-161,Automation,"Scripts window: new, save, run, open, delete, write with AI","1. Create a script
 2. Save, run, open and delete it
 3. Let Brain write one","OK: New gives an empty script
 OK: Save and Run shows the output
 OK: Save keeps the change
 OK: a click in the list opens it
 OK: Delete removes it
-OK: AI: write script asks Brain, and says not to run it",PASS,1.5
-TC-157,Files,"SFTP browser: list, upload, download","1. Open the transfer panel
+OK: AI: write script asks Brain, and says not to run it",PASS,1.6
+TC-162,Files,"SFTP browser: list, upload, download","1. Open the transfer panel
 2. List, upload and download a file","OK: SFTP lists /home/opsuser/logs
 OK: upload landed on host byte-identical
 OK: download returns the remote file",PASS,2.2
-TC-158,Files,"SFTP remote editor, rename, delete","1. Edit a remote file
+TC-163,Files,"SFTP remote editor, rename, delete","1. Edit a remote file
 2. Rename it
 3. Delete it","OK: remote file saved via SFTP editor
 OK: rename on host (content moved)
 OK: no error toasts
-OK: delete on host",PASS,2.7
-TC-159,Files,DVSynq Transfer: SFTP upload + download (byte-identical),"1. Upload and download a file
+OK: delete on host",PASS,2.8
+TC-164,Files,DVSynq Transfer: SFTP upload + download (byte-identical),"1. Upload and download a file
 2. Compare checksums","OK: upload over SFTP: byte-identical on the host
-OK: download over SFTP returns the same size",PASS,1.0
-TC-160,Files,"DVSynq Transfer: SCP mode - list, upload, download, mkdir, move, edit, delete","1. Choose SCP
+OK: download over SFTP returns the same size",PASS,0.9
+TC-165,Files,"DVSynq Transfer: SCP mode - list, upload, download, mkdir, move, edit, delete","1. Choose SCP
 2. List, upload, download, make a folder, move, edit, delete","OK: SCP mode lists the folder (ls, visible in the terminal)
 OK: upload over SCP: byte-identical on the host
 OK: download over SCP: same SHA-256
 OK: mkdir in SCP mode
 OK: rename/move in SCP mode
 OK: remote editor read/write in SCP mode
-OK: delete in SCP mode",PASS,2.7
-TC-161,Files,DVSynq Transfer: host without SFTP subsystem -> SCP after the user chooses it,"1. Connect to a server without SFTP
+OK: delete in SCP mode",PASS,2.8
+TC-166,Files,DVSynq Transfer: host without SFTP subsystem -> SCP after the user chooses it,"1. Connect to a server without SFTP
 2. Choose Use SCP for this tab","OK: the DELTA host really has no SFTP subsystem (SFTP-only request fails)
 OK: the folder command is visible in the terminal
 OK: Auto mode uses SCP once the user chose it
-OK: download works on the no-SFTP host (via SCP)",PASS,0.8
-TC-162,Files,"DVSynq Transfer: WinSCP-style dual pane - Local (this PC) | Remote, wide view","1. Open the wide view with both panes
+OK: download works on the no-SFTP host (via SCP)",PASS,1.0
+TC-167,Files,"DVSynq Transfer: WinSCP-style dual pane - Local (this PC) | Remote, wide view","1. Open the wide view with both panes
 2. Walk through folders","OK: Wide view docks Transfer full-width at the bottom
 OK: Local pane lists this PC's folder
 OK: Remote pane lists the host folder side by side
 OK: panes are side by side in wide view
 OK: Places menu offers Home (and Desktop/Downloads/Documents where present)",PASS,0.9
-TC-163,Files,DVSynq Transfer: drag a local folder onto Remote -> recursive upload,1. Drag a local folder to the remote pane,"OK: dragging a local folder onto Remote uploads it recursively
+TC-168,Files,DVSynq Transfer: drag a local folder onto Remote -> recursive upload,1. Drag a local folder to the remote pane,"OK: dragging a local folder onto Remote uploads it recursively
 OK: byte-identical (400 KB binary)
 OK: transfer queue shows files, folders, size and protocol",PASS,0.2
-TC-164,Files,DVSynq Transfer: drag a remote file/folder onto Local -> download (folder-row targets),1. Drag a remote file and a folder to the local pane,"OK: dragging a remote file onto Local downloads it into the open folder
+TC-169,Files,DVSynq Transfer: drag a remote file/folder onto Local -> download (folder-row targets),1. Drag a remote file and a folder to the local pane,"OK: dragging a remote file onto Local downloads it into the open folder
 OK: dropping on a local folder row targets that folder (deploy-bundle/deploy-bundle)",PASS,4.2
-TC-165,Files,"DVSynq Transfer: multi-select, Upload ->, overwrite confirm, F5","1. Select several files
+TC-170,Files,"DVSynq Transfer: multi-select, Upload ->, overwrite confirm, Ctrl+C and Ctrl+V","1. Select several files
 2. Upload
 3. Confirm overwriting
-4. Press F5","OK: Ctrl+click selects several local items
+4. Download with Ctrl+C and Ctrl+V","OK: Ctrl+click selects several local items
 OK: Upload -> copies the selection to the remote folder
 OK: re-upload asks before overwriting and overwrites after OK
-OK: F5 in the Remote pane downloads the selection",PASS,5.8
-TC-166,Files,"DVSynq Transfer: double-click navigation, New folder, drop from Explorer, drag out to Explorer","1. Double-click folders
+OK: Ctrl+C in the Remote pane and Ctrl+V in the Local pane download the selection",PASS,5.8
+TC-171,Files,"DVSynq Transfer: double-click navigation, New folder, drop from Explorer, drag out to Explorer","1. Double-click folders
 2. Make a folder
 3. Drop files from Explorer
 4. Drag files out","OK: double-click opens a local folder
@@ -1217,161 +1294,161 @@ OK: double-click on a remote file downloads it
 OK: New local folder
 OK: files dropped from Windows Explorer onto Local are copied into that folder
 OK: remote files can be dragged out to Explorer/desktop (DownloadURL)",PASS,6.4
-TC-167,Files,DVSynq Transfer: folder download by drag on the host without SFTP (SCP),1. Drag a folder from the server without SFTP,"OK: the folder command is visible in the terminal
+TC-172,Files,DVSynq Transfer: folder download by drag on the host without SFTP (SCP),1. Drag a folder from the server without SFTP,"OK: the folder command is visible in the terminal
 OK: no-SFTP host browses over SCP
 OK: whole remote folder downloaded over SCP (drag)",PASS,3.1
-TC-168,Files,DVSynq Transfer with DVSynq Brain (transfer_files),"1. Ask Brain to copy files
+TC-173,Files,DVSynq Transfer with DVSynq Brain (transfer_files),"1. Ask Brain to copy files
 2. Approve","OK: the transfer asked for approval first (DVSynq Agents, ask mode)
 OK: DVSynq Brain downloaded the folder with transfer_files
 OK: Brain's transfer is in the command history",PASS,0.2
-TC-169,Files,"Transfer panel: Up, path box, drop files, Ctrl+S in the editor","1. Type a path
+TC-174,Files,"Transfer panel: Up, path box, drop files, Ctrl+S in the editor","1. Type a path
 2. Go up
 3. Drop a file on the list
 4. Save a remote file with Ctrl+S","OK: Up goes to the folder above
 OK: a file dropped on the remote list is uploaded
-OK: Ctrl+S in the remote editor saves the file",PASS,2.1
-TC-170,Tunnels and proxies,Create -L tunnel in the UI (Find free port),"1. Choose New tunnel
+OK: Ctrl+S in the remote editor saves the file",PASS,2.0
+TC-175,Tunnels and proxies,Create -L tunnel in the UI (Find free port),"1. Choose New tunnel
 2. Press Find free
 3. Save and start
 4. Send traffic",OK: -L tunnel running; real sshd banner through it,PASS,2.1
-TC-171,Tunnels and proxies,Create SOCKS5 (-D) tunnel,"1. Create a dynamic tunnel
-2. Fetch a page through it",OK: SOCKS5 CONNECT through -D reaches real sshd,PASS,2.0
-TC-172,Tunnels and proxies,Tunnel manager overview,"1. Open the tunnel panel
+TC-176,Tunnels and proxies,Create SOCKS5 (-D) tunnel,"1. Create a dynamic tunnel
+2. Fetch a page through it",OK: SOCKS5 CONNECT through -D reaches real sshd,PASS,2.1
+TC-177,Tunnels and proxies,Tunnel manager overview,"1. Open the tunnel panel
 2. Look at every tunnel",OK: tunnel list shows running + failed tunnels,PASS,0.7
-TC-173,Tunnels and proxies,Tunnel Doctor on real hardened sshd (AllowTcpForwarding no),"1. Start a tunnel on a server that forbids forwarding
+TC-178,Tunnels and proxies,Tunnel Doctor on real hardened sshd (AllowTcpForwarding no),"1. Start a tunnel on a server that forbids forwarding
 2. Read the diagnosis","OK: no open tab: shows the server's answer and says the server side was not checked
 OK: nothing signed in behind the scenes
 OK: start refused by live probe -> Tunnel Doctor opened automatically
 OK: root cause: AllowTcpForwarding (live probe on real sshd)
-OK: fix offered with impact warning",PASS,2.1
-TC-174,Tunnels and proxies,Tunnel Doctor: port in use -> Apply fix,"1. Start a tunnel on a used port
+OK: fix offered with impact warning",PASS,2.4
+TC-179,Tunnels and proxies,Tunnel Doctor: port in use -> Apply fix,"1. Start a tunnel on a used port
 2. Apply the proposed fix","OK: port conflict diagnosed + fix applied after confirm
 OK: tunnel restarted on the free port and works",PASS,2.9
-TC-175,Tunnels and proxies,"PuTTY session: -L, -D (SOCKS5), -R tunnels carry real traffic","1. Open an imported PuTTY session with three forwards
+TC-180,Tunnels and proxies,"PuTTY session: -L, -D (SOCKS5), -R tunnels carry real traffic","1. Open an imported PuTTY session with three forwards
 2. Send traffic through each","OK: password asked in the terminal for the imported PuTTY session; connected to real sshd
 OK: PuTTY: 3 tunnels started with the tab
-OK: PuTTY: -L 37553 -> web server through SSH
-OK: PuTTY: -D 59871 SOCKS5 CONNECT -> web server
-OK: PuTTY: -R 50657 on the SSH server -> back to this PC
+OK: PuTTY: -L 58571 -> web server through SSH
+OK: PuTTY: -D 45693 SOCKS5 CONNECT -> web server
+OK: PuTTY: -R 41223 on the SSH server -> back to this PC
 OK: PuTTY: live connection counters (each tunnel used once)
 OK: PuTTY: Tunnels panel lists them under 'Running inside tabs'
 OK: PuTTY: status bar shows 3 tunnel(s)",PASS,3.1
-TC-176,Tunnels and proxies,Change Settings on an open tab: add and remove a forward live,"1. Open Change Settings
+TC-181,Tunnels and proxies,Change Settings on an open tab: add and remove a forward live,"1. Open Change Settings
 2. Add a forward
 3. Remove it","OK: Tunnels page marks the forwards running on this connection
 OK: Check tunnels: L forwards verified through the server, D and R listed
-OK: Apply started L35985 on the open connection (real traffic)
+OK: Apply started L48119 on the open connection (real traffic)
 OK: the change was saved to the session
 OK: Remove + Apply stopped it again",PASS,2.4
-TC-177,Tunnels and proxies,SuperPuTTY session using a PuTTY saved session: same tunnels work,"1. Open a SuperPuTTY session that loads a PuTTY session
+TC-182,Tunnels and proxies,SuperPuTTY session using a PuTTY saved session: same tunnels work,"1. Open a SuperPuTTY session that loads a PuTTY session
 2. Send traffic","OK: closing the tab stops its tunnels (port freed)
 OK: SuperPuTTY session connected
 OK: SuperPuTTY (via PuTTY session): 3 tunnels started with the tab
-OK: SuperPuTTY (via PuTTY session): -L 37553 -> web server through SSH
-OK: SuperPuTTY (via PuTTY session): -D 59871 SOCKS5 CONNECT -> web server
-OK: SuperPuTTY (via PuTTY session): -R 50657 on the SSH server -> back to this PC
+OK: SuperPuTTY (via PuTTY session): -L 58571 -> web server through SSH
+OK: SuperPuTTY (via PuTTY session): -D 45693 SOCKS5 CONNECT -> web server
+OK: SuperPuTTY (via PuTTY session): -R 41223 on the SSH server -> back to this PC
 OK: SuperPuTTY (via PuTTY session): live connection counters (each tunnel used once)
 OK: SuperPuTTY (via PuTTY session): Tunnels panel lists them under 'Running inside tabs'
 OK: SuperPuTTY (via PuTTY session): status bar shows 3 tunnel(s)",PASS,6.3
-TC-178,Tunnels and proxies,SuperPuTTY ExtraArgs (-L -D -R) tunnels carry real traffic,"1. Open a session with -L, -D and -R in ExtraArgs
+TC-183,Tunnels and proxies,SuperPuTTY ExtraArgs (-L -D -R) tunnels carry real traffic,"1. Open a session with -L, -D and -R in ExtraArgs
 2. Send traffic","OK: SuperPuTTY ExtraArgs session connected
 OK: ExtraArgs: 3 tunnels started with the tab
-OK: ExtraArgs: -L 52527 -> web server through SSH
-OK: ExtraArgs: -D 54255 SOCKS5 CONNECT -> web server
-OK: ExtraArgs: -R 33741 on the SSH server -> back to this PC
+OK: ExtraArgs: -L 47399 -> web server through SSH
+OK: ExtraArgs: -D 40161 SOCKS5 CONNECT -> web server
+OK: ExtraArgs: -R 39085 on the SSH server -> back to this PC
 OK: ExtraArgs: live connection counters (each tunnel used once)
 OK: ExtraArgs: Tunnels panel lists them under 'Running inside tabs'
 OK: ExtraArgs: status bar shows 3 tunnel(s)",PASS,3.1
-TC-179,Tunnels and proxies,PuTTY session on hardened sshd: refused forward reported + Tunnel Doctor,1. Open the session on a server that forbids forwarding,"OK: hardened sshd session connects (shell works)
+TC-184,Tunnels and proxies,PuTTY session on hardened sshd: refused forward reported + Tunnel Doctor,1. Open the session on a server that forbids forwarding,"OK: hardened sshd session connects (shell works)
 OK: forward refused by AllowTcpForwarding no is reported as a notification when used, not silent
 OK: nothing is written into the shell session
 OK: the tunnel shows the refusal as its error
 OK: Tunnel Doctor opens and names AllowTcpForwarding as root cause
-OK: Doctor offers a fix with an impact warning",PASS,5.5
-TC-180,Tunnels and proxies,Saved tunnel (Tunnels panel) using an imported PuTTY session,"1. Create a tunnel through an imported session
+OK: Doctor offers a fix with an impact warning",PASS,5.6
+TC-185,Tunnels and proxies,Saved tunnel (Tunnels panel) using an imported PuTTY session,"1. Create a tunnel through an imported session
 2. Send traffic","OK: password saved at first connect is reused (no prompt)
 OK: saved tunnel on an imported session (own SSH connection) works",PASS,2.8
-TC-181,Tunnels and proxies,Tunnel overview after all imports,1. Look at all tunnels after the imports,OK: overview: saved + per-tab tunnels visible,PASS,0.5
-TC-182,Tunnels and proxies,"-L, -D (by IP and by name) and -R carry real traffic","1. Open a gateway with local, dynamic and remote forwards
+TC-186,Tunnels and proxies,Tunnel overview after all imports,1. Look at all tunnels after the imports,OK: overview: saved + per-tab tunnels visible,PASS,0.5
+TC-187,Tunnels and proxies,"-L, -D (by IP and by name) and -R carry real traffic","1. Open a gateway with local, dynamic and remote forwards
 2. Send traffic by address and by name","OK: gateway connected with its three forwards running
-OK: -L 51321 -> web server through SSH
-OK: -D 60751 SOCKS5 by IP
+OK: -L 58655 -> web server through SSH
+OK: -D 43399 SOCKS5 by IP
 OK: -D SOCKS5 by host name (resolved on the server side)
 OK: -D to a closed port: SOCKS error returned, listener stays up
-OK: -R 34973: the server reaches back to this PC",PASS,0.5
-TC-183,Tunnels and proxies,Data integrity (32 MB) and 30 parallel connections,"1. Copy 32 MB through a tunnel
+OK: -R 48381: the server reaches back to this PC",PASS,0.5
+TC-188,Tunnels and proxies,Data integrity (32 MB) and 30 parallel connections,"1. Copy 32 MB through a tunnel
 2. Open 30 connections at once
-3. Compare checksums","OK: 32 MB through -L: SHA-256 identical (29.5 MB/s)
+3. Compare checksums","OK: 32 MB through -L: SHA-256 identical (31.5 MB/s)
 OK: 32 MB through -D SOCKS5: SHA-256 identical
 OK: 30 parallel connections through -L all answered correctly
 OK: 30 parallel SOCKS5 connections all answered correctly
 OK: connection counters count every use",PASS,4.6
-TC-184,Tunnels and proxies,Session behind another session's SOCKS tunnel (gateway opened first automatically),1. Open a session whose proxy is another session's tunnel,"OK: gateway closed: its SOCKS port is free again
+TC-189,Tunnels and proxies,Session behind another session's SOCKS tunnel (gateway opened first automatically),1. Open a session whose proxy is another session's tunnel,"OK: gateway closed: its SOCKS port is free again
 OK: opening the site session connects the gateway first (it provides the SOCKS proxy)
 OK: the site session connects through the gateway's -D proxy
 OK: the site's own -L works through the chain (PC -> SOCKS -> gateway -> site -> web)
 OK: Check tunnels: proxy reachable and provided by the gateway session
 OK: Check tunnels: the site's -L reaches its destination",PASS,1.4
-TC-185,Tunnels and proxies,Missing proxy provider is explained,1. Open a session whose proxy nobody provides,"OK: proxy port nobody provides: clear message naming the missing forward, no hang",PASS,3.1
-TC-186,Tunnels and proxies,HTTP CONNECT proxy,1. Connect through an HTTP proxy,"OK: connected through an HTTP CONNECT proxy
+TC-190,Tunnels and proxies,Missing proxy provider is explained,1. Open a session whose proxy nobody provides,"OK: proxy port nobody provides: clear message naming the missing forward, no hang",PASS,3.1
+TC-191,Tunnels and proxies,HTTP CONNECT proxy,1. Connect through an HTTP proxy,"OK: connected through an HTTP CONNECT proxy
 OK: -L of a proxied session works",PASS,0.5
-TC-187,Tunnels and proxies,Jump host carries the target's forwards,"1. Connect through a jump host
+TC-192,Tunnels and proxies,Jump host carries the target's forwards,"1. Connect through a jump host
 2. Use the target's forwards","OK: connected through the jump host (shared gateway connection)
 OK: -L of the target behind the jump host works",PASS,0.9
-TC-188,Tunnels and proxies,Forwards over a key-only server with a PuTTY .ppk key (EC2 style),"1. Connect with a .ppk key
+TC-193,Tunnels and proxies,Forwards over a key-only server with a PuTTY .ppk key (EC2 style),"1. Connect with a .ppk key
 2. Send traffic through the forwards","OK: key-only server with a .ppk key: connected, three forwards running
 OK: -L over the .ppk session
 OK: -D over the .ppk session
-OK: -R over the .ppk session",PASS,1.1
-TC-189,Tunnels and proxies,Forwarding refused by the server is reported,1. Ask for a forward that the server refuses,"OK: server with AllowTcpForwarding no: Check tunnels marks the -L failed with the reason
+OK: -R over the .ppk session",PASS,1.0
+TC-194,Tunnels and proxies,Forwarding refused by the server is reported,1. Ask for a forward that the server refuses,"OK: server with AllowTcpForwarding no: Check tunnels marks the -L failed with the reason
 OK: the shell session itself stays usable",PASS,1.9
-TC-190,Tunnels and proxies,"Busy local port: reported, the other forwards still start","1. Occupy one of the ports
+TC-195,Tunnels and proxies,"Busy local port: reported, the other forwards still start","1. Occupy one of the ports
 2. Connect","OK: busy local port: '1 of 2 port forwards not started' with the reason
 OK: the other forward still runs",PASS,1.0
-TC-191,Tunnels and proxies,"Saved tunnels: free port pick, stop and restart","1. Create a tunnel on a free port
+TC-196,Tunnels and proxies,"Saved tunnels: free port pick, stop and restart","1. Create a tunnel on a free port
 2. Stop it
 3. Start it again","OK: saved tunnel with port 0 picks a free port and keeps it
 OK: saved tunnel carries traffic
 OK: stop frees the port
 OK: start again on the same port works",PASS,1.8
-TC-192,Tunnels and proxies,Change Settings adds and removes a forward live,1. Add and remove a forward on an open session,"OK: Change Settings: a new -L starts on the open tab
+TC-197,Tunnels and proxies,Change Settings adds and removes a forward live,1. Add and remove a forward on an open session,"OK: Change Settings: a new -L starts on the open tab
 OK: Change Settings: removing it stops it and frees the port",PASS,1.0
-TC-193,Tunnels and proxies,Reconnect restarts every forward,"1. Reconnect
+TC-198,Tunnels and proxies,Reconnect restarts every forward,"1. Reconnect
 2. Send traffic through every forward","OK: reconnect: new connection, forwards restarted
 OK: -L works after reconnect
 OK: -D works after reconnect
-OK: -R works after reconnect",PASS,1.0
-TC-194,Tunnels and proxies,IPv6 loopback listener,"1. Listen on ::1
+OK: -R works after reconnect",PASS,1.1
+TC-199,Tunnels and proxies,IPv6 loopback listener,"1. Listen on ::1
 2. Connect to it",,SKIP,0.0
-TC-195,Tunnels and proxies,Closing tabs frees all ports (local and on the server),"1. Close the tabs
+TC-200,Tunnels and proxies,Closing tabs frees all ports (local and on the server),"1. Close the tabs
 2. Check the ports here and on the server","OK: closing the tabs frees every local forward port
 OK: the server-side -R listener is gone too",PASS,0.5
-TC-196,Tunnels and proxies,"Open session: forwards list, Check tunnels now, delete a tunnel, export","1. Open the forwards of a connected session
+TC-201,Tunnels and proxies,"Open session: forwards list, Check tunnels now, delete a tunnel, export","1. Open the forwards of a connected session
 2. Choose Check tunnels now
 3. Delete a saved tunnel in the panel
 4. Export the sessions as JSON and as an OpenSSH config","OK: Change Settings shows the forward as running
 OK: Check tunnels now tests it
 OK: a saved tunnel is deleted after a question
 OK: export of the sessions only: JSON
-OK: export of the sessions only: OpenSSH config",PASS,11.5
-TC-197,Kubernetes and monitoring,DVSynq Kube: health sweep + pods (kubectl stand-in: no cluster on this machine),"1. Open the Kube panel
+OK: export of the sessions only: OpenSSH config",PASS,11.4
+TC-202,Kubernetes and monitoring,DVSynq Kube: health sweep + pods (kubectl stand-in: no cluster on this machine),"1. Open the Kube panel
 2. Type a namespace
 3. Choose Health and Pods","OK: health sweep summary: nodes Ready, crashy not running
 OK: crashy shown in CrashLoopBackOff / Error
 OK: pods view runs the literal command (no variables)
-OK: pods: web Running",PASS,0.3
-TC-198,Kubernetes and monitoring,DVSynq Kube: previous logs of the crash-looping pod (root cause),"1. Type a pod name
+OK: pods: web Running",PASS,0.4
+TC-203,Kubernetes and monitoring,DVSynq Kube: previous logs of the crash-looping pod (root cause),"1. Type a pod name
 2. Choose Previous logs","OK: previous logs of the crashed container show the root cause
 OK: runtime had discarded the previous log -> fell back to the current container and said so
 OK: commands are literal (kubectl -n prod-demo logs crashy ...)",PASS,0.4
-TC-199,Kubernetes and monitoring,"DVSynq Kube: changing actions are typed for review, never run; injection refused","1. Choose Rollout restart
+TC-204,Kubernetes and monitoring,"DVSynq Kube: changing actions are typed for review, never run; injection refused","1. Choose Rollout restart
 2. Look at the terminal
 3. Try a namespace with a hidden command","OK: rollout restart is typed into the terminal for review
 OK: ... and NOT executed (deployment generation unchanged)
 OK: panel says it was typed, not run
 OK: shell injection in a namespace is refused
 OK: switching hosts clears the Kubernetes target and result",PASS,3.7
-TC-200,Kubernetes and monitoring,DVSynq Pulse: host health checked against /proc and df on the host,"1. Open Pulse
+TC-205,Kubernetes and monitoring,DVSynq Pulse: host health checked against /proc and df on the host,"1. Open Pulse
 2. Choose Probe now
 3. Compare with /proc and df on the host","OK: opening Pulse runs nothing
 OK: Probe now shows the hosts and the exact command first
@@ -1383,13 +1460,13 @@ OK: root disk % matches df
 OK: hostname and uptime reported
 OK: the probe is visible in the terminal, not hidden
 OK: overall state pill shown",PASS,2.9
-TC-201,Kubernetes and monitoring,DVSynq Pulse: thresholds (warn / crit) and failed units,"1. Give values over the limits
+TC-206,Kubernetes and monitoring,DVSynq Pulse: thresholds (warn / crit) and failed units,"1. Give values over the limits
 2. Look at the colours","OK: load 7.9 on 4 CPU -> warn
 OK: 98% memory and 97% disk -> crit
 OK: failed systemd unit reported",PASS,0.0
-TC-202,Tools and documents,Network tools: port scan with banners,1. Scan a range of ports,"OK: port scan finds real sshd on 2222 and 2223
-OK: service banner captured",PASS,0.2
-TC-203,Tools and documents,"Network tools: all six, and no command injection","1. Use every network tool
+TC-207,Tools and documents,Network tools: port scan with banners,1. Scan a range of ports,"OK: port scan finds real sshd on 2222 and 2223
+OK: service banner captured",PASS,0.3
+TC-208,Tools and documents,"Network tools: all six, and no command injection","1. Use every network tool
 2. Type a command after a host name","OK: TCP port check: open port
 OK: TCP port check: closed port
 OK: port scan with a range
@@ -1397,10 +1474,10 @@ OK: DNS lookup
 OK: find a free port
 OK: which program uses a port: runs in a terminal you can see
 OK: ping: runs in a terminal you can see
-OK: a command hidden in the host name is refused with a clear message",PASS,1.8
-TC-204,Tools and documents,JWT decoder,"1. Paste a token
+OK: a command hidden in the host name is refused with a clear message",PASS,2.1
+TC-209,Tools and documents,JWT decoder,"1. Paste a token
 2. Choose Decode","OK: subject, roles and validity decoded offline",PASS,0.2
-TC-205,Tools and documents,Text workbench (Notepad++ TextFX-style tools),"1. Load terminal text
+TC-210,Tools and documents,Text workbench (Notepad++ TextFX-style tools),"1. Load terminal text
 2. Use sort, unique, JSON and extract tools","OK: extract pod names
 OK: extract IPs
 OK: epoch -> date
@@ -1409,15 +1486,15 @@ OK: JSON pretty
 OK: JSON -> YAML
 OK: Base64 round-trip (chained)
 OK: regex replace with groups
-OK: SHA-256",PASS,2.0
-TC-206,Tools and documents,Text workbench: every tool with a known result,"1. Use each of the 36 text tools with a known input
+OK: SHA-256",PASS,2.1
+TC-211,Tools and documents,Text workbench: every tool with a known result,"1. Use each of the 36 text tools with a known input
 2. Use Column and Replace all
 3. Type a wrong pattern","OK: the test has a case for every tool of the workbench
 OK: 36 text tools give the right result
 OK: column
 OK: find and replace with groups
-OK: a wrong pattern is explained, not lost",PASS,3.7
-TC-207,Tools and documents,"Text workbench: open Notepad++ files (encoding + EOL detection), save as UTF-8-BOM / CRLF","1. Open Notepad++ files
+OK: a wrong pattern is explained, not lost",PASS,3.9
+TC-212,Tools and documents,"Text workbench: open Notepad++ files (encoding + EOL detection), save as UTF-8-BOM / CRLF","1. Open Notepad++ files
 2. Save as UTF-8-BOM with CR LF","OK: open npp_utf8.txt: status 'UTF-8 · Unix (LF) · 4 lines'
 OK: open npp_utf8_bom.txt: status 'UTF-8-BOM · Unix (LF) · 4 lines'
 OK: open npp_ansi_cp1252.txt: status 'ANSI (Windows-1252) · Unix (LF) · 4 lines'
@@ -1432,51 +1509,51 @@ OK: open eol_mixed.txt: status 'UTF-8 · Mixed EOL: Windows (CR LF) + Unix (LF) 
 OK: binary file refused with a message
 OK: Save as UTF-8-BOM + Windows CR LF: BOM present, only CRLF line ends
 OK: saved file keeps the original name",PASS,4.5
-TC-208,Tools and documents,MOP generator (txt / pdf / html / md) + Documents panel,"1. Choose New MOP
+TC-213,Tools and documents,MOP generator (txt / pdf / html / md) + Documents panel,"1. Choose New MOP
 2. Fill it in
 3. Create txt, pdf, html and md
 4. Open the documents panel","OK: Notepad++ txt (CRLF) with literal commands
 OK: native PDF valid
 OK: html + md also written
 OK: the MOP is also filed in the local RAG folder (kb/MOP)",PASS,0.3
-TC-209,Tools and documents,"Documents: new MOP and cheat sheet, open, folder, delete","1. Create a MOP and a cheat sheet with an IPv6 address in a command
+TC-214,Tools and documents,"Documents: new MOP and cheat sheet, open, folder, delete","1. Create a MOP and a cheat sheet with an IPv6 address in a command
 2. Open, delete, open the folder","OK: a command that contains '::' stays complete in the MOP
 OK: … and in a cheat sheet
 OK: a document can be deleted (all formats)
 OK: a document opens
-OK: Open folder",PASS,6.5
-TC-210,Tools and documents,"MOP .txt export opens cleanly in Notepad++ (UTF-8-BOM, CR LF)","1. Export a MOP as text
+OK: Open folder",PASS,6.6
+TC-215,Tools and documents,"MOP .txt export opens cleanly in Notepad++ (UTF-8-BOM, CR LF)","1. Export a MOP as text
 2. Check encoding and line ends","OK: MOP .txt starts with UTF-8 BOM (Notepad++ shows UTF-8-BOM)
 OK: MOP .txt uses Windows CR LF only
 OK: typographic dash/quotes folded to ASCII (copy-paste safe into a shell), command literal
 OK: same bytes from the MOP generator",PASS,1.4
-TC-211,Tools and documents,Brand on MOP exports (txt / html / sh),"1. Create a MOP as txt, html and sh
+TC-216,Tools and documents,Brand on MOP exports (txt / html / sh),"1. Create a MOP as txt, html and sh
 2. Read header and footer","OK: MOP .txt footer: Generated by DVSynq AI (no personal name in documents)
 OK: MOP .html and .sh carry the product brand only
 OK: MOP author defaults to DVSynq Agents",PASS,0.0
-TC-212,Tools and documents,DVSynq Insight: root-cause workflows -> Brain,"1. Open Insight
+TC-217,Tools and documents,DVSynq Insight: root-cause workflows -> Brain,"1. Open Insight
 2. Choose a workflow","OK: Insight offers 6 root-cause workflows
 OK: Safe diagnosis masks evidence before approval
 OK: Local review detects memory and restart signals without a model request
 OK: Insight hands the question to DVSynq Brain",PASS,0.4
-TC-213,Tools and documents,"Safe diagnosis: local review, masking, signals and report","1. Choose AI > Safe diagnosis
+TC-218,Tools and documents,"Safe diagnosis: local review, masking, signals and report","1. Choose AI > Safe diagnosis
 2. Review the masked evidence
 3. Read the report","OK: 'Use last 300 lines' loads the terminal output
 OK: Review locally masks the IMSI before anything is shared
 OK: local signals find the error and the crash loop
 OK: nothing was sent to the AI before approval
 OK: Save report writes a plain-text incident report",PASS,0.6
-TC-214,Knowledge base and history,Knowledge base panel,1. Open the Memory panel,"OK: KB panel open with built-in guide indexed
-OK: upload takes multiple files of any type (PDF/Office/images/any Notepad++ text file); the server decides",PASS,1.7
-TC-215,Knowledge base and history,Upload real runbooks in 6 formats + a scanned PDF,1. Upload runbooks in six formats and a scanned PDF,"OK: ALPHA_k8s1_operations_runbook.pdf: indexed (6 passages), original kept
+TC-219,Knowledge base and history,Knowledge base panel,1. Open the Memory panel,"OK: KB panel open with built-in guide indexed
+OK: upload takes multiple files of any type (PDF/Office/images/any Notepad++ text file); the server decides",PASS,1.8
+TC-220,Knowledge base and history,Upload real runbooks in 6 formats + a scanned PDF,1. Upload runbooks in six formats and a scanned PDF,"OK: ALPHA_k8s1_operations_runbook.pdf: indexed (6 passages), original kept
 OK: CHARLIE_ShopDB_failover_MOP.docx: indexed (1 passages), original kept
 OK: PROD_port_matrix.xlsx: indexed (1 passages), original kept
 OK: PROD_architecture_overview.pptx: indexed (2 passages), original kept
 OK: scanned_handover_notes.pdf: image-only PDF read by local OCR and indexed
 OK: delta_standby_site_notes.md: indexed (3 passages), original kept
 OK: node_housekeeping.log.txt: indexed (80 passages), original kept
-OK: document list shows types, passage counts and the OCR badge for the scanned PDF",PASS,6.1
-TC-216,Knowledge base and history,Golden question set: retrieval quality (hit@1 / hit@3),"1. Ask ten questions with known answers
+OK: document list shows types, passage counts and the OCR badge for the scanned PDF",PASS,6.2
+TC-221,Knowledge base and history,Golden question set: retrieval quality (hit@1 / hit@3),"1. Ask ten questions with known answers
 2. Count the right first and top-three results","OK: 'how do I recover shop-files crashloopbackoff on alpha' -> ALPHA_k8s1_operations_runbook.pdf (rank 0, answer text in excerpt)
 OK: 'patroni shopdb failover candidate command' -> CHARLIE_ShopDB_failover_MOP.docx (rank 0, answer text in excerpt)
 OK: 'which port does shop-login keycloak admin use' -> PROD_port_matrix.xlsx (rank 0, answer text in excerpt)
@@ -1490,29 +1567,29 @@ OK: 'who owns tunnel jump host bravo bastion port' -> PROD_port_matrix.xlsx (ran
 OK: hit@3 = 10/10 (required 100%)
 OK: hit@1 = 9/10 (required >= 80%)
 OK: matched words highlighted in excerpts",PASS,7.4
-TC-217,Knowledge base and history,Citations: open the document at the cited line + original file,"1. Click a citation
+TC-222,Knowledge base and history,Citations: open the document at the cited line + original file,"1. Click a citation
 2. Open the original file","OK: citation opens the PDF text at the cited line (highlighted)
 OK: page marker visible for PDF citations
 OK: 'Open original .pdf' serves the uploaded PDF unchanged",PASS,1.3
-TC-218,Knowledge base and history,"Live folder sync: drop, edit, delete","1. Put a file in the knowledge folder
+TC-223,Knowledge base and history,"Live folder sync: drop, edit, delete","1. Put a file in the knowledge folder
 2. Change it
 3. Delete it","OK: file dropped into the KB folder is searchable without restart
 OK: edited file re-indexed automatically
 OK: Delete in the UI removes it from disk and the index",PASS,6.1
-TC-219,Knowledge base and history,"Security: traversal, file-name sanitising, unsupported types","1. Upload files with bad names and types
+TC-224,Knowledge base and history,"Security: traversal, file-name sanitising, unsupported types","1. Upload files with bad names and types
 2. Ask for a path outside the folder","OK: path traversal / absolute paths / cache refused (404)
 OK: upload file name sanitised into the KB folder
 OK: unsupported type rejected with a clear message",PASS,0.0
-TC-220,Knowledge base and history,Agent RAG answer with citation (OpenRouter / OpenAI protocol),1. Ask Brain a question that a runbook answers,"OK: Ask the agent: run finished
+TC-225,Knowledge base and history,Agent RAG answer with citation (OpenRouter / OpenAI protocol),1. Ask Brain a question that a runbook answers,"OK: Ask the agent: run finished
 OK: answer quotes the literal command from the DOCX MOP
 OK: answer cites the source passage [doc:line]
-OK: agent used kb_search then kb_read (line range)",PASS,1.5
-TC-221,Knowledge base and history,Agent RAG from the compressed PDF (Anthropic protocol),1. Ask about a compressed PDF with another AI protocol,"OK: Anthropic protocol run finished
+OK: agent used kb_search then kb_read (line range)",PASS,1.6
+TC-226,Knowledge base and history,Agent RAG from the compressed PDF (Anthropic protocol),1. Ask about a compressed PDF with another AI protocol,"OK: Anthropic protocol run finished
 OK: answer quotes the PDF command and cites the page",PASS,1.5
-TC-222,Knowledge base and history,Agent RAG: question not covered by the KB,1. Ask something that no document covers,OK: no matching passage -> agent says it is not in the KB (no invented runbook),PASS,1.5
-TC-223,Knowledge base and history,Learned fixes join the RAG index,"1. Save a fix
+TC-227,Knowledge base and history,Agent RAG: question not covered by the KB,1. Ask something that no document covers,OK: no matching passage -> agent says it is not in the KB (no invented runbook),PASS,1.5
+TC-228,Knowledge base and history,Learned fixes join the RAG index,"1. Save a fix
 2. Search for it",OK: agent-learned fix is searchable and ranked first (learned boost),PASS,1.1
-TC-224,Knowledge base and history,User cheat sheets are filed in the RAG folder automatically,"1. Create a cheat sheet
+TC-229,Knowledge base and history,User cheat sheets are filed in the RAG folder automatically,"1. Create a cheat sheet
 2. Search for it","OK: New cheat sheet dialog: 'also save to the local RAG folder' is ticked by default
 OK: cheat sheet saved in Documents (md, html, pdf)
 OK: Markdown copy filed in the RAG folder kb\Cheatsheets
@@ -1520,35 +1597,35 @@ OK: HTML cheat sheet shows sections and commands
 OK: Memory search finds the cheat sheet first
 OK: Brain's create_cheatsheet files it in the RAG folder and returns its Memory id
 OK: the Brain-made cheat sheet is searchable right away",PASS,4.4
-TC-225,Knowledge base and history,Persistence across restart (extraction cache reused),"1. Restart
+TC-230,Knowledge base and history,Persistence across restart (extraction cache reused),"1. Restart
 2. Search again","OK: all uploaded documents still indexed after restart
-OK: restart re-index 20 ms using cached PDF/Office text
+OK: restart re-index 21 ms using cached PDF/Office text
 OK: same answer after restart",PASS,0.02
-TC-226,Knowledge base and history,"Scale: 300 runbooks (3.4 MB, 5606 passages)","1. Add 300 runbooks
+TC-231,Knowledge base and history,"Scale: 300 runbooks (3.4 MB, 5607 passages)","1. Add 300 runbooks
 2. Measure the search time","OK: full index built in 0.6 s
 OK: median search 4 ms
-OK: needle-in-haystack: 20/20 unique markers found at rank 1",PASS,0.6
-TC-227,Knowledge base and history,Knowledge base search + article,"1. Type a word in the Memory panel
-2. Open an article",OK: offline knowledge base finds the tunnel guide,PASS,0.4
-TC-228,Knowledge base and history,A new MOP is searchable in Memory (automatic RAG folder),"1. Create a MOP
+OK: needle-in-haystack: 20/20 unique markers found at rank 1",PASS,0.61
+TC-232,Knowledge base and history,Knowledge base search + article,"1. Type a word in the Memory panel
+2. Open an article",OK: offline knowledge base finds the tunnel guide,PASS,0.5
+TC-233,Knowledge base and history,A new MOP is searchable in Memory (automatic RAG folder),"1. Create a MOP
 2. Search for it in Memory","OK: Memory finds the new MOP at once, no upload needed",PASS,0.1
-TC-229,Knowledge base and history,Upload 26 Notepad++ files at once (KB panel),1. Upload 26 text files at once,"OK: upload picker accepts any file (hosts, *.bak, *.log.1 have no/odd extensions)
+TC-234,Knowledge base and history,Upload 26 Notepad++ files at once (KB panel),1. Upload 26 text files at once,"OK: upload picker accepts any file (hosts, *.bak, *.log.1 have no/odd extensions)
 OK: all 22 Notepad++ files indexed (22/22)
-OK: summary toast instead of 26 toasts",PASS,3.6
-TC-230,Knowledge base and history,"Every Notepad++ encoding: UTF-8, UTF-8-BOM, ANSI, UCS-2 LE/BE BOM, UTF-16 without BOM","1. Upload files in every encoding of Notepad++
+OK: summary toast instead of 26 toasts",PASS,3.7
+TC-235,Knowledge base and history,"Every Notepad++ encoding: UTF-8, UTF-8-BOM, ANSI, UCS-2 LE/BE BOM, UTF-16 without BOM","1. Upload files in every encoding of Notepad++
 2. Search their text","OK: npp_utf8.txt: found by search and decoded correctly ('€1200')
 OK: npp_utf8_bom.txt: found by search and decoded correctly ('“approval”')
 OK: npp_ansi_cp1252.txt: found by search and decoded correctly ('€1200 — owner’s “approval”')
 OK: npp_ucs2_le_bom.txt: found by search and decoded correctly ('€1200')
 OK: npp_ucs2_be_bom.txt: found by search and decoded correctly ('€1200')
 OK: npp_utf16le_nobom.txt: found by search and decoded correctly ('€1200')
-OK: ANSI file shows € — ’ “ ” correctly in the viewer",PASS,1.8
-TC-231,Knowledge base and history,"Every EOL: Windows CR LF, Unix LF, Macintosh CR, mixed","1. Upload files with Windows, Unix, old Mac and mixed line ends","OK: eol_windows_crlf.txt: searchable, split into 4 lines
+OK: ANSI file shows € — ’ “ ” correctly in the viewer",PASS,1.7
+TC-236,Knowledge base and history,"Every EOL: Windows CR LF, Unix LF, Macintosh CR, mixed","1. Upload files with Windows, Unix, old Mac and mixed line ends","OK: eol_windows_crlf.txt: searchable, split into 4 lines
 OK: eol_unix_lf.txt: searchable, split into 4 lines
 OK: eol_old_mac_cr.txt: searchable, split into 4 lines
 OK: eol_mixed.txt: searchable, split into 4 lines
 OK: old-Mac CR-only file shows as separate numbered lines",PASS,1.4
-TC-232,Knowledge base and history,Odd / no extensions: .bak .cfg .conf .log.1 .out .nfo .text .config hosts,1. Upload files with odd or no extensions,"OK: sshd_config.bak: indexed and found
+TC-237,Knowledge base and history,Odd / no extensions: .bak .cfg .conf .log.1 .out .nfo .text .config hosts,1. Upload files with odd or no extensions,"OK: sshd_config.bak: indexed and found
 OK: hosts: indexed and found
 OK: server.cfg: indexed and found
 OK: nginx.conf: indexed and found
@@ -1557,17 +1634,17 @@ OK: job.out: indexed and found
 OK: readme.nfo: indexed and found
 OK: notes.text: indexed and found
 OK: kube.config: indexed and found",PASS,1.9
-TC-233,Knowledge base and history,"Content corner cases: Hindi/emoji, tabs, 5 MB single line","1. Upload Hindi, emoji, tabs and a line of 5 MB","OK: Hindi + emoji text searchable
+TC-238,Knowledge base and history,"Content corner cases: Hindi/emoji, tabs, 5 MB single line","1. Upload Hindi, emoji, tabs and a line of 5 MB","OK: Hindi + emoji text searchable
 OK: tab-separated file indexed
-OK: 5 MB single-line minified JSON: needle found in 5 ms, cited as line 1",PASS,0.6
-TC-234,Knowledge base and history,"Edge files: empty, whitespace, renamed binary, NUL bytes, duplicate upload","1. Upload empty, renamed binary and duplicate files","OK: empty file flagged 'empty file' (not a silent 0-passage doc)
+OK: 5 MB single-line minified JSON: needle found in 6 ms, cited as line 1",PASS,0.7
+TC-239,Knowledge base and history,"Edge files: empty, whitespace, renamed binary, NUL bytes, duplicate upload","1. Upload empty, renamed binary and duplicate files","OK: empty file flagged 'empty file' (not a silent 0-passage doc)
 OK: whitespace-only file flagged
 OK: renamed binary (.exe as .txt) rejected, not indexed as garbage
 OK: upload API explains the rejection
 OK: log with NUL bytes indexed (NULs stripped)
 OK: uploading the same file again replaces it (no duplicate)",PASS,2.4
-TC-235,Knowledge base and history,"Drop a Notepad++ file (UTF-16, no extension) into the KB folder",1. Copy a UTF-16 file without extension into the folder,OK: UTF-16 file without extension dropped into the KB folder is picked up live,PASS,2.5
-TC-236,Knowledge base and history,"Upload images and scans: PNG, JPG photo, thin-font photo, GIF, BMP, WEBP, TIFF, tiny, huge, transparent, EXIF, blank, corrupt, scanned PDF","1. Upload photos, screenshots and scans in many formats","OK: 14 images / scanned docs uploaded and OCR'd in 39.2 s
+TC-240,Knowledge base and history,"Drop a Notepad++ file (UTF-16, no extension) into the KB folder",1. Copy a UTF-16 file without extension into the folder,OK: UTF-16 file without extension dropped into the KB folder is picked up live,PASS,2.5
+TC-241,Knowledge base and history,"Upload images and scans: PNG, JPG photo, thin-font photo, GIF, BMP, WEBP, TIFF, tiny, huge, transparent, EXIF, blank, corrupt, scanned PDF","1. Upload photos, screenshots and scans in many formats","OK: 14 images / scanned docs uploaded and OCR'd in 40.9 s
 OK: terminal_screenshot.png: OCR text found by search (rank 1)
 OK: whiteboard_photo.jpg: OCR text found by search (rank 1)
 OK: whiteboard_thin_font.jpg: OCR text found by search (rank 1)
@@ -1581,28 +1658,28 @@ OK: transparent_overlay.png: OCR text found by search (rank 1)
 OK: rotated_exif.jpg: OCR text found by search (rank 1)
 OK: blank_image.png: flagged with a clear reason
 OK: corrupt.png: flagged with a clear reason
-OK: scanned_handover.pdf: OCR text found by search (rank 1)",PASS,40.0
-TC-237,Knowledge base and history,"Image search results, image viewer with OCR text, scanned PDF and TIFF pages","1. Search text that is only in pictures
+OK: scanned_handover.pdf: OCR text found by search (rank 1)",PASS,41.8
+TC-242,Knowledge base and history,"Image search results, image viewer with OCR text, scanned PDF and TIFF pages","1. Search text that is only in pictures
 2. Open the viewer","OK: whiteboard photo found, marked OCR
 OK: viewer shows the image and its OCR text
 OK: scanned PDF (image only) OCR'd and cited with its page
 OK: multi-page TIFF: page 2 cited",PASS,1.3
-TC-238,Knowledge base and history,"Restart: OCR results cached (no re-OCR), everything still searchable","1. Restart
+TC-243,Knowledge base and history,"Restart: OCR results cached (no re-OCR), everything still searchable","1. Restart
 2. Search for text in pictures
-3. Check that no picture is read again","OK: re-index after restart 0.41 s (13 images would take ~15 s to OCR again)
-OK: image + Notepad++ needles still found",PASS,0.41
-TC-239,Knowledge base and history,"AI: screenshot to a text-only model (OCR), RAG answer from a whiteboard photo","1. Attach a screenshot for a model without vision
+3. Check that no picture is read again","OK: re-index after restart 0.42 s (13 images would take ~15 s to OCR again)
+OK: image + Notepad++ needles still found",PASS,0.42
+TC-244,Knowledge base and history,"AI: screenshot to a text-only model (OCR), RAG answer from a whiteboard photo","1. Attach a screenshot for a model without vision
 2. Ask about a whiteboard photo","OK: text-only model: screenshot answered from local OCR text
-OK: agent RAG answer quotes the whiteboard photo and cites it [OCR]",PASS,5.7
-TC-240,Knowledge base and history,"DVSynq Memory: command history in dvsynq.db (command bar, Flow, Kube, Transfer)","1. Send commands from several places
+OK: agent RAG answer quotes the whiteboard photo and cites it [OCR]",PASS,5.8
+TC-245,Knowledge base and history,"DVSynq Memory: command history in dvsynq.db (command bar, Flow, Kube, Transfer)","1. Send commands from several places
 2. Open Memory > History","OK: clicking the Flow tab opens Flow (never closes it)
 OK: command bar command recorded (source cmdbar, session LONDON, host)
 OK: Flow snippet recorded (source flow)
 OK: Kube commands recorded with exit codes (source kube)
 OK: Transfer operations recorded (source transfer)
 OK: search filters the history
-OK: click puts the command back in the command bar",PASS,1.9
-TC-241,Knowledge base and history,"Memory panel: write an article, re-index, open, delete","1. Write an article
+OK: click puts the command back in the command bar",PASS,2.1
+TC-246,Knowledge base and history,"Memory panel: write an article, re-index, open, delete","1. Write an article
 2. Upload an unreadable file
 3. Re-index
 4. Open the article
@@ -1611,15 +1688,15 @@ OK: an unreadable file is explained
 OK: Re-index reports the passages
 OK: the article is found
 OK: Delete removes the article from the search",PASS,2.3
-TC-242,AI assistant: chat,Type and send while an approval is waiting,"1. Let Brain ask for approval
+TC-247,AI assistant: chat,Type and send while an approval is waiting,"1. Let Brain ask for approval
 2. Type another message and send it","OK: approval open: message box and send button stay usable
 OK: main button is Send now, second one is Queue, status explains it
 OK: the card closes as 'Not run, you sent a new message'
 OK: the same task goes on with the new instruction and asks for BRAVO
 OK: BRAVO ran it, ALPHA never did
 OK: both messages and the answer are in the chat
-OK: nothing covers the message box or its buttons",PASS,0.9
-TC-243,AI assistant: chat,"Queue messages, edit and remove them","1. Queue three messages
+OK: nothing covers the message box or its buttons",PASS,1.0
+TC-248,AI assistant: chat,"Queue messages, edit and remove them","1. Queue three messages
 2. Edit one
 3. Move one
 4. Remove one","OK: while working: main button is Queue, second is Send now
@@ -1627,85 +1704,85 @@ OK: three queued messages are listed
 OK: remove and edit in the queue
 OK: they run one after another, in order
 OK: queue box disappears when empty",PASS,1.4
-TC-244,AI assistant: chat,Send now interrupts and redirects,1. Send a message with Send now during a task,"OK: Ctrl+Enter: the model is interrupted and answers the new message (0.1s)
-OK: Send now on a queued message does the same",PASS,1.6
-TC-245,AI assistant: chat,"Stop pauses the queue, Resume continues","1. Press Stop
+TC-249,AI assistant: chat,Send now interrupts and redirects,1. Send a message with Send now during a task,"OK: Ctrl+Enter: the model is interrupted and answers the new message (0.1s)
+OK: Send now on a queued message does the same",PASS,1.7
+TC-250,AI assistant: chat,"Stop pauses the queue, Resume continues","1. Press Stop
 2. Look at the queue
 3. Choose Resume","OK: Esc stops the task; the queue pauses instead of firing
-OK: Resume sends it",PASS,1.8
-TC-246,AI assistant: chat,"Edit any message, keep every version","1. Edit an earlier message
+OK: Resume sends it",PASS,1.7
+TC-251,AI assistant: chat,"Edit any message, keep every version","1. Edit an earlier message
 2. Switch between the versions","OK: an earlier message can be edited; the chat continues from there
 OK: version switch 2/2 appears
 OK: ‹ brings the old branch back completely
 OK: › returns to the new one
-OK: ↑ in an empty box edits the last message, Esc cancels",PASS,2.1
-TC-247,AI assistant: chat,Reload the window in the middle of a task,1. Reload during a task,"OK: after a reload: chat, waiting approval, queue and draft are all back
-OK: the restored card works, then the queue continues",PASS,1.7
-TC-248,AI assistant: chat,Two windows stay in step,1. Open the same chat in two windows,OK: approved in one window: the card closes in the other,PASS,2.4
-TC-249,AI assistant: chat,"Conversations: rename, star, search, open; model picker","1. Rename, star, search and open conversations
+OK: ↑ in an empty box edits the last message, Esc cancels",PASS,2.0
+TC-252,AI assistant: chat,Reload the window in the middle of a task,1. Reload during a task,"OK: after a reload: chat, waiting approval, queue and draft are all back
+OK: the restored card works, then the queue continues",PASS,1.6
+TC-253,AI assistant: chat,Two windows stay in step,1. Open the same chat in two windows,OK: approved in one window: the card closes in the other,PASS,2.4
+TC-254,AI assistant: chat,"Conversations: rename, star, search, open; model picker","1. Rename, star, search and open conversations
 2. Choose a model","OK: rename and star
 OK: search
 OK: open brings the conversation back
 OK: model picker changes the model",PASS,2.0
-TC-250,AI assistant: chat,Lost connection and small window,"1. Cut the connection
+TC-255,AI assistant: chat,Lost connection and small window,"1. Cut the connection
 2. Make the window small","OK: engine not reachable: the text stays in the box
 OK: small window: Stop, Send now and Queue are all visible",PASS,2.2
-TC-251,AI assistant: chat,Two real SSH tabs (ALPHA / BRAVO) with pod output,"1. Open two sessions
+TC-256,AI assistant: chat,Two real SSH tabs (ALPHA / BRAVO) with pod output,"1. Open two sessions
 2. Print pod output","OK: ALPHA-k8s1: real SSH tab connected with sample output
-OK: BRAVO-k8s1: real SSH tab connected with sample output",PASS,4.1
-TC-252,AI assistant: chat,Quick chips + new conversation,"1. Click the quick buttons
+OK: BRAVO-k8s1: real SSH tab connected with sample output",PASS,4.0
+TC-257,AI assistant: chat,Quick chips + new conversation,"1. Click the quick buttons
 2. Start a new conversation","OK: K8s health chip runs a sweep and renders a table
 OK: New conversation clears the chat",PASS,1.1
-TC-253,AI assistant: chat,"Conversation history, export, Stop","1. Open the history
+TC-258,AI assistant: chat,"Conversation history, export, Stop","1. Open the history
 2. Export
 3. Press Stop","OK: conversation history lists past chats
 OK: chat saved straight to the Downloads folder
-OK: Stop interrupts streaming",PASS,3.7
-TC-254,AI assistant: chat,"AI helper ✦🩺 Diagnose tab (OpenRouter, streaming, ask mode)",1. Choose Diagnose on a tab with errors,"OK: agent run finished
+OK: Stop interrupts streaming",PASS,3.6
+TC-259,AI assistant: chat,"AI helper ✦🩺 Diagnose tab (OpenRouter, streaming, ask mode)",1. Choose Diagnose on a tab with errors,"OK: agent run finished
 OK: tools ran on the real tab (read_terminal + search_tabs)
 OK: streaming (SSE) requests used
 OK: tool calls round-tripped to the model
 OK: search_tabs opened the Search results panel
 OK: answer rendered as table + code block with Run/Copy",PASS,1.1
-TC-255,AI assistant: chat,"AI helper ✦? Explain selection (OpenAI, JSON mode)","1. Select text
+TC-260,AI assistant: chat,"AI helper ✦? Explain selection (OpenAI, JSON mode)","1. Select text
 2. Choose Explain","OK: run finished
 OK: selection sent and explained
 OK: non-streaming JSON request (OpenAI)",PASS,1.1
-TC-256,AI assistant: chat,AI helper ✦🔎 Analyse search results (Anthropic),"1. Search in all tabs
+TC-261,AI assistant: chat,AI helper ✦🔎 Analyse search results (Anthropic),"1. Search in all tabs
 2. Choose Analyse","OK: run finished
 OK: Anthropic Messages protocol used
 OK: search hits sent and analysed",PASS,1.5
-TC-257,AI assistant: chat,AI helpers in Filter lines + Compare tabs (Azure OpenAI),1. Use the AI buttons in Filter lines and Compare tabs,"OK: Filter -> Ask AI finished
+TC-262,AI assistant: chat,AI helpers in Filter lines + Compare tabs (Azure OpenAI),1. Use the AI buttons in Filter lines and Compare tabs,"OK: Filter -> Ask AI finished
 OK: filtered lines analysed
 OK: Azure api-key header
 OK: Compare -> Ask AI finished
 OK: diff explained",PASS,2.5
-TC-258,AI assistant: chat,"AI helper # natural language -> command (Ollama, no key)",1. Type # and a wish in the command bar,"OK: run finished
+TC-263,AI assistant: chat,"AI helper # natural language -> command (Ollama, no key)",1. Type # and a wish in the command bar,"OK: run finished
 OK: command bar filled with the generated literal command (not executed)
 OK: local provider (Ollama) needs no API key",PASS,1.5
-TC-259,AI assistant: chat,Attachments (image + log) and text-only model fallback,"1. Attach a picture and a log
+TC-264,AI assistant: chat,Attachments (image + log) and text-only model fallback,"1. Attach a picture and a log
 2. Use a model without vision","OK: image + log sent as multimodal parts
 OK: request carried image_url part
-OK: text-only model: auto-retried without the image, still answered",PASS,4.2
-TC-260,AI assistant: chat,"AI chat attachments: image, log, PDF, XLSX, ZIP, terminal capture","1. Attach an image, a log, a PDF, an Excel file, a ZIP and terminal text","OK: 6 attachments pending (5 files + terminal capture)
+OK: text-only model: auto-retried without the image, still answered",PASS,3.8
+TC-265,AI assistant: chat,"AI chat attachments: image, log, PDF, XLSX, ZIP, terminal capture","1. Attach an image, a log, a PDF, an Excel file, a ZIP and terminal text","OK: 6 attachments pending (5 files + terminal capture)
 OK: uploaded + classified
 OK: XLSX text extracted locally
-OK: PDF text extracted locally",PASS,3.5
-TC-261,AI assistant: chat,"Brain spelling: offline suggestions, DevOps words ignored",1. Type misspelt words and DevOps words,"OK: spelling suggestions appear under the AI box
+OK: PDF text extracted locally",PASS,3.7
+TC-266,AI assistant: chat,"Brain spelling: offline suggestions, DevOps words ignored",1. Type misspelt words and DevOps words,"OK: spelling suggestions appear under the AI box
 OK: suggestions are correct (plese → please, chek → check)
 OK: commands and DevOps words are not flagged
 OK: clicking a suggestion fixes that word only
 OK: dictionary catches words outside the common-typo list (deploymnet → deployment)",PASS,3.3
-TC-262,AI assistant: chat,"Export all chats, chosen sections, ZIP","1. Choose Export chats
+TC-267,AI assistant: chat,"Export all chats, chosen sections, ZIP","1. Choose Export chats
 2. Take all chats, only commands and summaries
 3. Save as ZIP","OK: the window offers this chat, chosen chats and all chats
 OK: all chats, only commands and summaries
 OK: the chosen sections are remembered
-OK: one file per chat in a ZIP",PASS,3.0
-TC-263,AI assistant: chat,Export chosen chats and a single question,"1. Export two chosen chats
+OK: one file per chat in a ZIP",PASS,2.9
+TC-268,AI assistant: chat,Export chosen chats and a single question,"1. Export two chosen chats
 2. Export one question","OK: from Conversations: only the chosen chat
 OK: ⇩ on a message offers only this question",PASS,0.5
-TC-264,AI assistant: chat,"Chat: drop, paste and remove files, copy, regenerate, MOP, save","1. Drop and paste files
+TC-269,AI assistant: chat,"Chat: drop, paste and remove files, copy, regenerate, MOP, save","1. Drop and paste files
 2. Remove one
 3. Send
 4. Copy the answer and its table
@@ -1721,15 +1798,15 @@ OK: Save the table as CSV, with quotes where needed
 OK: Regenerate asks again and shows the new answer
 OK: the MOP button asks for a procedure of this chat
 OK: Save whole chat to Downloads (text)
-OK: Save whole chat to Downloads (JSON)",PASS,3.2
-TC-265,AI assistant: safety,Reject with a note,1. Reject a command and write why,"OK: the note reaches the AI and the command did not run
-OK: the note is shown in the chat",PASS,0.7
-TC-266,AI assistant: safety,Approve read-only commands for this task,"1. Choose Allow read-only commands for this task
+OK: Save whole chat to Downloads (JSON)",PASS,3.3
+TC-270,AI assistant: safety,Reject with a note,1. Reject a command and write why,"OK: the note reaches the AI and the command did not run
+OK: the note is shown in the chat",PASS,0.8
+TC-271,AI assistant: safety,Approve read-only commands for this task,"1. Choose Allow read-only commands for this task
 2. Let Brain try a change","OK: read-only command: card offers approval for the whole task
 OK: the next read-only command ran without asking, marked pre-approved
 OK: a change still asks, without that option
-OK: Alt+N rejects",PASS,1.0
-TC-267,AI assistant: safety,"Every command explained; copy it, save it, save the chat","1. Read the explanation of each step
+OK: Alt+N rejects",PASS,0.9
+TC-272,AI assistant: safety,"Every command explained; copy it, save it, save the chat","1. Read the explanation of each step
 2. Copy it
 3. Save it
 4. Save the chat","OK: no explanation from the AI: the card says so and offers to ask
@@ -1741,8 +1818,8 @@ OK: Approve and Reject stay in view while the card is read from the top
 OK: editing the command marks the AI text as outdated
 OK: the edited command is explained again before it runs
 OK: Save whole chat to Downloads (Markdown)
-OK: Save all commands + summaries",PASS,1.5
-TC-268,AI assistant: safety,"Brain opens sessions only after approval, several with one card","1. Ask Brain to open one session, then several
+OK: Save all commands + summaries",PASS,1.4
+TC-273,AI assistant: safety,"Brain opens sessions only after approval, several with one card","1. Ask Brain to open one session, then several
 2. Untick one
 3. Reject","OK: one card lists every session with its address, folder and production label; nothing is open yet
 OK: commands that run by themselves on opening are shown
@@ -1750,8 +1827,8 @@ OK: the button follows the ticks
 OK: exactly the ticked sessions are open and connected
 OK: your view stays on your tab
 OK: already open: the card says so
-OK: rejected: no new tab",PASS,2.0
-TC-269,AI assistant: safety,"Stay on the current tab, ask before another one","1. Let Brain ask for another tab
+OK: rejected: no new tab",PASS,2.1
+TC-274,AI assistant: safety,"Stay on the current tab, ask before another one","1. Let Brain ask for another tab
 2. Look at the card and the tab bar
 3. Choose Use this tab instead","OK: the current tab is named above the message box
 OK: both commands ran on ALPHA although BRAVO was in view
@@ -1762,8 +1839,8 @@ OK: Alt+Y does not approve another tab
 OK: the mark goes away once answered
 OK: 'Use ALPHA instead' reviews and runs it on ALPHA
 OK: reading another tab's screen asks too
-OK: after Allow it is read",PASS,2.8
-TC-270,AI assistant: safety,"Colour code: safe, check first, not safe","1. Ask for commands
+OK: after Allow it is read",PASS,2.7
+TC-275,AI assistant: safety,"Colour code: safe, check first, not safe","1. Ask for commands
 2. Look at each line
 3. Type commands in the command bar
 4. Look at the cards","OK: each suggested command has its own colour: green, amber, red
@@ -1775,7 +1852,7 @@ OK: command bar: 'systemctl restart nginx' shows NOT SAFE
 OK: command bar: 'some-unknown-tool --x' shows CHECK FIRST
 OK: approval card for 'rm -rf /srv/x' is danger
 OK: approval card for 'touch /tmp/x' is check",PASS,4.3
-TC-271,AI assistant: safety,AI commands are shown in the target terminal and run only after approval (auto and ask),"1. Use Ask and Auto mode
+TC-276,AI assistant: safety,AI commands are shown in the target terminal and run only after approval (auto and ask),"1. Use Ask and Auto mode
 2. Approve a command
 3. Look at the terminal","OK: auto: the command waits for approval and has not run
 OK: auto: the approval card names the target terminal
@@ -1784,8 +1861,8 @@ OK: auto: it ran once, only in ALPHA
 OK: ask: the command waits for approval and has not run
 OK: ask: the approval card names the target terminal
 OK: ask: after approval it runs in the visible terminal
-OK: ask: it ran once, only in ALPHA",PASS,2.7
-TC-272,AI assistant: safety,Approval modes: readonly / ask (reject + approve) / auto / dangerous,"1. Use Read-only, Ask and Auto
+OK: ask: it ran once, only in ALPHA",PASS,2.6
+TC-277,AI assistant: safety,Approval modes: readonly / ask (reject + approve) / auto / dangerous,"1. Use Read-only, Ask and Auto
 2. Try a dangerous command in each","OK: readonly: write command denied, nothing changed
 OK: ask: approval card shows command + reason
 OK: ask + Reject: command not run
@@ -1793,17 +1870,17 @@ OK: ask + Approve: command ran on the real host
 OK: auto: command waits for approval
 OK: auto: approved command ran
 OK: auto: dangerous command (rm -rf) STILL needs approval + impact warning",PASS,5.7
-TC-273,AI assistant: safety,Privacy masking on / off,"1. Send text with secrets, with masking on and off
+TC-278,AI assistant: safety,Privacy masking on / off,"1. Send text with secrets, with masking on and off
 2. Read what the provider received","OK: privacy ON: IMSI never leaves the PC (pseudonymised)
 OK: privacy OFF: sent as typed",PASS,2.2
-TC-274,AI assistant: safety,"Access: start token, no secrets in the window's data, no path escape","1. Call every address without the start token
+TC-279,AI assistant: safety,"Access: start token, no secrets in the window's data, no path escape","1. Call every address without the start token
 2. Look for passwords in the data and on disk
 3. Ask for paths outside the folders","OK: without the start token every address is refused
 OK: the state sent to the window has no password or key
 OK: paths outside the folders are refused
 OK: the server listens on this PC only
 OK: saved passwords are encrypted on disk",PASS,0.0
-TC-275,AI assistant: every tool,"Tools: sessions, folders, vault list, import","1. Let Brain save, read, list, import and delete sessions
+TC-280,AI assistant: every tool,"Tools: sessions, folders, vault list, import","1. Let Brain save, read, list, import and delete sessions
 2. Reject one deletion","OK: save_session creates it after approval
 OK: get_session returns the settings
 OK: … without the proxy password
@@ -1812,8 +1889,8 @@ OK: create_folder
 OK: list_identities: names, no secrets
 OK: import_sessions
 OK: delete_session rejected: nothing is deleted
-OK: delete_session after approval, on a red card",PASS,2.2
-TC-276,AI assistant: every tool,"Tools: open, connect, duplicate, reconnect, close tabs","1. Let Brain open one, several, a new host, a duplicate
+OK: delete_session after approval, on a red card",PASS,2.1
+TC-281,AI assistant: every tool,"Tools: open, connect, duplicate, reconnect, close tabs","1. Let Brain open one, several, a new host, a duplicate
 2. Reconnect
 3. Close","OK: list_tabs
 OK: open_session asks and opens
@@ -1822,7 +1899,7 @@ OK: quick_connect; the password is not on the card
 OK: duplicate_tab
 OK: reconnect_tab
 OK: close_tab",PASS,4.4
-TC-277,AI assistant: every tool,"Tools: drive the window (views, panels, tabs, notification)","1. Let Brain rename and colour a tab, change views, show, float and hide panels","OK: rename_tab
+TC-282,AI assistant: every tool,"Tools: drive the window (views, panels, tabs, notification)","1. Let Brain rename and colour a tab, change views, show, float and hide panels","OK: rename_tab
 OK: color_tab
 OK: set_view grid
 OK: set_view split-v
@@ -1836,8 +1913,8 @@ OK: open_sftp
 OK: find_all opens the result list
 OK: focus_tab
 OK: reset_layout
-OK: notify shows a message",PASS,2.0
-TC-278,AI assistant: every tool,"Tools: commands, keys, reading, waiting, comparing","1. Let Brain run a command here, on two tabs and on this PC
+OK: notify shows a message",PASS,2.3
+TC-283,AI assistant: every tool,"Tools: commands, keys, reading, waiting, comparing","1. Let Brain run a command here, on two tabs and on this PC
 2. Type keys
 3. Wait for output
 4. Compare tabs","OK: run_command: approved, visible in the terminal, output returned
@@ -1850,11 +1927,11 @@ OK: read_terminal with a filter
 OK: wait_for_output
 OK: search_tabs
 OK: compare_tabs shows the difference
-OK: run_local_command opens a visible local terminal",PASS,6.0
-TC-279,AI assistant: every tool,Tools: text operations and token decoder,"1. Use all 30 text operations with known inputs
+OK: run_local_command opens a visible local terminal",PASS,6.2
+TC-284,AI assistant: every tool,Tools: text operations and token decoder,"1. Use all 30 text operations with known inputs
 2. Decode a token","OK: text_transform: 30 operations with known results
-OK: jwt_decode",PASS,2.5
-TC-280,AI assistant: every tool,"Tools: logs, digest, certificates, request tracing","1. Find, read, search and digest logs
+OK: jwt_decode",PASS,2.6
+TC-285,AI assistant: every tool,"Tools: logs, digest, certificates, request tracing","1. Find, read, search and digest logs
 2. Check certificates
 3. Follow one request over two services","OK: find_logs
 OK: tail_log with a filter
@@ -1863,11 +1940,11 @@ OK: search_logs
 OK: log_digest counts levels and finds the top error
 OK: cert_check: one certificate is due
 OK: trace_id: one timeline over two services
-OK: session_logs lists and reads DVSynq's own logs",PASS,4.2
-TC-281,AI assistant: every tool,Tools: Kubernetes health and pod logs,1. Ask for a health check and the logs of a crashed pod,"OK: k8s_health finds the failing pod
+OK: session_logs lists and reads DVSynq's own logs",PASS,4.0
+TC-286,AI assistant: every tool,Tools: Kubernetes health and pod logs,1. Ask for a health check and the logs of a crashed pod,"OK: k8s_health finds the failing pod
 OK: the kubectl command was shown on a card first
-OK: k8s_logs --previous shows the cause",PASS,4.0
-TC-282,AI assistant: every tool,"Tools: network checks, tunnels, Tunnel Doctor and fix","1. Check and scan ports
+OK: k8s_logs --previous shows the cause",PASS,3.9
+TC-287,AI assistant: every tool,"Tools: network checks, tunnels, Tunnel Doctor and fix","1. Check and scan ports
 2. Create, stop and break a tunnel
 3. Diagnose
 4. Apply the fix
@@ -1880,8 +1957,8 @@ OK: list_tunnels
 OK: tunnel_control stop
 OK: diagnose_tunnel: the port is in use
 OK: apply_tunnel_fix: another port, traffic works again
-OK: tunnel_control delete",PASS,4.3
-TC-283,AI assistant: every tool,Tools: files on the server (SFTP) and copies both ways,"1. List, read, write, copy folders both ways, rename, change rights, delete","OK: sftp_list, after approval
+OK: tunnel_control delete",PASS,4.1
+TC-288,AI assistant: every tool,Tools: files on the server (SFTP) and copies both ways,"1. List, read, write, copy folders both ways, rename, change rights, delete","OK: sftp_list, after approval
 OK: sftp_read
 OK: sftp_write keeps a backup of the old file
 OK: transfer_files uploads a folder
@@ -1892,13 +1969,13 @@ OK: sftp_manage mkdir
 OK: sftp_manage rename
 OK: sftp_manage chmod
 OK: sftp_manage delete and rmdir, on red cards",PASS,5.3
-TC-284,AI assistant: every tool,Tools: files on this PC,"1. Find, inspect, read and write local files","OK: known_folders
+TC-289,AI assistant: every tool,Tools: files on this PC,"1. Find, inspect, read and write local files","OK: known_folders
 OK: find_files
 OK: inspect_path
 OK: read_local_file with a filter
 OK: write_local_file does not overwrite by itself
-OK: … and keeps a copy when it may",PASS,1.4
-TC-285,AI assistant: every tool,"Tools: attachments, pictures, screen","1. Attach files
+OK: … and keeps a copy when it may",PASS,1.6
+TC-290,AI assistant: every tool,"Tools: attachments, pictures, screen","1. Attach files
 2. Read, digest, view, upload and save them
 3. Take the screen","OK: list_attachments
 OK: read_attachment
@@ -1906,8 +1983,8 @@ OK: attachment_digest
 OK: view_image gives the picture to the model
 OK: upload_attachment
 OK: save_attachment
-OK: screen_capture, after approval",PASS,3.7
-TC-286,AI assistant: every tool,"Tools: snippets, macros, scripts, layouts, settings, programs","1. Save and run snippets, macros, scripts and layouts
+OK: screen_capture, after approval",PASS,3.6
+TC-291,AI assistant: every tool,"Tools: snippets, macros, scripts, layouts, settings, programs","1. Save and run snippets, macros, scripts and layouts
 2. Change a setting
 3. Try to change the AI's own permissions","OK: snippets save and list
 OK: snippets run with a value
@@ -1920,8 +1997,8 @@ OK: layouts load asks before it opens the tabs
 OK: settings change
 OK: settings: the AI cannot change its own permissions
 OK: settings read, no key
-OK: launch_external, after approval",PASS,6.1
-TC-287,AI assistant: every tool,"Tools: knowledge base, documents, history","1. Save and find a fix
+OK: launch_external, after approval",PASS,6.4
+TC-292,AI assistant: every tool,"Tools: knowledge base, documents, history","1. Save and find a fix
 2. Create a MOP, a cheat sheet and a report
 3. Search the history","OK: kb_save
 OK: kb_search finds the saved fix
@@ -1930,35 +2007,35 @@ OK: create_mop writes the files and files it in Memory
 OK: create_cheatsheet
 OK: html_report; text cannot become code
 OK: command_history searches the saved history
-OK: commands_run lists this chat's commands for a MOP",PASS,0.9
-TC-288,AI assistant: every tool,"Tools: read a web page, web search","1. Read a web page
+OK: commands_run lists this chat's commands for a MOP",PASS,1.0
+TC-293,AI assistant: every tool,"Tools: read a web page, web search","1. Read a web page
 2. Search the web","OK: fetch_url reads a page as text
 OK: web_search reads the result list (recorded page; the search site is not reachable here)",PASS,0.3
-TC-289,AI assistant: every tool,Check: no tool was left out,"1. Read all tools from the running app
+TC-294,AI assistant: every tool,Check: no tool was left out,"1. Read all tools from the running app
 2. Compare them with the tools used above",OK: all 76 tools of the running app were used with success,PASS,0.0
-TC-290,AI assistant: every tool,"Agent drives the UI: find in all tabs, dock panel, reset layout","1. Ask for a search in all tabs, a docked panel and a layout reset","OK: search_tabs + text_transform tools answer from real tab data
+TC-295,AI assistant: every tool,"Agent drives the UI: find in all tabs, dock panel, reset layout","1. Ask for a search in all tabs, a docked panel and a layout reset","OK: search_tabs + text_transform tools answer from real tab data
 OK: agent opened Find-all results for the user
 OK: agent docked Search results on the right
 OK: agent reset the window layout",PASS,3.6
-TC-291,AI assistant: every tool,"AI helper: Tunnel doctor chip (real sshd probe, port conflict)","1. Click the Tunnel doctor button
+TC-296,AI assistant: every tool,"AI helper: Tunnel doctor chip (real sshd probe, port conflict)","1. Click the Tunnel doctor button
 2. Approve the server check","OK: the server checks are shown on a card with their tab before they run
 OK: Tunnel doctor chip: run finished
 OK: agent listed tunnels and ran the Tunnel Doctor on the failing ones
 OK: root cause AllowTcpForwarding found on the hardened sshd (real probe)
 OK: port conflict found for the clashing tunnel
-OK: tool chain list_tunnels -> diagnose_tunnel",PASS,2.9
-TC-292,AI assistant: every tool,AI helper: apply the Tunnel Doctor fix after approval,"1. Ask for the fix
+OK: tool chain list_tunnels -> diagnose_tunnel",PASS,3.0
+TC-297,AI assistant: every tool,AI helper: apply the Tunnel Doctor fix after approval,"1. Ask for the fix
 2. Approve it","OK: fix needs approval and shows what it changes
 OK: run finished
 OK: tunnel moved to a free port and running
 OK: real traffic through the fixed tunnel (sshd banner)",PASS,7.4
-TC-293,AI assistant: every tool,AI helper: create a tunnel from a sentence,"1. Ask for a tunnel in one sentence
+TC-298,AI assistant: every tool,AI helper: create a tunnel from a sentence,"1. Ask for a tunnel in one sentence
 2. Approve","OK: creating a tunnel asks first (ask mode)
 OK: run finished
 OK: agent created + started the tunnel
 OK: real sshd banner through the AI-made tunnel
 OK: Tunnels panel shows it running",PASS,1.5
-TC-294,AI providers,"Provider matrix: 16 providers, Test connection + auth headers","1. Choose each of the 16 providers
+TC-299,AI providers,"Provider matrix: 16 providers, Test connection + auth headers","1. Choose each of the 16 providers
 2. Press Test connection
 3. Check address and sign-in header","OK: openrouter: Test connection OK, correct protocol + auth header
 OK: openai: Test connection OK, correct protocol + auth header
@@ -1977,14 +2054,14 @@ OK: lmstudio: Test connection OK, correct protocol + auth header
 OK: anthropic: Test connection OK, correct protocol + auth header
 OK: custom: Test connection OK, correct protocol + auth header
 OK: all 16 providers listed in Settings",PASS,0.9
-TC-295,AI providers,Settings: AI providers + OpenRouter sign-in,"1. Open Settings > AI agent
+TC-300,AI providers,Settings: AI providers + OpenRouter sign-in,"1. Open Settings > AI agent
 2. Choose providers
 3. Start the OpenRouter sign-in","OK: 16 AI providers listed
 OK: Sign in with OpenRouter button present",PASS,0.4
-TC-296,AI providers,AI settings: provider list and browser sign-in,"1. Look at the provider list
+TC-301,AI providers,AI settings: provider list and browser sign-in,"1. Look at the provider list
 2. Start and cancel a browser sign-in","OK: provider list has 16 providers
 OK: OpenRouter offers browser sign-in",PASS,1.1
-TC-297,AI providers,"Custom AI APIs and locally running AI (find, test, use)","1. Find a local AI server
+TC-302,AI providers,"Custom AI APIs and locally running AI (find, test, use)","1. Find a local AI server
 2. Add a custom API
 3. Test it
 4. Use it in the chat","OK: Find local AI: GPT4All on port 4891 found with its models
@@ -2001,7 +2078,7 @@ OK: Save and use: gateway selected; both custom APIs listed with the built-in pr
 OK: key kept in the vault, not in settings.json
 OK: run finished
 OK: Brain answered through the gateway",PASS,5.1
-TC-298,AI providers,Custom AI API with company browser sign-in (SSO),"1. Add an API with company sign-in
+TC-303,AI providers,Custom AI API with company browser sign-in (SSO),"1. Add an API with company sign-in
 2. Sign in in the browser
 3. Ask a question","OK: Credentials: browser sign-in shows the SSO fields and hides the API key
 OK: Sign in: browser round trip with PKCE on the registered redirect port
@@ -2009,8 +2086,8 @@ OK: dialog shows the signed-in user
 OK: Company AI selected; key box explains browser sign-in
 OK: run finished
 OK: Brain answered with the signed-in token as Bearer
-OK: tokens kept out of the settings file",PASS,4.0
-TC-299,AI providers,"AI settings: own API, model list, clear key","1. Add an API
+OK: tokens kept out of the settings file",PASS,4.2
+TC-304,AI providers,"AI settings: own API, model list, clear key","1. Add an API
 2. Browse its models
 3. Save
 4. Delete it
@@ -2022,34 +2099,34 @@ OK: Delete removes it
 OK: a key is saved
 OK: Clear key removes the saved key
 OK: Browse models lists the server's models
-OK: the search box and Enter take the model",PASS,1.4
-TC-300,Command line,CLI: dvsynq sessions / version / help,"1. Run dvsynq sessions, dvsynq version and dvsynq help","OK: dvsynq sessions lists all three PROD sessions by folder
+OK: the search box and Enter take the model",PASS,1.6
+TC-305,Command line,CLI: dvsynq sessions / version / help,"1. Run dvsynq sessions, dvsynq version and dvsynq help","OK: dvsynq sessions lists all three PROD sessions by folder
 OK: --json is machine-readable
-OK: dvsynq version -> DVSynq AI 1.1.42
+OK: dvsynq version -> DVSynq AI 1.1.43
 OK: help lists connect, sessions, kube, monitor, sftp, ai, ask",PASS,0.3
-TC-301,Command line,CLI: dvsynq connect LONDON-style -> tab opens in the running window,1. Run dvsynq connect while the window is open,"OK: dvsynq connect hands the session to the running window
+TC-306,Command line,CLI: dvsynq connect LONDON-style -> tab opens in the running window,1. Run dvsynq connect while the window is open,"OK: dvsynq connect hands the session to the running window
 OK: a new OSLO tab opened in the window
 OK: unknown session -> clear error, exit 2",PASS,1.9
-TC-302,Command line,CLI: dvsynq monitor (DVSynq Pulse in the console),1. Run dvsynq monitor,"OK: Pulse table for both hosts
-OK: memory % / disk % columns match the host (~10.7% / 30%)",PASS,0.6
-TC-303,Command line,CLI: dvsynq sftp / scp put + get (SHA-256) and SCP fallback,"1. Run dvsynq sftp and dvsynq scp with put and get
+TC-307,Command line,CLI: dvsynq monitor (DVSynq Pulse in the console),1. Run dvsynq monitor,"OK: Pulse table for both hosts
+OK: memory % / disk % columns match the host (~10.9% / 31%)",PASS,0.7
+TC-308,Command line,CLI: dvsynq sftp / scp put + get (SHA-256) and SCP fallback,"1. Run dvsynq sftp and dvsynq scp with put and get
 2. Compare checksums","OK: sftp: put is byte-identical
 OK: sftp: get is byte-identical (via sftp)
 OK: scp: put is byte-identical
 OK: scp: get is byte-identical (via scp)
-OK: no-SFTP host: dvsynq sftp falls back to SCP and lists files",PASS,2.3
-TC-304,Command line,CLI: dvsynq kube (health sweep + previous logs) - kubectl stand-in,1. Run dvsynq kube,"OK: health sweep in the console: crashy found, exit 1 (problem)
-OK: previous logs show the root cause",PASS,0.9
-TC-305,Command line,"CLI: dvsynq ask / ai (DVSynq Brain in the console, tools on the real host)",1. Run dvsynq ask and dvsynq ai,"OK: Noninteractive --yes cannot authorize a terminal command
+OK: no-SFTP host: dvsynq sftp falls back to SCP and lists files",PASS,2.4
+TC-309,Command line,CLI: dvsynq kube (health sweep + previous logs) - kubectl stand-in,1. Run dvsynq kube,"OK: health sweep in the console: crashy found, exit 1 (problem)
+OK: previous logs show the root cause",PASS,1.0
+TC-310,Command line,"CLI: dvsynq ask / ai (DVSynq Brain in the console, tools on the real host)",1. Run dvsynq ask and dvsynq ai,"OK: Noninteractive --yes cannot authorize a terminal command
 OK: the tool step is shown in the console
 OK: Certificate command requires interactive approval
 OK: model received real tool output from the host
-OK: dvsynq ai: interactive chat answers and exits cleanly",PASS,1.3
-TC-306,Command line,CLI: dvsynq history + dvsynq config,1. Run dvsynq history and dvsynq config,"OK: CLI runs are in the shared history (dvsynq.db)
+OK: dvsynq ai: interactive chat answers and exits cleanly",PASS,1.4
+TC-311,Command line,CLI: dvsynq history + dvsynq config,1. Run dvsynq history and dvsynq config,"OK: CLI runs are in the shared history (dvsynq.db)
 OK: history search finds the Kube panel's kubectl commands
 OK: dvsynq config --path -> dvsynq.yaml
 OK: dvsynq config shows the YAML without secrets",PASS,0.3
-TC-307,Command line,CLI: every other option of every command,"1. Run each command with each of its other options
+TC-312,Command line,CLI: every other option of every command,"1. Run each command with each of its other options
 2. Attach a file to a question
 3. Stop dvsynq monitor --watch with Ctrl+C
 4. Export and import with right, wrong and no passphrase","OK: ask --attach sends the file
@@ -2074,4 +2151,4 @@ OK: config --export --passphrase
 OK: config --import with a wrong passphrase is explained
 OK: config --import --skip-secrets
 OK: config --import --replace does not double the sessions
-OK: login --status without a sign-in is explained",PASS,23.5
+OK: login --status without a sign-in is explained",PASS,23.8

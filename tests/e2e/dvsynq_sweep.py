@@ -859,9 +859,9 @@ async def run(out: Path):
             await pg.click("#sftp-list tr[data-n='notes.txt'] td.n")
             await pg.focus("#xf-remote"); (LOC / "dl").mkdir(exist_ok=True)
             await W.js(f"renderLocal({json.dumps(str(LOC / 'dl'))})"); await pg.wait_for_timeout(500)
-            await pg.click("#sftp-list tr[data-n='notes.txt'] td.n"); await pg.keyboard.press("F5"); await pg.wait_for_timeout(1500)
-            S(r, "F5 in the Remote pane downloads the selection", (LOC / "dl" / "notes.txt").read_text() == "CHANGED locally\n")
-        await W.step("DVSynq Transfer: multi-select, Upload ->, overwrite confirm, F5", x_multi)
+            await pg.click("#sftp-list tr[data-n='notes.txt'] td.n"); await pg.keyboard.press("Control+c"); await pg.focus("#xf-local"); await pg.keyboard.press("Control+v"); await pg.wait_for_timeout(1500)
+            S(r, "Ctrl+C in the Remote pane and Ctrl+V in the Local pane download the selection", (LOC / "dl" / "notes.txt").read_text() == "CHANGED locally\n")
+        await W.step("DVSynq Transfer: multi-select, Upload ->, overwrite confirm, Ctrl+C and Ctrl+V", x_multi)
 
         async def x_nav(r):
             await W.js(f"renderLocal({json.dumps(str(LOC))})"); await pg.wait_for_timeout(400)

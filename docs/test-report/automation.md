@@ -2,9 +2,9 @@
 
 [Test report](README.md) · 8 test cases
 
-## TC-149 DVSynq Flow: snippets, macros, MultiExec and scripts in one panel
+## TC-154 DVSynq Flow: snippets, macros, MultiExec and scripts in one panel
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.3 s
 
 **Steps**
 
@@ -20,11 +20,11 @@
 - ✅ MultiExec toggled from Flow
 - ✅ Python scripts opened from Flow
 
-![TC-149: DVSynq Flow: snippets, macros, MultiExec and scripts in one panel](images/tc-149.webp)
+![TC-154: DVSynq Flow: snippets, macros, MultiExec and scripts in one panel](images/tc-154.webp)
 
-## TC-150 Button bar snippet
+## TC-155 Button bar snippet
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 
@@ -35,11 +35,11 @@
 
 - ✅ button-bar snippet ran df -h
 
-![TC-150: Button bar snippet](images/tc-150.webp)
+![TC-155: Button bar snippet](images/tc-155.webp)
 
-## TC-151 Command builder snippet with {{placeholder}} choices
+## TC-156 Command builder snippet with {{placeholder}} choices
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -50,9 +50,9 @@
 
 - ✅ builder filled placeholder and ran it (real svc-b.log)
 
-![TC-151: Command builder snippet with {{placeholder}} choices](images/tc-151.webp)
+![TC-156: Command builder snippet with {{placeholder}} choices](images/tc-156.webp)
 
-## TC-152 Snippet stops on focus change without retargeting
+## TC-157 Snippet stops on focus change without retargeting
 
 **✅ Passed** · 0.7 s
 
@@ -67,11 +67,11 @@
 - ✅ focus change cancelled remaining lines
 - ✅ new focus received no lines
 
-![TC-152: Snippet stops on focus change without retargeting](images/tc-152.webp)
+![TC-157: Snippet stops on focus change without retargeting](images/tc-157.webp)
 
-## TC-153 Snippet menu: every entry; delete a macro
+## TC-158 Snippet menu: every entry; delete a macro
 
-**✅ Passed** · 4.0 s
+**✅ Passed** · 4.1 s
 
 **Steps**
 
@@ -92,9 +92,9 @@
 - ✅ Snippet menu > Delete
 - ✅ a macro can be deleted
 
-![TC-153: Snippet menu: every entry; delete a macro](images/tc-153.webp)
+![TC-158: Snippet menu: every entry; delete a macro](images/tc-158.webp)
 
-## TC-154 Macro record + replay
+## TC-159 Macro record + replay
 
 **✅ Passed** · 4.0 s
 
@@ -108,9 +108,9 @@
 - ✅ macro recorded
 - ✅ macro replayed
 
-![TC-154: Macro record + replay](images/tc-154.webp)
+![TC-159: Macro record + replay](images/tc-159.webp)
 
-## TC-155 SecureCRT-style Python script (dt API)
+## TC-160 SecureCRT-style Python script (dt API)
 
 **✅ Passed** · 0.4 s
 
@@ -123,11 +123,11 @@
 
 - ✅ Python script opened a session and ran a real command
 
-![TC-155: SecureCRT-style Python script (dt API)](images/tc-155.webp)
+![TC-160: SecureCRT-style Python script (dt API)](images/tc-160.webp)
 
-## TC-156 Scripts window: new, save, run, open, delete, write with AI
+## TC-161 Scripts window: new, save, run, open, delete, write with AI
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -144,4 +144,4 @@
 - ✅ Delete removes it
 - ✅ AI: write script asks Brain, and says not to run it
 
-![TC-156: Scripts window: new, save, run, open, delete, write with AI](images/tc-156.webp)
+![TC-161: Scripts window: new, save, run, open, delete, write with AI](images/tc-161.webp)

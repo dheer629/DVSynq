@@ -1,21 +1,21 @@
 /* Keys for everything, the way Windows and Office do it:
    1. menus: every entry has an underlined letter   2. hovering: name, what it does, and its keys   3. Alt: a key on every visible button and field.
-   Loaded last. menu() in app.js uses directKey() and underlineKeys(). */
+   menu() in app.js uses directKey() and underlineKeys(). */
 "use strict";
 
 // Direct shortcuts by command name. Menus, tooltips and the command palette all read them here.
 const DIRECT_KEYS = {
   "Change Settings": "Ctrl+Shift+O", "Check tunnels": "Ctrl+Shift+U", "Duplicate": "Ctrl+Shift+D", "Duplicate session": "Ctrl+Shift+D", "Reconnect": "Ctrl+Shift+R",
   "Close": "Ctrl+W", "Screenshot": "Ctrl+Shift+J", "Copy": "Ctrl+Shift+C", "Paste": "Ctrl+Shift+V", "Select all": "Ctrl+A", "Find": "Ctrl+F", "Replace in copy": "Ctrl+H",
-  "Explain selection with AI": "Ctrl+Shift+E", "Open SFTP": "Ctrl+Shift+S", "Record macro": "Ctrl+F9", "Stop macro recording": "Ctrl+F9",
-  "Sessions": "Ctrl+Shift+1", "Connect": "Ctrl+Shift+1", "Flow": "Ctrl+Shift+3", "Transfer": "Ctrl+Shift+S", "Pulse": "Ctrl+Shift+5", "Memory": "Ctrl+Shift+6", "Brain": "Ctrl+Shift+A", "Tunnels": "Ctrl+Shift+2", "Snippets / Flow": "Ctrl+Shift+3", "Kube": "Ctrl+Shift+4", "Pulse (monitoring)": "Ctrl+Shift+5",
-  "Memory (knowledge base, history)": "Ctrl+Shift+6", "Documents / MOPs": "Ctrl+Shift+7", "Knowledge base": "Ctrl+Shift+6", "Documents": "Ctrl+Shift+7", "SFTP": "Ctrl+Shift+S", "AI agent": "Ctrl+Shift+A",
-  "Screenshots of all tabs": "Ctrl+F10", "All tabs": "Ctrl+F10", "Screenshot of the DVSynq window": "Ctrl+F11", "The whole DVSynq window": "Ctrl+F11",
-  "Export output of terminals": "Ctrl+F12", "Export output": "Ctrl+F12", "Export terminal output": "Ctrl+F12",
-  "New session": "Ctrl+N", "Settings": "Ctrl+,", "Import sessions / restore configuration": "Ctrl+Shift+I", "User guide": "F1", "Toggle MultiExec": "Ctrl+Shift+M", "Save tab output to file": "Ctrl+S",
+  "Explain selection with AI": "Ctrl+Shift+E", "Open SFTP": "Ctrl+Shift+8", "Record macro": "Ctrl+Shift+F9", "Stop macro recording": "Ctrl+Shift+F9",
+  "Sessions": "Ctrl+Shift+1", "Connect": "Ctrl+Shift+1", "Flow": "Ctrl+Shift+3", "Transfer": "Ctrl+Shift+8", "Pulse": "Ctrl+Shift+5", "Memory": "Ctrl+Shift+6", "Brain": "Ctrl+Shift+A", "Tunnels": "Ctrl+Shift+2", "Snippets / Flow": "Ctrl+Shift+3", "Kube": "Ctrl+Shift+4", "Pulse (monitoring)": "Ctrl+Shift+5",
+  "Memory (knowledge base, history)": "Ctrl+Shift+6", "Documents / MOPs": "Ctrl+Shift+7", "Knowledge base": "Ctrl+Shift+6", "Documents": "Ctrl+Shift+7", "SFTP": "Ctrl+Shift+8", "AI agent": "Ctrl+Shift+A",
+  "Screenshots of all tabs": "Ctrl+Shift+F10", "All tabs": "Ctrl+Shift+F10", "Screenshot of the DVSynq window": "Ctrl+Shift+F11", "The whole DVSynq window": "Ctrl+Shift+F11",
+  "Export output of terminals": "Ctrl+Shift+S", "Export output": "Ctrl+Shift+S", "Export terminal output": "Ctrl+Shift+S",
+  "New session": "Ctrl+N", "Print": "Ctrl+P", "Full screen": "F11", "Reopen closed tab": "Ctrl+Shift+T", "Settings": "Ctrl+,", "Import sessions / restore configuration": "Ctrl+Shift+I", "User guide": "F1", "Toggle MultiExec": "Ctrl+Shift+M", "Save tab output to file": "Ctrl+S",
   "View: grid": "Ctrl+Shift+G", "Minimal look (SuperPuTTY style)": "Ctrl+F1", "Full toolbar (all buttons)": "Ctrl+F1",
 };
-const PANEL_KEYS = ["sessions", "tunnels", "snippets", "kube", "pulse", "kb", "docs"];           // Ctrl+Shift+1 … 7
+const PANEL_KEYS = ["sessions", "tunnels", "snippets", "kube", "pulse", "kb", "docs", "sftp"];   // Ctrl+Shift+1 … 8
 const plainLabel = s => s.replace(/^[^\p{L}\p{N}]+/u, "").replace(/\s*\(\d+\)$/, "").replace(/…$/, "").trim();
 const directKey = label => DIRECT_KEYS[plainLabel(label)] || "";
 
@@ -132,6 +132,7 @@ const KeyTips = (() => {
     armed = false;
     if (!active() || ["Shift", "Control", "Meta", "AltGraph", "CapsLock"].includes(e.key)) return;
     const take = () => { e.preventDefault(); e.stopImmediatePropagation(); };
+    if (e.key === "F10") { take(); return hide(); }
     if (e.key === "Escape" || e.key === "Backspace") { take(); if (typed) { typed = typed.slice(0, -1); draw(); } else hide(); return; }
     if (e.key.length !== 1 || e.ctrlKey || e.altKey || e.metaKey) return hide();                  // another shortcut: let it work
     const next = typed + e.key.toLowerCase(), left = tips.filter(t => t.code.startsWith(next));
@@ -153,7 +154,7 @@ const KeyTips = (() => {
 const Tip = (() => {
   let el = null, timer = 0, last = 0;
   const box = document.createElement("div"); box.id = "tip"; box.setAttribute("role", "tooltip"); box.hidden = true; document.body.append(box);
-  const KEYS_RX = /\s*\((?=[^)]*(?:Ctrl|Alt|Shift|Enter|Esc|\bF\d))([^)]*)\)\s*$/;
+  const KEYS_RX = /\s*\((?=[^)]*(?:Ctrl|Alt|Shift|Enter|Esc|Backspace|\bDel\b|\bF\d))([^)]*)\)\s*$/;
   function hide() {
     clearTimeout(timer);
     if (!box.hidden) last = Date.now();
@@ -202,12 +203,11 @@ window.addEventListener("keydown", e => {
   if (!e.ctrlKey || e.altKey || e.metaKey || e.isComposing || $("#modal-root .overlay")) return;
   const run = f => { e.preventDefault(); e.stopImmediatePropagation(); f(); }, t = S.tabs.get(S.active);
   if (e.shiftKey) {
-    const n = /^Digit[1-7]$/.test(e.code) ? +e.code.slice(5) : 0;
+    const n = /^Digit[1-8]$/.test(e.code) ? +e.code.slice(5) : 0;
     if (n) return run(() => togglePanel(PANEL_KEYS[n - 1]));
+    const f = { F9: () => t ? recordMacro(t) : toast("Open a session first", "warn"), F10: () => shoot("all"), F11: () => shoot("window") }[e.key];
+    if (f) return run(f);
     if (e.key.toLowerCase() === "r" && t) return run(() => { if (t.info.status !== "connected" || confirm(`Reconnect ${t.info.title}? The current connection ends.`)) tabAction(t.id, "reconnect"); });
     return;
   }
-  if (shellKeys() && e.target.closest?.(".xterm")) return;
-  const f = { F9: () => t ? recordMacro(t) : toast("Open a session first", "warn"), F10: () => shoot("all"), F11: () => shoot("window"), F12: () => exportTerminals() }[e.key];
-  if (f) run(f);
 }, true);

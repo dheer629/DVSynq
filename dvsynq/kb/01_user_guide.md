@@ -29,7 +29,7 @@ tunnel state. Warn at load 1.0/CPU, 85% memory or disk; critical at 2.0/CPU or 9
 
 ## DVSynq Transfer (SFTP and SCP) - WinSCP style
 Two panes: Local (this PC) and Remote (the tab's host). Drag files/folders between them (recursive), drop files from Explorer onto either
-pane, drag remote files out to Explorer. Ctrl/Shift multi-select, Upload -> / <- Download buttons, F5, double-click to open a folder or
+pane, drag remote files out to Explorer. Ctrl/Shift multi-select, Upload -> / <- Download buttons, Ctrl+C then Ctrl+V on the other side, F2 rename, Del delete, F5 refresh, double-click to open a folder or
 transfer a file. Wide view docks Transfer full-width. Existing files are never overwritten without asking.
 Protocol selector: Auto (SFTP; asks before it uses SCP when the server has no SFTP subsystem), SFTP, or SCP.
 CLI: `dvsynq sftp web-01 ls|get|put ...`, `dvsynq scp ...` forces SCP.
@@ -52,7 +52,7 @@ Secrets are never written there (they stay encrypted in secrets.json).
 - Left dock: Connect (session tree, folders), Tunnels, Flow (snippets, macros, scripts), Tools (Vault, Insight, network, JWT...).
 - Center: terminal tabs. View modes (toolbar): Tabs, Grid (all tabs tiled), Split vertical, Split horizontal.
 - Bottom: command bar (SecureCRT "chat window" / SuperPuTTY command bar) and button bar.
-- Right dock: Brain (AI, Ctrl+Shift+A), Transfer (SFTP/SCP, Ctrl+Shift+S), Kube, Pulse, Memory (knowledge base + command history), Documents.
+- Right dock: Brain (AI, Ctrl+Shift+A), Transfer (SFTP/SCP, Ctrl+Shift+8), Kube, Pulse, Memory (knowledge base + command history), Documents.
 - Footer status bar: connection status, latency (SSH keepalive RTT), bytes, log/recording indicators.
 
 ## Quick connect
@@ -112,7 +112,7 @@ Tools → Scripts. Python scripts with the `dt` object:
 Scripts are stored in `%APPDATA%\DVSynq\scripts`.
 
 ## SFTP browser
-Open it with Ctrl+Shift+S, or let it open with every SSH tab (Settings). Navigate, upload (button or drag files in), download, rename, delete, mkdir, chmod, open a file in the built-in editor (Ctrl+S saves back), "Tail in terminal", "Analyze with AI".
+Open it with Ctrl+Shift+8, or let it open with every SSH tab (Settings). Navigate, upload (button or drag files in), download, rename, delete, mkdir, chmod, open a file in the built-in editor (Ctrl+S saves back), "Tail in terminal", "Analyze with AI".
 
 ## Tunnels (MobaSSHTunnel)
 Sidebar → Tunnels. Types: Local (-L), Remote (-R), Dynamic SOCKS5 (-D). Start/stop, autostart at launch, Diagnose (Tunnel Doctor). Tunnels can also be attached to a session (start with the tab).
@@ -161,7 +161,11 @@ Use − and + to zoom all open and future tabs, including previous output. Ctrl+
 | Ctrl+/ | Search keyboard shortcuts |
 | Ctrl+Shift+M | MultiExec on/off |
 | Ctrl+Shift+A | AI agent panel |
-| Ctrl+Shift+S | SFTP panel |
+| Ctrl+Shift+8 | Transfer panel (SFTP, SCP) |
+| Ctrl+Shift+S | Save terminal output as |
+| Ctrl+Shift+T | Reopen the closed tab |
+| Ctrl+P | Print |
+| F6, F11 | Next part of the window, full screen |
 | Ctrl+Shift+G | Grid view |
 | Ctrl+Shift+E | Explain selection with AI |
 | Ctrl+= / Ctrl+- | Font size |

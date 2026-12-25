@@ -2,9 +2,9 @@
 
 [Test report](README.md) · 6 test cases
 
-## TC-058 Screenshots: 5 kinds x PNG, PDF, clipboard, chat
+## TC-063 Screenshots: 5 kinds x PNG, PDF, clipboard, chat
 
-**✅ Passed** · 119.8 s
+**✅ Passed** · 116.0 s
 
 **Steps**
 
@@ -35,11 +35,11 @@
 - ✅ window: the picture is really on the clipboard
 - ✅ window: attached to the chat, not sent
 
-![TC-058: gallery](images/tc-058-gallery.webp)
+![TC-063: gallery](images/tc-063-gallery.webp)
 
-## TC-059 Screenshot options: name, hidden addresses, light and dark
+## TC-064 Screenshot options: name, hidden addresses, light and dark
 
-**✅ Passed** · 28.0 s
+**✅ Passed** · 27.7 s
 
 **Steps**
 
@@ -55,11 +55,11 @@
 - ✅ theme windows-light: the picture has its colours and is readable
 - ✅ theme dvsynq: the picture has its colours and is readable
 
-![TC-059: Screenshot options: name, hidden addresses, light and dark](images/tc-059.webp)
+![TC-064: Screenshot options: name, hidden addresses, light and dark](images/tc-064.webp)
 
-## TC-060 Terminal output: 48 combinations and every place
+## TC-065 Terminal output: 48 combinations and every place
 
-**✅ Passed** · 10.5 s
+**✅ Passed** · 10.7 s
 
 **Steps**
 
@@ -79,11 +79,11 @@
 - ✅ a wrong place is explained: not written
 - ✅ a wrong place is explained: does not exist
 
-![TC-060: dialog](images/tc-060-dialog.webp)
+![TC-065: dialog](images/tc-065-dialog.webp)
 
-## TC-061 Chats: 4 choices x 5 types, 5 sections, ZIP, clipboard
+## TC-066 Chats: 4 choices x 5 types, 5 sections, ZIP, clipboard
 
-**✅ Passed** · 10.5 s
+**✅ Passed** · 11.1 s
 
 **Steps**
 
@@ -99,11 +99,11 @@
 - ✅ ZIP with one file per chat, 5 types
 - ✅ copied to the clipboard
 
-![TC-061: dialog](images/tc-061-dialog.webp)
+![TC-066: dialog](images/tc-066-dialog.webp)
 
-## TC-062 Configuration: all parts, each part, passphrase, JSON, OpenSSH
+## TC-067 Configuration: all parts, each part, passphrase, JSON, OpenSSH
 
-**✅ Passed** · 3.4 s
+**✅ Passed** · 3.5 s
 
 **Steps**
 
@@ -120,9 +120,9 @@
 - ✅ sessions only, JSON
 - ✅ OpenSSH config: ssh itself reads host, user, forward and proxy
 
-![TC-062: Configuration: all parts, each part, passphrase, JSON, OpenSSH](images/tc-062.webp)
+![TC-067: Configuration: all parts, each part, passphrase, JSON, OpenSSH](images/tc-067.webp)
 
-## TC-063 Documents and texts: MOP, cheat sheet, encodings
+## TC-068 Documents and texts: MOP, cheat sheet, encodings
 
 **✅ Passed** · 2.0 s
 
@@ -137,4 +137,4 @@
 - ✅ cheat sheet in 4 types, commands unchanged
 - ✅ text workbench: 4 encodings and line ends, byte for byte
 
-![TC-063: mop types](images/tc-063-mop-types.webp)
+![TC-068: mop types](images/tc-068-mop-types.webp)

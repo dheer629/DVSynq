@@ -2,7 +2,7 @@
 
 [Test report](README.md) · 10 test cases
 
-## TC-139 Command bar broadcast to selected tabs
+## TC-144 Command bar broadcast to selected tabs
 
 **✅ Passed** · 1.4 s
 
@@ -19,9 +19,9 @@
 - ✅ tab 2 received
 - ✅ tab 3 (not selected) untouched
 
-![TC-139: Command bar broadcast to selected tabs](images/tc-139.webp)
+![TC-144: Command bar broadcast to selected tabs](images/tc-144.webp)
 
-## TC-140 Command bar shows recipients and keeps the command when none is connected
+## TC-145 Command bar shows recipients and keeps the command when none is connected
 
 **✅ Passed** · 1.2 s
 
@@ -37,11 +37,11 @@
 - ✅ with no recipient the command stays in the bar
 - ✅ and nothing was sent to any terminal
 
-![TC-140: Command bar shows recipients and keeps the command when none is connected](images/tc-140.webp)
+![TC-145: Command bar shows recipients and keeps the command when none is connected](images/tc-145.webp)
 
-## TC-141 MultiExec (MobaXterm-style mirrored typing)
+## TC-146 MultiExec (MobaXterm-style mirrored typing)
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -57,9 +57,9 @@
 - ✅ unchecked terminal excluded
 - ✅ leaving confirmed group stops mirroring
 
-![TC-141: MultiExec (MobaXterm-style mirrored typing)](images/tc-141.webp)
+![TC-146: MultiExec (MobaXterm-style mirrored typing)](images/tc-146.webp)
 
-## TC-142 MultiExec needs a checked, confirmed group and stops when it changes
+## TC-147 MultiExec needs a checked, confirmed group and stops when it changes
 
 **✅ Passed** · 1.8 s
 
@@ -77,9 +77,9 @@
 - ✅ typing is mirrored to both real terminals
 - ✅ changing the group turns MultiExec off
 
-![TC-142: MultiExec needs a checked, confirmed group and stops when it changes](images/tc-142.webp)
+![TC-147: MultiExec needs a checked, confirmed group and stops when it changes](images/tc-147.webp)
 
-## TC-143 Multi-tab mode - Type: one command typed into 3 selected terminals (grid view, colour-framed)
+## TC-148 Multi-tab mode - Type: one command typed into 3 selected terminals (grid view, colour-framed)
 
 **✅ Passed** · 1.4 s
 
@@ -98,11 +98,11 @@
 - ✅ the alpha site tab ran it as its own user
 - ✅ recorded in the command history (source multitab)
 
-![TC-143: Multi-tab mode - Type: one command typed into 3 selected terminals (grid view, colour-framed)](images/tc-143.webp)
+![TC-148: Multi-tab mode - Type: one command typed into 3 selected terminals (grid view, colour-framed)](images/tc-148.webp)
 
-## TC-144 Multi-tab mode - Collect: one command on 3 site tabs, results side by side, differences highlighted
+## TC-149 Multi-tab mode - Collect: one command on 3 site tabs, results side by side, differences highlighted
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -119,11 +119,11 @@
 - ✅ the command is visible in each terminal, not hidden
 - ✅ 'differences only' hides identical lines
 
-![TC-144: Multi-tab mode - Collect: one command on 3 site tabs, results side by side, differences highlighted](images/tc-144.webp)
+![TC-149: Multi-tab mode - Collect: one command on 3 site tabs, results side by side, differences highlighted](images/tc-149.webp)
 
-## TC-145 Multi-tab mode: dangerous commands ask first; select by site folder, All, Invert
+## TC-150 Multi-tab mode: dangerous commands ask first; select by site folder, All, Invert
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -137,11 +137,11 @@
 - ✅ site folder 'SITES' selects every open tab of that folder
 - ✅ Invert selects the other connected tabs
 
-![TC-145: Multi-tab mode: dangerous commands ask first; select by site folder, All, Invert](images/tc-145.webp)
+![TC-150: Multi-tab mode: dangerous commands ask first; select by site folder, All, Invert](images/tc-150.webp)
 
-## TC-146 Multi-tab with DVSynq Brain: '#' on selected tabs, Brain selects tabs and runs side by side
+## TC-151 Multi-tab with DVSynq Brain: '#' on selected tabs, Brain selects tabs and runs side by side
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -155,11 +155,11 @@
 - ✅ Brain ticked the site tabs and switched the bar to Collect (select_tabs)
 - ✅ Brain's comparison shows both roles
 
-![TC-146: Multi-tab with DVSynq Brain: '#' on selected tabs, Brain selects tabs and runs side by side](images/tc-146.webp)
+![TC-151: Multi-tab with DVSynq Brain: '#' on selected tabs, Brain selects tabs and runs side by side](images/tc-151.webp)
 
-## TC-147 Multi-tab mode keyboard toggle (Ctrl+Shift+B)
+## TC-152 Multi-tab mode keyboard toggle (Ctrl+Shift+B)
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 
@@ -170,11 +170,11 @@
 - ✅ Ctrl+Shift+B toggles Multi-tab mode off
 - ✅ ... and on again
 
-![TC-147: Multi-tab mode keyboard toggle (Ctrl+Shift+B)](images/tc-147.webp)
+![TC-152: Multi-tab mode keyboard toggle (Ctrl+Shift+B)](images/tc-152.webp)
 
-## TC-148 Collect, Pulse and history: every button
+## TC-153 Collect, Pulse and history: every button
 
-**✅ Passed** · 3.4 s
+**✅ Passed** · 3.0 s
 
 **Steps**
 
@@ -194,4 +194,4 @@
 - ✅ the command is in the history
 - ✅ clear empties the history
 
-![TC-148: Collect, Pulse and history: every button](images/tc-148.webp)
+![TC-153: Collect, Pulse and history: every button](images/tc-153.webp)

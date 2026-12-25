@@ -99,9 +99,9 @@ async def run(out: Path):
             if kind == "tab":
                 await pg.keyboard.press("Control+Shift+J")
             elif kind == "all":
-                await pg.keyboard.press("Control+F10")
+                await pg.keyboard.press("Control+Shift+F10")
             elif kind == "window":
-                await pg.keyboard.press("Control+F11")
+                await pg.keyboard.press("Control+Shift+F11")
             else:
                 if kind == "checked":
                     await js(f"S.tabs.forEach((t, id) => {{ t.sel = id !== '{C.id}'; }}); renderTabbar()")

@@ -761,6 +761,21 @@ def build_app(core: App) -> web.Application:
             return J({"error": "Expected a diagnosis request."}, status=400)
         return J(await reviews.handle(core, data), headers={"Cache-Control": "no-store"})
 
+    async def tab_reopen(req):
+        """Ctrl+Shift+T: the tab that was closed last. A saved session opens with its settings of today."""
+        if not core.tabs.closed:
+            return J({"error": "No closed tab to reopen"})
+        old = core.tabs.closed.pop()
+        tab = await core.open_session(core.store.find_session(old["id"]) if old.get("id") and core.store.find_session(old["id"]) else old)
+        return J({"tab": getattr(tab, "id", None)})
+
+    async def window_fullscreen(req):
+        cb = getattr(core, "on_fullscreen", None)
+        if not cb:
+            return J({"ok": False})
+        await io(cb)
+        return J({"ok": True})
+
     async def tab_open(req):
         b = await body(req)
         sess = core.store.find_session(b["session_id"]) if b.get("session_id") else b.get("session")
@@ -1932,6 +1947,8 @@ def build_app(core: App) -> web.Application:
     r.add_post("/api/config/import", config_import)
     r.add_post("/api/insight/diagnosis", diagnosis)
     r.add_post("/api/tabs/open", tab_open)
+    r.add_post("/api/tabs/reopen", tab_reopen)
+    r.add_post("/api/window/fullscreen", window_fullscreen)
     r.add_post("/api/tabs/{tid}/action", tab_action)
     r.add_get("/api/tabs/{tid}/scrollback", tab_scrollback)
     r.add_get("/api/sftp/{tid}/list", sftp_list)

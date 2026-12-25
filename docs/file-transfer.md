@@ -1,17 +1,18 @@
 # File transfer
 
-Press **Ctrl+Shift+S** to open Transfer. Your PC is on the left and the host of the current tab on the right. **⇔** opens it across the full width.
+Press **Ctrl+Shift+8** to open Transfer. Your PC is on the left and the host of the current tab on the right. **⇔** opens it across the full width.
 
 ![Transfer with a file uploaded to the server](images/transfer.webp)
 
 | To | Do this |
 |---|---|
-| Upload | Drag files to the right side, or select them and choose **Upload** or **F5** |
-| Download | Drag files to the left side, or select them and choose **Download** or **F5** |
+| Upload | Drag files to the right side, or select them and choose **Upload**. Or press **Ctrl+C** here and **Ctrl+V** on the right |
+| Download | Drag files to the left side, or select them and choose **Download**. Or press **Ctrl+C** there and **Ctrl+V** on the left |
 | Use Windows Explorer | Drop files from Explorer on either side, or drag a remote file out |
 | Copy into a subfolder | Drop on the folder's row |
 | Select several | **Ctrl+click**, **Shift+click** or **Ctrl+A** |
-| Rename, delete, change permissions, follow a log | Use the buttons in the file's row |
+| Rename, delete, change permissions, follow a log | Use the buttons in the file's row. **F2** renames and **Del** deletes |
+| Refresh, go up, new folder | **F5**, **Backspace**, **Ctrl+Shift+N** |
 
 Folders are copied with their contents. DVSynq asks before it overwrites a file. The queue at the bottom shows progress, size and time.
 

@@ -2,9 +2,9 @@
 
 [Test report](README.md) · 23 test cases
 
-## TC-242 Type and send while an approval is waiting
+## TC-247 Type and send while an approval is waiting
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -21,9 +21,9 @@
 - ✅ both messages and the answer are in the chat
 - ✅ nothing covers the message box or its buttons
 
-![TC-242: Type and send while an approval is waiting](images/tc-242.webp)
+![TC-247: Type and send while an approval is waiting](images/tc-247.webp)
 
-## TC-243 Queue messages, edit and remove them
+## TC-248 Queue messages, edit and remove them
 
 **✅ Passed** · 1.4 s
 
@@ -42,11 +42,11 @@
 - ✅ they run one after another, in order
 - ✅ queue box disappears when empty
 
-![TC-243: Queue messages, edit and remove them](images/tc-243.webp)
+![TC-248: Queue messages, edit and remove them](images/tc-248.webp)
 
-## TC-244 Send now interrupts and redirects
+## TC-249 Send now interrupts and redirects
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -57,11 +57,11 @@
 - ✅ Ctrl+Enter: the model is interrupted and answers the new message (0.1s)
 - ✅ Send now on a queued message does the same
 
-![TC-244: Send now interrupts and redirects](images/tc-244.webp)
+![TC-249: Send now interrupts and redirects](images/tc-249.webp)
 
-## TC-245 Stop pauses the queue, Resume continues
+## TC-250 Stop pauses the queue, Resume continues
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -74,11 +74,11 @@
 - ✅ Esc stops the task; the queue pauses instead of firing
 - ✅ Resume sends it
 
-![TC-245: Stop pauses the queue, Resume continues](images/tc-245.webp)
+![TC-250: Stop pauses the queue, Resume continues](images/tc-250.webp)
 
-## TC-246 Edit any message, keep every version
+## TC-251 Edit any message, keep every version
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -93,11 +93,11 @@
 - ✅ › returns to the new one
 - ✅ ↑ in an empty box edits the last message, Esc cancels
 
-![TC-246: Edit any message, keep every version](images/tc-246.webp)
+![TC-251: Edit any message, keep every version](images/tc-251.webp)
 
-## TC-247 Reload the window in the middle of a task
+## TC-252 Reload the window in the middle of a task
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -108,9 +108,9 @@
 - ✅ after a reload: chat, waiting approval, queue and draft are all back
 - ✅ the restored card works, then the queue continues
 
-![TC-247: Reload the window in the middle of a task](images/tc-247.webp)
+![TC-252: Reload the window in the middle of a task](images/tc-252.webp)
 
-## TC-248 Two windows stay in step
+## TC-253 Two windows stay in step
 
 **✅ Passed** · 2.4 s
 
@@ -122,9 +122,9 @@
 
 - ✅ approved in one window: the card closes in the other
 
-![TC-248: Two windows stay in step](images/tc-248.webp)
+![TC-253: Two windows stay in step](images/tc-253.webp)
 
-## TC-249 Conversations: rename, star, search, open; model picker
+## TC-254 Conversations: rename, star, search, open; model picker
 
 **✅ Passed** · 2.0 s
 
@@ -140,9 +140,9 @@
 - ✅ open brings the conversation back
 - ✅ model picker changes the model
 
-![TC-249: Conversations: rename, star, search, open; model picker](images/tc-249.webp)
+![TC-254: Conversations: rename, star, search, open; model picker](images/tc-254.webp)
 
-## TC-250 Lost connection and small window
+## TC-255 Lost connection and small window
 
 **✅ Passed** · 2.2 s
 
@@ -156,11 +156,11 @@
 - ✅ engine not reachable: the text stays in the box
 - ✅ small window: Stop, Send now and Queue are all visible
 
-![TC-250: Lost connection and small window](images/tc-250.webp)
+![TC-255: Lost connection and small window](images/tc-255.webp)
 
-## TC-251 Two real SSH tabs (ALPHA / BRAVO) with pod output
+## TC-256 Two real SSH tabs (ALPHA / BRAVO) with pod output
 
-**✅ Passed** · 4.1 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -172,9 +172,9 @@
 - ✅ ALPHA-k8s1: real SSH tab connected with sample output
 - ✅ BRAVO-k8s1: real SSH tab connected with sample output
 
-![TC-251: Two real SSH tabs (ALPHA / BRAVO) with pod output](images/tc-251.webp)
+![TC-256: Two real SSH tabs (ALPHA / BRAVO) with pod output](images/tc-256.webp)
 
-## TC-252 Quick chips + new conversation
+## TC-257 Quick chips + new conversation
 
 **✅ Passed** · 1.1 s
 
@@ -188,11 +188,11 @@
 - ✅ K8s health chip runs a sweep and renders a table
 - ✅ New conversation clears the chat
 
-![TC-252: Quick chips + new conversation](images/tc-252.webp)
+![TC-257: Quick chips + new conversation](images/tc-257.webp)
 
-## TC-253 Conversation history, export, Stop
+## TC-258 Conversation history, export, Stop
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 3.6 s
 
 **Steps**
 
@@ -206,9 +206,9 @@
 - ✅ chat saved straight to the Downloads folder
 - ✅ Stop interrupts streaming
 
-![TC-253: Conversation history, export, Stop](images/tc-253.webp)
+![TC-258: Conversation history, export, Stop](images/tc-258.webp)
 
-## TC-254 AI helper ✦🩺 Diagnose tab (OpenRouter, streaming, ask mode)
+## TC-259 AI helper ✦🩺 Diagnose tab (OpenRouter, streaming, ask mode)
 
 **✅ Passed** · 1.1 s
 
@@ -225,9 +225,9 @@
 - ✅ search_tabs opened the Search results panel
 - ✅ answer rendered as table + code block with Run/Copy
 
-![TC-254: AI helper ✦🩺 Diagnose tab (OpenRouter, streaming, ask mode)](images/tc-254.webp)
+![TC-259: AI helper ✦🩺 Diagnose tab (OpenRouter, streaming, ask mode)](images/tc-259.webp)
 
-## TC-255 AI helper ✦? Explain selection (OpenAI, JSON mode)
+## TC-260 AI helper ✦? Explain selection (OpenAI, JSON mode)
 
 **✅ Passed** · 1.1 s
 
@@ -242,9 +242,9 @@
 - ✅ selection sent and explained
 - ✅ non-streaming JSON request (OpenAI)
 
-![TC-255: AI helper ✦? Explain selection (OpenAI, JSON mode)](images/tc-255.webp)
+![TC-260: AI helper ✦? Explain selection (OpenAI, JSON mode)](images/tc-260.webp)
 
-## TC-256 AI helper ✦🔎 Analyse search results (Anthropic)
+## TC-261 AI helper ✦🔎 Analyse search results (Anthropic)
 
 **✅ Passed** · 1.5 s
 
@@ -259,9 +259,9 @@
 - ✅ Anthropic Messages protocol used
 - ✅ search hits sent and analysed
 
-![TC-256: AI helper ✦🔎 Analyse search results (Anthropic)](images/tc-256.webp)
+![TC-261: AI helper ✦🔎 Analyse search results (Anthropic)](images/tc-261.webp)
 
-## TC-257 AI helpers in Filter lines + Compare tabs (Azure OpenAI)
+## TC-262 AI helpers in Filter lines + Compare tabs (Azure OpenAI)
 
 **✅ Passed** · 2.5 s
 
@@ -277,9 +277,9 @@
 - ✅ Compare -> Ask AI finished
 - ✅ diff explained
 
-![TC-257: AI helpers in Filter lines + Compare tabs (Azure OpenAI)](images/tc-257.webp)
+![TC-262: AI helpers in Filter lines + Compare tabs (Azure OpenAI)](images/tc-262.webp)
 
-## TC-258 AI helper # natural language -> command (Ollama, no key)
+## TC-263 AI helper # natural language -> command (Ollama, no key)
 
 **✅ Passed** · 1.5 s
 
@@ -293,11 +293,11 @@
 - ✅ command bar filled with the generated literal command (not executed)
 - ✅ local provider (Ollama) needs no API key
 
-![TC-258: AI helper # natural language -> command (Ollama, no key)](images/tc-258.webp)
+![TC-263: AI helper # natural language -> command (Ollama, no key)](images/tc-263.webp)
 
-## TC-259 Attachments (image + log) and text-only model fallback
+## TC-264 Attachments (image + log) and text-only model fallback
 
-**✅ Passed** · 4.2 s
+**✅ Passed** · 3.8 s
 
 **Steps**
 
@@ -310,11 +310,11 @@
 - ✅ request carried image_url part
 - ✅ text-only model: auto-retried without the image, still answered
 
-![TC-259: Attachments (image + log) and text-only model fallback](images/tc-259.webp)
+![TC-264: Attachments (image + log) and text-only model fallback](images/tc-264.webp)
 
-## TC-260 AI chat attachments: image, log, PDF, XLSX, ZIP, terminal capture
+## TC-265 AI chat attachments: image, log, PDF, XLSX, ZIP, terminal capture
 
-**✅ Passed** · 3.5 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -327,9 +327,9 @@
 - ✅ XLSX text extracted locally
 - ✅ PDF text extracted locally
 
-![TC-260: AI chat attachments: image, log, PDF, XLSX, ZIP, terminal capture](images/tc-260.webp)
+![TC-265: AI chat attachments: image, log, PDF, XLSX, ZIP, terminal capture](images/tc-265.webp)
 
-## TC-261 Brain spelling: offline suggestions, DevOps words ignored
+## TC-266 Brain spelling: offline suggestions, DevOps words ignored
 
 **✅ Passed** · 3.3 s
 
@@ -345,11 +345,11 @@
 - ✅ clicking a suggestion fixes that word only
 - ✅ dictionary catches words outside the common-typo list (deploymnet → deployment)
 
-![TC-261: Brain spelling: offline suggestions, DevOps words ignored](images/tc-261.webp)
+![TC-266: Brain spelling: offline suggestions, DevOps words ignored](images/tc-266.webp)
 
-## TC-262 Export all chats, chosen sections, ZIP
+## TC-267 Export all chats, chosen sections, ZIP
 
-**✅ Passed** · 3.0 s
+**✅ Passed** · 2.9 s
 
 **Steps**
 
@@ -364,9 +364,9 @@
 - ✅ the chosen sections are remembered
 - ✅ one file per chat in a ZIP
 
-![TC-262: Export all chats, chosen sections, ZIP](images/tc-262.webp)
+![TC-267: Export all chats, chosen sections, ZIP](images/tc-267.webp)
 
-## TC-263 Export chosen chats and a single question
+## TC-268 Export chosen chats and a single question
 
 **✅ Passed** · 0.5 s
 
@@ -380,11 +380,11 @@
 - ✅ from Conversations: only the chosen chat
 - ✅ ⇩ on a message offers only this question
 
-![TC-263: Export chosen chats and a single question](images/tc-263.webp)
+![TC-268: Export chosen chats and a single question](images/tc-268.webp)
 
-## TC-264 Chat: drop, paste and remove files, copy, regenerate, MOP, save
+## TC-269 Chat: drop, paste and remove files, copy, regenerate, MOP, save
 
-**✅ Passed** · 3.2 s
+**✅ Passed** · 3.3 s
 
 **Steps**
 
@@ -410,4 +410,4 @@
 - ✅ Save whole chat to Downloads (text)
 - ✅ Save whole chat to Downloads (JSON)
 
-![TC-264: Chat: drop, paste and remove files, copy, regenerate, MOP, save](images/tc-264.webp)
+![TC-269: Chat: drop, paste and remove files, copy, regenerate, MOP, save](images/tc-269.webp)

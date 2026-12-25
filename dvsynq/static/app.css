@@ -817,3 +817,8 @@ body .approval.risk-danger{background:color-mix(in srgb,var(--rk-danger) 16%,var
 .palette .pi.sel,.palette .pi:hover{color:var(--bg2)}
 .palette .pi.sel .k,.palette .pi:hover .k{color:inherit}
 .palette .pi.sel kbd,.palette .pi:hover kbd{background:var(--bg2);color:var(--fg)}
+#sess-tree{outline:none}
+#sess-tree .kcur{background:var(--bg3)}
+#sess-tree:focus-visible .kcur,#sess-tree:focus .kcur{outline:2px solid var(--acc);outline-offset:-2px;border-radius:4px}
+.xf-pane:focus{outline:none}.xf-pane:focus .xf-list{box-shadow:inset 0 0 0 2px var(--acc)}
+.modal :focus-visible{outline:2px solid var(--acc);outline-offset:1px}

@@ -564,9 +564,10 @@ $("#sess-tree").addEventListener("drop", guard(async e => {
 const findSession = id => S.state.sessions.sessions.find(s => s.id === id);
 function sessionMenu(e, s) {
   menu(e, [
-    ["▶ Connect", () => openSession(s.id)],
+    ["▶ Connect   Enter", () => openSession(s.id)],
     ["Connect ×N (multi)", () => { const n = +prompt("How many tabs?", "2"); for (let i = 0; i < n; i++) openSession(s.id); }],
-    ["Change Settings…", () => editSession(s)],
+    ["Change Settings…   Alt+Enter", () => editSession(s)],
+    ["Rename…   F2", () => Tree.rename($(`#sess-tree .item[data-sid="${s.id}"]`))],
     ["Tunnels…", () => editSession(s, { cat: "tunnels" })],
     ["Duplicate", guard(async () => { const c = { ...s, id: "", name: s.name + " (copy)" }; await post("/api/sessions", c); })],
     ["Move to folder…", guard(async () => { const f = prompt("Folder (a/b, empty = root)", s.folder); if (f !== null) await post("/api/folders", { action: "move", session: s.id, new_path: f }); })],
@@ -575,7 +576,7 @@ function sessionMenu(e, s) {
     ["Copy as ssh command", () => { clipWrite(`ssh ${s.port && s.port !== 22 ? "-p " + s.port + " " : ""}${s.username ? s.username + "@" : ""}${s.host}`); toast("Copied", "ok"); }],
     ["Ask AI about this host", () => askAgent(`Open session "${s.name}" and give me a quick health overview (uptime, disk, memory, failed services, and Kubernetes status if kubectl exists).`)],
     "-",
-    ["Delete", guard(async () => { if (confirm(`Delete session "${s.name}"?`)) await api(`/api/sessions/${s.id}`, { method: "DELETE" }); })],
+    ["Delete   Del", guard(async () => { if (confirm(`Delete session "${s.name}"?`)) await api(`/api/sessions/${s.id}`, { method: "DELETE" }); })],
   ], false);
 }
 function folderMenu(e, f) {
@@ -923,7 +924,8 @@ document.addEventListener("click", e => { if (!e.target.closest("#ctxmenu")) $("
 function modal(title, html, buttons = [], opt = {}) {
   const ov = document.createElement("div"); ov.className = "overlay";
   ov.innerHTML = `<div class="modal ${opt.wide ? "wide" : ""} ${opt.cls || ""}"><div class="mh">${title}<span class="grow"></span><button class="icon" data-close>✕</button></div><div class="mb">${html}</div>${buttons.length ? `<div class="mf"></div>` : ""}</div>`;
-  const close = () => { ov.remove(); opt.onclose && opt.onclose(); };
+  const before = document.activeElement;
+  const close = () => { ov.remove(); opt.onclose && opt.onclose(); if (before?.isConnected && before !== document.body && (!document.activeElement || document.activeElement === document.body)) before.focus({ preventScroll: true }); };      // the focus goes back to where it was
   ov.addEventListener("mousedown", e => { if (e.target === ov) close(); });
   $("[data-close]", ov).onclick = close;
   for (const [label, cls, fn] of buttons) {
@@ -1050,9 +1052,9 @@ const globalShortcutsExtra = {};   // filled by tools.js
 function globalShortcut(e) {
   const k = e.code === "Digit0" ? "0" : e.key.toLowerCase();
   const map = {
-    " ": findTerminal, p: palette, t: () => $("#qc-target").focus(), n: () => editSession({}), w: () => S.active && closeTab(S.active),
+    " ": findTerminal, p: palette, t: () => reopenTab(), n: () => editSession({}), w: () => S.active && closeTab(S.active),
     d: () => S.active && tabAction(S.active, "duplicate"), f: () => S.active && findBox(S.tabs.get(S.active)),
-    m: () => setMultiExec(!S.multiexec), a: () => togglePanel("agent"), s: () => togglePanel("sftp"), g: () => setView(S.view === "grid" ? "tabs" : "grid"),
+    m: () => setMultiExec(!S.multiexec), a: () => togglePanel("agent"), s: () => exportTerminals(), g: () => setView(S.view === "grid" ? "tabs" : "grid"),
     e: explainSelection, z: toggleFocus, ")": resetLayout, "0": resetLayout, b: () => setMultiTab(!S.multiTab),
   };
   const f = map[k] || globalShortcutsExtra[k];
@@ -1336,7 +1338,7 @@ async function renderSftp() {
     S.sftp.entries = d.entries; S.sftp.via = d.via || "";
     if (typeof xfRemoteRendered === "function") xfRemoteRendered(t, d);
     box.innerHTML = `<table class="ftable">${d.entries.map(f => `<tr data-n="${esc(f.name)}" data-d="${f.dir ? 1 : 0}" draggable="true" class="${S.xsel && S.xsel.remote.has(f.name) ? "sel" : ""}"><td class="n">${f.dir ? "📁" : f.link ? "🔗" : "📄"} ${esc(f.name)}</td><td>${f.dir ? "" : sz(f.size)}</td><td class="muted">${new Date(f.mtime * 1000).toLocaleString()}</td><td class="muted">${f.mode}</td>
-      <td class="acts">${f.dir ? "" : `<button data-fa="dl" title="Download">⬇</button><button data-fa="edit" title="Edit">✎</button><button data-fa="tail" title="Tail -f in terminal">⤓</button><button data-fa="ai" title="Analyze with AI">✦</button>`}<button data-fa="ren" title="Rename">✏</button><button data-fa="chmod" title="chmod">🔒</button><button data-fa="del" title="Delete">🗑</button></td></tr>`).join("")}</table>`;
+      <td class="acts">${f.dir ? "" : `<button data-fa="dl" title="Download">⬇</button><button data-fa="edit" title="Edit">✎</button><button data-fa="tail" title="Tail -f in terminal">⤓</button><button data-fa="ai" title="Analyze with AI">✦</button>`}<button data-fa="ren" title="Rename (F2)">✏</button><button data-fa="chmod" title="chmod">🔒</button><button data-fa="del" title="Delete (Del)">🗑</button></td></tr>`).join("")}</table>`;
   } catch (e) { box.innerHTML = `<p class="fail-t" style="padding:10px">${esc(e.message)}</p>`; }
 }
 const sjoin = n => (S.sftp.path === "/" ? "" : S.sftp.path) + "/" + n;
@@ -2508,6 +2510,7 @@ function palette() {
     { label: "Screenshots of all tabs", k: "screenshot", fn: () => shoot("all") },
     { label: "Screenshot of the DVSynq window", k: "screenshot", fn: () => shoot("window") },
     { label: "Export terminal output…", k: "export output log all tabs", fn: () => exportTerminals() },
+    { label: "Print…", k: "action", fn: () => printCurrent() }, { label: "Full screen", k: "view", fn: () => fullScreen() }, { label: "Reopen closed tab", k: "action", fn: () => reopenTab() },
     { label: "Export chats…", k: "export chats commands summaries", fn: () => exportChats() },
     { label: "Find in all tabs…", k: "search Ctrl+Shift+H", fn: () => globalShortcutsExtra.h() },
     { label: "Filter lines (grep output)…", k: "tool Ctrl+Shift+L", fn: () => filterDlg() },

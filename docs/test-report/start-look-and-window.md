@@ -20,7 +20,7 @@
 
 ## TC-002 Brand: home screen (logo, tagline, Import / Export / New session)
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -39,7 +39,7 @@
 
 ## TC-003 Brand: subtle toolbar + status bar (name and LinkedIn only in About)
 
-**✅ Passed** · 0.1 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 
@@ -48,7 +48,7 @@
 
 **Checked results**
 
-- ✅ status bar: just 'DVSynq AI v1.1.42' (opens About)
+- ✅ status bar: just 'DVSynq AI v1.1.43' (opens About)
 - ✅ toolbar: no name or LinkedIn; Import and Export visible with their words
 - ✅ toolbar module buttons: Brain, Transfer, Kube, Pulse, Memory
 - ✅ every toolbar control fits and nothing overlaps
@@ -59,7 +59,7 @@
 
 ## TC-004 Brand: About dialog - product ecosystem table + identity + LinkedIn
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -83,7 +83,7 @@
 
 ## TC-005 Brand: ecosystem rows open their module; module names on every panel
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -118,7 +118,7 @@
 
 ## TC-007 Migration: DheerTerm data -> DVSynq (sessions, settings, KB) on first start
 
-**✅ Passed** · 0.0 s
+**✅ Passed** · 0.1 s
 
 **Steps**
 
@@ -183,7 +183,7 @@
 
 ## TC-010 Theme menu: Windows light (white background, system colours)
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 
@@ -500,7 +500,7 @@
 
 ## TC-028 Workspace: split a dock into resizable panes
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 
@@ -535,7 +535,7 @@
 
 ## TC-030 Workspace: layout persists across restart + View menu
 
-**✅ Passed** · 3.6 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -554,7 +554,7 @@
 
 ## TC-031 Workspace: focus mode + Reset view (Ctrl+Shift+0)
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -589,7 +589,7 @@
 
 ## TC-033 Menu File: every entry
 
-**✅ Passed** · 5.0 s
+**✅ Passed** · 5.2 s
 
 **Steps**
 
@@ -615,7 +615,7 @@
 
 ## TC-034 Menu Edit: every entry
 
-**✅ Passed** · 6.4 s
+**✅ Passed** · 6.7 s
 
 **Steps**
 
@@ -642,7 +642,7 @@
 
 ## TC-035 Menu Session: every entry
 
-**✅ Passed** · 6.2 s
+**✅ Passed** · 6.4 s
 
 **Steps**
 
@@ -670,7 +670,7 @@
 
 ## TC-036 Menu View: every entry
 
-**✅ Passed** · 10.8 s
+**✅ Passed** · 11.1 s
 
 **Steps**
 
@@ -716,7 +716,7 @@
 
 ## TC-037 Menu Tools: every entry
 
-**✅ Passed** · 18.9 s
+**✅ Passed** · 19.1 s
 
 **Steps**
 
@@ -764,7 +764,7 @@
 
 ## TC-038 Menu AI: every entry
 
-**✅ Passed** · 2.9 s
+**✅ Passed** · 3.0 s
 
 **Steps**
 
@@ -784,12 +784,14 @@
 
 ## TC-039 Menu Window: every entry
 
-**✅ Passed** · 3.6 s
+**✅ Passed** · 5.8 s
 
 **Steps**
 
 1. Open two tabs
 2. Choose each entry of the Window menu
+3. Print
+4. Switch full screen on and off
 
 **Checked results**
 
@@ -801,13 +803,18 @@
 - ✅ Window > Tabs
 - ✅ Window > Find a tab
 - ✅ Window > a tab's name goes to it
+- ✅ Window > Next part of the window
+- ✅ Window > Reopen closed tab
+- ✅ View > Full screen
+- ✅ ... and back
+- ✅ File > Print… prints the terminal
 - ✅ Window > Close all tabs asks, then closes
 
 ![TC-039: Menu Window: every entry](images/tc-039.webp)
 
 ## TC-040 Menu Help: every entry
 
-**✅ Passed** · 3.5 s
+**✅ Passed** · 3.6 s
 
 **Steps**
 
@@ -831,7 +838,7 @@
 
 ## TC-041 Menus with the keyboard (Alt+letter, arrows, Enter, Escape)
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -866,7 +873,7 @@
 
 **Checked results**
 
-- ✅ all 102 menu entries of the running app were used
+- ✅ all 106 menu entries of the running app were used
 
 ## TC-043 Command palette (Ctrl+Shift+P)
 
@@ -887,7 +894,7 @@
 
 ## TC-044 Command palette: every entry runs
 
-**✅ Passed** · 13.7 s
+**✅ Passed** · 14.8 s
 
 **Steps**
 
@@ -899,7 +906,7 @@
 **Checked results**
 
 - ✅ the palette has an entry for sessions, tabs, snippets, layouts, themes, views and actions
-- ✅ 139 entries run without an error
+- ✅ 142 entries run without an error
 - ✅ typing 'theme nord' and Enter
 - ✅ typing 'theme dvsynq' and Enter
 - ✅ a session opens from the palette
@@ -924,7 +931,7 @@
 
 ## TC-046 Keyboard shortcuts: every one in the shortcut list
 
-**✅ Passed** · 30.5 s
+**✅ Passed** · 31.0 s
 
 **Steps**
 
@@ -963,7 +970,7 @@
 - ✅ Ctrl+Shift+Z: focus terminals on and off
 - ✅ Ctrl+Shift+B: multi-tab mode on and off
 - ✅ Control+Shift+A: shows or hides agent
-- ✅ Control+Shift+S: shows or hides sftp
+- ✅ Control+Shift+8: shows or hides sftp
 - ✅ Ctrl+F1: full or minimal look
 - ✅ Ctrl+F2: bookmark
 - ✅ Ctrl+S: save the output
@@ -1039,7 +1046,7 @@
 
 ## TC-049 The window loses its connection to DVSynq
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 

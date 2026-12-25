@@ -282,6 +282,7 @@ def main(argv=None) -> int:
                 except Exception:
                     pass
             core.on_focus = _focus
+            core.on_fullscreen = win.toggle_fullscreen
 
             def _pick(kind: str, name: str) -> str:
                 """Windows' own file dialog. Returns "" when the user cancels."""

@@ -42,7 +42,7 @@
   </div>
   <div class="tb-group right-toggles">
     <button class="btn toggle" data-panel="agent" title="DVSynq Brain — AI assistant: natural language to CLI; DVSynq Agents run approval-gated operations (Ctrl+Shift+A)">&#10022; Brain</button>
-    <button class="btn toggle" data-panel="sftp" title="DVSynq Transfer — SFTP and SCP (Ctrl+Shift+S)">Transfer</button>
+    <button class="btn toggle" data-panel="sftp" title="DVSynq Transfer — SFTP and SCP (Ctrl+Shift+8)">Transfer</button>
     <button class="btn toggle" data-panel="kube" title="DVSynq Kube — Kubernetes cluster management (Ctrl+Shift+4)">&#9784; Kube</button>
     <button class="btn toggle" data-panel="pulse" title="DVSynq Pulse — infrastructure monitoring (Ctrl+Shift+5)">Pulse</button>
     <button class="btn toggle" data-panel="kb" title="DVSynq Memory — local RAG knowledge base and command history (Ctrl+Shift+6)">Memory</button>
@@ -211,9 +211,9 @@
         <div class="xf-pane" id="xf-local" data-side="local" tabindex="0">
           <div class="xf-bar"><b>&#128187; Local</b>
             <select id="lc-places" title="Places and drives"></select><span class="grow"></span>
-            <button class="icon" id="lc-up" title="Up">&#8593;</button>
-            <button class="icon" id="lc-refresh" title="Refresh">&#10227;</button>
-            <button class="icon" id="lc-mkdir" title="New folder">&#128193;</button>
+            <button class="icon" id="lc-up" title="Up (Backspace)">&#8593;</button>
+            <button class="icon" id="lc-refresh" title="Refresh (F5)">&#10227;</button>
+            <button class="icon" id="lc-mkdir" title="New folder (Ctrl+Shift+N)">&#128193;</button>
             <button class="icon" id="lc-open" title="Open this folder in Explorer">&#8599;</button>
           </div>
           <input id="lc-path" spellcheck="false" title="Local folder - type a path and press Enter">
@@ -221,14 +221,14 @@
           <div class="xf-status muted small" id="lc-status"></div>
         </div>
         <div class="xf-mid">
-          <button class="btn small" id="xf-upload" title="Upload the selected local files/folders to the remote folder (F5 in the Local pane)">Upload &#8594;</button>
-          <button class="btn small" id="xf-download" title="Download the selected remote files/folders to the local folder (F5 in the Remote pane)">&#8592; Download</button>
+          <button class="btn small" id="xf-upload" title="Upload the selected local files/folders to the remote folder (Ctrl+C, then Ctrl+V in Remote)">Upload &#8594;</button>
+          <button class="btn small" id="xf-download" title="Download the selected remote files/folders to the local folder (Ctrl+C, then Ctrl+V in Local)">&#8592; Download</button>
         </div>
         <div class="xf-pane" id="xf-remote" data-side="remote" tabindex="0">
           <div class="xf-bar"><b>&#128423; Remote</b> <span id="rm-host" class="muted small"></span><span class="grow"></span>
-            <button class="icon" id="sftp-up" title="Up">&#8593;</button>
-            <button class="icon" id="sftp-refresh" title="Refresh">&#10227;</button>
-            <button class="icon" id="sftp-mkdir" title="New folder">&#128193;</button>
+            <button class="icon" id="sftp-up" title="Up (Backspace)">&#8593;</button>
+            <button class="icon" id="sftp-refresh" title="Refresh (F5)">&#10227;</button>
+            <button class="icon" id="sftp-mkdir" title="New folder (Ctrl+Shift+N)">&#128193;</button>
             <label class="icon" title="Upload files from this PC"><input type="file" id="sftp-upload" multiple hidden>&#8613;</label>
           </div>
           <input id="sftp-path" spellcheck="false">
@@ -329,5 +329,6 @@
 <script src="/static/shortcuts.js"></script>
 <script src="/static/menubar.js"></script>
 <script src="/static/keys.js"></script>
+<script src="/static/winkeys.js"></script>
 </body>
 </html>

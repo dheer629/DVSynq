@@ -298,6 +298,7 @@ class TabManager:
         self._emit = emit
         self.tabs: dict[str, Tab] = {}
         self.order: list[str] = []
+        self.closed: list[dict] = []                      # sessions of closed tabs, newest last: Ctrl+Shift+T opens them again
         self.reload_highlighter()
 
     def reload_highlighter(self) -> None:
@@ -901,6 +902,8 @@ class TabManager:
         await self._run_connect(tab, password)
 
     def close(self, tab: Tab) -> None:
+        if tab.id in self.tabs:
+            self.closed = [*self.closed[-19:], dict(tab.session)]
         tab.user_closed = True
         self.cancel_inline(tab)
         self._drop_preauth(tab)

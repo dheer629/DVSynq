@@ -98,6 +98,18 @@ if ($ok) {
           $img.Dispose(); Write-Host "Alt: $yellow yellow key pixels (try $($n + 1))"
         }
         if ($yellow -lt 300) { throw "Alt did not show the keys on the buttons" }
+        [Keys]::keybd_event(0x1B, 0, 0, 0); [Keys]::keybd_event(0x1B, 0, 2, 0); Start-Sleep 1
+        # F11: full screen and back
+        $size = @()
+        foreach ($press in 0, 1, 2) {
+          if ($press) { [Keys]::keybd_event(0x7A, 0, 0, 0); Start-Sleep -Milliseconds 80; [Keys]::keybd_event(0x7A, 0, 2, 0); Start-Sleep 3 }
+          $f = "$Out\$Label-f11-$press.png"
+          Invoke-WebRequest -Method Post -Uri "$u/api/screenshot/window" -Headers @{ "X-DT-Token" = $d.token } -OutFile $f -TimeoutSec 20 -UseBasicParsing
+          $img = New-Object System.Drawing.Bitmap (Resolve-Path $f).Path; $size += "$($img.Width)x$($img.Height)"; $img.Dispose()
+        }
+        $full = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+        Write-Host "F11: $($size -join ' -> ') on a screen of $($full.Width)x$($full.Height)"
+        if ($size[1] -eq $size[0] -or $size[2] -ne $size[0]) { throw "F11 did not switch full screen on and off" }
       } catch { $page = $false; $win = $false; $why = "export or keys on Windows failed: $_"; Write-Host $why } }
     }
     if (-not $page -and $win) { $win = $false; $why = "a window opened but the page never loaded (blank WebView2)" }

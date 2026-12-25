@@ -1,7 +1,7 @@
 /* DVSynq Transfer - WinSCP-style dual pane: Local (this PC) | Remote (the tab's host).
    Click selects (Ctrl/Shift for many), double-click opens a folder or transfers a file to the other side,
    drag & drop between panes (files and folders, recursive), drop files from Windows Explorer onto either pane,
-   drag remote files out to Explorer/desktop, Upload -> / <- Download buttons, F5 transfers the focused pane's selection. */
+   drag remote files out to Explorer/desktop, Upload -> / <- Download buttons, Ctrl+C and Ctrl+V between the panes (winkeys.js). */
 "use strict";
 
 S.xsel = { local: new Set(), remote: new Set() };
@@ -24,7 +24,7 @@ async function renderLocal(path) {
     S.xsel.local = new Set([...S.xsel.local].filter(n => d.entries.some(e => e.name === n)));
     box.innerHTML = `<table class="ftable">${d.entries.map(f => `<tr data-n="${esc(f.name)}" data-d="${f.dir ? 1 : 0}" draggable="true" class="${S.xsel.local.has(f.name) ? "sel" : ""}">
       <td class="n">${f.drive ? "💽" : f.dir ? "📁" : "📄"} ${esc(f.name)}</td><td>${f.dir ? "" : xfSize(f.size)}</td><td class="muted">${f.mtime ? new Date(f.mtime * 1000).toLocaleString() : ""}</td>
-      <td class="acts">${f.drive ? "" : `<button data-la="ren" title="Rename">✏</button><button data-la="del" title="Delete">🗑</button>`}</td></tr>`).join("")}</table>`;
+      <td class="acts">${f.drive ? "" : `<button data-la="ren" title="Rename (F2)">✏</button><button data-la="del" title="Delete (Del)">🗑</button>`}</td></tr>`).join("")}</table>`;
     xfStatus();
   } catch (e) { box.innerHTML = `<p class="fail-t" style="padding:10px">${esc(e.message)}</p>`; }
 }
@@ -91,7 +91,6 @@ $("#xf-wide").onclick = () => {
 };
 ["#xf-local", "#xf-remote"].forEach(id => $(id).addEventListener("keydown", e => {
   const side = $(id).dataset.side;
-  if (e.key === "F5") { e.preventDefault(); side === "local" ? $("#xf-upload").click() : $("#xf-download").click(); }
   if (e.key === "Backspace" && e.target.tagName !== "INPUT") { e.preventDefault(); side === "local" ? $("#lc-up").click() : $("#sftp-up").click(); }
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "a" && e.target.tagName !== "INPUT") {
     e.preventDefault(); const ents = side === "local" ? S.local.entries : (S.sftp.entries || []);

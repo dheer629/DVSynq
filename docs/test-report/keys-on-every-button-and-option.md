@@ -1,10 +1,10 @@
 # Keys on every button and option
 
-[Test report](README.md) · 8 test cases
+[Test report](README.md) · 13 test cases
 
 ## TC-050 Menus: an underlined letter on every entry
 
-**✅ Passed** · 8.0 s
+**✅ Passed** · 8.2 s
 
 **Steps**
 
@@ -15,13 +15,13 @@
 **Checked results**
 
 - ✅ the menu names show their letter
-- ✅ Alt+F, file: each of 12 entries has its own underlined letter
+- ✅ Alt+F, file: each of 13 entries has its own underlined letter
 - ✅ Alt+F, file: every letter runs its own entry
 - ✅ Alt+F, file: the letter is part of the name
 - ✅ Alt+E, edit: each of 15 entries has its own underlined letter
 - ✅ Alt+E, edit: every letter runs its own entry
 - ✅ Alt+E, edit: the letter is part of the name
-- ✅ Alt+V, view: each of 23 entries has its own underlined letter
+- ✅ Alt+V, view: each of 24 entries has its own underlined letter
 - ✅ Alt+V, view: every letter runs its own entry
 - ✅ Alt+V, view: the letter is part of the name
 - ✅ Alt+S, session: each of 14 entries has its own underlined letter
@@ -33,7 +33,7 @@
 - ✅ Alt+A, ai: each of 6 entries has its own underlined letter
 - ✅ Alt+A, ai: every letter runs its own entry
 - ✅ Alt+A, ai: the letter is part of the name
-- ✅ Alt+W, window: each of 10 entries has its own underlined letter
+- ✅ Alt+W, window: each of 12 entries has its own underlined letter
 - ✅ Alt+W, window: every letter runs its own entry
 - ✅ Alt+W, window: the letter is part of the name
 - ✅ Alt+H, help: each of 7 entries has its own underlined letter
@@ -58,7 +58,7 @@
 
 ## TC-051 Right-click menus: an underlined letter on every entry
 
-**✅ Passed** · 6.2 s
+**✅ Passed** · 6.3 s
 
 **Steps**
 
@@ -67,7 +67,7 @@
 
 **Checked results**
 
-- ✅ Session in the tree: each of 11 entries has its own underlined letter
+- ✅ Session in the tree: each of 12 entries has its own underlined letter
 - ✅ Session in the tree: every letter runs its own entry
 - ✅ Session in the tree: the letter is part of the name
 - ✅ Folder: each of 7 entries has its own underlined letter
@@ -102,7 +102,7 @@
 
 ## TC-052 Menus and key tips never type into the terminal
 
-**✅ Passed** · 2.5 s
+**✅ Passed** · 2.4 s
 
 **Steps**
 
@@ -127,7 +127,7 @@
 
 ## TC-053 Alt: a key on every button and field
 
-**✅ Passed** · 6.0 s
+**✅ Passed** · 5.9 s
 
 **Steps**
 
@@ -157,7 +157,7 @@
 
 ## TC-054 Alt in dialogs: a key on every option
 
-**✅ Passed** · 9.6 s
+**✅ Passed** · 9.8 s
 
 **Steps**
 
@@ -230,11 +230,11 @@
 
 ## TC-056 New direct shortcuts
 
-**✅ Passed** · 6.2 s
+**✅ Passed** · 6.0 s
 
 **Steps**
 
-1. Press Ctrl+Shift+1 to 7, Ctrl+Shift+R, Ctrl+F9, Ctrl+F10 and Ctrl+F12
+1. Press Ctrl+Shift+1 to 8, Ctrl+Shift+R, Ctrl+Shift+F9 and Ctrl+Shift+F10
 2. Read the palette and the keyboard guide
 
 **Checked results**
@@ -246,18 +246,153 @@
 - ✅ Ctrl+Shift+5: pulse
 - ✅ Ctrl+Shift+6: kb
 - ✅ Ctrl+Shift+7: docs
+- ✅ Ctrl+Shift+8: sftp
 - ✅ Ctrl+Shift+R asks before it ends a live connection
 - ✅ ... and reconnects
-- ✅ Ctrl+F9 starts and stops a macro
-- ✅ Ctrl+F10: screenshots of all tabs
-- ✅ Ctrl+F12: export output of terminals
+- ✅ Ctrl+Shift+F9 starts and stops a macro
+- ✅ Ctrl+Shift+F10: screenshots of all tabs
 - ✅ the command palette shows the keys
 - ✅ Esc closes the palette
 - ✅ the keyboard guide explains Alt and lists the new keys
 
 ![TC-056: palette](images/tc-056-palette.webp)
 
-## TC-057 Keys are readable in every theme
+## TC-057 Session list with the standard keys
+
+**✅ Passed** · 6.1 s
+
+**Steps**
+
+1. Move with the arrow keys, Home, End and letters
+2. Press Enter, F2, Del, Alt+Enter, Shift+F10 and the menu key
+3. Look at the saved sessions
+
+**Checked results**
+
+- ✅ F5 refreshes the list
+- ✅ Home: the first entry
+- ✅ → opens a folder
+- ✅ → again goes into it
+- ✅ Enter opens a folder, ↓ goes on
+- ✅ ← goes to the folder
+- ✅ ← closes it
+- ✅ End: the last entry
+- ✅ typing a name goes to it
+- ✅ F2 renames a session and keeps the rest
+- ✅ the renamed session stays chosen
+- ✅ Alt+Enter: its settings
+- ✅ Esc closes, and the focus is back in the list
+- ✅ Shift+F10: its right-click menu
+- ✅ the menu key does the same
+- ✅ Del asks first
+- ✅ ... and deletes
+- ✅ F2 renames a folder, with everything in it
+- ✅ ↓ goes from the filter to the first session
+- ✅ Enter connects
+- ✅ Esc empties the filter
+- ✅ Esc again goes to the terminal
+
+![TC-057: tree](images/tc-057-tree.webp)
+
+## TC-058 File lists with the keys of Windows Explorer
+
+**✅ Passed** · 9.7 s
+
+**Steps**
+
+1. Select with the arrow keys
+2. Copy with Ctrl+C and Ctrl+V in both directions
+3. Press F2, Del, F5, Enter, Alt+↑ and Ctrl+Shift+N
+4. Look at the files on the server and this PC
+
+**Checked results**
+
+- ✅ Ctrl+Shift+8 opens Transfer
+- ✅ arrow keys choose a file
+- ✅ Shift+↓ chooses more
+- ✅ Ctrl+C here and Ctrl+V on the server side upload both files
+- ✅ typing a letter chooses, F2 renames on the server
+- ✅ ... and back to this PC
+- ✅ F5 refreshes the list
+- ✅ ... and copies nothing
+- ✅ Del on several files asks once and names them
+- ✅ ... and deletes them
+- ✅ Ctrl+Shift+N: new folder
+- ✅ Enter opens a folder
+- ✅ Alt+↑ goes up
+
+![TC-058: files](images/tc-058-files.webp)
+
+## TC-059 Dialogs with the standard keys
+
+**✅ Passed** · 2.0 s
+
+**Steps**
+
+1. Press Ctrl+Tab, Tab, Enter and Esc in dialogs
+2. Check where the focus goes
+
+**Checked results**
+
+- ✅ Ctrl+Tab and Ctrl+Shift+Tab change the page
+- ✅ Ctrl+PgDn too, and the terminal tab stays
+- ✅ Tab stays inside the dialog
+- ✅ Esc closes it, also when nothing has the focus
+- ✅ the focus is back in the terminal
+- ✅ Enter in a text box of several lines makes a new line
+- ✅ Enter in a field presses the main button
+- ✅ in the list of forwards Enter adds the forward
+
+![TC-059: Dialogs with the standard keys](images/tc-059.webp)
+
+## TC-060 F5, F6, F10, F11, Shift+F10, menu key, scrolling
+
+**✅ Passed** · 8.1 s
+
+**Steps**
+
+1. Press each key at the prompt and in a full-screen program
+2. Scroll with the keyboard
+3. Check that F5 never reloads the window
+
+**Checked results**
+
+- ✅ F6 goes through the parts of the window
+- ✅ Shift+F6 goes back
+- ✅ Ctrl+F6 and Ctrl+Shift+F6: next and previous tab
+- ✅ F10 is the same as Alt
+- ✅ Shift+F10 opens the menu of the terminal
+- ✅ the menu key too, and it pastes nothing
+- ✅ F11: full screen on and off
+- ✅ Ctrl+Shift+Home, End, ↓ and Shift+PgDn scroll
+- ✅ a full-screen program gets F6, F10 and F11 itself
+- ✅ F5 and Ctrl+R never reload the window under the terminals
+
+![TC-060: F5, F6, F10, F11, Shift+F10, menu key, scrolling](images/tc-060.webp)
+
+## TC-061 Print, save as, close and reopen
+
+**✅ Passed** · 4.0 s
+
+**Steps**
+
+1. Press Ctrl+P with and without a selection
+2. Press Ctrl+Shift+S
+3. Close a tab and press Ctrl+Shift+T
+
+**Checked results**
+
+- ✅ Ctrl+P prints the output of this tab
+- ✅ ... or only the selection
+- ✅ Ctrl+Shift+S: save as, with type and place
+- ✅ Ctrl+W closes
+- ✅ Ctrl+Shift+T opens the closed tab again
+- ✅ Alt+Enter: the settings of the current session
+- ✅ nothing to reopen is explained
+
+![TC-061: Print, save as, close and reopen](images/tc-061.webp)
+
+## TC-062 Keys are readable in every theme
 
 **✅ Passed** · 6.9 s
 
@@ -270,4 +405,4 @@
 
 - ✅ keys and the marked entry are readable in all 12 themes
 
-![TC-057: light](images/tc-057-light.webp)
+![TC-062: light](images/tc-062-light.webp)

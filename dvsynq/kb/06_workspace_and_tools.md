@@ -15,10 +15,15 @@ Press **Ctrl+/** for a searchable guide. In the desktop app, select **Edit → P
 | Ctrl+G | Go to a line in output or an editor |
 | Ctrl+N, Ctrl+T, Ctrl+O | New session, quick connect, open a text file |
 | Ctrl+S | Save terminal output, the current file or the editable copy |
-| Ctrl+Shift+1 to 7 | Show or hide Sessions, Tunnels, Snippets, Kube, Pulse, Memory, Documents |
+| Ctrl+Shift+1 to 8 | Show or hide Sessions, Tunnels, Snippets, Kube, Pulse, Memory, Documents, Transfer |
 | Ctrl+Shift+R | Reconnect |
-| Ctrl+F9 | Record a macro |
-| Ctrl+F10, Ctrl+F11, Ctrl+F12 | Screenshots of all tabs, of the window, export terminal output |
+| Ctrl+Shift+T | Reopen the closed tab |
+| Ctrl+Shift+S, Ctrl+P | Save terminal output as, print |
+| Ctrl+Shift+F9 | Record a macro |
+| Ctrl+Shift+F10, Ctrl+Shift+F11 | Screenshots of all tabs, of the window |
+| F6, F11, F10 or Alt | Next part of the window, full screen, keys on every button |
+| Shift+F10 or the menu key | Right-click menu |
+| Arrow keys, Enter, F2, Del, F5, Alt+Enter | In the session list and file lists: move, open, rename, delete, refresh, settings |
 | Ctrl+Tab, Ctrl+Shift+Tab | Next or previous tab. Ctrl+PgDn and Ctrl+PgUp also work. |
 | Ctrl+1 through Ctrl+8, Ctrl+9 | Jump to a numbered tab or the last tab |
 | Ctrl+W, Ctrl+F4 | Close the active terminal using its confirmation setting |

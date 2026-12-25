@@ -2,7 +2,7 @@
 
 [Test report](README.md) · 27 test cases
 
-## TC-170 Create -L tunnel in the UI (Find free port)
+## TC-175 Create -L tunnel in the UI (Find free port)
 
 **✅ Passed** · 2.1 s
 
@@ -17,11 +17,11 @@
 
 - ✅ -L tunnel running; real sshd banner through it
 
-![TC-170: Create -L tunnel in the UI (Find free port)](images/tc-170.webp)
+![TC-175: Create -L tunnel in the UI (Find free port)](images/tc-175.webp)
 
-## TC-171 Create SOCKS5 (-D) tunnel
+## TC-176 Create SOCKS5 (-D) tunnel
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -32,9 +32,9 @@
 
 - ✅ SOCKS5 CONNECT through -D reaches real sshd
 
-![TC-171: Create SOCKS5 (-D) tunnel](images/tc-171.webp)
+![TC-176: Create SOCKS5 (-D) tunnel](images/tc-176.webp)
 
-## TC-172 Tunnel manager overview
+## TC-177 Tunnel manager overview
 
 **✅ Passed** · 0.7 s
 
@@ -47,11 +47,11 @@
 
 - ✅ tunnel list shows running + failed tunnels
 
-![TC-172: Tunnel manager overview](images/tc-172.webp)
+![TC-177: Tunnel manager overview](images/tc-177.webp)
 
-## TC-173 Tunnel Doctor on real hardened sshd (AllowTcpForwarding no)
+## TC-178 Tunnel Doctor on real hardened sshd (AllowTcpForwarding no)
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 2.4 s
 
 **Steps**
 
@@ -66,9 +66,9 @@
 - ✅ root cause: AllowTcpForwarding (live probe on real sshd)
 - ✅ fix offered with impact warning
 
-![TC-173: Tunnel Doctor on real hardened sshd (AllowTcpForwarding no)](images/tc-173.webp)
+![TC-178: Tunnel Doctor on real hardened sshd (AllowTcpForwarding no)](images/tc-178.webp)
 
-## TC-174 Tunnel Doctor: port in use -> Apply fix
+## TC-179 Tunnel Doctor: port in use -> Apply fix
 
 **✅ Passed** · 2.9 s
 
@@ -82,9 +82,9 @@
 - ✅ port conflict diagnosed + fix applied after confirm
 - ✅ tunnel restarted on the free port and works
 
-![TC-174: Tunnel Doctor: port in use -> Apply fix](images/tc-174.webp)
+![TC-179: Tunnel Doctor: port in use -> Apply fix](images/tc-179.webp)
 
-## TC-175 PuTTY session: -L, -D (SOCKS5), -R tunnels carry real traffic
+## TC-180 PuTTY session: -L, -D (SOCKS5), -R tunnels carry real traffic
 
 **✅ Passed** · 3.1 s
 
@@ -97,16 +97,16 @@
 
 - ✅ password asked in the terminal for the imported PuTTY session; connected to real sshd
 - ✅ PuTTY: 3 tunnels started with the tab
-- ✅ PuTTY: -L 37553 -> web server through SSH
-- ✅ PuTTY: -D 59871 SOCKS5 CONNECT -> web server
-- ✅ PuTTY: -R 50657 on the SSH server -> back to this PC
+- ✅ PuTTY: -L 58571 -> web server through SSH
+- ✅ PuTTY: -D 45693 SOCKS5 CONNECT -> web server
+- ✅ PuTTY: -R 41223 on the SSH server -> back to this PC
 - ✅ PuTTY: live connection counters (each tunnel used once)
 - ✅ PuTTY: Tunnels panel lists them under 'Running inside tabs'
 - ✅ PuTTY: status bar shows 3 tunnel(s)
 
-![TC-175: PuTTY session: -L, -D (SOCKS5), -R tunnels carry real traffic](images/tc-175.webp)
+![TC-180: PuTTY session: -L, -D (SOCKS5), -R tunnels carry real traffic](images/tc-180.webp)
 
-## TC-176 Change Settings on an open tab: add and remove a forward live
+## TC-181 Change Settings on an open tab: add and remove a forward live
 
 **✅ Passed** · 2.4 s
 
@@ -120,13 +120,13 @@
 
 - ✅ Tunnels page marks the forwards running on this connection
 - ✅ Check tunnels: L forwards verified through the server, D and R listed
-- ✅ Apply started L35985 on the open connection (real traffic)
+- ✅ Apply started L48119 on the open connection (real traffic)
 - ✅ the change was saved to the session
 - ✅ Remove + Apply stopped it again
 
-![TC-176: Change Settings on an open tab: add and remove a forward live](images/tc-176.webp)
+![TC-181: Change Settings on an open tab: add and remove a forward live](images/tc-181.webp)
 
-## TC-177 SuperPuTTY session using a PuTTY saved session: same tunnels work
+## TC-182 SuperPuTTY session using a PuTTY saved session: same tunnels work
 
 **✅ Passed** · 6.3 s
 
@@ -140,16 +140,16 @@
 - ✅ closing the tab stops its tunnels (port freed)
 - ✅ SuperPuTTY session connected
 - ✅ SuperPuTTY (via PuTTY session): 3 tunnels started with the tab
-- ✅ SuperPuTTY (via PuTTY session): -L 37553 -> web server through SSH
-- ✅ SuperPuTTY (via PuTTY session): -D 59871 SOCKS5 CONNECT -> web server
-- ✅ SuperPuTTY (via PuTTY session): -R 50657 on the SSH server -> back to this PC
+- ✅ SuperPuTTY (via PuTTY session): -L 58571 -> web server through SSH
+- ✅ SuperPuTTY (via PuTTY session): -D 45693 SOCKS5 CONNECT -> web server
+- ✅ SuperPuTTY (via PuTTY session): -R 41223 on the SSH server -> back to this PC
 - ✅ SuperPuTTY (via PuTTY session): live connection counters (each tunnel used once)
 - ✅ SuperPuTTY (via PuTTY session): Tunnels panel lists them under 'Running inside tabs'
 - ✅ SuperPuTTY (via PuTTY session): status bar shows 3 tunnel(s)
 
-![TC-177: SuperPuTTY session using a PuTTY saved session: same tunnels work](images/tc-177.webp)
+![TC-182: SuperPuTTY session using a PuTTY saved session: same tunnels work](images/tc-182.webp)
 
-## TC-178 SuperPuTTY ExtraArgs (-L -D -R) tunnels carry real traffic
+## TC-183 SuperPuTTY ExtraArgs (-L -D -R) tunnels carry real traffic
 
 **✅ Passed** · 3.1 s
 
@@ -162,18 +162,18 @@
 
 - ✅ SuperPuTTY ExtraArgs session connected
 - ✅ ExtraArgs: 3 tunnels started with the tab
-- ✅ ExtraArgs: -L 52527 -> web server through SSH
-- ✅ ExtraArgs: -D 54255 SOCKS5 CONNECT -> web server
-- ✅ ExtraArgs: -R 33741 on the SSH server -> back to this PC
+- ✅ ExtraArgs: -L 47399 -> web server through SSH
+- ✅ ExtraArgs: -D 40161 SOCKS5 CONNECT -> web server
+- ✅ ExtraArgs: -R 39085 on the SSH server -> back to this PC
 - ✅ ExtraArgs: live connection counters (each tunnel used once)
 - ✅ ExtraArgs: Tunnels panel lists them under 'Running inside tabs'
 - ✅ ExtraArgs: status bar shows 3 tunnel(s)
 
-![TC-178: SuperPuTTY ExtraArgs (-L -D -R) tunnels carry real traffic](images/tc-178.webp)
+![TC-183: SuperPuTTY ExtraArgs (-L -D -R) tunnels carry real traffic](images/tc-183.webp)
 
-## TC-179 PuTTY session on hardened sshd: refused forward reported + Tunnel Doctor
+## TC-184 PuTTY session on hardened sshd: refused forward reported + Tunnel Doctor
 
-**✅ Passed** · 5.5 s
+**✅ Passed** · 5.6 s
 
 **Steps**
 
@@ -188,9 +188,9 @@
 - ✅ Tunnel Doctor opens and names AllowTcpForwarding as root cause
 - ✅ Doctor offers a fix with an impact warning
 
-![TC-179: PuTTY session on hardened sshd: refused forward reported + Tunnel Doctor](images/tc-179.webp)
+![TC-184: PuTTY session on hardened sshd: refused forward reported + Tunnel Doctor](images/tc-184.webp)
 
-## TC-180 Saved tunnel (Tunnels panel) using an imported PuTTY session
+## TC-185 Saved tunnel (Tunnels panel) using an imported PuTTY session
 
 **✅ Passed** · 2.8 s
 
@@ -204,9 +204,9 @@
 - ✅ password saved at first connect is reused (no prompt)
 - ✅ saved tunnel on an imported session (own SSH connection) works
 
-![TC-180: Saved tunnel (Tunnels panel) using an imported PuTTY session](images/tc-180.webp)
+![TC-185: Saved tunnel (Tunnels panel) using an imported PuTTY session](images/tc-185.webp)
 
-## TC-181 Tunnel overview after all imports
+## TC-186 Tunnel overview after all imports
 
 **✅ Passed** · 0.5 s
 
@@ -218,9 +218,9 @@
 
 - ✅ overview: saved + per-tab tunnels visible
 
-![TC-181: Tunnel overview after all imports](images/tc-181.webp)
+![TC-186: Tunnel overview after all imports](images/tc-186.webp)
 
-## TC-182 -L, -D (by IP and by name) and -R carry real traffic
+## TC-187 -L, -D (by IP and by name) and -R carry real traffic
 
 **✅ Passed** · 0.5 s
 
@@ -232,13 +232,13 @@
 **Checked results**
 
 - ✅ gateway connected with its three forwards running
-- ✅ -L 51321 -> web server through SSH
-- ✅ -D 60751 SOCKS5 by IP
+- ✅ -L 58655 -> web server through SSH
+- ✅ -D 43399 SOCKS5 by IP
 - ✅ -D SOCKS5 by host name (resolved on the server side)
 - ✅ -D to a closed port: SOCKS error returned, listener stays up
-- ✅ -R 34973: the server reaches back to this PC
+- ✅ -R 48381: the server reaches back to this PC
 
-## TC-183 Data integrity (32 MB) and 30 parallel connections
+## TC-188 Data integrity (32 MB) and 30 parallel connections
 
 **✅ Passed** · 4.6 s
 
@@ -250,13 +250,13 @@
 
 **Checked results**
 
-- ✅ 32 MB through -L: SHA-256 identical (29.5 MB/s)
+- ✅ 32 MB through -L: SHA-256 identical (31.5 MB/s)
 - ✅ 32 MB through -D SOCKS5: SHA-256 identical
 - ✅ 30 parallel connections through -L all answered correctly
 - ✅ 30 parallel SOCKS5 connections all answered correctly
 - ✅ connection counters count every use
 
-## TC-184 Session behind another session's SOCKS tunnel (gateway opened first automatically)
+## TC-189 Session behind another session's SOCKS tunnel (gateway opened first automatically)
 
 **✅ Passed** · 1.4 s
 
@@ -273,7 +273,7 @@
 - ✅ Check tunnels: proxy reachable and provided by the gateway session
 - ✅ Check tunnels: the site's -L reaches its destination
 
-## TC-185 Missing proxy provider is explained
+## TC-190 Missing proxy provider is explained
 
 **✅ Passed** · 3.1 s
 
@@ -285,7 +285,7 @@
 
 - ✅ proxy port nobody provides: clear message naming the missing forward, no hang
 
-## TC-186 HTTP CONNECT proxy
+## TC-191 HTTP CONNECT proxy
 
 **✅ Passed** · 0.5 s
 
@@ -298,7 +298,7 @@
 - ✅ connected through an HTTP CONNECT proxy
 - ✅ -L of a proxied session works
 
-## TC-187 Jump host carries the target's forwards
+## TC-192 Jump host carries the target's forwards
 
 **✅ Passed** · 0.9 s
 
@@ -312,9 +312,9 @@
 - ✅ connected through the jump host (shared gateway connection)
 - ✅ -L of the target behind the jump host works
 
-## TC-188 Forwards over a key-only server with a PuTTY .ppk key (EC2 style)
+## TC-193 Forwards over a key-only server with a PuTTY .ppk key (EC2 style)
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -328,7 +328,7 @@
 - ✅ -D over the .ppk session
 - ✅ -R over the .ppk session
 
-## TC-189 Forwarding refused by the server is reported
+## TC-194 Forwarding refused by the server is reported
 
 **✅ Passed** · 1.9 s
 
@@ -341,7 +341,7 @@
 - ✅ server with AllowTcpForwarding no: Check tunnels marks the -L failed with the reason
 - ✅ the shell session itself stays usable
 
-## TC-190 Busy local port: reported, the other forwards still start
+## TC-195 Busy local port: reported, the other forwards still start
 
 **✅ Passed** · 1.0 s
 
@@ -355,7 +355,7 @@
 - ✅ busy local port: '1 of 2 port forwards not started' with the reason
 - ✅ the other forward still runs
 
-## TC-191 Saved tunnels: free port pick, stop and restart
+## TC-196 Saved tunnels: free port pick, stop and restart
 
 **✅ Passed** · 1.8 s
 
@@ -372,7 +372,7 @@
 - ✅ stop frees the port
 - ✅ start again on the same port works
 
-## TC-192 Change Settings adds and removes a forward live
+## TC-197 Change Settings adds and removes a forward live
 
 **✅ Passed** · 1.0 s
 
@@ -385,9 +385,9 @@
 - ✅ Change Settings: a new -L starts on the open tab
 - ✅ Change Settings: removing it stops it and frees the port
 
-## TC-193 Reconnect restarts every forward
+## TC-198 Reconnect restarts every forward
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -401,7 +401,7 @@
 - ✅ -D works after reconnect
 - ✅ -R works after reconnect
 
-## TC-194 IPv6 loopback listener
+## TC-199 IPv6 loopback listener
 
 **➖ Skipped** · 0.0 s
 
@@ -414,7 +414,7 @@
 
 - Not run on this machine: needs something this machine does not have
 
-## TC-195 Closing tabs frees all ports (local and on the server)
+## TC-200 Closing tabs frees all ports (local and on the server)
 
 **✅ Passed** · 0.5 s
 
@@ -428,9 +428,9 @@
 - ✅ closing the tabs frees every local forward port
 - ✅ the server-side -R listener is gone too
 
-## TC-196 Open session: forwards list, Check tunnels now, delete a tunnel, export
+## TC-201 Open session: forwards list, Check tunnels now, delete a tunnel, export
 
-**✅ Passed** · 11.5 s
+**✅ Passed** · 11.4 s
 
 **Steps**
 
@@ -447,4 +447,4 @@
 - ✅ export of the sessions only: JSON
 - ✅ export of the sessions only: OpenSSH config
 
-![TC-196: Open session: forwards list, Check tunnels now, delete a tunnel, export](images/tc-196.webp)
+![TC-201: Open session: forwards list, Check tunnels now, delete a tunnel, export](images/tc-201.webp)

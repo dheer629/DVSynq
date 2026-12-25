@@ -2,6 +2,25 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.1.43 (2026-12-25)
+
+**Added**
+
+- The session list, the file lists and all dialogs work with the standard Windows keys: arrows, Enter, F2, Del, F5, Alt+Enter, Tab, Ctrl+Tab and Esc. **Ctrl+C** and **Ctrl+V** copy files between your PC and the server.
+- **Ctrl+Shift+T** reopens a closed tab, **Ctrl+P** prints, **F11** is full screen, **F6** goes to the next part of the window, **F10** shows the keys, and **Shift+F10** or the menu key opens the right-click menu.
+- **Ctrl+Shift+Home** and **Ctrl+Shift+End** go to the start and end of the output.
+
+**Changed**
+
+- **F5** refreshes. In Transfer it used to copy files.
+- **Ctrl+Shift+S** is *Save output as*. Transfer moved to **Ctrl+Shift+8**.
+- Record a macro and the screenshots moved to **Ctrl+Shift+F9**, **F10** and **F11**. Ctrl+F12 is no longer used.
+
+**Fixed**
+
+- F5 and Ctrl+R could reload the window under the open terminals.
+- After a dialog the focus was lost. It now goes back to where it was.
+
 ## 1.1.42 (2026-12-25)
 
 **Added**

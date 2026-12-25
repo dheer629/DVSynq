@@ -41,7 +41,7 @@ complete|Menu Session|Open a session with a tunnel;Choose each entry of the Sess
 complete|Menu View|Choose each entry of the View menu, twice for the ones that switch on and off
 complete|Menu Tools|Choose each entry of the Tools menu
 complete|Menu AI|Put an error in the terminal;Choose each entry of the AI menu
-complete|Menu Window|Open two tabs;Choose each entry of the Window menu
+complete|Menu Window|Open two tabs;Choose each entry of the Window menu;Print;Switch full screen on and off
 complete|Menu Help|Choose each entry of the Help menu
 complete|Menus with the keyboard|Press Alt+F, the arrow keys and Enter;Press Alt with E, V, S, T, A, W, H;Press Escape
 complete|Check: no menu entry|Read all menu entries from the running app;Compare them with the entries used above
@@ -60,7 +60,12 @@ keys|Menus and key tips never|Type letters with a menu or the keys open;Look at 
 keys|Alt: a key on every|Show all toolbars;Tap Alt;Type the key of each button;Check that exactly this button is pressed;Repeat for each panel
 keys|Alt in dialogs|Open 14 dialogs;Tap Alt;Type the key of each option
 keys|Hovering|Point at every button;Read its tooltip
-keys|New direct shortcuts|Press Ctrl+Shift+1 to 7, Ctrl+Shift+R, Ctrl+F9, Ctrl+F10 and Ctrl+F12;Read the palette and the keyboard guide
+keys|New direct shortcuts|Press Ctrl+Shift+1 to 8, Ctrl+Shift+R, Ctrl+Shift+F9 and Ctrl+Shift+F10;Read the palette and the keyboard guide
+keys|Session list with the standard|Move with the arrow keys, Home, End and letters;Press Enter, F2, Del, Alt+Enter, Shift+F10 and the menu key;Look at the saved sessions
+keys|File lists with the keys|Select with the arrow keys;Copy with Ctrl+C and Ctrl+V in both directions;Press F2, Del, F5, Enter, Alt+↑ and Ctrl+Shift+N;Look at the files on the server and this PC
+keys|Dialogs with the standard|Press Ctrl+Tab, Tab, Enter and Esc in dialogs;Check where the focus goes
+keys|F5, F6, F10, F11|Press each key at the prompt and in a full-screen program;Scroll with the keyboard;Check that F5 never reloads the window
+keys|Print, save as|Press Ctrl+P with and without a selection;Press Ctrl+Shift+S;Close a tab and press Ctrl+Shift+T
 keys|Keys are readable|Choose each of the 12 themes;Measure the contrast of the keys
 
 [Screenshots and exports in every type]
@@ -183,7 +188,7 @@ dvsynq|DVSynq Transfer: host without|Connect to a server without SFTP;Choose Use
 dvsynq|DVSynq Transfer: WinSCP-style|Open the wide view with both panes;Walk through folders
 dvsynq|DVSynq Transfer: drag a local|Drag a local folder to the remote pane
 dvsynq|DVSynq Transfer: drag a remote|Drag a remote file and a folder to the local pane
-dvsynq|DVSynq Transfer: multi-select|Select several files;Upload;Confirm overwriting;Press F5
+dvsynq|DVSynq Transfer: multi-select|Select several files;Upload;Confirm overwriting;Download with Ctrl+C and Ctrl+V
 dvsynq|DVSynq Transfer: double-click|Double-click folders;Make a folder;Drop files from Explorer;Drag files out
 dvsynq|DVSynq Transfer: folder download|Drag a folder from the server without SFTP
 dvsynq|DVSynq Transfer with DVSynq Brain|Ask Brain to copy files;Approve
