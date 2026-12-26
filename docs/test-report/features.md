@@ -1,4 +1,4 @@
-# Features of DVSynq 1.1.47
+# Features of DVSynq 1.1.48
 
 [Test report](README.md)
 
@@ -13,7 +13,7 @@ This list is read from the running application, so nothing is missing. The tests
 | Session | New session…, Change Settings…, Tunnels / port forwarding…, Check tunnels, Duplicate session, Reconnect, Rename tab…, Tab colour…, Save as session…, Open file transfer for this session, Record macro, Start logging, Stop logging, Close tab |
 | Window | Tabs, Grid, Split vertical, Split horizontal, Find a tab…, Reopen closed tab, Next part of the window, Next tab, Previous tab, Close all tabs |
 | View | Minimal look (SuperPuTTY style), Quick-access toolbar (all buttons), Always show host/IP in the session tree, Command bar (bottom), Always start in the minimal view, Sessions, Tunnels, Snippets / Flow, Transfer (SFTP/SCP), Kube, Pulse (monitoring), Memory (knowledge base, history), Documents / MOPs, Hot-button toolbar, Button bar (snippet buttons), Command bar, Tabs, Grid, Split vertical, Split horizontal, Focus terminals, Full screen, Reset view to default, Theme…, AI features, Futuristic look |
-| Tools | Find in all tabs…, Filter lines (grep output)…, Compare tabs (diff)…, Screenshot of this terminal, Screenshots of all tabs, Screenshot of the DVSynq window, Text workbench…, Regex tester…, Multi-tab command mode, MultiExec (mirror keystrokes), New tunnel…, Network tools…, JWT decoder…, Scripts…, New MOP…, New cheat sheet…, Command palette… |
+| Tools | Command deck…, Last output as table or tree…, Find in all tabs…, Filter lines (grep output)…, Compare tabs (diff)…, Screenshot of this terminal, Screenshots of all tabs, Screenshot of the DVSynq window, Text workbench…, Regex tester…, Multi-tab command mode, MultiExec (mirror keystrokes), New tunnel…, Network tools…, JWT decoder…, Scripts…, New MOP…, New cheat sheet…, Command palette… |
 | AI | DVSynq Brain (AI assistant), Explain selected output, Diagnose the active tab, Safe diagnosis · Evidence only…, Insight - root cause analysis…, AI settings (provider, key, sign in)…, Turn off AI features |
 | Help | User guide, Show the key of every button, Keyboard shortcuts, Command palette, Releases and updates on GitHub, Open data and log folder, About DVSynq AI |
 
@@ -38,7 +38,7 @@ This list is read from the running application, so nothing is missing. The tests
 
 | Page | Settings |
 |---|---|
-| Session | Host name (or IP), Connection type, SSH, Serial, Other:, Saved session, Close window on exit, Always, Never, Only on clean exit, Tab colour, automatic, Notes |
+| Session | Host name (or IP), Connection type, SSH, Serial, Other:, Saved session, Close window on exit, Always, Never, Only on clean exit, Tab colour, automatic, Production system, Notes |
 | Logging | log all session output to a file (Logs folder) |
 | Terminal | implicit CR in every LF, keyword highlighting (errors, warnings, IPs), Local echo, Auto, Force on, Force off |
 | Keyboard | The Backspace key, Control-? (127), Control-H |
@@ -68,7 +68,7 @@ This list is read from the running application, so nothing is missing. The tests
 
 | Page | Settings |
 |---|---|
-| General | App theme, Terminal colours, futuristic look: live header with speed and time online, glow and frame around the terminal, Tab colours, Backup & restore, Window layout, Default protocol, Default username, Keepalive (s), restore last layout at startup, open SFTP panel when an SSH session connects (MobaXterm) - off = plain terminal, like PuTTY, show live latency on tabs (sends an SSH keepalive every 20 s), confirm before closing connected tabs, log all sessions, timestamp every log line, save every new MOP to Memory (local RAG folder), save every new cheat sheet to Memory (local RAG folder), PuTTY path, WinSCP path |
+| General | App theme, Terminal colours, futuristic look: live header with speed and time online, glow and frame around the terminal, Tab colours, Backup & restore, Window layout, Default protocol, Default username, Keepalive (s), restore last layout at startup, open SFTP panel when an SSH session connects (MobaXterm) - off = plain terminal, like PuTTY, show live latency on tabs (sends an SSH keepalive every 20 s), ask before a red command is sent to a production system, confirm before closing connected tabs, log all sessions, timestamp every log line, save every new MOP to Memory (local RAG folder), save every new cheat sheet to Memory (local RAG folder), PuTTY path, WinSCP path |
 | Terminal | Font family, Font size, Scrollback lines, blinking cursor, copy on select (PuTTY), right-click pastes (Shift+right-click for menu) |
 | Highlighting | keyword highlighting enabled, Aa, on, Aa, on, Aa, on, Aa, on |
 | AI agent | AI features, Provider, Custom & local, Browser, API key, Model, free, tools, Mode, stream replies (with Stop), redact secrets before sending to AI, pseudonymize subscriber IDs (IMSI/MSISDN/IMEI), full output to AI (no truncation, more tokens), send attached images / PDFs to the model (vision); text is always extracted locally, Advanced Base URL Temperature Max tokens (0=auto) Max steps Max output chars Proxy CA bundle (PEM) Timeout (s) Extra dangerous regex Extra safe prefixes, Base URL, Temperature, Max tokens (0=auto), Max steps, Max output chars, Proxy, CA bundle (PEM), Timeout (s), Extra dangerous regex, Extra safe prefixes |
@@ -129,6 +129,11 @@ This list is read from the running application, so nothing is missing. The tests
 | `Ctrl+X / Ctrl+Z / Ctrl+Y` | Cut / undo / redo in text fields |
 | `Ctrl+Insert / Shift+Insert` | Copy selection / paste in terminal |
 | `Ctrl++ / Ctrl+− / Ctrl+0` | Zoom in / out / restore font size |
+| `Ctrl+Shift+Q` | Command deck: DevOps commands filled in from the screen |
+| `Ctrl+Shift+9` | Last output as a table or tree |
+| `Ctrl + click` | On a pod, IP, service, file …: commands for it |
+| `Ctrl+Alt+↑ / ↓` | Previous / next command in the output |
+| `Ctrl+Alt+PgUp / PgDn` | Previous / next error |
 | `Ctrl+Shift+P / Ctrl+,` | Command palette / settings |
 | `F11` | Full screen |
 | `Ctrl+Shift+Home / End` | Start / end of the terminal output |

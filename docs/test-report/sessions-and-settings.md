@@ -37,7 +37,7 @@
 
 ## TC-071 Session settings: all 25 pages, every field saved and restored
 
-**✅ Passed** · 6.8 s
+**✅ Passed** · 6.3 s
 
 **Steps**
 
@@ -55,7 +55,7 @@
 - ✅ all 25 pages open
 - ✅ the algorithm lists are filled from the SSH library
 - ✅ saved passwords are not sent back to the window, only 'saved'
-- ✅ all 72 fields are the same after saving and opening again
+- ✅ all 73 fields are the same after saving and opening again
 - ✅ both forwards are saved
 - ✅ no password is stored in readable form
 - ✅ saving again without typing them keeps both
@@ -113,7 +113,7 @@
 
 ## TC-072 Session options work on a live server (size, environment, compression, keys, look, log)
 
-**✅ Passed** · 2.5 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -158,7 +158,7 @@
 
 ## TC-074 Close on exit and warn before closing
 
-**✅ Passed** · 6.4 s
+**✅ Passed** · 6.3 s
 
 **Steps**
 
@@ -265,7 +265,7 @@
 
 ## TC-080 Session menu, hover card, drag to a folder, filter
 
-**✅ Passed** · 24.7 s
+**✅ Passed** · 24.6 s
 
 **Steps**
 
@@ -357,7 +357,7 @@
 
 ## TC-085 Import SuperPuTTY Sessions.XML + PuTTY .reg together (Tools -> Import)
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -400,7 +400,7 @@
 
 ## TC-087 Session editor shows the imported tunnels
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 
@@ -507,7 +507,7 @@
 
 ## TC-093 Layouts: save, close all, restore
 
-**✅ Passed** · 6.3 s
+**✅ Passed** · 6.4 s
 
 **Steps**
 
@@ -525,7 +525,7 @@
 
 ## TC-094 Layouts: save, load, delete
 
-**✅ Passed** · 2.4 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -563,7 +563,7 @@
 
 ## TC-096 Settings: all four pages, every setting saved, reloaded and used
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 3.6 s
 
 **Steps**
 
@@ -578,7 +578,7 @@
 - ✅ the test knows every setting
 - ✅ highlight rules: add one, remove one
 - ✅ the AI switch works at once, off and on
-- ✅ 39 settings are the same after saving and opening again
+- ✅ 40 settings are the same after saving and opening again
 - ✅ they are in the file on disk
 - ✅ the new highlight rule colours the terminal (magenta)
 - ✅ font size is used at once
@@ -594,7 +594,7 @@
 
 ## TC-097 Settings that act on connecting: SFTP, logging, latency, confirm, default user
 
-**✅ Passed** · 18.2 s
+**✅ Passed** · 23.1 s
 
 **Steps**
 
@@ -614,7 +614,7 @@
 
 ## TC-098 Session window: saved list, connection type, forwards list, proxy test
 
-**✅ Passed** · 3.1 s
+**✅ Passed** · 3.0 s
 
 **Steps**
 

@@ -117,6 +117,9 @@ const MENUS = {
     [ck(S.settings.futuristic !== false) + "Futuristic look", () => setFuture(S.settings.futuristic === false)],
   ],
   tools: () => [
+    ["Command deck…   Ctrl+Shift+Q", () => deck()],
+    ["Last output as table or tree…   Ctrl+Shift+9", () => outputView()],
+    "-",
     ["Find in all tabs…   Ctrl+Shift+H", () => { if (!L.hotbar) toggleBar("hotbar"); globalShortcutsExtra.h(); }],
     ["Filter lines (grep output)…   Ctrl+Shift+L", () => filterDlg()],
     ["Compare tabs (diff)…   Ctrl+Shift+K", () => compareDlg()],

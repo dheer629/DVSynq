@@ -192,11 +192,11 @@ _REMOTE_FILES = {"sftp_list", "sftp_read", "sftp_write", "sftp_transfer", "sftp_
 _REACHES_OUT = _REMOTE_FILES | {"reconnect_tab", "save_tunnel", "tunnel_control", "apply_tunnel_fix", "net_tool", "launch_external", "screen_capture"}
 EXPLAIN = "\x00explain first"
 HOME_ONLY = "\x00current tab only"
-_PROD = re.compile(r"(?<![a-z])(prod|production|prd|live)(?![a-z])", re.I)
+from ..config import production  # (one rule for Brain, the red PROD mark and the question before red commands)
 
 
 def is_production(t) -> bool:
-    return bool(_PROD.search(" ".join(str(x or "") for x in (t.title, t.session.get("name"), t.session.get("folder"), t.session.get("host")))))
+    return production(t.session, t.title)
 
 
 class Agent:
@@ -964,7 +964,7 @@ class Agent:
         rows: list = []
         if openers.is_opener(name, args):
             try:
-                opening, rows = openers.plan(name, args, self.app, self._tab, lambda s: bool(_PROD.search(" ".join(str(s.get(k) or "") for k in ("name", "folder", "host")))))
+                opening, rows = openers.plan(name, args, self.app, self._tab, production)
             except (ValueError, TypeError, KeyError) as exc:
                 return {"error": str(exc)}
             verdict = "ask"
@@ -1188,7 +1188,7 @@ class Agent:
             key = a.get("session") or next((t.get("session") for t in self.app.store.tunnels if t["id"] == a.get("id")), "")
             s = self.app.store.find_session(key) if key else None
             return [{"id": "", "title": f"The tunnel's own connection to {s['name'] if s else 'its server'}", "host": (s or {}).get("host", ""),
-                     "current": False, "prod": bool(s and _PROD.search(" ".join(str(s.get(k) or "") for k in ("name", "folder", "host"))))}]
+                     "current": False, "prod": bool(s and production(s))}]
         if name == "run_local_command":
             return [{"id": "", "title": "A new local terminal on this PC", "host": "", "current": False, "prod": False}]
         return [{"id": "", "title": "This PC", "host": "", "current": False, "prod": False}]

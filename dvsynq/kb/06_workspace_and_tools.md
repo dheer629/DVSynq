@@ -91,3 +91,11 @@ Search supports case, whole words, match counts and JavaScript regular expressio
 - `compare_tabs(tab_a, tab_b, ignore_numbers)`: unified diff of two tabs.
 - `text_transform(op, text|tab, arg)`: deterministic versions of the workbench operations.
 - `ui_action`: `reset_layout`, `show_panel`, `hide_panel`, `dock_panel('<panel>:left|right|bottom|float')`, `focus_mode`, `find_all`.
+
+## DevOps tools (no AI needed, commands are only typed at the prompt)
+- **Command deck** (Ctrl+Shift+Q, Tools menu): 163 DevOps commands, filled in from pods, namespaces, addresses and files on the screen. Enter types the command, it does not run it.
+- **Ctrl + click** on a pod, deployment, service, node, address, unit, image or file in the output: commands for it.
+- **Last output as table or tree** (Ctrl+Shift+9): sort, filter, copy as Markdown / JSON, save as CSV. JSON opens as a tree; click a name to copy its jq path.
+- **Production system** (right-click a tab): red PROD mark, and a question before a red command. The question is turned off in Settings → General.
+- **Ctrl+Alt+↑ / ↓**: previous / next command. **Ctrl+Alt+PgUp / PgDn**: previous / next error.
+- The header shows the time of the last command and the Kubernetes context and namespace of the last kubectl.

@@ -850,6 +850,19 @@ def build_app(core: App) -> web.Application:
         elif a == "rename":
             t.title = b.get("title") or t.title
             core.emit({"t": "tab", "tab": t.info()})
+        elif a == "production":
+            v = b.get("value")
+            if v not in ("on", "off", ""):
+                return J({"error": "production is on, off or empty"}, status=400)
+            sid = t.session.get("id")
+            for x in core.tabs.tabs.values():
+                if x is t or (sid and x.session.get("id") == sid):
+                    x.session["production"] = v
+                    core.emit({"t": "tab", "tab": x.info()})
+            saved = core.store.find_session(sid) if sid else None
+            if saved and saved["id"] == sid:
+                core.store.upsert_session({**saved, "production": v})
+                core.broadcast_sessions()
         elif a == "color":
             c = b.get("color", "")
             if c == "auto":

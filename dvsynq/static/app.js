@@ -201,8 +201,9 @@ function ensureTab(info) {
       if (S.multiexec) {
         if (info.id !== S.active || !mirrorValid()) return setMultiExec(false);
         sendRoute(S.mirror, d);
-      } else wsSend({ t: "in", tab: info.id, connection: t.info.connection_id, d });
+      } else { if (!ops.typed(t, d)) return; wsSend({ t: "in", tab: info.id, connection: t.info.connection_id, d }); }
     });
+    ops.links(t);
     let selT = 0;
     term.onSelectionChange(() => { const cs = (t.info.view || {}).copy_on_select; if ((cs ? cs === "on" : S.settings.copy_on_select) && term.hasSelection()) { clearTimeout(selT); selT = setTimeout(() => term.hasSelection() && clipWrite(term.getSelection()), 120); } });
     term.attachCustomKeyEventHandler(e => keyHandler(e, t));
@@ -229,6 +230,7 @@ function ensureTab(info) {
   if (info.color) t.wrap.style.setProperty("--tc", info.color); else t.wrap.style.removeProperty("--tc");
   t.wrap.classList.toggle("coloured", !!info.color);
   $(".tt", t.wrap).textContent = info.title;
+  t.wrap.classList.toggle("prod", !!info.prod);
   $(".dot", t.wrap).className = "dot " + info.status;
   hudState(t, was);
   renderTabbar(); renderStatus(); updateEmpty(); typeof renderMultibar === "function" && renderMultibar();
@@ -345,7 +347,7 @@ function renderTabbar() {
       <span class="dot ${i.status}"></span><button class="t-title" aria-current="${current}" aria-label="${esc(i.title)} · ${esc(i.status)}">${esc(i.title)}</button>
       ${current ? '<b class="current-tag">Current</b>' : '<b class="unread-tag">New</b>'}
       <b class="ai-mark" title="${aiOn() ? "AI is on. Brain can work in this tab, after you approve each command" : "AI is off. Nothing from this tab goes to an AI"}">${aiOn() ? "AI" : "NO AI"}</b>
-      ${waiting.has(id) ? '<b class="asked-tag" title="Brain asks to use this tab. See the card in the chat.">Brain asks</b>' : ""}${state ? `<b class="tab-state">${esc(state)}</b>` : ""}${i.recording ? '<span class="rec">●REC</span>' : ""}<button class="x" title="Close" aria-label="Close ${esc(i.title)}">✕</button>`;
+      ${i.prod ? '<b class="prod-tag" title="Production system. DVSynq asks before a red command is sent here. Right-click the tab to change it.">PROD</b>' : ""}${waiting.has(id) ? '<b class="asked-tag" title="Brain asks to use this tab. See the card in the chat.">Brain asks</b>' : ""}${state ? `<b class="tab-state">${esc(state)}</b>` : ""}${i.recording ? '<span class="rec">●REC</span>' : ""}<button class="x" title="Close" aria-label="Close ${esc(i.title)}">✕</button>`;
     el.onclick = e => { if (e.target.type === "checkbox") { t.sel = e.target.checked; sendUI(); renderTabbar(); renderMultibar(); return; } if (e.target.classList.contains("x")) return closeTab(id); activate(id); };
     el.oncontextmenu = e => { e.preventDefault(); tabMenu(e, t); };
     el.ondblclick = () => renameTab(t);
@@ -406,6 +408,7 @@ function sendRoute(r, d, hist) {
     toast("Sending stopped. A terminal changed. Check prior output before retrying.", "error");
     return false;
   }
+  if (!ops.sent(r, d)) return false;
   wsSend({ t: "in", tabs: r.ids, connections: r.connections, d, hist });
   return true;
 }
@@ -675,6 +678,7 @@ function editSession(s, opt = {}) {
       <div class="col"><button type="button" id="f-sload">Load</button><button type="button" id="f-ssave">Save</button><button type="button" id="f-sdel">Delete</button></div></div>
     <label>Close window on exit</label>${radios("f-coe", [["always", "Always"], ["", "Never"], ["clean", "Only on clean exit"]], d.close_on_exit)}
     <label>Tab colour</label><div class="row"><input id="f-color" type="color" value="${esc(d.color || "#2f81f7")}"><label class="chk"><input type="checkbox" id="f-nocolor" ${d.color ? "" : "checked"}> automatic</label></div>
+    <label>Production system</label><select id="f-prod" title="Production gets a red PROD mark, and DVSynq asks before it sends a red command">${[["", "By its name, folder or host"], ["on", "Yes"], ["off", "No"]].map(([k, l]) => `<option value="${k}" ${(d.production || "") === k ? "selected" : ""}>${l}</option>`).join("")}</select>
     <label>Notes</label><textarea id="f-notes" rows="2">${esc(d.notes || "")}</textarea>`)}
   ${pane("logging", `<h4>Session logging</h4>
     <label></label><label class="chk"><input type="checkbox" id="f-log" ${d.log_session ? "checked" : ""}> log all session output to a file (Logs folder)</label>
@@ -857,7 +861,7 @@ function editSession(s, opt = {}) {
     const pxt = v("f-pxt");
     const body = {
       ...d, name: v("f-name"), folder: v("f-folder"), protocol: v("f-protocol"), host: v("f-host").trim(), port: +v("f-port"), username: v("f-username").trim(),
-      color: c("f-nocolor") ? "" : v("f-color"), notes: v("f-notes"), close_on_exit: rv("f-coe"), log_session: c("f-log"), highlight: c("f-hl"), encoding: v("f-enc"),
+      color: c("f-nocolor") ? "" : v("f-color"), notes: v("f-notes"), production: v("f-prod"), close_on_exit: rv("f-coe"), log_session: c("f-log"), highlight: c("f-hl"), encoding: v("f-enc"),
       convert_eol: c("f-eol"), local_echo: rv("f-lecho"), no_bracketed_paste: c("f-nobp"), remote_title: c("f-rtitle"), confirm_close: rv("f-cc"),
       right_click: rv("f-rc"), copy_on_select: rv("f-cos"), tcp_nodelay: c("f-nodelay"),
       backspace: rv("f-bs"), bell: rv("f-bell"), cols: +v("f-cols") || 0, rows: +v("f-rows") || 0, scrollback: (+v("f-sb") === st.scrollback ? 0 : Math.min(+v("f-sb") || 0, 1000000)), window_title: v("f-wt").trim(),
@@ -963,6 +967,7 @@ function tabMenu(e, t) {
     ["Reconnect", () => tabAction(t.id, "reconnect")],
     ["Rename…", () => renameTab(t)],
     ["Colour…", () => colourPicker(t)],
+    [(i.prod ? "☑ " : "☐ ") + "Production system", () => tabAction(t.id, "production", { value: i.prod ? "off" : "on" })],
     "-",
     [i.recording ? "■ Stop macro recording" : "● Record macro", () => i.recording ? tabAction(t.id, "record_stop", { name: prompt("Macro name", "macro-" + Date.now() % 100000) || "" }) : tabAction(t.id, "record_start")],
     ["Start logging", async () => { const r = await tabAction(t.id, "log_start"); r && toast("Logging to " + r.file, "ok"); }],
@@ -999,6 +1004,7 @@ function termMenu(e, t) {
   menu(e, [
     ["Copy", () => clipWrite(sel)], ["Paste", () => pasteInto(t)],
     ["Explain selection with AI", () => explainSelection(), "ai"],
+    ["Command deck…", () => deck()], ["Last output as table or tree…", () => outputView()],
     ["Find…", () => findBox(t)], ["Replace in copy…", () => SearchUI.open(true,t)], ["Select all", () => t.term.selectAll()], ["Clear scrollback", () => t.term.clear()],
     ["Send Ctrl+C", () => wsSend({ t: "in", tab: t.id, connection: t.info.connection_id, d: "\x03" })],
     "-",
@@ -2205,6 +2211,7 @@ function settingsDlg() {
     <label></label><label class="chk"><input type="checkbox" id="s-restore" ${st.restore_last_layout ? "checked" : ""}> restore last layout at startup</label>
     <label></label><label class="chk"><input type="checkbox" id="s-sftp" ${st.sftp_auto_open ? "checked" : ""}> open SFTP panel when an SSH session connects (MobaXterm) - off = plain terminal, like PuTTY</label>
     <label></label><label class="chk"><input type="checkbox" id="s-latency" ${st.show_latency ? "checked" : ""}> show live latency on tabs (sends an SSH keepalive every 20 s)</label>
+    <label></label><label class="chk"><input type="checkbox" id="s-prodguard" ${st.prod_guard !== false ? "checked" : ""}> ask before a red command is sent to a production system</label>
     <label></label><label class="chk"><input type="checkbox" id="s-confirm" ${st.confirm_close_tab ? "checked" : ""}> confirm before closing connected tabs</label>
     <label></label><label class="chk"><input type="checkbox" id="s-logall" ${st.log_all_sessions ? "checked" : ""}> log all sessions</label>
     <label></label><label class="chk"><input type="checkbox" id="s-logts" ${st.log_timestamps ? "checked" : ""}> timestamp every log line</label>
@@ -2490,7 +2497,7 @@ function settingsDlg() {
     const v = id => $("#" + id).value, c = id => $("#" + id).checked;
     const rules = $$("#hl-rows .hl-row").map(r => ({ pattern: $(".p", r).value, color: $(".c", r).value, ignore_case: $(".i", r).checked, enabled: $(".e", r).checked })).filter(r => r.pattern);
     const body = {
-      futuristic: c("s-future"), theme: v("s-theme"), term_theme: v("s-termtheme"), tab_colors: v("s-tabcolors"), default_protocol: v("s-proto"), default_username: v("s-user"), keepalive_seconds: +v("s-ka"), restore_last_layout: c("s-restore"),
+      futuristic: c("s-future"), prod_guard: c("s-prodguard"), theme: v("s-theme"), term_theme: v("s-termtheme"), tab_colors: v("s-tabcolors"), default_protocol: v("s-proto"), default_username: v("s-user"), keepalive_seconds: +v("s-ka"), restore_last_layout: c("s-restore"),
       sftp_auto_open: c("s-sftp"), show_latency: c("s-latency"), confirm_close_tab: c("s-confirm"), log_all_sessions: c("s-logall"), log_timestamps: c("s-logts"), mop_to_memory: c("s-mopmem"), cheatsheet_to_memory: c("s-csmem"), putty_path: v("s-putty"), winscp_path: v("s-winscp"),
       font_family: v("s-font"), font_size: +v("s-fs"), scrollback: Math.max(1000, Math.min(+v("s-sb") || 100000, 1000000)), cursor_blink: c("s-blink"), copy_on_select: c("s-cos"), right_click_paste: c("s-rcp"),
       highlight_enabled: c("s-hl"), highlight_rules: rules,
@@ -2525,7 +2532,7 @@ function palette() {
     { label: "Screenshots of all tabs", k: "screenshot", fn: () => shoot("all") },
     { label: "Screenshot of the DVSynq window", k: "screenshot", fn: () => shoot("window") },
     { label: "Export terminal output…", k: "export output log all tabs", fn: () => exportTerminals() },
-    { label: "Print…", k: "action", fn: () => printCurrent() }, { label: "Futuristic look on / off", k: "view", fn: () => setFuture(S.settings.futuristic === false) }, { label: "Full screen", k: "view", fn: () => fullScreen() }, { label: "Reopen closed tab", k: "action", fn: () => reopenTab() },
+    { label: "Print…", k: "action", fn: () => printCurrent() }, { label: "Command deck", k: "action", fn: () => deck() }, { label: "Last output as table or tree", k: "action", fn: () => outputView() }, { label: "Futuristic look on / off", k: "view", fn: () => setFuture(S.settings.futuristic === false) }, { label: "Full screen", k: "view", fn: () => fullScreen() }, { label: "Reopen closed tab", k: "action", fn: () => reopenTab() },
     { label: "Export chats…", k: "export chats commands summaries", fn: () => exportChats() },
     { label: "Find in all tabs…", k: "search Ctrl+Shift+H", fn: () => globalShortcutsExtra.h() },
     { label: "Filter lines (grep output)…", k: "tool Ctrl+Shift+L", fn: () => filterDlg() },

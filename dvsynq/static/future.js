@@ -17,7 +17,7 @@ const setFuture = guard(async on => { S.settings = await post("/api/settings", {
 function hudState(t, was) {
   const h = $(".hud", t.wrap); if (!h) return;
   if (!h.firstChild) {
-    h.innerHTML = `<span class="hud-led"></span><b class="hud-state"></b><span class="hud-name"></span><span class="hud-line"></span><canvas width="120" height="14"></canvas><span class="hud-rate"></span><span class="hud-up"></span><span class="hud-size"></span>`;
+    h.innerHTML = `<span class="hud-led"></span><b class="hud-state"></b><span class="hud-name"></span><b class="hud-prod">PRODUCTION</b><span class="hud-ctx" title="Kubernetes context and namespace of your last kubectl command here"></span><span class="hud-line"></span><span class="hud-cmd" title="Time of the last command"></span><canvas width="120" height="14"></canvas><span class="hud-rate"></span><span class="hud-up"></span><span class="hud-size"></span>`;
     t.hud = { now: 0, secs: [], sig: "" };
   }
   const st = t.info.status || "connecting";
@@ -27,7 +27,7 @@ function hudState(t, was) {
   if (was && was !== "connected" && st === "connected" && futureOn()) { t.wrap.classList.add("linked"); setTimeout(() => t.wrap.classList.remove("linked"), 900); }
   hudDraw(t);
 }
-function hudData(t, n) { t.info.bytes_in = (t.info.bytes_in || 0) + n; if (t.hud) t.hud.now += n; }
+function hudData(t, n) { ops.output(t); t.info.bytes_in = (t.info.bytes_in || 0) + n; if (t.hud) t.hud.now += n; }
 const hudRate = n => n >= 1048576 ? (n / 1048576).toFixed(1) + " MB/s" : n >= 1024 ? (n / 1024).toFixed(1) + " KB/s" : n + " B/s";
 function hudTime(from) {
   const s = Math.max(0, Math.floor(Date.now() / 1000 - from)), p = n => String(n).padStart(2, "0"), d = Math.floor(s / 86400);
@@ -38,6 +38,7 @@ function hudDraw(t) {
   const live = t.info.status === "connected", q = t.hud.secs;
   $(".hud-rate", h).textContent = live ? "↓ " + hudRate(q.at(-1) || 0) : "";
   $(".hud-up", h).textContent = live && t.info.connected_at ? "UP " + hudTime(t.info.connected_at) : "";
+  ops.hud(t, h);
   $(".hud-size", h).textContent = `${t.term.cols}×${t.term.rows}`;
   const css = getComputedStyle(document.body), c1 = css.getPropertyValue("--acc").trim(), c2 = css.getPropertyValue("--acc2").trim(), sig = q.join() + c1 + c2;
   if (sig === t.hud.sig) return;                            // nothing new: nothing is drawn

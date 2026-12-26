@@ -64,6 +64,16 @@ Press **Ctrl+/** for a searchable list.
 | Ctrl+P | Print the selection, or the output of this tab |
 | Ctrl+Shift+Home, Ctrl+Shift+End | Start, end of the output (Shift+PgUp and Shift+PgDn by page, Ctrl+Shift+↑ and ↓ by line) |
 
+## DevOps tools
+
+| Keys | Action |
+|---|---|
+| Ctrl+Shift+Q | Command deck |
+| Ctrl+Shift+9 | Last output as a table or tree |
+| Ctrl + click | Commands for a pod, address, service or file in the output |
+| Ctrl+Alt+↑, Ctrl+Alt+↓ | Previous, next command in the output |
+| Ctrl+Alt+PgUp, Ctrl+Alt+PgDn | Previous, next error |
+
 ## Brain
 
 | Keys | Action |

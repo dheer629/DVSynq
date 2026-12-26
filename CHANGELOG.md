@@ -2,6 +2,17 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.1.48 (2026-12-26)
+
+**Added: [DevOps tools](https://github.com/dheer629/DVSynq/blob/main/docs/devops-tools.md)**, all without AI. Commands are typed at the prompt, you press Enter.
+
+- **Command deck** (Ctrl+Shift+Q): 163 commands for Kubernetes, Helm, GitOps, containers, Linux, network, certificates, Git, Terraform and data, filled in from what is on the screen, each with its safety colour.
+- **Ctrl + click** on a pod, deployment, service, node, address, unit, image or file in the output: the right commands for it.
+- **Last output as a table or a JSON tree** (Ctrl+Shift+9): sort, filter, copy, save as CSV, copy a `jq` path.
+- **Production guard:** production tabs are marked in red, and a red command there asks first. Set it with a right-click on the tab.
+- The header shows how long the last command took, and the context and namespace of your last `kubectl`. A message tells you when a long command in another tab is finished.
+- **Ctrl+Alt+↑ and ↓** jump between commands, **Ctrl+Alt+PgUp and PgDn** between errors.
+
 ## 1.1.47 (2026-12-26)
 
 **Added**

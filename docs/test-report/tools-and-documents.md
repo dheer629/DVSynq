@@ -19,7 +19,7 @@
 
 ## TC-208 Network tools: all six, and no command injection
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -79,7 +79,7 @@
 
 ## TC-211 Text workbench: every tool with a known result
 
-**✅ Passed** · 3.4 s
+**✅ Passed** · 3.2 s
 
 **Steps**
 
@@ -147,7 +147,7 @@
 
 ## TC-214 Documents: new MOP and cheat sheet, open, folder, delete
 
-**✅ Passed** · 6.6 s
+**✅ Passed** · 6.4 s
 
 **Steps**
 

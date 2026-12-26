@@ -19,7 +19,7 @@ import time
 import uuid
 from typing import Any, Callable
 
-from .config import Store
+from .config import Store, production
 from .transports import TRANSPORTS, NeedPassword, Transport, TransportError
 
 ANSI_RE = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)|\x1b[PX^_][^\x1b]*\x1b\\|\x1b[()][0-9A-Za-z]|\x1b[=>78DEHMNOZc]")
@@ -160,7 +160,7 @@ class Tab:
             "recording": self.recording is not None, "latency_ms": self.latency_ms,
             "tunnels": [tn.info() for tn in self.tunnels],
             "view": {k: self.session.get(k) for k in VIEW_KEYS if self.session.get(k)},
-            "lines": len(self.lines),
+            "lines": len(self.lines), "prod": production(self.session, self.title),
         }
 
     @property

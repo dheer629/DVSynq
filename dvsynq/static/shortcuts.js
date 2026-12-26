@@ -311,7 +311,8 @@ function shortcutGuide() {
       ["Ctrl+X / Ctrl+Z / Ctrl+Y","Cut / undo / redo in text fields"],
       ["Ctrl+Insert / Shift+Insert","Copy selection / paste in terminal"],
       ["Ctrl++ / Ctrl+− / Ctrl+0","Zoom in / out / restore font size"],
-      ["Ctrl+Shift+P / Ctrl+,","Command palette / settings"],["F11","Full screen"],["Ctrl+Shift+Home / End","Start / end of the terminal output"],
+      ["Ctrl+Shift+Q","Command deck: DevOps commands filled in from the screen"],["Ctrl+Shift+9","Last output as a table or tree"],["Ctrl + click","On a pod, IP, service, file …: commands for it"],
+      ["Ctrl+Alt+↑ / ↓","Previous / next command in the output"],["Ctrl+Alt+PgUp / PgDn","Previous / next error"],["Ctrl+Shift+P / Ctrl+,","Command palette / settings"],["F11","Full screen"],["Ctrl+Shift+Home / End","Start / end of the terminal output"],
       ["Ctrl+F1 / F1 / Ctrl+/","Toggle toolbar / user guide / shortcuts"]
     ]
   };

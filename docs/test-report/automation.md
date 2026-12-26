@@ -4,7 +4,7 @@
 
 ## TC-154 DVSynq Flow: snippets, macros, MultiExec and scripts in one panel
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -71,7 +71,7 @@
 
 ## TC-158 Snippet menu: every entry; delete a macro
 
-**✅ Passed** · 4.2 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -112,7 +112,7 @@
 
 ## TC-160 SecureCRT-style Python script (dt API)
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 

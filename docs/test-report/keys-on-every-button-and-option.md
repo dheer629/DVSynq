@@ -27,7 +27,7 @@
 - ✅ Alt+S, session: each of 14 entries has its own underlined letter
 - ✅ Alt+S, session: every letter runs its own entry
 - ✅ Alt+S, session: the letter is part of the name
-- ✅ Alt+T, tools: each of 17 entries has its own underlined letter
+- ✅ Alt+T, tools: each of 19 entries has its own underlined letter
 - ✅ Alt+T, tools: every letter runs its own entry
 - ✅ Alt+T, tools: the letter is part of the name
 - ✅ Alt+A, ai: each of 7 entries has its own underlined letter
@@ -58,7 +58,7 @@
 
 ## TC-051 Right-click menus: an underlined letter on every entry
 
-**✅ Passed** · 6.0 s
+**✅ Passed** · 6.1 s
 
 **Steps**
 
@@ -73,10 +73,10 @@
 - ✅ Folder: each of 7 entries has its own underlined letter
 - ✅ Folder: every letter runs its own entry
 - ✅ Folder: the letter is part of the name
-- ✅ Tab: each of 17 entries has its own underlined letter
+- ✅ Tab: each of 18 entries has its own underlined letter
 - ✅ Tab: every letter runs its own entry
 - ✅ Tab: the letter is part of the name
-- ✅ Terminal: each of 9 entries has its own underlined letter
+- ✅ Terminal: each of 11 entries has its own underlined letter
 - ✅ Terminal: every letter runs its own entry
 - ✅ Terminal: the letter is part of the name
 - ✅ Panel: each of 8 entries has its own underlined letter
@@ -157,7 +157,7 @@
 
 ## TC-054 Alt in dialogs: a key on every option
 
-**✅ Passed** · 9.1 s
+**✅ Passed** · 8.8 s
 
 **Steps**
 
@@ -170,7 +170,7 @@
 - ✅ Settings: 37 buttons and fields, each with its own key
 - ✅ Settings: every key presses its own button
 - ✅ Settings: Esc hides the keys, the dialog stays open
-- ✅ Session window: 47 buttons and fields, each with its own key
+- ✅ Session window: 48 buttons and fields, each with its own key
 - ✅ Session window: every key presses its own button
 - ✅ Session window: Esc hides the keys, the dialog stays open
 - ✅ Screenshots: 14 buttons and fields, each with its own key
@@ -296,7 +296,7 @@
 
 ## TC-058 File lists with the keys of Windows Explorer
 
-**✅ Passed** · 9.7 s
+**✅ Passed** · 9.8 s
 
 **Steps**
 
@@ -325,7 +325,7 @@
 
 ## TC-059 Dialogs with the standard keys
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 

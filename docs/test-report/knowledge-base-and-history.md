@@ -4,7 +4,7 @@
 
 ## TC-219 Knowledge base panel
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -19,7 +19,7 @@
 
 ## TC-220 Upload real runbooks in 6 formats + a scanned PDF
 
-**✅ Passed** · 6.2 s
+**✅ Passed** · 6.1 s
 
 **Steps**
 
@@ -180,7 +180,7 @@
 
 ## TC-229 User cheat sheets are filed in the RAG folder automatically
 
-**✅ Passed** · 4.5 s
+**✅ Passed** · 4.4 s
 
 **Steps**
 
@@ -211,14 +211,14 @@
 **Checked results**
 
 - ✅ all uploaded documents still indexed after restart
-- ✅ restart re-index 21 ms using cached PDF/Office text
+- ✅ restart re-index 20 ms using cached PDF/Office text
 - ✅ same answer after restart
 
 ![TC-230: Persistence across restart (extraction cache reused)](images/tc-230.webp)
 
-## TC-231 Scale: 300 runbooks (3.4 MB, 5609 passages)
+## TC-231 Scale: 300 runbooks (3.4 MB, 5610 passages)
 
-**✅ Passed** · 0.62 s
+**✅ Passed** · 0.63 s
 
 **Steps**
 
@@ -231,7 +231,7 @@
 - ✅ median search 4 ms
 - ✅ needle-in-haystack: 20/20 unique markers found at rank 1
 
-![TC-231: Scale: 300 runbooks (3.4 MB, 5609 passages)](images/tc-231.webp)
+![TC-231: Scale: 300 runbooks (3.4 MB, 5610 passages)](images/tc-231.webp)
 
 ## TC-232 Knowledge base search + article
 
@@ -352,7 +352,7 @@
 
 - ✅ Hindi + emoji text searchable
 - ✅ tab-separated file indexed
-- ✅ 5 MB single-line minified JSON: needle found in 4 ms, cited as line 1
+- ✅ 5 MB single-line minified JSON: needle found in 3 ms, cited as line 1
 
 ![TC-238: Content corner cases: Hindi/emoji, tabs, 5 MB single line](images/tc-238.webp)
 
@@ -391,7 +391,7 @@
 
 ## TC-241 Upload images and scans: PNG, JPG photo, thin-font photo, GIF, BMP, WEBP, TIFF, tiny, huge, transparent, EXIF, blank, corrupt, scanned PDF
 
-**✅ Passed** · 41.1 s
+**✅ Passed** · 40.0 s
 
 **Steps**
 
@@ -399,7 +399,7 @@
 
 **Checked results**
 
-- ✅ 14 images / scanned docs uploaded and OCR'd in 40.3 s
+- ✅ 14 images / scanned docs uploaded and OCR'd in 39.2 s
 - ✅ terminal_screenshot.png: OCR text found by search (rank 1)
 - ✅ whiteboard_photo.jpg: OCR text found by search (rank 1)
 - ✅ whiteboard_thin_font.jpg: OCR text found by search (rank 1)
@@ -437,7 +437,7 @@
 
 ## TC-243 Restart: OCR results cached (no re-OCR), everything still searchable
 
-**✅ Passed** · 0.41 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -447,14 +447,14 @@
 
 **Checked results**
 
-- ✅ re-index after restart 0.41 s (13 images would take ~15 s to OCR again)
+- ✅ re-index after restart 0.40 s (13 images would take ~15 s to OCR again)
 - ✅ image + Notepad++ needles still found
 
 ![TC-243: Restart: OCR results cached (no re-OCR), everything still searchable](images/tc-243.webp)
 
 ## TC-244 AI: screenshot to a text-only model (OCR), RAG answer from a whiteboard photo
 
-**✅ Passed** · 6.1 s
+**✅ Passed** · 6.0 s
 
 **Steps**
 
@@ -491,7 +491,7 @@
 
 ## TC-246 Memory panel: write an article, re-index, open, delete
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 

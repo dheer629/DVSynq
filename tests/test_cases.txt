@@ -316,6 +316,15 @@ future|Futuristic look: large output|Print 3 MB with and without the look;Compar
 future|Futuristic look: on, off|Switch in the View menu, Settings and the command palette;Reload;Try four themes and high contrast
 future|Futuristic look: connection|Close and reopen a connection;Turn on 'reduce motion'
 
+[DevOps tools]
+devops|Command deck|Print a list of pods;Open the deck, search a command and fill it in;Count the bytes sent to the server;Try spaces, quotes and line breaks in a value
+devops|Ctrl + click|Ctrl + click a pod, unit, address, file and image;Choose a command from the menu;Click a path that covers two lines
+devops|Output as a table|Open pods, df and ps as a table;Sort, filter and copy;Open JSON and run a copied path in jq
+devops|Question before a red|Mark a session as production;Run red commands: typed, pasted, from the history and the command bar;Answer No and Yes;Turn the question off
+devops|Time of a command|Run a command of two seconds;Run kubectl with a context;Let a long command end in another tab
+devops|Jump between|Print several outputs with an error;Press the keys;Try them in a full-screen program
+devops|DevOps features: quiet|Wait and check that nothing is sent;Print 60,000 lines and read the screen
+
 [AI features off and on]
 aiswitch|Turn AI features off|Let Brain ask for approval;Choose AI > Turn off AI features;Answer No, then Yes
 aiswitch|Off: no AI in any menu|Open every menu, panel and dialog, the command palette, About and Settings;Look for anything AI in texts and tooltips

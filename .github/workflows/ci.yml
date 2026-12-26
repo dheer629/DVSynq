@@ -145,6 +145,9 @@ jobs:
           python -c "import xml.etree.ElementTree as ET; cases=ET.parse('platform.xml').findall('.//testcase'); assert len(cases)==4 and all(c.find('skipped') is None for c in cases)"
       - name: Real Kubernetes (kind) with a healthy deployment and a crash-looping pod
         run: sudo bash tests/e2e/setup_kind.sh
+      - name: Command deck against the real kubectl
+        if: always()
+        run: python -m pytest -q -rs tests/test_v148.py
       - name: DVSynq AI brand + product ecosystem (Connect, Transfer SFTP/SCP, Kube, Pulse, Memory, Flow, Insight, Vault) + dvsynq CLI
         if: always()
         run: |
@@ -207,6 +210,15 @@ jobs:
           rc=$?
           sudo chown -R "$USER" e2e_out
           python tests/e2e/make_ui_report.py e2e_out/future
+          exit $rc
+      - name: DevOps tools (command deck, Ctrl + click, tables, production guard)
+        if: always()
+        run: |
+          set +e
+          sudo -E env "PATH=$PATH" python tests/e2e/devops_sweep.py --out e2e_out/devops
+          rc=$?
+          sudo chown -R "$USER" e2e_out
+          python tests/e2e/make_ui_report.py e2e_out/devops
           exit $rc
       - name: Real public data (logs of 16 systems, thousands of command pages)
         if: always()

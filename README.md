@@ -30,6 +30,7 @@ You can use everything except Brain without an AI account. The **AI ON** button 
 | **[Tunnel](docs/tunnels.md)** | Local, remote and SOCKS forwards. Sessions that depend on another session's tunnel open it first. Every forward can be tested. |
 | **[Transfer files](docs/file-transfer.md)** | Two-pane SFTP and SCP with drag and drop, a queue and a remote editor. |
 | **[Check clusters and hosts](docs/kubernetes-and-monitoring.md)** | Kubernetes health sweep, logs and events. CPU, memory and disk of every open host. |
+| **[Work faster on the command line](docs/devops-tools.md)** | 160 DevOps commands, filled in from what is on the screen. Ctrl+click a pod, address or file for the right command. Any output as a table or JSON tree. A question before a dangerous command on production. |
 | **[Ask Brain](docs/brain.md)** | Investigate, explain and document. Works with 16 providers, your company's AI gateway or a model on your own PC. |
 | **[Keep what you learn](docs/knowledge-and-documents.md)** | Search your runbooks locally, and turn work into procedures and cheat sheets. |
 
@@ -49,7 +50,7 @@ You can use everything except Brain without an AI account. The **AI ON** button 
 2. Compare the file with `SHA256SUMS.txt` from the same release:
 
    ```powershell
-   Get-FileHash .\DVSynq-Setup-1.1.47.exe -Algorithm SHA256
+   Get-FileHash .\DVSynq-Setup-1.1.48.exe -Algorithm SHA256
    ```
 
 3. Start DVSynq, press **Ctrl+T**, type `user@host` and press Enter.
@@ -69,7 +70,7 @@ Screenshots show the current version with an invented demo company. Cluster data
 
 ## Tested
 
-The [test report](docs/test-report/README.md) lists every feature and each of the 330 test cases, with steps, checked results and pictures.
+The [test report](docs/test-report/README.md) lists every feature and each of the 337 test cases, with steps, checked results and pictures.
 
 ## Command line
 

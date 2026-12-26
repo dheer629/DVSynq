@@ -1,6 +1,6 @@
 # DVSynq AI documentation
 
-Start with [Getting started](getting-started.md) if DVSynq is new to you. Every guide is also in the [PDF](releases/DVSynq-User-Guide-1.1.47.pdf).
+Start with [Getting started](getting-started.md) if DVSynq is new to you. Every guide is also in the [PDF](releases/DVSynq-User-Guide-1.1.48.pdf).
 
 ## Guides
 
@@ -12,6 +12,7 @@ Start with [Getting started](getting-started.md) if DVSynq is new to you. Every 
 | [Tunnels](tunnels.md) | Port forwards, sessions that depend on a gateway, checking and repairing |
 | [File transfer](file-transfer.md) | SFTP and SCP, the queue, editing remote files |
 | [Kubernetes and monitoring](kubernetes-and-monitoring.md) | Kube panel, Pulse host health, certificates |
+| [DevOps tools](devops-tools.md) | Command deck, commands for what you click, tables and JSON, production guard |
 | [Brain, the AI assistant](brain.md) | Asking, approving commands, queue, tabs, attachments, Safe diagnosis |
 | [AI providers](ai-providers.md) | Accounts and keys, company sign-in, custom APIs, AI on your own PC |
 | [Knowledge and documents](knowledge-and-documents.md) | Runbook search, command history, procedures, cheat sheets |

@@ -12,7 +12,7 @@ const DIRECT_KEYS = {
   "Memory (knowledge base, history)": "Ctrl+Shift+6", "Documents / MOPs": "Ctrl+Shift+7", "Knowledge base": "Ctrl+Shift+6", "Documents": "Ctrl+Shift+7", "SFTP": "Ctrl+Shift+8", "AI agent": "Ctrl+Shift+A",
   "Screenshots of all tabs": "Ctrl+Shift+F10", "All tabs": "Ctrl+Shift+F10", "Screenshot of the DVSynq window": "Ctrl+Shift+F11", "The whole DVSynq window": "Ctrl+Shift+F11",
   "Export output of terminals": "Ctrl+Shift+S", "Export output": "Ctrl+Shift+S", "Export terminal output": "Ctrl+Shift+S",
-  "New session": "Ctrl+N", "Print": "Ctrl+P", "Full screen": "F11", "Reopen closed tab": "Ctrl+Shift+T", "Settings": "Ctrl+,", "Import sessions / restore configuration": "Ctrl+Shift+I", "User guide": "F1", "Toggle MultiExec": "Ctrl+Shift+M", "Save tab output to file": "Ctrl+S",
+  "New session": "Ctrl+N", "Command deck": "Ctrl+Shift+Q", "Last output as table or tree": "Ctrl+Shift+9", "Print": "Ctrl+P", "Full screen": "F11", "Reopen closed tab": "Ctrl+Shift+T", "Settings": "Ctrl+,", "Import sessions / restore configuration": "Ctrl+Shift+I", "User guide": "F1", "Toggle MultiExec": "Ctrl+Shift+M", "Save tab output to file": "Ctrl+S",
   "View: grid": "Ctrl+Shift+G", "Minimal look (SuperPuTTY style)": "Ctrl+F1", "Full toolbar (all buttons)": "Ctrl+F1",
 };
 const PANEL_KEYS = ["sessions", "tunnels", "snippets", "kube", "pulse", "kb", "docs", "sftp"];   // Ctrl+Shift+1 … 8

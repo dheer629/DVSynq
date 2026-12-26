@@ -279,7 +279,7 @@ async def run(out: Path, only: str = ""):
         CHECKS = {"f-nocolor": False, "f-log": True, "f-eol": True, "f-hl": False, "f-nobp": True, "f-rtitle": True, "f-reconnect": True, "f-nodelay": False, "f-pxl": True, "f-comp": True,
                   "f-savepw": True, "f-agentfwd": True, "f-x11": True, "f-lall": True, "f-rall": True}
         RADIOS = {"f-coe": "always", "f-lecho": "on", "f-bs": "ctrl-h", "f-bell": "sound", "f-cur": "bar", "f-blink": "off", "f-cc": "off", "f-rc": "menu", "f-cos": "off"}
-        SELECTS = {"f-enc": "utf-8", "f-tt": "dracula", "f-pxt": "http", "f-auth": "password", "f-parity": "E", "f-sbits": "2"}
+        SELECTS = {"f-prod": "on", "f-enc": "utf-8", "f-tt": "dracula", "f-pxt": "http", "f-auth": "password", "f-parity": "E", "f-sbits": "2"}
 
         async def read_form():
             return await js("""(() => { const o = {}; for (const e of document.querySelectorAll('.pcfg [id^=f-]')) if (['INPUT','TEXTAREA','SELECT'].includes(e.tagName) && !e.multiple)
@@ -716,6 +716,15 @@ async def run(out: Path, only: str = ""):
                 S(r, "Tools > " + label, want in got, got)
                 await shot("_" + label.replace(" ", "-").lower())
                 await W.close_modal()
+            await menu_item("tools", "Command deck")
+            S(r, "Tools > Command deck", "Command deck" in await modal_title() and await pg.locator("#dk-list .dk-i").count() > 150)
+            await W.close_modal()
+            await js("(() => { S.tabs.get(S.active).term.write('\\r\\nNAME   READY\\r\\nweb    1/1\\r\\n'); })()")
+            await pg.wait_for_timeout(200)
+            await js("(() => { const t = S.tabs.get(S.active).term, b = t.buffer.active; t.selectLines(b.baseY + b.cursorY - 2, b.baseY + b.cursorY - 1); })()")
+            await menu_item("tools", "Last output as table")
+            S(r, "Tools > Last output as table or tree", "Table" in await modal_title() and await pg.locator(".tv tbody tr").count() == 1, await toast_text())
+            await W.close_modal()
             await menu_item("tools", "Command palette")
             S(r, "Tools > Command palette", await pg.locator("#pal-q").count() == 1)
             await W.close_modal()

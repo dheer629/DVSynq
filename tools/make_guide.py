@@ -21,7 +21,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DOCS = ROOT / "docs"
 REPO = "https://github.com/dheer629/DVSynq"
 PAGES = ["getting-started", "sessions", "terminal", "tunnels", "file-transfer", "kubernetes-and-monitoring", "brain", "ai-providers",
-         "knowledge-and-documents", "automation", "personalize", "command-line", "keyboard-shortcuts", "files-and-settings", "troubleshooting"]
+         "devops-tools", "knowledge-and-documents", "automation", "personalize", "command-line", "keyboard-shortcuts", "files-and-settings", "troubleshooting"]
 LINK = re.compile(r"(!?)\[((?:[^\[\]]|\[[^\]]*\])*)\]\(([^)\s]+)\)")
 
 CSS = """*{box-sizing:border-box}html{scroll-padding-top:60px}body{margin:0;background:#eef2f5;color:#1b2733;font:15px/1.55 "Segoe UI",Arial,sans-serif}

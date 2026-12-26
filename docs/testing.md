@@ -14,6 +14,7 @@ The [test report](test-report/README.md) shows every feature, every test case wi
 | `chat_sweep` | Queue, Send now, approval cards, colours, opening sessions, versions, reload |
 | `aiswitch_sweep` | AI features off: nothing AI is left in the window, no request leaves, all else works. On again: all is as before |
 | `future_sweep` | The futuristic look: values are true, no line is hidden, large output is as quick as without it, themes and high contrast |
+| `devops_sweep` | Command deck, Ctrl + click, tables and JSON, production guard, time, context and jumping. Nothing runs by itself |
 | `realdata_sweep` | Real public data: server logs of 16 systems from [loghub](https://github.com/logpai/loghub) and command pages from [tldr](https://github.com/tldr-pages/tldr), fetched at fixed versions. Transfer, terminal, filter, log analysis, Safe diagnosis, Memory search and session log are compared with the files, `grep` and the experts' labels |
 | `capture_sweep` | Screenshots, hiding and blacking out, export of chats and terminal output |
 | `keys_sweep` | A key on every menu entry, button and option. Types every one of them |

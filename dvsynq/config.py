@@ -13,6 +13,7 @@ import base64
 import copy
 import json
 import os
+import re
 import sys
 import threading
 import time
@@ -83,6 +84,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "start_minimal": True,            # every start: menus + quick connect + sessions + terminals only
     "settings_rev": 3,
     "tree_hosts": False,      # session tree shows host/IP on hover only (View -> Always show host/IP)
+    "prod_guard": True,       # ask before a red command is sent to a production system
     "futuristic": True,       # terminal look: live header, glow and frame (View -> Futuristic look); False = plain
     "show_cmdbar": True,      # bottom command bar (View -> Command bar); Ctrl+Shift+B shows it for multi-tab
     "highlight_enabled": True,
@@ -253,6 +255,7 @@ SESSION_FIELDS: dict[str, Any] = {
     "connect_first": "",   # id of the session that must be connected first (provides this one's proxy / tunnel)
     "putty_session": "",   # SuperPuTTY: name of the PuTTY saved session it loads (tunnels/key inherited on import)
     "identity": "",        # credential-vault identity id (overrides username/auth/key/password)
+    "production": "",      # on | off | "" = by name, folder and host (PROD mark, question before red commands)
     "x11": False,
     "x11_display": "localhost:0",
     "agent_forward": False,
@@ -445,6 +448,17 @@ def _dpapi(data: bytes, encrypt: bool) -> bytes:
         return ctypes.string_at(blob_out.pbData, blob_out.cbData)
     finally:
         ctypes.windll.kernel32.LocalFree(blob_out.pbData)  # type: ignore[attr-defined]
+
+
+_PROD = re.compile(r"(?<![a-z])(prod|production|prd|live)(?![a-z])", re.I)
+
+
+def production(session: dict, title: str = "") -> bool:
+    """Is this a production system? What the user marked counts; otherwise its name, folder and host tell."""
+    mark = session.get("production")
+    if mark in ("on", "off"):
+        return mark == "on"
+    return bool(_PROD.search(" ".join(str(x or "") for x in (title, session.get("name"), session.get("folder"), session.get("host")))))
 
 
 AI_OFF = "AI features are turned off. Turn them on with the AI button at the top left of the window."

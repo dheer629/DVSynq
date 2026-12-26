@@ -1,0 +1,52 @@
+# DevOps tools
+
+Everything here works without AI. DVSynq reads what is on the screen and types commands at your prompt. **You press Enter.** Nothing runs on your servers by itself.
+
+## Command deck
+
+Press **Ctrl+Shift+Q** for more than 160 commands: pods, logs, workloads, cluster, services, Helm, GitOps, containers, Linux, network, certificates, Git, Terraform and data.
+
+1. Type a few words, such as `log restart` or `certificate`.
+2. Check the fields. DVSynq offers the pods, namespaces, addresses, files and services it finds in the terminal.
+3. Read the finished command and its colour, then press Enter to type it at the prompt.
+
+![The command deck with a command filled in from the pods on the screen](images/command-deck.webp)
+
+**Copy** and **Save as snippet** are there too. Values with spaces or special characters are quoted, so the shell reads them as text. If the terminal is busy or there is already text at the prompt, the command is copied instead.
+
+## Ctrl + click on the output
+
+Hold **Ctrl** and click a name in the output: a pod, deployment, service, node, container, Helm release, address, systemd unit, image or file. The menu has the right commands for it, each with its colour. The namespace is taken from the same line.
+
+![Commands for the failing pod, after Ctrl + click on its name](images/ctrl-click.webp)
+
+## Output as a table or a tree
+
+Press **Ctrl+Shift+9**, or right-click with Shift and choose **Last output as table or tree**. DVSynq takes the output of the last command, or the lines you selected.
+
+- **Table:** click a heading to sort. Ages, sizes, percentages and restarts sort by value, so `90m` comes before `3d`. Filter with words, and leave rows out with `-word`. Copy as Markdown or JSON, or save as CSV.
+- **JSON:** open branches and search keys and values. Click a name to copy its `jq` path.
+
+![Pods as a table, sorted by restarts](images/output-table.webp)
+
+## Production guard
+
+A production tab has a red **PROD** mark and a red frame. Before a red command runs there, DVSynq asks. This covers typing, pasted lines, the shell history, the command bar and snippets.
+
+![A production terminal with its red mark](images/production.webp)
+
+- A session is production when its name, folder or host contains a word such as `prod`, `prd` or `live`. Right-click a tab and choose **Production system** to set it yourself.
+- Turn the question off in **Settings → General**.
+
+The guard recognises commands by their text. It does not see into scripts, aliases, full-screen programs or prompts it does not know. It is a second look, not a protection: use the rights on your servers for that.
+
+## Time, context and jumping
+
+| | |
+|---|---|
+| **Time** | The header shows how long the last command took. If a command took more than 15 seconds and you are in another tab or program, a message tells you that it is finished. |
+| **Kubernetes** | The header shows the context and namespace of your last `kubectl`, `helm` or `flux` command, as you typed them. DVSynq does not ask the cluster. |
+| **Ctrl+Alt+↑**, **Ctrl+Alt+↓** | Previous, next command in the output |
+| **Ctrl+Alt+PgUp**, **Ctrl+Alt+PgDn** | Previous, next error |
+
+These need a usual prompt that ends in `$`, `#`, `%`, `>` or `❯`.

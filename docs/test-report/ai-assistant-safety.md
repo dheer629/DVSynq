@@ -2,7 +2,7 @@
 
 [Test report](README.md) · 10 test cases
 
-## TC-288 Reject with a note
+## TC-295 Reject with a note
 
 **✅ Passed** · 0.7 s
 
@@ -15,9 +15,9 @@
 - ✅ the note reaches the AI and the command did not run
 - ✅ the note is shown in the chat
 
-![TC-288: Reject with a note](images/tc-288.webp)
+![TC-295: Reject with a note](images/tc-295.webp)
 
-## TC-289 Approve read-only commands for this task
+## TC-296 Approve read-only commands for this task
 
 **✅ Passed** · 0.9 s
 
@@ -33,11 +33,11 @@
 - ✅ a change still asks, without that option
 - ✅ Alt+N rejects
 
-![TC-289: Approve read-only commands for this task](images/tc-289.webp)
+![TC-296: Approve read-only commands for this task](images/tc-296.webp)
 
-## TC-290 Every command explained; copy it, save it, save the chat
+## TC-297 Every command explained; copy it, save it, save the chat
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -59,11 +59,11 @@
 - ✅ Save whole chat to Downloads (Markdown)
 - ✅ Save all commands + summaries
 
-![TC-290: Every command explained; copy it, save it, save the chat](images/tc-290.webp)
+![TC-297: Every command explained; copy it, save it, save the chat](images/tc-297.webp)
 
-## TC-291 Brain opens sessions only after approval, several with one card
+## TC-298 Brain opens sessions only after approval, several with one card
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -81,11 +81,11 @@
 - ✅ already open: the card says so
 - ✅ rejected: no new tab
 
-![TC-291: Brain opens sessions only after approval, several with one card](images/tc-291.webp)
+![TC-298: Brain opens sessions only after approval, several with one card](images/tc-298.webp)
 
-## TC-292 Stay on the current tab, ask before another one
+## TC-299 Stay on the current tab, ask before another one
 
-**✅ Passed** · 2.7 s
+**✅ Passed** · 2.6 s
 
 **Steps**
 
@@ -106,11 +106,11 @@
 - ✅ reading another tab's screen asks too
 - ✅ after Allow it is read
 
-![TC-292: Stay on the current tab, ask before another one](images/tc-292.webp)
+![TC-299: Stay on the current tab, ask before another one](images/tc-299.webp)
 
-## TC-293 Colour code: safe, check first, not safe
+## TC-300 Colour code: safe, check first, not safe
 
-**✅ Passed** · 4.4 s
+**✅ Passed** · 4.2 s
 
 **Steps**
 
@@ -131,9 +131,9 @@
 - ✅ approval card for 'rm -rf /srv/x' is danger
 - ✅ approval card for 'touch /tmp/x' is check
 
-![TC-293: Colour code: safe, check first, not safe](images/tc-293.webp)
+![TC-300: Colour code: safe, check first, not safe](images/tc-300.webp)
 
-## TC-294 AI commands are shown in the target terminal and run only after approval (auto and ask)
+## TC-301 AI commands are shown in the target terminal and run only after approval (auto and ask)
 
 **✅ Passed** · 2.6 s
 
@@ -154,9 +154,9 @@
 - ✅ ask: after approval it runs in the visible terminal
 - ✅ ask: it ran once, only in ALPHA
 
-![TC-294: AI commands are shown in the target terminal and run only after approval (auto and ask)](images/tc-294.webp)
+![TC-301: AI commands are shown in the target terminal and run only after approval (auto and ask)](images/tc-301.webp)
 
-## TC-295 Approval modes: readonly / ask (reject + approve) / auto / dangerous
+## TC-302 Approval modes: readonly / ask (reject + approve) / auto / dangerous
 
 **✅ Passed** · 5.6 s
 
@@ -175,9 +175,9 @@
 - ✅ auto: approved command ran
 - ✅ auto: dangerous command (rm -rf) STILL needs approval + impact warning
 
-![TC-295: Approval modes: readonly / ask (reject + approve) / auto / dangerous](images/tc-295.webp)
+![TC-302: Approval modes: readonly / ask (reject + approve) / auto / dangerous](images/tc-302.webp)
 
-## TC-296 Privacy masking on / off
+## TC-303 Privacy masking on / off
 
 **✅ Passed** · 2.2 s
 
@@ -191,9 +191,9 @@
 - ✅ privacy ON: IMSI never leaves the PC (pseudonymised)
 - ✅ privacy OFF: sent as typed
 
-![TC-296: Privacy masking on / off](images/tc-296.webp)
+![TC-303: Privacy masking on / off](images/tc-303.webp)
 
-## TC-297 Access: start token, no secrets in the window's data, no path escape
+## TC-304 Access: start token, no secrets in the window's data, no path escape
 
 **✅ Passed** · 0.0 s
 

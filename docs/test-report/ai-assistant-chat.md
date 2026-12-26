@@ -78,7 +78,7 @@
 
 ## TC-251 Edit any message, keep every version
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -97,7 +97,7 @@
 
 ## TC-252 Reload the window in the middle of a task
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -160,7 +160,7 @@
 
 ## TC-256 Two real SSH tabs (ALPHA / BRAVO) with pod output
 
-**✅ Passed** · 4.1 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -192,7 +192,7 @@
 
 ## TC-258 Conversation history, export, Stop
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 3.6 s
 
 **Steps**
 
@@ -246,7 +246,7 @@
 
 ## TC-261 AI helper ✦🔎 Analyse search results (Anthropic)
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -297,7 +297,7 @@
 
 ## TC-264 Attachments (image + log) and text-only model fallback
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 3.4 s
 
 **Steps**
 
@@ -314,7 +314,7 @@
 
 ## TC-265 AI chat attachments: image, log, PDF, XLSX, ZIP, terminal capture
 
-**✅ Passed** · 3.5 s
+**✅ Passed** · 3.6 s
 
 **Steps**
 
@@ -349,7 +349,7 @@
 
 ## TC-267 Export all chats, chosen sections, ZIP
 
-**✅ Passed** · 2.7 s
+**✅ Passed** · 2.8 s
 
 **Steps**
 
@@ -384,7 +384,7 @@
 
 ## TC-269 Chat: drop, paste and remove files, copy, regenerate, MOP, save
 
-**✅ Passed** · 3.2 s
+**✅ Passed** · 3.1 s
 
 **Steps**
 
