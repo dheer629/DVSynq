@@ -1370,7 +1370,7 @@ async def run(out: Path, only: str = ""):
             await pg.select_option("#i-a", "password")
             await pg.fill("#i-p", PW)
             await pg.click(".mf >> text=Save identity")
-            i = await until(lambda: next((x for x in st.public_identities() if x["name"] == "Suite identity"), None))
+            i = await until(lambda: next((x for x in st.public_identities() if x["name"] == "Suite identity" and x["has_password"]), None))
             S(r, "identity saved, password not shown", i and i.get("has_password") and "password" not in i, i)
             await shot("a_vault")
             t = await opened(st.upsert_session({"name": "By identity", "host": "127.0.0.1", "port": 2222, "identity": i["id"]}))
