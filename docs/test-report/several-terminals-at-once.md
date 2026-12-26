@@ -102,7 +102,7 @@
 
 ## TC-149 Multi-tab mode - Collect: one command on 3 site tabs, results side by side, differences highlighted
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -123,7 +123,7 @@
 
 ## TC-150 Multi-tab mode: dangerous commands ask first; select by site folder, All, Invert
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -159,7 +159,7 @@
 
 ## TC-152 Multi-tab mode keyboard toggle (Ctrl+Shift+B)
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 
@@ -174,7 +174,7 @@
 
 ## TC-153 Collect, Pulse and history: every button
 
-**✅ Passed** · 3.1 s
+**✅ Passed** · 3.0 s
 
 **Steps**
 

@@ -23,7 +23,7 @@
 
 ## TC-203 DVSynq Kube: previous logs of the crash-looping pod (root cause)
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -60,7 +60,7 @@
 
 ## TC-205 DVSynq Pulse: host health checked against /proc and df on the host
 
-**✅ Passed** · 2.8 s
+**✅ Passed** · 2.9 s
 
 **Steps**
 

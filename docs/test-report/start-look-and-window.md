@@ -48,7 +48,7 @@
 
 **Checked results**
 
-- ✅ status bar: just 'DVSynq AI v1.1.45' (opens About)
+- ✅ status bar: just 'DVSynq AI v1.1.46' (opens About)
 - ✅ toolbar: no name or LinkedIn; Import and Export visible with their words
 - ✅ toolbar module buttons: Brain, Transfer, Kube, Pulse, Memory
 - ✅ every toolbar control fits and nothing overlaps
@@ -118,7 +118,7 @@
 
 ## TC-007 Migration: DheerTerm data -> DVSynq (sessions, settings, KB) on first start
 
-**✅ Passed** · 0.1 s
+**✅ Passed** · 0.0 s
 
 **Steps**
 
@@ -156,7 +156,7 @@
 
 ## TC-009 Minimal look (SuperPuTTY style): menu bar + quick connect + sessions; View -> Full toolbar
 
-**✅ Passed** · 3.2 s
+**✅ Passed** · 3.1 s
 
 **Steps**
 
@@ -572,7 +572,7 @@
 
 ## TC-032 Hot-button toolbar above the terminals
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -589,7 +589,7 @@
 
 ## TC-033 Menu File: every entry
 
-**✅ Passed** · 4.9 s
+**✅ Passed** · 5.0 s
 
 **Steps**
 
@@ -615,7 +615,7 @@
 
 ## TC-034 Menu Edit: every entry
 
-**✅ Passed** · 6.2 s
+**✅ Passed** · 6.4 s
 
 **Steps**
 
@@ -642,7 +642,7 @@
 
 ## TC-035 Menu Session: every entry
 
-**✅ Passed** · 6.0 s
+**✅ Passed** · 6.1 s
 
 **Steps**
 
@@ -670,7 +670,7 @@
 
 ## TC-036 Menu View: every entry
 
-**✅ Passed** · 10.2 s
+**✅ Passed** · 10.6 s
 
 **Steps**
 
@@ -716,7 +716,7 @@
 
 ## TC-037 Menu Tools: every entry
 
-**✅ Passed** · 18.8 s
+**✅ Passed** · 18.9 s
 
 **Steps**
 
@@ -786,7 +786,7 @@
 
 ## TC-039 Menu Window: every entry
 
-**✅ Passed** · 5.6 s
+**✅ Passed** · 5.8 s
 
 **Steps**
 
@@ -816,7 +816,7 @@
 
 ## TC-040 Menu Help: every entry
 
-**✅ Passed** · 3.4 s
+**✅ Passed** · 3.5 s
 
 **Steps**
 
@@ -934,7 +934,7 @@
 
 ## TC-046 Keyboard shortcuts: every one in the shortcut list
 
-**✅ Passed** · 30.5 s
+**✅ Passed** · 31.0 s
 
 **Steps**
 
@@ -1014,7 +1014,7 @@
 
 ## TC-048 Quick-access toolbar: every button and the search results buttons
 
-**✅ Passed** · 6.6 s
+**✅ Passed** · 7.0 s
 
 **Steps**
 

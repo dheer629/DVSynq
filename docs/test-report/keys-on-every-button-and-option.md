@@ -4,7 +4,7 @@
 
 ## TC-050 Menus: an underlined letter on every entry
 
-**✅ Passed** · 7.7 s
+**✅ Passed** · 7.5 s
 
 **Steps**
 
@@ -58,7 +58,7 @@
 
 ## TC-051 Right-click menus: an underlined letter on every entry
 
-**✅ Passed** · 6.0 s
+**✅ Passed** · 6.1 s
 
 **Steps**
 
@@ -157,7 +157,7 @@
 
 ## TC-054 Alt in dialogs: a key on every option
 
-**✅ Passed** · 8.7 s
+**✅ Passed** · 8.8 s
 
 **Steps**
 
@@ -347,7 +347,7 @@
 
 ## TC-060 F5, F6, F10, F11, Shift+F10, menu key, scrolling
 
-**✅ Passed** · 7.9 s
+**✅ Passed** · 8.0 s
 
 **Steps**
 
@@ -394,7 +394,7 @@
 
 ## TC-062 Keys are readable in every theme
 
-**✅ Passed** · 6.7 s
+**✅ Passed** · 6.8 s
 
 **Steps**
 

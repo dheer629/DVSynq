@@ -299,6 +299,16 @@ capture|Export all chats|Choose Export chats;Take all chats, only commands and s
 capture|Export chosen chats|Export two chosen chats;Export one question
 complete|Chat: drop|Drop and paste files;Remove one;Send;Copy the answer and its table;Regenerate;Choose MOP;Save the chat
 
+[Real public data]
+realdata|A slow folder never|Open a folder that answers late and then another one, on this PC and on the server;Look at both lists
+realdata|Transfer real logs|Upload 416 real files and a folder;Download them again;Compare every checksum
+realdata|Show 16 real logs|Print each log in the terminal over SSH;Compare every line with the file
+realdata|Filter lines on real|Filter real logs in the window;Count the same lines with grep
+realdata|Log analysis of real|Judge the level of every line;Compare with the experts' labels;Merge a trace over several months
+realdata|Safe diagnosis on real|Paste real incidents;Look at the signals
+realdata|Memory search over|Add 3,000 real pages;Ask 200 real questions;Look for the right page
+realdata|Session log after|Print megabytes of logs;Look for every line in the session log on disk
+
 [AI features off and on]
 aiswitch|Turn AI features off|Let Brain ask for approval;Choose AI > Turn off AI features;Answer No, then Yes
 aiswitch|Off: no AI in any menu|Open every menu, panel and dialog, the command palette, About and Settings;Look for anything AI in texts and tooltips

@@ -1323,14 +1323,16 @@ $("#btn-resetview").onclick = () => resetLayout();
 
 // ---- SFTP / SCP (DVSynq Transfer)
 const via = sep => { const v = ($("#sftp-via") || {}).value || "auto"; return v === "auto" ? "" : `${sep}via=${v}`; };
+let sftpAsk = 0;                                       // a slow answer from one server must never show up under another tab
 async function renderSftp() {
-  const box = $("#sftp-list");
+  const box = $("#sftp-list"), ask = ++sftpAsk;
   const t = S.sftp.tab && S.tabs.get(S.sftp.tab);
   $("#sftp-tab").textContent = t ? t.info.title : "";
   if (!t || !t.info.supports_sftp) { box.innerHTML = `<p class="muted" style="padding:10px">Activate a connected SSH tab to browse files.</p>`; return; }
   box.innerHTML = `<p style="padding:10px"><span class="spinner"></span></p>`;
   try {
     const d = await api(`/api/sftp/${t.id}/list?path=${encodeURIComponent(S.sftp.path)}${via('&')}`);
+    if (ask !== sftpAsk) return;
     if (d.need_scp) {
       S.sftp.entries = []; S.sftp.via = ""; $("#rm-status").textContent = "";
       box.innerHTML = `<div style="padding:10px"><p><b>${esc(t.info.title)}</b> has no SFTP.</p><p>SCP works too. Its folder commands (<code>ls</code>, <code>mkdir</code>, <code>mv</code>, <code>rm</code>) are typed into the terminal of this tab, where you see them.</p><button class="btn primary" id="use-scp">Use SCP for this tab</button></div>`;
@@ -1343,7 +1345,7 @@ async function renderSftp() {
     if (typeof xfRemoteRendered === "function") xfRemoteRendered(t, d);
     box.innerHTML = `<table class="ftable">${d.entries.map(f => `<tr data-n="${esc(f.name)}" data-d="${f.dir ? 1 : 0}" draggable="true" class="${S.xsel && S.xsel.remote.has(f.name) ? "sel" : ""}"><td class="n">${f.dir ? "📁" : f.link ? "🔗" : "📄"} ${esc(f.name)}</td><td>${f.dir ? "" : sz(f.size)}</td><td class="muted">${new Date(f.mtime * 1000).toLocaleString()}</td><td class="muted">${f.mode}</td>
       <td class="acts">${f.dir ? "" : `<button data-fa="dl" title="Download">⬇</button><button data-fa="edit" title="Edit">✎</button><button data-fa="tail" title="Tail -f in terminal">⤓</button><button class="ai-only" data-fa="ai" title="Analyze with AI">✦</button>`}<button data-fa="ren" title="Rename (F2)">✏</button><button data-fa="chmod" title="chmod">🔒</button><button data-fa="del" title="Delete (Del)">🗑</button></td></tr>`).join("")}</table>`;
-  } catch (e) { box.innerHTML = `<p class="fail-t" style="padding:10px">${esc(e.message)}</p>`; }
+  } catch (e) { if (ask !== sftpAsk) return; box.innerHTML = `<p class="fail-t" style="padding:10px">${esc(e.message)}</p>`; }
 }
 const sjoin = n => (S.sftp.path === "/" ? "" : S.sftp.path) + "/" + n;
 $("#sftp-list").addEventListener("click", guard(async e => {

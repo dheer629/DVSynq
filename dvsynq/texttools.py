@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 ANSI = re.compile(r"\x1b\[[0-9;?]*[ -/]*[@-~]|\x1b\][^\x07]*\x07")
 IP = re.compile(r"\b(?:25[0-5]|2[0-4]\d|1?\d?\d)(?:\.(?:25[0-5]|2[0-4]\d|1?\d?\d)){3}(?::\d+)?\b")
 URL = re.compile(r"\bhttps?://[^\s\"'<>)]+")
-ERR = re.compile(r"error|fail|fatal|exception|panic|refused|denied|timeout|warn|crashloop|oomkilled|evicted", re.I)
+ERR = re.compile(r"error|fail|fatal|exception|panic|refused|denied|timeout|timed out|unreachable|no route to host|reset by peer|broken pipe|unable to|critical|severe|warn|crashloop|oomkilled|evicted", re.I)
 POD = re.compile(r"\b[a-z0-9](?:[a-z0-9-]{0,50}[a-z0-9])?-[a-z0-9]{8,10}-[a-z0-9]{5}\b")
 
 

@@ -2,6 +2,20 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.1.46 (2026-12-26)
+
+Tested with real public data: 32,000 log lines of 16 systems and 3,000 command pages.
+
+**Fixed**
+
+- **Transfer:** when a server answered slowly and you switched the tab or folder, the late list could replace the newer one, and an action could go to another server than the list showed. Only the latest list is shown now.
+- Log analysis: any number that ends in 5xx, such as `child 8527`, was counted as an error. Android levels and `[notice]`, `[alert]` and `[emerg]` are now understood.
+- Log analysis: the times of Android, web server, Spark, HDFS and three more log formats are now understood, so peaks and time ranges appear.
+- Log analysis: the same problem with other block numbers is counted as one problem.
+- A trace merged from several sources is in calendar order. July no longer comes before June.
+- Safe diagnosis finds failed sign-ins, hosts that cannot be reached, failed name lookups and dropped connections on your PC, without AI.
+- Extract errors and the Errors filter find "timed out", "no route to host" and "reset by peer".
+
 ## 1.1.45 (2026-12-26)
 
 **Added**

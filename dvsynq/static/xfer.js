@@ -11,10 +11,14 @@ let xfLastClick = { local: null, remote: null };
 const XF_MIME = "application/x-dvsynq-files";
 
 // ------------------------------------------------------------------ local pane
+let localAsk = 0, localWant = null;                    // only the answer to the latest question is shown: a slow folder never replaces a newer one
 async function renderLocal(path) {
-  const box = $("#lc-list");
+  const box = $("#lc-list"), ask = ++localAsk;
+  localWant = path ?? localWant ?? S.local.path;
   try {
-    const d = await api("/api/local/list?path=" + encodeURIComponent(path ?? S.local.path));
+    const d = await api("/api/local/list?path=" + encodeURIComponent(localWant));
+    if (ask !== localAsk) return;
+    localWant = null;
     S.local.path = d.path; S.local.parent = d.parent; S.local.entries = d.entries; S.local.sep = d.sep || "\\";
     try { localStorage.setItem("dvs-local-path", d.path); } catch (e) { }
     $("#lc-path").value = d.path || "This PC";
@@ -26,7 +30,7 @@ async function renderLocal(path) {
       <td class="n">${f.drive ? "💽" : f.dir ? "📁" : "📄"} ${esc(f.name)}</td><td>${f.dir ? "" : xfSize(f.size)}</td><td class="muted">${f.mtime ? new Date(f.mtime * 1000).toLocaleString() : ""}</td>
       <td class="acts">${f.drive ? "" : `<button data-la="ren" title="Rename (F2)">✏</button><button data-la="del" title="Delete (Del)">🗑</button>`}</td></tr>`).join("")}</table>`;
     xfStatus();
-  } catch (e) { box.innerHTML = `<p class="fail-t" style="padding:10px">${esc(e.message)}</p>`; }
+  } catch (e) { if (ask !== localAsk) return; localWant = null; box.innerHTML = `<p class="fail-t" style="padding:10px">${esc(e.message)}</p>`; }
 }
 const xfSize = n => n > 1073741824 ? (n / 1073741824).toFixed(1) + "G" : n > 1048576 ? (n / 1048576).toFixed(1) + "M" : n > 1024 ? (n / 1024).toFixed(0) + "K" : String(n);
 const ljoin = n => !S.local.path ? n : S.local.path.replace(/[\\/]+$/, "") + (S.local.sep || "\\") + n;

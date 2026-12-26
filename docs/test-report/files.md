@@ -4,7 +4,7 @@
 
 ## TC-162 SFTP browser: list, upload, download
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -77,7 +77,7 @@
 
 ## TC-166 DVSynq Transfer: host without SFTP subsystem -> SCP after the user chooses it
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -221,7 +221,7 @@
 
 ## TC-174 Transfer panel: Up, path box, drop files, Ctrl+S in the editor
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 

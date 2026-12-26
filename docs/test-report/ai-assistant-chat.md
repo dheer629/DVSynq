@@ -78,7 +78,7 @@
 
 ## TC-251 Edit any message, keep every version
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -112,7 +112,7 @@
 
 ## TC-253 Two windows stay in step
 
-**✅ Passed** · 2.5 s
+**✅ Passed** · 2.4 s
 
 **Steps**
 
@@ -297,7 +297,7 @@
 
 ## TC-264 Attachments (image + log) and text-only model fallback
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 3.6 s
 
 **Steps**
 
@@ -314,7 +314,7 @@
 
 ## TC-265 AI chat attachments: image, log, PDF, XLSX, ZIP, terminal capture
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 3.5 s
 
 **Steps**
 
@@ -331,7 +331,7 @@
 
 ## TC-266 Brain spelling: offline suggestions, DevOps words ignored
 
-**✅ Passed** · 3.2 s
+**✅ Passed** · 3.3 s
 
 **Steps**
 
@@ -349,7 +349,7 @@
 
 ## TC-267 Export all chats, chosen sections, ZIP
 
-**✅ Passed** · 2.8 s
+**✅ Passed** · 2.9 s
 
 **Steps**
 
@@ -384,7 +384,7 @@
 
 ## TC-269 Chat: drop, paste and remove files, copy, regenerate, MOP, save
 
-**✅ Passed** · 3.1 s
+**✅ Passed** · 3.2 s
 
 **Steps**
 

@@ -24,7 +24,7 @@
 
 ## TC-155 Button bar snippet
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -71,7 +71,7 @@
 
 ## TC-158 Snippet menu: every entry; delete a macro
 
-**✅ Passed** · 4.0 s
+**✅ Passed** · 4.1 s
 
 **Steps**
 

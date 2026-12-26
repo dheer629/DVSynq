@@ -4,7 +4,7 @@
 
 ## TC-219 Knowledge base panel
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -19,7 +19,7 @@
 
 ## TC-220 Upload real runbooks in 6 formats + a scanned PDF
 
-**✅ Passed** · 5.9 s
+**✅ Passed** · 6.0 s
 
 **Steps**
 
@@ -40,7 +40,7 @@
 
 ## TC-221 Golden question set: retrieval quality (hit@1 / hit@3)
 
-**✅ Passed** · 7.3 s
+**✅ Passed** · 7.4 s
 
 **Steps**
 
@@ -211,7 +211,7 @@
 **Checked results**
 
 - ✅ all uploaded documents still indexed after restart
-- ✅ restart re-index 20 ms using cached PDF/Office text
+- ✅ restart re-index 21 ms using cached PDF/Office text
 - ✅ same answer after restart
 
 ![TC-230: Persistence across restart (extraction cache reused)](images/tc-230.webp)
@@ -265,7 +265,7 @@
 
 ## TC-234 Upload 26 Notepad++ files at once (KB panel)
 
-**✅ Passed** · 3.6 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -391,7 +391,7 @@
 
 ## TC-241 Upload images and scans: PNG, JPG photo, thin-font photo, GIF, BMP, WEBP, TIFF, tiny, huge, transparent, EXIF, blank, corrupt, scanned PDF
 
-**✅ Passed** · 38.2 s
+**✅ Passed** · 40.6 s
 
 **Steps**
 
@@ -399,7 +399,7 @@
 
 **Checked results**
 
-- ✅ 14 images / scanned docs uploaded and OCR'd in 37.4 s
+- ✅ 14 images / scanned docs uploaded and OCR'd in 39.7 s
 - ✅ terminal_screenshot.png: OCR text found by search (rank 1)
 - ✅ whiteboard_photo.jpg: OCR text found by search (rank 1)
 - ✅ whiteboard_thin_font.jpg: OCR text found by search (rank 1)
@@ -419,7 +419,7 @@
 
 ## TC-242 Image search results, image viewer with OCR text, scanned PDF and TIFF pages
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.3 s
 
 **Steps**
 
@@ -454,7 +454,7 @@
 
 ## TC-244 AI: screenshot to a text-only model (OCR), RAG answer from a whiteboard photo
 
-**✅ Passed** · 5.7 s
+**✅ Passed** · 6.0 s
 
 **Steps**
 

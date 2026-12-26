@@ -73,7 +73,7 @@
 
 ## TC-117 Tab menu: every entry
 
-**✅ Passed** · 10.0 s
+**✅ Passed** · 9.9 s
 
 **Steps**
 
@@ -102,7 +102,7 @@
 
 ## TC-118 Terminal menu: every entry, right-click paste
 
-**✅ Passed** · 7.2 s
+**✅ Passed** · 6.9 s
 
 **Steps**
 
@@ -184,7 +184,7 @@
 
 ## TC-122 Switch terminal with Ctrl+Shift+Space
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -244,7 +244,7 @@
 
 ## TC-125 Format bar: bold, italic, underline, strike, fonts, spacing, colours, Save default
 
-**✅ Passed** · 6.7 s
+**✅ Passed** · 6.8 s
 
 **Steps**
 
@@ -436,7 +436,7 @@
 
 ## TC-135 Session logging + log viewer
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.1 s
 
 **Steps**
 
@@ -453,7 +453,7 @@
 
 ## TC-136 Session logs: open, analyze, folder
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.2 s
 
 **Steps**
 
@@ -472,7 +472,7 @@
 
 ## TC-137 Screenshot of the current terminal
 
-**✅ Passed** · 4.4 s
+**✅ Passed** · 4.2 s
 
 **Steps**
 
@@ -508,7 +508,7 @@
 
 ## TC-139 Screenshots of all tabs: PNG, PDF, attach
 
-**✅ Passed** · 7.1 s
+**✅ Passed** · 8.6 s
 
 **Steps**
 
@@ -566,7 +566,7 @@
 
 ## TC-142 Add to a log file, choose a file, copy
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
