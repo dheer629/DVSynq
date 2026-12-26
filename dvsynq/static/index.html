@@ -11,7 +11,7 @@
 <body class="theme-dvsynq">
 <header id="toolbar">
   <button class="brand" id="brand" title="About DVSynq AI"><img src="/static/logo.svg" alt="" class="logo-img"><span class="bname">DVSynq</span><span class="bai">AI</span></button>
-  <nav id="menubar" aria-label="Menu"><button data-menu="file" title="Alt+F"><u>F</u>ile</button><button data-menu="edit" title="Alt+E"><u>E</u>dit</button><button data-menu="view" title="Alt+V"><u>V</u>iew</button><button data-menu="session" title="Alt+S"><u>S</u>ession</button><button data-menu="tools" title="Alt+T"><u>T</u>ools</button><button data-menu="ai" title="Alt+A"><u>A</u>I</button><button data-menu="window" title="Alt+W"><u>W</u>indow</button><button data-menu="help" title="Alt+H"><u>H</u>elp</button></nav>
+  <nav id="menubar" aria-label="Menu"><button data-menu="file" title="Alt+F"><u>F</u>ile</button><button data-menu="edit" title="Alt+E"><u>E</u>dit</button><button data-menu="view" title="Alt+V"><u>V</u>iew</button><button data-menu="session" title="Alt+S"><u>S</u>ession</button><button data-menu="tools" title="Alt+T"><u>T</u>ools</button><button class="ai-only" data-menu="ai" title="Alt+A"><u>A</u>I</button><button data-menu="window" title="Alt+W"><u>W</u>indow</button><button data-menu="help" title="Alt+H"><u>H</u>elp</button></nav>
   <form id="qc" autocomplete="off">
     <select id="qc-proto" title="Protocol">
       <option value="ssh">SSH</option><option value="telnet">Telnet</option><option value="raw">Raw</option>
@@ -41,7 +41,7 @@
     <button class="btn" id="btn-settings" title="Settings (Ctrl+,)">&#9881;</button>
   </div>
   <div class="tb-group right-toggles">
-    <button class="btn toggle" data-panel="agent" title="DVSynq Brain — AI assistant: natural language to CLI; DVSynq Agents run approval-gated operations (Ctrl+Shift+A)">&#10022; Brain</button>
+    <button class="ai-only btn toggle" data-panel="agent" title="DVSynq Brain — AI assistant: natural language to CLI; DVSynq Agents run approval-gated operations (Ctrl+Shift+A)">&#10022; Brain</button>
     <button class="btn toggle" data-panel="sftp" title="DVSynq Transfer — SFTP and SCP (Ctrl+Shift+8)">Transfer</button>
     <button class="btn toggle" data-panel="kube" title="DVSynq Kube — Kubernetes cluster management (Ctrl+Shift+4)">&#9784; Kube</button>
     <button class="btn toggle" data-panel="pulse" title="DVSynq Pulse — infrastructure monitoring (Ctrl+Shift+5)">Pulse</button>
@@ -71,7 +71,7 @@
           <div class="hero-tag">Think. Connect. Command.</div>
         </div>
         <p>Double-click a session in <b>Connect</b>, use quick connect, or press <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>P</kbd>.</p>
-        <p class="muted">Ask DVSynq Brain anything: "why are my pods restarting?", "my tunnel to 6443 fails - fix it", "make a MOP of what we did".</p>
+        <p class="muted ai-only">Ask DVSynq Brain anything: "why are my pods restarting?", "my tunnel to 6443 fails - fix it", "make a MOP of what we did".</p>
         <div class="hero-actions"><button class="btn primary" id="hero-import">&#8615; Import sessions / restore configuration</button><button class="btn" id="hero-export">&#8613; Export configuration</button><button class="btn" id="hero-new">+ New session</button></div>
         <div id="restore-box"></div>
       </div>
@@ -115,7 +115,7 @@
       <div class="row sr-bar"><b>🔎 Search results</b><span class="grow"></span>
         <button class="btn small" data-sr="expand" title="Expand all">⊞</button><button class="btn small" data-sr="collapse" title="Collapse all">⊟</button>
         <button class="btn small" data-sr="copy" title="Copy latest results">📋 Copy</button><button class="btn small" data-sr="save" title="Save latest results (.txt)">💾 Save</button>
-        <button class="btn small" data-sr="ai" title="Ask AI to analyse the latest results">✦ Ask AI</button><button class="btn small" data-sr="clear" title="Clear results and marks">🧹</button></div>
+        <button class="ai-only btn small" data-sr="ai" title="Ask AI to analyse the latest results">✦ Ask AI</button><button class="btn small" data-sr="clear" title="Clear results and marks">🧹</button></div>
       <div id="sr-list" class="sr-list"></div>
     </div>
     <div class="panel" id="side-sessions">
@@ -157,7 +157,7 @@
         <button class="tool" data-tool="cheatsheet">&#128466; New cheat sheet</button>
         <button class="tool" data-tool="datadir">&#128194; Data folder</button>
         <button class="tool" data-tool="help">&#10067; User guide</button>
-        <button class="tool" data-tool="insight" title="DVSynq Insight — AI root cause analysis">&#128269; Insight</button>
+        <button class="ai-only tool" data-tool="insight" title="DVSynq Insight — AI root cause analysis">&#128269; Insight</button>
         <button class="tool" data-tool="about">&#8505; About DVSynq</button>
       </div>
     </div>
@@ -262,13 +262,13 @@
         <label class="chk small" title="Show only lines that differ between tabs"><input type="checkbox" id="mr-diff"> differences only</label>
         <button class="btn small" id="mr-copy" title="Copy all results">&#128203; Copy</button>
         <button class="btn small" id="mr-save" title="Save all results (.txt)">&#128190; Save</button>
-        <button class="btn small" id="mr-ai" title="Ask DVSynq Brain to compare the results">&#10022; Compare with Brain</button></div>
+        <button class="ai-only btn small" id="mr-ai" title="Ask DVSynq Brain to compare the results">&#10022; Compare with Brain</button></div>
       <div class="kube-cmd muted small" id="mr-cmd"></div>
-      <div id="mr-grid" class="mr-grid"><p class="muted" style="padding:8px">Turn on <b>Multi-tab</b> (Ctrl+Shift+B), pick tabs, choose <b>Collect</b> and press Enter - every tab's result appears here side by side. DVSynq Brain's multi-tab runs show here too.</p></div>
+      <div id="mr-grid" class="mr-grid"><p class="muted" style="padding:8px">Turn on <b>Multi-tab</b> (Ctrl+Shift+B), pick tabs, choose <b>Collect</b> and press Enter - every tab's result appears here side by side. <span class="ai-only">DVSynq Brain's multi-tab runs show here too.</span></p></div>
     </div>
     <div class="panel" id="rp-kube">
       <div class="rp-head"><b>&#9784; DVSynq Kube</b> <span id="kube-tab" class="muted small"></span><span class="grow"></span>
-        <button class="btn small" id="kube-ai" title="Ask DVSynq Brain to explain the result">&#10022; Ask Brain</button></div>
+        <button class="ai-only btn small" id="kube-ai" title="Ask DVSynq Brain to explain the result">&#10022; Ask Brain</button></div>
       <div class="kube-form">
         <input id="kube-ctx" placeholder="context (required for changes)" spellcheck="false" list="kube-ctx-list"><datalist id="kube-ctx-list"></datalist>
         <input id="kube-ns" placeholder="namespace (empty = all)" spellcheck="false">
@@ -282,7 +282,7 @@
     <div class="panel" id="rp-pulse">
       <div class="rp-head"><b>DVSynq Pulse</b> <span id="pulse-overall" class="pill"></span><span class="grow"></span>
         <button class="btn small" id="pulse-refresh">&#10227; Probe now</button>
-        <button class="btn small" id="pulse-ai" title="DVSynq Insight: ask Brain for the root cause of anything not OK">&#10022; Insight</button></div>
+        <button class="ai-only btn small" id="pulse-ai" title="DVSynq Insight: ask Brain for the root cause of anything not OK">&#10022; Insight</button></div>
       <div class="muted small" id="pulse-when" style="padding:0 8px">Press Probe now to check the load, memory, disks and failed services of your open hosts. Nothing runs before that.</div>
       <div id="pulse-hosts" class="pulse-grid"></div>
       <h4 class="sub">Tunnels</h4>
@@ -302,7 +302,7 @@
 <footer id="status">
   <span id="st-tab">No tab</span>
   <span class="grow"></span>
-  <span id="st-ai"></span>
+  <span class="ai-only" id="st-ai"></span>
   <span class="brandline"><button class="linkish" id="st-about" title="About DVSynq AI"><img src="/static/logo.svg" alt="" class="st-logo"> DVSynq AI <span id="st-ver"></span></button></span>
 </footer>
 
@@ -330,5 +330,6 @@
 <script src="/static/menubar.js"></script>
 <script src="/static/keys.js"></script>
 <script src="/static/winkeys.js"></script>
+<script src="/static/aiswitch.js"></script>
 </body>
 </html>

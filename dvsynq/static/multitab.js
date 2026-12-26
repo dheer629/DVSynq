@@ -42,9 +42,9 @@ function renderMultibar() {
   fs.innerHTML = `<option value="">Site folder…</option>` + folders.map(f => `<option ${f === cur ? "selected" : ""}>${esc(f)}</option>`).join("");
   const inp = $("#cmd-input");
   inp.placeholder = S.multiTab
-    ? (S.multiMode === "collect" ? `Collect: Enter runs on ${sel.length} tab(s) in parallel, results side by side.  # = ask Brain to do it on these tabs`
-      : `Type: Enter types into ${sel.length} tab(s).  # = ask Brain to run and compare on these tabs`)
-    : "Command bar - Enter sends to target.  Start with # to ask AI for a command.";
+    ? (S.multiMode === "collect" ? `Collect: Enter runs on ${sel.length} tab(s) in parallel, results side by side.${aiOn() ? "  # = ask Brain to do it on these tabs" : ""}`
+      : `Type: Enter types into ${sel.length} tab(s).${aiOn() ? "  # = ask Brain to run and compare on these tabs" : ""}`)
+    : "Command bar - Enter sends to target." + (aiOn() ? "  Start with # to ask AI for a command." : "");
   renderDestinations();
 }
 function renderDestinations() {

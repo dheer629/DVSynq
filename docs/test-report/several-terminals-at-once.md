@@ -41,7 +41,7 @@
 
 ## TC-146 MultiExec (MobaXterm-style mirrored typing)
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -102,7 +102,7 @@
 
 ## TC-149 Multi-tab mode - Collect: one command on 3 site tabs, results side by side, differences highlighted
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -123,7 +123,7 @@
 
 ## TC-150 Multi-tab mode: dangerous commands ask first; select by site folder, All, Invert
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -141,7 +141,7 @@
 
 ## TC-151 Multi-tab with DVSynq Brain: '#' on selected tabs, Brain selects tabs and runs side by side
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 0.7 s
 
 **Steps**
 
@@ -159,7 +159,7 @@
 
 ## TC-152 Multi-tab mode keyboard toggle (Ctrl+Shift+B)
 
-**✅ Passed** · 0.6 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -174,7 +174,7 @@
 
 ## TC-153 Collect, Pulse and history: every button
 
-**✅ Passed** · 3.0 s
+**✅ Passed** · 3.3 s
 
 **Steps**
 

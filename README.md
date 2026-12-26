@@ -19,7 +19,7 @@
 
 DVSynq AI is a terminal for people who run servers. It imports your PuTTY and SuperPuTTY sessions, opens them with their tunnels, and adds the tools you usually need a second program for. The built-in assistant, **Brain**, can investigate a problem in your terminal. It shows every command first and waits for your approval.
 
-You can use everything except Brain without an AI account.
+You can use everything except Brain without an AI account. One switch, **View → AI features**, [turns all AI off](docs/brain.md#turn-ai-off).
 
 ## What you can do
 
@@ -49,7 +49,7 @@ You can use everything except Brain without an AI account.
 2. Compare the file with `SHA256SUMS.txt` from the same release:
 
    ```powershell
-   Get-FileHash .\DVSynq-Setup-1.1.43.exe -Algorithm SHA256
+   Get-FileHash .\DVSynq-Setup-1.1.44.exe -Algorithm SHA256
    ```
 
 3. Start DVSynq, press **Ctrl+T**, type `user@host` and press Enter.
@@ -69,7 +69,7 @@ Screenshots show the current version with an invented demo company. Cluster data
 
 ## Tested
 
-The [test report](docs/test-report/README.md) lists every feature and each of the 312 test cases, with steps, checked results and pictures.
+The [test report](docs/test-report/README.md) lists every feature and each of the 317 test cases, with steps, checked results and pictures.
 
 ## Command line
 

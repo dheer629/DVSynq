@@ -23,7 +23,7 @@ from .ai.agent import Agent
 from .ai import browser_auth as authn
 from .ai.privacy import Masker, decode_jwt
 from .attachments import AttachmentStore
-from .config import IS_WINDOWS, PROVIDERS, Store, hide_proxy_password, keep_proxy_password
+from .config import AI_OFF, IS_WINDOWS, PROVIDERS, Store, hide_proxy_password, keep_proxy_password
 from .history import History
 from .kb import KnowledgeBase
 from .scripting import ScriptRunner
@@ -602,7 +602,15 @@ def build_app(core: App) -> web.Application:
         except Exception as e:
             return web.json_response({"error": f"{type(e).__name__}: {e}"}, status=400)
 
-    app = web.Application(middlewares=[errors, auth], client_max_size=1024 ** 3)
+    AI_PATHS = ("/api/ai/", "/api/agent/", "/api/attachments", "/oauth/", "/auth/callback")
+
+    @web.middleware
+    async def ai_switch(request, handler):
+        if request.path.startswith(AI_PATHS) and not core.store.ai_on():
+            return web.json_response({"error": AI_OFF, "ai_off": True}, status=403)
+        return await handler(request)
+
+    app = web.Application(middlewares=[errors, auth, ai_switch], client_max_size=1024 ** 3)
     r = app.router
     J = web.json_response
 
@@ -620,7 +628,10 @@ def build_app(core: App) -> web.Application:
 
     async def settings(req):
         b = await body(req)
+        was = core.store.ai_on()
         res = core.store.update_settings(b)
+        if was and not core.store.ai_on():
+            await core.agent.switch_off()
         core.tabs.reload_highlighter()
         core.emit({"t": "settings", "settings": res})
         return J(res)
@@ -722,6 +733,7 @@ def build_app(core: App) -> web.Application:
         if str(opts.get("preview") or "") in ("1", "true", "True"):
             return J({"preview": True, "app": doc.get("app"), "exported": doc.get("exported"), "counts": doc.get("counts", {}),
                       "sections": doc.get("sections", []), "has_secrets": bool(doc.get("secrets"))})
+        was = core.store.ai_on()
         try:
             rep = await io(lambda: backup.apply(core.store, doc, opts.get("mode") or "merge", opts.get("passphrase") or "",
                                                skip_secrets=str(opts.get("skip_secrets") or "") in ("1", "true", "True")))
@@ -729,6 +741,8 @@ def build_app(core: App) -> web.Application:
             return J({"error": str(e), "needs_passphrase": True})
         except ValueError as e:
             return J({"error": str(e)}, status=400)
+        if was and not core.store.ai_on():
+            await core.agent.switch_off()
         core.broadcast_sessions()
         core.emit({"t": "settings", "settings": core.store.public_settings()})
         core.emit({"t": "identities", "data": core.store.public_identities()})
@@ -1907,6 +1921,8 @@ def build_app(core: App) -> web.Application:
                 core.tabs.resize(tab, m.get("cols", 80), m.get("rows", 24))
         elif t == "ui_state":
             core.ui_state.update({k: v for k, v in m.items() if k != "t"})
+        elif t in ("agent_ask", "agent_regenerate", "agent_queue", "approve") and not core.store.ai_on():
+            core.emit({"t": "toast", "level": "warn", "msg": AI_OFF})
         elif t == "agent_ask":
             core.ui_state.update(m.get("ui") or {})
             send = {"queue": core.agent.enqueue, "now": core.agent.steer}.get(m.get("mode"), core.agent.ask)

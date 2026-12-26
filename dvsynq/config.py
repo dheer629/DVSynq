@@ -97,6 +97,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
         {"pattern": r"\b(?:\d{1,3}\.){3}\d{1,3}(?::\d+)?\b", "color": "36", "ignore_case": False, "enabled": True},
     ],
     "ai": {
+        "enabled": True,          # False = no AI anywhere: nothing AI in the window, and the engine refuses every AI request
         "provider": "openrouter",
         "base_url": "",
         "model": "auto",          # auto = best live tool-capable model from the provider's catalogue (resolved on first use)
@@ -445,6 +446,9 @@ def _dpapi(data: bytes, encrypt: bool) -> bytes:
         ctypes.windll.kernel32.LocalFree(blob_out.pbData)  # type: ignore[attr-defined]
 
 
+AI_OFF = "AI features are turned off. Turn them on in View -> AI features."
+
+
 def normalize_ai_settings(ai: dict) -> None:
     """Retire unavailable profiles without switching to another hosted service."""
     profiles = ai.get("profiles")
@@ -629,6 +633,8 @@ class Store:
             if prov not in PROVIDERS and not custom_api({"custom_apis": customs}, prov):
                 raise ValueError("Unknown AI provider")
             normalize_ai_settings(change)
+            if "enabled" in change and not isinstance(change["enabled"], bool):
+                raise ValueError("AI features can only be on or off")
             if prov != old["provider"]:
                 profile = self.ai_profile(prov)
                 change.setdefault("model", profile["model"])
@@ -644,6 +650,9 @@ class Store:
             if ai_key is not None:
                 self.secrets.set("ai_key:" + self.settings["ai"]["provider"], ai_key.strip() or None)
             return self.public_settings()
+
+    def ai_on(self) -> bool:
+        return self.settings["ai"].get("enabled", True) is not False
 
     def ai_profile(self, prov: str) -> dict:
         ai = self.settings["ai"]

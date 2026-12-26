@@ -4,7 +4,7 @@
 
 ## TC-050 Menus: an underlined letter on every entry
 
-**✅ Passed** · 8.2 s
+**✅ Passed** · 7.6 s
 
 **Steps**
 
@@ -21,7 +21,7 @@
 - ✅ Alt+E, edit: each of 15 entries has its own underlined letter
 - ✅ Alt+E, edit: every letter runs its own entry
 - ✅ Alt+E, edit: the letter is part of the name
-- ✅ Alt+V, view: each of 24 entries has its own underlined letter
+- ✅ Alt+V, view: each of 25 entries has its own underlined letter
 - ✅ Alt+V, view: every letter runs its own entry
 - ✅ Alt+V, view: the letter is part of the name
 - ✅ Alt+S, session: each of 14 entries has its own underlined letter
@@ -30,7 +30,7 @@
 - ✅ Alt+T, tools: each of 17 entries has its own underlined letter
 - ✅ Alt+T, tools: every letter runs its own entry
 - ✅ Alt+T, tools: the letter is part of the name
-- ✅ Alt+A, ai: each of 6 entries has its own underlined letter
+- ✅ Alt+A, ai: each of 7 entries has its own underlined letter
 - ✅ Alt+A, ai: every letter runs its own entry
 - ✅ Alt+A, ai: the letter is part of the name
 - ✅ Alt+W, window: each of 12 entries has its own underlined letter
@@ -58,7 +58,7 @@
 
 ## TC-051 Right-click menus: an underlined letter on every entry
 
-**✅ Passed** · 6.3 s
+**✅ Passed** · 6.1 s
 
 **Steps**
 
@@ -102,7 +102,7 @@
 
 ## TC-052 Menus and key tips never type into the terminal
 
-**✅ Passed** · 2.4 s
+**✅ Passed** · 2.3 s
 
 **Steps**
 
@@ -127,7 +127,7 @@
 
 ## TC-053 Alt: a key on every button and field
 
-**✅ Passed** · 5.9 s
+**✅ Passed** · 5.6 s
 
 **Steps**
 
@@ -157,7 +157,7 @@
 
 ## TC-054 Alt in dialogs: a key on every option
 
-**✅ Passed** · 9.8 s
+**✅ Passed** · 8.7 s
 
 **Steps**
 
@@ -230,7 +230,7 @@
 
 ## TC-056 New direct shortcuts
 
-**✅ Passed** · 6.0 s
+**✅ Passed** · 5.8 s
 
 **Steps**
 
@@ -325,7 +325,7 @@
 
 ## TC-059 Dialogs with the standard keys
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -347,7 +347,7 @@
 
 ## TC-060 F5, F6, F10, F11, Shift+F10, menu key, scrolling
 
-**✅ Passed** · 8.1 s
+**✅ Passed** · 7.9 s
 
 **Steps**
 
@@ -394,7 +394,7 @@
 
 ## TC-062 Keys are readable in every theme
 
-**✅ Passed** · 6.9 s
+**✅ Passed** · 6.7 s
 
 **Steps**
 

@@ -26,6 +26,8 @@ Your messages, and the terminal output, files and documents Brain reads for your
 - For customer or confidential systems, use a provider your organisation approved, or a [model on your own PC](docs/ai-providers.md#ai-on-your-own-pc).
 - [Safe diagnosis](docs/brain.md#safe-diagnosis) shows the exact lines before anything is sent.
 
+To send nothing at all, turn off **View → AI features**. DVSynq then refuses every AI request, also from the command line. See [Turn AI off](docs/brain.md#turn-ai-off).
+
 ## How commands are controlled
 
 - **No hidden commands.** Every command DVSynq runs on a host is typed into a terminal where you see it. There is no background command channel. Two things use the open SSH connection without a command line: SFTP, and the data of an SCP copy, which is announced in the terminal.

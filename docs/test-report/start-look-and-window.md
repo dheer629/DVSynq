@@ -20,7 +20,7 @@
 
 ## TC-002 Brand: home screen (logo, tagline, Import / Export / New session)
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -39,7 +39,7 @@
 
 ## TC-003 Brand: subtle toolbar + status bar (name and LinkedIn only in About)
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.1 s
 
 **Steps**
 
@@ -48,7 +48,7 @@
 
 **Checked results**
 
-- ✅ status bar: just 'DVSynq AI v1.1.43' (opens About)
+- ✅ status bar: just 'DVSynq AI v1.1.44' (opens About)
 - ✅ toolbar: no name or LinkedIn; Import and Export visible with their words
 - ✅ toolbar module buttons: Brain, Transfer, Kube, Pulse, Memory
 - ✅ every toolbar control fits and nothing overlaps
@@ -59,7 +59,7 @@
 
 ## TC-004 Brand: About dialog - product ecosystem table + identity + LinkedIn
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -183,7 +183,7 @@
 
 ## TC-010 Theme menu: Windows light (white background, system colours)
 
-**✅ Passed** · 0.6 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -434,7 +434,7 @@
 
 ## TC-024 System theme follows Windows light/dark mode live (white CLI in light mode)
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.3 s
 
 **Steps**
 
@@ -465,7 +465,7 @@
 
 ## TC-026 Workspace: resize docks with splitters
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -500,7 +500,7 @@
 
 ## TC-028 Workspace: split a dock into resizable panes
 
-**✅ Passed** · 0.6 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -535,7 +535,7 @@
 
 ## TC-030 Workspace: layout persists across restart + View menu
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 3.6 s
 
 **Steps**
 
@@ -554,7 +554,7 @@
 
 ## TC-031 Workspace: focus mode + Reset view (Ctrl+Shift+0)
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -572,7 +572,7 @@
 
 ## TC-032 Hot-button toolbar above the terminals
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -589,7 +589,7 @@
 
 ## TC-033 Menu File: every entry
 
-**✅ Passed** · 5.2 s
+**✅ Passed** · 4.9 s
 
 **Steps**
 
@@ -615,7 +615,7 @@
 
 ## TC-034 Menu Edit: every entry
 
-**✅ Passed** · 6.7 s
+**✅ Passed** · 6.4 s
 
 **Steps**
 
@@ -642,7 +642,7 @@
 
 ## TC-035 Menu Session: every entry
 
-**✅ Passed** · 6.4 s
+**✅ Passed** · 6.1 s
 
 **Steps**
 
@@ -670,7 +670,7 @@
 
 ## TC-036 Menu View: every entry
 
-**✅ Passed** · 11.1 s
+**✅ Passed** · 10.4 s
 
 **Steps**
 
@@ -716,7 +716,7 @@
 
 ## TC-037 Menu Tools: every entry
 
-**✅ Passed** · 19.1 s
+**✅ Passed** · 18.8 s
 
 **Steps**
 
@@ -764,7 +764,7 @@
 
 ## TC-038 Menu AI: every entry
 
-**✅ Passed** · 3.0 s
+**✅ Passed** · 3.5 s
 
 **Steps**
 
@@ -779,12 +779,14 @@
 - ✅ AI > Safe diagnosis
 - ✅ AI > Insight
 - ✅ AI > AI settings opens that page
+- ✅ AI > Turn off AI features
+- ✅ View > AI features turns them on again
 
 ![TC-038: Menu AI: every entry](images/tc-038.webp)
 
 ## TC-039 Menu Window: every entry
 
-**✅ Passed** · 5.8 s
+**✅ Passed** · 5.7 s
 
 **Steps**
 
@@ -814,7 +816,7 @@
 
 ## TC-040 Menu Help: every entry
 
-**✅ Passed** · 3.6 s
+**✅ Passed** · 3.4 s
 
 **Steps**
 
@@ -838,7 +840,7 @@
 
 ## TC-041 Menus with the keyboard (Alt+letter, arrows, Enter, Escape)
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 
@@ -873,7 +875,7 @@
 
 **Checked results**
 
-- ✅ all 106 menu entries of the running app were used
+- ✅ all 108 menu entries of the running app were used
 
 ## TC-043 Command palette (Ctrl+Shift+P)
 
@@ -894,7 +896,7 @@
 
 ## TC-044 Command palette: every entry runs
 
-**✅ Passed** · 14.8 s
+**✅ Passed** · 13.8 s
 
 **Steps**
 
@@ -906,7 +908,8 @@
 **Checked results**
 
 - ✅ the palette has an entry for sessions, tabs, snippets, layouts, themes, views and actions
-- ✅ 142 entries run without an error
+- ✅ the entry turns AI off
+- ✅ 143 entries run without an error
 - ✅ typing 'theme nord' and Enter
 - ✅ typing 'theme dvsynq' and Enter
 - ✅ a session opens from the palette
@@ -931,7 +934,7 @@
 
 ## TC-046 Keyboard shortcuts: every one in the shortcut list
 
-**✅ Passed** · 31.0 s
+**✅ Passed** · 30.6 s
 
 **Steps**
 
@@ -988,7 +991,7 @@
 
 ## TC-047 Panel menu: dock, split, float, close, reset
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -1011,7 +1014,7 @@
 
 ## TC-048 Quick-access toolbar: every button and the search results buttons
 
-**✅ Passed** · 7.2 s
+**✅ Passed** · 7.0 s
 
 **Steps**
 
@@ -1046,7 +1049,7 @@
 
 ## TC-049 The window loses its connection to DVSynq
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 

@@ -299,6 +299,13 @@ capture|Export all chats|Choose Export chats;Take all chats, only commands and s
 capture|Export chosen chats|Export two chosen chats;Export one question
 complete|Chat: drop|Drop and paste files;Remove one;Send;Copy the answer and its table;Regenerate;Choose MOP;Save the chat
 
+[AI features off and on]
+aiswitch|Turn AI features off|Let Brain ask for approval;Choose AI > Turn off AI features;Answer No, then Yes
+aiswitch|Off: no AI in any menu|Open every menu, panel and dialog, the command palette, About and Settings;Look for anything AI in texts and tooltips
+aiswitch|Off: no request leaves|Press the AI shortcuts;Send AI messages past the window;Open every AI address;Type a line with # in the command bar;Run dvsynq ask
+aiswitch|Off: everything else works|Use the terminal, Transfer, Multi-run, Memory search, New MOP and Safe diagnosis;Reload;Save the settings
+aiswitch|On again|Turn it on in Settings, the View menu and the command palette;Look at the chat and the settings;Ask Brain
+
 [AI assistant: safety]
 chat|Reject with a note|Reject a command and write why
 chat|Approve read-only|Choose Allow read-only commands for this task;Let Brain try a change

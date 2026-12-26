@@ -9,6 +9,8 @@ Brain needs one AI provider. Open **Settings → AI agent**.
 3. Choose **Browse** and select a model. `auto` picks a suitable one.
 4. Choose **Test connection**, then **Save**. The test sends one short request, which your provider may charge for.
 
+You do not need AI? [Turn it off](brain.md#turn-ai-off).
+
 ## Providers
 
 | Provider | How to connect |

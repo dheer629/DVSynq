@@ -39,7 +39,7 @@ def setup_case():
     client = SimpleNamespace(provider='custom', base_url='http://127.0.0.1:8888/v1', browser=None,
                              chat=AsyncMock(return_value=reply([1])), model='fixture')
     agent = SimpleNamespace(cfg={'provider': 'custom', 'model': 'fixture'}, client=Mock(return_value=client),
-                            app=SimpleNamespace(store=SimpleNamespace(ai_profile=lambda p: {},
+                            app=SimpleNamespace(store=SimpleNamespace(ai_on=lambda: True, ai_profile=lambda p: {},
                                                                       ai_base_url=lambda: 'http://127.0.0.1:8888/v1')))
     return Reviews(), SimpleNamespace(agent=agent), client
 

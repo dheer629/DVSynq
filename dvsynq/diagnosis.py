@@ -10,6 +10,7 @@ from datetime import datetime, timezone
 from urllib.parse import urlsplit
 
 from .ai.privacy import Masker
+from .config import AI_OFF
 
 LIMIT = 24000
 LINES = 300
@@ -127,6 +128,8 @@ class Reviews:
             return {'ok': True}
         if action != 'analyze' or data.get('approved') is not True or set(data) != {'action', 'review', 'approved'}:
             raise ValueError('Review the masked evidence and approve AI analysis first.')
+        if not core.agent.app.store.ai_on():
+            raise ValueError(AI_OFF)
         ticket = self.pending.pop(data.get('review'), None)
         if not ticket or ticket[1] != self.target(core.agent):
             raise ValueError('Review expired or settings changed. Preview the evidence again.')

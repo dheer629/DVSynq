@@ -13,6 +13,20 @@ Try one of these:
 
 Brain can be wrong. Check its evidence against the terminal, especially before a change.
 
+## Turn AI off
+
+To use DVSynq without AI, choose **View → AI features**. The same switch is in **Settings → AI agent**, and it works at once.
+
+![The switch in Settings with AI features turned off](images/ai-off.webp)
+
+- The Brain panel, the AI menu and every AI button, menu entry and shortcut disappear.
+- DVSynq sends nothing to an AI provider. `dvsynq ask`, `dvsynq ai` and `dvsynq login` stop with a message.
+- If Brain is working, DVSynq asks first and then stops the task.
+- Terminals, Transfer, Tunnels, Kube, Pulse, Memory search, procedures and all other tools work as before. The local part of [Safe diagnosis](#safe-diagnosis) moves to the **Tools** menu.
+- Your provider, keys and conversations are kept. Turn the switch on again and they are back.
+
+Restoring a configuration can turn AI off, but never on.
+
 ## Approve or reject a command
 
 Brain never runs a shell command without your approval. The command appears on a card first, and after approval it runs in your terminal, where you can see it.

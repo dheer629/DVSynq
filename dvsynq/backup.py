@@ -206,6 +206,8 @@ def apply(st, doc: dict, mode: str = "merge", passphrase: str = "", sections=Non
         incoming = copy.deepcopy(doc["settings"])
         (incoming.get("ai") or {}).pop("api_key", None)
         normalize_ai_settings(incoming.get("ai") or {})
+        if isinstance(incoming.get("ai"), dict):          # a restore can turn AI features off, but never on again
+            incoming["ai"]["enabled"] = st.ai_on() and incoming["ai"].get("enabled", True) is not False
         st.update_settings(incoming)
         rep["settings"] = True
     for k, v in secrets.items():

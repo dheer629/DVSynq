@@ -24,7 +24,7 @@ from dvsynq.__main__ import _free_port, start_server  # noqa: E402
 # Menus are read from the running app. A spy replaces what each entry does, so that pressing its letter shows which entry ran.
 SPY = """(() => {
   const real = menu; window.__ran = null; window.__spy = false;
-  menu = (e, items, keys) => real(e, window.__spy ? items.map(i => i === '-' ? i : [i[0], () => { window.__ran = i[0]; }]) : items, keys);
+  menu = (e, items, keys) => real(e, window.__spy ? items.map(i => i === '-' ? i : [i[0], () => { window.__ran = i[0]; }, i[2]]) : items, keys);
   window.__items = () => [...document.querySelectorAll('#ctxmenu > div')].map(d => ({ label: d.firstChild.textContent, key: d.dataset.key || '', u: d.querySelector('u')?.textContent || '', direct: d.querySelector('.mk')?.textContent || '' }));
   window.__open = () => !document.querySelector('#ctxmenu').classList.contains('hidden');
 })()"""

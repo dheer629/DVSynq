@@ -297,7 +297,7 @@ function shortcutGuide() {
       ["Ctrl+PgUp / Ctrl+PgDn","Previous / next tab"],
       ["Ctrl+1 … 8 / Ctrl+9","Tab 1–8 / last tab"],
       ["Ctrl+Shift+D / B","Duplicate / multi-tab mode"],
-      ["Ctrl+Shift+A","AI assistant"],
+      ...(aiOn() ? [["Ctrl+Shift+A","AI assistant"]] : []),
       ["Ctrl+Shift+1 … 8","Sessions, Tunnels, Snippets, Kube, Pulse, Memory, Documents, Transfer"],
       ["Ctrl+Shift+R","Reconnect"],["Ctrl+Shift+O / U","Change settings / check tunnels"],
       ["Ctrl+Shift+I / X","Import / export configuration"],["Ctrl+Shift+F9","Start / stop macro recording"]

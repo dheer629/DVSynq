@@ -109,8 +109,8 @@ function shotGallery() {
   const m = modal("📷 Screenshots", `<div class="shots"><div class="row wrap"><button class="btn" data-add="tab">+ This terminal</button><button class="btn" data-add="all">+ All tabs</button><button class="btn" data-add="window">+ Window</button>
       <label class="chk"><input type="checkbox" id="sh-names" ${shotOpt.names ? "checked" : ""}> Show name and time</label><label class="chk" title="Covers IP addresses and user@host in terminal pictures. Other names stay visible."><input type="checkbox" id="sh-mask" ${shotOpt.mask ? "checked" : ""}> Hide IP addresses and user@host</label>
       <span class="grow"></span><button class="btn" data-clear>Remove all</button></div><div class="shot-grid"></div>
-      <p class="muted small">Click a picture to enlarge it and black out parts. Pictures sent to Brain go to your AI provider, and text in pictures is not masked automatically.</p></div>`,
-    [["Attach to Brain", "", need(async () => { const fs = await Promise.all(chosen().map(async s => new File([await shotBlob(s)], `${s.title.replace(/[^\w-]+/g, "_")}.png`, { type: "image/png" }))); setTimeout(() => addFiles(fs), 0); return true; })],
+      <p class="muted small">Click a picture to enlarge it and black out parts. <span class="ai-only">Pictures sent to Brain go to your AI provider, and text in pictures is not masked automatically.</span></p></div>`,
+    [["Attach to Brain", "", need(async () => { const fs = await Promise.all(chosen().map(async s => new File([await shotBlob(s)], `${s.title.replace(/[^\w-]+/g, "_")}.png`, { type: "image/png" }))); setTimeout(() => addFiles(fs), 0); return true; }), "ai"],
      ["Copy", "", need(async () => {
        if (chosen().length > 1) { toast("Choose one picture to copy, or save them", "warn"); return false; }
        const r = await send("copy");

@@ -32,6 +32,8 @@ Setup can add `dvsynq` to your PATH. Open a new console after installing. Sessio
 
 Commands ask `approve? [y/N]` in the console. `--yes` does not approve shell commands, and without an interactive console they are refused. `--mode readonly`, `ask` or `auto` sets the mode for one run.
 
+These commands stop with a message when [AI features are turned off](brain.md#turn-ai-off).
+
 ## Back up and restore
 
 ```powershell

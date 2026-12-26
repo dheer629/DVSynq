@@ -1,4 +1,4 @@
-# Features of DVSynq 1.1.43
+# Features of DVSynq 1.1.44
 
 [Test report](README.md)
 
@@ -12,9 +12,9 @@ This list is read from the running application, so nothing is missing. The tests
 | Edit | Copy, Paste, Select all, Find in this tab…, Replace in copy…, Find next, Find previous, Go to line…, Pass Ctrl and Alt keys to shell, Find in all tabs…, Toggle bookmark, List bookmarks, Copy all output, Clear scrollback, Send Ctrl+C |
 | Session | New session…, Change Settings…, Tunnels / port forwarding…, Check tunnels, Duplicate session, Reconnect, Rename tab…, Tab colour…, Save as session…, Open file transfer for this session, Record macro, Start logging, Stop logging, Close tab |
 | Window | Tabs, Grid, Split vertical, Split horizontal, Find a tab…, Reopen closed tab, Next part of the window, Next tab, Previous tab, Close all tabs |
-| View | Minimal look (SuperPuTTY style), Quick-access toolbar (all buttons), Always show host/IP in the session tree, Command bar (bottom), Always start in the minimal view, Sessions, Tunnels, Snippets / Flow, Transfer (SFTP/SCP), Kube, Pulse (monitoring), Memory (knowledge base, history), Documents / MOPs, Hot-button toolbar, Button bar (snippet buttons), Command bar, Tabs, Grid, Split vertical, Split horizontal, Focus terminals, Full screen, Reset view to default, Theme… |
+| View | Minimal look (SuperPuTTY style), Quick-access toolbar (all buttons), Always show host/IP in the session tree, Command bar (bottom), Always start in the minimal view, Sessions, Tunnels, Snippets / Flow, Transfer (SFTP/SCP), Kube, Pulse (monitoring), Memory (knowledge base, history), Documents / MOPs, Hot-button toolbar, Button bar (snippet buttons), Command bar, Tabs, Grid, Split vertical, Split horizontal, Focus terminals, Full screen, Reset view to default, Theme…, AI features |
 | Tools | Find in all tabs…, Filter lines (grep output)…, Compare tabs (diff)…, Screenshot of this terminal, Screenshots of all tabs, Screenshot of the DVSynq window, Text workbench…, Regex tester…, Multi-tab command mode, MultiExec (mirror keystrokes), New tunnel…, Network tools…, JWT decoder…, Scripts…, New MOP…, New cheat sheet…, Command palette… |
-| AI | DVSynq Brain (AI assistant), Explain selected output, Diagnose the active tab, Safe diagnosis · Evidence only…, Insight - root cause analysis…, AI settings (provider, key, sign in)… |
+| AI | DVSynq Brain (AI assistant), Explain selected output, Diagnose the active tab, Safe diagnosis · Evidence only…, Insight - root cause analysis…, AI settings (provider, key, sign in)…, Turn off AI features |
 | Help | User guide, Show the key of every button, Keyboard shortcuts, Command palette, Releases and updates on GitHub, Open data and log folder, About DVSynq AI |
 
 ## Panels
@@ -24,7 +24,7 @@ This list is read from the running application, so nothing is missing. The tests
 | Connect | SSH manager: sessions, folders, import |
 | Tunnels | SSH tunnels |
 | Flow | workflow automation: snippets, macros, scripts |
-| Tools | Vault, Insight, network, JWT, logs, MOPs |
+| Tools | Vault, network, JWT, logs, MOPs |
 | Brain | AI assistant (natural language to CLI); runs DVSynq Agents |
 | Transfer | SFTP and SCP |
 | Kube | Kubernetes cluster management |
@@ -71,7 +71,7 @@ This list is read from the running application, so nothing is missing. The tests
 | General | App theme, Terminal colours, Tab colours, Backup & restore, Window layout, Default protocol, Default username, Keepalive (s), restore last layout at startup, open SFTP panel when an SSH session connects (MobaXterm) - off = plain terminal, like PuTTY, show live latency on tabs (sends an SSH keepalive every 20 s), confirm before closing connected tabs, log all sessions, timestamp every log line, save every new MOP to Memory (local RAG folder), save every new cheat sheet to Memory (local RAG folder), PuTTY path, WinSCP path |
 | Terminal | Font family, Font size, Scrollback lines, blinking cursor, copy on select (PuTTY), right-click pastes (Shift+right-click for menu) |
 | Highlighting | keyword highlighting enabled, Aa, on, Aa, on, Aa, on, Aa, on |
-| AI agent | Provider, Custom & local, Browser, API key, Model, free, tools, Mode, stream replies (with Stop), redact secrets before sending to AI, pseudonymize subscriber IDs (IMSI/MSISDN/IMEI), full output to AI (no truncation, more tokens), send attached images / PDFs to the model (vision); text is always extracted locally, Advanced Base URL Temperature Max tokens (0=auto) Max steps Max output chars Proxy CA bundle (PEM) Timeout (s) Extra dangerous regex Extra safe prefixes, Base URL, Temperature, Max tokens (0=auto), Max steps, Max output chars, Proxy, CA bundle (PEM), Timeout (s), Extra dangerous regex, Extra safe prefixes |
+| AI agent | AI features, Provider, Custom & local, Browser, API key, Model, free, tools, Mode, stream replies (with Stop), redact secrets before sending to AI, pseudonymize subscriber IDs (IMSI/MSISDN/IMEI), full output to AI (no truncation, more tokens), send attached images / PDFs to the model (vision); text is always extracted locally, Advanced Base URL Temperature Max tokens (0=auto) Max steps Max output chars Proxy CA bundle (PEM) Timeout (s) Extra dangerous regex Extra safe prefixes, Base URL, Temperature, Max tokens (0=auto), Max steps, Max output chars, Proxy, CA bundle (PEM), Timeout (s), Extra dangerous regex, Extra safe prefixes |
 
 ## Right-click menus
 

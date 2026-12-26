@@ -17,7 +17,7 @@ from typing import Any, Awaitable, Callable
 
 from .. import nettools, tunnel_doctor
 from ..terminal_mgr import BRAIN
-from ..config import hide_proxy_password, IS_WINDOWS, PROVIDER_DEFAULT_URLS, custom_api
+from ..config import AI_OFF, hide_proxy_password, IS_WINDOWS, PROVIDER_DEFAULT_URLS, custom_api
 
 from . import logtools
 from .llm import LLMClient, LLMError, model_gone, rank_models
@@ -281,7 +281,10 @@ class Agent:
         return new
 
     def client(self, draft: dict | None = None) -> LLMClient:
+        """Every request to a model starts here, so this is also where "AI features off" is enforced."""
         st = self.app.store
+        if not st.ai_on():
+            raise LLMError(AI_OFF)
         draft = draft or {}
         prov = draft.get("provider") or self.cfg["provider"]
         c = draft.get("custom") if isinstance(draft.get("custom"), dict) else custom_api(st.settings["ai"], prov)
@@ -358,6 +361,12 @@ class Agent:
                 await asyncio.wait([self.task], timeout=15)
             finally:
                 self._halting = False
+
+    async def switch_off(self) -> None:
+        """AI features were turned off: end the running task and drop what waits. The conversation is kept."""
+        self.queue, self.queue_paused, self.inbox = [], False, []
+        await self.halt()
+        self.emit_queue()
 
     def answer_approval(self, aid: str, ok: bool, edited: dict | None = None, feedback: str = "", scope: str = "") -> None:
         """scope="task": also approve further READ-ONLY commands on the same tabs until this task ends."""

@@ -7,7 +7,7 @@ const PANELS = {
   sessions: { title: "Connect", full: "DVSynq Connect — SSH manager: sessions, folders, import", icon: "🖧", home: "left" },
   tunnels: { title: "Tunnels", full: "DVSynq Connect — SSH tunnels", icon: "⇄", home: "left" },
   snippets: { title: "Flow", full: "DVSynq Flow — workflow automation: snippets, macros, scripts", icon: "⚡", home: "left" },
-  tools: { title: "Tools", full: "Tools — Vault, Insight, network, JWT, logs, MOPs", icon: "🧰", home: "left" },
+  tools: { title: "Tools", full: "Tools — Vault, network, JWT, logs, MOPs", icon: "🧰", home: "left" },
   agent: { title: "Brain", full: "DVSynq Brain — AI assistant (natural language to CLI); runs DVSynq Agents", icon: "✦", home: "right" },
   sftp: { title: "Transfer", full: "DVSynq Transfer — SFTP and SCP", icon: "🗂", home: "right" },
   kube: { title: "Kube", full: "DVSynq Kube — Kubernetes cluster management", icon: "☸", home: "right" },
@@ -38,6 +38,11 @@ const DEFAULT_LAYOUT = () => ({
 const DOCK_MIN = { left: 180, right: 260, bottom: 110 }, DOCK_MAX_FRAC = { left: 0.6, right: 0.7, bottom: 0.75 };
 let L = DEFAULT_LAYOUT(), zTop = 60, saveT = 0;
 const lq = (s, r = document) => r.querySelector(s), lqa = (s, r = document) => [...r.querySelectorAll(s)];
+
+// AI features on or off (View -> AI features). Off: no AI panel, menu, button or key, and the engine refuses AI requests.
+const aiOn = () => typeof S === "undefined" || S.settings?.ai?.enabled !== false;
+try { if (localStorage.getItem("dvsynq_ai") === "off") document.documentElement.classList.add("ai-off"); } catch (e) { /* private mode */ }      // known before the settings arrive: nothing flashes up
+const panelList = () => Object.entries(PANELS).filter(([p]) => p !== "agent" || aiOn());
 
 // ------------------------------------------------------------------ model helpers
 function findPanel(pid) {
@@ -116,6 +121,7 @@ function panelVisible(pid) {
 function showPanel(pid, opt = {}) {
   if (!pid) return;
   if (!PANELS[pid]) return;
+  if (pid === "agent" && !aiOn()) return aiOffHint();
   const f = findPanel(pid);
   if (f.where === "closed") {
     const dn = L.last[pid] || PANELS[pid].home;
@@ -134,6 +140,7 @@ function hidePanel(pid) { detach(pid); L.closed.push(pid); renderLayout(); saveL
 function togglePanel(pid) { panelVisible(pid) ? hidePanel(pid) : showPanel(pid); }
 function dockEmpty(dn) { return L.docks[dn].hidden || !L.docks[dn].groups.length; }
 function movePanel(pid, target, opt = {}) {
+  if (pid === "agent" && !aiOn()) return;
   // target: "left" | "right" | "bottom" (new pane at end, or as a tab when opt.tab) | "float" | {group: id}
   const wasActive = true;
   detach(pid);
@@ -372,7 +379,7 @@ function viewMenu(e) {
   menu(e, [
     [(L.minimal ? "◉ " : "○ ") + "Minimal look (SuperPuTTY style)", () => setUiMode("minimal")], [(!L.minimal ? "◉ " : "○ ") + "Full toolbar (all buttons)", () => setUiMode("full")],
     "-",
-    ...Object.entries(PANELS).map(([p, v]) => [chk(findPanel(p).where !== "closed") + v.icon + " " + v.title, () => findPanel(p).where === "closed" ? showPanel(p) : hidePanel(p)]),
+    ...panelList().map(([p, v]) => [chk(findPanel(p).where !== "closed") + v.icon + " " + v.title, () => findPanel(p).where === "closed" ? showPanel(p) : hidePanel(p)]),
     "-",
     [chk(!L.docks.left.hidden) + "Left dock", () => toggleDock("left")], [chk(!L.docks.right.hidden) + "Right dock", () => toggleDock("right")],
     [chk(!L.docks.bottom.hidden) + "Bottom dock", () => toggleDock("bottom")],

@@ -2,6 +2,12 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.1.44 (2026-12-26)
+
+**Added**
+
+- **View → AI features** turns all AI on or off, also in **Settings → AI agent**. When off, no AI panel, menu, button or shortcut is left, and DVSynq refuses every request to an AI provider, also from the command line. All other features work as before. Your AI settings, keys and conversations are kept.
+
 ## 1.1.43 (2026-12-25)
 
 **Added**

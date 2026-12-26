@@ -4,7 +4,7 @@
 
 ## TC-113 Two real SSH tabs with output
 
-**✅ Passed** · 3.6 s
+**✅ Passed** · 3.4 s
 
 **Steps**
 
@@ -21,7 +21,7 @@
 
 ## TC-114 Keyword highlighting on a real log
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 
@@ -73,7 +73,7 @@
 
 ## TC-117 Tab menu: every entry
 
-**✅ Passed** · 10.2 s
+**✅ Passed** · 9.9 s
 
 **Steps**
 
@@ -102,7 +102,7 @@
 
 ## TC-118 Terminal menu: every entry, right-click paste
 
-**✅ Passed** · 7.2 s
+**✅ Passed** · 7.0 s
 
 **Steps**
 
@@ -128,7 +128,7 @@
 
 ## TC-119 Tab colours: every tab its own colour (tab, terminal frame, status bar) + Alt+number
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -148,7 +148,7 @@
 
 ## TC-120 Tab colours: colour picker, Auto, and 'one colour per site folder' mode
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -164,7 +164,7 @@
 
 ## TC-121 Views: grid, split vertical, split horizontal
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -200,7 +200,7 @@
 
 ## TC-123 Terminal typography, page view and local spelling
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -221,7 +221,7 @@
 
 ## TC-124 Format bar: − / + / size box / Ctrl± / Ctrl+wheel / Reset
 
-**✅ Passed** · 2.7 s
+**✅ Passed** · 2.5 s
 
 **Steps**
 
@@ -244,7 +244,7 @@
 
 ## TC-125 Format bar: bold, italic, underline, strike, fonts, spacing, colours, Save default
 
-**✅ Passed** · 6.8 s
+**✅ Passed** · 6.7 s
 
 **Steps**
 
@@ -272,7 +272,7 @@
 
 ## TC-126 Page view: snapshot with reading fonts and formatting
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -293,7 +293,7 @@
 
 ## TC-127 Windows search shortcuts in a terminal and scratch copy
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -362,7 +362,7 @@
 
 ## TC-131 Mark all + bookmarks (Ctrl+F2 / F2)
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -382,7 +382,7 @@
 
 ## TC-132 Filter lines (grep the output, invert, context)
 
-**✅ Passed** · 1.3 s
+**✅ Passed** · 1.2 s
 
 **Steps**
 
@@ -416,7 +416,7 @@
 
 ## TC-134 Regex tester + save / copy output
 
-**✅ Passed** · 1.3 s
+**✅ Passed** · 1.2 s
 
 **Steps**
 
@@ -436,7 +436,7 @@
 
 ## TC-135 Session logging + log viewer
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.1 s
 
 **Steps**
 
@@ -472,7 +472,7 @@
 
 ## TC-137 Screenshot of the current terminal
 
-**✅ Passed** · 4.5 s
+**✅ Passed** · 4.3 s
 
 **Steps**
 
@@ -490,7 +490,7 @@
 
 ## TC-138 Hide addresses, black out a part
 
-**✅ Passed** · 4.4 s
+**✅ Passed** · 4.1 s
 
 **Steps**
 
@@ -508,7 +508,7 @@
 
 ## TC-139 Screenshots of all tabs: PNG, PDF, attach
 
-**✅ Passed** · 7.7 s
+**✅ Passed** · 8.6 s
 
 **Steps**
 
@@ -530,7 +530,7 @@
 
 ## TC-140 Terminal with earlier output, copy
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 
@@ -566,7 +566,7 @@
 
 ## TC-142 Add to a log file, choose a file, copy
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 

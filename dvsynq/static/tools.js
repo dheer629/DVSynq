@@ -74,7 +74,7 @@ const HOT = [
   ["hb-fminus", "A−", "Smaller font (Ctrl+-)", () => changeFont(-1)],
   ["hb-fplus", "A+", "Bigger font (Ctrl+=)", () => changeFont(1)],
   ["hb-multi", "📢", "MultiExec · Check the current terminal and at least one other, then confirm (Ctrl+Shift+M)", () => setMultiExec(!S.multiexec)],
-  ["grp", "AI"],
+  ["grp", "AI", "ai"],
   ["hb-explain", "✦?", "Explain the selected output with AI (Ctrl+Shift+E)", () => explainSelection()],
   ["hb-aifind", "✦🔎", "Ask AI to analyse the latest search results", () => askAboutResults()],
   ["hb-aidiag", "✦🩺", "Ask AI to diagnose the active tab (errors, failing pods, root cause)", () => diagnoseTab()],
@@ -82,7 +82,7 @@ const HOT = [
 function renderHotbar() {
   const hb = $("#hotbar");
   hb.innerHTML = HOT.map(h => {
-    if (h[0] === "grp") return `<span class="hb-sep" title="${h[1]}"></span>`;
+    if (h[0] === "grp") return `<span class="hb-sep ${h[2] ? "ai-only" : ""}" title="${h[1]}"></span>`;
     if (h[0] === "find") return `<span class="hb-find" role="search">
         <input id="hb-q" placeholder="Find in all tabs…  (Ctrl+Shift+H)" spellcheck="false" autocomplete="off" title="Enter = Find all (results panel), Shift+Enter = find previous in active tab">
         <button class="hbt tog ${findOpts.mc ? "on" : ""}" data-fo="mc" title="Match case">Aa</button>
@@ -92,7 +92,7 @@ function renderHotbar() {
         <button class="hbt" id="hb-findprev" title="Find previous in active tab (Shift+Enter)">↑</button>
         <button class="hbt" id="hb-findnext" title="Find next in active tab">↓</button>
         <button class="hbt primary" id="hb-findall" title="Find all in the selected tabs - results open in the Search results panel">Find all</button></span>`;
-    return `<button class="hbt" id="${h[0]}" title="${h[2]}">${h[1]}</button>`;
+    return `<button class="hbt ${["hb-explain", "hb-aifind", "hb-aidiag"].includes(h[0]) ? "ai-only" : ""}" id="${h[0]}" title="${h[2]}">${h[1]}</button>`;
   }).join("") + `<span class="dgrow"></span><button class="hbt" id="hb-more" title="More tools / customise">⋯</button>`;
   for (const h of HOT) if (h[0].startsWith("hb-")) $("#" + h[0]).onclick = guard(h[3]);
   $("#hb-scope").value = findOpts.scope;
@@ -275,7 +275,7 @@ function filterDlg(preset = {}) {
      ["Open in Text workbench", "", () => { textWorkbench($("#fl-out", m.el).value); return true; }],
      ["Copy", "", () => { clipWrite($("#fl-out", m.el).value); toast("Copied", "ok", "", 1000); }],
      ["Save .txt", "", () => download(`filtered_${Date.now()}.txt`, $("#fl-out", m.el).value.replace(/\n/g, "\r\n"))],
-     ["Ask AI", "primary", () => { askAgent(`Analyse these filtered terminal lines (pattern "${$("#fl-q", m.el).value}"). What is wrong and what should I run next?\n\n\`\`\`\n${$("#fl-out", m.el).value.slice(0, 12000)}\n\`\`\``); return true; }]], { wide: true });
+     ["Ask AI", "primary", () => { askAgent(`Analyse these filtered terminal lines (pattern "${$("#fl-q", m.el).value}"). What is wrong and what should I run next?\n\n\`\`\`\n${$("#fl-out", m.el).value.slice(0, 12000)}\n\`\`\``); return true; }, "ai"]], { wide: true });
   const run = () => {
     const q = $("#fl-q", m.el).value, inv = $("#fl-inv", m.el).checked, ctx = +$("#fl-ctx", m.el).value || 0, tid = $("#fl-tab", m.el).value;
     let rx; try { rx = q ? buildRegex(q, { regex: $("#fl-rx", m.el).checked, mc: $("#fl-mc", m.el).checked }, false) : null; } catch (e) { $("#fl-stat", m.el).textContent = "⚠ " + e.message; return; }
@@ -336,7 +336,7 @@ function compareDlg() {
     <div class="muted small" id="cp-stat"></div><div id="cp-out" class="diffview"></div>`,
     [["Copy unified diff", "", () => { clipWrite(S.lastDiff || ""); toast("Diff copied", "ok", "", 1000); }],
      ["Save .diff", "", () => download(`compare_${Date.now()}.diff`, (S.lastDiff || "").replace(/\n/g, "\r\n"))],
-     ["Ask AI to explain", "primary", () => { askAgent(`Explain the differences between these two terminal outputs (left = ${S.diffNames[0]}, right = ${S.diffNames[1]}). Which differences matter operationally and what should I do?\n\n\`\`\`diff\n${(S.lastDiff || "").slice(0, 12000)}\n\`\`\``); return true; }]], { wide: true, cls: "xwide" });
+     ["Ask AI to explain", "primary", () => { askAgent(`Explain the differences between these two terminal outputs (left = ${S.diffNames[0]}, right = ${S.diffNames[1]}). Which differences matter operationally and what should I do?\n\n\`\`\`diff\n${(S.lastDiff || "").slice(0, 12000)}\n\`\`\``); return true; }, "ai"]], { wide: true, cls: "xwide" });
   if (tabs.length > 1) $("#cp-b", m.el).value = tabs.find(x => x !== S.active) || tabs[1];
   $("#cp-a", m.el).value = S.active || tabs[0] || "#paste";
   const src = (sel, ta) => {
@@ -434,7 +434,7 @@ function textWorkbench(input) {
     [["Copy output", "", () => { clipWrite($("#tw-out", m.el).value); toast("Copied", "ok", "", 1000); }],
      ["Save .txt", "", () => saveText($("#tw-out", m.el).value || $("#tw-in", m.el).value, $("#tw-save", m.el).value, S.twName)],
      ["Send to terminal", "", () => { const v = $("#tw-out", m.el).value; if (!S.active) return toast("No active tab", "warn"); if (confirm(`Type ${v.split("\n").length} line(s) into ${S.tabs.get(S.active).info.title}?`)) { sendText(v.split("\n").join("\r")); return true; } }],
-     ["Ask AI", "primary", () => { askAgent(`Look at this text and tell me what stands out (problems, anomalies, next steps):\n\n\`\`\`\n${($("#tw-out", m.el).value || $("#tw-in", m.el).value).slice(0, 12000)}\n\`\`\``); return true; }]], { wide: true, cls: "xwide" });
+     ["Ask AI", "primary", () => { askAgent(`Look at this text and tell me what stands out (problems, anomalies, next steps):\n\n\`\`\`\n${($("#tw-out", m.el).value || $("#tw-in", m.el).value).slice(0, 12000)}\n\`\`\``); return true; }, "ai"]], { wide: true, cls: "xwide" });
   const inp = $("#tw-in", m.el), out = $("#tw-out", m.el), stat = $("#tw-stat", m.el);
   const show = (v, n) => { out.value = v; stat.textContent = `${n}: ${v.split("\n").length} line(s)`; stat.className = "muted small"; };
   const fail = e => { stat.textContent = "⚠ " + e.message; stat.className = "fail-t small"; };

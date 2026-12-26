@@ -2,7 +2,7 @@
 
 [Test report](README.md) · 6 test cases
 
-## TC-299 Provider matrix: 16 providers, Test connection + auth headers
+## TC-304 Provider matrix: 16 providers, Test connection + auth headers
 
 **✅ Passed** · 0.9 s
 
@@ -32,9 +32,9 @@
 - ✅ custom: Test connection OK, correct protocol + auth header
 - ✅ all 16 providers listed in Settings
 
-![TC-299: Provider matrix: 16 providers, Test connection + auth headers](images/tc-299.webp)
+![TC-304: Provider matrix: 16 providers, Test connection + auth headers](images/tc-304.webp)
 
-## TC-300 Settings: AI providers + OpenRouter sign-in
+## TC-305 Settings: AI providers + OpenRouter sign-in
 
 **✅ Passed** · 0.4 s
 
@@ -49,9 +49,9 @@
 - ✅ 16 AI providers listed
 - ✅ Sign in with OpenRouter button present
 
-![TC-300: Settings: AI providers + OpenRouter sign-in](images/tc-300.webp)
+![TC-305: Settings: AI providers + OpenRouter sign-in](images/tc-305.webp)
 
-## TC-301 AI settings: provider list and browser sign-in
+## TC-306 AI settings: provider list and browser sign-in
 
 **✅ Passed** · 1.1 s
 
@@ -65,11 +65,11 @@
 - ✅ provider list has 16 providers
 - ✅ OpenRouter offers browser sign-in
 
-![TC-301: AI settings: provider list and browser sign-in](images/tc-301.webp)
+![TC-306: AI settings: provider list and browser sign-in](images/tc-306.webp)
 
-## TC-302 Custom AI APIs and locally running AI (find, test, use)
+## TC-307 Custom AI APIs and locally running AI (find, test, use)
 
-**✅ Passed** · 5.1 s
+**✅ Passed** · 4.9 s
 
 **Steps**
 
@@ -95,11 +95,11 @@
 - ✅ run finished
 - ✅ Brain answered through the gateway
 
-![TC-302: Custom AI APIs and locally running AI (find, test, use)](images/tc-302.webp)
+![TC-307: Custom AI APIs and locally running AI (find, test, use)](images/tc-307.webp)
 
-## TC-303 Custom AI API with company browser sign-in (SSO)
+## TC-308 Custom AI API with company browser sign-in (SSO)
 
-**✅ Passed** · 4.2 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -117,11 +117,11 @@
 - ✅ Brain answered with the signed-in token as Bearer
 - ✅ tokens kept out of the settings file
 
-![TC-303: Custom AI API with company browser sign-in (SSO)](images/tc-303.webp)
+![TC-308: Custom AI API with company browser sign-in (SSO)](images/tc-308.webp)
 
-## TC-304 AI settings: own API, model list, clear key
+## TC-309 AI settings: own API, model list, clear key
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -143,4 +143,4 @@
 - ✅ Browse models lists the server's models
 - ✅ the search box and Enter take the model
 
-![TC-304: AI settings: own API, model list, clear key](images/tc-304.webp)
+![TC-309: AI settings: own API, model list, clear key](images/tc-309.webp)

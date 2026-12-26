@@ -144,6 +144,7 @@ function applySettings() {
   document.documentElement.classList.toggle("tree-hosts", !!st.tree_hosts);
   for (const t of S.tabs.values()) applyTabView(t, true);
   syncTypography();
+  applyAi();
   $("#agent-mode").value = st.ai.mode;
   $("#agent-model").title = "Change the AI model"; $("#agent-model").textContent = `${st.ai.provider} · ${st.ai.model}${st.ai.has_key || ["ollama", "lmstudio", "custom"].includes(st.ai.provider) ? "" : "  ⚠ no API key (Settings → AI)"}`;
   const cst = st.ai.profiles?.[st.ai.provider]?.custom;
@@ -574,7 +575,7 @@ function sessionMenu(e, s) {
     "-",
     ["Open in PuTTY", () => launch("putty", s.id)], ["Open in WinSCP", () => launch("winscp", s.id)],
     ["Copy as ssh command", () => { clipWrite(`ssh ${s.port && s.port !== 22 ? "-p " + s.port + " " : ""}${s.username ? s.username + "@" : ""}${s.host}`); toast("Copied", "ok"); }],
-    ["Ask AI about this host", () => askAgent(`Open session "${s.name}" and give me a quick health overview (uptime, disk, memory, failed services, and Kubernetes status if kubectl exists).`)],
+    ["Ask AI about this host", () => askAgent(`Open session "${s.name}" and give me a quick health overview (uptime, disk, memory, failed services, and Kubernetes status if kubectl exists).`), "ai"],
     "-",
     ["Delete   Del", guard(async () => { if (confirm(`Delete session "${s.name}"?`)) await api(`/api/sessions/${s.id}`, { method: "DELETE" }); })],
   ], false);
@@ -905,6 +906,7 @@ const tabSettings = guard(async (t, cat) => {
 function menu(e, items, keys = true) {                 // keys: false when the entries act on something else than the current tab
   if (e && e.stopPropagation) e.stopPropagation();  // opened from a button click: don't let the same click close it
   const m = $("#ctxmenu"); m.innerHTML = "";
+  if (!aiOn()) items = items.filter((it, n) => it[2] !== "ai" && !(it === "-" && items[n + 1]?.[2] === "ai" && items.slice(n + 1).every(x => x[2] === "ai")));
   for (const it of items) {
     if (it === "-") { m.append(document.createElement("hr")); continue; }
     const d = document.createElement("div"), s = document.createElement("span");
@@ -928,7 +930,8 @@ function modal(title, html, buttons = [], opt = {}) {
   const close = () => { ov.remove(); opt.onclose && opt.onclose(); if (before?.isConnected && before !== document.body && (!document.activeElement || document.activeElement === document.body)) before.focus({ preventScroll: true }); };      // the focus goes back to where it was
   ov.addEventListener("mousedown", e => { if (e.target === ov) close(); });
   $("[data-close]", ov).onclick = close;
-  for (const [label, cls, fn] of buttons) {
+  for (const [label, cls, fn, ai] of buttons) {
+    if (ai && !aiOn()) continue;
     const b = document.createElement("button"); b.className = "btn " + cls; b.textContent = label;
     b.onclick = async () => { b.disabled = true; try { if (await fn(ov)) close(); } catch (e) { toast(e.message, "error"); } b.disabled = false; };
     $(".mf", ov).append(b);
@@ -965,7 +968,7 @@ function tabMenu(e, t) {
     ["Save as session…", () => saveAsSession(t)],
     ["Open SFTP", () => { S.sftp.tab = t.id; S.sftp.path = "."; showPanel("sftp"); }],
     "-",
-    ["Ask AI: analyze this screen", () => askAgent(`Analyze the last 300 lines of tab "${i.title}" (id ${t.id}): what is happening, any errors, and what should I do?`)],
+    ["Ask AI: analyze this screen", () => askAgent(`Analyze the last 300 lines of tab "${i.title}" (id ${t.id}): what is happening, any errors, and what should I do?`), "ai"],
     ["Close", () => closeTab(t.id)],
     ["Close others", () => { const o = S.order.filter(x => x !== t.id); if (o.length && confirm(`Close ${o.length} other tab${o.length > 1 ? "s" : ""}?`)) o.forEach(x => tabAction(x, "close")); }],
   ], t.id === S.active);
@@ -991,7 +994,7 @@ function termMenu(e, t) {
   }
   menu(e, [
     ["Copy", () => clipWrite(sel)], ["Paste", () => pasteInto(t)],
-    ["Explain selection with AI", () => explainSelection()],
+    ["Explain selection with AI", () => explainSelection(), "ai"],
     ["Find…", () => findBox(t)], ["Replace in copy…", () => SearchUI.open(true,t)], ["Select all", () => t.term.selectAll()], ["Clear scrollback", () => t.term.clear()],
     ["Send Ctrl+C", () => wsSend({ t: "in", tab: t.id, connection: t.info.connection_id, d: "\x03" })],
     "-",
@@ -1100,8 +1103,8 @@ $("#cmdbar").onsubmit = guard(async e => {
   e.preventDefault();
   const inp = $("#cmd-input"), v = inp.value;
   if (!v.trim()) return;
-  if (v.startsWith("#") && S.multiTab) { inp.value = ""; return multiAsk(v.slice(1).trim()); }
-  if (v.startsWith("#")) { return nl2cmd(v.slice(1).trim()); }
+  if (v.startsWith("#") && aiOn() && S.multiTab) { inp.value = ""; return multiAsk(v.slice(1).trim()); }
+  if (v.startsWith("#") && aiOn()) { return nl2cmd(v.slice(1).trim()); }
   if (!targets(S.multiTab ? "selected" : $("#cmd-target").value).length)
     return toast("Choose a connected target first. Your command is still in the bar.", "warn");
   S.cmdHist.push({text: v, destination: S.draftDestination || draftDestination()}); S.cmdIdx = S.cmdHist.length;
@@ -1170,7 +1173,7 @@ $("#snip-list").addEventListener("contextmenu", e => {
   const it = e.target.closest(".item"); if (!it) return; e.preventDefault();
   const sn = S.state.snippets.find(s => s.id === it.dataset.id);
   menu(e, [["Send to active", () => runSnippet(sn, "active")], ["Send to selected", () => runSnippet(sn, "selected")], ["Send to all", () => runSnippet(sn, "all")],
-    ["Ask AI to run & explain", () => askAgent(`Run snippet "${sn.name}" (${sn.command}) on the active tab and explain the result.`)],
+    ["Ask AI to run & explain", () => askAgent(`Run snippet "${sn.name}" (${sn.command}) on the active tab and explain the result.`), "ai"],
     ["Edit…", () => editSnippet(sn)], [sn.pinned ? "Unpin from button bar" : "Pin to button bar", () => { sn.pinned = !sn.pinned; saveSnippets(); }],
     ["Delete", () => { S.state.snippets = S.state.snippets.filter(x => x !== sn); saveSnippets(); }]]);
 });
@@ -1237,7 +1240,7 @@ function renderTunnels() {
     <div class="small muted">${t.type === "D" ? `SOCKS ${esc(t.listen_host)}:${t.listen_port}` : `-${t.type} ${esc(t.listen_host || "")}:${t.listen_port} → ${esc(t.dest_host)}:${t.dest_port}`} via ${esc(sessName(t.session))}${t.autostart ? " · autostart" : ""}${t.running ? ` · ${t.connections} conn` : ""}</div>
     ${t.error ? `<div class="err-text">${esc(t.error)}</div>` : ""}
     <div class="acts"><button class="btn" data-ta="${t.running ? "stop" : "start"}" data-id="${t.id}">${t.running ? "Stop" : "Start"}</button><button class="btn" data-ta="diagnose" data-id="${t.id}">🩺 Diagnose</button>
-    <button class="btn" data-ta="ai" data-id="${t.id}">✦ AI fix</button><button class="btn" data-ta="edit" data-id="${t.id}">Edit</button><button class="btn" data-ta="del" data-id="${t.id}">🗑</button></div></div>`).join("")
+    <button class="btn ai-only" data-ta="ai" data-id="${t.id}">✦ AI fix</button><button class="btn" data-ta="edit" data-id="${t.id}">Edit</button><button class="btn" data-ta="del" data-id="${t.id}">🗑</button></div></div>`).join("")
     + (tabT.length ? `<h4 class="sub">Running inside tabs</h4>` + tabT.map(t => `<div class="card small"><span class="dot ${t.running ? "running" : "error"}"></span> ${esc(t.tab)}: ${t.type === "D" ? `SOCKS5 -D ${esc(t.listen_host || "127.0.0.1")}:${t.listen_port}` : `-${t.type} ${esc(t.listen_host || (t.type === "R" ? "server" : "127.0.0.1"))}:${t.listen_port} → ${esc(t.dest_host)}:${t.dest_port}`}${t.running ? ` <span class="muted">· ${t.connections || 0} conn</span>` : ""} ${t.error ? `<div class="err-text">${esc(t.error)}</div>` : ""}</div>`).join("") : "")
     || `<p class="muted">No tunnels. Click + to add a local (-L), remote (-R) or SOCKS (-D) tunnel.</p>`;
 }
@@ -1289,7 +1292,7 @@ async function diagnoseTunnel(id, failed = "") {
         ${(f.impact || []).map(i => `<div class="imp">⚠ ${esc(i)}</div>`).join("")}
         <div style="text-align:right"><button class="btn primary" data-fix="${esc(f.id)}">Apply this fix</button></div></div>`).join("")}` : ""}`;
     $(".mb", m.el).innerHTML = body;
-    $(".mb", m.el).insertAdjacentHTML("beforeend", `<div style="text-align:right;margin-top:8px"><button class="btn" id="dg-ai">✦ Let the AI agent handle it</button> <button class="btn" id="dg-mop">📋 MOP of these fixes</button></div>`);
+    $(".mb", m.el).insertAdjacentHTML("beforeend", `<div style="text-align:right;margin-top:8px"><button class="btn ai-only" id="dg-ai">✦ Let the AI agent handle it</button> <button class="btn" id="dg-mop">📋 MOP of these fixes</button></div>`);
     $("#dg-ai", m.el).onclick = () => { m.close(); askAgent(`Tunnel id ${id}: Tunnel Doctor found: ${d.root_causes.join(" | ") || "no root cause"}. Re-run diagnose_tunnel, explain, recommend the right ports/config, and ask me before applying fixes.`); };
     $("#dg-mop", m.el).onclick = () => { m.close(); askAgent(`Create a MOP (txt + pdf) to fix tunnel id ${id} based on diagnose_tunnel results: pre-checks, each fix as a step with literal commands, impact, expected result and rollback.`); };
     $$("[data-fix]", m.el).forEach(b => b.onclick = guard(async () => {
@@ -1338,7 +1341,7 @@ async function renderSftp() {
     S.sftp.entries = d.entries; S.sftp.via = d.via || "";
     if (typeof xfRemoteRendered === "function") xfRemoteRendered(t, d);
     box.innerHTML = `<table class="ftable">${d.entries.map(f => `<tr data-n="${esc(f.name)}" data-d="${f.dir ? 1 : 0}" draggable="true" class="${S.xsel && S.xsel.remote.has(f.name) ? "sel" : ""}"><td class="n">${f.dir ? "📁" : f.link ? "🔗" : "📄"} ${esc(f.name)}</td><td>${f.dir ? "" : sz(f.size)}</td><td class="muted">${new Date(f.mtime * 1000).toLocaleString()}</td><td class="muted">${f.mode}</td>
-      <td class="acts">${f.dir ? "" : `<button data-fa="dl" title="Download">⬇</button><button data-fa="edit" title="Edit">✎</button><button data-fa="tail" title="Tail -f in terminal">⤓</button><button data-fa="ai" title="Analyze with AI">✦</button>`}<button data-fa="ren" title="Rename (F2)">✏</button><button data-fa="chmod" title="chmod">🔒</button><button data-fa="del" title="Delete (Del)">🗑</button></td></tr>`).join("")}</table>`;
+      <td class="acts">${f.dir ? "" : `<button data-fa="dl" title="Download">⬇</button><button data-fa="edit" title="Edit">✎</button><button data-fa="tail" title="Tail -f in terminal">⤓</button><button class="ai-only" data-fa="ai" title="Analyze with AI">✦</button>`}<button data-fa="ren" title="Rename (F2)">✏</button><button data-fa="chmod" title="chmod">🔒</button><button data-fa="del" title="Delete (Del)">🗑</button></td></tr>`).join("")}</table>`;
   } catch (e) { box.innerHTML = `<p class="fail-t" style="padding:10px">${esc(e.message)}</p>`; }
 }
 const sjoin = n => (S.sftp.path === "/" ? "" : S.sftp.path) + "/" + n;
@@ -1413,7 +1416,7 @@ async function kbSearch() {
   box.innerHTML = (hits.length ? hits.map(h => `<div class="kbhit" data-doc="${esc(h.doc)}" data-line="${h.line}"><b>${esc(h.heading)}</b> <span class="src ${h.source}">${h.source}</span>${h.ocr ? ` <span class="src ocr">OCR</span>` : ""}
       <div class="muted small">${esc(h.title)} · <code>${esc(h.cite)}</code></div><div class="ex">${kbHl(h.excerpt.slice(0, 600), q)}</div></div>`).join("")
     : `<p class="muted">No passage in the local knowledge base matches "${esc(q)}".</p>`)
-    + `<div style="margin-top:8px"><button class="btn" id="kb-ask">✦ Ask the agent about "${esc(q)}"</button></div>`;
+    + `<div style="margin-top:8px"><button class="btn ai-only" id="kb-ask">✦ Ask the agent about "${esc(q)}"</button></div>`;
   $("#kb-ask").onclick = () => askAgent(`Answer from my local knowledge base (kb_search; cite passages as [doc:line]): ${q}`);
 }
 let kbT; $("#kb-q").oninput = () => { clearTimeout(kbT); kbT = setTimeout(kbSearch, 250); };
@@ -1454,7 +1457,7 @@ async function renderDocs() {
   docs.forEach(d => (groups[d.name.replace(/\.[^.]+$/, "")] ||= []).push(d));
   $("#docs-list").innerHTML = Object.entries(groups).map(([base, files]) => `<div class="card"><div class="title">${base.startsWith("CS-") ? "🗒" : "📋"} ${esc(base)}</div><div class="small muted">${new Date(files[0].modified * 1000).toLocaleString()}</div>
     <div class="acts">${files.filter(f => !f.name.endsWith(".json")).map(f => `<button class="btn" data-open="${esc(f.name)}">${esc(f.name.split(".").pop().toUpperCase())}</button>`).join("")}
-    <button class="btn" data-dl="${esc(base)}">⬇ all</button><button class="btn" data-ddel="${esc(base)}">🗑</button></div></div>`).join("") || `<p class="muted">No documents yet. Ask the agent for a MOP, or click +.</p>`;
+    <button class="btn" data-dl="${esc(base)}">⬇ all</button><button class="btn" data-ddel="${esc(base)}">🗑</button></div></div>`).join("") || `<p class="muted">No documents yet. ${aiOn() ? "Ask the agent for a MOP, or click +." : "Click + to write a MOP."}</p>`;
   S.docGroups = groups;
 }
 $("#docs-list").addEventListener("click", guard(async e => {
@@ -1475,9 +1478,9 @@ function newCheatsheet() {
     <label>Commands</label><textarea id="cs-items" rows="10" placeholder="## Pods&#10;kubectl --context prod-cluster -n shop get pods :: List pods&#10;## Logs&#10;kubectl --context prod-cluster -n shop logs deploy/web --tail=200 :: Last 200 log lines"></textarea>
     <label>Tips</label><textarea id="cs-tips" rows="2" placeholder="one per line"></textarea>
     <label>Formats</label><div>${["md", "txt", "html", "pdf"].map(f => `<label class="chk" style="display:inline-flex;margin-right:8px"><input type="checkbox" class="cs-fmt" value="${f}" ${["md", "html", "pdf"].includes(f) ? "checked" : ""}> ${f}</label>`).join("")}</div>
-    <label>Memory</label><div><label class="chk" style="display:inline-flex;gap:6px"><input type="checkbox" id="cs-mem" ${S.settings.cheatsheet_to_memory !== false ? "checked" : ""}> also save to the local RAG folder (Memory → Cheatsheets), so Brain can find and cite it</label></div>
+    <label>Memory</label><div><label class="chk" style="display:inline-flex;gap:6px"><input type="checkbox" id="cs-mem" ${S.settings.cheatsheet_to_memory !== false ? "checked" : ""}> also save to the local RAG folder (Memory → Cheatsheets)${aiOn() ? ", so Brain can find and cite it" : ""}</label></div>
     <p class="small muted" style="grid-column:1/-1">One command per line as <code>command :: what it does</code>. Start a line with <code>##</code> for a new section.</p></div>`,
-    [["✦ Let AI write it", "", async () => { askAgent(`Write a user cheat sheet titled "${$("#cs-title").value}" for ${$("#cs-env").value || "my environment"}${$("#cs-aud").value ? ", for " + $("#cs-aud").value : ""}. ${$("#cs-intro").value} Group literal commands (real names, no shell variables) by topic with one-line descriptions and add tips. Create it with create_cheatsheet in formats ${$$(".cs-fmt:checked").map(x => x.value).join(",")}.`); return true; }],
+    [["✦ Let AI write it", "", async () => { askAgent(`Write a user cheat sheet titled "${$("#cs-title").value}" for ${$("#cs-env").value || "my environment"}${$("#cs-aud").value ? ", for " + $("#cs-aud").value : ""}. ${$("#cs-intro").value} Group literal commands (real names, no shell variables) by topic with one-line descriptions and add tips. Create it with create_cheatsheet in formats ${$$(".cs-fmt:checked").map(x => x.value).join(",")}.`); return true; }, "ai"],
     ["Create", "primary", async () => {
       const sections = [];
       $("#cs-items").value.split("\n").map(x => x.trim()).filter(Boolean).forEach(l => {
@@ -1504,8 +1507,8 @@ function newMop() {
     <label>Verification</label><textarea id="m-ver" rows="2"></textarea>
     <label>Rollback</label><textarea id="m-rb" rows="2"></textarea>
     <label>Formats</label><div>${["txt", "pdf", "html", "md", "sh", "ps1"].map(f => `<label class="chk" style="display:inline-flex;margin-right:8px"><input type="checkbox" class="m-fmt" value="${f}" ${["txt", "pdf", "html"].includes(f) ? "checked" : ""}> ${f}</label>`).join("")}</div>
-    <label>Memory</label><div><label class="chk" style="display:inline-flex;gap:6px"><input type="checkbox" id="m-mem" ${S.settings.mop_to_memory !== false ? "checked" : ""}> also save to the local RAG folder (Memory → MOP), so Brain can find and cite it</label></div></div>`,
-    [["✦ Let AI write it", "", async () => { askAgent(`Write a complete MOP titled "${$("#m-title").value}" for ${$("#m-env").value}. Purpose: ${$("#m-purpose").value}. Use literal commands only and create it with create_mop in formats ${$$(".m-fmt:checked").map(x => x.value).join(",")}.`); return true; }],
+    <label>Memory</label><div><label class="chk" style="display:inline-flex;gap:6px"><input type="checkbox" id="m-mem" ${S.settings.mop_to_memory !== false ? "checked" : ""}> also save to the local RAG folder (Memory → MOP)${aiOn() ? ", so Brain can find and cite it" : ""}</label></div></div>`,
+    [["✦ Let AI write it", "", async () => { askAgent(`Write a complete MOP titled "${$("#m-title").value}" for ${$("#m-env").value}. Purpose: ${$("#m-purpose").value}. Use literal commands only and create it with create_mop in formats ${$$(".m-fmt:checked").map(x => x.value).join(",")}.`); return true; }, "ai"],
     ["Create", "primary", async () => {
       const lines = id => $(id).value.split("\n").map(x => x.trim()).filter(Boolean);
       const mop = { title: $("#m-title").value, environment: $("#m-env").value, purpose: $("#m-purpose").value, impact: $("#m-impact").value, prerequisites: lines("#m-pre"),
@@ -1631,6 +1634,7 @@ $("#agent-status").onclick = e => { if (e.target.dataset.show !== undefined) wai
 function uiCtx() { const sel = S.active ? S.tabs.get(S.active).term.getSelection() : ""; return { active_tab: S.active, selected_tabs: selectedTabs(), selection: sel, view: S.view }; }
 // mode: send | queue | now. Returns false when nothing was sent, so that the composer can keep the text.
 async function askAgent(text, opt = {}) {
+  if (!aiOn()) { aiOffHint(); return false; }
   if (!panelVisible("agent") && !opt.quiet) showPanel("agent");
   if (S.uploading) return false;
   const mode = opt.mode || (S.agentBusy ? "queue" : "send");
@@ -2117,7 +2121,7 @@ function identitiesDlg() {
 function networkDlg() {
   modal("📡 Network tools", `<div class="form"><label>Tool</label><select id="n-t"><option value="tcp_check">TCP port check</option><option value="port_scan">Port scan</option><option value="ping">Ping</option><option value="dns">DNS lookup</option><option value="who_uses_port">Which process uses local port</option><option value="find_free_port">Find free local port</option></select>
     <label>Host</label><input id="n-h" placeholder="10.0.0.1"><label>Port</label><input id="n-p" type="number" placeholder="22"><label>Ports (scan)</label><input id="n-ps" placeholder="22,80,443,6443,8000-8100"></div>
-    <pre class="out" id="n-out">Ready.</pre>`, [["✦ Ask AI", "", async () => { askAgent(`Use net_tool ${$("#n-t").value} host=${$("#n-h").value} port=${$("#n-p").value} ports=${$("#n-ps").value} and interpret the result.`); return true; }],
+    <pre class="out" id="n-out">Ready.</pre>`, [["✦ Ask AI", "", async () => { askAgent(`Use net_tool ${$("#n-t").value} host=${$("#n-h").value} port=${$("#n-p").value} ports=${$("#n-ps").value} and interpret the result.`); return true; }, "ai"],
     ["Run", "primary", async () => { $("#n-out").textContent = "Running…"; const r = await api("/api/net", { throws: false, body: { tool: $("#n-t").value, host: $("#n-h").value, port: +$("#n-p").value, ports: $("#n-ps").value } }).catch(e => ({ error: e.message })); $("#n-out").textContent = r.error ? "⚠ " + r.error : typeof r.result === "string" ? r.result : JSON.stringify(r.result, null, 2); return false; }]]);
 }
 function jwtDlg() {
@@ -2139,7 +2143,7 @@ async function scriptsDlg() {
     <div><div id="sc-list">${list.map(s => `<div class="kbhit" data-n="${esc(s.name)}">${esc(s.name)}</div>`).join("")}</div><button class="btn" id="sc-new">+ New</button></div>
     <div><input id="sc-name" style="width:100%" placeholder="name.py"><textarea id="sc-code" rows="16" style="width:100%" spellcheck="false" placeholder="tab = dt.open('my-session')\nr = dt.run(tab, 'uptime')\ndt.log(r['stdout'])"></textarea>
     <pre class="out" id="sc-out" style="height:140px">Output appears here.</pre></div></div>`,
-    [["✦ AI: write script", "", async () => { askAgent(`Write a DVSynq Python script (dt API) that does: ${prompt("Describe what the script should do") || ""}. Save it with scripts action=write, show it to me, and do not run it until I approve.`); return true; }],
+    [["✦ AI: write script", "", async () => { askAgent(`Write a DVSynq Python script (dt API) that does: ${prompt("Describe what the script should do") || ""}. Save it with scripts action=write, show it to me, and do not run it until I approve.`); return true; }, "ai"],
     ["Delete", "danger", async () => { await post("/api/scripts", { action: "delete", name: $("#sc-name").value }); return true; }],
     ["Save", "", async () => { await post("/api/scripts", { name: $("#sc-name").value, code: $("#sc-code").value }); toast("Saved", "ok"); return false; }],
     ["Save & Run", "primary", async () => { await post("/api/scripts", { name: $("#sc-name").value, code: $("#sc-code").value }); $("#sc-out").textContent = ""; await post("/api/scripts", { action: "run", name: $("#sc-name").value }); return false; }]], { wide: true });
@@ -2151,7 +2155,7 @@ async function logsDlg() {
   const files = await api("/api/logs");
   modal("🗎 Session logs", files.length ? `<table class="grid"><tr><th>File</th><th>Size</th><th></th></tr>${files.map(f => `<tr><td>${esc(f.name)}</td><td>${(f.size / 1024).toFixed(1)} KB</td><td>
     <button class="btn" onclick="window.open('/api/logs/${encodeURIComponent(f.name)}?inline=1')">Open</button>
-    <button class="btn" data-ai="${esc(f.name)}">✦ Analyze</button></td></tr>`).join("")}</table>` : `<p class="muted">No logs. Enable logging in a tab menu or session settings.</p>`,
+    <button class="btn ai-only" data-ai="${esc(f.name)}">✦ Analyze</button></td></tr>`).join("")}</table>` : `<p class="muted">No logs. Enable logging in a tab menu or session settings.</p>`,
     [["Open folder", "", async () => { launch("explorer", "logs"); return false; }]], {
       wide: true, onopen: ov => ov.addEventListener("click", e => { if (e.target.dataset.ai) askAgent(`Read DVSynq session log ${e.target.dataset.ai} with session_logs and summarise errors, commands run and outcomes.`); })
   });
@@ -2213,7 +2217,10 @@ function settingsDlg() {
   <div class="mtab" data-mt="h"><label class="chk"><input type="checkbox" id="s-hl" ${st.highlight_enabled ? "checked" : ""}> keyword highlighting enabled</label>
     <p class="small muted">Regex · ANSI color (1;31 red, 1;33 yellow, 32 green, 36 cyan, 35 magenta, 7 inverse) · ignore case · enabled</p>
     <div id="hl-rows">${hl}</div><button class="btn" id="hl-add">+ Rule</button></div>
-  <div class="mtab" data-mt="ai"><div class="form">
+  <div class="mtab" data-mt="ai">
+    <label class="chk ai-switch"><input type="checkbox" id="a-on" ${ai.enabled !== false ? "checked" : ""}> <b>AI features</b></label>
+    <p class="small muted">Applies at once. When off, DVSynq shows no AI and sends nothing to an AI provider. Terminals, Transfer, Tunnels, Kube, Pulse and all other tools work as before. Your AI settings, keys and chats are kept.</p>
+    <div class="form" id="a-form" ${ai.enabled === false ? "hidden" : ""}>
     <label for="a-prov">Provider</label><select id="a-prov">${provs.map(p => `<option value="${esc(p)}" ${p === ai.provider ? "selected" : ""}>${esc(providerLabel(p))}</option>`).join("")}</select>
     <label>Custom &amp; local</label><div style="display:flex;gap:6px;flex-wrap:wrap">
       <button class="btn" type="button" id="a-cadd" title="Any OpenAI- or Anthropic-compatible API: company gateway, other cloud, or a model server on this PC or the LAN">+ Add custom API</button>
@@ -2274,6 +2281,7 @@ function settingsDlg() {
       $("#s-resetview").onclick = () => resetLayout();
       $("#s-export").onclick = () => exportDlg();
       $("#s-import").onclick = () => importDlg();
+      $("#a-on").onchange = guard(async e => { const on = await setAi(e.target.checked); if (!e.target.isConnected) return; e.target.checked = on; $("#a-form").hidden = !on; });
       $("#s-proto").value = st.default_protocol; $("#a-mode").value = ai.mode; $("#s-tabcolors").value = st.tab_colors || "distinct";
       $("#hl-add").onclick = () => $("#hl-rows").insertAdjacentHTML("beforeend", hlRow({ pattern: "", color: "1;35", ignore_case: true, enabled: true }));
       $("#hl-rows").onclick = e => { if (e.target.dataset.rm !== undefined) e.target.closest(".hl-row").remove(); };
@@ -2520,28 +2528,30 @@ function palette() {
     { label: "Mark all matches", k: "search", fn: () => markAll() }, { label: "Clear marks", k: "search", fn: () => clearMarks() },
     { label: "Toggle bookmark", k: "Ctrl+F2", fn: () => toggleBookmark() }, { label: "List bookmarks", k: "bookmarks", fn: () => listBookmarks() },
     { label: "Save tab output to file", k: "output", fn: () => saveOutput() }, { label: "Copy tab output", k: "output", fn: () => copyOutput() },
-    { label: "AI: diagnose the active tab", k: "ai", fn: () => diagnoseTab() }, { label: "AI: analyse latest search results", k: "ai", fn: () => askAboutResults() },
+    { label: "AI: diagnose the active tab", ai: true, k: "ai", fn: () => diagnoseTab() }, { label: "AI: analyse latest search results", ai: true, k: "ai", fn: () => askAboutResults() },
     { label: "View: show/hide hot-button toolbar", k: "view", fn: () => toggleBar("hotbar") },
     { label: "View: focus terminals (hide all panels)", k: "view Ctrl+Shift+Z", fn: toggleFocus },
     ...["left", "right", "bottom"].map(d => ({ label: `View: show/hide ${d} dock`, k: "view", fn: () => toggleDock(d) })),
-    ...Object.entries(PANELS).flatMap(([p, v]) => [
+    ...panelList().flatMap(([p, v]) => [
       { label: `View: show ${v.title}`, k: "panel", fn: () => showPanel(p) },
       ...["left", "right", "bottom", "float"].map(w => ({ label: `View: ${w === "float" ? "float" : "dock"} ${v.title}${w === "float" ? " as window" : " " + w}`, k: "panel", fn: () => movePanel(p, w) }))]),
     ...Object.entries(TERM_SCHEMES).map(([k, v]) => ({ label: "Terminal colours: " + v, k: "theme", fn: () => setTheme(S.settings.theme, k) })),
     ...[["New session", () => editSession({})], ["Settings", settingsDlg], ["Import sessions / restore configuration", importDlg], ["Export configuration (backup)  Ctrl+Shift+X", exportDlg], ["Credential vault", identitiesDlg], ["Network tools", networkDlg], ["JWT decoder", jwtDlg],
       ["Scripts", scriptsDlg], ["Session logs", logsDlg], ["New MOP", newMop], ["New cheat sheet", newCheatsheet], ["New tunnel", () => editTunnel({})], ["Toggle MultiExec", () => setMultiExec(!S.multiexec)],
       ["View: tabs", () => setView("tabs")], ["View: grid", () => setView("grid")], ["View: split vertical", () => setView("split-v")], ["View: split horizontal", () => setView("split-h")],
-      ["AI agent", () => showPanel("agent")], ["SFTP", () => showPanel("sftp")], ["Knowledge base", () => showPanel("kb")], ["Documents", () => showPanel("docs")], ["User guide", () => tool("help")],
-      ["Explain selection with AI", explainSelection], ["Save layout", layoutsDlg]].map(([l, f]) => ({ label: l, k: "action", fn: f })),
+      ["AI agent", () => showPanel("agent"), "ai"], ["SFTP", () => showPanel("sftp")], ["Knowledge base", () => showPanel("kb")], ["Documents", () => showPanel("docs")], ["User guide", () => tool("help")],
+      ["Explain selection with AI", explainSelection, "ai"], ["Save layout", layoutsDlg]].map(([l, f, ai]) => ({ label: l, k: "action", fn: f, ai: !!ai })),
+    { label: aiOn() ? "Turn off AI features" : "Turn on AI features", k: "view", fn: () => setAi(!aiOn()) },
   ];
+  if (!aiOn()) items.splice(0, items.length, ...items.filter(i => !i.ai));
   const palKey = i => { const own = (i.k || "").match(/(?:Ctrl|Alt|Shift)\+\S+|\bF\d+$/), key = own ? own[0] : ["action", "view", "panel", "screenshot", "search", "output", "ai", "tool", "bookmarks"].some(x => (i.k || "").startsWith(x)) || /export/.test(i.k || "") ? directKey(i.label) : "";
     return esc((i.k || "").replace(own ? own[0] : "", "").trim()) + (key ? ` <kbd>${esc(key)}</kbd>` : ""); };
-  const m = modal("", `<input id="pal-q" placeholder="Type a session, tab, snippet, or action…  (prefix ? to ask AI)"><div class="pl" id="pal-l"></div>`, [], { cls: "palette" });
+  const m = modal("", `<input id="pal-q" placeholder="Type a session, tab, snippet, or action…${aiOn() ? "  (prefix ? to ask AI)" : ""}"><div class="pl" id="pal-l"></div>`, [], { cls: "palette" });
   $(".mh", m.el).remove();
   let sel = 0, cur = [];
   const draw = () => {
     const q = $("#pal-q").value.toLowerCase().trim();
-    if (q.startsWith("?")) { cur = [{ label: "Ask AI: " + q.slice(1), k: "AI", fn: () => askAgent(q.slice(1)) }]; }
+    if (q.startsWith("?") && aiOn()) { cur = [{ label: "Ask AI: " + q.slice(1), k: "AI", fn: () => askAgent(q.slice(1)) }]; }
     else {
       const w = q.split(/\s+/).filter(Boolean);
       const score = i => { const L = i.label.toLowerCase().replace(/[:–-]/g, " ").replace(/\s+/g, " ");

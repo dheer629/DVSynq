@@ -113,6 +113,7 @@ const MENUS = {
     ["⟲ Reset view to default   Ctrl+Shift+0", () => resetLayout()],
     "-",
     ["◐ Theme…", () => themeMenu({ clientX: 120, clientY: 60, stopPropagation() { } })],
+    [ck(aiOn()) + "AI features", () => setAi(!aiOn())],
   ],
   tools: () => [
     ["Find in all tabs…   Ctrl+Shift+H", () => { if (!L.hotbar) toggleBar("hotbar"); globalShortcutsExtra.h(); }],
@@ -133,6 +134,7 @@ const MENUS = {
     ["Scripts…", () => scriptsDlg()],
     ["New MOP…", () => newMop()],
     ["New cheat sheet…", () => newCheatsheet()],
+    ...(aiOn() ? [] : [["Safe diagnosis · Evidence only…", () => safeDiagnosis()]]),       // its local part needs no AI
     "-",
     ["Command palette…   Ctrl+Shift+P", () => palette()],
   ],
@@ -144,6 +146,7 @@ const MENUS = {
     ["Insight - root cause analysis…", () => insightDlg()],
     "-",
     ["AI settings (provider, key, sign in)…", () => { settingsDlg(); setTimeout(() => $(".mtabs [data-mt=ai]")?.click(), 50); }],
+    ["Turn off AI features", () => setAi(false)],
   ],
   help: () => [
     ["User guide   F1", () => tool("help")],

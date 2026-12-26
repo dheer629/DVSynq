@@ -11,7 +11,7 @@ function safeDiagnosis() {
   const modalView = modal("Insight · Safe diagnosis", `
     <div id="rca-entry">
       <strong>Investigate existing evidence</strong>
-      <p>No shell commands, agent tools or automatic changes. Start locally and decide later whether to share with AI.</p>
+      <p>No shell commands, agent tools or automatic changes. ${aiOn() ? "Start locally and decide later whether to share with AI." : "The evidence is checked on this PC only."}</p>
       <label for="rca-question">Incident question (optional)</label>
       <input id="rca-question" maxlength="500" placeholder="Why did the worker restart after deployment?">
       <div class="rca-row"><label for="rca-input">Evidence in observed order</label>
@@ -84,7 +84,7 @@ function safeDiagnosis() {
       "No known pattern matched. This does not establish service health.";
     get("provider").textContent = [review.provider, review.model, review.host].filter(Boolean).join(" · ");
     get("report").hidden = true;
-    get("share").hidden = false;
+    get("share").hidden = !aiOn();
     get("lines").focus();
   });
   bind("edit", () => {

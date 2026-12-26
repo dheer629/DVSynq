@@ -15,9 +15,10 @@ const MODULE_OPEN = {
   transfer: () => showPanel("sftp"), kube: () => showPanel("kube"), flow: () => showPanel("snippets"), pulse: () => showPanel("pulse"),
   insight: () => insightDlg(), vault: () => tool("identities"), memory: () => showPanel("kb"),
 };
+const brandModules = () => BRAND().modules.filter(m => aiOn() || !["brain", "agents", "insight"].includes(m.key));
 function renderHero() {
   const box = $("#hero-modules"); if (!box) return;
-  box.innerHTML = BRAND().modules.filter(m => m.key !== "main").map(m =>
+  box.innerHTML = brandModules().filter(m => m.key !== "main").map(m =>
     `<button data-k="${m.key}" title="${esc(m.module)} — ${esc(m.capability)}\n${esc(m.where)}"><b>${esc(m.name.replace("DVSynq ", ""))}</b> · ${esc(m.capability)}</button>`).join("");
 }
 // the developer's name and LinkedIn live in About only (logo in the toolbar, version in the status bar)
@@ -37,7 +38,7 @@ function brandAbout() {
     </div>
     <h4 class="sub">Product ecosystem <span class="muted small">(click a row to open it)</span></h4>
     <table class="eco"><tr><th>Module</th><th>Brand name</th><th>Capabilities</th><th>In the app</th></tr>
-    ${b.modules.map(x => `<tr data-k="${x.key}"><td>${esc(x.module)}</td><td><b>${esc(x.name)}</b></td><td>${esc(x.capability)}</td><td class="muted">${esc(x.where)}</td></tr>`).join("")}</table>
+    ${brandModules().map(x => `<tr data-k="${x.key}"><td>${esc(x.module)}</td><td><b>${esc(x.name)}</b></td><td>${esc(x.capability)}</td><td class="muted">${esc(x.where)}</td></tr>`).join("")}</table>
     <h4 class="sub">Identity</h4>
     <table class="eco"><tr><td>Executable</td><td><code>${esc(b.exe || "DVSynq.exe")}</code></td><td>CLI</td><td><code>${esc(b.cli || "dvsynq")}</code></td></tr>
     <tr><td>Configuration</td><td><code>${esc((st.data_dir || "") + sepOf(st.data_dir) + (b.config || "dvsynq.yaml"))}</code></td><td>Local database</td><td><code>${esc(b.database || "dvsynq.db")}</code> · ${(st.history && st.history.count) || 0} commands</td></tr>
@@ -236,7 +237,7 @@ async function historyLoad() {
       <span class="src ${esc(h.source)}">${esc(h.source)}</span> <code data-risk>${esc(h.command)}</code>
       <div class="meta">${new Date(h.ts * 1000).toLocaleString()} · ${esc(h.session || "-")}${h.host ? " · " + esc(h.host) : ""}${h.exit_code != null ? ` · exit ${h.exit_code}` : ""}
         <span style="float:right"><button class="icon" data-h="run" title="Run in the active tab">▶</button><button class="icon" data-h="copy" title="Copy">📋</button></span></div></div>`).join("")
-    : `<p class="muted">No commands yet. Everything sent from the command bar, Flow snippets, Brain/Agents, Kube, Transfer and the CLI is remembered here.</p>`;
+    : `<p class="muted">No commands yet. Everything sent from the command bar, Flow snippets, ${aiOn() ? "Brain/Agents, " : ""}Kube, Transfer and the CLI is remembered here.</p>`;
 }
 $("#hist-list").addEventListener("click", guard(async e => {
   const r = e.target.closest(".hist-row"); if (!r) return;

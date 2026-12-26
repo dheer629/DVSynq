@@ -190,6 +190,15 @@ jobs:
           sudo chown -R "$USER" e2e_out
           python tests/e2e/make_ui_report.py e2e_out/chat
           exit $rc
+      - name: AI features off and on (nothing AI left, no request leaves, all else works)
+        if: always()
+        run: |
+          set +e
+          sudo -E env "PATH=$PATH" python tests/e2e/aiswitch_sweep.py --out e2e_out/aiswitch
+          rc=$?
+          sudo chown -R "$USER" e2e_out
+          python tests/e2e/make_ui_report.py e2e_out/aiswitch
+          exit $rc
       - name: Screenshots and chat export
         if: always()
         run: |

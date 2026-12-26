@@ -26,6 +26,7 @@ import time
 from pathlib import Path
 
 from . import APP_NAME, __version__, brand
+from .config import AI_OFF
 
 COMMANDS = ("connect", "sessions", "kube", "monitor", "sftp", "scp", "ai", "ask", "history", "config", "login", "version", "help")
 C = {"cyan": "\x1b[96m", "violet": "\x1b[95m", "dim": "\x1b[2m", "red": "\x1b[91m", "yellow": "\x1b[93m", "green": "\x1b[92m",
@@ -470,6 +471,9 @@ class ConsoleBrain:
 
 def _brain(a) -> tuple[Headless, ConsoleBrain, list[str]]:
     h = Headless(a.data_dir)
+    if not h.store.ai_on():
+        h.close()
+        raise SystemExit("dvsynq: " + AI_OFF)
     if getattr(a, "provider", None):
         from .config import PROVIDERS
         ai = h.store.settings["ai"]
@@ -552,6 +556,8 @@ def cmd_login(a) -> int:
     from .ai import sso
     from .config import Store
     st = Store(Path(a.data_dir)) if a.data_dir else Store()
+    if not a.logout and not st.ai_on():
+        raise SystemExit("dvsynq: " + AI_OFF)
     ai = st.settings["ai"]
     api = _find_custom(ai, a.name) if a.name else next((x for x in ai.get("custom_apis") or [] if x.get("key_source") == "sso"), None)
     if api is None:

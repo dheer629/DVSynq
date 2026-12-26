@@ -12,6 +12,7 @@ The [test report](test-report/README.md) shows every feature, every test case wi
 | `dvsynq_sweep` | Every panel and the `dvsynq` command |
 | `ui_sweep` | Sessions, tabs, search, text tools, themes, settings |
 | `chat_sweep` | Queue, Send now, approval cards, colours, opening sessions, versions, reload |
+| `aiswitch_sweep` | AI features off: nothing AI is left in the window, no request leaves, all else works. On again: all is as before |
 | `capture_sweep` | Screenshots, hiding and blacking out, export of chats and terminal output |
 | `keys_sweep` | A key on every menu entry, button and option. Types every one of them |
 | `export_sweep` | Every kind of screenshot and export in every type. Opens each file and reads it back |

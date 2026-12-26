@@ -149,7 +149,7 @@ async def run(out: Path, only: str = ""):
             await pg.click(f"#menubar [data-menu={menu}]")
             it = pg.locator("#ctxmenu > div").filter(has_text=label).first
             full = (await it.evaluate("x => x.firstChild.textContent")).strip()
-            used.add((menu, re.sub(r"^[☑☐◉○●■⟲◐⤓⤒ ]+", "", full)))
+            used.add((menu, re.sub(r"^[☑☐◉○●■⟲◐⤓⤒ ]+| \([A-Z]\)$", "", full)))
             await it.click()
             await pg.wait_for_timeout(250)
 
@@ -761,6 +761,11 @@ async def run(out: Path, only: str = ""):
             await menu_item("ai", "AI settings")
             await pg.wait_for_timeout(200)
             S(r, "AI > AI settings opens that page", await pg.locator(".mtab[data-mt=ai].active").count() == 1)
+            await W.close_modal()
+            await menu_item("ai", "Turn off AI features")
+            S(r, "AI > Turn off AI features", await until(lambda: not st.ai_on()) and not await pg.locator("#menubar [data-menu=ai]").is_visible())
+            await menu_item("view", "AI features")
+            S(r, "View > AI features turns them on again", await until(lambda: st.ai_on()) and await pg.locator("#menubar [data-menu=ai]").is_visible())
         await step("Menu AI: every entry", m_ai)
 
         async def m_window(r):
@@ -1022,6 +1027,9 @@ async def run(out: Path, only: str = ""):
                 if errs or len(errors) > e0:
                     bad.append((label, errs or errors[e0:]))
                 await js("document.querySelectorAll('.overlay').forEach(x => x.remove())")
+                if label == "Turn off AI features":
+                    S(r, "the entry turns AI off", await until(lambda: not st.ai_on(), 4))
+                    await js("setAi(true)")
                 ran += 1
             S(r, f"{ran} entries run without an error", not bad, bad)
             await js("resetLayout(); setTheme('dvsynq', 'auto'); setView('tabs')")
@@ -1176,13 +1184,18 @@ async def run(out: Path, only: str = ""):
             text = {"s-user": "opsuser", "s-ka": "17", "s-putty": "C:\\Tools\\putty.exe", "s-winscp": "C:\\Tools\\WinSCP.exe", "s-font": "DejaVu Sans Mono", "s-fs": "16", "s-sb": "7000",
                     "a-model": "m", "a-url": url, "a-temp": "0.5", "a-maxtok": "900", "a-steps": "31", "a-maxout": "12000", "a-proxy": "", "a-ca": "", "a-to": "120", "a-dang": "nuke-it", "a-safe": "mytool status"}
             sel = {"s-tabcolors": "folder", "s-proto": "telnet", "a-mode": "auto"}
-            boxes = [x for x in ids if await js(f"document.querySelector('#{x}').type") == "checkbox" and x not in ("a-free", "a-tools")]
-            other = {"s-theme", "s-termtheme", "a-prov", "a-key", "a-client", "a-project", "a-secret", "a-tenant", "a-account", "a-client-file", "a-mq", "a-free", "a-tools"}
+            boxes = [x for x in ids if await js(f"document.querySelector('#{x}').type") == "checkbox" and x not in ("a-free", "a-tools", "a-on")]
+            other = {"s-theme", "s-termtheme", "a-prov", "a-key", "a-client", "a-project", "a-secret", "a-tenant", "a-account", "a-client-file", "a-mq", "a-free", "a-tools", "a-on"}
             S(r, "the test knows every setting", ids <= set(text) | set(sel) | set(boxes) | other, ids - set(text) - set(sel) - set(boxes) - other)
             want = {}
             for page in ("g", "t", "h", "ai"):
                 await pg.click(f".modal [data-mt={page}]")
                 if page == "ai":
+                    await pg.set_checked("#a-on", False)
+                    gone = await until(lambda: not st.ai_on(), 4) and await until(lambda: js("document.querySelector('#a-form').hidden"), 4)
+                    await pg.set_checked("#a-on", True)
+                    S(r, "the AI switch works at once, off and on", gone and await until(lambda: st.ai_on(), 4))
+                    await pg.wait_for_timeout(300)
                     await js("document.querySelectorAll('.modal details').forEach(d => d.open = true)")
                 box = f".modal .mtab[data-mt={page}]"
                 for k, v in text.items():

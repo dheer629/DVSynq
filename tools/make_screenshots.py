@@ -432,6 +432,20 @@ async def run(only: set[str]) -> int:
             await save("regex-tester", ".modal")
         await part("tools", tools)
 
+        async def ai_off():
+            await js("document.querySelectorAll('.overlay').forEach(o => o.querySelector('[data-close]').click())")
+            await js("setAi(false)")
+            await nap(0.5)
+            await js("document.querySelectorAll('.toast').forEach(t => t.remove()); settingsDlg()")
+            await pg.click(".mtabs [data-mt=ai]")
+            await nap(0.3)
+            await save("ai-off", ".modal")
+            await js("document.querySelectorAll('.overlay').forEach(o => o.querySelector('[data-close]').click())")
+            await js("setAi(true)")
+            await nap(0.5)
+            await js("document.querySelectorAll('.toast').forEach(t => t.remove())")
+        await part("ai off", ai_off)
+
         # ------------------------------------------------------------ files, clusters, hosts
         async def font(px):
             await js(f"adjustTypography('size', {px})")
