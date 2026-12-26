@@ -2,9 +2,9 @@
 
 [Test report](README.md) · 19 test cases
 
-## TC-293 Tools: sessions, folders, vault list, import
+## TC-298 Tools: sessions, folders, vault list, import
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -23,11 +23,11 @@
 - ✅ delete_session rejected: nothing is deleted
 - ✅ delete_session after approval, on a red card
 
-![TC-293: Tools: sessions, folders, vault list, import](images/tc-293.webp)
+![TC-298: Tools: sessions, folders, vault list, import](images/tc-298.webp)
 
-## TC-294 Tools: open, connect, duplicate, reconnect, close tabs
+## TC-299 Tools: open, connect, duplicate, reconnect, close tabs
 
-**✅ Passed** · 4.0 s
+**✅ Passed** · 4.2 s
 
 **Steps**
 
@@ -45,11 +45,11 @@
 - ✅ reconnect_tab
 - ✅ close_tab
 
-![TC-294: Tools: open, connect, duplicate, reconnect, close tabs](images/tc-294.webp)
+![TC-299: Tools: open, connect, duplicate, reconnect, close tabs](images/tc-299.webp)
 
-## TC-295 Tools: drive the window (views, panels, tabs, notification)
+## TC-300 Tools: drive the window (views, panels, tabs, notification)
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -73,11 +73,11 @@
 - ✅ reset_layout
 - ✅ notify shows a message
 
-![TC-295: Tools: drive the window (views, panels, tabs, notification)](images/tc-295.webp)
+![TC-300: Tools: drive the window (views, panels, tabs, notification)](images/tc-300.webp)
 
-## TC-296 Tools: commands, keys, reading, waiting, comparing
+## TC-301 Tools: commands, keys, reading, waiting, comparing
 
-**✅ Passed** · 5.9 s
+**✅ Passed** · 6.0 s
 
 **Steps**
 
@@ -100,11 +100,11 @@
 - ✅ compare_tabs shows the difference
 - ✅ run_local_command opens a visible local terminal
 
-![TC-296: Tools: commands, keys, reading, waiting, comparing](images/tc-296.webp)
+![TC-301: Tools: commands, keys, reading, waiting, comparing](images/tc-301.webp)
 
-## TC-297 Tools: text operations and token decoder
+## TC-302 Tools: text operations and token decoder
 
-**✅ Passed** · 2.8 s
+**✅ Passed** · 3.1 s
 
 **Steps**
 
@@ -116,11 +116,11 @@
 - ✅ text_transform: 30 operations with known results
 - ✅ jwt_decode
 
-![TC-297: Tools: text operations and token decoder](images/tc-297.webp)
+![TC-302: Tools: text operations and token decoder](images/tc-302.webp)
 
-## TC-298 Tools: logs, digest, certificates, request tracing
+## TC-303 Tools: logs, digest, certificates, request tracing
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -139,11 +139,11 @@
 - ✅ trace_id: one timeline over two services
 - ✅ session_logs lists and reads DVSynq's own logs
 
-![TC-298: Tools: logs, digest, certificates, request tracing](images/tc-298.webp)
+![TC-303: Tools: logs, digest, certificates, request tracing](images/tc-303.webp)
 
-## TC-299 Tools: Kubernetes health and pod logs
+## TC-304 Tools: Kubernetes health and pod logs
 
-**✅ Passed** · 3.6 s
+**✅ Passed** · 3.8 s
 
 **Steps**
 
@@ -155,11 +155,11 @@
 - ✅ the kubectl command was shown on a card first
 - ✅ k8s_logs --previous shows the cause
 
-![TC-299: Tools: Kubernetes health and pod logs](images/tc-299.webp)
+![TC-304: Tools: Kubernetes health and pod logs](images/tc-304.webp)
 
-## TC-300 Tools: network checks, tunnels, Tunnel Doctor and fix
+## TC-305 Tools: network checks, tunnels, Tunnel Doctor and fix
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 4.1 s
 
 **Steps**
 
@@ -182,11 +182,11 @@
 - ✅ apply_tunnel_fix: another port, traffic works again
 - ✅ tunnel_control delete
 
-![TC-300: Tools: network checks, tunnels, Tunnel Doctor and fix](images/tc-300.webp)
+![TC-305: Tools: network checks, tunnels, Tunnel Doctor and fix](images/tc-305.webp)
 
-## TC-301 Tools: files on the server (SFTP) and copies both ways
+## TC-306 Tools: files on the server (SFTP) and copies both ways
 
-**✅ Passed** · 4.9 s
+**✅ Passed** · 5.0 s
 
 **Steps**
 
@@ -206,11 +206,11 @@
 - ✅ sftp_manage chmod
 - ✅ sftp_manage delete and rmdir, on red cards
 
-![TC-301: Tools: files on the server (SFTP) and copies both ways](images/tc-301.webp)
+![TC-306: Tools: files on the server (SFTP) and copies both ways](images/tc-306.webp)
 
-## TC-302 Tools: files on this PC
+## TC-307 Tools: files on this PC
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -225,11 +225,11 @@
 - ✅ write_local_file does not overwrite by itself
 - ✅ … and keeps a copy when it may
 
-![TC-302: Tools: files on this PC](images/tc-302.webp)
+![TC-307: Tools: files on this PC](images/tc-307.webp)
 
-## TC-303 Tools: attachments, pictures, screen
+## TC-308 Tools: attachments, pictures, screen
 
-**✅ Passed** · 3.3 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -247,11 +247,11 @@
 - ✅ save_attachment
 - ✅ screen_capture, after approval
 
-![TC-303: Tools: attachments, pictures, screen](images/tc-303.webp)
+![TC-308: Tools: attachments, pictures, screen](images/tc-308.webp)
 
-## TC-304 Tools: snippets, macros, scripts, layouts, settings, programs
+## TC-309 Tools: snippets, macros, scripts, layouts, settings, programs
 
-**✅ Passed** · 5.7 s
+**✅ Passed** · 5.8 s
 
 **Steps**
 
@@ -274,9 +274,9 @@
 - ✅ settings read, no key
 - ✅ launch_external, after approval
 
-![TC-304: Tools: snippets, macros, scripts, layouts, settings, programs](images/tc-304.webp)
+![TC-309: Tools: snippets, macros, scripts, layouts, settings, programs](images/tc-309.webp)
 
-## TC-305 Tools: knowledge base, documents, history
+## TC-310 Tools: knowledge base, documents, history
 
 **✅ Passed** · 0.8 s
 
@@ -297,9 +297,9 @@
 - ✅ command_history searches the saved history
 - ✅ commands_run lists this chat's commands for a MOP
 
-![TC-305: Tools: knowledge base, documents, history](images/tc-305.webp)
+![TC-310: Tools: knowledge base, documents, history](images/tc-310.webp)
 
-## TC-306 Tools: read a web page, web search
+## TC-311 Tools: read a web page, web search
 
 **✅ Passed** · 0.3 s
 
@@ -313,9 +313,9 @@
 - ✅ fetch_url reads a page as text
 - ✅ web_search reads the result list (recorded page; the search site is not reachable here)
 
-![TC-306: Tools: read a web page, web search](images/tc-306.webp)
+![TC-311: Tools: read a web page, web search](images/tc-311.webp)
 
-## TC-307 Check: no tool was left out
+## TC-312 Check: no tool was left out
 
 **✅ Passed** · 0.0 s
 
@@ -328,9 +328,9 @@
 
 - ✅ all 76 tools of the running app were used with success
 
-## TC-308 Agent drives the UI: find in all tabs, dock panel, reset layout
+## TC-313 Agent drives the UI: find in all tabs, dock panel, reset layout
 
-**✅ Passed** · 3.6 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -343,11 +343,11 @@
 - ✅ agent docked Search results on the right
 - ✅ agent reset the window layout
 
-![TC-308: Agent drives the UI: find in all tabs, dock panel, reset layout](images/tc-308.webp)
+![TC-313: Agent drives the UI: find in all tabs, dock panel, reset layout](images/tc-313.webp)
 
-## TC-309 AI helper: Tunnel doctor chip (real sshd probe, port conflict)
+## TC-314 AI helper: Tunnel doctor chip (real sshd probe, port conflict)
 
-**✅ Passed** · 2.9 s
+**✅ Passed** · 3.0 s
 
 **Steps**
 
@@ -363,11 +363,11 @@
 - ✅ port conflict found for the clashing tunnel
 - ✅ tool chain list_tunnels -> diagnose_tunnel
 
-![TC-309: AI helper: Tunnel doctor chip (real sshd probe, port conflict)](images/tc-309.webp)
+![TC-314: AI helper: Tunnel doctor chip (real sshd probe, port conflict)](images/tc-314.webp)
 
-## TC-310 AI helper: apply the Tunnel Doctor fix after approval
+## TC-315 AI helper: apply the Tunnel Doctor fix after approval
 
-**✅ Passed** · 7.5 s
+**✅ Passed** · 7.4 s
 
 **Steps**
 
@@ -381,11 +381,11 @@
 - ✅ tunnel moved to a free port and running
 - ✅ real traffic through the fixed tunnel (sshd banner)
 
-![TC-310: AI helper: apply the Tunnel Doctor fix after approval](images/tc-310.webp)
+![TC-315: AI helper: apply the Tunnel Doctor fix after approval](images/tc-315.webp)
 
-## TC-311 AI helper: create a tunnel from a sentence
+## TC-316 AI helper: create a tunnel from a sentence
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -400,4 +400,4 @@
 - ✅ real sshd banner through the AI-made tunnel
 - ✅ Tunnels panel shows it running
 
-![TC-311: AI helper: create a tunnel from a sentence](images/tc-311.webp)
+![TC-316: AI helper: create a tunnel from a sentence](images/tc-316.webp)

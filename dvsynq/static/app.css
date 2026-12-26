@@ -838,3 +838,51 @@ body .approval.risk-danger{background:color-mix(in srgb,var(--rk-danger) 16%,var
 .ai-mark{font:800 10px var(--font);letter-spacing:.03em;padding:2px 5px;border-radius:4px;background:#0f7a4b;color:#fff;border:1px solid #17a567;flex:none}
 .ai-off .ai-mark{background:#3b3f47;border-color:#ff5d7a;color:#ffd0d8}
 @media (forced-colors:active){#ai-toggle,.ai-mark{border:1px solid ButtonText}}
+
+/* Futuristic look (future.js). Colours come from the theme, so it fits every one; text keeps its full contrast. */
+.hud{display:none}
+.future .tw .hud{display:flex;align-items:center;gap:9px;flex:none;height:23px;padding:0 10px;overflow:hidden;white-space:nowrap;font:11px var(--mono);letter-spacing:.06em;color:var(--mut);
+  background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 13%,var(--bg2)),var(--bg2) 45%,color-mix(in srgb,var(--acc2) 13%,var(--bg2)));border-bottom:1px solid color-mix(in srgb,var(--acc) 45%,transparent)}
+.hud-led{width:7px;height:7px;flex:none;transform:rotate(45deg);background:var(--warn);box-shadow:0 0 7px var(--warn)}
+.hud-state{color:var(--warn);font-weight:700}
+.hud[data-st=connected] .hud-led,.hud[data-st=running] .hud-led{background:var(--ok);box-shadow:0 0 7px var(--ok)}
+.hud[data-st=connected] .hud-state,.hud[data-st=running] .hud-state{color:var(--ok)}
+.hud[data-st=error] .hud-led,.hud[data-st=closed] .hud-led{background:var(--err);box-shadow:0 0 7px var(--err)}
+.hud[data-st=error] .hud-state,.hud[data-st=closed] .hud-state{color:var(--err)}
+.hud[data-st=connecting] .hud-led{animation:hudpulse .9s ease-in-out infinite alternate}
+@keyframes hudpulse{to{opacity:.25}}
+.hud-name{color:var(--fg);overflow:hidden;text-overflow:ellipsis;min-width:30px}
+.hud-line{flex:1;min-width:10px;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 60%,transparent),transparent 40%,transparent 60%,color-mix(in srgb,var(--acc2) 60%,transparent))}
+.hud canvas{flex:none;width:120px;height:14px}
+.hud-rate{min-width:78px;text-align:right;color:var(--acc)}
+.tw{container-type:inline-size}
+@container (max-width:620px){.hud canvas,.hud-size{display:none}}
+@container (max-width:430px){.hud-up,.hud-rate{display:none!important}}
+.future #terms:not(.view-tabs) .tw .hud{display:none}                    /* grid and split view have a header of their own */
+.future .tw .tx{position:relative;background:
+  linear-gradient(color-mix(in srgb,var(--acc) 5%,transparent) 1px,transparent 1px) 0 0/34px 34px,
+  linear-gradient(90deg,color-mix(in srgb,var(--acc) 5%,transparent) 1px,transparent 1px) 0 0/34px 34px,
+  radial-gradient(120% 70% at 0 0,color-mix(in srgb,var(--acc) 9%,transparent),transparent 60%),
+  radial-gradient(120% 70% at 100% 100%,color-mix(in srgb,var(--acc2) 11%,transparent),transparent 60%),
+  var(--tbg,var(--term))}
+.future .tw .tx .xterm{background:transparent}
+.future .tw .xterm .xterm-viewport,.future .tw .xterm .xterm-scrollable-element{background-color:transparent!important}
+/* glowing corners, drawn above the terminal and never in the way of the mouse */
+.future .tw .tx::after{content:"";position:absolute;inset:2px;pointer-events:none;z-index:5;--c:var(--acc);--d:var(--acc2);opacity:.85;filter:drop-shadow(0 0 3px var(--acc));background:
+  linear-gradient(var(--c) 0 0) 0 0/16px 1.5px,linear-gradient(var(--c) 0 0) 0 0/1.5px 16px,
+  linear-gradient(var(--d) 0 0) 100% 0/16px 1.5px,linear-gradient(var(--d) 0 0) 100% 0/1.5px 16px,
+  linear-gradient(var(--d) 0 0) 0 100%/16px 1.5px,linear-gradient(var(--d) 0 0) 0 100%/1.5px 16px,
+  linear-gradient(var(--c) 0 0) 100% 100%/16px 1.5px,linear-gradient(var(--c) 0 0) 100% 100%/1.5px 16px;background-repeat:no-repeat}
+.future .tw.linked .tx::before{content:"";position:absolute;left:0;right:0;top:0;height:34%;pointer-events:none;z-index:4;background:linear-gradient(transparent,color-mix(in srgb,var(--acc) 26%,transparent));border-bottom:1.5px solid var(--acc);animation:hudsweep .85s ease-in forwards}
+@keyframes hudsweep{from{transform:translateY(-100%)}to{transform:translateY(300%);opacity:0}}
+.future .tw .xterm-cursor{filter:drop-shadow(0 0 5px var(--acc))}
+/* tabs and command bar */
+.future #tabbar .tab{border-radius:2px 11px 2px 2px}
+.future #tabbar .tab.active{box-shadow:0 0 11px color-mix(in srgb,var(--acc) 55%,transparent)}
+.future #cmdbar::before{content:"❯";color:var(--acc);font:700 16px var(--mono);text-shadow:0 0 8px var(--acc);line-height:26px;padding-left:4px}
+.future #cmd-input:focus{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc),0 0 12px color-mix(in srgb,var(--acc) 45%,transparent);outline:none}
+.future #empty{background:
+  linear-gradient(color-mix(in srgb,var(--acc) 6%,transparent) 1px,transparent 1px) 0 0/34px 34px,linear-gradient(90deg,color-mix(in srgb,var(--acc) 6%,transparent) 1px,transparent 1px) 0 0/34px 34px,
+  radial-gradient(60% 60% at 50% 40%,color-mix(in srgb,var(--acc2) 16%,transparent),transparent 70%)}
+.future body.is-light .tw .tx::after,.future body.is-light .tw .xterm-cursor{filter:none}
+@media (prefers-reduced-motion:reduce){.hud-led{animation:none!important}.future .tw.linked .tx::before{display:none}}

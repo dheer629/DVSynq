@@ -41,7 +41,7 @@
 
 ## TC-146 MultiExec (MobaXterm-style mirrored typing)
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -174,7 +174,7 @@
 
 ## TC-153 Collect, Pulse and history: every button
 
-**✅ Passed** · 3.0 s
+**✅ Passed** · 3.3 s
 
 **Steps**
 

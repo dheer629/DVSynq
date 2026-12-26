@@ -23,7 +23,7 @@
 
 ## TC-203 DVSynq Kube: previous logs of the crash-looping pod (root cause)
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 

@@ -24,6 +24,24 @@ Choose one of 12 themes in **Settings → General**. **System** follows the ligh
 
 If Windows uses a high-contrast mode, DVSynq follows it.
 
+## Futuristic look
+
+Every terminal has a thin live header, glowing corners and a glowing cursor in the colours of the theme.
+
+![A terminal with the live header: ONLINE, the session, a graph of the output, its speed, the time online and the size](images/futuristic.webp)
+
+| Part of the header | Meaning |
+|---|---|
+| **ONLINE**, **LINKING**, **SIGN IN**, **OFFLINE**, **FAILED** | State of the connection |
+| Graph | Output of the last 40 seconds |
+| **↓** | Output per second |
+| **UP** | Time since you signed in |
+| 142×43 | Columns and lines of the terminal |
+
+DVSynq counts these values in its own window. It runs nothing on your server for them.
+
+Turn the look off or on in **View → Futuristic look** or in **Settings → General**. High contrast always uses the plain look. If Windows is set to show no animations, nothing moves.
+
 ## Tab colours
 
 Every tab gets its own colour. **Settings → General → Tab colours** can use one colour per folder instead, or none. A colour set in a session always applies.

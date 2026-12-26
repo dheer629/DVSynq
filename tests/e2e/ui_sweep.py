@@ -1066,9 +1066,14 @@ async def run(out: Path):
                 cls = await W.js("document.body.className")
                 S(r, f"{th} applied", (f"theme-{th}" in cls) or (th == "system" and "theme-windows-" in cls), cls)
                 want = await W.js("termTheme().background")
-                got = await W.js("(()=>{const v=document.querySelector('.tw .xterm-scrollable-element');return v?getComputedStyle(v).backgroundColor:''})()")
-                hx = lambda c: "#%02x%02x%02x" % tuple(int(x) for x in c[c.index("(") + 1:c.index(")")].split(",")[:3]) if "(" in c else c
-                S(r, f"terminal (CLI) really renders the scheme background {want}", hx(got).lower() == want.lower(), f"{got} vs {want}")
+                # the colour one really sees: most frequent pixel in the middle of the terminal (the futuristic look adds a faint glow)
+                import io
+                from collections import Counter
+                from PIL import Image
+                im = Image.open(io.BytesIO(await pg.locator(".tw.active .tx").screenshot())).convert("RGB")
+                got = Counter(im.crop((im.width // 4, im.height // 4, im.width * 3 // 4, im.height * 3 // 4)).getdata()).most_common(1)[0][0]
+                rgb = tuple(int(want[k:k + 2], 16) for k in (1, 3, 5))
+                S(r, f"terminal (CLI) really renders the scheme background {want}", max(abs(x - y) for x, y in zip(got, rgb)) <= 16, f"{got} vs {rgb}")
                 if th in LIGHT_THEMES:
                     S(r, f"white/light CLI background ({LIGHT_THEMES[th]})", want.lower() == LIGHT_THEMES[th])
                 ui_bg = await W.js("getComputedStyle(document.querySelector('#toolbar')).backgroundColor + '|' + getComputedStyle(document.body).getPropertyValue('--acc').trim()")

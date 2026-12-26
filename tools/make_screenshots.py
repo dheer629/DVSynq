@@ -329,6 +329,8 @@ async def run(only: set[str]) -> int:
 
         async def views():
             await save("workspace")
+            box = await js("(() => { const r = document.querySelector('.tw.active').getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: Math.min(330, r.height) }; })()")
+            Image.open(io.BytesIO(await pg.screenshot(clip=box))).convert("RGB").save(OUT / "futuristic.webp", quality=90, method=6)
             await js("setUiMode('full'); showPanel('agent')")
             await nap(1.2)
             await js("document.querySelectorAll('.toast').forEach(t => t.remove()); KeyTips.show()")

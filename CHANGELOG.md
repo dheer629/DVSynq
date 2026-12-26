@@ -2,6 +2,19 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.1.47 (2026-12-26)
+
+**Added**
+
+- **Futuristic look** of the terminals: a live header with the connection state, a graph of the output, its speed and the time online, a frame with glowing corners and a glowing cursor. It follows the theme. Turn it off in **View → Futuristic look**.
+
+**Fixed: the colours of commands**, checked with 44,000 real commands
+
+- Commands that change something are never green because of their name: for example `curl -s --request DELETE`, `sort -of file`, `sed -n -i`, `yq -i`, `openssl … -out`, `sysctl -n a=1`, `env - /bin/sh` and `command 2>file`.
+- Commands that destroy something are red: for example `terraform destroy`, `aws s3 rm`, `git reset --hard`, `find -delete`, `docker volume prune`, `apt remove` and every `rm`. Red commands always ask, also in auto mode.
+- Commands that only read are green even when they contain a word such as `passwd` or `reboot`: `cat /etc/passwd`, `grep reboot /var/log/messages`.
+- The status bar counts the data of the current terminal. It always showed 0.0 KB.
+
 ## 1.1.46 (2026-12-26)
 
 Tested with real public data: 32,000 log lines of 16 systems and 3,000 command pages.

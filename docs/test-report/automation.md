@@ -4,7 +4,7 @@
 
 ## TC-154 DVSynq Flow: snippets, macros, MultiExec and scripts in one panel
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.3 s
 
 **Steps**
 
@@ -71,7 +71,7 @@
 
 ## TC-158 Snippet menu: every entry; delete a macro
 
-**✅ Passed** · 4.1 s
+**✅ Passed** · 4.2 s
 
 **Steps**
 

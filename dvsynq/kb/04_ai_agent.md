@@ -18,6 +18,9 @@ AI shell commands require approval in every mode, including Auto. Review the com
 - Auto can perform eligible non-terminal steps automatically. Dangerous operations still require approval.
 - Manual typing, MultiExec, file operations and background checks use separate controls.
 
+## Colours of commands
+Green only reads. Yellow changes something. Red destroys something or can cut your connection: every rm, terraform destroy, git reset --hard, docker volume prune, systemctl stop. Red always asks, also in auto mode. The rules can be wrong: read the command, also when it is green.
+
 ## Safe diagnosis
 Use AI → Safe diagnosis for evidence-only incident review. Inspect the numbered, masked lines locally. Only approve sending the preview to your selected provider if permitted. This view has no shell or agent tools. Check cited lines, alternative explanations and missing evidence before any remediation.
 

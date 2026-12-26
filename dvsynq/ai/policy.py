@@ -8,20 +8,49 @@ from __future__ import annotations
 
 import re
 
+# "The rest of this command": up to the next | ; & or line end
+_R = r"[^|;&\n]*?"
+_CLOUD = r"\b(az|gcloud|gsutil|openstack|doctl|oci|ibmcloud|eksctl|hcloud|linode-cli|gh|glab|velero|lxc|incus|skopeo|vault|consul|nomad|rclone|heroku|argocd|rancher)\b"
 DANGEROUS = [
-    r"\brm\s+(-[a-zA-Z]*[rRf][a-zA-Z]*\s+)", r"\brm\s+.*\*", r"\bmkfs\b", r"\bdd\s+.*\bof=", r"\bshred\b",
-    r"\b(shutdown|reboot|poweroff|halt)\b", r"\binit\s+[06]\b", r"\bkill(all)?\s+-9\b", r"\bpkill\b",
-    r"\bsystemctl\s+(stop|restart|disable|mask|kill|isolate|poweroff|reboot)\b",
+    # files and disks
+    r"\brm\s+(?!--?(help|version)\b)\S", r"\bunlink\s+\S", r"\bfind\b.*\s-delete\b", r"\bmkfs\b", r"\bmkswap\b", r"\bdd\s+.*\bof=(?!/dev/null\b)", r"\bshred\s",
+    r"\bfind\b.*\s-(exec|execdir|ok|okdir)\s+(\S*/)?(rm|rmdir|unlink|shred|kill)\b", rf"\bxargs\b{_R}\s(\S*/)?(rm|rmdir|unlink|shred|kill|killall)\b",
+    r"\btruncate\s", rf"\brsync\b{_R}\s--(delete|remove-source-files)", r"\bmv\s+.*\s+/dev/null\b", r"\bwipefs\s", r"\bblkdiscard\b", r"\b(lv|vg|pv)(remove|reduce)\b",
+    r"\b(c|s|sg)?fdisk\s+(?!(-\w*[lpv]|--(list|print|help|version|verify))\b)\S", r"\bgdisk\s+(?!-l)\S", r"\bsgdisk\s+(?!-\w*[pi]\b|--(print|info|help|version|verify)\b)\S", r"\bparted\s+(?!(-l|--list|--help|--version)\b)(?!.*\bprint\b)\S",
+    r"\bzfs\s+(destroy|rollback)\b", r"\bzpool\s+(destroy|labelclear|remove|offline)\b", rf"\bmdadm\b{_R}\s(--(zero-superblock|stop|remove|fail)|-S)\b",
+    r"\bcryptsetup\s+(luksformat|lukserase|erase)\b", r"\bnvme\s+(format|sanitize)\b", r"\bbtrfs\s+sub\w*\s+delete\b", rf"\bhdparm\b{_R}--security-erase",
+    rf"\bch(mod|own|grp)\b{_R}\s(?-i:-\w*R\w*|--recursive)\b", r">\s*/(etc|boot|usr|bin|sbin|lib)\b", r">\s*/dev/(sd|hd|vd|xvd|nvme|mapper|disk|dm-)", rf"\btee\b{_R}\s/(etc|boot|usr|bin|sbin|lib)/",
+    rf"\bsed\b{_R}\s(-\w*i\S*|--in-place\S*)\s.*\s['\"]?/etc/",
+    # the host, its services, users and packages
+    r"\b(shutdown|reboot|poweroff|halt)\b", r"\b(tel)?init\s+[016]\b", rf"\bkill(all)?\s+{_R}-(s\s*)?(9|(SIG)?KILL)\b", r"\bkillall\s+(?!-l)\S", r"\bpkill\b",
+    rf"\bsystemctl\b{_R}\s(stop|restart|try-restart|reload-or-restart|disable|mask|kill|isolate|poweroff|reboot|halt|rescue|emergency|suspend|hibernate)\b",
     r"\bservice\s+\S+\s+(stop|restart|force-reload)\b",          # SysV form: same risk as systemctl restart/stop
     r"(^|[;&|]\s*)(sudo\s+(-\S+\s+)*)?(/etc/init\.d/|initctl\s+(stop|restart)\s)\S*",
+    r"(?<![\w.-])(?<!/etc/)(?<!getent )(userdel|groupdel|passwd|chpasswd|usermod|deluser|delgroup)\b(?!\s*:|\.\w)", rf"\bcrontab\b{_R}\s-\w*r\w*", r":\(\)\s*\{",
+    rf"\b(apt|apt-get|aptitude|dnf\d?|microdnf|yum|zypper|snap|flatpak)\b{_R}\s(remove|purge|autoremove|erase|rm|uninstall)\b",
+    r"\brpm\s+(-\w*e\w*\s|--erase\b)(?!.*-q)", r"\bdpkg\s+(?-i:-r|-P|--remove|--purge)\b", r"\bpacman\s+(?-i:-R)", r"\bapk\s+del\b",
+    r"\btmux\s+kill-(session|server|window|pane)\b",
+    # network: these can also cut the connection you work on
+    rf"\bip6?tables\b{_R}\s((?-i:-[FXDP])|--flush|--delete\S*|--policy)(\s|$)", r"\bfirewall-cmd\b.*--(remove|reload|panic-on|complete-reload)", rf"\bnft\b{_R}\s(delete|flush|destroy)\b",
+    rf"\bufw\b{_R}\s(delete|reset|disable|enable)\b", r"\bipset\s+(destroy|flush)\b", rf"\bip\b{_R}\s(del|delete|flush|down)\b", r"\bifconfig\s+\S+\s+down\b", r"\bifdown\s",
+    rf"\bnmcli\b{_R}\s(down|delete|disconnect|off)\b",
+    # Kubernetes, containers, virtual machines
     r"\b(kubectl|oc)\b[^|;&]*?\s(delete|drain|cordon|uncordon|scale|edit|apply|patch|replace|taint|set|annotate|label|create|expose|autoscale|rollout\s+(restart|undo))\b",
-    r"\bhelm\b[^|;&]*?\s(uninstall|delete|rollback|upgrade|install)\b", r"\bflux\b[^|;&]*?\s(suspend|delete|uninstall)\b",
-    r"\b(docker|podman|nerdctl|crictl)\s+(rm|rmi|kill|stop|system\s+prune|volume\s+rm|network\s+rm)\b",
-    r"\btruncate\b", r"\bchmod\s+-R\b", r"\bchown\s+-R\b", r"\biptables\s+-(F|X|D)\b", r"\bfirewall-cmd\b.*--(remove|reload)",
-    r"\b(userdel|groupdel|passwd|chpasswd|usermod)\b", r"\bcrontab\s+-r\b", r":\(\)\s*\{", r"\bwipefs\b",
-    r"\b(drop|truncate)\s+(table|database|schema)\b", r"\bdelete\s+from\b", r"\bgit\s+push\b.*(-f|--force)",
-    r"\bvirsh\s+(destroy|undefine)\b", r"\bfdisk\b|\bparted\b|\blvremove\b|\bvgremove\b|\bpvremove\b",
-    r">\s*/(etc|boot|usr|bin|sbin|lib)\b", r"\bmv\s+.*\s+/dev/null\b", r"\bsed\s+-i\b.*\s/etc/",
+    r"\bhelm\b[^|;&]*?\s(uninstall|delete|rollback|upgrade|install)\b", r"\bflux\b[^|;&]*?\s(suspend|delete|uninstall)\b", rf"\bhelmfile\b{_R}\s(destroy|delete|apply|sync)\b",
+    rf"\b(docker|docker-compose|podman|podman-compose|nerdctl|crictl)\b{_R}\s(rm|rmi|rmp|stopp|kill|stop|restart|prune|down|leave)\b",
+    r"\bkubeadm\s+reset\b", r"\b(rke2|k3s)-(uninstall|killall|agent-uninstall)", r"\betcdctl\b[^|;&]*?\s(del|member\s+remove|snapshot\s+restore)\b",
+    r"\bvirsh\b[^|;&]*?\s(destroy|undefine|shutdown|reset|pool-delete|pool-destroy|vol-delete|vol-wipe|net-destroy|snapshot-delete|snapshot-revert)\b", r"\blxc-(destroy|stop)\b",
+    # cloud and infrastructure as code
+    r"\b(terraform|tofu|terragrunt)\s+(-\S+\s+)*(destroy|apply|taint|force-unlock|state\s+(rm|mv|push)|workspace\s+delete|run-all\s+(apply|destroy))\b", rf"\bpulumi\b{_R}\s(destroy|up)\b",
+    rf"\baws\b{_R}\s([a-z]+-)?(delete|terminate|purge|deregister|destroy|stop|reboot|reset|revoke|disable|remove)-\S", rf"\baws\s+{_R}\bs3\s+(rm|rb)\b", rf"\baws\s+{_R}\bs3\s+sync\b{_R}\s--delete\b",
+    rf"{_CLOUD}{_R}\s(delete|destroy|purge|terminate|deallocate|remove|rm|rb|stop|restart|reset|undelete-secret)\b",
+    # git and databases
+    rf"\bgit\b{_R}\s(reset\s{_R}--hard\b|clean\s{_R}(-\w*f|--force)|branch\s{_R}((?-i:-D)\b|--delete\s+--force)|stash\s+(drop|clear)|checkout\s+(--\s+)?\.(\s|$)|filter-branch\b|reflog\s+expire)",
+    rf"\bgit\b{_R}\spush\b{_R}\s(-\w*f\w*\b|--force|--delete|--mirror|--prune|-d\b|:\S|\+\S)",
+    r"\b(drop|truncate)\s+(table|database|schema|user|role|index|view|owned|tablespace|keyspace|collection)\b", r"\bdelete\s+from\b", r"\bdrop(db|user)\s+\S", r"\bflush(all|db)\b", r"\bdropDatabase\b",
+    # programs from the internet, run at once
+    r"\b(curl|wget)\b[^;&\n]*\|\s*(sudo\s+(-\S+\s+)*)?(\S*/)?(((ba|z|k|da|a)?sh\b|(python\d?|perl|ruby)\s*(-\s*)?($|[;&|])))", r"\b(ba|z|k|da)?sh\s+(-c\s+[\"']?\$|<)\(\s*(curl|wget)\b",
+    # Windows
     r"\bRemove-Item\b.*-Recurse", r"\bFormat-Volume\b", r"\bStop-Computer\b|\bRestart-Computer\b",
     r"\bdel\s+/[sq]\b", r"\brd\s+/s\b", r"\bnetsh\s+.*\b(delete|reset)\b", r"\breg\s+delete\b",
 ]
@@ -52,9 +81,9 @@ SAFE_PREFIXES = [
     "find ", "locate", "tree", "watch -n", "cd ",
 ]
 
-UNSAFE_IN_SAFE = re.compile(r"(-delete\b|-exec\b|-execdir\b|\s-X\s*(POST|PUT|DELETE|PATCH)|\s(-d|--data\S*)\s|"
-                            r"\s-o\s|\s--output\s|-T\s|--upload-file)", re.I)
-REDIRECT = re.compile(r"(?<![0-9&])>{1,2}\s*(?!/dev/null|&1|&2)\S")
+UNSAFE_IN_SAFE = re.compile(r"(-delete\b|-exec\b|-execdir\b|\s-o\s)", re.I)
+# Output that goes nowhere: > /dev/null, 2>&1, &> /dev/null. Every other > writes a file, also 2> and &>.
+HARMLESS_OUT = re.compile(r"(?:&|\d)?>{1,2}\s*(?:/dev/(?:null|stdout|stderr)(?![\w./-])|&\s*[\d-](?!\w))")
 
 
 _BOOL_FLAGS = {"-A", "--all-namespaces", "--insecure-skip-tls-verify", "-w", "--watch", "--debug", "-v"}
@@ -82,7 +111,7 @@ CHANGES = re.compile(
     r"|\bjournalctl\b[^|;&]*--(vacuum|rotate|flush)|\btimedatectl\s+set-|\bmount\s+(?!-[lt]\b)\S|\bifconfig\s+\S+\s+\S"
     r"|\bchronyc\b(?!\s+(-n\s+)?(sources|sourcestats|tracking|activity|ntpdata))"
     r"|\bfind\b[^|;&]*\s-(ok|okdir|fprint\w*|fls)\b|\bxxd\s+-r|\bg?awk\b.*(system\s*\(|\bprintf?\b[^}]*>|\|\s*getline|\|\s*\")"
-    r"|\bsed\b\s+-n\s.*(\bw\s+\S|/e['\"\s])|\bless\s+\+!|\bcurl\b[^|;&]*\s(-O|-F|--form|--remote-name|--json)\b", re.I)
+    r"|\bsed\b\s+-n\s.*(\bw\s+\S|/e['\"\s])|\bless\s+\+!|\bcurl\b[^|;&]*\s((?-i:-O|-F)|--form|--remote-name|--json)\b", re.I)
 # Read-only, but the output is a credential: never auto-run, because the output goes to the AI model.
 SENSITIVE = re.compile(r"\b(kubectl|oc)\b[^|;&\n]*\ssecrets?\b|config\s+view\b[^|;&]*--raw|/etc/(g?shadow|sudoers)|\bid_(rsa|dsa|ecdsa|ed25519)\b(?!\.pub)"
                        r"|\.kube/config|\.(ppk|key|p12|pfx|jks)\b|\.aws/credentials|\.netrc|\bhelm\s+get\s+(values|all)\b", re.I)
@@ -111,9 +140,88 @@ def _mask_quotes(c: str, keep_double: bool = False) -> str | None:
     return "".join(out)
 
 
+# Programs that only read, unless one of these options is given: (short option letters, start of long options)
+WRITES = {
+    "sort": ("o", ("--o", "--compress-prog")), "sed": ("i", ("--i",)), "tree": ("o", ()), "sar": ("o", ()), "less": ("oOk", ("--log", "--LOG", "--lesskey")),
+    "yq": ("is", ("--inplace", "--in-place", "--split")), "awk": ("ifoEl", ("--include", "--file", "--exec", "--load", "--pretty", "--dump", "--profile")), "xxd": ("r", ("--revert",)),
+    "hostname": ("Fb", ("--file", "--boot")), "dmesg": ("cCDEn", ("--clear", "--read-clear", "--console")), "history": ("cdanrwsp", ()), "file": ("C", ("--compile",)),
+    "date": ("s", ("--s",)), "sysctl": ("wp", ("--write", "--load", "--system")), "rpm": ("", ("--pipe",)), "kubectl": ("", ("--output-dir",)), "fuser": ("k", ("--kill",)),
+    "journalctl": ("", ("--vacuum", "--rotate", "--flush", "--sync", "--relinquish", "--smart-relinquish", "--setup-keys", "--update-catalog")),
+}
+TAKES_VALUE = {"sort": "ktST", "sed": "el", "tree": "LPI", "sar": "nPesif", "less": "xypPtTbhjz", "yq": "poI", "awk": "Fv", "xxd": "lscgnoR", "dmesg": "lfs", "date": "drf", "uniq": "fsw"}
+CURL_VALUE, CURL_WRITES = "HmwubxeArytYzCUPE", "dFTOJKcDQ"
+WRAPPERS = ("timeout", "time", "env", "watch", "nice", "nohup")
+# VAR=x cmd: these make a program start or load something else
+LOADS = re.compile(r"^(?:\w+=\S*\s+)*(?:LD_\w+|DYLD_\w+|PATH|IFS|BASH_ENV|ENV|\w*PAGER|LESSOPEN|LESSCLOSE|PROMPT_COMMAND|KUBECTL_\w+|KUBE_EDITOR|EDITOR)=")
+
+
+def _options(words: list[str], valued: str):
+    """-> (option letter or --long, its value or None) and ("", word) for the rest; -uo f and -of are understood."""
+    i = 0
+    while i < len(words):
+        w = words[i]
+        i += 1
+        if w.startswith("--") and len(w) > 2:
+            name, eq, v = w.partition("=")
+            yield name, v if eq else (words[i] if i < len(words) else "")
+        elif len(w) > 1 and w[0] == "-":
+            for n, ch in enumerate(w[1:], 2):
+                if ch in valued:
+                    if not w[n:]:
+                        i += 1
+                    yield ch, w[n:] or (words[i - 1] if i <= len(words) else "")
+                    break
+                yield ch, None
+        else:
+            yield "", w
+
+
+def _writes(seg: str) -> bool:
+    """A command with a read-only name whose options or arguments make it change something."""
+    words = re.sub(r"<\s*\S+", " ", seg).split() or [""]            # < file only reads
+    name, args = words[0], words[1:]
+    if name in ("egrep", "fgrep", "grep"):
+        return False
+    if name == "curl":
+        for o, v in _options(args, CURL_VALUE + CURL_WRITES + "oX"):
+            if o == "o" or o == "--output":
+                if v not in ("/dev/null", "-"):
+                    return True
+            elif o == "X" or o == "--request":
+                if (v or "").upper() not in ("GET", "HEAD", "OPTIONS"):
+                    return True
+            elif (o and o in CURL_WRITES and not (o == "D" and v == "-")) or o.startswith((
+                    "--data", "--form", "--json", "--upload", "--remote-", "--config", "--cookie-jar", "--dump-header", "--trace", "--stderr", "--etag-save",
+                    "--hsts", "--alt-svc", "--libcurl", "--quote", "--url-query", "--output-dir", "--mail", "--create-dirs", "--ftp-create", "--post")):
+                return True
+        return False
+    if name == "wget":
+        return any(o in ("o", "a", "i", "e", "P", "x", "m", "r", "--execute", "--input-file") or o.startswith(("--post", "--method", "--body", "--output-f", "--append", "--save", "--warc", "--config", "--mirror", "--recursive"))
+                   or (o == "O" and v != "-") for o, v in _options(args, "OoaietPTUQwlARDIX"))
+    if name == "openssl":
+        return any(w in ("-out", "-writerand", "-CAcreateserial") for w in args)
+    if name == "ip":
+        return any(re.match(r"-(b|ba\w*|force)$", w) for w in args)
+    if name in ("uniq", "xxd", "date"):
+        plain = [v for o, v in _options(args, TAKES_VALUE[name]) if not o]
+        if name == "date" and any(not v.startswith(("+", "'", '"')) and args[args.index(v) - 1] not in ("--date", "--reference", "--file", "--rfc-3339") for v in plain):
+            return True                                  # date 122618002026 sets the clock
+        if name != "date" and len(plain) > 1:
+            return True                                  # uniq IN OUT, xxd IN OUT
+    if name == "sysctl" and any("=" in w for w in args):
+        return True
+    if name == "yq" and any(w in ("write", "w", "delete", "d", "merge", "m", "prefix", "new") for w in args[:1]):
+        return True
+    letters, longs = WRITES.get(name, ("", ()))
+    return any((o and len(o) == 1 and o in letters) or (longs and o.startswith(longs)) for o, _ in _options(args, "".join(x for x in TAKES_VALUE.get(name, "") if x not in letters)))
+
+
 # The user's own patterns (Settings > AI agent > Advanced). Set by the App; used wherever a command is judged: cards, colours,
 # Collect, snippets, typed keys and edited commands.
 own_patterns = lambda: ([], [])  # noqa: E731
+
+
+_SUDO = re.compile(r"\bsudo\s+(?:-[nSEHk]+\s+|-[ug]\s+\S+\s+)*")
 
 
 def classify(cmd: str, extra_danger: list[str] | None = None, extra_safe: list[str] | None = None) -> str:
@@ -122,30 +230,43 @@ def classify(cmd: str, extra_danger: list[str] | None = None, extra_safe: list[s
         return "safe"
     if extra_danger is None and extra_safe is None:
         extra_danger, extra_safe = own_patterns()
-    for rx in DANGER_RX:
-        if rx.search(c):
-            return "dangerous"
     for p in extra_danger or []:
         try:
             if re.search(p, c, re.I):
                 return "dangerous"
         except re.error:
             pass
-    masked = _mask_quotes(c)
-    if masked is None or REDIRECT.search(masked) or "tee " in c or re.search(r"[<>]\(", masked):
-        return "normal"                                  # unbalanced quotes, file writes, process substitution
-    if re.search(r"\bsudo\b|\bsu\s", c) or SENSITIVE.search(c) or CHANGES.search(c):
+    # Only reading, by the built-in list alone: then "reboot" in  grep reboot /var/log/messages  is a word to look for.
+    if _reads_only(c, []):
+        return "safe"
+    if "sudo" in c and _reads_only(_SUDO.sub("", c), []):
         return "normal"
-    # $(...) and `...` run commands of their own: each must be safe too; nested ones are not analysed
+    if any(rx.search(c) for rx in DANGER_RX):
+        return "dangerous"
+    return "safe" if extra_safe and _reads_only(c, list(extra_safe)) else "normal"
+
+
+def _reads_only(c: str, extra: list[str]) -> bool:
+    masked = _mask_quotes(c)
+    if masked is None:
+        return False                                     # a quote is never closed
+    masked = HARMLESS_OUT.sub(" ", masked)
+    if ">" in masked or re.search(r"<\(", masked):
+        return False                                     # file writes, process substitution
+    if re.search(r"\bsudo\b|\bsu\s", c) or SENSITIVE.search(c) or CHANGES.search(c):
+        return False
+    # $(...) and `...` run commands of their own: each must only read too; nested ones are not analysed
     for a, b in re.findall(r"\$\(([^)]*)\)|`([^`]*)`", _mask_quotes(c, keep_double=True) or c):
         sub = a or b
-        if "$(" in sub or "`" in sub or classify(sub, extra_danger, extra_safe) != "safe":
-            return "normal"
+        if "$(" in sub or "`" in sub or not _reads_only(sub, extra):
+            return False
     # quote-aware: |, ;, && inside quotes (grep -E 'error|fail', awk '{print $1; ...}') are data, not shell operators
-    segments = re.split(r"\|\||&&|;|\||\n|(?<![>&])&(?![>&\d])", re.sub(r"\$\([^)]*\)|`[^`]*`", "X", masked))
-    prefixes = SAFE_PREFIXES + list(extra_safe or [])
+    segments = re.split(r"\|\||&&|;|\||\n|&", re.sub(r"\$\([^)]*\)|`[^`]*`", "X", masked))
+    prefixes = SAFE_PREFIXES + extra
     for seg in segments:
         s = seg.strip().lstrip("(").rstrip(")").strip()
+        if LOADS.match(s):
+            return False
         s = re.sub(r"^(\w+=\S+\s+)+", "", s)  # VAR=x cmd
         while True:                             # timeout 5 CMD / time CMD / env A=b CMD / watch -n 2 CMD: judge CMD
             inner = re.sub(r"^(?:timeout|time|env|watch|nice|nohup)\s+(?:(?:-\S+|\d[\w.]*|\w+=\S*)\s+)*(?=[A-Za-z/.])", "", s)
@@ -153,16 +274,23 @@ def classify(cmd: str, extra_danger: list[str] | None = None, extra_safe: list[s
                 break
             s = inner
         s = _strip_global_flags(s)
-        if not s or s == "X":
+        if not s:
             continue
+        words = s.split()
+        if words[0] in WRAPPERS and len(words) > 1:
+            # watch 'CMD' runs what is in the quotes; anything else that is left names a program we did not recognise
+            m = re.fullmatch(r"\s*watch\s+(?:-\S+\s+|\d[\d.]*\s+)*(['\"])(.*)\1\s*", c, re.S)
+            if len(segments) == 1 and m and m.group(1) not in m.group(2) and _reads_only(m.group(2), extra):
+                continue
+            return False
         test = " " + s + " "
-        if s.split()[0] in _DASH_O_FORMAT:      # "-o wide" picks an output format here, it does not write a file
+        if words[0] in _DASH_O_FORMAT or words[0] == "curl":      # "-o wide" picks an output format here, it does not write a file
             test = re.sub(r"\s-o\s", " ", test)
-        if UNSAFE_IN_SAFE.search(test):
-            return "normal"
-        if not any(s == p.strip() or s.startswith(p if p.endswith((" ", "-")) else p + " ") or s == p for p in prefixes):
-            return "normal"
-    return "safe"
+        if UNSAFE_IN_SAFE.search(test) or _writes(s):
+            return False
+        if not any(s == p.strip() or s.startswith(p if p.endswith((" ", "-")) else p + " ") for p in prefixes):
+            return False
+    return True
 
 
 def decide(mode: str, risk: str) -> str:

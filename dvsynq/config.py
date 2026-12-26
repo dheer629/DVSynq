@@ -83,6 +83,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "start_minimal": True,            # every start: menus + quick connect + sessions + terminals only
     "settings_rev": 3,
     "tree_hosts": False,      # session tree shows host/IP on hover only (View -> Always show host/IP)
+    "futuristic": True,       # terminal look: live header, glow and frame (View -> Futuristic look); False = plain
     "show_cmdbar": True,      # bottom command bar (View -> Command bar); Ctrl+Shift+B shows it for multi-tab
     "highlight_enabled": True,
     "log_timestamps": True,

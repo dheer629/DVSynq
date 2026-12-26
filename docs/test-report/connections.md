@@ -21,7 +21,7 @@
 
 ## TC-100 Quick connect user@host:port with password prompt
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -73,7 +73,7 @@
 
 ## TC-103 Raw TCP connection with local echo
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -107,7 +107,7 @@
 
 ## TC-105 Local shell
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -160,7 +160,7 @@
 
 ## TC-108 X11 forwarding with a real X server
 
-**✅ Passed** · 10.9 s
+**✅ Passed** · 11.0 s
 
 **Steps**
 
@@ -177,7 +177,7 @@
 
 ## TC-109 PuTTY .ppk keys and an EC2 .pem on a key-only server (EC2 style)
 
-**✅ Passed** · 7.0 s
+**✅ Passed** · 7.2 s
 
 **Steps**
 
@@ -201,7 +201,7 @@
 
 ## TC-110 Automatic reconnect after the server drops the connection
 
-**✅ Passed** · 3.4 s
+**✅ Passed** · 3.5 s
 
 **Steps**
 

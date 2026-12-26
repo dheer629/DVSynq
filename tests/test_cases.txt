@@ -309,6 +309,13 @@ realdata|Safe diagnosis on real|Paste real incidents;Look at the signals
 realdata|Memory search over|Add 3,000 real pages;Ask 200 real questions;Look for the right page
 realdata|Session log after|Print megabytes of logs;Look for every line in the session log on disk
 
+[Futuristic look]
+future|Futuristic look: every value|Compare state, time online, size, graph and status bar with the connection;Wait and check that nothing is sent to the server
+future|Futuristic look: no line|Resize the window to three sizes;Look at the first and last line;Select text at a corner;Open split view
+future|Futuristic look: large output|Print 3 MB with and without the look;Compare the time
+future|Futuristic look: on, off|Switch in the View menu, Settings and the command palette;Reload;Try four themes and high contrast
+future|Futuristic look: connection|Close and reopen a connection;Turn on 'reduce motion'
+
 [AI features off and on]
 aiswitch|Turn AI features off|Let Brain ask for approval;Choose AI > Turn off AI features;Answer No, then Yes
 aiswitch|Off: no AI in any menu|Open every menu, panel and dialog, the command palette, About and Settings;Look for anything AI in texts and tooltips

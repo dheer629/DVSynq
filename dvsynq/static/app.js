@@ -46,7 +46,7 @@ function sendUI() {
 
 function onEvent(m) {
   switch (m.t) {
-    case "out": { const t = S.tabs.get(m.tab); if (t) { t.term.write(m.d); if (m.tab !== S.active && !t.activity) { t.activity = true; markActivity(m.tab); } } break; }
+    case "out": { const t = S.tabs.get(m.tab); if (t) { t.term.write(m.d); hudData(t, m.d.length); if (m.tab !== S.active && !t.activity) { t.activity = true; markActivity(m.tab); } } break; }
     case "replay":
       ensureTab(m.tab);
       if (!S.active) activate(m.tab.id);
@@ -145,6 +145,7 @@ function applySettings() {
   for (const t of S.tabs.values()) applyTabView(t, true);
   syncTypography();
   applyAi();
+  applyFuture();
   $("#agent-mode").value = st.ai.mode;
   $("#agent-model").title = "Change the AI model"; $("#agent-model").textContent = `${st.ai.provider} · ${st.ai.model}${st.ai.has_key || ["ollama", "lmstudio", "custom"].includes(st.ai.provider) ? "" : "  ⚠ no API key (Settings → AI)"}`;
   const cst = st.ai.profiles?.[st.ai.provider]?.custom;
@@ -171,7 +172,7 @@ function ensureTab(info) {
   if (!t) {
     const wrap = document.createElement("div");
     wrap.className = "tw"; wrap.dataset.id = info.id;
-    wrap.innerHTML = `<div class="th"><span class="dot"></span><span class="tt"></span><span class="grow"></span><button class="icon small" data-a="max" title="Focus">&#9634;</button></div><div class="tx"></div>`;
+    wrap.innerHTML = `<div class="th"><span class="dot"></span><span class="tt"></span><span class="grow"></span><button class="icon small" data-a="max" title="Focus">&#9634;</button></div><div class="hud" aria-hidden="true"></div><div class="tx"></div>`;
     $("#terms").append(wrap);
     const st = S.settings;
     const term = new Terminal({
@@ -193,6 +194,7 @@ function ensureTab(info) {
     t = { id: info.id, info, term, fit, search, wrap, cols: 0, rows: 0 };
     S.tabs.set(info.id, t); S.order.push(info.id);
     term.onData(d => {
+      if (t.info.status === "connected") t.info.bytes_out = (t.info.bytes_out || 0) + d.length;
       const tv = t.info.view || {};
       if (tv.backspace === "ctrl-h") d = d.replace(/\x7f/g, "\b");
       if (tv.local_echo === "on" && !S.multiexec) term.write(d.replace(/\r/g, "\r\n"));
@@ -228,6 +230,7 @@ function ensureTab(info) {
   t.wrap.classList.toggle("coloured", !!info.color);
   $(".tt", t.wrap).textContent = info.title;
   $(".dot", t.wrap).className = "dot " + info.status;
+  hudState(t, was);
   renderTabbar(); renderStatus(); updateEmpty(); typeof renderMultibar === "function" && renderMultibar();
   return t;
 }
@@ -455,7 +458,7 @@ function renderStatus() {
   const t = S.active && S.tabs.get(S.active);
   if (!t) { $("#st-tab").textContent = `No tab · ${S.tabs.size} open`; return; }
   const i = t.info, kb = n => n > 1048576 ? (n / 1048576).toFixed(1) + " MB" : (n / 1024).toFixed(1) + " KB";
-  $("#st-tab").innerHTML = `${i.color ? `<span class="st-chip" style="background:${esc(i.color)}"></span>` : ""}<span class="dot ${i.status}"></span> ${esc(i.protocol.toUpperCase())} ${esc(i.username ? i.username + "@" : "")}${esc(i.host || i.title)} · ${esc(i.status)}${i.latency_ms != null ? ` · ${i.latency_ms} ms` : ""} · ↓${kb(i.bytes_in)} ↑${kb(i.bytes_out)}${i.tunnels?.length ? ` · ${i.tunnels.length} tunnel(s)` : ""}${i.recording ? " · ● REC" : ""}${S.multiexec ? " · MULTIEXEC" : ""} · ${S.tabs.size} tab(s)`;
+  $("#st-tab").innerHTML = `${i.color ? `<span class="st-chip" style="background:${esc(i.color)}"></span>` : ""}<span class="dot ${i.status}"></span> ${esc(i.protocol.toUpperCase())} ${esc(i.username ? i.username + "@" : "")}${esc(i.host || i.title)} · ${esc(i.status)}${i.latency_ms != null ? ` · ${i.latency_ms} ms` : ""} · <span id="st-io">↓${kb(i.bytes_in)} ↑${kb(i.bytes_out)}</span>${i.tunnels?.length ? ` · ${i.tunnels.length} tunnel(s)` : ""}${i.recording ? " · ● REC" : ""}${S.multiexec ? " · MULTIEXEC" : ""} · ${S.tabs.size} tab(s)`;
 }
 
 // ------------------------------------------------------------------ open sessions
@@ -2192,6 +2195,7 @@ function settingsDlg() {
   <div class="mtab active" data-mt="g"><div class="form">
     <label>App theme</label><div>${swatches(st.theme || "midnight", "app")}<input type="hidden" id="s-theme" value="${esc(st.theme || "midnight")}"></div>
     <label>Terminal colours</label><div>${swatches(st.term_theme || "auto", "term")}<input type="hidden" id="s-termtheme" value="${esc(st.term_theme || "auto")}"></div>
+    <label></label><label class="chk"><input type="checkbox" id="s-future" ${st.futuristic !== false ? "checked" : ""}> futuristic look: live header with speed and time online, glow and frame around the terminal</label>
     <label>Tab colours</label><select id="s-tabcolors"><option value="distinct">Every tab its own colour (default)</option><option value="folder">One colour per site folder (tabs of one folder alike)</option><option value="off">Off</option></select>
     <label>Backup &amp; restore</label><div><button class="btn" type="button" id="s-export">⤒ Export configuration</button> <button class="btn" type="button" id="s-import">⤓ Import / restore</button> <span class="muted small">sessions, vault, tunnels, snippets, macros, layouts, settings (Ctrl+Shift+X / I)</span></div>
     <label>Window layout</label><div><button class="btn" type="button" id="s-resetview">⟲ Reset view to default</button> <span class="muted small">panels, docks, sizes and floating windows (Ctrl+Shift+0)</span></div>
@@ -2486,7 +2490,7 @@ function settingsDlg() {
     const v = id => $("#" + id).value, c = id => $("#" + id).checked;
     const rules = $$("#hl-rows .hl-row").map(r => ({ pattern: $(".p", r).value, color: $(".c", r).value, ignore_case: $(".i", r).checked, enabled: $(".e", r).checked })).filter(r => r.pattern);
     const body = {
-      theme: v("s-theme"), term_theme: v("s-termtheme"), tab_colors: v("s-tabcolors"), default_protocol: v("s-proto"), default_username: v("s-user"), keepalive_seconds: +v("s-ka"), restore_last_layout: c("s-restore"),
+      futuristic: c("s-future"), theme: v("s-theme"), term_theme: v("s-termtheme"), tab_colors: v("s-tabcolors"), default_protocol: v("s-proto"), default_username: v("s-user"), keepalive_seconds: +v("s-ka"), restore_last_layout: c("s-restore"),
       sftp_auto_open: c("s-sftp"), show_latency: c("s-latency"), confirm_close_tab: c("s-confirm"), log_all_sessions: c("s-logall"), log_timestamps: c("s-logts"), mop_to_memory: c("s-mopmem"), cheatsheet_to_memory: c("s-csmem"), putty_path: v("s-putty"), winscp_path: v("s-winscp"),
       font_family: v("s-font"), font_size: +v("s-fs"), scrollback: Math.max(1000, Math.min(+v("s-sb") || 100000, 1000000)), cursor_blink: c("s-blink"), copy_on_select: c("s-cos"), right_click_paste: c("s-rcp"),
       highlight_enabled: c("s-hl"), highlight_rules: rules,
@@ -2521,7 +2525,7 @@ function palette() {
     { label: "Screenshots of all tabs", k: "screenshot", fn: () => shoot("all") },
     { label: "Screenshot of the DVSynq window", k: "screenshot", fn: () => shoot("window") },
     { label: "Export terminal output…", k: "export output log all tabs", fn: () => exportTerminals() },
-    { label: "Print…", k: "action", fn: () => printCurrent() }, { label: "Full screen", k: "view", fn: () => fullScreen() }, { label: "Reopen closed tab", k: "action", fn: () => reopenTab() },
+    { label: "Print…", k: "action", fn: () => printCurrent() }, { label: "Futuristic look on / off", k: "view", fn: () => setFuture(S.settings.futuristic === false) }, { label: "Full screen", k: "view", fn: () => fullScreen() }, { label: "Reopen closed tab", k: "action", fn: () => reopenTab() },
     { label: "Export chats…", k: "export chats commands summaries", fn: () => exportChats() },
     { label: "Find in all tabs…", k: "search Ctrl+Shift+H", fn: () => globalShortcutsExtra.h() },
     { label: "Filter lines (grep output)…", k: "tool Ctrl+Shift+L", fn: () => filterDlg() },

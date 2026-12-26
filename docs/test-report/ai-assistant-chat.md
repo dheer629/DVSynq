@@ -46,7 +46,7 @@
 
 ## TC-249 Send now interrupts and redirects
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -78,7 +78,7 @@
 
 ## TC-251 Edit any message, keep every version
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -160,7 +160,7 @@
 
 ## TC-256 Two real SSH tabs (ALPHA / BRAVO) with pod output
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 4.1 s
 
 **Steps**
 
@@ -192,7 +192,7 @@
 
 ## TC-258 Conversation history, export, Stop
 
-**✅ Passed** · 3.6 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -246,7 +246,7 @@
 
 ## TC-261 AI helper ✦🔎 Analyse search results (Anthropic)
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -297,7 +297,7 @@
 
 ## TC-264 Attachments (image + log) and text-only model fallback
 
-**✅ Passed** · 3.6 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -349,7 +349,7 @@
 
 ## TC-267 Export all chats, chosen sections, ZIP
 
-**✅ Passed** · 2.9 s
+**✅ Passed** · 2.7 s
 
 **Steps**
 

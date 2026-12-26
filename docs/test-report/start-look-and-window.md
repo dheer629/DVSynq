@@ -4,7 +4,7 @@
 
 ## TC-001 Start DVSynq (empty workspace)
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -39,7 +39,7 @@
 
 ## TC-003 Brand: subtle toolbar + status bar (name and LinkedIn only in About)
 
-**✅ Passed** · 0.1 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 
@@ -48,7 +48,7 @@
 
 **Checked results**
 
-- ✅ status bar: just 'DVSynq AI v1.1.46' (opens About)
+- ✅ status bar: just 'DVSynq AI v1.1.47' (opens About)
 - ✅ toolbar: no name or LinkedIn; Import and Export visible with their words
 - ✅ toolbar module buttons: Brain, Transfer, Kube, Pulse, Memory
 - ✅ every toolbar control fits and nothing overlaps
@@ -83,7 +83,7 @@
 
 ## TC-005 Brand: ecosystem rows open their module; module names on every panel
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -156,7 +156,7 @@
 
 ## TC-009 Minimal look (SuperPuTTY style): menu bar + quick connect + sessions; View -> Full toolbar
 
-**✅ Passed** · 3.1 s
+**✅ Passed** · 3.2 s
 
 **Steps**
 
@@ -198,7 +198,7 @@
 
 ## TC-011 Settings: theme swatches (app + terminal colours)
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 
@@ -215,7 +215,7 @@
 
 ## TC-012 Theme gallery: dvsynq
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -233,7 +233,7 @@
 
 ## TC-013 Theme gallery: windows-light
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -253,7 +253,7 @@
 
 ## TC-014 Theme gallery: system
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -270,7 +270,7 @@
 
 ## TC-015 Theme gallery: windows-dark
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -288,7 +288,7 @@
 
 ## TC-016 Theme gallery: light
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -307,7 +307,7 @@
 
 ## TC-017 Theme gallery: midnight
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -325,7 +325,7 @@
 
 ## TC-018 Theme gallery: solarized-light
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -344,7 +344,7 @@
 
 ## TC-019 Theme gallery: solarized-dark
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -362,7 +362,7 @@
 
 ## TC-020 Theme gallery: dracula
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -380,7 +380,7 @@
 
 ## TC-021 Theme gallery: nord
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -398,7 +398,7 @@
 
 ## TC-022 Theme gallery: high-contrast
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -416,7 +416,7 @@
 
 ## TC-023 Theme gallery: matrix
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -450,7 +450,7 @@
 
 ## TC-025 Windows High Contrast mode: app follows the system colours
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -465,7 +465,7 @@
 
 ## TC-026 Workspace: resize docks with splitters
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -500,7 +500,7 @@
 
 ## TC-028 Workspace: split a dock into resizable panes
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 
@@ -554,7 +554,7 @@
 
 ## TC-031 Workspace: focus mode + Reset view (Ctrl+Shift+0)
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -572,7 +572,7 @@
 
 ## TC-032 Hot-button toolbar above the terminals
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -589,7 +589,7 @@
 
 ## TC-033 Menu File: every entry
 
-**✅ Passed** · 5.0 s
+**✅ Passed** · 5.3 s
 
 **Steps**
 
@@ -615,7 +615,7 @@
 
 ## TC-034 Menu Edit: every entry
 
-**✅ Passed** · 6.4 s
+**✅ Passed** · 6.9 s
 
 **Steps**
 
@@ -642,7 +642,7 @@
 
 ## TC-035 Menu Session: every entry
 
-**✅ Passed** · 6.1 s
+**✅ Passed** · 6.4 s
 
 **Steps**
 
@@ -670,7 +670,7 @@
 
 ## TC-036 Menu View: every entry
 
-**✅ Passed** · 10.6 s
+**✅ Passed** · 11.3 s
 
 **Steps**
 
@@ -716,7 +716,7 @@
 
 ## TC-037 Menu Tools: every entry
 
-**✅ Passed** · 18.9 s
+**✅ Passed** · 19.2 s
 
 **Steps**
 
@@ -764,7 +764,7 @@
 
 ## TC-038 Menu AI: every entry
 
-**✅ Passed** · 3.5 s
+**✅ Passed** · 3.6 s
 
 **Steps**
 
@@ -786,7 +786,7 @@
 
 ## TC-039 Menu Window: every entry
 
-**✅ Passed** · 5.8 s
+**✅ Passed** · 6.7 s
 
 **Steps**
 
@@ -809,6 +809,8 @@
 - ✅ Window > Reopen closed tab
 - ✅ View > Full screen
 - ✅ ... and back
+- ✅ View > Futuristic look: off
+- ✅ View > Futuristic look: on
 - ✅ File > Print… prints the terminal
 - ✅ Window > Close all tabs asks, then closes
 
@@ -875,11 +877,11 @@
 
 **Checked results**
 
-- ✅ all 108 menu entries of the running app were used
+- ✅ all 109 menu entries of the running app were used
 
 ## TC-043 Command palette (Ctrl+Shift+P)
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -896,7 +898,7 @@
 
 ## TC-044 Command palette: every entry runs
 
-**✅ Passed** · 14.1 s
+**✅ Passed** · 14.7 s
 
 **Steps**
 
@@ -909,7 +911,7 @@
 
 - ✅ the palette has an entry for sessions, tabs, snippets, layouts, themes, views and actions
 - ✅ the entry turns AI off
-- ✅ 143 entries run without an error
+- ✅ 144 entries run without an error
 - ✅ typing 'theme nord' and Enter
 - ✅ typing 'theme dvsynq' and Enter
 - ✅ a session opens from the palette
@@ -934,7 +936,7 @@
 
 ## TC-046 Keyboard shortcuts: every one in the shortcut list
 
-**✅ Passed** · 31.0 s
+**✅ Passed** · 30.7 s
 
 **Steps**
 
@@ -1049,7 +1051,7 @@
 
 ## TC-049 The window loses its connection to DVSynq
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 

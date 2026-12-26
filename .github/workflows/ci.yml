@@ -199,6 +199,15 @@ jobs:
           sudo chown -R "$USER" e2e_out
           python tests/e2e/make_ui_report.py e2e_out/aiswitch
           exit $rc
+      - name: Futuristic look (true values, nothing hidden, no slowdown, themes)
+        if: always()
+        run: |
+          set +e
+          sudo -E env "PATH=$PATH" python tests/e2e/future_sweep.py --out e2e_out/future
+          rc=$?
+          sudo chown -R "$USER" e2e_out
+          python tests/e2e/make_ui_report.py e2e_out/future
+          exit $rc
       - name: Real public data (logs of 16 systems, thousands of command pages)
         if: always()
         run: |

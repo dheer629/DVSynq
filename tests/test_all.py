@@ -95,7 +95,7 @@ def test_policy():
     assert classify("kubectl -n x delete pod y") == "dangerous"
     assert classify("helm upgrade x y") == "dangerous"
     assert classify("sudo systemctl reload sshd") == "normal"
-    assert classify("find / -name x -delete") == "normal"
+    assert classify("find / -name x -delete") == "dangerous"
     assert classify("curl -X POST http://a") == "normal"
     assert classify("rm -rf /var/tmp/x") == "dangerous"
     assert decide("readonly", "normal") == "deny"

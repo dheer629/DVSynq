@@ -2,7 +2,7 @@
 
 [Test report](README.md) · 8 test cases
 
-## TC-318 CLI: dvsynq sessions / version / help
+## TC-323 CLI: dvsynq sessions / version / help
 
 **✅ Passed** · 0.3 s
 
@@ -14,12 +14,12 @@
 
 - ✅ dvsynq sessions lists all three PROD sessions by folder
 - ✅ --json is machine-readable
-- ✅ dvsynq version -> DVSynq AI 1.1.46
+- ✅ dvsynq version -> DVSynq AI 1.1.47
 - ✅ help lists connect, sessions, kube, monitor, sftp, ai, ask
 
-![TC-318: CLI: dvsynq sessions / version / help](images/tc-318.webp)
+![TC-323: CLI: dvsynq sessions / version / help](images/tc-323.webp)
 
-## TC-319 CLI: dvsynq connect LONDON-style -> tab opens in the running window
+## TC-324 CLI: dvsynq connect LONDON-style -> tab opens in the running window
 
 **✅ Passed** · 1.8 s
 
@@ -33,9 +33,9 @@
 - ✅ a new OSLO tab opened in the window
 - ✅ unknown session -> clear error, exit 2
 
-![TC-319: CLI: dvsynq connect LONDON-style -> tab opens in the running window](images/tc-319.webp)
+![TC-324: CLI: dvsynq connect LONDON-style -> tab opens in the running window](images/tc-324.webp)
 
-## TC-320 CLI: dvsynq monitor (DVSynq Pulse in the console)
+## TC-325 CLI: dvsynq monitor (DVSynq Pulse in the console)
 
 **✅ Passed** · 0.7 s
 
@@ -46,11 +46,11 @@
 **Checked results**
 
 - ✅ Pulse table for both hosts
-- ✅ memory % / disk % columns match the host (~11.7% / 33%)
+- ✅ memory % / disk % columns match the host (~12.3% / 33%)
 
-![TC-320: CLI: dvsynq monitor (DVSynq Pulse in the console)](images/tc-320.webp)
+![TC-325: CLI: dvsynq monitor (DVSynq Pulse in the console)](images/tc-325.webp)
 
-## TC-321 CLI: dvsynq sftp / scp put + get (SHA-256) and SCP fallback
+## TC-326 CLI: dvsynq sftp / scp put + get (SHA-256) and SCP fallback
 
 **✅ Passed** · 2.2 s
 
@@ -67,9 +67,9 @@
 - ✅ scp: get is byte-identical (via scp)
 - ✅ no-SFTP host: dvsynq sftp falls back to SCP and lists files
 
-![TC-321: CLI: dvsynq sftp / scp put + get (SHA-256) and SCP fallback](images/tc-321.webp)
+![TC-326: CLI: dvsynq sftp / scp put + get (SHA-256) and SCP fallback](images/tc-326.webp)
 
-## TC-322 CLI: dvsynq kube (health sweep + previous logs) - kubectl stand-in
+## TC-327 CLI: dvsynq kube (health sweep + previous logs) - kubectl stand-in
 
 **✅ Passed** · 0.9 s
 
@@ -82,9 +82,9 @@
 - ✅ health sweep in the console: crashy found, exit 1 (problem)
 - ✅ previous logs show the root cause
 
-![TC-322: CLI: dvsynq kube (health sweep + previous logs) - kubectl stand-in](images/tc-322.webp)
+![TC-327: CLI: dvsynq kube (health sweep + previous logs) - kubectl stand-in](images/tc-327.webp)
 
-## TC-323 CLI: dvsynq ask / ai (DVSynq Brain in the console, tools on the real host)
+## TC-328 CLI: dvsynq ask / ai (DVSynq Brain in the console, tools on the real host)
 
 **✅ Passed** · 1.3 s
 
@@ -100,9 +100,9 @@
 - ✅ model received real tool output from the host
 - ✅ dvsynq ai: interactive chat answers and exits cleanly
 
-![TC-323: CLI: dvsynq ask / ai (DVSynq Brain in the console, tools on the real host)](images/tc-323.webp)
+![TC-328: CLI: dvsynq ask / ai (DVSynq Brain in the console, tools on the real host)](images/tc-328.webp)
 
-## TC-324 CLI: dvsynq history + dvsynq config
+## TC-329 CLI: dvsynq history + dvsynq config
 
 **✅ Passed** · 0.3 s
 
@@ -117,11 +117,11 @@
 - ✅ dvsynq config --path -> dvsynq.yaml
 - ✅ dvsynq config shows the YAML without secrets
 
-![TC-324: CLI: dvsynq history + dvsynq config](images/tc-324.webp)
+![TC-329: CLI: dvsynq history + dvsynq config](images/tc-329.webp)
 
-## TC-325 CLI: every other option of every command
+## TC-330 CLI: every other option of every command
 
-**✅ Passed** · 23.3 s
+**✅ Passed** · 23.6 s
 
 **Steps**
 
@@ -156,4 +156,4 @@
 - ✅ config --import --replace does not double the sessions
 - ✅ login --status without a sign-in is explained
 
-![TC-325: CLI: every other option of every command](images/tc-325.webp)
+![TC-330: CLI: every other option of every command](images/tc-330.webp)

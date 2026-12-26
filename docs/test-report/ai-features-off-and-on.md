@@ -2,7 +2,7 @@
 
 [Test report](README.md) · 5 test cases
 
-## TC-278 Turn AI features off while Brain waits for an approval
+## TC-283 Turn AI features off while Brain waits for an approval
 
 **✅ Passed** · 1.8 s
 
@@ -20,11 +20,11 @@
 - ✅ the Brain panel and the AI menu are gone
 - ✅ a message says where to turn them on again
 
-![TC-278: Turn AI features off while Brain waits for an approval](images/tc-278.webp)
+![TC-283: Turn AI features off while Brain waits for an approval](images/tc-283.webp)
 
-## TC-279 Off: no AI in any menu, panel, dialog or tooltip
+## TC-284 Off: no AI in any menu, panel, dialog or tooltip
 
-**✅ Passed** · 9.9 s
+**✅ Passed** · 9.8 s
 
 **Steps**
 
@@ -101,11 +101,11 @@
 - ✅ About lists only the other modules
 - ✅ Settings, AI agent: only the switch
 
-![TC-279: Off: no AI in any menu, panel, dialog or tooltip](images/tc-279.webp)
+![TC-284: Off: no AI in any menu, panel, dialog or tooltip](images/tc-284.webp)
 
-## TC-280 Off: no request leaves, whatever is pressed or sent
+## TC-285 Off: no request leaves, whatever is pressed or sent
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -125,9 +125,9 @@
 - ✅ nothing was sent to the provider
 - ✅ dvsynq ask in the console says that AI is off
 
-![TC-280: Off: no request leaves, whatever is pressed or sent](images/tc-280.webp)
+![TC-285: Off: no request leaves, whatever is pressed or sent](images/tc-285.webp)
 
-## TC-281 Off: everything else works
+## TC-286 Off: everything else works
 
 **✅ Passed** · 2.9 s
 
@@ -149,11 +149,11 @@
 - ✅ after a reload AI is still off
 - ✅ Save in Settings does not turn it on
 
-![TC-281: Off: everything else works](images/tc-281.webp)
+![TC-286: Off: everything else works](images/tc-286.webp)
 
-## TC-282 On again: chat, settings and panel as before
+## TC-287 On again: chat, settings and panel as before
 
-**✅ Passed** · 9.5 s
+**✅ Passed** · 9.8 s
 
 **Steps**
 
@@ -179,4 +179,4 @@
 - ✅ View > AI features switches off and on
 - ✅ the command palette too
 
-![TC-282: On again: chat, settings and panel as before](images/tc-282.webp)
+![TC-287: On again: chat, settings and panel as before](images/tc-287.webp)

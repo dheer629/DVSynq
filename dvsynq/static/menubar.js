@@ -114,6 +114,7 @@ const MENUS = {
     "-",
     ["◐ Theme…", () => themeMenu({ clientX: 120, clientY: 60, stopPropagation() { } })],
     [ck(aiOn()) + "AI features", () => setAi(!aiOn())],
+    [ck(S.settings.futuristic !== false) + "Futuristic look", () => setFuture(S.settings.futuristic === false)],
   ],
   tools: () => [
     ["Find in all tabs…   Ctrl+Shift+H", () => { if (!L.hotbar) toggleBar("hotbar"); globalShortcutsExtra.h(); }],
