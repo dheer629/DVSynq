@@ -341,6 +341,7 @@ function renderTabbar() {
     el.innerHTML = `${i.color ? `<span class="cbar"></span>` : ""}<span class="tn" title="${n <= 9 ? 'Alt+' + n : 'Tab ' + n}">${n}</span><input type="checkbox" aria-label="Select ${esc(i.title)} for multiple targets" title="Select for Multi-tab / MultiExec" ${t.sel ? "checked" : ""}>
       <span class="dot ${i.status}"></span><button class="t-title" aria-current="${current}" aria-label="${esc(i.title)} · ${esc(i.status)}">${esc(i.title)}</button>
       ${current ? '<b class="current-tag">Current</b>' : '<b class="unread-tag">New</b>'}
+      <b class="ai-mark" title="${aiOn() ? "AI is on. Brain can work in this tab, after you approve each command" : "AI is off. Nothing from this tab goes to an AI"}">${aiOn() ? "AI" : "NO AI"}</b>
       ${waiting.has(id) ? '<b class="asked-tag" title="Brain asks to use this tab. See the card in the chat.">Brain asks</b>' : ""}${state ? `<b class="tab-state">${esc(state)}</b>` : ""}${i.recording ? '<span class="rec">●REC</span>' : ""}<button class="x" title="Close" aria-label="Close ${esc(i.title)}">✕</button>`;
     el.onclick = e => { if (e.target.type === "checkbox") { t.sel = e.target.checked; sendUI(); renderTabbar(); renderMultibar(); return; } if (e.target.classList.contains("x")) return closeTab(id); activate(id); };
     el.oncontextmenu = e => { e.preventDefault(); tabMenu(e, t); };

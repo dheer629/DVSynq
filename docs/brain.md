@@ -15,7 +15,16 @@ Brain can be wrong. Check its evidence against the terminal, especially before a
 
 ## Turn AI off
 
-To use DVSynq without AI, choose **View → AI features**. The same switch is in **Settings → AI agent**, and it works at once.
+The button next to the logo shows whether AI is on. Click it to turn all AI off or on. It works at once and for every tab.
+
+![Button next to the logo: green AI ON, and red AI OFF with every open tab marked NO AI](images/ai-button.webp)
+
+| | Button | Every open tab |
+|---|---|---|
+| AI is on | Green, **AI ON** | Green mark **AI** |
+| AI is off | Red outline, **AI OFF** | Grey mark **NO AI** |
+
+The same switch is in **View → AI features** and in **Settings → AI agent**.
 
 ![The switch in Settings with AI features turned off](images/ai-off.webp)
 

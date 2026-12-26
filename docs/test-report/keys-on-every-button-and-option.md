@@ -4,7 +4,7 @@
 
 ## TC-050 Menus: an underlined letter on every entry
 
-**✅ Passed** · 7.6 s
+**✅ Passed** · 7.7 s
 
 **Steps**
 
@@ -58,7 +58,7 @@
 
 ## TC-051 Right-click menus: an underlined letter on every entry
 
-**✅ Passed** · 6.1 s
+**✅ Passed** · 6.0 s
 
 **Steps**
 
@@ -127,7 +127,7 @@
 
 ## TC-053 Alt: a key on every button and field
 
-**✅ Passed** · 5.6 s
+**✅ Passed** · 5.5 s
 
 **Steps**
 
@@ -140,7 +140,7 @@
 **Checked results**
 
 - ✅ after the first letter only the matching keys stay
-- ✅ Main window with all toolbars: 121 buttons and fields, each with its own key
+- ✅ Main window with all toolbars: 122 buttons and fields, each with its own key
 - ✅ Main window with all toolbars: every key presses its own button
 - ✅ panel tunnels: no visible button without a key
 - ✅ panel snippets: no visible button without a key
@@ -207,7 +207,7 @@
 
 ## TC-055 Hovering: name and keys of every button
 
-**✅ Passed** · 17.7 s
+**✅ Passed** · 17.8 s
 
 **Steps**
 
@@ -216,7 +216,7 @@
 
 **Checked results**
 
-- ✅ hovering shows the name and the keys for each of 110 buttons
+- ✅ hovering shows the name and the keys for each of 111 buttons
 - ✅ the tooltip goes away
 - ✅ #btn-settings: Ctrl+,
 - ✅ #hb-recon: Ctrl+Shift+R
@@ -230,7 +230,7 @@
 
 ## TC-056 New direct shortcuts
 
-**✅ Passed** · 5.8 s
+**✅ Passed** · 5.9 s
 
 **Steps**
 

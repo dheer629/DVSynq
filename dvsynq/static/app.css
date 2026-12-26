@@ -67,7 +67,6 @@ kbd{background:var(--bg3);border:1px solid var(--bd);border-radius:4px;padding:0
 .brand:hover{background:var(--bg3)}
 .brand .logo-img{width:24px;height:24px}
 .brand .bname{font-size:15px;letter-spacing:.3px}
-.brand .bai{font-size:10px;font-weight:800;padding:1px 5px;border-radius:5px;color:#fff;background:linear-gradient(135deg,#00b8d4,#A855F7)}
 .li-btn{background:none;border:1px solid transparent;border-radius:6px;padding:3px 4px;cursor:pointer;display:inline-flex;align-items:center}
 .li-btn:hover{border-color:#0A66C2;background:rgba(10,102,194,.12)}
 .li-btn.small{padding:0 2px}
@@ -582,9 +581,8 @@ body.multitab #cmd-input{border-color:var(--acc2)}
 #menubar button{background:none;border:0;color:var(--fg);font:inherit;font-size:13px;padding:6px 10px;border-radius:4px;cursor:pointer}
 #menubar button:hover,#menubar button:focus-visible{background:var(--bg3,rgba(127,127,127,.18));outline:none}
 html.ui-minimal #menubar{display:flex}
-html.ui-minimal #toolbar>*:not(#brand):not(#menubar):not(#qc):not(#btn-quickbar){display:none!important}
+html.ui-minimal #toolbar>*:not(#brand):not(#ai-toggle):not(#menubar):not(#qc):not(#btn-quickbar){display:none!important}
 html.ui-minimal #toolbar{height:38px;gap:10px}
-html.ui-minimal #toolbar .brand .bai{display:none}
 html.ui-minimal #qc{max-width:none;flex:1 1 auto}
 html.ui-minimal #qc-target{max-width:520px}
 html.ui-minimal .empty .hero-tag{font-size:11px;opacity:.7}
@@ -822,6 +820,21 @@ body .approval.risk-danger{background:color-mix(in srgb,var(--rk-danger) 16%,var
 #sess-tree:focus-visible .kcur,#sess-tree:focus .kcur{outline:2px solid var(--acc);outline-offset:-2px;border-radius:4px}
 .xf-pane:focus{outline:none}.xf-pane:focus .xf-list{box-shadow:inset 0 0 0 2px var(--acc)}
 .modal :focus-visible{outline:2px solid var(--acc);outline-offset:1px}
-.ai-off .ai-only,.ai-off .hero-name span,.ai-off .bai{display:none!important}
+.ai-off .ai-only,.ai-off .hero-name span{display:none!important}
 .ai-switch{margin:4px 0;font-size:14px}
 #a-form[hidden]{display:none}
+/* AI on = green, off = grey with red. The word is always shown too, so nothing depends on seeing colours. */
+#ai-toggle{display:inline-flex;align-items:center;gap:7px;flex:none;height:26px;padding:0 10px 0 5px;margin:0 6px 0 0;border-radius:13px;border:1.5px solid #17a567;background:#0f7a4b;color:#fff;font:800 11px var(--font);letter-spacing:.05em;cursor:pointer;white-space:nowrap}
+#ai-toggle i{position:relative;width:26px;height:16px;border-radius:8px;background:rgba(255,255,255,.35)}
+#ai-toggle i::after{content:"";position:absolute;top:2px;left:12px;width:12px;height:12px;border-radius:50%;background:#fff;transition:left .15s}
+#ai-toggle .off,.ai-off #ai-toggle .on{display:none}
+.ai-off #ai-toggle .off{display:inline}
+.ai-off #ai-toggle{background:var(--bg3);border-color:var(--err);color:var(--err)}
+.ai-off #ai-toggle i{background:color-mix(in srgb,var(--err) 45%,transparent)}
+.ai-off #ai-toggle i::after{left:2px}
+#ai-toggle:hover{filter:brightness(1.15)}
+#ai-toggle:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#ai-toggle:disabled{opacity:.6;cursor:wait}
+.ai-mark{font:800 10px var(--font);letter-spacing:.03em;padding:2px 5px;border-radius:4px;background:#0f7a4b;color:#fff;border:1px solid #17a567;flex:none}
+.ai-off .ai-mark{background:#3b3f47;border-color:#ff5d7a;color:#ffd0d8}
+@media (forced-colors:active){#ai-toggle,.ai-mark{border:1px solid ButtonText}}

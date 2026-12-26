@@ -60,7 +60,7 @@
 
 ## TC-205 DVSynq Pulse: host health checked against /proc and df on the host
 
-**✅ Passed** · 2.9 s
+**✅ Passed** · 2.8 s
 
 **Steps**
 

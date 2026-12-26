@@ -69,7 +69,7 @@
 
 ## TC-307 Custom AI APIs and locally running AI (find, test, use)
 
-**✅ Passed** · 4.9 s
+**✅ Passed** · 5.0 s
 
 **Steps**
 
@@ -121,7 +121,7 @@
 
 ## TC-309 AI settings: own API, model list, clear key
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.3 s
 
 **Steps**
 

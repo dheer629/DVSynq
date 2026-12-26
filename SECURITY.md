@@ -26,7 +26,7 @@ Your messages, and the terminal output, files and documents Brain reads for your
 - For customer or confidential systems, use a provider your organisation approved, or a [model on your own PC](docs/ai-providers.md#ai-on-your-own-pc).
 - [Safe diagnosis](docs/brain.md#safe-diagnosis) shows the exact lines before anything is sent.
 
-To send nothing at all, turn off **View → AI features**. DVSynq then refuses every AI request, also from the command line. See [Turn AI off](docs/brain.md#turn-ai-off).
+To send nothing at all, click **AI ON** next to the logo, so that it says **AI OFF**. DVSynq then refuses every AI request, also from the command line. See [Turn AI off](docs/brain.md#turn-ai-off).
 
 ## How commands are controlled
 

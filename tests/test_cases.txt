@@ -304,7 +304,7 @@ aiswitch|Turn AI features off|Let Brain ask for approval;Choose AI > Turn off AI
 aiswitch|Off: no AI in any menu|Open every menu, panel and dialog, the command palette, About and Settings;Look for anything AI in texts and tooltips
 aiswitch|Off: no request leaves|Press the AI shortcuts;Send AI messages past the window;Open every AI address;Type a line with # in the command bar;Run dvsynq ask
 aiswitch|Off: everything else works|Use the terminal, Transfer, Multi-run, Memory search, New MOP and Safe diagnosis;Reload;Save the settings
-aiswitch|On again|Turn it on in Settings, the View menu and the command palette;Look at the chat and the settings;Ask Brain
+aiswitch|On again|Turn it on in Settings, with the button next to the logo, the View menu and the command palette;Compare the colours of the button and of every open tab, in four themes;Look at the chat and the settings;Ask Brain
 
 [AI assistant: safety]
 chat|Reject with a note|Reject a command and write why

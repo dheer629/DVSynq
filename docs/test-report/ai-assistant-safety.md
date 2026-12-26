@@ -63,7 +63,7 @@
 
 ## TC-278 Brain opens sessions only after approval, several with one card
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 

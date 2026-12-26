@@ -14,14 +14,14 @@
 
 - ✅ dvsynq sessions lists all three PROD sessions by folder
 - ✅ --json is machine-readable
-- ✅ dvsynq version -> DVSynq AI 1.1.44
+- ✅ dvsynq version -> DVSynq AI 1.1.45
 - ✅ help lists connect, sessions, kube, monitor, sftp, ai, ask
 
 ![TC-310: CLI: dvsynq sessions / version / help](images/tc-310.webp)
 
 ## TC-311 CLI: dvsynq connect LONDON-style -> tab opens in the running window
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -37,7 +37,7 @@
 
 ## TC-312 CLI: dvsynq monitor (DVSynq Pulse in the console)
 
-**✅ Passed** · 0.6 s
+**✅ Passed** · 0.7 s
 
 **Steps**
 
@@ -46,13 +46,13 @@
 **Checked results**
 
 - ✅ Pulse table for both hosts
-- ✅ memory % / disk % columns match the host (~9.9% / 31%)
+- ✅ memory % / disk % columns match the host (~9.9% / 32%)
 
 ![TC-312: CLI: dvsynq monitor (DVSynq Pulse in the console)](images/tc-312.webp)
 
 ## TC-313 CLI: dvsynq sftp / scp put + get (SHA-256) and SCP fallback
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -121,7 +121,7 @@
 
 ## TC-317 CLI: every other option of every command
 
-**✅ Passed** · 23.4 s
+**✅ Passed** · 23.3 s
 
 **Steps**
 

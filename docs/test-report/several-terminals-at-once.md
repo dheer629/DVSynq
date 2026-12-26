@@ -141,7 +141,7 @@
 
 ## TC-151 Multi-tab with DVSynq Brain: '#' on selected tabs, Brain selects tabs and runs side by side
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -174,7 +174,7 @@
 
 ## TC-153 Collect, Pulse and history: every button
 
-**✅ Passed** · 3.3 s
+**✅ Passed** · 3.1 s
 
 **Steps**
 

@@ -4,7 +4,7 @@
 
 ## TC-270 Turn AI features off while Brain waits for an approval
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -24,7 +24,7 @@
 
 ## TC-271 Off: no AI in any menu, panel, dialog or tooltip
 
-**✅ Passed** · 9.6 s
+**✅ Passed** · 9.7 s
 
 **Steps**
 
@@ -129,7 +129,7 @@
 
 ## TC-273 Off: everything else works
 
-**✅ Passed** · 2.7 s
+**✅ Passed** · 2.8 s
 
 **Steps**
 
@@ -153,13 +153,14 @@
 
 ## TC-274 On again: chat, settings and panel as before
 
-**✅ Passed** · 3.1 s
+**✅ Passed** · 9.6 s
 
 **Steps**
 
-1. Turn it on in Settings, the View menu and the command palette
-2. Look at the chat and the settings
-3. Ask Brain
+1. Turn it on in Settings, with the button next to the logo, the View menu and the command palette
+2. Compare the colours of the button and of every open tab, in four themes
+3. Look at the chat and the settings
+4. Ask Brain
 
 **Checked results**
 
@@ -169,6 +170,12 @@
 - ✅ the chat is still there
 - ✅ the AI menu is back
 - ✅ Brain answers and still knows the chat
+- ✅ full look: the button next to the logo says AI ON or AI OFF and changes colour
+- ✅ full look: every open tab changes colour too
+- ✅ full look: the space bar turns it on again
+- ✅ minimal look: the button next to the logo says AI ON or AI OFF and changes colour
+- ✅ minimal look: every open tab changes colour too
+- ✅ minimal look: the space bar turns it on again
 - ✅ View > AI features switches off and on
 - ✅ the command palette too
 

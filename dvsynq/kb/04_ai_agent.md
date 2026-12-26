@@ -8,7 +8,7 @@ Select a provider in Settings → AI agent. Choose its model, test the connectio
 - Ollama, LM Studio and custom endpoints use your configured server. Verify its address and authentication requirements.
 
 ## Turn AI features off or on
-View → AI features, or the switch at the top of Settings → AI agent. Off: no Brain panel, no AI menu, buttons or shortcuts, and nothing is sent to an AI provider. Everything else works as before. Settings, keys and conversations are kept and come back when it is turned on.
+Click the button next to the logo: green AI ON, or red AI OFF. Every open tab shows a green AI or a grey NO AI mark. Also in View → AI features and Settings → AI agent. Off: no Brain panel, no AI menu, buttons or shortcuts, and nothing is sent to an AI provider. Everything else works as before. Settings, keys and conversations are kept and come back when it is turned on.
 
 ## Modes
 AI shell commands require approval in every mode, including Auto. Review the complete command and selected terminals. Edited commands require a new review. Rejection cancels execution. Approved shell commands appear in the target terminals.

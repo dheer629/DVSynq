@@ -30,7 +30,7 @@ SEEN = r"""() => {
   const rx = /\bAI\b|\bBrain\b|\bInsight\b|✦|\bLLM\b|\bagent for\b|\bAgents\b/, ok = /AI features/, out = new Set();
   const vis = e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return r.width > 0 && r.height > 0 && c.visibility !== 'hidden'; };
   for (const e of document.querySelectorAll('body *')) {
-    if (e.closest('.xterm,#kb-results,script,style,.toast,.ai-switch') || !vis(e)) continue;
+    if (e.closest('#ai-toggle,.ai-mark,.xterm,#kb-results,script,style,.toast,.ai-switch') || !vis(e)) continue;
     const name = s => s.replace(/DVSynq AI|About DVSynq AI/g, '');
     const own = [...e.childNodes].filter(n => n.nodeType === 3).map(n => n.nodeValue).join(' ');
     for (const s of [own, e.title, e._title, e.placeholder, e.getAttribute('aria-label')]) if (s && rx.test(name(s)) && !ok.test(s)) out.add(s.trim().slice(0, 90));
@@ -128,7 +128,7 @@ async def run(out: Path):
             S(r, "Yes: the task stops", await until(lambda: not a.busy) and not st.ai_on())
             S(r, "the command that waited for approval did not run", "NEVER_RUN" not in W.lines(A.id))
             S(r, "the Brain panel and the AI menu are gone", not await js("panelVisible('agent')") and not await pg.locator("#menubar [data-menu=ai]").is_visible())
-            S(r, "a message says where to turn them on again", "View → AI features" in await toasts(), await toasts())
+            S(r, "a message says where to turn them on again", "AI button" in await toasts(), await toasts())
             await pic("b_off")
         await W.step("Turn AI features off while Brain waits for an approval", s_off)
 
@@ -272,6 +272,32 @@ async def run(out: Path):
             await pg.fill("#agent-input", "still there?")
             await pg.press("#agent-input", "Enter")
             S(r, "Brain answers and still knows the chat", await until(lambda: pg.locator("#agent-log >> text=Back again.").count()) and "is the disk fine?" in json.dumps(model.requests[-1]))
+            async def looks():
+                return await js("""(() => { const b = document.querySelector('#ai-toggle'), c = e => getComputedStyle(e).backgroundColor, m = [...document.querySelectorAll('#tabbar .ai-mark')], words = [...new Set(m.map(e => e.innerText))].join();
+                    return { text: b.innerText.trim(), checked: b.getAttribute('aria-checked'), button: c(b), tabs: m.length, mark: [...new Set(m.map(c))], tip: m[0].title, words, wide: b.getBoundingClientRect().width > 40 }; })()""")
+            for mode in ("full", "minimal"):
+                await js(f"setUiMode('{mode}')")
+                green = await looks()
+                await pg.click("#ai-toggle")
+                await until(lambda: not st.ai_on(), 4)
+                await pg.wait_for_timeout(400)
+                grey = await looks()
+                await pic(f"g_button_off_{mode}")
+                await pg.focus("#ai-toggle")
+                await pg.keyboard.press("Space")
+                await until(lambda: st.ai_on(), 4)
+                await pg.wait_for_timeout(400)
+                S(r, f"{mode} look: the button next to the logo says AI ON or AI OFF and changes colour", (green["text"], green["checked"], grey["text"], grey["checked"]) == ("AI ON", "true", "AI OFF", "false") and green["button"] != grey["button"] and green["wide"], (green, grey))
+                S(r, f"{mode} look: every open tab changes colour too", green["tabs"] == grey["tabs"] == 2 and len(green["mark"]) == len(grey["mark"]) == 1 and green["mark"] != grey["mark"] and (green["words"], grey["words"]) == ("AI", "NO AI") and "on" in green["tip"] and "off" in grey["tip"], (green, grey))
+                S(r, f"{mode} look: the space bar turns it on again", await looks() == green)
+            for th in ("windows-light", "windows-dark", "high-contrast", "dvsynq"):
+                await js(f"setTheme('{th}', 'auto')")
+                await pg.wait_for_timeout(200)
+                await pic(f"h_{th}_on")
+                await js("setAi(false)")
+                await pg.wait_for_timeout(300)
+                await pic(f"i_{th}_off")
+                await js("setAi(true)")
             await pick("view", "AI features")
             off_ = not st.ai_on()
             await pick("view", "AI features")

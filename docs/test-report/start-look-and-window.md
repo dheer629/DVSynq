@@ -48,7 +48,7 @@
 
 **Checked results**
 
-- ✅ status bar: just 'DVSynq AI v1.1.44' (opens About)
+- ✅ status bar: just 'DVSynq AI v1.1.45' (opens About)
 - ✅ toolbar: no name or LinkedIn; Import and Export visible with their words
 - ✅ toolbar module buttons: Brain, Transfer, Kube, Pulse, Memory
 - ✅ every toolbar control fits and nothing overlaps
@@ -83,7 +83,7 @@
 
 ## TC-005 Brand: ecosystem rows open their module; module names on every panel
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -434,7 +434,7 @@
 
 ## TC-024 System theme follows Windows light/dark mode live (white CLI in light mode)
 
-**✅ Passed** · 1.3 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -572,7 +572,7 @@
 
 ## TC-032 Hot-button toolbar above the terminals
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -615,7 +615,7 @@
 
 ## TC-034 Menu Edit: every entry
 
-**✅ Passed** · 6.4 s
+**✅ Passed** · 6.2 s
 
 **Steps**
 
@@ -642,7 +642,7 @@
 
 ## TC-035 Menu Session: every entry
 
-**✅ Passed** · 6.1 s
+**✅ Passed** · 6.0 s
 
 **Steps**
 
@@ -670,7 +670,7 @@
 
 ## TC-036 Menu View: every entry
 
-**✅ Passed** · 10.4 s
+**✅ Passed** · 10.2 s
 
 **Steps**
 
@@ -786,7 +786,7 @@
 
 ## TC-039 Menu Window: every entry
 
-**✅ Passed** · 5.7 s
+**✅ Passed** · 5.6 s
 
 **Steps**
 
@@ -896,7 +896,7 @@
 
 ## TC-044 Command palette: every entry runs
 
-**✅ Passed** · 13.8 s
+**✅ Passed** · 14.1 s
 
 **Steps**
 
@@ -934,7 +934,7 @@
 
 ## TC-046 Keyboard shortcuts: every one in the shortcut list
 
-**✅ Passed** · 30.6 s
+**✅ Passed** · 30.5 s
 
 **Steps**
 
@@ -991,7 +991,7 @@
 
 ## TC-047 Panel menu: dock, split, float, close, reset
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -1014,7 +1014,7 @@
 
 ## TC-048 Quick-access toolbar: every button and the search results buttons
 
-**✅ Passed** · 7.0 s
+**✅ Passed** · 6.6 s
 
 **Steps**
 

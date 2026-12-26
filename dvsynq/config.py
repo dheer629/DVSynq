@@ -446,7 +446,7 @@ def _dpapi(data: bytes, encrypt: bool) -> bytes:
         ctypes.windll.kernel32.LocalFree(blob_out.pbData)  # type: ignore[attr-defined]
 
 
-AI_OFF = "AI features are turned off. Turn them on in View -> AI features."
+AI_OFF = "AI features are turned off. Turn them on with the AI button at the top left of the window."
 
 
 def normalize_ai_settings(ai: dict) -> None:

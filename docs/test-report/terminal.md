@@ -4,7 +4,7 @@
 
 ## TC-113 Two real SSH tabs with output
 
-**✅ Passed** · 3.4 s
+**✅ Passed** · 3.5 s
 
 **Steps**
 
@@ -73,7 +73,7 @@
 
 ## TC-117 Tab menu: every entry
 
-**✅ Passed** · 9.9 s
+**✅ Passed** · 10.0 s
 
 **Steps**
 
@@ -102,7 +102,7 @@
 
 ## TC-118 Terminal menu: every entry, right-click paste
 
-**✅ Passed** · 7.0 s
+**✅ Passed** · 7.2 s
 
 **Steps**
 
@@ -148,7 +148,7 @@
 
 ## TC-120 Tab colours: colour picker, Auto, and 'one colour per site folder' mode
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.2 s
 
 **Steps**
 
@@ -184,7 +184,7 @@
 
 ## TC-122 Switch terminal with Ctrl+Shift+Space
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 0.7 s
 
 **Steps**
 
@@ -221,7 +221,7 @@
 
 ## TC-124 Format bar: − / + / size box / Ctrl± / Ctrl+wheel / Reset
 
-**✅ Passed** · 2.5 s
+**✅ Passed** · 2.6 s
 
 **Steps**
 
@@ -272,7 +272,7 @@
 
 ## TC-126 Page view: snapshot with reading fonts and formatting
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -293,7 +293,7 @@
 
 ## TC-127 Windows search shortcuts in a terminal and scratch copy
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -382,7 +382,7 @@
 
 ## TC-132 Filter lines (grep the output, invert, context)
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.3 s
 
 **Steps**
 
@@ -436,7 +436,7 @@
 
 ## TC-135 Session logging + log viewer
 
-**✅ Passed** · 0.1 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 
@@ -472,7 +472,7 @@
 
 ## TC-137 Screenshot of the current terminal
 
-**✅ Passed** · 4.3 s
+**✅ Passed** · 4.4 s
 
 **Steps**
 
@@ -508,7 +508,7 @@
 
 ## TC-139 Screenshots of all tabs: PNG, PDF, attach
 
-**✅ Passed** · 8.6 s
+**✅ Passed** · 7.1 s
 
 **Steps**
 
@@ -587,7 +587,7 @@
 
 ## TC-143 Filter, compare, text and colour windows: every button
 
-**✅ Passed** · 5.8 s
+**✅ Passed** · 5.6 s
 
 **Steps**
 

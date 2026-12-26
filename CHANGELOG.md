@@ -2,6 +2,13 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.1.45 (2026-12-26)
+
+**Added**
+
+- A button next to the logo shows whether AI is on and turns it off or on: green **AI ON**, red **AI OFF**. It is visible in both looks of the window.
+- Every open tab shows the same: a green **AI** mark, or a grey **NO AI** mark.
+
 ## 1.1.44 (2026-12-26)
 
 **Added**

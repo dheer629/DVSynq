@@ -78,7 +78,7 @@
 
 ## TC-251 Edit any message, keep every version
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -97,7 +97,7 @@
 
 ## TC-252 Reload the window in the middle of a task
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -112,7 +112,7 @@
 
 ## TC-253 Two windows stay in step
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.5 s
 
 **Steps**
 
@@ -246,7 +246,7 @@
 
 ## TC-261 AI helper ✦🔎 Analyse search results (Anthropic)
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -297,7 +297,7 @@
 
 ## TC-264 Attachments (image + log) and text-only model fallback
 
-**✅ Passed** · 3.6 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -314,7 +314,7 @@
 
 ## TC-265 AI chat attachments: image, log, PDF, XLSX, ZIP, terminal capture
 
-**✅ Passed** · 4.4 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 

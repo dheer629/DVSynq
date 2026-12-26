@@ -79,7 +79,7 @@
 
 ## TC-211 Text workbench: every tool with a known result
 
-**✅ Passed** · 3.3 s
+**✅ Passed** · 3.2 s
 
 **Steps**
 
@@ -201,7 +201,7 @@
 
 ## TC-217 DVSynq Insight: root-cause workflows -> Brain
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
