@@ -4,7 +4,7 @@
 
 ## TC-202 DVSynq Kube: health sweep + pods (kubectl stand-in: no cluster on this machine)
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -40,7 +40,7 @@
 
 ## TC-204 DVSynq Kube: changing actions are typed for review, never run; injection refused
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 

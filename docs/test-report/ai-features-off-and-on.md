@@ -4,7 +4,7 @@
 
 ## TC-290 Turn AI features off while Brain waits for an approval
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 

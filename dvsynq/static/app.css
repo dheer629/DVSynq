@@ -295,8 +295,8 @@ body.is-light .approval.dangerous{background:#ffecec}
 .modal .form-grid>input{width:100%}.modal .form-grid>select{justify-self:start;min-width:220px}
 .modal .form-grid .row{margin:0}
 .modal .mb>textarea{width:100%;display:block}
-.mtab[data-mt=ai] .chk input[type=checkbox]{width:auto;flex:none;margin:0}
-.mtab[data-mt=ai] .chk{gap:7px;white-space:normal;color:var(--fg)}
+.form .chk input[type=checkbox]{width:auto;flex:none;margin:0}
+.form .chk{gap:7px;white-space:normal;color:var(--fg);justify-content:flex-start;text-align:left}
 #a-eric-opt{margin-top:9px}
 .mtabs{display:flex;gap:2px;margin-bottom:10px;border-bottom:1px solid var(--bd)}
 .mtabs button{background:none;border:0;border-bottom:2px solid transparent;padding:6px 10px;cursor:pointer;color:var(--mut)}

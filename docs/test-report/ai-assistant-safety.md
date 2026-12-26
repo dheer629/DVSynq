@@ -19,7 +19,7 @@
 
 ## TC-296 Approve read-only commands for this task
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -110,7 +110,7 @@
 
 ## TC-300 Colour code: safe, check first, not safe
 
-**✅ Passed** · 4.2 s
+**✅ Passed** · 4.1 s
 
 **Steps**
 

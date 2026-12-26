@@ -28,7 +28,7 @@ If Windows uses a high-contrast mode, DVSynq follows it.
 
 Every terminal has a thin live header, glowing corners and a glowing cursor in the colours of the theme.
 
-![A terminal with the live header: ONLINE, the session, a graph of the output, its speed, the time online and the size](images/futuristic.webp)
+![A terminal with the live header: ONLINE, the session, the Kubernetes context, the time of the last command, a graph of the output, its speed, the time online and the size](images/futuristic.webp)
 
 | Part of the header | Meaning |
 |---|---|
@@ -36,6 +36,9 @@ Every terminal has a thin live header, glowing corners and a glowing cursor in t
 | Graph | Output of the last 40 seconds |
 | **↓** | Output per second |
 | **UP** | Time since you signed in |
+| **PRODUCTION** | The session is a [production system](devops-tools.md#production-guard) |
+| **⎈** | Kubernetes context and namespace of your last `kubectl`, `helm` or `flux` command |
+| **⏱** | Time of the last command |
 | 142×43 | Columns and lines of the terminal |
 
 DVSynq counts these values in its own window. It runs nothing on your server for them.

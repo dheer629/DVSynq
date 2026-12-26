@@ -31,7 +31,7 @@ The same switch is in **View → AI features** and in **Settings → AI agent**.
 - The Brain panel, the AI menu and every AI button, menu entry and shortcut disappear.
 - DVSynq sends nothing to an AI provider. `dvsynq ask`, `dvsynq ai` and `dvsynq login` stop with a message.
 - If Brain is working, DVSynq asks first and then stops the task.
-- Terminals, Transfer, Tunnels, Kube, Pulse, Memory search, procedures and all other tools work as before. The local part of [Safe diagnosis](#safe-diagnosis) moves to the **Tools** menu.
+- Terminals, Transfer, Tunnels, Kube, Pulse, the [DevOps tools](devops-tools.md), Memory search, procedures and all other tools work as before. The local part of [Safe diagnosis](#safe-diagnosis) moves to the **Tools** menu.
 - Your provider, keys and conversations are kept. Turn the switch on again and they are back.
 
 Restoring a configuration can turn AI off, but never on.
@@ -108,7 +108,7 @@ If Brain wants another tab, the card says **Not your current tab**. Run it there
 
 - Name a tab in your message, such as *compare with osl-web-01*, and Brain may read it without asking. Commands there still need approval.
 - If you close the tab of a task, the task stops. It never moves to another tab.
-- The **PRODUCTION** label appears when the tab's name, folder or host contains `prod`, `production`, `prd` or `live`. It depends on the name, so always read the target too.
+- The **PRODUCTION** label appears when the tab's name, folder or host contains `prod`, `production`, `prd` or `live`, or when you marked the session yourself. See [Production guard](devops-tools.md#production-guard).
 
 ### Open sessions
 

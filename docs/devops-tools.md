@@ -29,6 +29,8 @@ Press **Ctrl+Shift+9**, or right-click with Shift and choose **Last output as ta
 
 ![Pods as a table, sorted by restarts](images/output-table.webp)
 
+![JSON as a tree, with the paths that contain a word](images/output-json.webp)
+
 ## Production guard
 
 A production tab has a red **PROD** mark and a red frame. Before a red command runs there, DVSynq asks. This covers typing, pasted lines, the shell history, the command bar and snippets.
@@ -48,5 +50,7 @@ The guard recognises commands by their text. It does not see into scripts, alias
 | **Kubernetes** | The header shows the context and namespace of your last `kubectl`, `helm` or `flux` command, as you typed them. DVSynq does not ask the cluster. |
 | **Ctrl+Alt+↑**, **Ctrl+Alt+↓** | Previous, next command in the output |
 | **Ctrl+Alt+PgUp**, **Ctrl+Alt+PgDn** | Previous, next error |
+
+![The header with the context, the namespace and the time of the last command](images/futuristic.webp)
 
 These need a usual prompt that ends in `$`, `#`, `%`, `>` or `❯`.

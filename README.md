@@ -50,7 +50,7 @@ You can use everything except Brain without an AI account. The **AI ON** button 
 2. Compare the file with `SHA256SUMS.txt` from the same release:
 
    ```powershell
-   Get-FileHash .\DVSynq-Setup-1.1.48.exe -Algorithm SHA256
+   Get-FileHash .\DVSynq-Setup-1.1.49.exe -Algorithm SHA256
    ```
 
 3. Start DVSynq, press **Ctrl+T**, type `user@host` and press Enter.
@@ -63,6 +63,8 @@ The builds are not code-signed, so Windows may show a SmartScreen warning. [Gett
 |---|---|
 | ![The same file on three hosts, differences highlighted](docs/images/multi-run.webp) | ![Local and remote folders with an upload in the queue](docs/images/transfer.webp) |
 | One command on three hosts, differences highlighted | Two-pane file transfer |
+| ![The command deck, filled in from the pods on the screen](docs/images/command-deck.webp) | ![Commands for a failing pod after Ctrl and click](docs/images/ctrl-click.webp) |
+| Command deck, filled in from the screen | Ctrl+click a pod for its commands |
 | ![Kubernetes health sweep next to the terminal](docs/images/kube-health.webp) | ![The same workspace in the light theme](docs/images/theme-light.webp) |
 | Kubernetes health sweep | Light theme, one of 12 |
 

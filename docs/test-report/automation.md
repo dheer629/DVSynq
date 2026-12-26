@@ -4,7 +4,7 @@
 
 ## TC-154 DVSynq Flow: snippets, macros, MultiExec and scripts in one panel
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.3 s
 
 **Steps**
 
@@ -24,7 +24,7 @@
 
 ## TC-155 Button bar snippet
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 
@@ -39,7 +39,7 @@
 
 ## TC-156 Command builder snippet with {{placeholder}} choices
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 

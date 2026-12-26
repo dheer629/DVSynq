@@ -13,7 +13,7 @@ DVSynq runs on 64-bit Windows. Download one of these from the [latest release](h
 Compare the hash of your download with its line in `SHA256SUMS.txt` before you open it:
 
 ```powershell
-Get-FileHash .\DVSynq-Setup-1.1.48.exe -Algorithm SHA256
+Get-FileHash .\DVSynq-Setup-1.1.49.exe -Algorithm SHA256
 ```
 
 The builds are not code-signed, so Windows may show a SmartScreen warning.
@@ -49,12 +49,13 @@ To bring your existing sessions, choose **Import sessions** on the start screen.
 | Command bar | Send a command to the current tab, checked tabs or all tabs |
 | Right panels | **Brain**, **Transfer**, **Kube**, **Pulse**, **Memory** and **Documents**. Open them from **View**. |
 
-DVSynq starts with only the essentials. **Ctrl+F1** shows the toolbar, and **Ctrl+Shift+P** finds any action, session or theme by name.
+DVSynq starts with only the essentials. **Ctrl+F1** shows the toolbar, **Ctrl+Shift+P** finds any action, session or theme by name, and **Ctrl+Shift+Q** opens a library of [DevOps commands](devops-tools.md).
 
 ![The toolbar opened above the terminal](images/toolbar.webp)
 
 ## Next steps
 
 - [Set up your sessions](sessions.md)
+- [Get the right command from what is on the screen](devops-tools.md)
 - [Work with several hosts](terminal.md#send-one-command-to-several-hosts)
 - [Connect an AI provider](ai-providers.md)

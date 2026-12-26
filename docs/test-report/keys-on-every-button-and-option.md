@@ -4,7 +4,7 @@
 
 ## TC-050 Menus: an underlined letter on every entry
 
-**✅ Passed** · 8.0 s
+**✅ Passed** · 8.1 s
 
 **Steps**
 
@@ -58,7 +58,7 @@
 
 ## TC-051 Right-click menus: an underlined letter on every entry
 
-**✅ Passed** · 6.1 s
+**✅ Passed** · 6.0 s
 
 **Steps**
 
@@ -102,7 +102,7 @@
 
 ## TC-052 Menus and key tips never type into the terminal
 
-**✅ Passed** · 2.4 s
+**✅ Passed** · 2.3 s
 
 **Steps**
 
@@ -157,7 +157,7 @@
 
 ## TC-054 Alt in dialogs: a key on every option
 
-**✅ Passed** · 8.8 s
+**✅ Passed** · 8.9 s
 
 **Steps**
 
@@ -167,7 +167,7 @@
 
 **Checked results**
 
-- ✅ Settings: 37 buttons and fields, each with its own key
+- ✅ Settings: 38 buttons and fields, each with its own key
 - ✅ Settings: every key presses its own button
 - ✅ Settings: Esc hides the keys, the dialog stays open
 - ✅ Session window: 48 buttons and fields, each with its own key
@@ -325,7 +325,7 @@
 
 ## TC-059 Dialogs with the standard keys
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -347,7 +347,7 @@
 
 ## TC-060 F5, F6, F10, F11, Shift+F10, menu key, scrolling
 
-**✅ Passed** · 8.0 s
+**✅ Passed** · 7.9 s
 
 **Steps**
 
@@ -394,7 +394,7 @@
 
 ## TC-062 Keys are readable in every theme
 
-**✅ Passed** · 6.9 s
+**✅ Passed** · 6.8 s
 
 **Steps**
 

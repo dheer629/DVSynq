@@ -1,8 +1,8 @@
-# Test report: DVSynq 1.1.48
+# Test report: DVSynq 1.1.49
 
 **336 of 337 test cases passed**, 0 failed, 1 skipped. 1989 single results were checked.
 
-Run on 2026-12-26 23:05 on Linux, after commit `e2e3e12`. Unit tests: 599 passed, 4 skipped.
+Run on 2026-12-27 00:26 on Linux, after commit `395e465`. Unit tests: 599 passed, 4 skipped.
 
 - [Feature list](features.md): every menu entry, setting, shortcut, AI tool and command
 - [test-cases.csv](test-cases.csv): all test cases with steps and results, for Excel or a test management tool

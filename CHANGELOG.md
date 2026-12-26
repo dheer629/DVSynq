@@ -2,6 +2,11 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.1.49 (2026-12-27)
+
+- Settings: checkboxes stand next to their text again.
+- Documentation: every guide and picture brought up to date with the DevOps tools of 1.1.48.
+
 ## 1.1.48 (2026-12-26)
 
 **Added: [DevOps tools](https://github.com/dheer629/DVSynq/blob/main/docs/devops-tools.md)**, all without AI. Commands are typed at the prompt, you press Enter.

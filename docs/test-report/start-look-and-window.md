@@ -4,7 +4,7 @@
 
 ## TC-001 Start DVSynq (empty workspace)
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -20,7 +20,7 @@
 
 ## TC-002 Brand: home screen (logo, tagline, Import / Export / New session)
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -39,7 +39,7 @@
 
 ## TC-003 Brand: subtle toolbar + status bar (name and LinkedIn only in About)
 
-**✅ Passed** · 0.1 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 
@@ -48,7 +48,7 @@
 
 **Checked results**
 
-- ✅ status bar: just 'DVSynq AI v1.1.48' (opens About)
+- ✅ status bar: just 'DVSynq AI v1.1.49' (opens About)
 - ✅ toolbar: no name or LinkedIn; Import and Export visible with their words
 - ✅ toolbar module buttons: Brain, Transfer, Kube, Pulse, Memory
 - ✅ every toolbar control fits and nothing overlaps
@@ -450,7 +450,7 @@
 
 ## TC-025 Windows High Contrast mode: app follows the system colours
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -465,7 +465,7 @@
 
 ## TC-026 Workspace: resize docks with splitters
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -589,7 +589,7 @@
 
 ## TC-033 Menu File: every entry
 
-**✅ Passed** · 5.0 s
+**✅ Passed** · 4.9 s
 
 **Steps**
 
@@ -615,7 +615,7 @@
 
 ## TC-034 Menu Edit: every entry
 
-**✅ Passed** · 6.4 s
+**✅ Passed** · 6.6 s
 
 **Steps**
 
@@ -670,7 +670,7 @@
 
 ## TC-036 Menu View: every entry
 
-**✅ Passed** · 10.3 s
+**✅ Passed** · 10.7 s
 
 **Steps**
 
@@ -716,7 +716,7 @@
 
 ## TC-037 Menu Tools: every entry
 
-**✅ Passed** · 19.7 s
+**✅ Passed** · 20.0 s
 
 **Steps**
 
@@ -788,7 +788,7 @@
 
 ## TC-039 Menu Window: every entry
 
-**✅ Passed** · 6.4 s
+**✅ Passed** · 6.5 s
 
 **Steps**
 
@@ -900,7 +900,7 @@
 
 ## TC-044 Command palette: every entry runs
 
-**✅ Passed** · 14.2 s
+**✅ Passed** · 14.1 s
 
 **Steps**
 
@@ -995,7 +995,7 @@
 
 ## TC-047 Panel menu: dock, split, float, close, reset
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -1018,7 +1018,7 @@
 
 ## TC-048 Quick-access toolbar: every button and the search results buttons
 
-**✅ Passed** · 7.0 s
+**✅ Passed** · 7.1 s
 
 **Steps**
 

@@ -52,6 +52,12 @@ lon-k8s-wk-01   Ready    worker          212d   v1.33.4   10.0.10.21
 lon-k8s-wk-02   Ready    worker          212d   v1.33.4   10.0.10.22
 T
   ;;
+  *"get pod checkout"*"-o json"*) cat <<'T'
+{"kind": "Pod", "metadata": {"name": "checkout-6f7c9d5b8-q4x2n", "namespace": "shop", "labels": {"app.kubernetes.io/name": "checkout"}},
+ "spec": {"nodeName": "lon-k8s-wk-02", "containers": [{"name": "app", "image": "registry.example.net/shop/checkout:4.12.0", "resources": {"limits": {"memory": "256Mi"}}}]},
+ "status": {"phase": "Running", "containerStatuses": [{"name": "app", "ready": false, "restartCount": 7, "state": {"waiting": {"reason": "CrashLoopBackOff"}}, "lastState": {"terminated": {"reason": "Error", "exitCode": 1}}}]}}
+T
+  ;;
   *"get pods"*"--no-headers"*) pods;;
   *"get pods"*) echo "NAME                        READY   STATUS             RESTARTS        AGE"; pods;;
   *"get events"*) cat <<'T'
@@ -329,6 +335,12 @@ async def run(only: set[str]) -> int:
 
         async def views():
             await save("workspace")
+            await type_in(lon, clear=True)                 # typed with the keyboard: the header shows context and time
+            await js("S.tabs.get(S.active).term.focus()")
+            await pg.keyboard.type("kubectl --context london-k8s -n shop get pods\n", delay=5)
+            await nap(1.0)
+            await pg.keyboard.type("tail -n 6 orders.log\n", delay=5)
+            await nap(1.6)
             box = await js("(() => { const r = document.querySelector('.tw.active').getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: Math.min(330, r.height) }; })()")
             Image.open(io.BytesIO(await pg.screenshot(clip=box))).convert("RGB").save(OUT / "futuristic.webp", quality=90, method=6)
             await type_in(lon, "kubectl -n shop get pods")
@@ -357,6 +369,12 @@ async def run(only: set[str]) -> int:
             await nap()
             await save("output-table", ".modal")
             await js("document.querySelector('#modal-root [data-close]').click()")
+            await type_in(lon, "kubectl -n shop get pod checkout-6f7c9d5b8-q4x2n -o json")
+            await js("outputView()")
+            await pg.fill("#jv-q", "reason")
+            await nap()
+            await save("output-json", ".modal")
+            await js("document.querySelector('#modal-root [data-close]').click()")
             await js(f"tabAction('{dub}', 'production', {{ value: 'on' }}); activate('{dub}')")
             await nap(1.0)
             top = await js("document.querySelector('#tabbar').getBoundingClientRect().y")
@@ -364,6 +382,12 @@ async def run(only: set[str]) -> int:
             box["height"] += box["y"] - top
             box["y"] = top
             Image.open(io.BytesIO(await pg.screenshot(clip=box))).convert("RGB").save(OUT / "production.webp", quality=90, method=6)
+            await pg.click(f"#tabbar .tab[data-tid='{dub}'] .t-title", button="right")
+            await nap()
+            m = await pg.locator("#ctxmenu").bounding_box()
+            box = {"x": max(0, m["x"] - 330), "y": top, "width": m["width"] + 370, "height": min(SIZE["height"] - top, m["y"] + m["height"] + 14 - top)}
+            Image.open(io.BytesIO(await pg.screenshot(clip=box))).convert("RGB").save(OUT / "tab-menu.webp", quality=90, method=6)
+            await pg.keyboard.press("Escape")
             await js(f"tabAction('{dub}', 'production', {{ value: '' }}); activate('{lon}')")
             await js("setUiMode('full'); showPanel('agent')")
             await nap(1.2)

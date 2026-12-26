@@ -19,7 +19,7 @@
 
 ## TC-208 Network tools: all six, and no command injection
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -147,7 +147,7 @@
 
 ## TC-214 Documents: new MOP and cheat sheet, open, folder, delete
 
-**✅ Passed** · 6.4 s
+**✅ Passed** · 6.5 s
 
 **Steps**
 
@@ -201,7 +201,7 @@
 
 ## TC-217 DVSynq Insight: root-cause workflows -> Brain
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -219,7 +219,7 @@
 
 ## TC-218 Safe diagnosis: local review, masking, signals and report
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 

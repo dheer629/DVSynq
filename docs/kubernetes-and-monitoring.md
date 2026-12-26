@@ -20,6 +20,8 @@ The exact command is always shown and saved in the command history. These checks
 
 **Rollout restart**, **Delete pod** and **Scale** only *type* the command into your terminal. Check the context and namespace, then press Enter yourself, or **Ctrl+C** to discard it.
 
+For everything else, **Ctrl+click** a pod, deployment, service or node in any output, or open the [command deck](devops-tools.md) with **Ctrl+Shift+Q**.
+
 ### Missing permissions
 
 "Forbidden" means that your account may not read that resource. It does not mean that nothing is wrong there. If `kubectl` asks for an OIDC login, DVSynq shows the link and code. Sign in, then repeat the check.

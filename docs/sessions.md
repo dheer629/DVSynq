@@ -33,7 +33,7 @@ If the session has no user name, the terminal asks `login as:`, as PuTTY does. A
 
 | Page | Settings |
 |---|---|
-| **Session** | Host, port, connection type, tab colour, notes, and the list of saved sessions |
+| **Session** | Host, port, connection type, tab colour, whether it is a [production system](devops-tools.md#production-guard), notes, and the list of saved sessions |
 | **Logging** | Write the session to a file |
 | **Terminal, Keyboard, Bell, Features** | Backspace key, bell and terminal behaviour |
 | **Window, Appearance, Colours** | Size, lines of scrollback, font, cursor and colours of this session |

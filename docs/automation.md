@@ -6,6 +6,8 @@ The **Flow** panel on the left holds snippets, macros and scripts.
 
 A snippet is a saved command. Click it to run it in the current tab, or **Shift+click** to run it in the checked tabs. ★ pins it to the button bar.
 
+The [command deck](devops-tools.md#command-deck) can save a finished command as a snippet, in the folder **Deck**.
+
 Placeholders ask for values before the command is sent:
 
 ```

@@ -27,6 +27,8 @@
 | Strange characters | Set the encoding of the session. Older devices may need `latin-1`. |
 | Ctrl keys do not reach vim or nano | Turn on **Edit → Pass Ctrl and Alt keys to shell** |
 | A panel disappeared | Open it from **View**, or press **Ctrl+Shift+0** |
+| The command deck copies instead of typing | The prompt is not free, holds text already, or does not end in `$`, `#`, `%`, `>` or `❯`. Paste the command yourself. |
+| No question before a red command | The session is not marked. Right-click the tab and choose **Production system**. See [what the guard cannot see](devops-tools.md#production-guard). |
 | X11 programs show nothing | Start an X server such as VcXsrv, and turn on X11 in the session |
 
 ## Files, tunnels and clusters

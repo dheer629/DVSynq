@@ -37,7 +37,7 @@ To send nothing at all, click **AI ON** next to the logo, so that it says **AI O
 - Brain cannot change its own approval, masking or provider settings.
 - The rules reduce mistakes. They do not replace reading the command.
 
-Commands *you* send from the command bar, snippets, MultiExec and scripts run with your rights. DVSynq warns about dangerous commands to several hosts.
+Commands *you* send from the command bar, snippets, MultiExec and scripts run with your rights. DVSynq warns about dangerous commands to several hosts, and asks before a red command on a [production system](docs/devops-tools.md#production-guard). That question goes by the text of the command: it cannot see into scripts, aliases or full-screen programs. Turning it off, or marking a session as not production, removes it.
 
 ## Known limits
 

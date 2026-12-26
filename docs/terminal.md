@@ -8,17 +8,21 @@
 | Find an open terminal | **Ctrl+Shift+Space**, then type a name, host or state |
 | See all terminals | **Ctrl+Shift+G** |
 | Duplicate, close | **Ctrl+Shift+D**, **Ctrl+W** |
-| Rename, colour, reconnect, record, log | Right-click the tab |
+| Rename, colour, reconnect, record, log, mark as production | Right-click the tab |
+
+![The menu of a tab, with Production system](images/tab-menu.webp)
 
 ![Three terminals in the grid view](images/grid-view.webp)
 
-Three marks tell you where you are. They are independent of each other.
+These marks tell you where you are. They are independent of each other.
 
 | Mark | Meaning |
 |---|---|
 | **CURRENT** | The terminal that receives your typing |
 | **NEW** | Output you have not seen yet |
 | Check mark | The tab is selected for commands to several hosts |
+| **AI**, **NO AI** | AI features are [on or off](brain.md#turn-ai-off) |
+| **PROD** | A production system. DVSynq [asks before a red command](devops-tools.md#production-guard) |
 
 ![Switch terminal: type part of a name or host](images/switch-terminal.webp)
 
@@ -69,6 +73,8 @@ Matching can use case, whole words and regular expressions. In a replacement, `$
 **Ctrl+Shift+L** shows only the lines that match, with presets for errors, Kubernetes problems, HTTP errors and IP addresses. It can also invert the match and add lines of context.
 
 ![Filter lines with the Errors preset](images/filter-lines.webp)
+
+To sort output or read JSON, open it [as a table or a tree](devops-tools.md#output-as-a-table-or-a-tree) with **Ctrl+Shift+9**.
 
 ## Compare two terminals
 

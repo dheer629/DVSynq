@@ -4,7 +4,7 @@
 
 ## TC-278 Futuristic look: every value in the header is true
 
-**✅ Passed** · 8.5 s
+**✅ Passed** · 8.6 s
 
 **Steps**
 
@@ -46,7 +46,7 @@
 
 ## TC-280 Futuristic look: large output is as quick as before
 
-**✅ Passed** · 10.9 s
+**✅ Passed** · 10.8 s
 
 **Steps**
 
@@ -55,13 +55,13 @@
 
 **Checked results**
 
-- ✅ 3 MB of output: 1.53 s with the look, 1.44 s without
+- ✅ 3 MB of output: 1.53 s with the look, 1.31 s without
 
 ![TC-280: Futuristic look: large output is as quick as before](images/tc-280.webp)
 
 ## TC-281 Futuristic look: on, off, themes and high contrast
 
-**✅ Passed** · 6.7 s
+**✅ Passed** · 6.8 s
 
 **Steps**
 
@@ -84,7 +84,7 @@
 
 ## TC-282 Futuristic look: connection states
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 
