@@ -33,7 +33,7 @@ def main():
     names = {"ns": NS, "namespace": NS, "ctx": "", "context": sh("kubectl config current-context").stdout.strip(), "pod": pod, "deploy": "web", "service": "web", "node": node, "label": "app=web", "path": str(y), "since": "1h", "count": "2",
              "container": "nginx", "command": "ls /", "target": "svc/web", "ports": "18080:80", "local": "18080", "port": "80", "field": "pod.spec", "file": "x", "image": "nginx:alpine", "name": "web"}
     cases = json.loads(subprocess.run(["node", str(HERE / "cluster_cases.js")], input=json.dumps(names), capture_output=True, text=True, check=True).stdout)
-    ran, skipped, bad, outs = 0, [], [], []
+    ran, skipped, bad, outs, empty = 0, [], [], [], []
     for c in cases:
         cmd = c["cmd"]
         if classify(cmd) != "safe" and "--dry-run=server" not in cmd and not re.search(r" diff | rollout (status|history) | config get-contexts|custom-columns", cmd):
@@ -47,6 +47,9 @@ def main():
         if not fine and not ("grep" in cmd and r.returncode == 1 and not err):
             bad.append((c["title"], cmd, r.returncode, err[:200]))
         elif r.returncode == 0 and re.match(r"(NAMESPACE\s+)?NAME\s|LAST SEEN|CURRENT\s", r.stdout) and "-o yaml" not in cmd:
+            if len(r.stdout.strip().splitlines()) < 2:
+                empty.append(c["title"])  # only the heading is left, for example while the crashing pod is Running for two seconds
+                continue
             outs.append((c["title"], cmd, r.stdout))
     v = (HERE.parents[1] / "dvsynq/static/devops.js").read_text("utf-8")
     parse = v[v.index("/** All tables in an output"):v.index("const UNIT = {")]
@@ -61,12 +64,12 @@ def main():
                 odd.append((title, head, b[0]))
         if len(blocks) != len(tabs):
             odd.append((title, "tables", len(tabs), len(blocks)))
-    print(f"{ran} commands ran on the real cluster, {len(bad)} failed; {len(outs)} outputs with {tables} tables, {len(odd)} read wrongly; not run because they change something: {len(skipped)}")
+    print(f"{ran} commands ran on the real cluster, {len(bad)} failed; {len(outs)} outputs with {tables} tables, {len(odd)} read wrongly; heading without rows: {len(empty)}; not run because they change something: {len(skipped)}")
     for x in bad + odd:
         print("  ✗", x)
     out = Path("e2e_out")
     out.mkdir(exist_ok=True)
-    (out / "cluster_check.json").write_text(json.dumps({"ran": ran, "failed": bad, "tables": tables, "wrong_tables": odd, "not_run": skipped}, indent=1))
+    (out / "cluster_check.json").write_text(json.dumps({"ran": ran, "failed": bad, "tables": tables, "wrong_tables": odd, "heading_only": empty, "not_run": skipped}, indent=1))
     return 1 if bad or odd or ran < 40 or tables < 15 else 0
 
 

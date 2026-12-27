@@ -713,7 +713,12 @@ async def run(out: Path):
         await W.step("CLI: dvsynq sftp / scp put + get (SHA-256) and SCP fallback", c_transfer)
 
         async def c_kube(r):
-            rc, o = await cli("kube", "LONDON", "-n", "prod-demo")
+            # As in the panel test: crashy is Running for two seconds after each restart, so look again
+            for attempt in range(3):
+                rc, o = await cli("kube", "LONDON", "-n", "prod-demo")
+                if not kube_real or rc == 1 or attempt == 2:
+                    break
+                await asyncio.sleep(3)
             card(r, "dvsynq kube LONDON -n prod-demo", rc, o)
             S(r, "health sweep in the console: crashy found, exit 1 (problem)", rc == 1 and "crashy" in o and "not running" in o, o[-500:])
             rc, o = await cli("kube", "LONDON", "previous", "-n", "prod-demo", "--pod", "crashy")
