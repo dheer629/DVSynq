@@ -44,16 +44,16 @@ def test_text_of_the_user_never_becomes_a_command(tasks, tmp_path):
 
 def test_colours(tasks):
     risk = {t["t"]: classify(t["min"]) for t in tasks}
-    for n in ("Show resources", "Logs of a pod", "Events", "List releases", "Find files", "Search text in files", "Log of a service", "Look up a name"):
+    for n in ("List pods or other resources", "Read the logs of a pod", "See recent events", "List releases", "Find files", "Search text in files", "Read the log of a service", "Look up a name (DNS)"):
         assert risk[n] == "safe", n
-    assert risk["Scale"] == risk["Roll back"] == "dangerous"
-    delete = next(t for t in tasks if t["t"] == "Delete a resource")
+    assert risk["Change the number of pods"] == risk["Roll back a release"] == "dangerous"
+    delete = next(t for t in tasks if t["t"] == "Delete a pod or resource")
     assert all(classify(c) == "dangerous" for _, c in delete["each"])
 
 
 # tasks that only read, or only touch the test folder: run each option once with the real program
-LOCAL = {"Find files", "Search text in files", "Columns of a file", "Replace text in a file", "Space used", "Rights of a file", "Pack a folder", "Log of a service", "Processes", "Ports and connections",
-         "History", "Differences", "Read JSON", "Look into or unpack an archive"}
+LOCAL = {"Find files", "Search text in files", "Show columns of a file", "Replace text in a file", "See what uses the disk space", "Change the rights of a file", "Pack a folder", "Read the log of a service", "See running processes", "See open ports",
+         "See the history", "See what changed", "Pick values from JSON", "Unpack an archive"}
 
 
 def test_every_option_is_known_to_the_real_program(tasks, tmp_path):
@@ -86,8 +86,8 @@ def test_kubectl_knows_every_option(tasks, tmp_path):
     (tmp_path / "web.yaml").write_text("{}")
     bad = []
     for t in tasks:
-        for label, c in [("defaults", t["min"]), *t["each"]] if t["g"] == "kubectl" else []:
-            if t["t"].startswith("Load of") and label in ("All namespaces", "Namespace", "Each container (pods)") and " nodes" in c:
+        for label, c in [("defaults", t["min"]), *t["each"]] if t["g"] == "Kubernetes" else []:
+            if t["t"].startswith("See CPU") and label in ("All namespaces", "Namespace", "Each container (pods)") and " nodes" in c:
                 continue
             r = subprocess.run(["timeout", "15", "bash", "-c", c], cwd=tmp_path, capture_output=True, text=True, env={**os.environ, "KUBECONFIG": str(cfg)}, stdin=subprocess.DEVNULL)
             if UNKNOWN.search(r.stderr):

@@ -52,12 +52,12 @@ function rowOf(head, text) {                               // one line of a kube
 }
 function harvest(t) {                                      // newest first
   const got = {}, add = (k, v) => { if (v && SAFE_VALUE.test(v) && v.length < 200) { const a = got[k] ||= []; const i = a.indexOf(v); if (i >= 0) a.splice(i, 1); a.unshift(v); } };
-  let head = "";
+  let head = "", cmdNs = "";
   for (const { text } of logicalLines(t).slice(-4000)) {
-    if (splitPrompt(text + " ")) { head = ""; const p = kubeOf(text); if (p.ns) add("namespace", p.ns); if (p.ctx) add("context", p.ctx); }
+    if (splitPrompt(text + " ")) { head = ""; const p = kubeOf(text); cmdNs = p.ns; if (p.ns) add("namespace", p.ns); if (p.ctx) add("context", p.ctx); }
     if (HEADS.some(([rx]) => rx.test(text))) { head = text; continue; }
     if (!text.trim()) head = "";
-    const r = head && rowOf(head, text); if (r) { add(r.kind, r.name); if (r.ns) add("namespace", r.ns); }
+    const r = head && rowOf(head, text); if (r) { add(r.kind, r.name); if (r.ns) { add("namespace", r.ns); (got.nsOf ||= {})[r.name] = r.ns; } else if (cmdNs) (got.nsOf ||= {})[r.name] = cmdNs; }
     for (const [kind, rx] of TOKENS) for (const m of text.matchAll(rx)) { if (kind === "ip") { const [ip, port] = m[0].split(":"); add("ip", ip); add("port", port); } else add(kind, m[0]); }
     const c = /^(?:commit )?([0-9a-f]{7,40})\b/.exec(text); if (c && /[a-f]/.test(c[1]) && /\d/.test(c[1])) add("commit", c[1]);
     for (const m of text.matchAll(/\bhttps?:\/\/[\w.\-:/~]+/g)) { add("url", m[0]); add("host", m[0].split("/")[2].split(":")[0]); }

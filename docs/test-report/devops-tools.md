@@ -4,7 +4,7 @@
 
 ## TC-289 Command deck
 
-**✅ Passed** · 4.8 s
+**✅ Passed** · 4.9 s
 
 **Steps**
 
@@ -33,7 +33,7 @@
 
 ## TC-290 Ctrl + click on what the output shows
 
-**✅ Passed** · 11.0 s
+**✅ Passed** · 11.1 s
 
 **Steps**
 
@@ -105,7 +105,7 @@
 - ✅ also when Enter comes before the server has echoed the text
 - ✅ also for pasted lines
 - ✅ also from the command bar
-- ✅ the check takes 2 ms
+- ✅ the check takes 3 ms
 - ✅ the question can be turned off in Settings
 - ✅ the mark can be removed
 
@@ -152,7 +152,7 @@
 
 ## TC-295 DevOps features: quiet and quick
 
-**✅ Passed** · 4.6 s
+**✅ Passed** · 4.5 s
 
 **Steps**
 
@@ -162,6 +162,6 @@
 **Checked results**
 
 - ✅ nothing is sent to the server by itself
-- ✅ 60,000 lines in 0.4 s, and reading the screen takes 51 ms
+- ✅ 60,000 lines in 0.4 s, and reading the screen takes 32 ms
 
 ![TC-295: DevOps features: quiet and quick](images/tc-295.webp)

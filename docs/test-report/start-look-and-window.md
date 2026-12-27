@@ -4,7 +4,7 @@
 
 ## TC-001 Start DVSynq (empty workspace)
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -39,7 +39,7 @@
 
 ## TC-003 Brand: subtle toolbar + status bar (name and LinkedIn only in About)
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.1 s
 
 **Steps**
 
@@ -48,7 +48,7 @@
 
 **Checked results**
 
-- ✅ status bar: just 'DVSynq AI v1.1.50' (opens About)
+- ✅ status bar: just 'DVSynq AI v1.1.51' (opens About)
 - ✅ toolbar: no name or LinkedIn; Import and Export visible with their words
 - ✅ toolbar module buttons: Brain, Transfer, Kube, Pulse, Memory
 - ✅ every toolbar control fits and nothing overlaps
@@ -198,7 +198,7 @@
 
 ## TC-011 Settings: theme swatches (app + terminal colours)
 
-**✅ Passed** · 0.6 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -465,7 +465,7 @@
 
 ## TC-026 Workspace: resize docks with splitters
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -517,7 +517,7 @@
 
 ## TC-029 Workspace: float a panel as a movable, resizable window
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -535,7 +535,7 @@
 
 ## TC-030 Workspace: layout persists across restart + View menu
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 3.6 s
 
 **Steps**
 
@@ -554,7 +554,7 @@
 
 ## TC-031 Workspace: focus mode + Reset view (Ctrl+Shift+0)
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -615,7 +615,7 @@
 
 ## TC-034 Menu Edit: every entry
 
-**✅ Passed** · 6.4 s
+**✅ Passed** · 6.5 s
 
 **Steps**
 
@@ -642,7 +642,7 @@
 
 ## TC-035 Menu Session: every entry
 
-**✅ Passed** · 6.4 s
+**✅ Passed** · 6.2 s
 
 **Steps**
 
@@ -716,7 +716,7 @@
 
 ## TC-037 Menu Tools: every entry
 
-**✅ Passed** · 20.4 s
+**✅ Passed** · 20.5 s
 
 **Steps**
 
@@ -789,7 +789,7 @@
 
 ## TC-039 Menu Window: every entry
 
-**✅ Passed** · 6.8 s
+**✅ Passed** · 6.7 s
 
 **Steps**
 
@@ -916,7 +916,7 @@
 
 ## TC-044 Command palette: every entry runs
 
-**✅ Passed** · 14.5 s
+**✅ Passed** · 14.8 s
 
 **Steps**
 
@@ -954,7 +954,7 @@
 
 ## TC-046 Keyboard shortcuts: every one in the shortcut list
 
-**✅ Passed** · 30.5 s
+**✅ Passed** · 30.4 s
 
 **Steps**
 
@@ -1069,7 +1069,7 @@
 
 ## TC-049 The window loses its connection to DVSynq
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 

@@ -1,6 +1,6 @@
 # DVSynq AI documentation
 
-Start with [Getting started](getting-started.md) if DVSynq is new to you. Every guide is also in the [PDF](releases/DVSynq-User-Guide-1.1.50.pdf).
+Start with [Getting started](getting-started.md) if DVSynq is new to you. Every guide is also in the [PDF](releases/DVSynq-User-Guide-1.1.51.pdf).
 
 ## Guides
 

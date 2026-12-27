@@ -229,6 +229,10 @@ async def run(out: Path):
             S(r, "reset_layout", not await W.js("panelVisible('search')"))
             await W.js(f"showPanel('agent'); activate('{T['ALPHA'].id}')")
             await tool("notify", message="Hello from the test", level="ok")
+            for _ in range(30):                              # the message comes over the event channel, a moment after the tool has answered
+                if await pg.locator(".toast", has_text="Hello from the test").count():
+                    break
+                await pg.wait_for_timeout(100)
             S(r, "notify shows a message", "Hello from the test" in " ".join(await pg.locator(".toast").all_inner_texts()))
         await W.step("Tools: drive the window (views, panels, tabs, notification)", a_ui)
 

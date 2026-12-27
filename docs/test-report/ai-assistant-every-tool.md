@@ -27,7 +27,7 @@
 
 ## TC-312 Tools: open, connect, duplicate, reconnect, close tabs
 
-**✅ Passed** · 4.3 s
+**✅ Passed** · 4.1 s
 
 **Steps**
 
@@ -49,7 +49,7 @@
 
 ## TC-313 Tools: drive the window (views, panels, tabs, notification)
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -77,7 +77,7 @@
 
 ## TC-314 Tools: commands, keys, reading, waiting, comparing
 
-**✅ Passed** · 5.9 s
+**✅ Passed** · 6.0 s
 
 **Steps**
 
@@ -104,7 +104,7 @@
 
 ## TC-315 Tools: text operations and token decoder
 
-**✅ Passed** · 3.1 s
+**✅ Passed** · 2.9 s
 
 **Steps**
 
@@ -159,7 +159,7 @@
 
 ## TC-318 Tools: network checks, tunnels, Tunnel Doctor and fix
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -229,7 +229,7 @@
 
 ## TC-321 Tools: attachments, pictures, screen
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -278,7 +278,7 @@
 
 ## TC-323 Tools: knowledge base, documents, history
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -347,7 +347,7 @@
 
 ## TC-327 AI helper: Tunnel doctor chip (real sshd probe, port conflict)
 
-**✅ Passed** · 2.9 s
+**✅ Passed** · 3.0 s
 
 **Steps**
 
@@ -367,7 +367,7 @@
 
 ## TC-328 AI helper: apply the Tunnel Doctor fix after approval
 
-**✅ Passed** · 7.5 s
+**✅ Passed** · 7.7 s
 
 **Steps**
 
@@ -385,7 +385,7 @@
 
 ## TC-329 AI helper: create a tunnel from a sentence
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 

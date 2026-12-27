@@ -4,7 +4,7 @@
 
 ## TC-202 DVSynq Kube: health sweep + pods (kubectl stand-in: no cluster on this machine)
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -60,7 +60,7 @@
 
 ## TC-205 DVSynq Pulse: host health checked against /proc and df on the host
 
-**✅ Passed** · 3.0 s
+**✅ Passed** · 2.8 s
 
 **Steps**
 

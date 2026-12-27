@@ -21,7 +21,7 @@
 
 ## TC-100 Quick connect user@host:port with password prompt
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -38,7 +38,7 @@
 
 ## TC-101 Quick connect understands host, port and ssh command forms
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -107,7 +107,7 @@
 
 ## TC-105 Local shell
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -177,7 +177,7 @@
 
 ## TC-109 PuTTY .ppk keys and an EC2 .pem on a key-only server (EC2 style)
 
-**✅ Passed** · 7.2 s
+**✅ Passed** · 7.1 s
 
 **Steps**
 
@@ -201,7 +201,7 @@
 
 ## TC-110 Automatic reconnect after the server drops the connection
 
-**✅ Passed** · 3.3 s
+**✅ Passed** · 3.4 s
 
 **Steps**
 
@@ -218,7 +218,7 @@
 
 ## TC-111 Duplicate tab + reconnect
 
-**✅ Passed** · 5.2 s
+**✅ Passed** · 5.3 s
 
 **Steps**
 

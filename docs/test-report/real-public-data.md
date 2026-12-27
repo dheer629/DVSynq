@@ -20,7 +20,7 @@
 
 ## TC-271 Transfer real logs and pages both ways, compare checksums
 
-**✅ Passed** · 7.4 s
+**✅ Passed** · 7.0 s
 
 **Steps**
 
@@ -37,7 +37,7 @@
 
 ## TC-272 Show 16 real logs in the terminal, compare every line
 
-**✅ Passed** · 4.8 s
+**✅ Passed** · 5.0 s
 
 **Steps**
 
@@ -84,7 +84,7 @@
 
 ## TC-274 Log analysis of real logs, compare with the experts' labels
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 
@@ -112,7 +112,7 @@
 
 ## TC-275 Safe diagnosis on real incidents
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -130,7 +130,7 @@
 
 ## TC-276 Memory search over 3,000 real pages
 
-**✅ Passed** · 3.0 s
+**✅ Passed** · 3.1 s
 
 **Steps**
 

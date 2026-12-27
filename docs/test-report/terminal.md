@@ -37,7 +37,7 @@
 
 ## TC-115 Terminal fits above the command bar (no hidden last line)
 
-**✅ Passed** · 3.4 s
+**✅ Passed** · 3.3 s
 
 **Steps**
 
@@ -102,7 +102,7 @@
 
 ## TC-118 Terminal menu: every entry, right-click paste
 
-**✅ Passed** · 7.0 s
+**✅ Passed** · 7.2 s
 
 **Steps**
 
@@ -164,7 +164,7 @@
 
 ## TC-121 Views: grid, split vertical, split horizontal
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -221,7 +221,7 @@
 
 ## TC-124 Format bar: − / + / size box / Ctrl± / Ctrl+wheel / Reset
 
-**✅ Passed** · 2.6 s
+**✅ Passed** · 2.7 s
 
 **Steps**
 
@@ -244,7 +244,7 @@
 
 ## TC-125 Format bar: bold, italic, underline, strike, fonts, spacing, colours, Save default
 
-**✅ Passed** · 6.8 s
+**✅ Passed** · 6.9 s
 
 **Steps**
 
@@ -293,7 +293,7 @@
 
 ## TC-127 Windows search shortcuts in a terminal and scratch copy
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -310,7 +310,7 @@
 
 ## TC-128 Find in scrollback (Ctrl+Shift+F)
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -362,7 +362,7 @@
 
 ## TC-131 Mark all + bookmarks (Ctrl+F2 / F2)
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -416,7 +416,7 @@
 
 ## TC-134 Regex tester + save / copy output
 
-**✅ Passed** · 1.3 s
+**✅ Passed** · 1.2 s
 
 **Steps**
 
@@ -453,7 +453,7 @@
 
 ## TC-136 Session logs: open, analyze, folder
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.2 s
 
 **Steps**
 
@@ -472,7 +472,7 @@
 
 ## TC-137 Screenshot of the current terminal
 
-**✅ Passed** · 4.6 s
+**✅ Passed** · 4.8 s
 
 **Steps**
 
@@ -490,7 +490,7 @@
 
 ## TC-138 Hide addresses, black out a part
 
-**✅ Passed** · 4.2 s
+**✅ Passed** · 4.3 s
 
 **Steps**
 
@@ -508,7 +508,7 @@
 
 ## TC-139 Screenshots of all tabs: PNG, PDF, attach
 
-**✅ Passed** · 8.9 s
+**✅ Passed** · 8.0 s
 
 **Steps**
 
@@ -587,7 +587,7 @@
 
 ## TC-143 Filter, compare, text and colour windows: every button
 
-**✅ Passed** · 5.9 s
+**✅ Passed** · 5.7 s
 
 **Steps**
 

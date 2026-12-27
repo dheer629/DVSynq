@@ -41,7 +41,7 @@
 
 ## TC-146 MultiExec (MobaXterm-style mirrored typing)
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -61,7 +61,7 @@
 
 ## TC-147 MultiExec needs a checked, confirmed group and stops when it changes
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -174,7 +174,7 @@
 
 ## TC-153 Collect, Pulse and history: every button
 
-**✅ Passed** · 3.3 s
+**✅ Passed** · 3.2 s
 
 **Steps**
 

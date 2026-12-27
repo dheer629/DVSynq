@@ -40,7 +40,7 @@
 
 ## TC-164 DVSynq Transfer: SFTP upload + download (byte-identical)
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -56,7 +56,7 @@
 
 ## TC-165 DVSynq Transfer: SCP mode - list, upload, download, mkdir, move, edit, delete
 
-**✅ Passed** · 2.9 s
+**✅ Passed** · 2.7 s
 
 **Steps**
 
@@ -77,7 +77,7 @@
 
 ## TC-166 DVSynq Transfer: host without SFTP subsystem -> SCP after the user chooses it
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -221,7 +221,7 @@
 
 ## TC-174 Transfer panel: Up, path box, drop files, Ctrl+S in the editor
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 

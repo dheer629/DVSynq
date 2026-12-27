@@ -4,7 +4,7 @@
 
 ## TC-283 Help: every tab
 
-**✅ Passed** · 4.3 s
+**✅ Passed** · 4.4 s
 
 **Steps**
 
@@ -64,7 +64,7 @@
 
 ## TC-285 Help: all features are explained
 
-**✅ Passed** · 0.0 s
+**✅ Passed** · 0.1 s
 
 **Steps**
 
@@ -81,7 +81,7 @@
 
 ## TC-286 Help: every button
 
-**✅ Passed** · 17.0 s
+**✅ Passed** · 17.1 s
 
 **Steps**
 
@@ -103,7 +103,7 @@
 
 ## TC-287 Help: command builder
 
-**✅ Passed** · 5.4 s
+**✅ Passed** · 11.1 s
 
 **Steps**
 
@@ -115,21 +115,37 @@
 
 **Checked results**
 
-- ✅ it starts with a finished command
-- ✅ what is missing is shown in the command
-- ✅ and it is not typed before it is filled in
-- ✅ pods and namespaces on the screen are offered
-- ✅ options appear in the right place, text is quoted
-- ✅ colour and explanation of every step, without AI
+- ✅ step 1 is only a choice of tasks, the most used first
+- ✅ "logs of a pod" finds: Read the logs of a pod
+- ✅ "how do I find big files" finds: Find files
+- ✅ "restart a service" finds: Start, stop or restart a service
+- ✅ "shell in a container" finds: Open a shell in a container
+- ✅ "unzip" finds: Unpack an archive
+- ✅ "who uses port" finds: See open ports
+- ✅ "disk full" finds: Find files
+- ✅ "certificate expiry" finds: Check a certificate
+- ✅ "port-forward" finds: Reach a pod or service from here
+- ✅ "restart deployment" finds: Restart or roll back a deployment
+- ✅ Enter opens the first one
+- ✅ step 2 shows only a few fields, the rest is folded
+- ✅ the cursor is in the field that is needed, and it is named
+- ✅ nothing is typed before it is filled in
+- ✅ one click on a pod from the screen fills pod and namespace
+- ✅ the command is ready, with its colour in plain words
+- ✅ fields, command and button fit without scrolling
+- ✅ What does it do? explains every step, without AI
 - ✅ it warns when a command can never finish
+- ✅ All tasks shows all tasks again, not the last search
 - ✅ a task that deletes is red and starts as a test only
+- ✅ one click makes it real
 - ✅ text is quoted, but ~ and * in a path still work
 - ✅ Copy
 - ✅ Save as snippet adds one
-- ✅ Reset
-- ✅ Search finds tasks by their options
-- ✅ Type at the prompt closes Help and types it, without Enter
+- ✅ typing in the search box goes back to the tasks
+- ✅ every task has at most 8 fields to look at and needs no scrolling
+- ✅ Enter in a field types it at the prompt and does not run it
 - ✅ the command works on the server
+- ✅ what you used last is first the next time
 
 ![TC-287: Help: command builder](images/tc-287.webp)
 

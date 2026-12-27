@@ -55,7 +55,7 @@ sudo python tools/make_screenshots.py brain-card   # only some
 Build the PDF guide from the pages in `docs/`. The command also reports broken links and missing or unused pictures:
 
 ```bash
-python tools/make_guide.py 1.1.50
+python tools/make_guide.py 1.1.51
 ```
 
 ## Build and release

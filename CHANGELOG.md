@@ -2,6 +2,16 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.1.51 (2026-12-27)
+
+**The command builder is much simpler:** choose, fill in, use.
+
+- Tasks have plain names, the most used first. Type what you want, such as "logs of a pod" or "find big files", and press Enter.
+- Only the few fields that matter are shown. The rest is under **More options**.
+- One click takes a name from the screen, and a pod brings its namespace.
+- It says what is still needed. Enter in a field types the command at the prompt.
+- Search in Help ignores small words such as "how do I".
+
 ## 1.1.50 (2026-12-27)
 
 **Added: the Help window** (F1). Everything about DVSynq in one large window, offline, with eleven tabs and one search box for all of them:

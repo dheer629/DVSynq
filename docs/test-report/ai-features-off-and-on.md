@@ -24,7 +24,7 @@
 
 ## TC-297 Off: no AI in any menu, panel, dialog or tooltip
 
-**✅ Passed** · 10.0 s
+**✅ Passed** · 9.9 s
 
 **Steps**
 
@@ -153,7 +153,7 @@
 
 ## TC-300 On again: chat, settings and panel as before
 
-**✅ Passed** · 9.8 s
+**✅ Passed** · 9.9 s
 
 **Steps**
 

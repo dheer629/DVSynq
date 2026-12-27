@@ -20,7 +20,7 @@
 
 ## TC-070 New session editor (password, logon action, startup command, logging)
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -37,7 +37,7 @@
 
 ## TC-071 Session settings: all 25 pages, every field saved and restored
 
-**✅ Passed** · 6.7 s
+**✅ Passed** · 6.5 s
 
 **Steps**
 
@@ -137,7 +137,7 @@
 
 ## TC-073 Character set, server title, line ends, plain paste
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -207,7 +207,7 @@
 
 ## TC-077 Credential vault: add, use, delete
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -244,7 +244,7 @@
 
 ## TC-079 Folder menu: new, rename, connect all, delete with or without sessions
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -265,7 +265,7 @@
 
 ## TC-080 Session menu, hover card, drag to a folder, filter
 
-**✅ Passed** · 24.7 s
+**✅ Passed** · 24.8 s
 
 **Steps**
 
@@ -325,7 +325,7 @@
 
 ## TC-083 Import OpenSSH config (with LocalForward)
 
-**✅ Passed** · 0.1 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 
@@ -340,7 +340,7 @@
 
 ## TC-084 Import from MobaXterm, SecureCRT and OpenSSH
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 
@@ -448,7 +448,7 @@
 
 ## TC-090 Configuration export: everything to one file, passwords encrypted with a passphrase
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -525,7 +525,7 @@
 
 ## TC-094 Layouts: save, load, delete
 
-**✅ Passed** · 2.4 s
+**✅ Passed** · 2.3 s
 
 **Steps**
 
@@ -563,7 +563,7 @@
 
 ## TC-096 Settings: all four pages, every setting saved, reloaded and used
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -594,7 +594,7 @@
 
 ## TC-097 Settings that act on connecting: SFTP, logging, latency, confirm, default user
 
-**✅ Passed** · 16.1 s
+**✅ Passed** · 15.7 s
 
 **Steps**
 
@@ -614,7 +614,7 @@
 
 ## TC-098 Session window: saved list, connection type, forwards list, proxy test
 
-**✅ Passed** · 3.2 s
+**✅ Passed** · 3.1 s
 
 **Steps**
 

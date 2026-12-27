@@ -16,18 +16,21 @@ Press **Ctrl+Shift+Q** for more than 160 commands: pods, logs, workloads, cluste
 
 ## Command builder
 
-When you know what you want but not the options, choose **Tools → Command builder**. It is a tab of the [Help window](getting-started.md#help).
+You know what you want, but not the options? Choose **Tools → Command builder**. It is a tab of the [Help window](getting-started.md#help).
 
-1. Choose a task on the left: kubectl, Helm, Docker, files, services and logs, network, Git and JSON.
-2. Fill in the fields and tick options. The command changes while you type. DVSynq offers names it finds in the terminal.
-3. Under **Then**, filter, sort, count or save the result.
-4. Read the colour and the explanation of each step, then choose **Type at the prompt**, **Copy** or **Save as snippet**.
+**1. Say what you want to do.** Choose a task, or type it in your own words, such as `logs of a pod` or `find big files`, and press Enter.
 
-![The command builder with the logs of a pod, filtered and counted](images/command-builder.webp)
+![Step 1: tasks in plain words, the most used first](images/command-builder.webp)
 
-Your text is quoted for the shell. In paths, `~/` at the start and the wildcards `*` and `?` keep their meaning. Tasks that change a cluster or copy files start as a test only, where the program has such an option. Untick it to do it for real.
+**2. Fill in.** Only what most people need is shown. One click takes a name from your screen, and a pod brings its namespace. **More options** and **Filter, sort or save the result** have the rest.
 
-The commands are for Linux shells. The explanation is read from the command by DVSynq, without AI, and is short: check the options you do not know.
+**3. Use the command.** It is ready below, with its colour. **Type at the prompt** puts it in your terminal, and you press Enter there. You can also copy it or save it as a snippet. **What does it do?** explains each step, without AI.
+
+![Steps 2 and 3: the logs of a pod, filled in with one click](images/command-builder-fill.webp)
+
+- Applying a file, deleting, Helm upgrades and rollbacks, and copying to another host start as **Only test**. Turn that off to do it for real. Scaling and restarting have no test.
+- Your text is quoted for the shell. In paths, `~/` at the start and the wildcards `*` and `?` keep their meaning.
+- The commands are for Linux shells. The explanation is short: check the options you do not know.
 
 ## Ctrl + click on the output
 

@@ -46,7 +46,7 @@
 
 ## TC-280 Futuristic look: large output is as quick as before
 
-**✅ Passed** · 10.7 s
+**✅ Passed** · 11.2 s
 
 **Steps**
 
@@ -55,7 +55,7 @@
 
 **Checked results**
 
-- ✅ 3 MB of output: 1.48 s with the look, 1.41 s without
+- ✅ 3 MB of output: 1.58 s with the look, 1.39 s without
 
 ![TC-280: Futuristic look: large output is as quick as before](images/tc-280.webp)
 
@@ -84,7 +84,7 @@
 
 ## TC-282 Futuristic look: connection states
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
