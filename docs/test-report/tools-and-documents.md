@@ -56,7 +56,7 @@
 
 ## TC-210 Text workbench (Notepad++ TextFX-style tools)
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -79,7 +79,7 @@
 
 ## TC-211 Text workbench: every tool with a known result
 
-**✅ Passed** · 3.3 s
+**✅ Passed** · 3.4 s
 
 **Steps**
 
@@ -147,7 +147,7 @@
 
 ## TC-214 Documents: new MOP and cheat sheet, open, folder, delete
 
-**✅ Passed** · 6.8 s
+**✅ Passed** · 6.5 s
 
 **Steps**
 
@@ -201,7 +201,7 @@
 
 ## TC-217 DVSynq Insight: root-cause workflows -> Brain
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -219,7 +219,7 @@
 
 ## TC-218 Safe diagnosis: local review, masking, signals and report
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 

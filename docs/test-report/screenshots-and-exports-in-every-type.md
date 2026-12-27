@@ -4,7 +4,7 @@
 
 ## TC-063 Screenshots: 5 kinds x PNG, PDF, clipboard, chat
 
-**✅ Passed** · 119.6 s
+**✅ Passed** · 116.3 s
 
 **Steps**
 
@@ -39,7 +39,7 @@
 
 ## TC-064 Screenshot options: name, hidden addresses, light and dark
 
-**✅ Passed** · 27.8 s
+**✅ Passed** · 27.3 s
 
 **Steps**
 
@@ -59,7 +59,7 @@
 
 ## TC-065 Terminal output: 48 combinations and every place
 
-**✅ Passed** · 10.5 s
+**✅ Passed** · 10.2 s
 
 **Steps**
 
@@ -103,7 +103,7 @@
 
 ## TC-067 Configuration: all parts, each part, passphrase, JSON, OpenSSH
 
-**✅ Passed** · 3.3 s
+**✅ Passed** · 3.4 s
 
 **Steps**
 

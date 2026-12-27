@@ -48,7 +48,7 @@
 
 **Checked results**
 
-- ✅ status bar: just 'DVSynq AI v1.1.53' (opens About)
+- ✅ status bar: just 'DVSynq AI v1.1.54' (opens About)
 - ✅ toolbar: no name or LinkedIn; Import and Export visible with their words
 - ✅ toolbar module buttons: Brain, Transfer, Kube, Pulse, Memory
 - ✅ every toolbar control fits and nothing overlaps
@@ -615,7 +615,7 @@
 
 ## TC-034 Menu Edit: every entry
 
-**✅ Passed** · 6.6 s
+**✅ Passed** · 6.3 s
 
 **Steps**
 
@@ -670,7 +670,7 @@
 
 ## TC-036 Menu View: every entry
 
-**✅ Passed** · 10.8 s
+**✅ Passed** · 10.7 s
 
 **Steps**
 
@@ -767,7 +767,7 @@
 
 ## TC-038 Menu AI: every entry
 
-**✅ Passed** · 3.6 s
+**✅ Passed** · 3.5 s
 
 **Steps**
 
@@ -789,7 +789,7 @@
 
 ## TC-039 Menu Window: every entry
 
-**✅ Passed** · 6.5 s
+**✅ Passed** · 6.3 s
 
 **Steps**
 
@@ -821,7 +821,7 @@
 
 ## TC-040 Menu Help: every entry
 
-**✅ Passed** · 7.3 s
+**✅ Passed** · 7.2 s
 
 **Steps**
 
@@ -916,7 +916,7 @@
 
 ## TC-044 Command palette: every entry runs
 
-**✅ Passed** · 14.7 s
+**✅ Passed** · 14.2 s
 
 **Steps**
 
@@ -954,7 +954,7 @@
 
 ## TC-046 Keyboard shortcuts: every one in the shortcut list
 
-**✅ Passed** · 30.5 s
+**✅ Passed** · 30.7 s
 
 **Steps**
 
@@ -1034,7 +1034,7 @@
 
 ## TC-048 Quick-access toolbar: every button and the search results buttons
 
-**✅ Passed** · 7.2 s
+**✅ Passed** · 7.0 s
 
 **Steps**
 

@@ -53,7 +53,7 @@
 
 ## TC-335 AI settings: provider list and browser sign-in
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -99,7 +99,7 @@
 
 ## TC-337 Custom AI API with company browser sign-in (SSO)
 
-**✅ Passed** · 4.0 s
+**✅ Passed** · 4.1 s
 
 **Steps**
 

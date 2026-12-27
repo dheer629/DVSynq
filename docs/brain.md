@@ -179,6 +179,8 @@ While you type, DVSynq suggests corrections for misspelled English words. This c
 | Search, filter and compare windows | Their **Ask AI** button |
 | **AI → Insight** | Ready-made investigations, such as restarts, hosts, tunnels and certificates |
 
+![Insight: ready-made investigations](images/insight.webp)
+
 ## Safe diagnosis
 
 Use **AI → Safe diagnosis** when you want to decide exactly which lines an AI sees. It has no tools and cannot run anything.

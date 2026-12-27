@@ -9,6 +9,7 @@ and AI answers are scripted. Give names to retake only those pictures.
 from __future__ import annotations
 
 import asyncio
+import base64
 import io
 import json
 import os
@@ -16,6 +17,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 os.environ["DVSYNQ_UI"] = "minimal"
@@ -79,6 +81,19 @@ T
 2026-12-24T08:14:03Z INFO  connecting to payments-db:5432
 2026-12-24T08:14:08Z ERROR payments-db:5432 connection refused (attempt 5 of 5)
 2026-12-24T08:14:08Z FATAL cannot start without the payments database, exiting with code 1
+T
+  ;;
+  *"get deploy,svc"*) cat <<'T'
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/checkout     0/1     1            0           14m
+deployment.apps/orders-api   2/2     2            2           90d
+deployment.apps/web          2/2     2            2           90d
+
+NAME                 TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)    AGE
+service/checkout     ClusterIP   10.96.12.40   <none>        8080/TCP   90d
+service/orders-api   ClusterIP   10.96.12.41   <none>        8080/TCP   90d
+service/redis        ClusterIP   10.96.12.42   <none>        6379/TCP   90d
+service/web          NodePort    10.96.12.43   <none>        80:30080/TCP   90d
 T
   ;;
   *"get deploy"*) cat <<'T'
@@ -823,6 +838,149 @@ async def run(only: set[str]) -> int:
             await nap(0.8)
             await save("theme-light")
         await part("look", look)
+
+        # ------------------------------------------------------------ everything else that has a window of its own
+        shut = "document.querySelectorAll('#modal-root .overlay').forEach(o => o.querySelector('[data-close]')?.click() ?? o.remove()); document.querySelector('#ctxmenu').classList.add('hidden')"
+
+        def sheet(name, pics, cols, gap=18, back=(9, 12, 18)):
+            """Several pictures on one sheet, in rows."""
+            rows = [pics[i:i + cols] for i in range(0, len(pics), cols)]
+            w = max(sum(p.width for p in r) + gap * (len(r) + 1) for r in rows)
+            h = sum(max(p.height for p in r) + gap for r in rows) + gap
+            im, y = Image.new("RGB", (w, h), back), gap
+            for r in rows:
+                x = gap
+                for p in r:
+                    im.paste(p, (x, y))
+                    x += p.width + gap
+                y += max(p.height for p in r) + gap
+            if not only or name in only:
+                im.save(OUT / f"{name}.webp", quality=88, method=6)
+                done.append(name)
+
+        async def grab(box):
+            return Image.open(io.BytesIO(await pg.screenshot(clip=box))).convert("RGB")
+
+        async def help_tabs():
+            await js("setTheme('dvsynq'); setUiMode('minimal')")
+            await nap(0.8)
+            await pg.mouse.move(5, 5)
+            for tab, name in (("start", "help-start"), ("cmds", "help-commands"), ("tricks", "help-tips"), ("marks", "help-marks"), ("brain", "help-brain"), ("cli", "help-command-line"), ("fix", "help-troubleshooting"), ("guide", "help-guide")):
+                await js(f"helpCenter('{tab}')")
+                await nap(1.0)
+                await js("document.activeElement.blur()")
+                await save(name, ".modal")
+                await js(shut)
+        await part("help tabs", help_tabs)
+
+        async def menus():
+            pics = []
+            await pg.set_viewport_size({"width": SIZE["width"], "height": 1000})
+            await nap(0.6)
+            for m in ("file", "edit", "view", "session", "tools", "ai", "window", "help"):
+                await js(f"openMenu('{m}')")
+                await nap(0.3)
+                r = await pg.locator("#ctxmenu").bounding_box()
+                pics.append(await grab({"x": r["x"], "y": max(0, r["y"] - 32), "width": r["width"], "height": min(1000 - max(0, r["y"] - 32), r["height"] + 32)}))
+                await js(shut)
+            sheet("menus", pics, 4)
+            await pg.set_viewport_size(SIZE)
+            await nap(0.6)
+            await js("document.querySelectorAll('#sess-tree .folder.collapsed > .row').forEach(r => r.click())")
+            await nap()
+            await pg.locator("#sess-tree .item").filter(has_text="lon-web-01").click(button="right")
+            await nap()
+            r = await pg.locator("#ctxmenu").bounding_box()
+            await save_box("session-menu", {"x": 0, "y": 0, "width": 900, "height": SIZE["height"] - 30})
+            await js(shut)
+
+        async def save_box(name, box):
+            im = await grab(box)
+            if not only or name in only:
+                im.save(OUT / f"{name}.webp", quality=88, method=6)
+                done.append(name)
+        await part("menus", menus)
+
+        async def settings_pages():
+            for tab, name in (("t", "settings-terminal"), ("h", "settings-highlighting")):
+                await js("settingsDlg()")
+                await js(f"document.querySelector('.modal .mtabs [data-mt={tab}]').click()")
+                await nap(0.5)
+                await save(name, ".modal")
+                await js(shut)
+        await part("settings", settings_pages)
+
+        async def tools():
+            await js("networkDlg()")
+            await pg.fill("#n-h", "lon-web-01.example.net")
+            await pg.fill("#n-p", "2222")
+            await pg.click(".modal .btn.primary")
+            await nap(1.2)
+            await save("network-tools", ".modal")
+            await js(shut)
+            b64 = lambda o: base64.urlsafe_b64encode(json.dumps(o).encode()).decode().rstrip("=")
+            now = int(time.time())
+            await js("jwtDlg()")
+            await pg.fill("#j-t", b64({"alg": "RS256", "typ": "JWT", "kid": "demo-key"}) + "." + b64({"iss": "https://login.example.net/shop", "sub": "anna", "aud": "orders-api", "azp": "shop-web", "iat": now - 600, "exp": now + 3000, "scope": "openid orders.read",
+                          "realm_access": {"roles": ["operator"]}, "groups": ["/shop/london"]}) + ".c2lnbmF0dXJl")
+            await pg.click(".modal .btn.primary")
+            await nap(0.8)
+            await save("jwt-decoder", ".modal")
+            await js(shut)
+            await js("scriptsDlg()")
+            await nap(0.6)
+            await pg.fill("#sc-name", "uptime_of_the_web_servers.py")
+            await pg.fill("#sc-code", "for name in ('lon-web-01', 'osl-web-01', 'dub-web-01'):\n    tab = next(t for t in dt.tabs() if t['title'] == name)['id']\n    result = dt.run(tab, 'uptime -p')\n    dt.log(name, result['stdout'].strip())\n")
+            await pg.locator(".modal .btn.primary").click()
+            await nap(6)
+            await save("scripts", ".modal")
+            await js(shut)
+            await js(f"editTunnel({{ name: 'kube-api-london', type: 'L', listen_host: '127.0.0.1', listen_port: 6443, dest_host: '10.0.10.11', dest_port: 6443, session: S.tabs.get('{lon}').info.session_id }})")
+            await nap()
+            await save("new-tunnel", ".modal")
+            await js(shut)
+            await js("post('/api/layouts', { action: 'save', name: 'Web servers, all sites' }).then(() => post('/api/layouts', { action: 'save', name: 'London incident' })).then(async () => { S.state.layouts = (await api('/api/state')).layouts; layoutsDlg(); })")
+            await nap(1.0)
+            await save("layouts", ".modal")
+            await js(shut)
+            await js(f"tabAction('{lon}', 'log_start')")
+            await type_in(lon, "uptime")
+            await nap(0.8)
+            await js("logsDlg()")
+            await nap(0.6)
+            await save("session-logs", ".modal")
+            await js(shut)
+            await js(f"tabAction('{lon}', 'log_stop')")
+            await js("insightDlg()")
+            await nap(0.5)
+            await save("insight", ".modal")
+        await part("tools", tools)
+
+        async def views2():
+            await type_in(lon, "kubectl -n shop get deploy,svc")
+            await nap(0.6)
+            await js("outputView()")
+            await nap()
+            await save("output-two-tables", ".modal")
+            await js(shut)
+            await type_in(osl, "cat app.conf", "ls releases/4.12.0")
+            await type_in(lon, "cat app.conf", "tail -n 6 orders.log")
+            await js("setView('split-v')")
+            await nap(0.8)
+            await save("split-view")
+            await js("setView('tabs')")
+            await js(f"activate('{lon}')")
+            await type_in(lon, "kubectl -n shop get pods", "tail -n 6 orders.log")
+            pics = []
+            for th in ("dvsynq", "windows-light", "windows-dark", "light", "midnight", "solarized-light", "solarized-dark", "dracula", "nord", "high-contrast", "matrix", "system"):
+                await js(f"setTheme('{th}', 'auto')")
+                await nap(0.9)
+                await js("document.querySelectorAll('.toast').forEach(t => t.remove())")
+                im = await grab({"x": 0, "y": 0, "width": 1100, "height": 420})
+                pics.append(im.resize((im.width // 2, im.height // 2), Image.LANCZOS))
+            sheet("themes", pics, 3)
+            await js("setTheme('dvsynq', 'auto')")
+        await part("views and themes", views2)
         await b.close()
     stop()
     print(f"SCREENSHOTS: {len(done)} saved, {len(failed)} failed, page errors: {len(errors)}")

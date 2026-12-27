@@ -19,7 +19,7 @@
 
 ## TC-305 Approve read-only commands for this task
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -37,7 +37,7 @@
 
 ## TC-306 Every command explained; copy it, save it, save the chat
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -63,7 +63,7 @@
 
 ## TC-307 Brain opens sessions only after approval, several with one card
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -110,7 +110,7 @@
 
 ## TC-309 Colour code: safe, check first, not safe
 
-**✅ Passed** · 4.2 s
+**✅ Passed** · 4.3 s
 
 **Steps**
 

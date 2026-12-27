@@ -37,7 +37,7 @@
 
 ## TC-071 Session settings: all 25 pages, every field saved and restored
 
-**✅ Passed** · 6.5 s
+**✅ Passed** · 6.6 s
 
 **Steps**
 
@@ -137,7 +137,7 @@
 
 ## TC-073 Character set, server title, line ends, plain paste
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -158,7 +158,7 @@
 
 ## TC-074 Close on exit and warn before closing
 
-**✅ Passed** · 6.3 s
+**✅ Passed** · 6.4 s
 
 **Steps**
 
@@ -207,7 +207,7 @@
 
 ## TC-077 Credential vault: add, use, delete
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -325,7 +325,7 @@
 
 ## TC-083 Import OpenSSH config (with LocalForward)
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.1 s
 
 **Steps**
 
@@ -340,7 +340,7 @@
 
 ## TC-084 Import from MobaXterm, SecureCRT and OpenSSH
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -448,7 +448,7 @@
 
 ## TC-090 Configuration export: everything to one file, passwords encrypted with a passphrase
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -525,7 +525,7 @@
 
 ## TC-094 Layouts: save, load, delete
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.3 s
 
 **Steps**
 
@@ -563,7 +563,7 @@
 
 ## TC-096 Settings: all four pages, every setting saved, reloaded and used
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 3.9 s
 
 **Steps**
 
@@ -594,7 +594,7 @@
 
 ## TC-097 Settings that act on connecting: SFTP, logging, latency, confirm, default user
 
-**✅ Passed** · 15.8 s
+**✅ Passed** · 17.3 s
 
 **Steps**
 

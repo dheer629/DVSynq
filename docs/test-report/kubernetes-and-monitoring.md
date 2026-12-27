@@ -4,7 +4,7 @@
 
 ## TC-202 DVSynq Kube: health sweep + pods (kubectl stand-in: no cluster on this machine)
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 

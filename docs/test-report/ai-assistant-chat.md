@@ -4,7 +4,7 @@
 
 ## TC-247 Type and send while an approval is waiting
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -46,7 +46,7 @@
 
 ## TC-249 Send now interrupts and redirects
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -61,7 +61,7 @@
 
 ## TC-250 Stop pauses the queue, Resume continues
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -78,7 +78,7 @@
 
 ## TC-251 Edit any message, keep every version
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -126,7 +126,7 @@
 
 ## TC-254 Conversations: rename, star, search, open; model picker
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -297,7 +297,7 @@
 
 ## TC-264 Attachments (image + log) and text-only model fallback
 
-**✅ Passed** · 4.1 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -314,7 +314,7 @@
 
 ## TC-265 AI chat attachments: image, log, PDF, XLSX, ZIP, terminal capture
 
-**✅ Passed** · 4.0 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 

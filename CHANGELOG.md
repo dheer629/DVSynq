@@ -2,6 +2,11 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.1.54 (2026-12-27)
+
+- **Documentation:** 22 more pictures, and a [page with all of them](https://github.com/dheer629/DVSynq/blob/main/docs/screenshots.md).
+- Help menu: F1 stands only next to **Help**.
+
 ## 1.1.53 (2026-12-27)
 
 Found by running every reading Kubernetes command on a real cluster, and Brain with a live model:

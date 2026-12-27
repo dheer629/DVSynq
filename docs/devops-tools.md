@@ -47,6 +47,8 @@ Press **Ctrl+Shift+9**, or right-click with Shift and choose **Last output as ta
 
 ![Pods as a table, sorted by restarts](images/output-table.webp)
 
+![Deployments and services from one command, with a button for each table](images/output-two-tables.webp)
+
 ![JSON as a tree, with the paths that contain a word](images/output-json.webp)
 
 ## Production guard

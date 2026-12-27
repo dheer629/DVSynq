@@ -38,7 +38,7 @@
 
 ## TC-101 Quick connect understands host, port and ssh command forms
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -123,7 +123,7 @@
 
 ## TC-106 RDP, VNC, PuTTY, WinSCP and folders open in their own programs (recorded start commands)
 
-**✅ Passed** · 0.6 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -160,7 +160,7 @@
 
 ## TC-108 X11 forwarding with a real X server
 
-**✅ Passed** · 11.0 s
+**✅ Passed** · 10.9 s
 
 **Steps**
 
@@ -201,7 +201,7 @@
 
 ## TC-110 Automatic reconnect after the server drops the connection
 
-**✅ Passed** · 3.3 s
+**✅ Passed** · 3.4 s
 
 **Steps**
 

@@ -14,6 +14,8 @@
 
 ![Three terminals in the grid view](images/grid-view.webp)
 
+![Two terminals side by side, after Window → Split vertical](images/split-view.webp)
+
 These marks tell you where you are. They are independent of each other.
 
 | Mark | Meaning |
@@ -94,6 +96,10 @@ To sort output or read JSON, open it [as a table or a tree](devops-tools.md#outp
 
 **Tools** also has a JWT decoder and network tools such as ping, port check and DNS lookup. The JWT decoder shows the claims of a token but does not verify its signature.
 
+![Network tools: a port check](images/network-tools.webp)
+
+![The JWT decoder with the claims and the time left](images/jwt-decoder.webp)
+
 ## Read and format
 
 - **Ctrl+plus**, **Ctrl+minus** or **Ctrl+mouse wheel** changes the text size of all tabs. **Ctrl+0** resets it.
@@ -150,5 +156,7 @@ An export contains what is still in the terminal's scrollback. To keep everythin
 ## Session logs
 
 Right-click a tab and start logging, or turn it on for a session in **Change Settings → Logging**. **File → Session logs** lists the recordings. They are stored in `%APPDATA%\DVSynq\logs`.
+
+![The list of session logs](images/session-logs.webp)
 
 Logs can contain passwords that someone typed or printed. Read them before you share them.

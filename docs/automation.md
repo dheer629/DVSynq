@@ -57,4 +57,6 @@ dt.log(result)
 | `dt.broadcast(text)` | Types into several terminals |
 | `dt.tabs()`, `dt.sleep(s)`, `dt.log(...)` | Open tabs, pause, write to the script output |
 
+![A script asks three servers for their uptime](images/scripts.webp)
+
 Scripts are stored in `%APPDATA%\DVSynq\scripts`. They run with your rights, so review a script from someone else as you would any program. Do not put passwords in them.

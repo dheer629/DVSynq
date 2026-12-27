@@ -25,7 +25,7 @@
 
 ## TC-282 Futuristic look: no line, click or text is hidden
 
-**✅ Passed** · 3.6 s
+**✅ Passed** · 3.8 s
 
 **Steps**
 
@@ -46,7 +46,7 @@
 
 ## TC-283 Futuristic look: large output is as quick as before
 
-**✅ Passed** · 10.8 s
+**✅ Passed** · 10.7 s
 
 **Steps**
 
@@ -55,7 +55,7 @@
 
 **Checked results**
 
-- ✅ 3 MB of output: 1.48 s with the look, 1.30 s without
+- ✅ 3 MB of output: 1.54 s with the look, 1.29 s without
 
 ![TC-283: Futuristic look: large output is as quick as before](images/tc-283.webp)
 

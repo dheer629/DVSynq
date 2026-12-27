@@ -14,6 +14,8 @@ To add one to a session, open **Change Settings → SSH → Tunnels**, enter the
 
 ![The Tunnels page of a gateway session with two running forwards](images/session-tunnels.webp)
 
+![A new tunnel to the API server of a cluster](images/new-tunnel.webp)
+
 In a local forward, `127.0.0.1` as the destination means the SSH server, not your PC. Listen on `127.0.0.1` unless other computers need the port.
 
 ## Sessions that depend on a gateway

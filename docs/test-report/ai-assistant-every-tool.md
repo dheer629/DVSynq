@@ -4,7 +4,7 @@
 
 ## TC-314 Tools: sessions, folders, vault list, import
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -27,7 +27,7 @@
 
 ## TC-315 Tools: open, connect, duplicate, reconnect, close tabs
 
-**✅ Passed** · 4.0 s
+**✅ Passed** · 4.2 s
 
 **Steps**
 
@@ -49,7 +49,7 @@
 
 ## TC-316 Tools: drive the window (views, panels, tabs, notification)
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -104,7 +104,7 @@
 
 ## TC-318 Tools: text operations and token decoder
 
-**✅ Passed** · 2.9 s
+**✅ Passed** · 2.8 s
 
 **Steps**
 
@@ -159,7 +159,7 @@
 
 ## TC-321 Tools: network checks, tunnels, Tunnel Doctor and fix
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 3.8 s
 
 **Steps**
 
@@ -210,7 +210,7 @@
 
 ## TC-323 Tools: files on this PC
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -301,7 +301,7 @@
 
 ## TC-327 Tools: read a web page, web search
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -330,7 +330,7 @@
 
 ## TC-329 Agent drives the UI: find in all tabs, dock panel, reset layout
 
-**✅ Passed** · 3.6 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -367,7 +367,7 @@
 
 ## TC-331 AI helper: apply the Tunnel Doctor fix after approval
 
-**✅ Passed** · 7.5 s
+**✅ Passed** · 7.4 s
 
 **Steps**
 
@@ -385,7 +385,7 @@
 
 ## TC-332 AI helper: create a tunnel from a sentence
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 

@@ -21,7 +21,7 @@
 
 ## TC-163 SFTP remote editor, rename, delete
 
-**✅ Passed** · 2.7 s
+**✅ Passed** · 2.8 s
 
 **Steps**
 
@@ -40,7 +40,7 @@
 
 ## TC-164 DVSynq Transfer: SFTP upload + download (byte-identical)
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -56,7 +56,7 @@
 
 ## TC-165 DVSynq Transfer: SCP mode - list, upload, download, mkdir, move, edit, delete
 
-**✅ Passed** · 2.8 s
+**✅ Passed** · 2.7 s
 
 **Steps**
 
@@ -165,7 +165,7 @@
 
 ## TC-171 DVSynq Transfer: double-click navigation, New folder, drop from Explorer, drag out to Explorer
 
-**✅ Passed** · 6.4 s
+**✅ Passed** · 6.3 s
 
 **Steps**
 
@@ -221,7 +221,7 @@
 
 ## TC-174 Transfer panel: Up, path box, drop files, Ctrl+S in the editor
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 

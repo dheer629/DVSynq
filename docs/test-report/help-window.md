@@ -64,7 +64,7 @@
 
 ## TC-288 Help: all features are explained
 
-**✅ Passed** · 0.0 s
+**✅ Passed** · 0.1 s
 
 **Steps**
 
@@ -81,7 +81,7 @@
 
 ## TC-289 Help: every button
 
-**✅ Passed** · 16.8 s
+**✅ Passed** · 16.7 s
 
 **Steps**
 

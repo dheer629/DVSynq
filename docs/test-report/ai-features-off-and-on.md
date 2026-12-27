@@ -129,7 +129,7 @@
 
 ## TC-302 Off: everything else works
 
-**✅ Passed** · 2.9 s
+**✅ Passed** · 3.1 s
 
 **Steps**
 

@@ -50,7 +50,7 @@ You can use everything except Brain without an AI account. The **AI ON** button 
 2. Compare the file with `SHA256SUMS.txt` from the same release:
 
    ```powershell
-   Get-FileHash .\DVSynq-Setup-1.1.53.exe -Algorithm SHA256
+   Get-FileHash .\DVSynq-Setup-1.1.54.exe -Algorithm SHA256
    ```
 
 3. Start DVSynq, press **Ctrl+T**, type `user@host` and press Enter.
@@ -68,7 +68,7 @@ The builds are not code-signed, so Windows may show a SmartScreen warning. [Gett
 | ![Kubernetes health sweep next to the terminal](docs/images/kube-health.webp) | ![The same workspace in the light theme](docs/images/theme-light.webp) |
 | Kubernetes health sweep | Light theme, one of 12 |
 
-Screenshots show the current version with an invented demo company. Cluster data and AI answers are samples.
+[All screenshots on one page](docs/screenshots.md). They show the current version with an invented demo company. Cluster data and AI answers are samples.
 
 ## Tested
 

@@ -23,6 +23,8 @@ If the session has no user name, the terminal asks `login as:`, as PuTTY does. A
 - Point at a session to see its address. After a moment a card shows the user, proxy, tunnels and notes.
 - A green bar marks sessions that are open.
 - Right-click a session to connect, edit, duplicate, move or delete it, open it in PuTTY or WinSCP, or copy it as an `ssh` command.
+![The right-click menu of a session](images/session-menu.webp)
+
 - **View → Always show host/IP in the session tree** keeps the addresses visible.
 
 ## Save and change a session
