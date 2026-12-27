@@ -157,4 +157,7 @@ def test_long_input_is_quick():
     t = time.time()
     for c in ("ls " + "a " * 12000, "git " * 6000, "'" * 24001, "kubectl " + "-x y " * 4000, "aws " * 5000):
         classify(c, [], [])
-    assert time.time() - t < 8
+    assert time.time() - t < 40          # one name thousands of times is the worst case: 6 s here, 10 s on a busy build machine. It must not explode
+    t = time.time()
+    classify("grep -E " + "'a b' " * 3000 + "/var/log/x", [], [])
+    assert time.time() - t < 3           # long, but ordinary
