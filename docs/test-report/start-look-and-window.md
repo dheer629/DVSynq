@@ -20,7 +20,7 @@
 
 ## TC-002 Brand: home screen (logo, tagline, Import / Export / New session)
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -39,7 +39,7 @@
 
 ## TC-003 Brand: subtle toolbar + status bar (name and LinkedIn only in About)
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.1 s
 
 **Steps**
 
@@ -48,7 +48,7 @@
 
 **Checked results**
 
-- ✅ status bar: just 'DVSynq AI v1.1.54' (opens About)
+- ✅ status bar: just 'DVSynq AI v1.1.55' (opens About)
 - ✅ toolbar: no name or LinkedIn; Import and Export visible with their words
 - ✅ toolbar module buttons: Brain, Transfer, Kube, Pulse, Memory
 - ✅ every toolbar control fits and nothing overlaps
@@ -156,7 +156,7 @@
 
 ## TC-009 Minimal look (SuperPuTTY style): menu bar + quick connect + sessions; View -> Full toolbar
 
-**✅ Passed** · 3.2 s
+**✅ Passed** · 3.3 s
 
 **Steps**
 
@@ -465,7 +465,7 @@
 
 ## TC-026 Workspace: resize docks with splitters
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -535,7 +535,7 @@
 
 ## TC-030 Workspace: layout persists across restart + View menu
 
-**✅ Passed** · 3.6 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -615,7 +615,7 @@
 
 ## TC-034 Menu Edit: every entry
 
-**✅ Passed** · 6.3 s
+**✅ Passed** · 6.5 s
 
 **Steps**
 
@@ -642,7 +642,7 @@
 
 ## TC-035 Menu Session: every entry
 
-**✅ Passed** · 6.2 s
+**✅ Passed** · 6.1 s
 
 **Steps**
 
@@ -670,7 +670,7 @@
 
 ## TC-036 Menu View: every entry
 
-**✅ Passed** · 10.7 s
+**✅ Passed** · 10.5 s
 
 **Steps**
 
@@ -716,7 +716,7 @@
 
 ## TC-037 Menu Tools: every entry
 
-**✅ Passed** · 20.4 s
+**✅ Passed** · 20.7 s
 
 **Steps**
 
@@ -733,6 +733,7 @@
 - ✅ Tools > JWT decoder
 - ✅ Tools > Scripts
 - ✅ Tools > New MOP
+- ✅ Tools > Check a MOP
 - ✅ Tools > New cheat sheet
 - ✅ Tools > Command builder
 - ✅ Tools > Command deck
@@ -744,6 +745,8 @@
 - ✅ Tools > Screenshot of the DVSynq window
 - ✅ Tools > Multi-tab command mode
 - ✅ Tools > MultiExec explains that it needs two checked terminals
+
+![TC-037: check a mop](images/tc-037-check-a-mop.webp)
 
 ![TC-037: compare tabs](images/tc-037-compare-tabs.webp)
 
@@ -789,7 +792,7 @@
 
 ## TC-039 Menu Window: every entry
 
-**✅ Passed** · 6.3 s
+**✅ Passed** · 6.4 s
 
 **Steps**
 
@@ -821,7 +824,7 @@
 
 ## TC-040 Menu Help: every entry
 
-**✅ Passed** · 7.2 s
+**✅ Passed** · 7.3 s
 
 **Steps**
 
@@ -895,7 +898,7 @@
 
 **Checked results**
 
-- ✅ all 117 menu entries of the running app were used
+- ✅ all 118 menu entries of the running app were used
 
 ## TC-043 Command palette (Ctrl+Shift+P)
 
@@ -916,7 +919,7 @@
 
 ## TC-044 Command palette: every entry runs
 
-**✅ Passed** · 14.2 s
+**✅ Passed** · 14.7 s
 
 **Steps**
 
@@ -929,7 +932,7 @@
 
 - ✅ the palette has an entry for sessions, tabs, snippets, layouts, themes, views and actions
 - ✅ the entry turns AI off
-- ✅ 148 entries run without an error
+- ✅ 149 entries run without an error
 - ✅ typing 'theme nord' and Enter
 - ✅ typing 'theme dvsynq' and Enter
 - ✅ a session opens from the palette
@@ -954,7 +957,7 @@
 
 ## TC-046 Keyboard shortcuts: every one in the shortcut list
 
-**✅ Passed** · 30.7 s
+**✅ Passed** · 30.5 s
 
 **Steps**
 
@@ -1034,7 +1037,7 @@
 
 ## TC-048 Quick-access toolbar: every button and the search results buttons
 
-**✅ Passed** · 7.0 s
+**✅ Passed** · 7.1 s
 
 **Steps**
 
@@ -1069,7 +1072,7 @@
 
 ## TC-049 The window loses its connection to DVSynq
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 

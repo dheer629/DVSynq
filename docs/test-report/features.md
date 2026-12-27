@@ -1,4 +1,4 @@
-# Features of DVSynq 1.1.54
+# Features of DVSynq 1.1.55
 
 [Test report](README.md)
 
@@ -13,7 +13,7 @@ This list is read from the running application, so nothing is missing. The tests
 | Session | New session…, Change Settings…, Tunnels / port forwarding…, Check tunnels, Duplicate session, Reconnect, Rename tab…, Tab colour…, Save as session…, Open file transfer for this session, Record macro, Start logging, Stop logging, Close tab |
 | Window | Tabs, Grid, Split vertical, Split horizontal, Find a tab…, Reopen closed tab, Next part of the window, Next tab, Previous tab, Close all tabs |
 | View | Minimal look (SuperPuTTY style), Quick-access toolbar (all buttons), Always show host/IP in the session tree, Command bar (bottom), Always start in the minimal view, Sessions, Tunnels, Snippets / Flow, Transfer (SFTP/SCP), Kube, Pulse (monitoring), Memory (knowledge base, history), Documents / MOPs, Hot-button toolbar, Button bar (snippet buttons), Command bar, Tabs, Grid, Split vertical, Split horizontal, Focus terminals, Full screen, Reset view to default, Theme…, AI features, Futuristic look |
-| Tools | Command deck…, Command builder…, Last output as table or tree…, Find in all tabs…, Filter lines (grep output)…, Compare tabs (diff)…, Screenshot of this terminal, Screenshots of all tabs, Screenshot of the DVSynq window, Text workbench…, Regex tester…, Multi-tab command mode, MultiExec (mirror keystrokes), New tunnel…, Network tools…, JWT decoder…, Scripts…, New MOP…, New cheat sheet…, Command palette… |
+| Tools | Command deck…, Command builder…, Last output as table or tree…, Find in all tabs…, Filter lines (grep output)…, Compare tabs (diff)…, Screenshot of this terminal, Screenshots of all tabs, Screenshot of the DVSynq window, Text workbench…, Regex tester…, Multi-tab command mode, MultiExec (mirror keystrokes), New tunnel…, Network tools…, JWT decoder…, Scripts…, New MOP…, Check a MOP…, New cheat sheet…, Command palette… |
 | AI | DVSynq Brain (AI assistant), Explain selected output, Diagnose the active tab, Safe diagnosis · Evidence only…, Insight - root cause analysis…, AI settings (provider, key, sign in)…, Turn off AI features |
 | Help | Help, Keyboard shortcuts, DevOps commands, Command builder, Tips and tricks, User guide, Troubleshooting, Show the key of every button, Command palette, Releases and updates on GitHub, Open data and log folder, About DVSynq AI |
 
@@ -258,6 +258,7 @@ Tools that reach a host, a file, a network or a program always ask first.
 | tunnel_control | Start / stop / delete a saved tunnel. |
 | ui_action | Drive the UI |
 | upload_attachment | Upload an attached file to the host of an SSH tab via SFTP (remote_path ending with / = keep name). |
+| validate_mop | Check a MOP / runbook with DVSynq's own rules (no AI, runs nothing) |
 | view_image | Look at an image (attachment id, or a local image path on this PC) |
 | wait_for_output | Wait until regex appears in the terminal output (after send_keys). |
 | web_search | Search the web (vendor docs, error messages, release notes, CVEs). |
@@ -269,6 +270,7 @@ Tools that reach a host, a file, a network or a program always ask first.
 |---|---|
 | `dvsynq ai` | Chat with the AI assistant |
 | `dvsynq ask` | One question to the AI assistant |
+| `dvsynq check-mop` | check a procedure (MOP, runbook) without running anything; exit code 1 when something must be fixed |
 | `dvsynq config` | show dvsynq.yaml, or export / import the whole configuration |
 | `dvsynq connect` | open a session tab in DVSynq |
 | `dvsynq help` | Help |

@@ -4,7 +4,7 @@
 
 ## TC-050 Menus: an underlined letter on every entry
 
-**✅ Passed** · 8.2 s
+**✅ Passed** · 8.4 s
 
 **Steps**
 
@@ -27,7 +27,7 @@
 - ✅ Alt+S, session: each of 14 entries has its own underlined letter
 - ✅ Alt+S, session: every letter runs its own entry
 - ✅ Alt+S, session: the letter is part of the name
-- ✅ Alt+T, tools: each of 20 entries has its own underlined letter
+- ✅ Alt+T, tools: each of 21 entries has its own underlined letter
 - ✅ Alt+T, tools: every letter runs its own entry
 - ✅ Alt+T, tools: the letter is part of the name
 - ✅ Alt+A, ai: each of 7 entries has its own underlined letter
@@ -58,7 +58,7 @@
 
 ## TC-051 Right-click menus: an underlined letter on every entry
 
-**✅ Passed** · 6.0 s
+**✅ Passed** · 6.1 s
 
 **Steps**
 
@@ -207,7 +207,7 @@
 
 ## TC-055 Hovering: name and keys of every button
 
-**✅ Passed** · 17.8 s
+**✅ Passed** · 18.1 s
 
 **Steps**
 
@@ -216,7 +216,7 @@
 
 **Checked results**
 
-- ✅ hovering shows the name and the keys for each of 111 buttons
+- ✅ hovering shows the name and the keys for each of 113 buttons
 - ✅ the tooltip goes away
 - ✅ #btn-settings: Ctrl+,
 - ✅ #hb-recon: Ctrl+Shift+R
@@ -347,7 +347,7 @@
 
 ## TC-060 F5, F6, F10, F11, Shift+F10, menu key, scrolling
 
-**✅ Passed** · 7.9 s
+**✅ Passed** · 8.0 s
 
 **Steps**
 
@@ -372,7 +372,7 @@
 
 ## TC-061 Print, save as, close and reopen
 
-**✅ Passed** · 4.1 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 

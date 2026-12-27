@@ -36,6 +36,7 @@ Review prompts, logs, attachments and retrieved passages before sharing them. Ma
 - "Trace session id abc123 across all open tabs"
 - "Analyze /var/log/messages on this host for the last hour"
 - "Make a MOP in txt and pdf of the commands we ran"
+- "Check the attached MOP" or "Validate the upgrade MOP in my knowledge base"
 - "Open all sessions in folder PROD/ALPHA in grid view and run uptime on all"
 
 ## Explain selection

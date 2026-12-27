@@ -287,6 +287,8 @@ kube-system   coredns-66bc5c9577-8fpzv    1/1     Running            0          
             await pg.keyboard.type("rm -f ~/fast_x\n", delay=0)
             await pg.wait_for_timeout(500)
             S(r, "also when Enter comes before the server has echoed the text", len(dialogs) == 1, dialogs)
+            half = await js(f"(() => {{ const c = window.confirm; let m = ''; window.confirm = x => {{ m = x; return false; }}; try {{ prodQuestion(S.tabs.get('{A.id}'), ['touch ~/a; rm -f ~', 'touch ~/a; rm -f ~/guard_a']); }} finally {{ window.confirm = c; }} return m; }})()")
+            S(r, "... and the whole command is shown, not the part on the screen", "rm -f ~/guard_a" in half, half)
             await pg.keyboard.press("Control+c")
             await pg.wait_for_timeout(300)
             dialogs.clear()

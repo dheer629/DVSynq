@@ -37,7 +37,7 @@
 
 ## TC-071 Session settings: all 25 pages, every field saved and restored
 
-**✅ Passed** · 6.6 s
+**✅ Passed** · 6.5 s
 
 **Steps**
 
@@ -113,7 +113,7 @@
 
 ## TC-072 Session options work on a live server (size, environment, compression, keys, look, log)
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -137,7 +137,7 @@
 
 ## TC-073 Character set, server title, line ends, plain paste
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -158,7 +158,7 @@
 
 ## TC-074 Close on exit and warn before closing
 
-**✅ Passed** · 6.4 s
+**✅ Passed** · 6.3 s
 
 **Steps**
 
@@ -244,7 +244,7 @@
 
 ## TC-079 Folder menu: new, rename, connect all, delete with or without sessions
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -525,7 +525,7 @@
 
 ## TC-094 Layouts: save, load, delete
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -544,7 +544,7 @@
 
 ## TC-095 Restart: the last workspace can be restored
 
-**✅ Passed** · 1.3 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -563,7 +563,7 @@
 
 ## TC-096 Settings: all four pages, every setting saved, reloaded and used
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 3.5 s
 
 **Steps**
 
@@ -594,7 +594,7 @@
 
 ## TC-097 Settings that act on connecting: SFTP, logging, latency, confirm, default user
 
-**✅ Passed** · 17.3 s
+**✅ Passed** · 16.6 s
 
 **Steps**
 

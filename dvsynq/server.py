@@ -18,7 +18,7 @@ from pathlib import Path
 import aiohttp
 from aiohttp import WSMsgType, web
 
-from . import __version__, brand, cheatsheet as cheatmod, importers, transfer as xfer, kube as kubemod, mop as mopmod, nettools, pulse as pulsemod, scp as scpmod
+from . import __version__, brand, cheatsheet as cheatmod, importers, transfer as xfer, kube as kubemod, mop as mopmod, mopcheck, nettools, pulse as pulsemod, scp as scpmod
 from .ai.agent import Agent
 from .ai import browser_auth as authn
 from .ai.privacy import Masker, decode_jwt
@@ -464,6 +464,71 @@ class App:
             except Exception as e:                       # the documents are written; say what failed
                 res["memory_error"] = f"{type(e).__name__}: {e}"
         return res
+
+    # ---- MOP validator (mopcheck.py): offline, runs no command
+    def mop_sources(self) -> dict:
+        """Procedures that can be checked: the user's documents in Memory, and the files in Documents."""
+        docs = [{"id": d["doc"], "name": d["doc"].split(":", 1)[1], "title": d["title"], "error": d.get("error", ""), "mop": self._is_mop(d["doc"])} for d in self.kb.list_docs() if d["source"] != "builtin"]
+        files = [f for f in self.documents() if Path(f["name"]).suffix.lower() in (".txt", ".md", ".html", ".pdf", ".sh", ".ps1") and not f["name"].startswith("CS-")]
+        return {"memory": sorted(docs, key=lambda d: (not d["mop"], d["name"].lower())), "documents": files}
+
+    @staticmethod
+    def _is_mop(doc: str) -> bool:
+        n = doc.split(":", 1)[-1].lower()
+        return n.startswith("mop/") or bool(re.search(r"(?<![a-z])(mop|sop|runbook|procedure|method.of.procedure|playbook|upgrade|rollback|maintenance)", n)) and not n.startswith("cheatsheets/")
+
+    def mop_text(self, src: str) -> tuple[str, str]:
+        """(name, text) for user:FILE (Memory), document:FILE (Documents) or attachment:ID."""
+        kind, _, rest = (src or "").partition(":")
+        if kind == "document":
+            from .kb import extract_text
+            p = self.store.root / "documents" / Path(rest).name
+            if not p.is_file():
+                raise FileNotFoundError(f"{rest} is not in Documents")
+            return p.name, extract_text(p)
+        if kind == "attachment":
+            m = self.attachments.get(rest)
+            return m["name"], self.attachments.text(m["id"]).removeprefix("OCR text (local):\n")
+        return rest, self.kb.read(src)
+
+    def mop_file(self, name: str, data: bytes) -> str:
+        """Text of a file that is only checked, not kept."""
+        import tempfile
+        from .kb import SKIP_EXT, extract_text
+        ext = Path(name).suffix.lower()
+        if ext in (".doc", ".xls", ".ppt", ".rtf", ".odt"):
+            raise ValueError(f"{ext} files cannot be read. Save it as .docx or PDF and try again.")
+        if ext in SKIP_EXT:
+            raise ValueError(f"{ext} is not a document. Use Markdown, text, Word, Excel, PowerPoint, PDF, HTML, a script or a picture.")
+        if len(data) > 60 * 1024 * 1024:
+            raise ValueError("The file is larger than 60 MB.")
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / ("file" + (ext if re.fullmatch(r"\.\w{1,8}", ext) else ".txt"))
+            p.write_bytes(data)
+            return extract_text(p)
+
+    def _known_names(self, skip: str = "") -> dict:
+        """Names that other procedures and the saved sessions use, to find typing mistakes."""
+        out: dict[str, set] = {"namespace": set(), "context": set(), "host": set()}
+        for c in list(self.kb.chunks):
+            if c["source"] != "builtin" and c["doc"] != skip:
+                for k, v in mopcheck.names_in(c["text"]).items():
+                    out[k].update(v)
+        for s in self.store.sessions:
+            out["host"].update(str(x).lower() for x in (s.get("name"), s.get("host")) if x and re.fullmatch(r"[\w-]+([.-][\w-]+)+", str(x)))
+        return {k: sorted(v) for k, v in out.items()}
+
+    def check_mop(self, name: str, text: str, src: str = "", reference: str = "") -> dict:
+        ref = self.mop_text(reference) if reference else None
+        r = mopcheck.check(text, name, ref, self._known_names(src))
+        r["source"], r["summary"] = src, mopcheck.summary(r)
+        r["related"] = []
+        if words := re.sub(r"[^\w -]+", " ", r["title"]).strip():
+            for h in self.kb.search(words[:200], k=8):
+                if h["source"] != "builtin" and h["doc"] != src and not any(x["doc"] == h["doc"] for x in r["related"]) and h["doc"].split(":", 1)[-1] != name:
+                    r["related"].append({"doc": h["doc"], "title": h["title"], "line": h["line"]})
+        r["related"] = r["related"][:4]
+        return r
 
     def create_cheatsheet(self, cheatsheet: dict, formats=None, memory: bool | None = None) -> dict:
         """User cheat sheet: files in Documents + an article in the RAG folder kb/Cheatsheets (worker thread)."""
@@ -1333,6 +1398,46 @@ def build_app(core: App) -> web.Application:
         core.mop_created(res)
         return J(res)
 
+    async def mop_check_get(req):
+        return J(await io(core.mop_sources))
+
+    async def mop_check_post(req):
+        """Check procedures: {sources: ["user:MOP/x.md", "document:y.pdf"]}, {text, name} or uploaded files; reference: a source."""
+        from urllib.parse import unquote
+        todo, ref = [], ""
+        if req.content_type.startswith("multipart/"):
+            form = await req.post()
+            ref = form.get("reference") or ""
+            todo = [(Path(unquote(f.filename or "file")).name, f.file.read(), "") for f in form.getall("file", [])]
+        else:
+            b = await body(req)
+            ref = b.get("reference") or ""
+            todo = [("", None, str(x)) for x in b.get("sources") or []]
+            if b.get("text"):
+                todo.append((str(b.get("name") or "Pasted text"), str(b["text"]), ""))
+        if not todo:
+            return J({"error": "Choose a document, attach a file or paste the text first."}, status=400)
+
+        def one(name, data, src):
+            try:
+                if src:
+                    name, data = core.mop_text(src)
+                elif isinstance(data, bytes):
+                    data = core.mop_file(name, data)
+                return core.check_mop(name, data, src, ref if ref != src else "")
+            except Exception as e:                       # one unreadable file does not stop the others
+                return {"name": name or src.split(":", 1)[-1], "source": src, "error": str(e) or type(e).__name__}
+        return J({"results": [await io(one, *x) for x in todo[:200]], "limit": mopcheck.LIMIT})
+
+    async def mop_report_post(req):
+        """The report of a check as Markdown, for the clipboard or a file in Downloads."""
+        b = await body(req)
+        md = mopcheck.to_md([r for r in b.get("results") or [] if not r.get("error")])
+        if not b.get("save"):
+            return J({"text": md})
+        from . import save_out
+        return J({"files": await io(save_out.save, [("MOP_check", "md", save_out.encode(md))])})
+
     async def cheatsheet_post(req):
         """Write a user cheat sheet to Documents and, unless turned off, file it in the RAG folder (kb/Cheatsheets)."""
         b = await body(req)
@@ -2007,6 +2112,9 @@ def build_app(core: App) -> web.Application:
     r.add_get("/api/documents/{name}", documents_get)
     r.add_delete("/api/documents/{name}", documents_delete)
     r.add_post("/api/mop", mop_post)
+    r.add_get("/api/mop/check", mop_check_get)
+    r.add_post("/api/mop/check", mop_check_post)
+    r.add_post("/api/mop/report", mop_report_post)
     r.add_post("/api/keys", keys_post)
     r.add_post("/api/cheatsheet", cheatsheet_post)
     r.add_post("/api/net", net)

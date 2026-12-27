@@ -138,6 +138,7 @@ const MENUS = {
     ["JWT decoder…", () => jwtDlg()],
     ["Scripts…", () => scriptsDlg()],
     ["New MOP…", () => newMop()],
+    ["Check a MOP…", () => mopCheck()],
     ["New cheat sheet…", () => newCheatsheet()],
     ...(aiOn() ? [] : [["Safe diagnosis · Evidence only…", () => safeDiagnosis()]]),       // its local part needs no AI
     "-",

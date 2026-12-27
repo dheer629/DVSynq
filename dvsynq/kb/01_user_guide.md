@@ -136,6 +136,8 @@ RDP and VNC sessions launch mstsc / vncviewer. Configure PuTTY and WinSCP paths 
 Tools → JWT decoder: paste a token (Keycloak / Entra / OIDC). Shows header, claims, expiry, roles, groups. Signature is not verified (offline).
 
 ## Documents and MOPs
+**Tools → Check a MOP** validates a procedure from Memory, Documents, an attached file (Word, PDF, Markdown, text, HTML, script) or pasted text: missing rollback or verification, blanks, typographic characters, unsafe or misspelled commands, passwords. It needs no AI and runs nothing. Compare it with a template, save a report, or let Brain review the content. In a console: `dvsynq check-mop FILE`.
+
 Documents panel lists MOPs and reports. Formats: `.txt` (Notepad++ friendly, CRLF), `.pdf`, `.html` (print / open in Word), `.md`, `.sh`, `.ps1`. Ask the agent "make a MOP of what we just did".
 Every new MOP is also saved to the `MOP` folder of the knowledge base (local RAG), `%APPDATA%\DVSynq\kb\MOP`, so search and Brain find it at once. Creating the same MOP again (title + environment) replaces it there; a copy you edited is kept. Turn it off in Settings → General, or untick **Memory** in the New MOP window.
 

@@ -237,6 +237,15 @@ jobs:
           sudo chown -R "$USER" e2e_out
           python tests/e2e/make_ui_report.py e2e_out/help
           exit $rc
+      - name: MOP validator (Memory, Word and other files, reference, report)
+        if: always()
+        run: |
+          set +e
+          sudo -E env "PATH=$PATH" python tests/e2e/mopcheck_sweep.py --out e2e_out/mopcheck
+          rc=$?
+          sudo chown -R "$USER" e2e_out
+          python tests/e2e/make_ui_report.py e2e_out/mopcheck
+          exit $rc
       - name: Real public data (logs of 16 systems, thousands of command pages)
         if: always()
         run: |

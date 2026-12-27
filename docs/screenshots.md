@@ -1,6 +1,6 @@
 # Screenshots
 
-All 88 pictures of DVSynq 1.1.54. They are taken from the running program with an invented company. Cluster data and AI answers are samples.
+All 90 pictures of DVSynq 1.1.55. They are taken from the running program with an invented company. Cluster data and AI answers are samples.
 
 Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Terminal](#terminal) · [Several hosts](#several-hosts) · [DevOps tools](#devops-tools) · [Kubernetes and monitoring](#kubernetes-and-monitoring) · [Tunnels and files](#tunnels-and-files) · [Brain, the AI assistant](#brain-the-ai-assistant) · [Knowledge and documents](#knowledge-and-documents) · [Automation](#automation) · [Settings and look](#settings-and-look) · [Help](#help)
 
@@ -289,6 +289,14 @@ Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Term
 **The New MOP window**
 
 ![The New MOP window](images/mop.webp)
+
+**A MOP check: a procedure that is not ready**
+
+![A procedure that is not ready: characters from Word, a value to fill in and no rollback](images/mop-check.webp)
+
+**All procedures in Memory with their results**
+
+![All procedures in Memory with their results](images/mop-check-all.webp)
 
 **The New cheat sheet window**
 

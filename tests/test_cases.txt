@@ -327,6 +327,13 @@ help|Help: every button|Press every button in the tabs;Copy a command and fill o
 help|Help: command builder|Choose a task and fill in options;Compare the command, its colour and its explanation;Try spaces, quotes, ~ and * in values;Type a command at the prompt, then press Enter;Copy it and save it as a snippet
 help|Help: without AI|Turn AI off and look for the Brain tab;Open Help in a small window and a light theme
 
+[MOP validator]
+mopcheck|Check a MOP: from Memory|Choose a bad and a good procedure from Memory;Check all at once;Open one from the list
+mopcheck|Check a MOP: details|Show only what must be fixed;Click a line number;Open the list of commands;Copy a correction;Copy and save the report
+mopcheck|Check a MOP: attached|Attach a Word file, a Markdown file and an old .doc;Drop a file;Paste text
+mopcheck|Check a MOP: reference|Compare with an approved procedure;Use the buttons in Documents and Memory
+mopcheck|Check a MOP: Brain|Ask Brain for a review;Turn AI off;Make the window small;Count what was sent to the terminals
+
 [DevOps tools]
 devops|Command deck|Print a list of pods;Open the deck, search a command and fill it in;Count the bytes sent to the server;Try spaces, quotes and line breaks in a value
 devops|Ctrl + click|Ctrl + click a pod, unit, address, file and image;Choose a command from the menu;Click a path that covers two lines

@@ -19,7 +19,7 @@
 
 ## TC-220 Upload real runbooks in 6 formats + a scanned PDF
 
-**✅ Passed** · 6.4 s
+**✅ Passed** · 6.8 s
 
 **Steps**
 
@@ -40,7 +40,7 @@
 
 ## TC-221 Golden question set: retrieval quality (hit@1 / hit@3)
 
-**✅ Passed** · 7.3 s
+**✅ Passed** · 7.4 s
 
 **Steps**
 
@@ -119,7 +119,7 @@
 
 ## TC-225 Agent RAG answer with citation (OpenRouter / OpenAI protocol)
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -211,14 +211,14 @@
 **Checked results**
 
 - ✅ all uploaded documents still indexed after restart
-- ✅ restart re-index 20 ms using cached PDF/Office text
+- ✅ restart re-index 21 ms using cached PDF/Office text
 - ✅ same answer after restart
 
 ![TC-230: Persistence across restart (extraction cache reused)](images/tc-230.webp)
 
-## TC-231 Scale: 300 runbooks (3.4 MB, 5612 passages)
+## TC-231 Scale: 300 runbooks (3.4 MB, 5613 passages)
 
-**✅ Passed** · 0.6 s
+**✅ Passed** · 0.62 s
 
 **Steps**
 
@@ -231,7 +231,7 @@
 - ✅ median search 4 ms
 - ✅ needle-in-haystack: 20/20 unique markers found at rank 1
 
-![TC-231: Scale: 300 runbooks (3.4 MB, 5612 passages)](images/tc-231.webp)
+![TC-231: Scale: 300 runbooks (3.4 MB, 5613 passages)](images/tc-231.webp)
 
 ## TC-232 Knowledge base search + article
 
@@ -281,7 +281,7 @@
 
 ## TC-235 Every Notepad++ encoding: UTF-8, UTF-8-BOM, ANSI, UCS-2 LE/BE BOM, UTF-16 without BOM
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -358,7 +358,7 @@
 
 ## TC-239 Edge files: empty, whitespace, renamed binary, NUL bytes, duplicate upload
 
-**✅ Passed** · 2.4 s
+**✅ Passed** · 2.5 s
 
 **Steps**
 
@@ -391,7 +391,7 @@
 
 ## TC-241 Upload images and scans: PNG, JPG photo, thin-font photo, GIF, BMP, WEBP, TIFF, tiny, huge, transparent, EXIF, blank, corrupt, scanned PDF
 
-**✅ Passed** · 40.0 s
+**✅ Passed** · 40.7 s
 
 **Steps**
 
@@ -399,7 +399,7 @@
 
 **Checked results**
 
-- ✅ 14 images / scanned docs uploaded and OCR'd in 39.2 s
+- ✅ 14 images / scanned docs uploaded and OCR'd in 39.9 s
 - ✅ terminal_screenshot.png: OCR text found by search (rank 1)
 - ✅ whiteboard_photo.jpg: OCR text found by search (rank 1)
 - ✅ whiteboard_thin_font.jpg: OCR text found by search (rank 1)
@@ -491,7 +491,7 @@
 
 ## TC-246 Memory panel: write an article, re-index, open, delete
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 

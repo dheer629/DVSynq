@@ -9,6 +9,7 @@
   dvsynq ai [--session web-01]               interactive DVSynq Brain chat in this console
   dvsynq ask "Why are my pods restarting?" [--session web-01 ...] [--attach FILE] [--mode readonly|ask|auto]
   dvsynq history [QUERY] [--source agent]  DVSynq Memory command history (dvsynq.db)
+  dvsynq check-mop FILE [--reference FILE]  check a procedure; runs nothing, exit code 1 when something must be fixed
   dvsynq config [--path]                   show dvsynq.yaml (settings) location / contents
   dvsynq version
 
@@ -640,6 +641,38 @@ def cmd_config(a) -> int:
     return 0
 
 
+def cmd_check_mop(a) -> int:
+    from . import mopcheck
+    from .kb import extract_text
+    ref = (Path(a.reference).name, extract_text(Path(a.reference))) if a.reference else None
+    res, failed = [], False
+    for f in a.files:
+        try:
+            res.append(mopcheck.check(extract_text(Path(f)), Path(f).name, ref))
+        except Exception as e:
+            failed = True
+            print(f"dvsynq: {f}: {e}", file=sys.stderr)
+    if a.report:
+        Path(a.report).write_text(mopcheck.to_md(res), encoding="utf-8")
+    if a.json:
+        out(json.dumps([{k: v for k, v in r.items() if k != "text"} for r in res], indent=1, ensure_ascii=False))
+    else:
+        for r in res:
+            out(c("bold", r["title"]) + c("dim", f"  {r['name']}"))
+            out(c({"error": "red", "warn": "yellow", "ok": "green"}[r["verdict"]], mopcheck.summary(r)))
+            for x in r["findings"]:
+                out("  " + c({"error": "red", "warn": "yellow", "info": "dim"}[x["level"]], f"{mopcheck.LEVEL_NAMES[x['level']]:<13}") + f" {x['title']}")
+                for p in x["places"][:8]:
+                    if t := " · ".join(z for z in (f"line {p['line']}" if p["line"] else "", p["quote"][:110], p["note"]) if z):
+                        out(c("dim", f"                 {t}"))
+                if len(x["places"]) > 8:
+                    out(c("dim", f"                 and {len(x['places']) - 8} more"))
+            out("")
+        out(c("dim", mopcheck.LIMIT))
+    bad = any(r["verdict"] == "error" or a.strict and r["verdict"] == "warn" for r in res)
+    return 2 if failed else 1 if bad else 0
+
+
 # ====================================================================== entry
 def parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="dvsynq", description=f"{brand.PRODUCT} {__version__} - {brand.TAGLINE}",
@@ -683,6 +716,12 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--logout", action="store_true", help="forget the saved sign-in")
     p.add_argument("--status", action="store_true", help="show whether you are signed in")
     p.add_argument("--no-browser", action="store_true", help="print the sign-in link only")
+    p = sub.add_parser("check-mop", help="check a procedure (MOP, runbook) without running anything; exit code 1 when something must be fixed")
+    p.add_argument("files", nargs="+", metavar="FILE", help="Markdown, text, Word, PDF, HTML or a script")
+    p.add_argument("--reference", metavar="FILE", default="", help="a template or approved procedure to compare with")
+    p.add_argument("--report", metavar="FILE", default="", help="also write the report as Markdown")
+    p.add_argument("--strict", action="store_true", help="exit code 1 also for points to check")
+    p.add_argument("--json", action="store_true")
     p = sub.add_parser("history", help="DVSynq Memory command history")
     p.add_argument("query", nargs="*")
     p.add_argument("--source", default="")
@@ -710,7 +749,7 @@ def run(argv: list[str]) -> int:
         os.environ["DVSYNQ_HOME"] = a.data_dir
     fn = {"connect": cmd_connect, "sessions": cmd_sessions, "kube": cmd_kube, "monitor": cmd_monitor, "sftp": cmd_sftp,
           "scp": cmd_sftp, "ai": cmd_ai, "ask": cmd_ask, "history": cmd_history, "config": cmd_config,
-          "login": cmd_login}.get(a.cmd_name)
+          "login": cmd_login, "check-mop": cmd_check_mop}.get(a.cmd_name)
     if a.cmd_name in ("version",):
         out(f"{APP_NAME} {__version__}")
         return 0

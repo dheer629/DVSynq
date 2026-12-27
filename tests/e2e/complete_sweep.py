@@ -709,7 +709,7 @@ async def run(out: Path, only: str = ""):
             t = A["t"]
             await js(f"activate('{t.id}')")
             for label, want in (("Filter lines", "Filter"), ("Compare tabs", "Compare"), ("Text workbench", "orkbench"), ("Regex tester", "Regex"), ("New tunnel", "tunnel"), ("Network tools", "Network"),
-                                ("JWT decoder", "JWT"), ("Scripts", "Scripts"), ("New MOP", "MOP"), ("New cheat sheet", "heat sheet")):
+                                ("JWT decoder", "JWT"), ("Scripts", "Scripts"), ("New MOP", "MOP"), ("Check a MOP", "Check a MOP"), ("New cheat sheet", "heat sheet")):
                 await menu_item("tools", label)
                 await pg.wait_for_timeout(200)
                 got = await modal_title()

@@ -32,7 +32,7 @@ You can use everything except Brain without an AI account. The **AI ON** button 
 | **[Check clusters and hosts](docs/kubernetes-and-monitoring.md)** | Kubernetes health sweep, logs and events. CPU, memory and disk of every open host. |
 | **[Work faster on the command line](docs/devops-tools.md)** | 160 DevOps commands, filled in from what is on the screen, and a command builder. Ctrl+click a pod, address or file for the right command. Any output as a table or JSON tree. A question before a dangerous command on production. |
 | **[Ask Brain](docs/brain.md)** | Investigate, explain and document. Works with 16 providers, your company's AI gateway or a model on your own PC. |
-| **[Keep what you learn](docs/knowledge-and-documents.md)** | Search your runbooks locally, and turn work into procedures and cheat sheets. |
+| **[Keep what you learn](docs/knowledge-and-documents.md)** | Search your runbooks locally, and turn work into procedures and cheat sheets. [Check a procedure](docs/knowledge-and-documents.md#check-a-procedure-before-the-change) for missing rollback, blanks and unsafe commands before the change. |
 
 ## You approve every command
 
@@ -50,7 +50,7 @@ You can use everything except Brain without an AI account. The **AI ON** button 
 2. Compare the file with `SHA256SUMS.txt` from the same release:
 
    ```powershell
-   Get-FileHash .\DVSynq-Setup-1.1.54.exe -Algorithm SHA256
+   Get-FileHash .\DVSynq-Setup-1.1.55.exe -Algorithm SHA256
    ```
 
 3. Start DVSynq, press **Ctrl+T**, type `user@host` and press Enter.

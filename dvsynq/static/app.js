@@ -1442,6 +1442,7 @@ $("#kb-results").addEventListener("click", guard(async e => {
     : `<pre class="kbdoc">${d.content.split(/\r\n|\r|\n/).map((l, i) => `<span id="kbl-${i + 1}" class="${line && i + 1 >= line && i + 1 < line + 6 ? "hl" : ""}"><i>${i + 1}</i>${esc(l) || " "}</span>`).join("")}</pre>`);
   const btns = [];
   if (bin) btns.push(["Open original " + d.ext, "", () => { window.open(`/api/kb/doc?doc=${encodeURIComponent(doc)}&raw=1`); }]);
+  if (del) btns.push(["Check as MOP", "", () => { mopCheck(doc); return true; }]);
   if (del) btns.push(["Delete", "danger", async () => { if (confirm("Delete this document?")) { await post("/api/kb", { action: "delete", doc }); kbSearch(); return true; } }]);
   modal(`${KB_ICON[d.ext] || "📄"} ${esc(d.name)} <span class="muted small">${esc(doc)}</span>`, body, btns, { wide: true, onopen: ov => { const el = line && $("#kbl-" + line, ov); el && el.scrollIntoView({ block: "center" }); } });
 }));
@@ -1467,19 +1468,22 @@ async function renderDocs() {
   const docs = await api("/api/documents");
   const groups = {};
   docs.forEach(d => (groups[d.name.replace(/\.[^.]+$/, "")] ||= []).push(d));
+  const best = files => ["md", "txt", "html", "pdf"].map(x => files.find(f => f.name.endsWith("." + x))).find(Boolean)?.name;
   $("#docs-list").innerHTML = Object.entries(groups).map(([base, files]) => `<div class="card"><div class="title">${base.startsWith("CS-") ? "🗒" : "📋"} ${esc(base)}</div><div class="small muted">${new Date(files[0].modified * 1000).toLocaleString()}</div>
     <div class="acts">${files.filter(f => !f.name.endsWith(".json")).map(f => `<button class="btn" data-open="${esc(f.name)}">${esc(f.name.split(".").pop().toUpperCase())}</button>`).join("")}
-    <button class="btn" data-dl="${esc(base)}">⬇ all</button><button class="btn" data-ddel="${esc(base)}">🗑</button></div></div>`).join("") || `<p class="muted">No documents yet. ${aiOn() ? "Ask the agent for a MOP, or click +." : "Click + to write a MOP."}</p>`;
+    ${base.startsWith("CS-") || !best(files) ? "" : `<button class="btn" data-check="${esc(best(files))}" title="Look for missing sections, unsafe commands and blanks">✔ Check</button>`}<button class="btn" data-dl="${esc(base)}">⬇ all</button><button class="btn" data-ddel="${esc(base)}">🗑</button></div></div>`).join("") || `<p class="muted">No documents yet. ${aiOn() ? "Ask the agent for a MOP, or click +." : "Click + to write a MOP."}</p>`;
   S.docGroups = groups;
 }
 $("#docs-list").addEventListener("click", guard(async e => {
   const o = e.target.dataset.open, dl = e.target.dataset.dl, del = e.target.dataset.ddel;
+  if (e.target.dataset.check) mopCheck("document:" + e.target.dataset.check);
   if (o) window.open(`/api/documents/${encodeURIComponent(o)}?inline=${/\.(html|pdf|txt|md)$/.test(o) ? 1 : ""}`);
   if (dl) S.docGroups[dl].forEach((f, i) => setTimeout(() => window.open(`/api/documents/${encodeURIComponent(f.name)}`), i * 300));
   if (del && confirm("Delete all formats of this document?")) { for (const f of S.docGroups[del]) await api(`/api/documents/${encodeURIComponent(f.name)}`, { method: "DELETE" }); renderDocs(); }
 }));
 $("#docs-new").onclick = () => newMop();
 $("#docs-new-cs") && ($("#docs-new-cs").onclick = () => newCheatsheet());
+$("#docs-check").onclick = () => mopCheck();
 $("#docs-folder").onclick = () => launch("explorer", "documents");
 function newCheatsheet() {
   modal("New cheat sheet", `<div class="form">
@@ -2005,7 +2009,7 @@ $("#side-tools").addEventListener("click", e => { const t = e.target.closest("[d
 function tool(name) {
   ({
     import: importDlg, export: exportDlg,
-    identities: identitiesDlg, network: networkDlg, jwt: jwtDlg, scripts: scriptsDlg, logs: logsDlg, layouts: layoutsDlg, mop: newMop, cheatsheet: newCheatsheet,
+    identities: identitiesDlg, network: networkDlg, jwt: jwtDlg, scripts: scriptsDlg, logs: logsDlg, layouts: layoutsDlg, mop: newMop, mopcheck: () => mopCheck(), cheatsheet: newCheatsheet,
     datadir: () => launch("explorer", "data"), help: () => helpCenter(), about: aboutDlg, insight: insightDlg,
   })[name]();
 }
@@ -2553,7 +2557,7 @@ function palette() {
       ...["left", "right", "bottom", "float"].map(w => ({ label: `View: ${w === "float" ? "float" : "dock"} ${v.title}${w === "float" ? " as window" : " " + w}`, k: "panel", fn: () => movePanel(p, w) }))]),
     ...Object.entries(TERM_SCHEMES).map(([k, v]) => ({ label: "Terminal colours: " + v, k: "theme", fn: () => setTheme(S.settings.theme, k) })),
     ...[["New session", () => editSession({})], ["Settings", settingsDlg], ["Import sessions / restore configuration", importDlg], ["Export configuration (backup)  Ctrl+Shift+X", exportDlg], ["Credential vault", identitiesDlg], ["Network tools", networkDlg], ["JWT decoder", jwtDlg],
-      ["Scripts", scriptsDlg], ["Session logs", logsDlg], ["New MOP", newMop], ["New cheat sheet", newCheatsheet], ["New tunnel", () => editTunnel({})], ["Toggle MultiExec", () => setMultiExec(!S.multiexec)],
+      ["Scripts", scriptsDlg], ["Session logs", logsDlg], ["New MOP", newMop], ["Check a MOP", () => mopCheck()], ["New cheat sheet", newCheatsheet], ["New tunnel", () => editTunnel({})], ["Toggle MultiExec", () => setMultiExec(!S.multiexec)],
       ["View: tabs", () => setView("tabs")], ["View: grid", () => setView("grid")], ["View: split vertical", () => setView("split-v")], ["View: split horizontal", () => setView("split-h")],
       ["AI agent", () => showPanel("agent"), "ai"], ["SFTP", () => showPanel("sftp")], ["Knowledge base", () => showPanel("kb")], ["Documents", () => showPanel("docs")], ["Help", () => helpCenter()],
       ["Explain selection with AI", explainSelection, "ai"], ["Save layout", layoutsDlg]].map(([l, f, ai]) => ({ label: l, k: "action", fn: f, ai: !!ai })),

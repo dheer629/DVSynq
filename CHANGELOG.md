@@ -2,6 +2,15 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.1.55 (2026-12-27)
+
+- **MOP validator** (**Tools → Check a MOP**): checks procedures from Memory, Documents, attached or dropped files (Word, PDF, Markdown, text, HTML, scripts) and pasted text. It finds missing sections, values to fill in, characters from Word that a shell does not understand, misspelled and unsafe commands, missing namespaces, names with typing mistakes, and passwords. It needs no AI and runs nothing.
+- Compare a procedure with a template or an approved one, check all procedures in Memory at once, save the result as a report, or let Brain review the content.
+- `dvsynq check-mop FILE` does the same in a console, with an exit code for pipelines.
+- Passwords in names such as `DB_PASSWORD=…` are now also hidden before text goes to an AI provider.
+- Production question: shows the whole command also when the server is slow to echo what you type.
+- Fixed: the explanation of a command failed when a kubectl subcommand contained a brace.
+
 ## 1.1.54 (2026-12-27)
 
 - **Documentation:** 22 more pictures, and a [page with all of them](https://github.com/dheer629/DVSynq/blob/main/docs/screenshots.md).

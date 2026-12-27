@@ -74,6 +74,7 @@ RULES
    no $NS, no loops over variables) - write each command out with the real namespace/context/object names.
    When the user asks for a MOP/command list/runbook, call create_mop (formats txt=Notepad++, pdf, html, md).
    When the user asks for a cheat sheet / quick reference, call create_cheatsheet.
+   When the user asks to validate, check or review a MOP/runbook, call validate_mop first and add what only reading can find.
 7. Keep answers concise, use bordered |-separated tables for tabular findings.
 8. Every shell command requires approval and runs in the visible terminal. Never retry a timeout or rejection. Let the user enter passwords.
    Combine related read-only checks into one command instead of asking for many small approvals. The user can write to you
@@ -130,7 +131,7 @@ def _step_title(name: str, a: dict, app=None) -> str:
         "net_tool": f"{a.get('tool', 'network check')} {a.get('host', '')}{':' + str(a.get('port')) if a.get('port') else ''}",
         "kb_search": f"Searching the knowledge base for `{a.get('query', '')}`", "kb_read": f"Reading {a.get('doc', '')}",
         "kb_save": f"Saving learned fix: {a.get('title', '')}", "create_mop": f"Writing MOP: {_d(a.get('mop')).get('title', '')}",
-        "html_report": f"Writing report: {a.get('title', '')}", "jwt_decode": "Decoding JWT",
+        "validate_mop": f"Checking the MOP {a.get('doc') or a.get('file') or a.get('attachment') or ''}", "html_report": f"Writing report: {a.get('title', '')}", "jwt_decode": "Decoding JWT",
         "list_attachments": "Listing attachments", "read_attachment": f"Reading attachment {a.get('id', '')}",
         "attachment_digest": f"Analysing attachment {a.get('id', '')}", "view_image": f"Looking at image {a.get('id') or a.get('path', '')}",
         "upload_attachment": f"Uploading attachment {a.get('id', '')} to {a.get('remote_path', '')}",
@@ -2101,6 +2102,25 @@ class Agent:
             "expected,impact,rollback[]}], verification[], rollback[], notes}. formats: txt (Notepad++), pdf, html (Word/print), md, sh, ps1. The MOP is also filed in the "
             "local knowledge base (returned as memory.doc) so later kb_search finds it - do not call kb_save for it.",
             {"mop": {"type": "object"}, "formats": {"type": "array", "items": S}}, ["mop"], "write", create_mop, risk=lambda a: "safe")
+
+        async def validate_mop(doc: str = "", attachment: str = "", file: str = "", text: str = "", reference: str = ""):
+            def work():
+                src = doc if ":" in doc else f"user:{doc}" if doc else f"attachment:{attachment}" if attachment else f"document:{file}" if file else ""
+                name, body = A.mop_text(src) if src else ("Pasted text", text)
+                if not body.strip():
+                    raise ValueError("give doc, attachment, file or text")
+                r = A.check_mop(name, body, src, reference if not reference or ":" in reference else f"user:{reference}")
+                r.pop("text")
+                r["commands"] = [{k: x[k] for k in ("line", "section", "risk", "text")} for x in r["commands"][:120]]
+                for f in r["findings"]:
+                    f["more"], f["places"] = max(0, len(f["places"]) - 12), f["places"][:12]
+                return r
+            return await self._io(work)
+        add("validate_mop", "Check a MOP / runbook with DVSynq's own rules (no AI, runs nothing): missing sections (rollback, verification, pre-checks, impact), blanks, unset variables, typographic "
+            "characters, misspelled or unsafe commands, missing namespace/context, secrets, similar names. Give ONE of doc (knowledge base id, e.g. user:MOP/x.md), attachment (id), file (name in Documents) or text. "
+            "reference = knowledge base id of a template or approved MOP to compare with. Then read the document yourself (kb_read / read_attachment) for wrong order, wrong logic and technical mistakes, compare it "
+            "with kb_search hits (cite them), and report: verdict, table of findings with line numbers, corrected literal commands. Do not run the commands of the MOP while you review it.",
+            {"doc": S, "attachment": S, "file": S, "text": S, "reference": S}, [], "read", validate_mop)
 
         async def create_cheatsheet(cheatsheet: dict, formats: list | None = None):
             res = await self._io(A.create_cheatsheet, cheatsheet, formats)

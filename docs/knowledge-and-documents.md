@@ -26,6 +26,36 @@ A method of procedure lists the steps, checks and rollback of a change. Choose *
 
 Enter one step per line as `title :: command`. Separate several commands with `;;`. You can save it as text for Notepad++, PDF, HTML, Markdown, or as a `.sh` or `.ps1` script. Read a script before you run it.
 
+## Check a procedure before the change
+
+**Tools → Check a MOP** reads a procedure and tells you what is missing, risky or wrong. It needs no AI, and it never runs a command.
+
+![A procedure that is not ready: characters from Word, a value to fill in and no rollback](images/mop-check.webp)
+
+1. Choose a procedure from Memory or Documents, attach or drop files, or paste the text. Word, Excel, PowerPoint, PDF, Markdown, text, HTML, scripts and scanned pages work.
+2. Read the points to fix first. Click a line number to see the line in the document.
+3. Correct the document and press **Check again**. Attach a corrected file again.
+
+**All procedures in Memory** checks every one of them and shows the results in a list.
+
+![All procedures in Memory with their results](images/mop-check-all.webp)
+
+| DVSynq looks for | Examples |
+|---|---|
+| Missing parts | Rollback, verification, pre-checks, impact, environment, expected results, empty sections, gaps in the step numbers |
+| Commands that cannot work | `–n` and `“ ”` from Word, open quotes, options without a value, `kubectl gte`, `<namespace>`, variables that are never set |
+| Commands that can do harm | `rm -rf $DIR/`, `DELETE` without `WHERE`, `--force`, `curl … \| bash`, a changed file without a copy, a missing namespace or cluster |
+| Names | Two spellings of one namespace, or a name that is almost the same as one in your other documents or sessions |
+| Passwords and keys | They are covered in the result and in the report |
+
+**Compare with** takes a template or an approved procedure and lists the sections and commands that are missing or different. Blanks such as `<version>` in a template stand for any value.
+
+**✦ Review with Brain** adds what rules cannot see, such as a wrong order or a rollback that does not undo every change. The document is then sent to your AI provider.
+
+**Save report** writes the result as Markdown to Downloads. In a script or pipeline, use [`dvsynq check-mop`](command-line.md).
+
+> A document without remarks is not proof that the change is right. DVSynq does not look up whether names, versions and files exist, and it does not find commands that a document describes only in words.
+
 ## Make a cheat sheet
 
 Choose **Tools → New cheat sheet**. Enter one command per line as `command :: what it does`, and start a section with `##`.

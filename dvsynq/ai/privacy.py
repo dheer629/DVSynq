@@ -17,7 +17,7 @@ SECRET_RULES = [
     (re.compile(r"-----BEGIN [A-Z ]*PRIVATE KEY-----.*?-----END [A-Z ]*PRIVATE KEY-----", re.S), "<PRIVATE-KEY-REDACTED>"),
     (re.compile(r"\beyJ[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{8,}\.[A-Za-z0-9_-]{6,}\b"), "<JWT-REDACTED>"),
     (re.compile(r"(?i)(authorization:\s*(?:bearer|basic)\s+)\S+"), r"\1<REDACTED>"),
-    (re.compile(r"(?i)\b(password|passwd|pwd|secret|token|api[_-]?key|client[_-]?secret|access[_-]?key)(\s*[=:]\s*|\"\s*:\s*\")([^\s\"',;]{3,})"),
+    (re.compile(r"(?i)(?<![A-Za-z0-9])(password|passwd|pwd|secret|token|api[_-]?key|client[_-]?secret|access[_-]?key)(\s*[=:]\s*|\"\s*:\s*\")([^\s\"',;]{3,})"),
      r"\1\2<REDACTED>"),
     (re.compile(r"\bAKIA[0-9A-Z]{16}\b"), "<AWS-KEY-REDACTED>"),
     (re.compile(r"\bsk-(?:or-|ant-|proj-)?[A-Za-z0-9_-]{20,}\b"), "<API-KEY-REDACTED>"),

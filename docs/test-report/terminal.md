@@ -73,7 +73,7 @@
 
 ## TC-117 Tab menu: every entry
 
-**✅ Passed** · 10.0 s
+**✅ Passed** · 10.1 s
 
 **Steps**
 
@@ -102,7 +102,7 @@
 
 ## TC-118 Terminal menu: every entry, right-click paste
 
-**✅ Passed** · 7.1 s
+**✅ Passed** · 7.3 s
 
 **Steps**
 
@@ -293,7 +293,7 @@
 
 ## TC-127 Windows search shortcuts in a terminal and scratch copy
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -310,7 +310,7 @@
 
 ## TC-128 Find in scrollback (Ctrl+Shift+F)
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -341,7 +341,7 @@
 
 ## TC-130 Find in all tabs -> Search results panel (Notepad++ style)
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -362,7 +362,7 @@
 
 ## TC-131 Mark all + bookmarks (Ctrl+F2 / F2)
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -453,7 +453,7 @@
 
 ## TC-136 Session logs: open, analyze, folder
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.3 s
 
 **Steps**
 
@@ -472,7 +472,7 @@
 
 ## TC-137 Screenshot of the current terminal
 
-**✅ Passed** · 4.5 s
+**✅ Passed** · 4.4 s
 
 **Steps**
 
@@ -490,7 +490,7 @@
 
 ## TC-138 Hide addresses, black out a part
 
-**✅ Passed** · 4.1 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -508,7 +508,7 @@
 
 ## TC-139 Screenshots of all tabs: PNG, PDF, attach
 
-**✅ Passed** · 7.3 s
+**✅ Passed** · 9.0 s
 
 **Steps**
 
@@ -530,7 +530,7 @@
 
 ## TC-140 Terminal with earlier output, copy
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -546,7 +546,7 @@
 
 ## TC-141 Terminal output: one file, separate files
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -566,7 +566,7 @@
 
 ## TC-142 Add to a log file, choose a file, copy
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -587,7 +587,7 @@
 
 ## TC-143 Filter, compare, text and colour windows: every button
 
-**✅ Passed** · 6.0 s
+**✅ Passed** · 5.7 s
 
 **Steps**
 

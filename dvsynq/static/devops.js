@@ -377,7 +377,8 @@ function prodQuestion(t, cmds) {
   if (!t.info.prod || S.settings.prod_guard === false) return true;
   const list = [...new Set(cmds.flatMap(c => [c.trim(), ...c.split("\n").map(x => x.trim())]).filter(Boolean))], rs = riskNow(list), red = list.filter((_, i) => rs[i] === "dangerous" || rs[i] === "unknown");
   if (!red.length) return true;
-  const show = red.reduce((a, b) => a.length <= b.length ? a : b).replace(/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/g, " ").slice(0, 600);
+  const whole = red.filter(c => !red.some(x => x !== c && x.startsWith(c)));                      // the screen may still lack the end of what was typed
+  const show = whole.reduce((a, b) => a.length <= b.length ? a : b).replace(/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/g, " ").slice(0, 600);
   return confirm(`PRODUCTION: ${t.info.title}\n\nThis command is NOT SAFE:\n\n${show}\n\nIt can delete, stop or restart something. Run it?`);
 }
 const ops = {

@@ -775,6 +775,48 @@ async def run(only: set[str]) -> int:
             await save("mop", ".modal")
             await pg.click(".modal .btn.primary")
             await nap(1.5)
+            core.kb.add_file("Restart payments.md", """# Restart payments in London
+
+Version 3, 2026-11-20
+
+## Purpose
+Free the connections of the payments service.
+
+## Environment
+London production
+
+## Service impact
+Payments wait for up to two minutes.
+
+## Pre-checks
+```bash
+kubectl --context london-k8s -n shop get pods
+```
+
+## Procedure
+### Step 1: Save the settings
+```bash
+kubectl --context london-k8s -n shop get configmap payments -o yaml > payments.yaml
+```
+### Step 2: Restart
+```bash
+kubectl --context london-k8s –n shop rollout restart deploy/payments
+kubectl --context london-k8s -n shpo delete pod <old-pod>
+```
+Expected output: deployment.apps/payments restarted
+
+## Verification
+Check that payments work.
+""".encode(), "MOP")
+            await js("document.querySelectorAll('.overlay').forEach(o => o.querySelector('[data-close]').click()); mopCheck('user:MOP/Restart payments.md')")
+            await pg.wait_for_selector(".mc-verdict")
+            await nap(0.6)
+            await save("mop-check", ".modal")
+            await pg.select_option("#mc-doc", "*")
+            await pg.wait_for_selector(".mc-list")
+            await nap(0.6)
+            await save("mop-check-all", ".modal")
+            core.kb.delete("user:MOP/Restart payments.md")
             await js("document.querySelectorAll('.overlay').forEach(o => o.querySelector('[data-close]').click()); newCheatsheet()")
             await nap()
             for k, v in {"title": "Shop on Kubernetes", "env": "London production, context london-k8s", "aud": "On-call engineers", "intro": "Everyday read-only checks.",

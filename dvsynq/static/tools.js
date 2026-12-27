@@ -110,7 +110,7 @@ function renderHotbar() {
     ["🔎 Find in all tabs   Ctrl+Shift+H", () => SearchUI.allTabs()], ["⧩ Filter lines…   Ctrl+Shift+L", filterDlg],
     ["⇋ Compare tabs…   Ctrl+Shift+K", compareDlg], ["Tт Text workbench…   Ctrl+Shift+Y", () => textWorkbench()], [".* Regex tester…", () => regexDlg()],
     "-", ["🔖 Toggle bookmark   Ctrl+F2", toggleBookmark], ["☰ List bookmarks", listBookmarks], ["Clear all bookmarks", clearBookmarks],
-    "-", ["📜 Session logs…", logsDlg], ["🧾 Scripts…", scriptsDlg], ["📋 New MOP", newMop], ["🗒 New cheat sheet", newCheatsheet],
+    "-", ["📜 Session logs…", logsDlg], ["🧾 Scripts…", scriptsDlg], ["📋 New MOP", newMop], ["✔ Check a MOP…", () => mopCheck()], ["🗒 New cheat sheet", newCheatsheet],
     "-", ["Hide this toolbar (View menu brings it back)", () => toggleBar("hotbar")],
   ]);
 }

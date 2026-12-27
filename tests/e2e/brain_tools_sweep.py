@@ -496,6 +496,8 @@ async def run(out: Path):
             S(r, "kb_read", "setquota" in dump(x) or not x.get("error"), dump(x)[:200])
             x = await tool("create_mop", mop={"title": "AI MOP", "steps": [{"title": "Look", "commands": ["uptime"]}]}, formats=["txt", "md"])
             S(r, "create_mop writes the files and files it in Memory", list((st.root / "documents").glob("*AI*MOP*")) and "memory" in dump(x), dump(x)[:200])
+            x = await tool("validate_mop", text="# AI MOP\n\n## Steps\n```bash\nsystemctl restart nginx\n```\n")
+            S(r, "validate_mop finds the missing rollback", "no-rollback" in dump(x), dump(x)[:200])
             x = await tool("create_cheatsheet", cheatsheet={"title": "AI Sheet", "sections": [{"title": "A", "items": [{"command": "uptime", "description": "load"}]}]}, formats=["md"])
             S(r, "create_cheatsheet", list((st.root / "documents").glob("*AI*heet*")), dump(x)[:200])
             x = await tool("html_report", title="AI Report", sections=[{"heading": "Pods", "table": {"columns": ["pod"], "rows": [["<script>x</script>"]]}, "status": "crit"}])
