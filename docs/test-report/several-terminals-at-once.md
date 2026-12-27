@@ -61,7 +61,7 @@
 
 ## TC-147 MultiExec needs a checked, confirmed group and stops when it changes
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -123,7 +123,7 @@
 
 ## TC-150 Multi-tab mode: dangerous commands ask first; select by site folder, All, Invert
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -174,7 +174,7 @@
 
 ## TC-153 Collect, Pulse and history: every button
 
-**✅ Passed** · 3.2 s
+**✅ Passed** · 3.3 s
 
 **Steps**
 

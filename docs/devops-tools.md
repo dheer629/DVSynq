@@ -42,7 +42,7 @@ Hold **Ctrl** and click a name in the output: a pod, deployment, service, node, 
 
 Press **Ctrl+Shift+9**, or right-click with Shift and choose **Last output as table or tree**. DVSynq takes the output of the last command, or the lines you selected.
 
-- **Table:** click a heading to sort. Ages, sizes, percentages and restarts sort by value, so `90m` comes before `3d`. Filter with words, and leave rows out with `-word`. Copy as Markdown or JSON, or save as CSV.
+- **Table:** click a heading to sort. Ages, sizes, percentages and restarts sort by value, so `90m` comes before `3d`. Filter with words, and leave rows out with `-word`. Copy as Markdown or JSON, or save as CSV. If the output has several tables, choose one above it.
 - **JSON:** open branches and search keys and values. Click a name to copy its `jq` path.
 
 ![Pods as a table, sorted by restarts](images/output-table.webp)

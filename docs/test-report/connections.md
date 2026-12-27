@@ -107,7 +107,7 @@
 
 ## TC-105 Local shell
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -123,7 +123,7 @@
 
 ## TC-106 RDP, VNC, PuTTY, WinSCP and folders open in their own programs (recorded start commands)
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 
@@ -201,7 +201,7 @@
 
 ## TC-110 Automatic reconnect after the server drops the connection
 
-**✅ Passed** · 3.4 s
+**✅ Passed** · 3.3 s
 
 **Steps**
 
@@ -218,7 +218,7 @@
 
 ## TC-111 Duplicate tab + reconnect
 
-**✅ Passed** · 5.3 s
+**✅ Passed** · 5.2 s
 
 **Steps**
 

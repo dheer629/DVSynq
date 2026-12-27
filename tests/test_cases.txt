@@ -308,6 +308,9 @@ realdata|Log analysis of real|Judge the level of every line;Compare with the exp
 realdata|Safe diagnosis on real|Paste real incidents;Look at the signals
 realdata|Memory search over|Add 3,000 real pages;Ask 200 real questions;Look for the right page
 realdata|Session log after|Print megabytes of logs;Look for every line in the session log on disk
+realdata|Tables: real outputs|Open 341 real outputs of 27 programs as a table;Compare rows and cells with the reference;Run df, free, ps, ls and mount on the server
+realdata|Errors, prompts and names|Look for errors in 32,000 real log lines;Compare with the experts' labels;Look for false prompts, files and images
+realdata|Command builder: ask in|Ask the builder with the descriptions of real help pages;Look for the right program
 
 [Futuristic look]
 future|Futuristic look: every value|Compare state, time online, size, graph and status bar with the connection;Wait and check that nothing is sent to the server

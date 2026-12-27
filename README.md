@@ -50,7 +50,7 @@ You can use everything except Brain without an AI account. The **AI ON** button 
 2. Compare the file with `SHA256SUMS.txt` from the same release:
 
    ```powershell
-   Get-FileHash .\DVSynq-Setup-1.1.51.exe -Algorithm SHA256
+   Get-FileHash .\DVSynq-Setup-1.1.52.exe -Algorithm SHA256
    ```
 
 3. Start DVSynq, press **Ctrl+T**, type `user@host` and press Enter.
@@ -72,7 +72,7 @@ Screenshots show the current version with an invented demo company. Cluster data
 
 ## Tested
 
-The [test report](docs/test-report/README.md) lists every feature and each of the 343 test cases, with steps, checked results and pictures.
+The [test report](docs/test-report/README.md) lists every feature and each of the 346 test cases, with steps, checked results and pictures. [Check with real data](docs/real-data-check.md) has the results with real outputs, logs and commands.
 
 ## Command line
 

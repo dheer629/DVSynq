@@ -2,7 +2,7 @@
 
 [Test report](README.md) · 5 test cases
 
-## TC-278 Futuristic look: every value in the header is true
+## TC-281 Futuristic look: every value in the header is true
 
 **✅ Passed** · 7.7 s
 
@@ -21,9 +21,9 @@
 - ✅ the status bar counts too
 - ✅ nothing is sent to the server for it
 
-![TC-278: Futuristic look: every value in the header is true](images/tc-278.webp)
+![TC-281: Futuristic look: every value in the header is true](images/tc-281.webp)
 
-## TC-279 Futuristic look: no line, click or text is hidden
+## TC-282 Futuristic look: no line, click or text is hidden
 
 **✅ Passed** · 3.6 s
 
@@ -42,11 +42,11 @@
 - ✅ text at the glowing corner can be selected with the mouse
 - ✅ split view keeps one header for each terminal
 
-![TC-279: Futuristic look: no line, click or text is hidden](images/tc-279.webp)
+![TC-282: Futuristic look: no line, click or text is hidden](images/tc-282.webp)
 
-## TC-280 Futuristic look: large output is as quick as before
+## TC-283 Futuristic look: large output is as quick as before
 
-**✅ Passed** · 11.2 s
+**✅ Passed** · 10.5 s
 
 **Steps**
 
@@ -55,13 +55,13 @@
 
 **Checked results**
 
-- ✅ 3 MB of output: 1.58 s with the look, 1.39 s without
+- ✅ 3 MB of output: 1.52 s with the look, 1.29 s without
 
-![TC-280: Futuristic look: large output is as quick as before](images/tc-280.webp)
+![TC-283: Futuristic look: large output is as quick as before](images/tc-283.webp)
 
-## TC-281 Futuristic look: on, off, themes and high contrast
+## TC-284 Futuristic look: on, off, themes and high contrast
 
-**✅ Passed** · 6.9 s
+**✅ Passed** · 6.8 s
 
 **Steps**
 
@@ -80,11 +80,11 @@
 - ✅ dvsynq: the look uses the colours of the theme
 - ✅ high contrast always gets the plain look
 
-![TC-281: Futuristic look: on, off, themes and high contrast](images/tc-281.webp)
+![TC-284: Futuristic look: on, off, themes and high contrast](images/tc-284.webp)
 
-## TC-282 Futuristic look: connection states
+## TC-285 Futuristic look: connection states
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 0.7 s
 
 **Steps**
 
@@ -98,4 +98,4 @@
 - ✅ after reconnecting it says ONLINE and the time starts again
 - ✅ with 'reduce motion' in Windows nothing moves
 
-![TC-282: Futuristic look: connection states](images/tc-282.webp)
+![TC-285: Futuristic look: connection states](images/tc-285.webp)

@@ -274,6 +274,10 @@ class Agent:
             except Exception as e:
                 if "HTTP 401" in str(e) or "HTTP 403" in str(e):
                     raise
+                if "HTTP 402" in str(e) and "afford" not in str(e):       # empty, not just too little for this model: the other models would answer the same. Never move to a free one without asking: those may keep what is sent
+                    free = [m["id"] for m in models if m.get("free") and m.get("tools")][:3]
+                    raise LLMError(f"HTTP 402: your {client.label} account has no credit. Add credit there"
+                                   + (f", or choose a free model in Settings -> AI agent, such as {', '.join(free)}. Free models may store what you send." if free else ".")) from e
                 tried.append(f"{cand}: {str(e)[:120]}")
         if not new:
             raise LLMError(f"{reason}; no working tool-capable model found in the provider's list"

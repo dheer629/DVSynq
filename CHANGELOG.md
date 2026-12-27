@@ -2,6 +2,18 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.1.52 (2026-12-27)
+
+Checked with real data: 341 outputs of 27 programs, 32,000 log lines, 46,000 commands, 1,870 questions and a real Kubernetes cluster. Fixed:
+
+- **Output as a table:** `free`, `lsof`, `lsblk` and `lsmod` were not recognised. `ls -l`, `mount` and `du` lost their first line to the heading. `iostat`, `netstat`, `systemctl` and `route` mixed in the text around the table. An output with several tables, such as `kubectl get deploy,svc`, now has a button for each. Of 341 real outputs, 275 are read row by row as the reference reads them (before: 106).
+- **Sorting** knows `2 hours ago`, `Up 3 weeks`, months and more sizes.
+- **Command builder:** you can ask in whole sentences. The best matches come first. Before, every word had to match, so sentences found nothing.
+- **Header:** `kubectl … | head -n 3` no longer shows "3" as the namespace, nor does a command inside a container.
+- **Ctrl + click:** `host/192.0.2.1:8030` is no longer offered as an image, nor `/192.0.2.1` as a file. `pod/web-0` and `deployment.apps/web` in events can be clicked.
+- **Jump to errors:** also finds `SEVERE` and the `E` lines of Kubernetes and Android, and skips "0 errors" and "no error".
+- **Brain:** an AI account without credit is explained in one sentence, with free models to choose from. DVSynq does not switch to one by itself.
+
 ## 1.1.51 (2026-12-27)
 
 **The command builder is much simpler:** choose, fill in, use.

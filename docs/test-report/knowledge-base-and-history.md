@@ -4,7 +4,7 @@
 
 ## TC-219 Knowledge base panel
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -19,7 +19,7 @@
 
 ## TC-220 Upload real runbooks in 6 formats + a scanned PDF
 
-**✅ Passed** · 6.9 s
+**✅ Passed** · 6.5 s
 
 **Steps**
 
@@ -40,7 +40,7 @@
 
 ## TC-221 Golden question set: retrieval quality (hit@1 / hit@3)
 
-**✅ Passed** · 7.4 s
+**✅ Passed** · 7.3 s
 
 **Steps**
 
@@ -119,7 +119,7 @@
 
 ## TC-225 Agent RAG answer with citation (OpenRouter / OpenAI protocol)
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -211,14 +211,14 @@
 **Checked results**
 
 - ✅ all uploaded documents still indexed after restart
-- ✅ restart re-index 21 ms using cached PDF/Office text
+- ✅ restart re-index 20 ms using cached PDF/Office text
 - ✅ same answer after restart
 
 ![TC-230: Persistence across restart (extraction cache reused)](images/tc-230.webp)
 
 ## TC-231 Scale: 300 runbooks (3.4 MB, 5612 passages)
 
-**✅ Passed** · 0.62 s
+**✅ Passed** · 0.61 s
 
 **Steps**
 
@@ -235,7 +235,7 @@
 
 ## TC-232 Knowledge base search + article
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -358,7 +358,7 @@
 
 ## TC-239 Edge files: empty, whitespace, renamed binary, NUL bytes, duplicate upload
 
-**✅ Passed** · 2.5 s
+**✅ Passed** · 2.4 s
 
 **Steps**
 
@@ -454,7 +454,7 @@
 
 ## TC-244 AI: screenshot to a text-only model (OCR), RAG answer from a whiteboard photo
 
-**✅ Passed** · 6.1 s
+**✅ Passed** · 6.0 s
 
 **Steps**
 
@@ -470,7 +470,7 @@
 
 ## TC-245 DVSynq Memory: command history in dvsynq.db (command bar, Flow, Kube, Transfer)
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -491,7 +491,7 @@
 
 ## TC-246 Memory panel: write an article, re-index, open, delete
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.3 s
 
 **Steps**
 

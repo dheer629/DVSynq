@@ -52,7 +52,7 @@ const BUILD = [
     ["Read the log of a service", { words: "journalctl systemd error journal" }, ["journalctl", F("-u {}", "Service", "nginx.service", { kinds: ["unit"] }), F("--since {}", "Since", "1 hour ago, 2026-01-31 08:00"), F("--until {}", "Until", "10 min ago"), C("-p {}", "At least", [["err", "errors"], ["warning", "warnings"], "info"]), F("-n {}", "Last lines", "", { def: "200" }), F("-g {}", "With text", "timeout"), K("-b", "Only since the last start"), K("--no-pager", "Print at once", { on: true }), K("-f", "Follow")]],
     ["Start, stop or restart a service", { words: "systemctl status enable disable reload" }, [K("sudo", "As root", { on: true }), "systemctl", C("{}", "Do", ["status", "start", "restart", "reload", "stop", "enable", "disable", "is-active", "cat"], need), K("--now", "At once too (enable, disable)"), F("{}", "Service", "nginx.service", { need: true, kinds: ["unit"] })]],
     ["See running processes", { words: "ps cpu memory top" }, ["ps", C("{}", "Show", [["aux", "all, with load"], ["-ef", "all, with parent"]], need), C("--sort=-{}", "Highest first", [["%cpu", "CPU"], ["%mem", "memory"]])]],
-    ["See open ports", { words: "ss netstat listening who uses port" }, [K("sudo", "As root, to see all programs"), "ss", K("-l", "Only listening", { on: true }), K("-t", "TCP", { on: true }), K("-u", "UDP"), K("-n", "Numbers, not names", { on: true }), K("-p", "With program", { on: true }), F("'sport = :{}'", "Port here", "443", { kinds: ["port"], number: true })]],
+    ["See open ports", { words: "ss netstat listening who uses port process program using sockets" }, [K("sudo", "As root, to see all programs"), "ss", K("-l", "Only listening", { on: true }), K("-t", "TCP", { on: true }), K("-u", "UDP"), K("-n", "Numbers, not names", { on: true }), K("-p", "With program", { on: true }), F("'sport = :{}'", "Port here", "443", { kinds: ["port"], number: true })]],
   ]],
   ["Network", [
     ["Call a web address", { words: "curl http api get post header url" }, ["curl", K("-s", "No progress bar", { on: true }), K("-i", "Show headers"), K("-L", "Follow redirects"), K("-k", "Accept any certificate"), K("-v", "Show every step"), C("-X {}", "Method", ["GET", "POST", "PUT", "PATCH", "DELETE"]), F("-H {}", "Header", "Accept: application/json"), F("-d {}", "Data", '{"name":"web"}'), F("-m {}", "Wait at most (seconds)", "10"), F("--resolve {}", "Force an address", "web.example.net:443:192.0.2.10"), F("-o {}", "Save as", "page.html"), F("{}", "Address", "https://example.net", { need: true, kinds: ["url"] })]],
@@ -95,6 +95,27 @@ function buildCommand(task, vals) {
 }
 const esc2 = s => (s || "").replace(/['\\/&]/g, "");
 
+/** The tasks that fit a question in everyday words, best first. Rare words count more than common ones, words of the title count double. */
+const buildFind = (() => {
+  const STOP = new Set("a an the of to in on for my me how do does i is are be with and or want can all any each every this that these those it its from by at as if not no only which what where when who show display print using use given specific specified current into than then their them out up via per one two using".split(" "));
+  const SAME = { directories: "folder", directory: "folder", dir: "folder", dirs: "folder", subdirectories: "folder", recursively: "folder", folders: "folder", larger: "big", bigger: "big", greater: "big", largest: "big", large: "big", modified: "changed", accessed: "changed", older: "old", newer: "new", permissions: "rights", permission: "rights", mode: "rights", executable: "rights", readable: "rights", writable: "rights", string: "text", pattern: "text", word: "text", matching: "text", match: "text", containing: "text", contain: "text", contains: "text", regex: "text", regular: "text", substitute: "replace", column: "columns", fields: "columns", field: "columns", archive: "archive", decompress: "unpack", extract: "unpack", untar: "unpack", unzip: "unpack", compress: "pack", zip: "pack", synchronize: "copy", transfer: "copy", upload: "copy", remote: "host", server: "host", machine: "host", url: "address", website: "address", webpage: "address", download: "address", request: "address", site: "address", domain: "name", hostname: "name", dns: "name", listening: "port", sockets: "port", socket: "port", connections: "port", process: "processes", journal: "log", logs: "log", systemd: "service", unit: "service", daemon: "service", units: "service", packets: "traffic", packet: "traffic", interface: "traffic", commit: "history", commits: "history", difference: "changed", differences: "changed", usage: "use", consumption: "use", object: "json", key: "json", keys: "json", restart: "restart", reboot: "restart", kill: "delete", remove: "delete", bash: "shell", terminal: "shell", login: "shell" };
+  const cut = w => (w = w.replace(/ies$/, "y").replace(/(ss|x|ch|sh)es$/, "$1").replace(/([^s])s$/, "$1")).replace(/(ing|ed)$/, m => w.length - m.length > 2 ? "" : m), norm = w => cut(SAME[w] || w), split = s => s.toLowerCase().split(/[^a-z0-9-]+/).filter(Boolean);
+  let docs = null, weight;
+  const prepare = () => {
+    docs = BUILD.flatMap(([g, tasks]) => tasks.map(x => ({ title: new Set(split(x[0]).map(norm)), all: new Set([...split(x[0] + " " + x[1].words + " " + g), ...split(x[2].map(p => typeof p === "string" ? p : "").join(" ")), ...split(x[2].map(p => p.label || "").join(" "))].map(norm)) })));
+    weight = new Map(); for (const d of docs) for (const w of d.all) weight.set(w, (weight.get(w) || 0) + 1);
+    for (const [w, n] of weight) weight.set(w, Math.log(1 + docs.length / n));
+  };
+  return q => {
+    if (!docs) prepare();
+    let words = split(q).filter(w => !STOP.has(w)); if (!words.length) words = split(q);
+    words = [...new Set(words.map(norm))].map(w => weight.has(w) ? w : w.length > 2 && [...weight.keys()].find(k => k.startsWith(w)) || w);      // half a word while typing
+    const total = words.reduce((a, w) => a + (weight.get(w) || .8), 0);
+    const r = docs.map((d, i) => ({ i, s: words.reduce((a, w) => a + (d.all.has(w) ? weight.get(w) * (d.title.has(w) ? 2 : 1) : 0), 0), n: words.filter(w => d.all.has(w)).length })).filter(x => x.s > total * .3).sort((a, b) => b.s - a.s || b.n - a.n);
+    return r.filter(x => x.s >= r[0].s * .55).slice(0, 8).map(x => x.i);
+  };
+})();
+
 // options that most people need: always visible. The rest is under "More options"
 const BUILD_MAIN = new Set(["Namespace", "All namespaces", "Only test", "Last lines", "Before the last restart", "Follow", "Since", "Type", "Name, * for anything", "Size", "Changed, in days", "Ignore upper and lower case", "At least", "Only failed", "Also stopped ones", "As root", "Highest first", "Method", "Show headers", "Only the answer", "Port", "Unpack into", "Local forward", "How many", "Change the file, keep a copy as .bak", "Stay on this disk", "Interactive", "Port here", "With program", "What will be committed", "Only this file"]);
 const BUILD_TOP = ["Read the logs of a pod", "List pods or other resources", "Open a shell in a pod", "See recent events", "Find files", "Search text in files", "Read the log of a service", "Check if a port is open"];
@@ -107,7 +128,7 @@ function builderPane(pane, close) {
   const tile = i => { const x = all[i].x; return `<button type="button" class="bd-t" data-b="${i}"><b>${esc(x[0])}</b><code>${esc(x[2].filter(p => typeof p === "string").join(" ").split(" |")[0].replace(/ --$| <.*$/, ""))}</code><span hidden>${esc(x[1].words)} ${esc(all[i].g)}</span></button>`; };
   pane.classList.add("bd");
   pane.innerHTML = `<div class="bd-pick"><p class="bd-n"><i>1</i> What do you want to do? <span class="muted small">Choose one, or type it in the box above</span></p>
-      <section class="bd-top"><h3>Most used</h3><div class="bd-tiles">${top.map(tile).join("")}</div></section>
+      <section class="bd-top"><h3>Most used</h3><div class="bd-tiles">${top.map(tile).join("")}</div></section><section class="bd-hits" hidden><h3>Best matches</h3><div class="bd-tiles"></div></section>
       ${BUILD.map(([g, tasks]) => `<section><h3>${esc(g)}</h3><div class="bd-tiles">${tasks.map(x => tile(all.findIndex(y => y.x === x))).join("")}</div></section>`).join("")}</div>
     <div class="bd-form" hidden><div class="row"><button type="button" class="btn" data-do="back">← All tasks</button><h2></h2></div><p class="bd-n"><i>2</i> Fill in</p><div class="bd-opts"></div>
       <div class="bd-out"><p class="bd-n"><i>3</i> Your command <span class="bd-risk"></span><span class="bd-why muted small"></span></p><pre class="out" aria-live="polite"></pre>
@@ -168,5 +189,10 @@ function builderPane(pane, close) {
     else { close(); typeCommand(c); }
   };
   pane.onkeydown = e => { if (e.key === "Enter" && e.target.matches(".bd-opts input:not([type=checkbox])")) { e.preventDefault(); q("[data-do=type]").click(); } };
-  pane.search = on => { if (on && !q(".bd-form").hidden) pick(true); };      // typing in the search box goes back to the tasks
+/** Typing in the search box: the tasks that fit, best first. Returns how many. */
+  pane.search = text => {
+    const r = text ? buildFind(text) : []; if (text && !q(".bd-form").hidden) pick(true);
+    q(".bd-hits .bd-tiles").innerHTML = r.map(tile).join(""); q(".bd-hits").hidden = !r.length; $$(".bd-pick>section:not(.bd-hits)", pane).forEach(x => { x.hidden = !!text; });
+    return text ? r.length : all.length;
+  };
 }

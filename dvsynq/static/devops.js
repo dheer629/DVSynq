@@ -33,9 +33,10 @@ function lastOutput(t) {
 // ---- what is what: pods, services, addresses …
 const HASH = "[bcdfghjklmnpqrstvwxz2456789]", RX_POD = new RegExp(`\\b[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?-(?:[a-f0-9]{8,10}|${HASH}{8,10})-${HASH}{5}\\b`, "g");
 const TOKENS = [
-  ["pod", RX_POD], ["unit", /\b[\w@.\-]+\.(?:service|timer|socket|mount|target)\b/g], ["image", /\b(?:[\w.\-]+(?::\d+)?\/)+[\w.\-]+(?::[\w.\-]+|@sha256:[a-f0-9]{64})/g],
-  ["ip", /(?<![\d.])(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)(?::\d{1,5})?(?![\d.])/g], ["path", /(?<![\w.:/~-])~?\/[\w.@+-]+(?:\/[\w.@+-]+)*/g],
+  ["pod", RX_POD], ["unit", /\b[\w@.\-]+\.(?:service|timer|socket|mount|target)\b/g], ["image", /(?<![\w.\-/])(?:[a-z0-9][a-z0-9.\-]*(?::\d+)?\/)(?:[a-z0-9][\w.\-]*\/)*(?!\d+(?:[.:]\d+)|[\w.\-]*\.(?:log|txt|out|java|go|py|js|c|cpp|conf|yaml|yml|json|xml):\d)[a-z][\w.\-]*(?::[A-Za-z0-9_][\w.\-]*(?:@sha256:[a-f0-9]{64})?|@sha256:[a-f0-9]{64})/g],
+  ["ip", /(?<![\d.])(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)(?::\d{1,5})?(?![\d.])/g], ["path", /(?<![\w.:/~-])(?!\/\d{1,3}(?:\.\d{1,3}){3}(?![\w.]))~?\/[\w.@+-]+(?:\/[\w.@+-]+)*(?<!\.)/g],
 ];
+const KIND_NAME = /(?<![\w./-])(pods?|po|deployments?(?:\.apps)?|deploy|services?|svc|nodes?|no)\/([a-z0-9](?:[a-z0-9.\-]*[a-z0-9])?)(?![\w/:])/g, KIND_OF = { po: "pod", no: "node", sv: "service", se: "service", de: "deployment" };
 const HEADS = [[/^(NAMESPACE\s+)?NAME\s+READY\s+STATUS/, "pod"], [/^(NAMESPACE\s+)?NAME\s+READY\s+UP-TO-DATE/, "deployment"], [/^(NAMESPACE\s+)?NAME\s+TYPE\s+CLUSTER-IP/, "service"], [/^()NAME\s+STATUS\s+ROLES/, "node"],
   [/^()NAME\s+STATUS\s+AGE\s*$/, "namespace"], [/^()NAME\s+NAMESPACE\s+REVISION/, "release"], [/^()CONTAINER ID\s+IMAGE/, "container"], [/^(CURRENT\s+)NAME\s+CLUSTER/, "context"]];
 const SAFE_VALUE = /^[\w.\-:/@~+=,]+$/;
@@ -58,16 +59,21 @@ function harvest(t) {                                      // newest first
     if (HEADS.some(([rx]) => rx.test(text))) { head = text; continue; }
     if (!text.trim()) head = "";
     const r = head && rowOf(head, text); if (r) { add(r.kind, r.name); if (r.ns) { add("namespace", r.ns); (got.nsOf ||= {})[r.name] = r.ns; } else if (cmdNs) (got.nsOf ||= {})[r.name] = cmdNs; }
+    for (const m of text.matchAll(KIND_NAME)) add(KIND_OF[m[1].slice(0, 2)], m[2]);
     for (const [kind, rx] of TOKENS) for (const m of text.matchAll(rx)) { if (kind === "ip") { const [ip, port] = m[0].split(":"); add("ip", ip); add("port", port); } else add(kind, m[0]); }
     const c = /^(?:commit )?([0-9a-f]{7,40})\b/.exec(text); if (c && /[a-f]/.test(c[1]) && /\d/.test(c[1])) add("commit", c[1]);
     for (const m of text.matchAll(/\bhttps?:\/\/[\w.\-:/~]+/g)) { add("url", m[0]); add("host", m[0].split("/")[2].split(":")[0]); }
   }
   return got;
 }
-function kubeOf(line) {
-  const ctx = /(?:--context[ =]|\buse-context |\bkubectx )(['"]?)([\w.@:/\-]+)\1/.exec(line)?.[2] || "";
-  const ns = /\b(?:kubectl|helm|flux|oc|k)\b.*?\s(?:-n[ =]?|--namespace[ =])(['"]?)([a-z0-9][a-z0-9\-]*)\1/.exec(line)?.[2] || /\bkubens ([a-z0-9][a-z0-9\-]*)/.exec(line)?.[1] || "";
-  return { ctx, ns, kube: /\b(?:kubectl|helm|flux|oc|kubectx|kubens)\b/.test(line) };
+function kubeOf(line) {                                    // only from the kubectl part: not from "| head -n 3" or from a command inside a container
+  const parts = line.replace(/'[^']*'|"[^"]*"/g, q => /^.[\w.@:/\-]+.$/.test(q) ? q.slice(1, -1) : "''").split(/\|\||&&|[;|]/).map(p => p.split(/ -- | --$/)[0]).filter(p => /(?:^|[\s/$#%>❯])(?:kubectl|helm|flux|oc|k|kubectx|kubens)\s/.test(p + " "));
+  let ctx = "", ns = "";
+  for (const p of parts) {
+    ctx = /(?:--context[ =]|--kube-context[ =]|\buse-context |\bkubectx )([\w.@:/\-]+)(?=\s|$)/.exec(p)?.[1] || ctx;
+    ns = /\s(?:-n[ =]?|--namespace[ =])([a-z0-9][a-z0-9\-]*)(?=\s|$)/.exec(p)?.[1] || /\bkubens ([a-z0-9][a-z0-9\-]*)(?=\s|$)/.exec(p)?.[1] || ns;
+  }
+  return { ctx, ns, kube: parts.length > 0 };
 }
 
 // ---- typing at the prompt, never running
@@ -185,6 +191,7 @@ function tokensAt(t, y) {                                  // y = buffer row (fr
   const r = head && rowOf(head, text);
   if (r && SAFE_VALUE.test(r.name)) { const start = r.kind === "container" ? text.lastIndexOf(r.name) : text.indexOf(r.name, r.ns && r.kind !== "release" ? text.indexOf(r.ns) + r.ns.length : 0); if (start >= 0) out.push({ ...r, start, end: start + r.name.length }); }
   const mine = kubeOf(text).ns;
+  for (const m of text.matchAll(KIND_NAME)) if (free(m.index, m.index + m[0].length)) out.push({ kind: KIND_OF[m[1].slice(0, 2)], name: m[2], ns: mine || r?.ns || "", start: m.index, end: m.index + m[0].length });
   for (const [kind, rx] of TOKENS) for (const m of text.matchAll(rx)) {
     if (!free(m.index, m.index + m[0].length)) continue;
     if (kind === "path" && /https?:$/.test(text.slice(0, m.index))) continue;
@@ -195,26 +202,90 @@ function tokensAt(t, y) {                                  // y = buffer row (fr
 }
 
 // ---- output as a table or a tree
-function parseTable(text) {
-  let rows = text.replace(/\t/g, "    ").split("\n").map(l => l.trimEnd()).filter(l => l.trim() && !/^[\s|+\-─═]+$/.test(l));
-  if (rows.length < 2) return null;
-  if (rows[0].split("|").length > 2 && rows[1].includes("|")) { const c = rows.map(l => l.replace(/^\s*\||\|\s*$/g, "").split("|").map(x => x.trim())); const n = c[0].length; return { head: c[0], rows: c.filter((x, i) => i && x.length === n) }; }
-  const k = rows.findIndex(l => (l.match(/\b[A-Z][A-Z%()-]{1,}\b/g) || []).length >= 2 || /^\s*(Filesystem|USER|PID|Netid|State)\b/.test(l)); if (k > 0) rows = rows.slice(k);
-  const h = rows[0], starts = []; for (const m of h.matchAll(/\S+(?: \S+)*/g)) starts.push(m.index);
-  if (starts.length > 1 && rows.slice(1).every(l => starts.slice(1).every(s => l.length < s || l[s - 1] === " "))) {
-    const cut = l => starts.map((s, i) => l.slice(i ? s : 0, starts[i + 1]).trim()); return { head: cut(h), rows: rows.slice(1).map(cut) };
+/** All tables in an output: [{title, head, rows}]. No line of a table is left out. Checked against real outputs of 40 programs in tests/test_v152.py. */
+function parseTables(text) {
+  const lines = text.replace(/\r/g, "").split("\n").map(l => l.replace(/\t+/g, m => "  ".repeat(m.length)).trimEnd()), blocks = [[]];
+  const rule = l => /^[\s|+\-=─═]+$/.test(l) && /[-=─═]/.test(l), words = l => [...l.matchAll(/\S+/g)].map(m => ({ w: m[0], a: m.index, z: m.index + m[0].length }));
+  for (const l of lines) { if (!l.trim()) { if (blocks.at(-1).length) blocks.push([]); continue; } if (/^(Active [A-Z]|Chain |Kernel )/.test(l) && blocks.at(-1).length) blocks.push([]); blocks.at(-1).push(l); }
+  const KNOWN = /^\s*(num\s+)?(pkts\s+bytes\s+)?target\s+prot\s+opt\b|^Filesystem\s|^\s*total\s+used\s+free\b|^Netid\s+State\b|^\s*[A-Z]*\s*PID\s|\bCPU\s+(%|intr|\S+\/s)/;
+  // a line of names: no numbers, addresses, paths or assignments in it, and either capitals or numbers in the lines below
+  const names = (l, below, b) => {
+    const w = words(l).map(x => x.w); if (b && rule(b)) return w.length > 1; if (KNOWN.test(l) || w.filter(x => /^%[a-z]/i.test(x)).length > 2) return true; if (w.length < 2 || w.length > 60 || /^(Active|Chain|Kernel|Linux|procs|disk-)\b/.test(l.trim()) || w.some(x => /^[\d.,:/~\-<"'\[]|=|^\S{40}/.test(x) && !/^\d+m?$|^%/.test(x) && x !== "-") || w.some(x => /^\d+$/.test(x))) return false;
+    const caps = w.filter(x => /^[A-Z][A-Z%()/:_-]+$/.test(x)).length;
+    return caps >= 2 || (caps && w.length === 2 && /^[A-Z ]+$/.test(l.trim())) || (w.length > 2 && below.some(x => /\d/.test(x)) && !/^\S+:?\s+\S+\s+(on|at|from)\s/.test(l) && !/[.!?:]$/.test(l));
+  };
+  const tables = [];
+  for (const b of blocks) {
+    if (b[0]?.split("|").length > 2 && b.length > 1) {      // psql, mysql, Markdown
+      const c = b.filter(l => l.includes("|") && !rule(l)).map(l => l.replace(/^\s*\||\|\s*$/g, "").split("|").map(x => x.trim())), n = c[0]?.length;
+      if (c.length > 1 && c.filter(x => x.length === n).length >= c.length * .8) { tables.push({ head: c[0], rows: c.slice(1).map(x => [...x.slice(0, n - 1), x.slice(n - 1).join("|")]) }); continue; }
+    }
+    if (b.length < 4 && KNOWN.test(b.at(-1))) continue;       // names, and nothing below
+    const k = b.slice(0, 4).findIndex((l, i) => b.length > i + 1 && names(l, b.slice(i + 1, i + 8), b[i + 1]));
+    if (k >= 0) { const rows = b.slice(k + 1).filter(l => !rule(l)); if (rows.length) tables.push({ title: k ? b.slice(0, k).find(l => !/^\s*(procs|disk)?-/.test(l))?.trim() : "", named: true, ...columns(b[k], rows) }); }
+    else { const t = nameless(b); if (t) tables.push(t); }
   }
-  const head = h.replace("Mounted on", "Mounted_on").trim().split(/\s+/).map(x => x.replace("_on", " on"));
-  if (head.length < 2) return null;
-  const body = rows.slice(1).map(l => { const w = l.trim().split(/\s+/); return w.length > head.length ? [...w.slice(0, head.length - 1), w.slice(head.length - 1).join(" ")] : w; }).filter(w => w.length === head.length);
-  return body.length >= (rows.length - 1) * 0.6 ? { head, rows: body } : null;
+  const named = tables.filter(t => t.named); return named.length ? named : tables;
+
+  function columns(h, rows) {
+    const TWO = /^(Mounted on|(Local|Foreign|Peer) Address(:Port)?|PID.Program name|Next Hop|Network Destination|CONTAINER ID|IMAGE ID|NOMINATED NODE|READINESS GATES|CREATED (BY|AT)|UNIT FILE|(VENDOR )?PRESET|APP VERSION|POD ID|DISK USAGE|CONTENT SIZE)$/;
+    h = h.replace("Address:PortProcess", "Address:Port Process");
+    const hw = [], all = rows.map(words);
+    for (const x of words(h)) { const last = hw.at(-1); if (last && x.a - last.z === 1 && TWO.test(last.w + " " + x.w)) { last.w += " " + x.w; last.z = x.z; } else hw.push(x); }
+    // 0. kubectl, docker, helm: names divided by two or more spaces, everything starts under its name. "LAST SEEN" is one name, unless its cells have two words too
+    const big = [...h.matchAll(/\S+(?: \S+)*/g)].map(m => ({ x: m.index, n: m[0] }));
+    if (big.length > 1 && !/[a-z]{3}/.test(h.replace(/\(\w+\)/g, "")) && rows.every(l => big.every((c, i) => !i || l.length <= c.x || l[c.x - 1] === " "))) {
+      const cut = rows.map(l => big.map((c, i) => l.slice(i ? c.x : 0, big[i + 1]?.x).trim())), half = c => c.n.split(" ").length;
+      if (!big.some((c, i) => half(c) > 1 && cut.every(r => r[i].split(/\s+/).length >= half(c)))) return { head: big.map(c => c.n), rows: cut };
+    }
+    // 1. as many words as names in every line
+    if (all.every(r => r.length === hw.length)) return { head: hw.map(x => x.w), rows: all.map(r => r.map(x => x.w)) };
+    // 2. positions that are blank in (nearly) every line divide the columns
+    const width = Math.max(h.length, ...rows.map(l => l.length)), used = new Int32Array(width + 1);
+    for (const l of [h, ...rows]) for (let i = 0; i < l.length; i++) if (l[i] !== " ") used[i]++;
+    for (const slack of [0, Math.floor(rows.length * .03)]) {
+      const seg = []; let a = -1;
+      for (let i = 0; i <= width; i++) { const on = i < width && (used[i] > slack || h[i] > " "); if (on && a < 0) a = i; if (!on && a >= 0) { seg.push([a, i]); a = -1; } }
+      const cols = [];                                      // a strip without a name belongs to the column before it
+      for (const [x, z] of seg) { const n = h.slice(x, z).trim(), same = cols.length && hw.some(w => w.a < cols.at(-1).z && w.z > x); if ((!n || same) && cols.length) cols.at(-1).z = z; else cols.push({ x, z, n }); }
+      // a strip under several names: its words go to them one by one, the rest to the last
+      for (const c of cols) c.names = hw.filter(w => w.a < c.z && w.z > c.x).map(w => w.w);
+      if (cols.length < 2) continue;
+      const cells = all.map(r => { const c = cols.map(() => []); let i = 0; for (const t of r) { while (i < cols.length - 1 && t.a >= cols[i + 1].x) i++; c[i].push(t.w); } return c; });
+      if (cells.some(r => r.some((c, i) => cols[i].names.length > 1 && c.length < cols[i].names.length))) continue;
+      if (slack && all.some(r => r.some(t => cols.some((c, i) => i && t.a < c.x - 1 && t.z > c.x)))) { const n = hw.length; if (all.some((r, q) => r.length < n && r.some(t => cols.some((c, i) => i && t.a < c.x - 1 && t.z > c.x)))) continue; }
+      return { head: cols.flatMap(c => c.names.length ? c.names : [" "]), rows: cells.map(r => r.flatMap((c, i) => { const k = cols[i].names.length; return k > 1 ? [...c.slice(0, k - 1), c.slice(k - 1).join(" ")] : [c.join(" ")]; })) };
+    }
+    // 3. word by word: a word goes under the name it stands under; when a line has enough words, in order, and the rest into the last column
+    const n = hw.length;
+    return { head: hw.map(x => x.w), rows: all.map(r => {
+      if (r.length >= n) return [...r.slice(0, n - 1).map(x => x.w), r.slice(n - 1).map(x => x.w).join(" ")];
+      const c = hw.map(() => []); let i = 0;
+      r.forEach((t, j) => { const left = r.length - j; let best = i, d = 1e9; for (let q = i; q <= n - left; q++) { const g = Math.max(0, hw[q].a - t.z, t.a - hw[q].z); if (g < d) { d = g; best = q; } } c[best].push(t.w); i = Math.min(best + 1, n - 1); });
+      return c.map(x => x.join(" "));
+    }) };
+  }
+  function nameless(b) {
+    const pair = b.map(l => /^\s*([A-Za-z][\w.\-/[\] ()]*?):\s+(\S.*)$/.exec(l)); if (b.length > 1 && pair.filter(Boolean).length === b.length) return { head: ["Name", "Value"], rows: pair.map(m => [m[1], m[2]]) };                                    // ls -l, du, mount, wc, who: a table without names
+    const rows = b.filter(l => !/^total \d/.test(l)).map(l => words(l).map(x => x.w)); if (rows.length < 2) return null;
+    const count = rows.map(r => r.length).sort((x, y) => x - y), n = count[Math.floor(count.length * .1)];
+    if (n < 2 || n > 24 || count.at(-1) > n * 4 + 8 || !b.some(l => /\d|\//.test(l)) || b.some(l => /^\s*[{}\]]|^\s*\[?\s*$/.test(l)) || b.filter(l => /=/.test(l)).length > b.length / 2 && n < 3) return null;
+    const ls = rows.every(r => /^[-dlbcpsD?][-rwxsStTl?]{9}/.test(r[0])) && n >= 8, mount = rows.every(r => r[1] === "on" && r.includes("type")), du = n === 2 && rows.every(r => /^[\d.]+[BKMGT]?$/.test(r[0]));
+    const head = ls ? (n === 8 ? ["Rights", "Links", "Owner", "Group", "Size", "Date", "Time", "Name"] : ["Rights", "Links", "Owner", "Group", "Size", "Month", "Day", "Time", "Name"]) : du ? ["Size", "Path"] : Array.from({ length: mount ? 6 : n }, (_, i) => mount ? ["Device", "on", "Path", "type", "Type", "Options"][i] : "Column " + (i + 1)), m = head.length;
+    return { head, rows: rows.map(r => [...r.slice(0, m - 1), ...Array(Math.max(0, m - 1 - r.length)).fill(""), r.slice(m - 1).join(" ")]) };
+  }
 }
-const UNIT = { k: 1e3, m: 1e6, g: 1e9, t: 1e12, ki: 1024, mi: 1048576, gi: 1073741824, ti: 1099511627776 }, AGE = { d: 86400, h: 3600, m: 60, s: 1, w: 604800, y: 31536000 };
+const UNIT = { "": 1, b: 1, k: 1e3, m: 1e6, g: 1e9, t: 1e12, p: 1e15, e: 1e18, ki: 1024, mi: 1048576, gi: 1073741824, ti: 1099511627776, pi: 1125899906842624, ei: 1152921504606846976 }, AGE = { y: 31536000, w: 604800, d: 86400, h: 3600, m: 60, s: 1 }, MONTHS = "janfebmaraprmayjunjulaugsepoctnovdec";
+/** What a cell is worth when sorting: ages, sizes, shares, counts. null = sort as text. */
 function sortValue(v, title = "") {
-  if (/age|since|duration|uptime/i.test(title)) { const p = [...v.matchAll(/(\d+)([ywdhms])/g)]; if (p.length) return p.reduce((a, x) => a + x[1] * AGE[x[2]], 0); }
-  let m; if ((m = /^(\d+)\/(\d+)$/.exec(v))) return m[1] / (+m[2] || 1);
-  if (/^cpu/i.test(title) && (m = /^(\d+)m$/.exec(v))) return m[1] / 1000;
-  if ((m = /^(-?\d+(?:\.\d+)?)\s*([kmgt]i?)?b?%?(?:\s*\(.*\))?$/i.exec(v))) return m[1] * (UNIT[(m[2] || "").toLowerCase()] || 1);
+  v = v.trim(); let m;
+  if (/^(<none>|<unset>|n\/a|-|--)?$/i.test(v)) return null;
+  if ((m = /\b(an?|\d+)\s+(second|minute|hour|day|week|month|year)s?\b/i.exec(v)) && /ago|^up|about|less|^\S+ \S+$/i.test(v)) return (+m[1] || 1) * { second: 1, minute: 60, hour: 3600, day: 86400, week: 604800, month: 2592000, year: 31536000 }[m[2].toLowerCase()];      // docker: Up 2 hours, 3 weeks ago
+  if (/age|seen|since|duration|uptime|schedule/i.test(title) && /^(\d+[ywdhms])+$/.test(v)) return [...v.matchAll(/(\d+)([ywdhms])/g)].reduce((a, x) => a + x[1] * AGE[x[2]], 0);
+  if (/^month$/i.test(title) && v.length === 3 && (m = MONTHS.indexOf(v.toLowerCase())) >= 0) return m / 3;
+  if ((m = /^(\d+)\/(\d+)$/.exec(v))) return m[1] / (+m[2] || 1);
+  if (/^cpu/i.test(title) && (m = /^(\d+)([mun])$/.exec(v))) return m[1] / { m: 1e3, u: 1e6, n: 1e9 }[m[2]];
+  if ((m = /^\+?(-?[\d.]*\d)\s*([kmgtpe]i?|)b?%?(?:\s*\(.*\))?$/i.exec(v)) && !/\..*\./.test(m[1])) return m[1] * UNIT[m[2].toLowerCase()];
   return null;
 }
 function outputView(given) {
@@ -222,11 +293,11 @@ function outputView(given) {
   let json = null; const at = o.text.search(/^\s*[[{]/m);
   if (at >= 0) { const raw = o.text.slice(at).trim(); try { json = JSON.parse(raw); } catch (e) { try { json = raw.split("\n").filter(Boolean).map(x => JSON.parse(x)); } catch (x) { /* not JSON */ } } }
   if (json !== null && typeof json === "object") return jsonView(o, json);
-  const tb = parseTable(o.text); if (!tb) return toast("This output is neither a table nor JSON. The Text workbench can edit it.", "warn");
+  const found = parseTables(o.text), most = found.reduce((a, b) => b.rows.length > a.rows.length ? b : a, found[0]); let tb = most; if (!tb) return toast("This output is neither a table nor JSON. The Text workbench can edit it.", "warn");
   let by = -1, dir = 1, shown = [];
   const lines = sep => [tb.head, ...shown].map(r => r.map(c => sep === "," && /[",\n]/.test(c) ? `"${c.replace(/"/g, '""')}"` : c).join(sep)).join("\n");
   const copy = s => { clipWrite(s); toast("Copied", "ok", "", 1000); };
-  const m = modal(`▦ Table <code class="small">${esc(o.cmd.slice(0, 90))}</code>`, `<div class="row"><input id="tv-q" type="search" placeholder="Filter rows: words, or -word to leave out" aria-label="Filter rows" style="flex:1" spellcheck="false"><span class="muted small" id="tv-n"></span></div><div class="tv"><table class="eco"><thead><tr>${tb.head.map((h, i) => `<th data-c="${i}" tabindex="0" title="Sort by this column">${esc(h)} <span></span></th>`).join("")}</tr></thead><tbody></tbody></table></div>`,
+  const m = modal(`▦ Table <code class="small">${esc(o.cmd.slice(0, 90))}</code>`, `<div class="row"><input id="tv-q" type="search" placeholder="Filter rows: words, or -word to leave out" aria-label="Filter rows" style="flex:1" spellcheck="false"><span class="muted small" id="tv-n"></span></div>${found.length > 1 ? `<div class="row wrap bd-c" id="tv-t">${found.map((t, i) => `<button type="button" data-t="${i}">${esc((t.title || t.head.slice(0, 3).join(" ")).slice(0, 60))} (${t.rows.length})</button>`).join("")}</div>` : ""}<div class="tv"><table class="eco"><thead></thead><tbody></tbody></table></div>`,
     [["Copy as Markdown", "", () => copy([tb.head, tb.head.map(() => "---"), ...shown].map(r => "| " + r.map(c => c.replace(/\|/g, "\\|")).join(" | ") + " |").join("\n"))], ["Copy as JSON", "", () => copy(JSON.stringify(shown.map(r => Object.fromEntries(tb.head.map((h, i) => [h, r[i] ?? ""]))), null, 2))],
      ["Save as CSV", "", () => { download(`table_${Date.now()}.csv`, "\ufeff" + lines(",").replace(/\n/g, "\r\n")); }]], { wide: true });
   const draw = () => {
@@ -235,9 +306,12 @@ function outputView(given) {
     if (by >= 0) shown = shown.map(r => [sortValue(r[by] || "", tb.head[by]), r]).sort(([a, x], [b, y]) => dir * (a !== null && b !== null ? a - b : a !== null ? -1 : b !== null ? 1 : (x[by] || "").localeCompare(y[by] || "", undefined, { numeric: true }))).map(x => x[1]);
     $("tbody", m.el).innerHTML = shown.slice(0, 2000).map(r => `<tr>${r.map(c => `<td${/^(CrashLoopBackOff|Error|Failed|Evicted|OOMKilled|ImagePullBackOff|ErrImagePull|NotReady|failed|Unknown|CreateContainer\w*Error|Exited.*)$/.test(c) ? ' class="fail-t"' : /^(Running|Ready|Completed|Succeeded|active|deployed|Bound|True|Up .*)$/.test(c) ? ' class="ok-t"' : ""}>${esc(c)}</td>`).join("")}</tr>`).join("");
     $("#tv-n", m.el).textContent = `${shown.length} of ${tb.rows.length} rows`;
+    $("thead", m.el).innerHTML = `<tr>${tb.head.map((h, i) => `<th data-c="${i}" tabindex="0" title="Sort by this column">${esc(h)} <span></span></th>`).join("")}</tr>`;
+    $$("#tv-t button", m.el).forEach((b, i) => b.setAttribute("aria-pressed", found[i] === tb));
     $$("th", m.el).forEach((h, i) => { $("span", h).textContent = i === by ? (dir > 0 ? "▲" : "▼") : ""; h.setAttribute("aria-sort", i === by ? (dir > 0 ? "ascending" : "descending") : "none"); });
   };
-  const sort = e => { const h = e.target.closest("th"); if (!h || (e.type === "keydown" && e.key !== "Enter")) return; e.preventDefault(); const c = +h.dataset.c; dir = c === by ? -dir : 1; by = c; draw(); };
+  const sort = e => { const h = e.target.closest("th"); if (!h || (e.type === "keydown" && e.key !== "Enter")) return; e.preventDefault(); const c = +h.dataset.c; dir = c === by ? -dir : 1; by = c; draw(); if (e.type === "keydown") $(`th[data-c="${c}"]`, m.el).focus(); };
+  if (found.length > 1) $("#tv-t", m.el).onclick = e => { const b = e.target.closest("[data-t]"); if (b) { tb = found[+b.dataset.t]; by = -1; draw(); } };
   $("thead", m.el).onclick = sort; $("thead", m.el).onkeydown = sort; $("#tv-q", m.el).oninput = draw; draw(); $("#tv-q", m.el).focus();
 }
 function jsonView(o, json) {
@@ -267,7 +341,7 @@ function jsonView(o, json) {
 }
 
 // ---- jumping
-const ERROR_LINE = /\b(error|failed|failure|fatal|exception|panic|critical|traceback|denied|refused|timed out|unreachable|CrashLoopBackOff|OOMKilled|ImagePullBackOff|ErrImagePull|Evicted|NotReady)\b/i;
+const ERROR_LINE = { test: s => /(?<!\b(?:no|0|without|zero)\s)\b(errors?|failed|failures?|fatal|severe|exception(?! support)|panic|critical|traceback|denied|refused|timed out|unreachable|CrashLoopBackOff|OOMKilled|ImagePullBackOff|ErrImagePull|Evicted|NotReady)\b(?!["']?\s*[=:]\s*["']?(?:0|none|null|false|nil)\b)/i.test(s) || /^[EF]\d{4} \d\d:\d\d|^(?:\d{4}-)?\d\d-\d\d \d\d:\d\d:\d\d\.\d+\s+\d+\s+\d+ [EF] /.test(s) };      // also klog (E0127 …) and logcat (… E Tag)
 function jump(what, dir) {
   const t = S.tabs.get(S.active); if (!t) return;
   const b = t.term.buffer.active, lines = logicalLines(t), rows = (what === "error" ? lines.filter(l => ERROR_LINE.test(l.text)) : screenCommands(t, lines).filter(c => c.cmd)).map(x => x.row);

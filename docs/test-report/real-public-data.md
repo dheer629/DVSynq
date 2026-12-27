@@ -1,6 +1,6 @@
 # Real public data
 
-[Test report](README.md) · 8 test cases
+[Test report](README.md) · 11 test cases
 
 ## TC-270 A slow folder never replaces a newer one
 
@@ -20,7 +20,7 @@
 
 ## TC-271 Transfer real logs and pages both ways, compare checksums
 
-**✅ Passed** · 7.0 s
+**✅ Passed** · 7.1 s
 
 **Steps**
 
@@ -37,7 +37,7 @@
 
 ## TC-272 Show 16 real logs in the terminal, compare every line
 
-**✅ Passed** · 5.0 s
+**✅ Passed** · 4.6 s
 
 **Steps**
 
@@ -67,7 +67,7 @@
 
 ## TC-273 Filter lines on real logs, compare with grep
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -112,7 +112,7 @@
 
 ## TC-275 Safe diagnosis on real incidents
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -130,7 +130,7 @@
 
 ## TC-276 Memory search over 3,000 real pages
 
-**✅ Passed** · 3.1 s
+**✅ Passed** · 3.0 s
 
 **Steps**
 
@@ -160,3 +160,61 @@
 - ✅ the session log on disk has the lines of every log
 
 ![TC-277: Session log after megabytes of real output](images/tc-277.webp)
+
+## TC-278 Tables: real outputs of 27 programs, compare every cell
+
+**✅ Passed** · 10.3 s
+
+**Steps**
+
+1. Open 341 real outputs of 27 programs as a table
+2. Compare rows and cells with the reference
+3. Run df, free, ps, ls and mount on the server
+
+**Checked results**
+
+- ✅ 341 real outputs: no error, every row has a cell for every heading
+- ✅ the lines become rows in 275 of 341 files
+- ✅ 190,896 of 200,530 cells are what the reference says (95.2%; the rest is mostly units that the reference converts)
+- ✅ df, ps, free, lsof, lsblk, lsmod, systemctl, iostat, mpstat, du, w, findmnt: every file
+- ✅ live on the server: df -h
+- ✅ live on the server: free -m
+- ✅ live on the server: ps aux
+- ✅ live on the server: ls -l /etc
+- ✅ live on the server: mount
+
+![TC-278: Tables: real outputs of 27 programs, compare every cell](images/tc-278.webp)
+
+## TC-279 Errors, prompts and names in 32,000 real log lines
+
+**✅ Passed** · 0.8 s
+
+**Steps**
+
+1. Look for errors in 32,000 real log lines
+2. Compare with the experts' labels
+3. Look for false prompts, files and images
+
+**Checked results**
+
+- ✅ jumping to errors finds all 1,158 lines that experts marked as errors
+- ✅ none of 32,000 log lines is taken for a prompt
+- ✅ no address is offered as a file, nothing in these logs as an image
+
+![TC-279: Errors, prompts and names in 32,000 real log lines](images/tc-279.webp)
+
+## TC-280 Command builder: ask in the words of real help pages
+
+**✅ Passed** · 0.5 s
+
+**Steps**
+
+1. Ask the builder with the descriptions of real help pages
+2. Look for the right program
+
+**Checked results**
+
+- ✅ 1,870 real descriptions: the builder offers something for 1,750
+- ✅ for 994 the right program is among the first four (many ask for things the builder has no task for)
+
+![TC-280: Command builder: ask in the words of real help pages](images/tc-280.webp)

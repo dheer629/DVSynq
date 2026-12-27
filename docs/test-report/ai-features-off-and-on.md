@@ -2,7 +2,7 @@
 
 [Test report](README.md) · 5 test cases
 
-## TC-296 Turn AI features off while Brain waits for an approval
+## TC-299 Turn AI features off while Brain waits for an approval
 
 **✅ Passed** · 1.8 s
 
@@ -20,9 +20,9 @@
 - ✅ the Brain panel and the AI menu are gone
 - ✅ a message says where to turn them on again
 
-![TC-296: Turn AI features off while Brain waits for an approval](images/tc-296.webp)
+![TC-299: Turn AI features off while Brain waits for an approval](images/tc-299.webp)
 
-## TC-297 Off: no AI in any menu, panel, dialog or tooltip
+## TC-300 Off: no AI in any menu, panel, dialog or tooltip
 
 **✅ Passed** · 9.9 s
 
@@ -101,9 +101,9 @@
 - ✅ About lists only the other modules
 - ✅ Settings, AI agent: only the switch
 
-![TC-297: Off: no AI in any menu, panel, dialog or tooltip](images/tc-297.webp)
+![TC-300: Off: no AI in any menu, panel, dialog or tooltip](images/tc-300.webp)
 
-## TC-298 Off: no request leaves, whatever is pressed or sent
+## TC-301 Off: no request leaves, whatever is pressed or sent
 
 **✅ Passed** · 1.5 s
 
@@ -125,11 +125,11 @@
 - ✅ nothing was sent to the provider
 - ✅ dvsynq ask in the console says that AI is off
 
-![TC-298: Off: no request leaves, whatever is pressed or sent](images/tc-298.webp)
+![TC-301: Off: no request leaves, whatever is pressed or sent](images/tc-301.webp)
 
-## TC-299 Off: everything else works
+## TC-302 Off: everything else works
 
-**✅ Passed** · 2.9 s
+**✅ Passed** · 3.1 s
 
 **Steps**
 
@@ -149,9 +149,9 @@
 - ✅ after a reload AI is still off
 - ✅ Save in Settings does not turn it on
 
-![TC-299: Off: everything else works](images/tc-299.webp)
+![TC-302: Off: everything else works](images/tc-302.webp)
 
-## TC-300 On again: chat, settings and panel as before
+## TC-303 On again: chat, settings and panel as before
 
 **✅ Passed** · 9.9 s
 
@@ -179,4 +179,4 @@
 - ✅ View > AI features switches off and on
 - ✅ the command palette too
 
-![TC-300: On again: chat, settings and panel as before](images/tc-300.webp)
+![TC-303: On again: chat, settings and panel as before](images/tc-303.webp)

@@ -188,9 +188,13 @@ class Harness:
                 "requests": self.requests[r0:]}
 
     only: set = set()
+    no_credit = False
 
     async def case(self, cid: str, title: str, fn):
         if self.only and cid not in self.only:          # --only C30,C31 runs just those cases
+            return
+        if self.no_credit:                              # nothing below can be tested: say so instead of failing 30 times
+            self.results.append({"id": cid, "title": title, "status": "SKIP", "checks": [], "answer": "Not tested: the OpenRouter account of the test has no credit (HTTP 402).", "tools": [], "seconds": 0})
             return
         t0 = time.time()
         rec = {"id": cid, "title": title, "status": "FAIL", "checks": [], "answer": "", "tools": [], "seconds": 0}
@@ -243,7 +247,25 @@ async def run_cases(H: Harness, fx: dict):
         H.chk(rec, ">= 100 models listed by OpenRouter", len(models) >= 100, f"{len(models)} models")
         H.chk(rec, "free models present", any(m["free"] for m in models), f"{sum(m['free'] for m in models)} free")
         if H.model == "auto":     # the app's own default: resolved from the live catalogue on first use
-            H.model = await C.agent.resolve_model("auto (E2E)")
+            try:
+                H.model = await C.agent.resolve_model("auto (E2E)")
+            except Exception as e:
+                if "HTTP 402" not in str(e):
+                    raise
+                H.chk(rec, "an empty account is explained in one sentence", "no credit" in str(e) and len(str(e)) < 400, e)
+                for m in [m["id"] for m in models if m["free"] and m["tools"]][:6]:        # the test data is invented, so a free model may see it
+                    cl.model = m
+                    try:
+                        await cl.chat([{"role": "user", "content": "Reply with: ok"}], max_tokens=16)
+                    except Exception:
+                        continue
+                    H.model = m
+                    C.store.update_settings({"ai": {"model": m}})
+                    break
+                else:
+                    H.no_credit = True
+                    rec["answer"] = str(e)
+                    return "SKIP"
         H.chk(rec, f"selected model {H.model} exists and supports tools", any(m["id"] == H.model and m["tools"] for m in models))
         rec["answer"] = (f"{len(models)} models, {sum(m['free'] for m in models)} free, {sum(m['vision'] for m in models)} vision; "
                          f"model used for this run: {H.model}")
@@ -319,7 +341,7 @@ async def run_cases(H: Harness, fx: dict):
         r = await H.ask("Look at the attached screenshot. Which pod is failing, what is its status and how many restarts does it have?", [m["id"]])
         H.note(rec, r)
         first = r["requests"][0]["messages"][-1]["content"] if r["requests"] else []
-        H.chk(rec, "screenshot sent as an image part (vision)", any(p.get("type") == "image_url" for p in first))
+        H.chk(rec, "screenshot sent as an image part (vision)", isinstance(first, list) and any(p.get("type") == "image_url" for p in first))
         H.chk(rec, "model read 'CrashLoopBackOff' from the pixels", "crashloopbackoff" in low(r["answer"]), r["answer"][:300])
         H.chk(rec, "model read the pod name", "shop-files" in low(r["answer"]))
         return H.chk(rec, "model read restarts = 14", "14" in r["answer"])
@@ -808,7 +830,7 @@ async def main():
     t0 = time.time()
     await run_cases(H, fx)
     ui = []
-    if a.ui:
+    if a.ui and not H.no_credit:
         try:
             ui = await ui_cases(H, fx, out / "screenshots")
         except Exception as e:
@@ -826,6 +848,8 @@ async def main():
         shutil.copy(p, out / "documents" / p.name)
     await H.core.shutdown()
     failed = [r["id"] for r in H.results if r["status"] == "FAIL"]
+    if H.no_credit:
+        print("::warning title=Live AI not tested::The OpenRouter account of the test has no credit (HTTP 402). Everything that needs a live model was skipped. Add credit and run again.", flush=True)
     if failed:
         print(f"REAL-MODEL E2E FAILED CASES: {failed}", flush=True)
     return 1 if failed else 0

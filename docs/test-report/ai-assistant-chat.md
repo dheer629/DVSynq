@@ -25,7 +25,7 @@
 
 ## TC-248 Queue messages, edit and remove them
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -46,7 +46,7 @@
 
 ## TC-249 Send now interrupts and redirects
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -54,14 +54,14 @@
 
 **Checked results**
 
-- ✅ Ctrl+Enter: the model is interrupted and answers the new message (0.0s)
+- ✅ Ctrl+Enter: the model is interrupted and answers the new message (0.1s)
 - ✅ Send now on a queued message does the same
 
 ![TC-249: Send now interrupts and redirects](images/tc-249.webp)
 
 ## TC-250 Stop pauses the queue, Resume continues
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -78,7 +78,7 @@
 
 ## TC-251 Edit any message, keep every version
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -160,7 +160,7 @@
 
 ## TC-256 Two real SSH tabs (ALPHA / BRAVO) with pod output
 
-**✅ Passed** · 4.1 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -246,7 +246,7 @@
 
 ## TC-261 AI helper ✦🔎 Analyse search results (Anthropic)
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -314,7 +314,7 @@
 
 ## TC-265 AI chat attachments: image, log, PDF, XLSX, ZIP, terminal capture
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 

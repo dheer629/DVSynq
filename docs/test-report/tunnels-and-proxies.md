@@ -51,7 +51,7 @@
 
 ## TC-178 Tunnel Doctor on real hardened sshd (AllowTcpForwarding no)
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.4 s
 
 **Steps**
 
@@ -97,9 +97,9 @@
 
 - ✅ password asked in the terminal for the imported PuTTY session; connected to real sshd
 - ✅ PuTTY: 3 tunnels started with the tab
-- ✅ PuTTY: -L 49081 -> web server through SSH
-- ✅ PuTTY: -D 52977 SOCKS5 CONNECT -> web server
-- ✅ PuTTY: -R 51987 on the SSH server -> back to this PC
+- ✅ PuTTY: -L 50231 -> web server through SSH
+- ✅ PuTTY: -D 56159 SOCKS5 CONNECT -> web server
+- ✅ PuTTY: -R 48189 on the SSH server -> back to this PC
 - ✅ PuTTY: live connection counters (each tunnel used once)
 - ✅ PuTTY: Tunnels panel lists them under 'Running inside tabs'
 - ✅ PuTTY: status bar shows 3 tunnel(s)
@@ -120,7 +120,7 @@
 
 - ✅ Tunnels page marks the forwards running on this connection
 - ✅ Check tunnels: L forwards verified through the server, D and R listed
-- ✅ Apply started L49677 on the open connection (real traffic)
+- ✅ Apply started L34813 on the open connection (real traffic)
 - ✅ the change was saved to the session
 - ✅ Remove + Apply stopped it again
 
@@ -140,9 +140,9 @@
 - ✅ closing the tab stops its tunnels (port freed)
 - ✅ SuperPuTTY session connected
 - ✅ SuperPuTTY (via PuTTY session): 3 tunnels started with the tab
-- ✅ SuperPuTTY (via PuTTY session): -L 49081 -> web server through SSH
-- ✅ SuperPuTTY (via PuTTY session): -D 52977 SOCKS5 CONNECT -> web server
-- ✅ SuperPuTTY (via PuTTY session): -R 51987 on the SSH server -> back to this PC
+- ✅ SuperPuTTY (via PuTTY session): -L 50231 -> web server through SSH
+- ✅ SuperPuTTY (via PuTTY session): -D 56159 SOCKS5 CONNECT -> web server
+- ✅ SuperPuTTY (via PuTTY session): -R 48189 on the SSH server -> back to this PC
 - ✅ SuperPuTTY (via PuTTY session): live connection counters (each tunnel used once)
 - ✅ SuperPuTTY (via PuTTY session): Tunnels panel lists them under 'Running inside tabs'
 - ✅ SuperPuTTY (via PuTTY session): status bar shows 3 tunnel(s)
@@ -162,9 +162,9 @@
 
 - ✅ SuperPuTTY ExtraArgs session connected
 - ✅ ExtraArgs: 3 tunnels started with the tab
-- ✅ ExtraArgs: -L 60831 -> web server through SSH
-- ✅ ExtraArgs: -D 40077 SOCKS5 CONNECT -> web server
-- ✅ ExtraArgs: -R 46785 on the SSH server -> back to this PC
+- ✅ ExtraArgs: -L 44145 -> web server through SSH
+- ✅ ExtraArgs: -D 34741 SOCKS5 CONNECT -> web server
+- ✅ ExtraArgs: -R 54961 on the SSH server -> back to this PC
 - ✅ ExtraArgs: live connection counters (each tunnel used once)
 - ✅ ExtraArgs: Tunnels panel lists them under 'Running inside tabs'
 - ✅ ExtraArgs: status bar shows 3 tunnel(s)
@@ -192,7 +192,7 @@
 
 ## TC-185 Saved tunnel (Tunnels panel) using an imported PuTTY session
 
-**✅ Passed** · 2.8 s
+**✅ Passed** · 2.7 s
 
 **Steps**
 
@@ -208,7 +208,7 @@
 
 ## TC-186 Tunnel overview after all imports
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 
@@ -232,15 +232,15 @@
 **Checked results**
 
 - ✅ gateway connected with its three forwards running
-- ✅ -L 45015 -> web server through SSH
-- ✅ -D 39877 SOCKS5 by IP
+- ✅ -L 51945 -> web server through SSH
+- ✅ -D 53773 SOCKS5 by IP
 - ✅ -D SOCKS5 by host name (resolved on the server side)
 - ✅ -D to a closed port: SOCKS error returned, listener stays up
-- ✅ -R 35585: the server reaches back to this PC
+- ✅ -R 47147: the server reaches back to this PC
 
 ## TC-188 Data integrity (32 MB) and 30 parallel connections
 
-**✅ Passed** · 5.2 s
+**✅ Passed** · 5.0 s
 
 **Steps**
 
@@ -250,7 +250,7 @@
 
 **Checked results**
 
-- ✅ 32 MB through -L: SHA-256 identical (31.9 MB/s)
+- ✅ 32 MB through -L: SHA-256 identical (33.3 MB/s)
 - ✅ 32 MB through -D SOCKS5: SHA-256 identical
 - ✅ 30 parallel connections through -L all answered correctly
 - ✅ 30 parallel SOCKS5 connections all answered correctly
@@ -314,7 +314,7 @@
 
 ## TC-193 Forwards over a key-only server with a PuTTY .ppk key (EC2 style)
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -330,7 +330,7 @@
 
 ## TC-194 Forwarding refused by the server is reported
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -430,7 +430,7 @@
 
 ## TC-201 Open session: forwards list, Check tunnels now, delete a tunnel, export
 
-**✅ Passed** · 11.4 s
+**✅ Passed** · 11.2 s
 
 **Steps**
 

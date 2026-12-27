@@ -227,9 +227,10 @@ function helpCenter(tab = "start", q = "") {
     const typed = box.value.toLowerCase().split(/\s+/).filter(Boolean), real = typed.filter(w => !/^(a|an|the|of|to|in|on|for|my|me|how|do|i|is|with|and|want|can)$/.test(w)), words = real.length ? real : typed, hits = {}, has = s => { s = s.toLowerCase(); return words.every(w => s.includes(w)); };
     for (const [id] of tabs) {
       let n = 0;
-      if (id === "build") { pane(id).search(words.length > 0); $(".bd-top", pane(id)).hidden = words.length > 0; }
-      for (const s of $$("section:not(.bd-top)", pane(id))) {
-        const h = $("h3", s).textContent, rows = s.matches(".hp-doc") ? [] : $$("tr,[data-b]", s); let seen = 0;
+      if (id === "build") n = pane(id).search(box.value.trim());
+      else
+      for (const s of $$("section", pane(id))) {
+        const h = $("h3", s).textContent, rows = s.matches(".hp-doc") ? [] : $$("tr", s); let seen = 0;
         for (const r of rows) { const ok = has(h + " " + r.textContent); r.hidden = !ok; seen += ok; }
         if (!rows.length) seen = +has(s.textContent);
         s.hidden = !seen; n += seen;
@@ -243,7 +244,7 @@ function helpCenter(tab = "start", q = "") {
   }
   $$(".mtabs button", el).forEach(b => b.onclick = () => show(b.dataset.mt));
   $(".mtabs", el).onkeydown = e => { const d = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const l = $$(".mtabs button", el), b = l[(l.indexOf(document.activeElement) + d + l.length) % l.length]; b.focus(); b.click(); };
-  let wait = 0; box.onkeydown = e => { if (e.key === "Enter" && active() === "build" && box.value.trim()) { e.preventDefault(); clearTimeout(wait); search(); $("section:not([hidden]):not(.bd-top) [data-b]:not([hidden])", pane("build"))?.click(); } };
+  let wait = 0; box.onkeydown = e => { if (e.key === "Enter" && active() === "build" && box.value.trim()) { e.preventDefault(); clearTimeout(wait); search(); $(".bd-hits [data-b]", pane("build"))?.click(); } };
   box.oninput = () => { clearTimeout(wait); wait = setTimeout(() => search(true), 80); };
   $(".mb", el).addEventListener("click", e => {
     const a = e.target.closest("[data-act]"), to = e.target.closest("[data-to]"), cb = e.target.closest("[data-cb=copy]");

@@ -16,7 +16,8 @@ The [test report](test-report/README.md) shows every feature, every test case wi
 | `future_sweep` | The futuristic look: values are true, no line is hidden, large output is as quick as without it, themes and high contrast |
 | `devops_sweep` | Command deck, Ctrl + click, tables and JSON, production guard, time, context and jumping. Nothing runs by itself |
 | `help_sweep` | The Help window: every tab, the search, every button, all menu entries explained, with and without AI |
-| `realdata_sweep` | Real public data: server logs of 16 systems from [loghub](https://github.com/logpai/loghub) and command pages from [tldr](https://github.com/tldr-pages/tldr), fetched at fixed versions. Transfer, terminal, filter, log analysis, Safe diagnosis, Memory search and session log are compared with the files, `grep` and the experts' labels |
+| `realdata_sweep` | Real public data: server logs of 16 systems from [loghub](https://github.com/logpai/loghub) command pages from [tldr](https://github.com/tldr-pages/tldr) and command outputs from [jc](https://github.com/kellyjonbrazil/jc), fetched at fixed versions. Transfer, terminal, filter, log analysis, Safe diagnosis, Memory search, session log, tables, errors, names and the search of the command builder are compared with the files, `grep` and the experts' labels |
+| `cluster_check` | Every reading Kubernetes command of the deck and the builder on a real cluster, and its output as a table. Runs on GitHub |
 | `capture_sweep` | Screenshots, hiding and blacking out, export of chats and terminal output |
 | `keys_sweep` | A key on every menu entry, button and option. Types every one of them |
 | `export_sweep` | Every kind of screenshot and export in every type. Opens each file and reads it back |

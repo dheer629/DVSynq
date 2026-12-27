@@ -2,7 +2,7 @@
 
     python tests/e2e/realdata_sweep.py --out realdata_out [--data DIR]
 
-The data is fetched from GitHub (logpai/loghub, tldr-pages/tldr) at fixed versions. It is not part of this repository.
+The data is fetched from GitHub (logpai/loghub, tldr-pages/tldr, kellyjonbrazil/jc) at fixed versions. It is not part of this repository.
 """
 from __future__ import annotations
 
@@ -30,7 +30,8 @@ from dvsynq import __version__, diagnosis, texttools  # noqa: E402
 from dvsynq.__main__ import _free_port, start_server  # noqa: E402
 from dvsynq.ai import logtools  # noqa: E402
 
-SOURCES = {"loghub": ("https://github.com/logpai/loghub", "dd61d0952749ee7963bde24220d1be5ede023033"), "tldr": ("https://github.com/tldr-pages/tldr", "c7ce2b9080babb298550a6804a6cd7728a3c0a91")}
+SOURCES = {"loghub": ("https://github.com/logpai/loghub", "dd61d0952749ee7963bde24220d1be5ede023033"), "tldr": ("https://github.com/tldr-pages/tldr", "c7ce2b9080babb298550a6804a6cd7728a3c0a91"),
+           "jc": ("https://github.com/kellyjonbrazil/jc", "c1c44c421938631c8f1de172a9b6afe6f670c314")}
 FAMILY = {"TRACE": "DEBUG", "VERBOSE": "DEBUG", "V": "DEBUG", "D": "DEBUG", "I": "INFO", "NOTICE": "INFO", "W": "WARN", "WARNING": "WARN", "E": "ERROR", "SEVERE": "ERROR", "F": "FATAL"}
 
 
@@ -250,6 +251,90 @@ async def run(out: Path, data: Path):
                     lost[n] = (len(gone), gone[0][:150])
             S(r, "the session log on disk has the lines of every log", not lost, (lost, str(log), len(text)))
         await W.step("Session log after megabytes of real output", s_log)
+
+        async def s_tables(r):
+            """Real outputs of 27 programs on 20 systems, collected with their meaning by the jc project."""
+            want = re.compile(r"^(df|ps|lsblk|lsof|netstat|ss|free|systemctl|who|w|last|iostat|mpstat|vmstat|pidstat|route|arp|lsmod|pip-list|nmcli-device|nmcli-connection|findmnt|iptables|ntpq|ls-l|ls-al|du|mount|wc|top|jobs)(-|$|\.)")
+            root, files, rows_ok, hit, total, crash, must = data / "jc/tests/fixtures", 0, 0, 0, 0, [], collections.defaultdict(lambda: [0, 0])
+            plain = lambda x: re.sub(r"^0+(?=\d)", "", re.sub(r"\.0+$", "", re.sub(r"[%,()\[\]]", "", str(x)))).lower()
+            flat = lambda o: [] if o is None else [y for v in (o.values() if isinstance(o, dict) else o) for y in flat(v)] if isinstance(o, (dict, list)) else [plain(o)]
+            for f in sorted(root.rglob("*.out")):
+                meant = f.with_suffix(".json")
+                if not want.match(f.stem) or not meant.exists():
+                    continue
+                try:
+                    exp = json.loads(meant.read_text("utf-8"))
+                except ValueError:
+                    continue
+                if not isinstance(exp, list) or not exp:
+                    continue
+                files += 1
+                try:
+                    tabs = await js("t => parseTables(t).map(x => ({ head: x.head, rows: x.rows }))", f.read_text("utf-8", "replace"))
+                except Exception as e:
+                    crash.append((f.name, str(e)[:100]))
+                    continue
+                if any(len(x) != len(q["head"]) for q in tabs for x in q["rows"]):
+                    crash.append((f.name, "a row has another number of cells than the heading"))
+                got = [x for q in tabs for x in q["rows"]]
+                prog = f.stem.split("-")[0]
+                must[prog][1] += 1
+                if len(got) != len(exp):
+                    continue
+                rows_ok += 1
+                must[prog][0] += 1
+                for g, e in zip(got, exp):
+                    have = flat(e)
+                    whole = set(have)
+                    for c in g:
+                        if c and c != "-":
+                            total += 1
+                            hit += plain(c) in whole or any(plain(c) in x for x in have)
+            S(r, f"{files} real outputs: no error, every row has a cell for every heading", files > 300 and not crash, crash[:5])
+            S(r, f"the lines become rows in {rows_ok} of {files} files", rows_ok >= 270, rows_ok)
+            S(r, f"{hit:,} of {total:,} cells are what the reference says ({hit / max(total, 1):.1%}; the rest is mostly units that the reference converts)", hit / max(total, 1) > .94, (hit, total))
+            weak = [p for p in ("df", "ps", "free", "lsof", "lsblk", "lsmod", "systemctl", "iostat", "mpstat", "du", "w", "ntpq", "findmnt", "jobs") if must[p][0] != must[p][1]]
+            S(r, "df, ps, free, lsof, lsblk, lsmod, systemctl, iostat, mpstat, du, w, findmnt: every file", not weak, {p: must[p] for p in weak})
+            await js(f"activate('{T.id}')")
+            for c in ("df -h", "free -m", "ps aux", "ls -l /etc", "mount"):
+                await js("c => { S.tabs.get(S.active).term.clear(); const r = captureRoute([S.active]); sendRoute(r, c + '\\r'); }", c)
+                await pg.wait_for_timeout(1500)
+                n = await js("(() => { const o = lastOutput(S.tabs.get(S.active)), t = parseTables(o.text); return [o.cmd, o.text.split('\\n').filter(x => x.trim() && !/^total /.test(x)).length, Math.max(0, ...t.map(x => x.rows.length)), t.map(x => x.head)]; })()")
+                S(r, f"live on the server: {c}", n[0] == c and n[2] in (n[1], n[1] - 1) and n[2] > 1, n)
+        await W.step("Tables: real outputs of 27 programs, compare every cell", s_tables)
+
+        async def s_marks(r):
+            missed, n = [], 0
+            for name, f in logs.items():
+                st_csv = f.with_name(f.name + "_structured.csv")
+                if not st_csv.exists():
+                    continue
+                recs, lines_ = list(csv.DictReader(st_csv.open(encoding="utf-8", errors="replace"))), f.read_text("utf-8", "replace").splitlines()
+                bad = [lines_[i] for i, x in enumerate(recs) if i < len(lines_) and re.fullmatch(r"ERROR|FATAL|E|F|SEVERE|CRITICAL|FAILURE", x.get("Level") or "", re.I)]
+                n += len(bad)
+                missed += [x[:150] for x, ok in zip(bad, await js("l => l.map(x => ERROR_LINE.test(x))", bad)) if not ok]
+            S(r, f"jumping to errors finds all {n:,} lines that experts marked as errors", n > 1000 and not missed, missed[:5])
+            every = [x for f in logs.values() for x in f.read_text("utf-8", "replace").splitlines()]
+            wrong = await js("l => l.filter(x => splitPrompt(x + ' ')).slice(0, 5)", every)
+            S(r, f"none of {len(every):,} log lines is taken for a prompt", not wrong, wrong)
+            odd = await js("""l => { const bad = [], rx = Object.fromEntries(TOKENS); for (const x of l) { for (const m of x.matchAll(rx.path)) if (/^\\/\\d+\\.\\d+\\.\\d+\\.\\d+$|\\.$/.test(m[0])) bad.push(m[0]);
+                for (const m of x.matchAll(rx.image)) bad.push(m[0]); } return bad.slice(0, 5); }""", every)
+            S(r, "no address is offered as a file, nothing in these logs as an image", not odd, odd)
+        await W.step("Errors, prompts and names in 32,000 real log lines", s_marks)
+
+        async def s_questions(r):
+            progs = set(await js("BUILD.flatMap(([g, t]) => t.map(x => x[2].filter(p => typeof p === 'string').join(' ').split(' ')[0]))"))
+            asked = []
+            for f in pages:
+                for d_, c_ in re.findall(r"^- (.*?):\n\n`(.*?)`$", f.read_text("utf-8"), re.M | re.S):
+                    w = re.sub(r"^sudo ", "", c_.strip()).split()[0]
+                    if w in progs:
+                        asked.append((re.sub(r"[\[\]`]", "", d_), w))
+            found = await js("""l => { const p = BUILD.flatMap(([g, t]) => t.map(x => x[2].filter(q => typeof q === 'string').join(' ').split(' ')[0])); return l.map(([q, w]) => { const r = buildFind(q); return [r.length, r.slice(0, 4).some(i => p[i] === w)]; }); }""", [list(x) for x in asked])
+            some, right = sum(1 for x in found if x[0]), sum(1 for x in found if x[1])
+            S(r, f"{len(asked):,} real descriptions: the builder offers something for {some:,}", some > len(asked) * .85, some)
+            S(r, f"for {right:,} the right program is among the first four (many ask for things the builder has no task for)", right > len(asked) * .45, right)
+        await W.step("Command builder: ask in the words of real help pages", s_questions)
         await b.close()
     stop()
     subprocess.run(["sudo", "rm", "-rf", str(server)], check=False)

@@ -148,7 +148,7 @@ class LLMClient:
         if status == 402:
             hint = ("Add credit at https://openrouter.ai/settings/credits or pick a :free model."
                     if self.provider == "openrouter" else "Check this provider's billing settings.")
-            raise LLMError(f"{self.label} HTTP 402: not enough credit ({txt[:300]}). {hint}")
+            raise LLMError(f"{self.label} HTTP 402: {'not enough credit: ' + why.group(1) if (why := re.search(r'"message"\s*:\s*"([^"]*afford[^"]*)"', txt)) else 'this account has no credit left'}. {hint}")
         if status >= 400:
             raise LLMError(f"{self.label} HTTP {status}: {txt[:800]}")
         try:

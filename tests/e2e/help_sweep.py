@@ -110,7 +110,7 @@ async def run(out: Path):
             return await js("[...document.querySelectorAll('.toast')].map(t => t.innerText).join(' | ')")
 
         async def rows(tab):
-            return await js(f"[...document.querySelectorAll('.help-win .mtab[data-mt={tab}] section:not([hidden]):not(.bd-top)')].reduce((n, s) => n + (s.querySelectorAll('tr:not([hidden]),[data-b]:not([hidden])').length || 1), 0)")
+            return await js(f"[...document.querySelectorAll('.help-win .mtab[data-mt={tab}] section:not([hidden]):not(.bd-top)')].filter(s => !s.classList.contains('bd-hits') || !s.hidden).reduce((n, s) => n + (s.querySelectorAll('tr:not([hidden]),[data-b]:not([hidden])').length || 1), 0)")
 
         async def name():
             return (await pg.inner_text(".help-win .mh")).replace("\n", " ")
@@ -248,18 +248,18 @@ async def run(out: Path):
                 if await pg.locator(".bd-form").is_visible():
                     await pg.click("[data-do=back]")
                     await pg.wait_for_timeout(200)
-                await pg.locator(".bd-pick section:not(.bd-top) .bd-t").filter(has=pg.locator("b", has_text=n)).first.click()
+                await pg.locator(".bd-pick section:not(.bd-top):not(.bd-hits) .bd-t").filter(has=pg.locator("b", has_text=n)).first.click()
 
             def opt(n):
                 return pg.locator(".bd-opts .bd-f,.bd-opts .chk").filter(has_text=n).first.locator("input,select").first
             S(r, "step 1 is only a choice of tasks, the most used first", await pg.locator(".bd-pick").is_visible() and not await pg.locator(".bd-form").is_visible() and await pg.locator(".bd-top .bd-t").count() == 8)
             await pic("a_choose")
             for q, want in (("logs of a pod", "Read the logs of a pod"), ("how do I find big files", "Find files"), ("restart a service", "Start, stop or restart a service"), ("shell in a container", "Open a shell in a container"), ("unzip", "Unpack an archive"),
-                            ("who uses port", "See open ports"), ("disk full", "Find files"), ("certificate expiry", "Check a certificate"), ("port-forward", "Reach a pod or service from here"), ("restart deployment", "Restart or roll back a deployment")):
+                            ("who uses port", "See open ports"), ("disk full", "See what uses the disk space"), ("Find all files larger than 100MB in /var", "Find files"), ("Why did my pod crash, show the log before the restart", "Read the logs of a pod"), ("compress a directory", "Pack a folder"), ("certificate expiry", "Check a certificate"), ("port-forward", "Reach a pod or service from here"), ("restart deployment", "Restart or roll back a deployment")):
                 await pg.fill("#hp-q", q)
                 await pg.wait_for_timeout(250)
-                got = await js("[...document.querySelectorAll('.bd-pick section:not([hidden]) .bd-t:not([hidden]) b')].map(b => b.textContent)")
-                S(r, f"\"{q}\" finds: {want}", want in got and len(got) <= 4, got)
+                got = await js("[...document.querySelectorAll('.bd-hits .bd-t b')].map(b => b.textContent)")
+                S(r, f"\"{q}\" finds: {want}", got[:1] == [want], got)
             await pg.fill("#hp-q", "logs of a pod")
             await pg.press("#hp-q", "Enter")
             await pg.wait_for_timeout(300)
@@ -308,10 +308,10 @@ async def run(out: Path):
             S(r, "Save as snippet adds one", await until(lambda: asyncio.sleep(0, len(st.snippets) == n + 1 and st.snippets[-1]["folder"] == "Builder"), 5), st.snippets[-1:])
             await pg.fill("#hp-q", "tcpdump")
             await pg.wait_for_timeout(300)
-            S(r, "typing in the search box goes back to the tasks", await pg.locator(".bd-pick").is_visible() and await rows("build") == 1, await rows("build"))
+            S(r, "typing in the search box goes back to the tasks", await pg.locator(".bd-pick").is_visible() and await js("document.querySelector('.bd-hits b').textContent") == "Capture network traffic", await rows("build"))
             await pg.fill("#hp-q", "")
             await pg.wait_for_timeout(200)
-            every = await js("""(async () => { const bad = []; const p = document.querySelector('.help-win .bd'); for (const b of [...p.querySelectorAll('section:not(.bd-top) [data-b]')]) { b.click(); await new Promise(x => setTimeout(x, 30));
+            every = await js("""(async () => { const bad = []; const p = document.querySelector('.help-win .bd'); for (const b of [...p.querySelectorAll('section:not(.bd-top):not(.bd-hits) [data-b]')]) { b.click(); await new Promise(x => setTimeout(x, 30));
                 const m = document.querySelector('.help-win .mb'), n = [...p.querySelectorAll('.bd-opts [data-o]')].filter(x => !x.closest('details:not([open])')).length; if (!n || n > 8 || m.scrollWidth > m.clientWidth + 1 || m.scrollHeight > m.clientHeight + 1) bad.push([b.textContent.slice(0, 40), n, m.scrollHeight - m.clientHeight]); } return bad; })()""")
             S(r, "every task has at most 8 fields to look at and needs no scrolling", not every, every)
             real = Path("/tmp/dvs_log dir")

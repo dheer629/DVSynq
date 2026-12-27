@@ -2,7 +2,7 @@
 
 [Test report](README.md) · 6 test cases
 
-## TC-283 Help: every tab
+## TC-286 Help: every tab
 
 **✅ Passed** · 4.4 s
 
@@ -35,9 +35,9 @@
 - ✅ the guide shows formatted text, not marks
 - ✅ Esc closes it, and nothing was sent to the server
 
-![TC-283: Help: every tab](images/tc-283.webp)
+![TC-286: Help: every tab](images/tc-286.webp)
 
-## TC-284 Help: one search for all tabs
+## TC-287 Help: one search for all tabs
 
 **✅ Passed** · 3.8 s
 
@@ -60,9 +60,9 @@
 - ✅ nothing found is said, and the text is not run as HTML
 - ✅ an empty search shows everything again
 
-![TC-284: Help: one search for all tabs](images/tc-284.webp)
+![TC-287: Help: one search for all tabs](images/tc-287.webp)
 
-## TC-285 Help: all features are explained
+## TC-288 Help: all features are explained
 
 **✅ Passed** · 0.1 s
 
@@ -77,11 +77,11 @@
 - ✅ and none is missing
 - ✅ the keys in the list are the keys in the menus
 
-![TC-285: Help: all features are explained](images/tc-285.webp)
+![TC-288: Help: all features are explained](images/tc-288.webp)
 
-## TC-286 Help: every button
+## TC-289 Help: every button
 
-**✅ Passed** · 17.1 s
+**✅ Passed** · 16.8 s
 
 **Steps**
 
@@ -99,11 +99,11 @@
 - ✅ it is typed at the prompt and not run
 - ✅ Open starts the feature
 
-![TC-286: Help: every button](images/tc-286.webp)
+![TC-289: Help: every button](images/tc-289.webp)
 
-## TC-287 Help: command builder
+## TC-290 Help: command builder
 
-**✅ Passed** · 11.1 s
+**✅ Passed** · 11.7 s
 
 **Steps**
 
@@ -122,7 +122,10 @@
 - ✅ "shell in a container" finds: Open a shell in a container
 - ✅ "unzip" finds: Unpack an archive
 - ✅ "who uses port" finds: See open ports
-- ✅ "disk full" finds: Find files
+- ✅ "disk full" finds: See what uses the disk space
+- ✅ "Find all files larger than 100MB in /var" finds: Find files
+- ✅ "Why did my pod crash, show the log before the restart" finds: Read the logs of a pod
+- ✅ "compress a directory" finds: Pack a folder
 - ✅ "certificate expiry" finds: Check a certificate
 - ✅ "port-forward" finds: Reach a pod or service from here
 - ✅ "restart deployment" finds: Restart or roll back a deployment
@@ -147,9 +150,9 @@
 - ✅ the command works on the server
 - ✅ what you used last is first the next time
 
-![TC-287: Help: command builder](images/tc-287.webp)
+![TC-290: Help: command builder](images/tc-290.webp)
 
-## TC-288 Help: without AI, small window, light theme
+## TC-291 Help: without AI, small window, light theme
 
 **✅ Passed** · 3.4 s
 
@@ -165,4 +168,4 @@
 - ✅ it also fits a small window and a light theme
 - ✅ asked again, the open window changes its tab
 
-![TC-288: Help: without AI, small window, light theme](images/tc-288.webp)
+![TC-291: Help: without AI, small window, light theme](images/tc-291.webp)
