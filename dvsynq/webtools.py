@@ -78,7 +78,12 @@ async def search(query: str, max_results: int = 8, proxy: str | None = None) -> 
     async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=30), trust_env=True,
                                      headers={"User-Agent": UA}) as s:
         async with s.get(url, proxy=proxy) as r:
-            page = await r.text()
+            page, status = await r.text(), r.status
+    return {"query": query, "results": results_of(page, status, max_results), "engine": "duckduckgo"}
+
+
+def results_of(page: str, status: int = 200, max_results: int = 8) -> list[dict]:
+    """The hits of a result page. A page that asks for a human, or anything else without hits, is not "nothing found"."""
     results = []
     for m in re.finditer(r'<a[^>]+class="result__a"[^>]+href="([^"]+)"[^>]*>(.*?)</a>(.*?)(?=<a[^>]+class="result__a"|$)', page, re.S):
         href, title, rest = m.groups()
@@ -89,4 +94,7 @@ async def search(query: str, max_results: int = 8, proxy: str | None = None) -> 
                         "snippet": html.unescape(re.sub(r"<[^>]+>", "", sn.group(1))).strip() if sn else ""})
         if len(results) >= max_results:
             break
-    return {"query": query, "results": results, "engine": "duckduckgo"}
+    if not results and not re.search(r"no results found|result--no-result|no-results", page, re.I):
+        why = f"HTTP {status}" if status != 200 else "it asks to prove that you are human" if re.search(r"anomaly|challenge|captcha|bots", page, re.I) else "its page could not be read"
+        raise RuntimeError(f"The search engine (DuckDuckGo) gave no answer: {why}. Searching again will not help now. Open a page whose address you know with fetch_url, or ask the user.")
+    return results

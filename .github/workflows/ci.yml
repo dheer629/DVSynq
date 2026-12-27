@@ -147,7 +147,12 @@ jobs:
         run: sudo bash tests/e2e/setup_kind.sh
       - name: Every reading Kubernetes command on the real cluster, its output as a table
         if: always()
-        run: python tests/e2e/cluster_check.py
+        run: |
+          set +e
+          sudo env "PATH=$PATH" python tests/e2e/cluster_check.py
+          rc=$?
+          sudo chown -R "$USER" e2e_out
+          exit $rc
       - name: Command deck and builder against the real kubectl
         if: always()
         run: python -m pytest -q -rs tests/test_v148.py tests/test_v150.py tests/test_v152.py

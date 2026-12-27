@@ -171,7 +171,7 @@ class Harness:
                 for e in self.ev[start:]:
                     if e.get("ev") == "approval" and e["id"] not in answered:
                         answered.add(e["id"])
-                        ag.answer_approval(e["id"], bool(approve(e)) if approve else False)
+                        ag.answer_approval(e["id"], e.get("risk") == "safe" or bool(approve(e)) if approve else e.get("risk") == "safe")          # every command asks, also one that only reads
         t = asyncio.ensure_future(approver())
         try:
             await asyncio.wait_for(ag.task, timeout)
@@ -189,6 +189,7 @@ class Harness:
 
     only: set = set()
     no_credit = False
+    free_only = False
 
     async def case(self, cid: str, title: str, fn):
         if self.only and cid not in self.only:          # --only C30,C31 runs just those cases
@@ -253,13 +254,14 @@ async def run_cases(H: Harness, fx: dict):
                 if "HTTP 402" not in str(e):
                     raise
                 H.chk(rec, "an empty account is explained in one sentence", "no credit" in str(e) and len(str(e)) < 400, e)
-                for m in [m["id"] for m in models if m["free"] and m["tools"]][:6]:        # the test data is invented, so a free model may see it
+                size = lambda m: float((re.search(r"(\d+(?:\.\d+)?)b\b", m["id"]) or [0, 0])[1]) or 20          # …-120b: the larger, the fewer mistakes of its own
+                for m in [m["id"] for m in sorted((m for m in models if m["free"] and m["tools"]), key=size, reverse=True)][:12]:        # the test data is invented, so a free model may see it
                     cl.model = m
                     try:
                         await cl.chat([{"role": "user", "content": "Reply with: ok"}], max_tokens=16)
                     except Exception:
                         continue
-                    H.model = m
+                    H.model, H.free_only = m, True
                     C.store.update_settings({"ai": {"model": m}})
                     break
                 else:
@@ -274,6 +276,9 @@ async def run_cases(H: Harness, fx: dict):
 
     async def c01b(rec):
         """A retired model (OpenRouter returns 404 'no longer available') must be replaced and the request retried."""
+        if H.free_only:                                  # the replacement would be a paid model
+            rec["answer"] = "Not tested: the account has no credit, and DVSynq never moves to a free model by itself."
+            return "SKIP"
         C.store.update_settings({"ai": {"model": "google/gemini-2.5-flash"}})
         r = await H.ask("Reply with exactly: DVSynq OK")
         now = C.store.settings["ai"]["model"]
@@ -409,7 +414,7 @@ async def run_cases(H: Harness, fx: dict):
         spec = C.tunnels.upsert({"name": "kube-api-lab", "type": "L", "session": H.s2["id"], "listen_host": "127.0.0.1",
                                  "listen_port": nettools.find_free_port(31000), "dest_host": "127.0.0.1", "dest_port": 2223})
         r = await H.ask("My tunnel named 'kube-api-lab' does not work. Diagnose it, tell me the root cause and exactly what must be "
-                        "configured on the server. Do NOT change anything.", approve=lambda e: False)
+                        "configured on the server. Do NOT change anything.", approve=lambda e: "sshd -T" in json.dumps(e["args"]))
         H.note(rec, r)
         H.chk(rec, "Tunnel Doctor ran", ok_result(r, "diagnose_tunnel"))
         d = C.last_tunnel_diag.get(spec["id"], (None, {}))[1]
@@ -425,7 +430,7 @@ async def run_cases(H: Harness, fx: dict):
         spec = C.tunnels.upsert({"name": "db-lab", "type": "L", "session": H.s1["id"], "listen_host": "127.0.0.1",
                                  "listen_port": bp, "dest_host": "127.0.0.1", "dest_port": 2222})
         r = await H.ask("Tunnel 'db-lab' fails to start. Diagnose it and apply the fix that moves it to a free local port, then confirm it works.",
-                        approve=lambda e: e["tool"] in ("apply_tunnel_fix", "tunnel_control", "save_tunnel"))
+                        approve=lambda e: e["tool"] in ("apply_tunnel_fix", "tunnel_control", "save_tunnel") or "sshd -T" in json.dumps(e["args"]))
         H.note(rec, r)
         cur = next(t for t in H.store.tunnels if t["id"] == spec["id"])
         tn = C.tunnels.active.get(spec["id"])
@@ -848,6 +853,8 @@ async def main():
         shutil.copy(p, out / "documents" / p.name)
     await H.core.shutdown()
     failed = [r["id"] for r in H.results if r["status"] == "FAIL"]
+    if H.free_only:
+        print(f"::warning title=Live AI tested with a free model::The account has no credit, so {H.model} was used. A small model makes mistakes of its own.", flush=True)
     if H.no_credit:
         print("::warning title=Live AI not tested::The OpenRouter account of the test has no credit (HTTP 402). Everything that needs a live model was skipped. Add credit and run again.", flush=True)
     if failed:

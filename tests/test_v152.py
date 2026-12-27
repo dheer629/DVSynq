@@ -124,3 +124,14 @@ def test_an_empty_ai_account_is_explained_once():
     with pytest.raises(LLMError) as e:
         asyncio.run(Agent.choose_model(Client(), "auto"))
     assert Client.asked == 1 and "no credit" in str(e.value) and "some/model:free" in str(e.value) and "may store" in str(e.value) and len(str(e.value)) < 300
+
+
+def test_a_search_engine_that_refuses_is_not_nothing_found():
+    from dvsynq.webtools import results_of
+    hit = '<div><a rel="nofollow" class="result__a" href="//duckduckgo.com/l/?uddg=https%3A%2F%2Fexample.net%2Fa&rut=1">A <b>page</b></a><a class="result__snippet" href="x">About &amp; more</a></div>'
+    assert results_of(hit) == [{"title": "A page", "url": "https://example.net/a", "snippet": "About & more"}]
+    assert results_of('<div class="no-results">No results found for x</div>') == []
+    for page, status, why in (("<form id='challenge-form'>Unfortunately, bots use DuckDuckGo too.</form>", 200, "human"), ("", 202, "HTTP 202")):
+        with pytest.raises(RuntimeError) as e:
+            results_of(page, status)
+        assert why in str(e.value) and "will not help" in str(e.value)
