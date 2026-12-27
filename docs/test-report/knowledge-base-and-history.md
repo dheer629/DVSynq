@@ -19,7 +19,7 @@
 
 ## TC-220 Upload real runbooks in 6 formats + a scanned PDF
 
-**✅ Passed** · 6.5 s
+**✅ Passed** · 6.6 s
 
 **Steps**
 
@@ -136,7 +136,7 @@
 
 ## TC-226 Agent RAG from the compressed PDF (Anthropic protocol)
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -218,7 +218,7 @@
 
 ## TC-231 Scale: 300 runbooks (3.4 MB, 5612 passages)
 
-**✅ Passed** · 0.61 s
+**✅ Passed** · 0.63 s
 
 **Steps**
 
@@ -235,7 +235,7 @@
 
 ## TC-232 Knowledge base search + article
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -358,7 +358,7 @@
 
 ## TC-239 Edge files: empty, whitespace, renamed binary, NUL bytes, duplicate upload
 
-**✅ Passed** · 2.4 s
+**✅ Passed** · 2.5 s
 
 **Steps**
 
@@ -391,7 +391,7 @@
 
 ## TC-241 Upload images and scans: PNG, JPG photo, thin-font photo, GIF, BMP, WEBP, TIFF, tiny, huge, transparent, EXIF, blank, corrupt, scanned PDF
 
-**✅ Passed** · 41.7 s
+**✅ Passed** · 41.2 s
 
 **Steps**
 
@@ -399,7 +399,7 @@
 
 **Checked results**
 
-- ✅ 14 images / scanned docs uploaded and OCR'd in 40.8 s
+- ✅ 14 images / scanned docs uploaded and OCR'd in 40.3 s
 - ✅ terminal_screenshot.png: OCR text found by search (rank 1)
 - ✅ whiteboard_photo.jpg: OCR text found by search (rank 1)
 - ✅ whiteboard_thin_font.jpg: OCR text found by search (rank 1)
@@ -491,7 +491,7 @@
 
 ## TC-246 Memory panel: write an article, re-index, open, delete
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 

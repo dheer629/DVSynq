@@ -206,7 +206,8 @@ function tokensAt(t, y) {                                  // y = buffer row (fr
 function parseTables(text) {
   const lines = text.replace(/\r/g, "").split("\n").map(l => l.replace(/\t+/g, m => "  ".repeat(m.length)).trimEnd()), blocks = [[]];
   const rule = l => /^[\s|+\-=─═]+$/.test(l) && /[-=─═]/.test(l), words = l => [...l.matchAll(/\S+/g)].map(m => ({ w: m[0], a: m.index, z: m.index + m[0].length }));
-  for (const l of lines) { if (!l.trim()) { if (blocks.at(-1).length) blocks.push([]); continue; } if (/^(Active [A-Z]|Chain |Kernel )/.test(l) && blocks.at(-1).length) blocks.push([]); blocks.at(-1).push(l); }
+  for (const l of lines) { if (/^(Warning: |Defaulted container |Flag --|W\d{4} \d\d:)/.test(l)) continue;      // kubectl puts these above the table
+    if (!l.trim()) { if (blocks.at(-1).length) blocks.push([]); continue; } if (/^(Active [A-Z]|Chain |Kernel )/.test(l) && blocks.at(-1).length) blocks.push([]); blocks.at(-1).push(l); }
   const KNOWN = /^\s*(num\s+)?(pkts\s+bytes\s+)?target\s+prot\s+opt\b|^Filesystem\s|^\s*total\s+used\s+free\b|^Netid\s+State\b|^\s*[A-Z]*\s*PID\s|\bCPU\s+(%|intr|\S+\/s)/;
   // a line of names: no numbers, addresses, paths or assignments in it, and either capitals or numbers in the lines below
   const names = (l, below, b) => {
@@ -236,7 +237,7 @@ function parseTables(text) {
     const big = [...h.matchAll(/\S+(?: \S+)*/g)].map(m => ({ x: m.index, n: m[0] }));
     if (big.length > 1 && !/[a-z]{3}/.test(h.replace(/\(\w+\)/g, "")) && rows.every(l => big.every((c, i) => !i || l.length <= c.x || l[c.x - 1] === " "))) {
       const cut = rows.map(l => big.map((c, i) => l.slice(i ? c.x : 0, big[i + 1]?.x).trim())), half = c => c.n.split(" ").length;
-      if (!big.some((c, i) => half(c) > 1 && cut.every(r => r[i].split(/\s+/).length >= half(c)))) return { head: big.map(c => c.n), rows: cut };
+      if (!big.some((c, i) => half(c) > 1 && !/[/%]/.test(c.n) && cut.every(r => r[i].split(/\s+/).length >= half(c)))) return { head: big.map(c => c.n), rows: cut };
     }
     // 1. as many words as names in every line
     if (all.every(r => r.length === hw.length)) return { head: hw.map(x => x.w), rows: all.map(r => r.map(x => x.w)) };

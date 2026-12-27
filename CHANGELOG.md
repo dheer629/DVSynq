@@ -2,6 +2,13 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.1.53 (2026-12-27)
+
+Found by running every reading Kubernetes command on a real cluster, and Brain with a live model:
+
+- **Brain, web search:** when the search engine refuses automated questions, Brain is told so. Before, it got "0 results" and searched again and again.
+- **Output as a table:** `docker stats` is read correctly, and a `Warning:` line that `kubectl` prints above a table no longer becomes its heading.
+
 ## 1.1.52 (2026-12-27)
 
 Checked with real data: 341 outputs of 27 programs, 32,000 log lines, 46,000 commands, 1,870 questions and a real Kubernetes cluster. Fixed:

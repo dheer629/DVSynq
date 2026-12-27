@@ -53,7 +53,7 @@
 
 ## TC-335 AI settings: provider list and browser sign-in
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.2 s
 
 **Steps**
 

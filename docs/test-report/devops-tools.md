@@ -85,7 +85,7 @@
 
 ## TC-295 Question before a red command on production
 
-**✅ Passed** · 8.0 s
+**✅ Passed** · 7.9 s
 
 **Steps**
 
@@ -154,7 +154,7 @@
 
 ## TC-298 DevOps features: quiet and quick
 
-**✅ Passed** · 4.5 s
+**✅ Passed** · 4.6 s
 
 **Steps**
 
@@ -164,6 +164,6 @@
 **Checked results**
 
 - ✅ nothing is sent to the server by itself
-- ✅ 60,000 lines in 0.3 s, and reading the screen takes 33 ms
+- ✅ 60,000 lines in 0.4 s, and reading the screen takes 58 ms
 
 ![TC-298: DevOps features: quiet and quick](images/tc-298.webp)

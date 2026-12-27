@@ -64,7 +64,7 @@
 
 ## TC-288 Help: all features are explained
 
-**✅ Passed** · 0.1 s
+**✅ Passed** · 0.0 s
 
 **Steps**
 

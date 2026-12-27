@@ -4,7 +4,7 @@
 
 ## TC-247 Type and send while an approval is waiting
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -46,7 +46,7 @@
 
 ## TC-249 Send now interrupts and redirects
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -126,7 +126,7 @@
 
 ## TC-254 Conversations: rename, star, search, open; model picker
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -246,7 +246,7 @@
 
 ## TC-261 AI helper ✦🔎 Analyse search results (Anthropic)
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -297,7 +297,7 @@
 
 ## TC-264 Attachments (image + log) and text-only model fallback
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 4.1 s
 
 **Steps**
 
@@ -314,7 +314,7 @@
 
 ## TC-265 AI chat attachments: image, log, PDF, XLSX, ZIP, terminal capture
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -349,7 +349,7 @@
 
 ## TC-267 Export all chats, chosen sections, ZIP
 
-**✅ Passed** · 2.9 s
+**✅ Passed** · 2.8 s
 
 **Steps**
 

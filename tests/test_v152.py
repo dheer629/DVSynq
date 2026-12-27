@@ -63,6 +63,14 @@ def test_names_of_two_words():
 
 
 @node
+def test_docker_stats_and_a_warning_above_the_table():
+    t = table("CONTAINER ID   NAME      CPU %     MEM USAGE / LIMIT   MEM %     NET I/O       BLOCK I/O    PIDS\n3f2a1b9c8d7e   web       0.02%     12.4MiB / 7.6GiB    0.16%     1.2kB / 0B    0B / 12kB    5\n")
+    assert t[0]["head"] == ["CONTAINER ID", "NAME", "CPU %", "MEM USAGE / LIMIT", "MEM %", "NET I/O", "BLOCK I/O", "PIDS"] and t[0]["rows"][0][3] == "12.4MiB / 7.6GiB"
+    t = table("Warning: v1 Endpoints is deprecated in v1.33+; use discovery.k8s.io/v1 EndpointSlice\nNAME   ENDPOINTS       AGE\nweb    192.0.2.1:80    3d\n")
+    assert t[0]["head"] == ["NAME", "ENDPOINTS", "AGE"] and len(t[0]["rows"]) == 1
+
+
+@node
 @pytest.mark.parametrize("title,values", [("AGE", ["45s", "2m11s", "90m", "3h", "3d4h", "21d", "1y20d"]), ("CREATED", ["30 seconds ago", "About a minute ago", "About an hour ago", "2 hours ago", "3 weeks ago", "4 months ago"]),
                                           ("STATUS", ["Up 5 seconds", "Up 3 minutes (healthy)", "Up 2 hours"]), ("SIZE", ["0B", "6.1kB", "77.8MB", "1.2GB (virtual 3GB)"]), ("LAST SEEN", ["5s", "2m", "3h"]), ("Month", ["Jan", "Feb", "Dec"])])
 def test_sorting(title, values):

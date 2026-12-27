@@ -107,7 +107,7 @@
 
 ## TC-105 Local shell
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -143,7 +143,7 @@
 
 ## TC-107 SSH agent sign-in and agent forwarding
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -177,7 +177,7 @@
 
 ## TC-109 PuTTY .ppk keys and an EC2 .pem on a key-only server (EC2 style)
 
-**✅ Passed** · 7.1 s
+**✅ Passed** · 7.2 s
 
 **Steps**
 

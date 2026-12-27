@@ -4,7 +4,7 @@
 
 ## TC-299 Turn AI features off while Brain waits for an approval
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -129,7 +129,7 @@
 
 ## TC-302 Off: everything else works
 
-**✅ Passed** · 3.1 s
+**✅ Passed** · 2.9 s
 
 **Steps**
 
@@ -153,7 +153,7 @@
 
 ## TC-303 On again: chat, settings and panel as before
 
-**✅ Passed** · 9.9 s
+**✅ Passed** · 9.8 s
 
 **Steps**
 

@@ -4,7 +4,7 @@
 
 ## TC-050 Menus: an underlined letter on every entry
 
-**✅ Passed** · 8.5 s
+**✅ Passed** · 8.6 s
 
 **Steps**
 
@@ -127,7 +127,7 @@
 
 ## TC-053 Alt: a key on every button and field
 
-**✅ Passed** · 5.7 s
+**✅ Passed** · 5.8 s
 
 **Steps**
 
@@ -296,7 +296,7 @@
 
 ## TC-058 File lists with the keys of Windows Explorer
 
-**✅ Passed** · 9.7 s
+**✅ Passed** · 9.8 s
 
 **Steps**
 
@@ -372,7 +372,7 @@
 
 ## TC-061 Print, save as, close and reopen
 
-**✅ Passed** · 4.1 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 

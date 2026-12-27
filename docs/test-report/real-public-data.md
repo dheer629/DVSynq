@@ -4,7 +4,7 @@
 
 ## TC-270 A slow folder never replaces a newer one
 
-**✅ Passed** · 3.1 s
+**✅ Passed** · 3.2 s
 
 **Steps**
 
@@ -20,7 +20,7 @@
 
 ## TC-271 Transfer real logs and pages both ways, compare checksums
 
-**✅ Passed** · 7.1 s
+**✅ Passed** · 7.2 s
 
 **Steps**
 
@@ -37,7 +37,7 @@
 
 ## TC-272 Show 16 real logs in the terminal, compare every line
 
-**✅ Passed** · 4.6 s
+**✅ Passed** · 4.7 s
 
 **Steps**
 
@@ -67,7 +67,7 @@
 
 ## TC-273 Filter lines on real logs, compare with grep
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -163,7 +163,7 @@
 
 ## TC-278 Tables: real outputs of 27 programs, compare every cell
 
-**✅ Passed** · 10.3 s
+**✅ Passed** · 10.4 s
 
 **Steps**
 
