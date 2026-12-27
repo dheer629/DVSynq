@@ -41,7 +41,7 @@
 
 ## TC-146 MultiExec (MobaXterm-style mirrored typing)
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -123,7 +123,7 @@
 
 ## TC-150 Multi-tab mode: dangerous commands ask first; select by site folder, All, Invert
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 

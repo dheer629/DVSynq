@@ -91,7 +91,7 @@ async def run(out: Path):
             S(r, "the size is the size of the terminal", await hud("size") == await js("(() => { const t = S.tabs.get(S.active).term; return `${t.cols}×${t.rows}`; })()"))
             io0 = await pg.inner_text("#st-io")
             await cat(A, 900)
-            await pg.wait_for_timeout(1200)
+            await until(lambda: js("S.tabs.get(S.active).hud.secs.reduce((a, b) => a + b, 0) >= 900 * 1024"), 8)
             q = await js("S.tabs.get(S.active).hud.secs")
             S(r, "the graph counts what the server sent", 900 * 1024 <= sum(q) <= 1100 * 1024, sum(q))
             S(r, "the status bar counts too", await pg.inner_text("#st-io") != io0 and "0.0 KB" not in (await pg.inner_text("#st-io")).split()[0], (io0, await pg.inner_text("#st-io")))

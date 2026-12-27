@@ -20,7 +20,7 @@
 
 ## TC-002 Brand: home screen (logo, tagline, Import / Export / New session)
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -48,7 +48,7 @@
 
 **Checked results**
 
-- ✅ status bar: just 'DVSynq AI v1.1.49' (opens About)
+- ✅ status bar: just 'DVSynq AI v1.1.50' (opens About)
 - ✅ toolbar: no name or LinkedIn; Import and Export visible with their words
 - ✅ toolbar module buttons: Brain, Transfer, Kube, Pulse, Memory
 - ✅ every toolbar control fits and nothing overlaps
@@ -156,7 +156,7 @@
 
 ## TC-009 Minimal look (SuperPuTTY style): menu bar + quick connect + sessions; View -> Full toolbar
 
-**✅ Passed** · 3.2 s
+**✅ Passed** · 3.3 s
 
 **Steps**
 
@@ -198,7 +198,7 @@
 
 ## TC-011 Settings: theme swatches (app + terminal colours)
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 
@@ -517,7 +517,7 @@
 
 ## TC-029 Workspace: float a panel as a movable, resizable window
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.3 s
 
 **Steps**
 
@@ -535,7 +535,7 @@
 
 ## TC-030 Workspace: layout persists across restart + View menu
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 3.8 s
 
 **Steps**
 
@@ -554,7 +554,7 @@
 
 ## TC-031 Workspace: focus mode + Reset view (Ctrl+Shift+0)
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -589,7 +589,7 @@
 
 ## TC-033 Menu File: every entry
 
-**✅ Passed** · 4.9 s
+**✅ Passed** · 5.1 s
 
 **Steps**
 
@@ -615,7 +615,7 @@
 
 ## TC-034 Menu Edit: every entry
 
-**✅ Passed** · 6.6 s
+**✅ Passed** · 6.4 s
 
 **Steps**
 
@@ -642,7 +642,7 @@
 
 ## TC-035 Menu Session: every entry
 
-**✅ Passed** · 6.1 s
+**✅ Passed** · 6.4 s
 
 **Steps**
 
@@ -670,7 +670,7 @@
 
 ## TC-036 Menu View: every entry
 
-**✅ Passed** · 10.7 s
+**✅ Passed** · 10.8 s
 
 **Steps**
 
@@ -716,7 +716,7 @@
 
 ## TC-037 Menu Tools: every entry
 
-**✅ Passed** · 20.0 s
+**✅ Passed** · 20.4 s
 
 **Steps**
 
@@ -734,6 +734,7 @@
 - ✅ Tools > Scripts
 - ✅ Tools > New MOP
 - ✅ Tools > New cheat sheet
+- ✅ Tools > Command builder
 - ✅ Tools > Command deck
 - ✅ Tools > Last output as table or tree
 - ✅ Tools > Command palette
@@ -788,7 +789,7 @@
 
 ## TC-039 Menu Window: every entry
 
-**✅ Passed** · 6.5 s
+**✅ Passed** · 6.8 s
 
 **Steps**
 
@@ -820,7 +821,7 @@
 
 ## TC-040 Menu Help: every entry
 
-**✅ Passed** · 3.4 s
+**✅ Passed** · 7.3 s
 
 **Steps**
 
@@ -828,8 +829,13 @@
 
 **Checked results**
 
-- ✅ Help > User guide
+- ✅ Help > Help
 - ✅ Help > Keyboard shortcuts
+- ✅ Help > DevOps commands
+- ✅ Help > Command builder
+- ✅ Help > Tips and tricks
+- ✅ Help > User guide
+- ✅ Help > Troubleshooting
 - ✅ Help > About DVSynq AI
 - ✅ Help > Show the key of every button
 - ✅ Help > Command palette
@@ -838,7 +844,17 @@
 
 ![TC-040: about dvsynq ai](images/tc-040-about-dvsynq-ai.webp)
 
+![TC-040: command builder](images/tc-040-command-builder.webp)
+
+![TC-040: devops commands](images/tc-040-devops-commands.webp)
+
+![TC-040: help](images/tc-040-help.webp)
+
 ![TC-040: keyboard shortcuts](images/tc-040-keyboard-shortcuts.webp)
+
+![TC-040: tips and tricks](images/tc-040-tips-and-tricks.webp)
+
+![TC-040: troubleshooting](images/tc-040-troubleshooting.webp)
 
 ![TC-040: user guide](images/tc-040-user-guide.webp)
 
@@ -879,7 +895,7 @@
 
 **Checked results**
 
-- ✅ all 111 menu entries of the running app were used
+- ✅ all 117 menu entries of the running app were used
 
 ## TC-043 Command palette (Ctrl+Shift+P)
 
@@ -900,7 +916,7 @@
 
 ## TC-044 Command palette: every entry runs
 
-**✅ Passed** · 14.1 s
+**✅ Passed** · 14.5 s
 
 **Steps**
 
@@ -913,7 +929,7 @@
 
 - ✅ the palette has an entry for sessions, tabs, snippets, layouts, themes, views and actions
 - ✅ the entry turns AI off
-- ✅ 146 entries run without an error
+- ✅ 148 entries run without an error
 - ✅ typing 'theme nord' and Enter
 - ✅ typing 'theme dvsynq' and Enter
 - ✅ a session opens from the palette
@@ -938,7 +954,7 @@
 
 ## TC-046 Keyboard shortcuts: every one in the shortcut list
 
-**✅ Passed** · 30.2 s
+**✅ Passed** · 30.5 s
 
 **Steps**
 
@@ -950,7 +966,7 @@
 - ✅ Control+n: new session
 - ✅ Control+,: settings
 - ✅ Control+/: shortcut list
-- ✅ F1: user guide
+- ✅ F1: help
 - ✅ Control+Shift+L: filter lines
 - ✅ Control+Shift+K: compare tabs
 - ✅ Control+Shift+Y: text workbench
@@ -1018,7 +1034,7 @@
 
 ## TC-048 Quick-access toolbar: every button and the search results buttons
 
-**✅ Passed** · 7.1 s
+**✅ Passed** · 7.2 s
 
 **Steps**
 
@@ -1053,7 +1069,7 @@
 
 ## TC-049 The window loses its connection to DVSynq
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 

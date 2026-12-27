@@ -4,7 +4,7 @@
 
 ## TC-050 Menus: an underlined letter on every entry
 
-**✅ Passed** · 8.1 s
+**✅ Passed** · 8.5 s
 
 **Steps**
 
@@ -27,7 +27,7 @@
 - ✅ Alt+S, session: each of 14 entries has its own underlined letter
 - ✅ Alt+S, session: every letter runs its own entry
 - ✅ Alt+S, session: the letter is part of the name
-- ✅ Alt+T, tools: each of 19 entries has its own underlined letter
+- ✅ Alt+T, tools: each of 20 entries has its own underlined letter
 - ✅ Alt+T, tools: every letter runs its own entry
 - ✅ Alt+T, tools: the letter is part of the name
 - ✅ Alt+A, ai: each of 7 entries has its own underlined letter
@@ -36,7 +36,7 @@
 - ✅ Alt+W, window: each of 12 entries has its own underlined letter
 - ✅ Alt+W, window: every letter runs its own entry
 - ✅ Alt+W, window: the letter is part of the name
-- ✅ Alt+H, help: each of 7 entries has its own underlined letter
+- ✅ Alt+H, help: each of 12 entries has its own underlined letter
 - ✅ Alt+H, help: every letter runs its own entry
 - ✅ Alt+H, help: the letter is part of the name
 
@@ -58,7 +58,7 @@
 
 ## TC-051 Right-click menus: an underlined letter on every entry
 
-**✅ Passed** · 6.0 s
+**✅ Passed** · 6.2 s
 
 **Steps**
 
@@ -102,7 +102,7 @@
 
 ## TC-052 Menus and key tips never type into the terminal
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.6 s
 
 **Steps**
 
@@ -127,7 +127,7 @@
 
 ## TC-053 Alt: a key on every button and field
 
-**✅ Passed** · 5.6 s
+**✅ Passed** · 5.7 s
 
 **Steps**
 
@@ -157,7 +157,7 @@
 
 ## TC-054 Alt in dialogs: a key on every option
 
-**✅ Passed** · 8.9 s
+**✅ Passed** · 9.0 s
 
 **Steps**
 
@@ -259,7 +259,7 @@
 
 ## TC-057 Session list with the standard keys
 
-**✅ Passed** · 6.1 s
+**✅ Passed** · 6.2 s
 
 **Steps**
 
@@ -296,7 +296,7 @@
 
 ## TC-058 File lists with the keys of Windows Explorer
 
-**✅ Passed** · 9.8 s
+**✅ Passed** · 9.7 s
 
 **Steps**
 
@@ -325,7 +325,7 @@
 
 ## TC-059 Dialogs with the standard keys
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -347,7 +347,7 @@
 
 ## TC-060 F5, F6, F10, F11, Shift+F10, menu key, scrolling
 
-**✅ Passed** · 7.9 s
+**✅ Passed** · 8.0 s
 
 **Steps**
 
@@ -372,7 +372,7 @@
 
 ## TC-061 Print, save as, close and reopen
 
-**✅ Passed** · 4.0 s
+**✅ Passed** · 4.1 s
 
 **Steps**
 

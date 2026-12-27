@@ -19,7 +19,7 @@
 
 ## TC-208 Network tools: all six, and no command injection
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -56,7 +56,7 @@
 
 ## TC-210 Text workbench (Notepad++ TextFX-style tools)
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -79,7 +79,7 @@
 
 ## TC-211 Text workbench: every tool with a known result
 
-**✅ Passed** · 3.2 s
+**✅ Passed** · 3.5 s
 
 **Steps**
 
@@ -147,7 +147,7 @@
 
 ## TC-214 Documents: new MOP and cheat sheet, open, folder, delete
 
-**✅ Passed** · 6.5 s
+**✅ Passed** · 6.7 s
 
 **Steps**
 
@@ -219,7 +219,7 @@
 
 ## TC-218 Safe diagnosis: local review, masking, signals and report
 
-**✅ Passed** · 0.6 s
+**✅ Passed** · 0.7 s
 
 **Steps**
 

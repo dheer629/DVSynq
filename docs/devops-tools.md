@@ -14,6 +14,21 @@ Press **Ctrl+Shift+Q** for more than 160 commands: pods, logs, workloads, cluste
 
 **Copy** and **Save as snippet** are there too. Values with spaces or special characters are quoted, so the shell reads them as text. If the terminal is busy or there is already text at the prompt, the command is copied instead.
 
+## Command builder
+
+When you know what you want but not the options, choose **Tools → Command builder**. It is a tab of the [Help window](getting-started.md#help).
+
+1. Choose a task on the left: kubectl, Helm, Docker, files, services and logs, network, Git and JSON.
+2. Fill in the fields and tick options. The command changes while you type. DVSynq offers names it finds in the terminal.
+3. Under **Then**, filter, sort, count or save the result.
+4. Read the colour and the explanation of each step, then choose **Type at the prompt**, **Copy** or **Save as snippet**.
+
+![The command builder with the logs of a pod, filtered and counted](images/command-builder.webp)
+
+Your text is quoted for the shell. In paths, `~/` at the start and the wildcards `*` and `?` keep their meaning. Tasks that change a cluster or copy files start as a test only, where the program has such an option. Untick it to do it for real.
+
+The commands are for Linux shells. The explanation is read from the command by DVSynq, without AI, and is short: check the options you do not know.
+
 ## Ctrl + click on the output
 
 Hold **Ctrl** and click a name in the output: a pod, deployment, service, node, container, Helm release, address, systemd unit, image or file. The menu has the right commands for it, each with its colour. The namespace is taken from the same line.

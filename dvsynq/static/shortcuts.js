@@ -223,7 +223,7 @@ document.addEventListener("keydown", e => {
   if (key==="escape" && SearchUI.escape(e)) return handle(()=>{});
   if (term && ctrl && !shift && shellKeys()) return;
   if (ctrl && !shift && key==="g") return handle(SearchUI.goToLine);
-  if (ctrl && !shift && key==="/") return handle(shortcutGuide);
+  if (ctrl && !shift && key==="/") return handle(()=>helpCenter("keys"));
   if (input && ctrl && shift && key==="z") return handle(()=>document.execCommand("redo"));
   if (ctrl && !shift && (key==="f" || key==="h")) {
     if (modal && !modal.querySelector("textarea,.reader,article")) return;
@@ -265,8 +265,9 @@ document.addEventListener("keydown", e => {
   if (ctrl && ["+","=","-"].includes(key)) return handle(()=>changeFont(key==="-"?-1:1));
 },true);
 
-function shortcutGuide() {
-  const groups = {
+/** Every shortcut, for the Help window (help.js). */
+function shortcutGroups() {
+  return {
     "Keys for every button and option": [
       ["Alt / F10","Show a key on every button, also in dialogs. Type it to press the button"],
       ["Alt+F / E / V / S / T / A / W / H","Open a menu. Then type the underlined letter"],
@@ -282,7 +283,7 @@ function shortcutGuide() {
       ["Ctrl+Shift+H","Search all terminal tabs"],
       ["F4 / Shift+F4","Next / previous result"],
       ["Ctrl+G","Go to line"],["Ctrl+F2 / F2 / Shift+F2","Toggle / next / previous bookmark"],
-      ["Ctrl+Shift+L / K / Y","Filter / compare / text workbench"],
+      ["Ctrl+Shift+L","Filter lines of the output"],["Ctrl+Shift+K","Compare two tabs"],["Ctrl+Shift+Y","Text workbench"],
       ["Ctrl+Shift+J","Screenshot of this terminal"],
       ["Ctrl+Shift+F10 / F11","Screenshots of all tabs / of the DVSynq window"]
     ],
@@ -296,12 +297,16 @@ function shortcutGuide() {
       ["Ctrl+Tab / Ctrl+Shift+Tab","Next / previous tab"],
       ["Ctrl+PgUp / Ctrl+PgDn","Previous / next tab"],
       ["Ctrl+1 … 8 / Ctrl+9","Tab 1–8 / last tab"],
-      ["Ctrl+Shift+D / B","Duplicate / multi-tab mode"],
-      ...(aiOn() ? [["Ctrl+Shift+A","AI assistant"]] : []),
+      ["Alt+1 … 9","Tab by its number"],["Ctrl+Shift+D","Duplicate the tab"],["Ctrl+Shift+G","All terminals in a grid, on and off"],
+      ["Ctrl+Shift+B","Multi-tab mode: one command for several hosts"],["Ctrl+Shift+M","MultiExec: type in several terminals at once"],["Ctrl+Shift+Z","Only terminals, on and off"],["Ctrl+Shift+0","Put all panels back in their place"],
       ["Ctrl+Shift+1 … 8","Sessions, Tunnels, Snippets, Kube, Pulse, Memory, Documents, Transfer"],
       ["Ctrl+Shift+R","Reconnect"],["Ctrl+Shift+O / U","Change settings / check tunnels"],
       ["Ctrl+Shift+I / X","Import / export configuration"],["Ctrl+Shift+F9","Start / stop macro recording"]
     ],
+    ...(aiOn() ? {"Brain (AI)": [
+      ["Ctrl+Shift+A","Open or close Brain"],["Ctrl+Shift+E","Explain the selected text"],["Enter / Ctrl+Enter","Main / second button: Send, Queue or Send now"],["Shift+Enter","New line"],
+      ["Alt+Y / Alt+N","Approve / reject a command"],["↑ in an empty box","Edit your last message"],["Esc in an empty box","Stop the task"]
+    ]} : {}),
     "Session list and file lists": [
       ["↑ / ↓ / ← / →","Move / close / open a folder"],["Enter","Connect, open or transfer"],["F2 / Del","Rename / delete"],["Alt+Enter","Settings of the session"],
       ["F5","Refresh"],["Ctrl+C, then Ctrl+V on the other side","Copy files between this PC and the server"],["Backspace / Alt+↑","Folder above"],["Ctrl+Shift+N","New folder in a file list"],["Letters","Go to the name"]
@@ -311,21 +316,9 @@ function shortcutGuide() {
       ["Ctrl+X / Ctrl+Z / Ctrl+Y","Cut / undo / redo in text fields"],
       ["Ctrl+Insert / Shift+Insert","Copy selection / paste in terminal"],
       ["Ctrl++ / Ctrl+− / Ctrl+0","Zoom in / out / restore font size"],
-      ["Ctrl+Shift+Q","Command deck: DevOps commands filled in from the screen"],["Ctrl+Shift+9","Last output as a table or tree"],["Ctrl + click","On a pod, IP, service, file …: commands for it"],
+      ["Ctrl + mouse wheel","Text size"],["Ctrl+Shift+Q","Command deck: DevOps commands filled in from the screen"],["Ctrl+Shift+9","Last output as a table or tree"],["Ctrl + click","On a pod, IP, service, file …: commands for it"],
       ["Ctrl+Alt+↑ / ↓","Previous / next command in the output"],["Ctrl+Alt+PgUp / PgDn","Previous / next error"],["Ctrl+Shift+P / Ctrl+,","Command palette / settings"],["F11","Full screen"],["Ctrl+Shift+Home / End","Start / end of the terminal output"],
-      ["Ctrl+F1 / F1 / Ctrl+/","Toggle toolbar / user guide / shortcuts"]
+      ["F1 / Ctrl+/","Help / this list"],["Ctrl+F1","Show or hide the toolbar"]
     ]
-  };
-  const m = modal("Keyboard shortcuts", '<p>Ctrl+C interrupts the shell when nothing is selected. For shell-first editing, choose Edit → Pass Ctrl and Alt keys to shell.</p>' +
-    '<input id="shortcut-filter" type="search" aria-label="Filter shortcuts" placeholder="Find a command or key…">' +
-    Object.entries(groups).map(([name,rows])=>'<section><h3>'+esc(name)+'</h3><table class="grid">'+
-      rows.map(([keys,description])=>'<tr><td><kbd>'+esc(keys)+'</kbd></td><td>'+esc(description)+'</td></tr>').join("")+
-      '</table></section>').join(""),[],{cls:"key-guide"});
-  $("#shortcut-filter",m.el).oninput = e => {
-    const q = e.target.value.trim().toLowerCase();
-    for (const section of $$("section",m.el)) {
-      for (const row of $$("tr",section)) row.hidden = !row.textContent.toLowerCase().includes(q);
-      section.hidden = !$("tr:not([hidden])",section);
-    }
   };
 }

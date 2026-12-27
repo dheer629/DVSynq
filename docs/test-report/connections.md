@@ -38,7 +38,7 @@
 
 ## TC-101 Quick connect understands host, port and ssh command forms
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -107,7 +107,7 @@
 
 ## TC-105 Local shell
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -143,7 +143,7 @@
 
 ## TC-107 SSH agent sign-in and agent forwarding
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -160,7 +160,7 @@
 
 ## TC-108 X11 forwarding with a real X server
 
-**✅ Passed** · 10.9 s
+**✅ Passed** · 11.0 s
 
 **Steps**
 

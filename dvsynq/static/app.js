@@ -2006,7 +2006,7 @@ function tool(name) {
   ({
     import: importDlg, export: exportDlg,
     identities: identitiesDlg, network: networkDlg, jwt: jwtDlg, scripts: scriptsDlg, logs: logsDlg, layouts: layoutsDlg, mop: newMop, cheatsheet: newCheatsheet,
-    datadir: () => launch("explorer", "data"), help: () => { showPanel("kb"); $("#kb-q").value = ""; openKb("builtin:01_user_guide.md"); }, about: aboutDlg, insight: insightDlg,
+    datadir: () => launch("explorer", "data"), help: () => helpCenter(), about: aboutDlg, insight: insightDlg,
   })[name]();
 }
 async function openKb(doc) { const d = await api(`/api/kb/doc?doc=${encodeURIComponent(doc)}`); modal("User guide", `<div class="msg ai">${md(d.content)}</div>`, [], { wide: true }); }
@@ -2524,7 +2524,9 @@ function palette() {
     ...Object.entries(APP_THEMES).map(([k, v]) => ({ label: "Theme: " + v[0], k: "theme", fn: () => setTheme(k) })),
     { label: "View: reset view to the default layout", k: "view Ctrl+Shift+0", fn: resetLayout },
     { label: "Safe diagnosis · Incident investigation", k: "Insight RCA", fn: safeDiagnosis },
-    { label: "Keyboard shortcuts", k: "Ctrl+/", fn: shortcutGuide },
+    { label: "Help", k: "F1", fn: () => helpCenter() },
+    { label: "Command builder", fn: () => helpCenter("build") },
+    { label: "Keyboard shortcuts", k: "Ctrl+/", fn: () => helpCenter("keys") },
     { label: "Find…", k: "Ctrl+F", fn: () => SearchUI.open(false, S.tabs.get(S.active)) },
     { label: "Replace in copy…", k: "Ctrl+H", fn: () => SearchUI.open(true, S.tabs.get(S.active)) },
     { label: "Switch terminal…", k: "tabs Ctrl+Shift+Space", fn: findTerminal },
@@ -2553,7 +2555,7 @@ function palette() {
     ...[["New session", () => editSession({})], ["Settings", settingsDlg], ["Import sessions / restore configuration", importDlg], ["Export configuration (backup)  Ctrl+Shift+X", exportDlg], ["Credential vault", identitiesDlg], ["Network tools", networkDlg], ["JWT decoder", jwtDlg],
       ["Scripts", scriptsDlg], ["Session logs", logsDlg], ["New MOP", newMop], ["New cheat sheet", newCheatsheet], ["New tunnel", () => editTunnel({})], ["Toggle MultiExec", () => setMultiExec(!S.multiexec)],
       ["View: tabs", () => setView("tabs")], ["View: grid", () => setView("grid")], ["View: split vertical", () => setView("split-v")], ["View: split horizontal", () => setView("split-h")],
-      ["AI agent", () => showPanel("agent"), "ai"], ["SFTP", () => showPanel("sftp")], ["Knowledge base", () => showPanel("kb")], ["Documents", () => showPanel("docs")], ["User guide", () => tool("help")],
+      ["AI agent", () => showPanel("agent"), "ai"], ["SFTP", () => showPanel("sftp")], ["Knowledge base", () => showPanel("kb")], ["Documents", () => showPanel("docs")], ["Help", () => helpCenter()],
       ["Explain selection with AI", explainSelection, "ai"], ["Save layout", layoutsDlg]].map(([l, f, ai]) => ({ label: l, k: "action", fn: f, ai: !!ai })),
     { label: aiOn() ? "Turn off AI features" : "Turn on AI features", k: "view", fn: () => setAi(!aiOn()) },
   ];

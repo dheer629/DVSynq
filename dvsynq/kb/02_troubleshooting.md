@@ -11,7 +11,7 @@
 The server key differs from the one stored in `%APPDATA%\DVSynq\known_hosts`. Possible man-in-the-middle, or the server was rebuilt. Verify the fingerprint with the server owner, then remove the line for that host from known_hosts.
 
 ## SSH: connection timed out / refused
-- Timeout: firewall, VPN not connected, wrong IP. Tools → Network → TCP check host:22.
+- Timeout: firewall, VPN not connected, wrong IP. Tools → Network tools → TCP check host:22.
 - Refused: sshd not running or a different port.
 - Through a bastion: set "jump host" in the session to the saved bastion session.
 

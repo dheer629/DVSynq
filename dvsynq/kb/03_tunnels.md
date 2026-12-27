@@ -49,7 +49,7 @@ spec validity → SSH reachability (TCP + DNS) → login → sshd AllowTcpForwar
 
 
 ## Importing tunnels from PuTTY / SuperPuTTY
-- **PuTTY:** on the old PC run `reg export HKCU\Software\SimonTatham\PuTTY\Sessions putty.reg`, then use Tools → Import → choose `putty.reg`. On Windows you can also use "PuTTY (this PC's registry)".
+- **PuTTY:** on the old PC run `reg export HKCU\Software\SimonTatham\PuTTY\Sessions putty.reg`, then use File → Import sessions → choose `putty.reg`. On Windows you can also use "PuTTY (this PC's registry)".
   - Every saved session keeps its tunnels (Connection → SSH → Tunnels), key, keepalive, X11 / agent forwarding and SSH proxy (as jump host).
   - "Local ports accept connections from other hosts" becomes bind address 0.0.0.0.
 - **SuperPuTTY:** import `Documents\SuperPuTTY\Sessions.XML`, together with `putty.reg` if your sessions load PuTTY saved sessions; the order doesn't matter.

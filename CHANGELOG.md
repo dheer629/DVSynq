@@ -2,6 +2,17 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.1.50 (2026-12-27)
+
+**Added: the Help window** (F1). Everything about DVSynq in one large window, offline, with eleven tabs and one search box for all of them:
+
+- **Start here**, **Keyboard shortcuts**, **DevOps commands**, **Command builder**, **Tips and tricks**, **All features**, **Colours and marks**, **Brain (AI)**, **Command line**, **Troubleshooting** and **User guide**.
+- **Command builder** (also in the Tools menu): 43 tasks for kubectl, Helm, Docker, files, logs, network and Git. Choose a task, tick options, and get the finished command with its colour and an explanation, without AI.
+- The number on each tab shows how many matches it has.
+- **Open** starts a feature, **Fill in** takes a command to the command deck, **Copy** copies it.
+- F1 opened the guide in the Memory panel before. Ctrl+/ opens the shortcuts tab.
+- The built-in guide names the menus as they are now.
+
 ## 1.1.49 (2026-12-27)
 
 - Settings: checkboxes stand next to their text again.

@@ -716,6 +716,9 @@ async def run(out: Path, only: str = ""):
                 S(r, "Tools > " + label, want in got, got)
                 await shot("_" + label.replace(" ", "-").lower())
                 await W.close_modal()
+            await menu_item("tools", "Command builder")
+            S(r, "Tools > Command builder", "Command builder" in await modal_title())
+            await W.close_modal()
             await menu_item("tools", "Command deck")
             S(r, "Tools > Command deck", "Command deck" in await modal_title() and await pg.locator("#dk-list .dk-i").count() > 150)
             await W.close_modal()
@@ -822,7 +825,7 @@ async def run(out: Path, only: str = ""):
             old = webbrowser.open
             webbrowser.open = lambda u, *a, **k: opened_urls.append(u) or True
             try:
-                for label, want in (("User guide", "guide"), ("Keyboard shortcuts", "shortcuts"), ("About DVSynq AI", "About")):
+                for label, want in (("Help", "Start here"), ("Keyboard shortcuts", "shortcuts"), ("DevOps commands", "DevOps commands"), ("Command builder", "Command builder"), ("Tips and tricks", "Tips and tricks"), ("User guide", "User guide"), ("Troubleshooting", "Troubleshooting"), ("About DVSynq AI", "About")):
                     await menu_item("help", label)
                     await pg.wait_for_timeout(300)
                     got = await modal_title()
@@ -1097,7 +1100,7 @@ async def run(out: Path, only: str = ""):
             await dlg("Control+n", "New session", "new session")
             await dlg("Control+,", "Settings", "settings")
             await dlg("Control+/", "shortcuts", "shortcut list")
-            await dlg("F1", "guide", "user guide")
+            await dlg("F1", "Help", "help")
             await dlg("Control+Shift+L", "Filter", "filter lines")
             await dlg("Control+Shift+K", "Compare", "compare tabs")
             await dlg("Control+Shift+Y", "orkbench", "text workbench")

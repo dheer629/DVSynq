@@ -151,7 +151,9 @@ function deck(preset = {}) {
   el("#dk-areas").onclick = e => { const b = e.target.closest("[data-a]"); if (b) { area = b.dataset.a; show(); el("#dk-q").focus(); } };
   el("#dk-list").onclick = e => { const x = e.target.closest(".dk-i"); if (x) choose(list[+x.dataset.i]); };
   el("#dk-list").ondblclick = e => { if (e.target.closest(".dk-i")) $(".mf .btn.primary", m.el).click(); };
-  show(); el("#dk-q").focus();
+  if (preset.title) el("#dk-q").value = preset.title;
+  show(); if (preset.title) choose(list.find(d => d.title === preset.title) || list[0]);
+  el("#dk-q").focus();
 }
 
 // ---- Ctrl + click on something in the output

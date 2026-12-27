@@ -21,7 +21,7 @@
 
 ## TC-163 SFTP remote editor, rename, delete
 
-**✅ Passed** · 2.8 s
+**✅ Passed** · 2.7 s
 
 **Steps**
 
@@ -40,7 +40,7 @@
 
 ## TC-164 DVSynq Transfer: SFTP upload + download (byte-identical)
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -56,7 +56,7 @@
 
 ## TC-165 DVSynq Transfer: SCP mode - list, upload, download, mkdir, move, edit, delete
 
-**✅ Passed** · 2.8 s
+**✅ Passed** · 2.9 s
 
 **Steps**
 
@@ -77,7 +77,7 @@
 
 ## TC-166 DVSynq Transfer: host without SFTP subsystem -> SCP after the user chooses it
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -95,7 +95,7 @@
 
 ## TC-167 DVSynq Transfer: WinSCP-style dual pane - Local (this PC) | Remote, wide view
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 

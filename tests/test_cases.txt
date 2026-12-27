@@ -316,6 +316,14 @@ future|Futuristic look: large output|Print 3 MB with and without the look;Compar
 future|Futuristic look: on, off|Switch in the View menu, Settings and the command palette;Reload;Try four themes and high contrast
 future|Futuristic look: connection|Close and reopen a connection;Turn on 'reduce motion'
 
+[Help window]
+help|Help: every tab|Press F1;Open each of the ten tabs;Jump to a part of the guide;Close with Esc
+help|Help: one search|Press Ctrl+/;Search for keys, commands and problems;Compare the number on the tab with the matches;Search for nonsense
+help|Help: all features|Compare the list with every menu;Look for entries without an explanation
+help|Help: every button|Press every button in the tabs;Copy a command and fill one in;Check that nothing runs
+help|Help: command builder|Choose a task and fill in options;Compare the command, its colour and its explanation;Try spaces, quotes, ~ and * in values;Type a command at the prompt, then press Enter;Copy it and save it as a snippet
+help|Help: without AI|Turn AI off and look for the Brain tab;Open Help in a small window and a light theme
+
 [DevOps tools]
 devops|Command deck|Print a list of pods;Open the deck, search a command and fill it in;Count the bytes sent to the server;Try spaces, quotes and line breaks in a value
 devops|Ctrl + click|Ctrl + click a pod, unit, address, file and image;Choose a command from the menu;Click a path that covers two lines

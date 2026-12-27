@@ -94,6 +94,7 @@ Search supports case, whole words, match counts and JavaScript regular expressio
 
 ## DevOps tools (no AI needed, commands are only typed at the prompt)
 - **Command deck** (Ctrl+Shift+Q, Tools menu): 163 DevOps commands, filled in from pods, namespaces, addresses and files on the screen. Enter types the command, it does not run it.
+- **Command builder** (Tools menu, tab of Help): choose a task (kubectl, Helm, Docker, files, logs, network, Git), fill in options, read the colour and explanation, then type the command at the prompt, copy it or save it as a snippet.
 - **Ctrl + click** on a pod, deployment, service, node, address, unit, image or file in the output: commands for it.
 - **Last output as table or tree** (Ctrl+Shift+9): sort, filter, copy as Markdown / JSON, save as CSV. JSON opens as a tree; click a name to copy its jq path.
 - **Production system** (right-click a tab): red PROD mark, and a question before a red command. The question is turned off in Settings → General.

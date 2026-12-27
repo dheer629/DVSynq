@@ -1858,7 +1858,11 @@ def build_app(core: App) -> web.Application:
         if isinstance(b.get("commands"), list):          # colours for many suggestions at once
             return J({"risks": [classify(str(x)[:20000]) for x in b["commands"][:500]]})
         c = b.get("command", "")
-        return J({"risk": classify(c), "impact": impact(c)})
+        out = {"risk": classify(c), "impact": impact(c)}
+        if b.get("explain"):                             # read from the command itself, without AI
+            from .ai.explain import explain
+            out["steps"] = explain(str(c)[:20000])
+        return J(out)
 
     async def pulse_post(req):
         b = await body(req)

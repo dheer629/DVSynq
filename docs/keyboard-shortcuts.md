@@ -8,9 +8,9 @@ You do not have to learn these. DVSynq shows the keys where you need them:
 
 ![Keys on every button after tapping Alt](images/key-tips.webp)
 
-Press **Ctrl+/** for a searchable list.
+Press **Ctrl+/** for a searchable list. It is a tab of the [Help window](getting-started.md#help).
 
-![The searchable keyboard guide](images/keyboard-guide.webp)
+![The shortcuts tab of the Help window](images/keyboard-guide.webp)
 
 ## Sessions and tabs
 

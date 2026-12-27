@@ -40,7 +40,7 @@
 
 ## TC-221 Golden question set: retrieval quality (hit@1 / hit@3)
 
-**✅ Passed** · 7.4 s
+**✅ Passed** · 7.3 s
 
 **Steps**
 
@@ -102,7 +102,7 @@
 
 ## TC-224 Security: traversal, file-name sanitising, unsupported types
 
-**✅ Passed** · 0.1 s
+**✅ Passed** · 0.0 s
 
 **Steps**
 
@@ -119,7 +119,7 @@
 
 ## TC-225 Agent RAG answer with citation (OpenRouter / OpenAI protocol)
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -211,12 +211,12 @@
 **Checked results**
 
 - ✅ all uploaded documents still indexed after restart
-- ✅ restart re-index 21 ms using cached PDF/Office text
+- ✅ restart re-index 20 ms using cached PDF/Office text
 - ✅ same answer after restart
 
 ![TC-230: Persistence across restart (extraction cache reused)](images/tc-230.webp)
 
-## TC-231 Scale: 300 runbooks (3.4 MB, 5610 passages)
+## TC-231 Scale: 300 runbooks (3.4 MB, 5611 passages)
 
 **✅ Passed** · 0.61 s
 
@@ -231,11 +231,11 @@
 - ✅ median search 4 ms
 - ✅ needle-in-haystack: 20/20 unique markers found at rank 1
 
-![TC-231: Scale: 300 runbooks (3.4 MB, 5610 passages)](images/tc-231.webp)
+![TC-231: Scale: 300 runbooks (3.4 MB, 5611 passages)](images/tc-231.webp)
 
 ## TC-232 Knowledge base search + article
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -391,7 +391,7 @@
 
 ## TC-241 Upload images and scans: PNG, JPG photo, thin-font photo, GIF, BMP, WEBP, TIFF, tiny, huge, transparent, EXIF, blank, corrupt, scanned PDF
 
-**✅ Passed** · 43.3 s
+**✅ Passed** · 42.1 s
 
 **Steps**
 
@@ -399,7 +399,7 @@
 
 **Checked results**
 
-- ✅ 14 images / scanned docs uploaded and OCR'd in 42.4 s
+- ✅ 14 images / scanned docs uploaded and OCR'd in 41.3 s
 - ✅ terminal_screenshot.png: OCR text found by search (rank 1)
 - ✅ whiteboard_photo.jpg: OCR text found by search (rank 1)
 - ✅ whiteboard_thin_font.jpg: OCR text found by search (rank 1)
@@ -437,7 +437,7 @@
 
 ## TC-243 Restart: OCR results cached (no re-OCR), everything still searchable
 
-**✅ Passed** · 0.41 s
+**✅ Passed** · 0.42 s
 
 **Steps**
 
@@ -447,7 +447,7 @@
 
 **Checked results**
 
-- ✅ re-index after restart 0.41 s (13 images would take ~15 s to OCR again)
+- ✅ re-index after restart 0.42 s (13 images would take ~15 s to OCR again)
 - ✅ image + Notepad++ needles still found
 
 ![TC-243: Restart: OCR results cached (no re-OCR), everything still searchable](images/tc-243.webp)

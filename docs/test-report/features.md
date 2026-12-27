@@ -1,4 +1,4 @@
-# Features of DVSynq 1.1.49
+# Features of DVSynq 1.1.50
 
 [Test report](README.md)
 
@@ -13,9 +13,9 @@ This list is read from the running application, so nothing is missing. The tests
 | Session | New session…, Change Settings…, Tunnels / port forwarding…, Check tunnels, Duplicate session, Reconnect, Rename tab…, Tab colour…, Save as session…, Open file transfer for this session, Record macro, Start logging, Stop logging, Close tab |
 | Window | Tabs, Grid, Split vertical, Split horizontal, Find a tab…, Reopen closed tab, Next part of the window, Next tab, Previous tab, Close all tabs |
 | View | Minimal look (SuperPuTTY style), Quick-access toolbar (all buttons), Always show host/IP in the session tree, Command bar (bottom), Always start in the minimal view, Sessions, Tunnels, Snippets / Flow, Transfer (SFTP/SCP), Kube, Pulse (monitoring), Memory (knowledge base, history), Documents / MOPs, Hot-button toolbar, Button bar (snippet buttons), Command bar, Tabs, Grid, Split vertical, Split horizontal, Focus terminals, Full screen, Reset view to default, Theme…, AI features, Futuristic look |
-| Tools | Command deck…, Last output as table or tree…, Find in all tabs…, Filter lines (grep output)…, Compare tabs (diff)…, Screenshot of this terminal, Screenshots of all tabs, Screenshot of the DVSynq window, Text workbench…, Regex tester…, Multi-tab command mode, MultiExec (mirror keystrokes), New tunnel…, Network tools…, JWT decoder…, Scripts…, New MOP…, New cheat sheet…, Command palette… |
+| Tools | Command deck…, Command builder…, Last output as table or tree…, Find in all tabs…, Filter lines (grep output)…, Compare tabs (diff)…, Screenshot of this terminal, Screenshots of all tabs, Screenshot of the DVSynq window, Text workbench…, Regex tester…, Multi-tab command mode, MultiExec (mirror keystrokes), New tunnel…, Network tools…, JWT decoder…, Scripts…, New MOP…, New cheat sheet…, Command palette… |
 | AI | DVSynq Brain (AI assistant), Explain selected output, Diagnose the active tab, Safe diagnosis · Evidence only…, Insight - root cause analysis…, AI settings (provider, key, sign in)…, Turn off AI features |
-| Help | User guide, Show the key of every button, Keyboard shortcuts, Command palette, Releases and updates on GitHub, Open data and log folder, About DVSynq AI |
+| Help | Help, Keyboard shortcuts, DevOps commands, Command builder, Tips and tricks, User guide, Troubleshooting, Show the key of every button, Command palette, Releases and updates on GitHub, Open data and log folder, About DVSynq AI |
 
 ## Panels
 
@@ -97,7 +97,9 @@ This list is read from the running application, so nothing is missing. The tests
 | `F4 / Shift+F4` | Next / previous result |
 | `Ctrl+G` | Go to line |
 | `Ctrl+F2 / F2 / Shift+F2` | Toggle / next / previous bookmark |
-| `Ctrl+Shift+L / K / Y` | Filter / compare / text workbench |
+| `Ctrl+Shift+L` | Filter lines of the output |
+| `Ctrl+Shift+K` | Compare two tabs |
+| `Ctrl+Shift+Y` | Text workbench |
 | `Ctrl+Shift+J` | Screenshot of this terminal |
 | `Ctrl+Shift+F10 / F11` | Screenshots of all tabs / of the DVSynq window |
 | `Ctrl+N / Ctrl+T` | New session / quick connect |
@@ -109,13 +111,25 @@ This list is read from the running application, so nothing is missing. The tests
 | `Ctrl+Tab / Ctrl+Shift+Tab` | Next / previous tab |
 | `Ctrl+PgUp / Ctrl+PgDn` | Previous / next tab |
 | `Ctrl+1 … 8 / Ctrl+9` | Tab 1–8 / last tab |
-| `Ctrl+Shift+D / B` | Duplicate / multi-tab mode |
-| `Ctrl+Shift+A` | AI assistant |
+| `Alt+1 … 9` | Tab by its number |
+| `Ctrl+Shift+D` | Duplicate the tab |
+| `Ctrl+Shift+G` | All terminals in a grid, on and off |
+| `Ctrl+Shift+B` | Multi-tab mode: one command for several hosts |
+| `Ctrl+Shift+M` | MultiExec: type in several terminals at once |
+| `Ctrl+Shift+Z` | Only terminals, on and off |
+| `Ctrl+Shift+0` | Put all panels back in their place |
 | `Ctrl+Shift+1 … 8` | Sessions, Tunnels, Snippets, Kube, Pulse, Memory, Documents, Transfer |
 | `Ctrl+Shift+R` | Reconnect |
 | `Ctrl+Shift+O / U` | Change settings / check tunnels |
 | `Ctrl+Shift+I / X` | Import / export configuration |
 | `Ctrl+Shift+F9` | Start / stop macro recording |
+| `Ctrl+Shift+A` | Open or close Brain |
+| `Ctrl+Shift+E` | Explain the selected text |
+| `Enter / Ctrl+Enter` | Main / second button: Send, Queue or Send now |
+| `Shift+Enter` | New line |
+| `Alt+Y / Alt+N` | Approve / reject a command |
+| `↑ in an empty box` | Edit your last message |
+| `Esc in an empty box` | Stop the task |
 | `↑ / ↓ / ← / →` | Move / close / open a folder |
 | `Enter` | Connect, open or transfer |
 | `F2 / Del` | Rename / delete |
@@ -129,6 +143,7 @@ This list is read from the running application, so nothing is missing. The tests
 | `Ctrl+X / Ctrl+Z / Ctrl+Y` | Cut / undo / redo in text fields |
 | `Ctrl+Insert / Shift+Insert` | Copy selection / paste in terminal |
 | `Ctrl++ / Ctrl+− / Ctrl+0` | Zoom in / out / restore font size |
+| `Ctrl + mouse wheel` | Text size |
 | `Ctrl+Shift+Q` | Command deck: DevOps commands filled in from the screen |
 | `Ctrl+Shift+9` | Last output as a table or tree |
 | `Ctrl + click` | On a pod, IP, service, file …: commands for it |
@@ -137,7 +152,8 @@ This list is read from the running application, so nothing is missing. The tests
 | `Ctrl+Shift+P / Ctrl+,` | Command palette / settings |
 | `F11` | Full screen |
 | `Ctrl+Shift+Home / End` | Start / end of the terminal output |
-| `Ctrl+F1 / F1 / Ctrl+/` | Toggle toolbar / user guide / shortcuts |
+| `F1 / Ctrl+/` | Help / this list |
+| `Ctrl+F1` | Show or hide the toolbar |
 
 ## Text workbench
 

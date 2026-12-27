@@ -2,7 +2,7 @@
 
 [Test report](README.md) · 7 test cases
 
-## TC-283 Command deck
+## TC-289 Command deck
 
 **✅ Passed** · 4.8 s
 
@@ -29,9 +29,9 @@
 - ✅ Save as snippet adds one and keeps all others
 - ✅ the area buttons narrow the list
 
-![TC-283: Command deck](images/tc-283.webp)
+![TC-289: Command deck](images/tc-289.webp)
 
-## TC-284 Ctrl + click on what the output shows
+## TC-290 Ctrl + click on what the output shows
 
 **✅ Passed** · 11.0 s
 
@@ -53,9 +53,9 @@
 - ✅ address and port go into the command
 - ✅ a path over two screen lines is taken as a whole
 
-![TC-284: Ctrl + click on what the output shows](images/tc-284.webp)
+![TC-290: Ctrl + click on what the output shows](images/tc-290.webp)
 
-## TC-285 Output as a table and as a JSON tree
+## TC-291 Output as a table and as a JSON tree
 
 **✅ Passed** · 8.9 s
 
@@ -79,11 +79,11 @@
 - ✅ real output of ls: a table or a clear message
 - ✅ JSON opens as a tree, and a copied path works in the real jq
 
-![TC-285: Output as a table and as a JSON tree](images/tc-285.webp)
+![TC-291: Output as a table and as a JSON tree](images/tc-291.webp)
 
-## TC-286 Question before a red command on production
+## TC-292 Question before a red command on production
 
-**✅ Passed** · 7.9 s
+**✅ Passed** · 8.0 s
 
 **Steps**
 
@@ -109,11 +109,11 @@
 - ✅ the question can be turned off in Settings
 - ✅ the mark can be removed
 
-![TC-286: Question before a red command on production](images/tc-286.webp)
+![TC-292: Question before a red command on production](images/tc-292.webp)
 
-## TC-287 Time of a command and Kubernetes context
+## TC-293 Time of a command and Kubernetes context
 
-**✅ Passed** · 6.6 s
+**✅ Passed** · 6.7 s
 
 **Steps**
 
@@ -128,9 +128,9 @@
 - ✅ the deck uses them too
 - ✅ a long command that ends in another tab is announced
 
-![TC-287: Time of a command and Kubernetes context](images/tc-287.webp)
+![TC-293: Time of a command and Kubernetes context](images/tc-293.webp)
 
-## TC-288 Jump between commands and errors
+## TC-294 Jump between commands and errors
 
 **✅ Passed** · 5.1 s
 
@@ -148,11 +148,11 @@
 - ✅ Ctrl+Alt+PgDn goes to the next error
 - ✅ a full-screen program keeps its keys
 
-![TC-288: Jump between commands and errors](images/tc-288.webp)
+![TC-294: Jump between commands and errors](images/tc-294.webp)
 
-## TC-289 DevOps features: quiet and quick
+## TC-295 DevOps features: quiet and quick
 
-**✅ Passed** · 4.5 s
+**✅ Passed** · 4.6 s
 
 **Steps**
 
@@ -162,6 +162,6 @@
 **Checked results**
 
 - ✅ nothing is sent to the server by itself
-- ✅ 60,000 lines in 0.3 s, and reading the screen takes 38 ms
+- ✅ 60,000 lines in 0.4 s, and reading the screen takes 51 ms
 
-![TC-289: DevOps features: quiet and quick](images/tc-289.webp)
+![TC-295: DevOps features: quiet and quick](images/tc-295.webp)

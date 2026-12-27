@@ -16,7 +16,7 @@ and shows the results side by side in the Multi-run panel (differences highlight
 Dangerous commands ask for confirmation with their impact. Start with # to let DVSynq Brain run and compare on the selected tabs.
 
 ## DVSynq Kube
-Open with the Kube toolbar button. Fill context (optional) and namespace (empty = all), then: Health sweep, Nodes, Pods,
+Open with View → Kube or Ctrl+Shift+4. Fill context (optional) and namespace (empty = all), then: Health sweep, Nodes, Pods,
 Not running, Restarting, Warnings, Top pods, Deployments, Services, PVCs, Logs / Prev. logs / Describe (pod name; double-click
 a pod in the output to pick it). Commands run in the active tab's terminal and are shown literally.
 Rollout restart / Delete pod / Scale are only typed into the terminal - review and press Enter yourself.
@@ -66,10 +66,10 @@ Type `user@host:port` or `ssh -p 2222 user@host` in the quick connect box and pr
 - Passwords are stored only if "save password" is ticked; they are encrypted with Windows DPAPI for your Windows user.
 
 ## Credential vault (identities)
-Tools → Identities. An identity holds username + password or key file. Point many sessions to one identity; change the password once.
+File → Credential vault. An identity holds username + password or key file. Point many sessions to one identity; change the password once.
 
 ## Importing sessions
-Tools → Import:
+File → Import sessions:
 - PuTTY saved sessions (Windows registry) including port forwardings, X11, agent forwarding.
 - SuperPuTTY `Sessions.XML` (folders preserved).
 - MobaXterm `.mxtsessions` or `MobaXterm.ini` (SSH, Telnet, RDP, VNC, serial, folders).
@@ -77,10 +77,10 @@ Tools → Import:
 - OpenSSH `~/.ssh/config` (HostName, User, Port, IdentityFile, ProxyJump, Local/Remote/DynamicForward).
 - DVSynq JSON export.
 ## Export / import the configuration (backup, new PC)
-- Tools → **Export config** saves `DVSynq-config-<date>.json` to Downloads.
+- File → **Export configuration** saves `DVSynq-config-<date>.json` to Downloads.
   - It holds sessions + folders, the credential vault, tunnels, snippets (incl. pinned hot buttons), macros, layouts and settings.
   - Saved passwords and API keys are added only when you set a passphrase, and are then encrypted.
-- Tools → **Import / restore** → DVSynq configuration: Merge (default) or Replace.
+- File → **Import sessions / restore configuration** → DVSynq configuration: Merge (default) or Replace.
   - Enter the passphrase if the file has passwords. A wrong one imports nothing.
   - The current configuration is first saved to `%APPDATA%\DVSynq\backups\`.
 - CLI: `dvsynq config --export FILE [--passphrase P]`, `dvsynq config --import FILE [--replace] [--passphrase P | --skip-secrets]`.
@@ -118,7 +118,7 @@ Open it with Ctrl+Shift+8, or let it open with every SSH tab (Settings). Navigat
 Sidebar → Tunnels. Types: Local (-L), Remote (-R), Dynamic SOCKS5 (-D). Start/stop, autostart at launch, Diagnose (Tunnel Doctor). Tunnels can also be attached to a session (start with the tab).
 
 ## Network tools
-Tools → Network: ping, TCP port check, port scanner (ranges like `8000-8100`), DNS lookup, which process holds a local port, find a free port.
+Tools → Network tools: ping, TCP port check, port scanner (ranges like `8000-8100`), DNS lookup, which process holds a local port, find a free port.
 
 ## Keyword highlighting
 Settings → Highlighting. Regex rules with ANSI colors (`1;31` bold red, `1;33` yellow, `32` green, `36` cyan, `35` magenta). Not applied inside full-screen apps (vim, top, less).
@@ -127,13 +127,13 @@ Settings → Highlighting. Regex rules with ANSI colors (`1;31` bold red, `1;33`
 Per session or global. Logs go to `%APPDATA%\DVSynq\logs` with optional timestamp per line. File → Session logs lists and opens them.
 
 ## Layouts
-Toolbar → Layouts: save the open tabs and view, restore later. The last layout is restored at startup (setting).
+File → Session layouts: save the open tabs and view, restore later. The last layout is restored at startup (setting).
 
 ## External tools
 RDP and VNC sessions launch mstsc / vncviewer. Configure PuTTY and WinSCP paths in Settings to open sessions there.
 
 ## JWT decoder
-Tools → JWT: paste a token (Keycloak / Entra / OIDC). Shows header, claims, expiry, roles, groups. Signature is not verified (offline).
+Tools → JWT decoder: paste a token (Keycloak / Entra / OIDC). Shows header, claims, expiry, roles, groups. Signature is not verified (offline).
 
 ## Documents and MOPs
 Documents panel lists MOPs and reports. Formats: `.txt` (Notepad++ friendly, CRLF), `.pdf`, `.html` (print / open in Word), `.md`, `.sh`, `.ps1`. Ask the agent "make a MOP of what we just did".
@@ -146,6 +146,8 @@ Every new MOP is also saved to the `MOP` folder of the knowledge base (local RAG
 Use − and + to zoom all open and future tabs, including previous output. Ctrl+0 resets zoom. Choose Sans serif, emphasis and spacing from the toolbar. Page view displays a snapshot with natural spacing. Use Format → Save default to retain changes. Reset clears overrides and Save default persists the reset.
 
 ## Keyboard shortcuts
+Press Ctrl+/ for the full list, or F1 for Help. Help has tabs for shortcuts, DevOps commands, a command builder, tips and tricks, all features, colours, the command line and troubleshooting, with one search box for everything.
+
 | Keys | Action |
 |---|---|
 | Ctrl+Shift+P | Command palette (all actions, sessions, snippets) |
@@ -158,7 +160,7 @@ Use − and + to zoom all open and future tabs, including previous output. Ctrl+
 | Ctrl+H | Replace in an editable copy of terminal output |
 | Ctrl+Shift+H | Find across all terminal tabs |
 | F3 / Shift+F3 | Next / previous match |
-| Ctrl+/ | Search keyboard shortcuts |
+| F1, Ctrl+/ | Help, all keyboard shortcuts |
 | Ctrl+Shift+M | MultiExec on/off |
 | Ctrl+Shift+A | AI agent panel |
 | Ctrl+Shift+8 | Transfer panel (SFTP, SCP) |
@@ -170,9 +172,8 @@ Use − and + to zoom all open and future tabs, including previous output. Ctrl+
 | Ctrl+Shift+E | Explain selection with AI |
 | Ctrl+= / Ctrl+- | Font size |
 
-
 ## Knowledge base (local document RAG)
-- Open **KB** (toolbar) and press ⤒ to upload your runbooks and MOPs: PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx), Markdown, text, logs, YAML/JSON, scripts. Several files at once are fine.
+- Open **View → Memory** and press ⤒ to upload your runbooks and MOPs: PDF, Word (.docx), Excel (.xlsx), PowerPoint (.pptx), Markdown, text, logs, YAML/JSON, scripts. Several files at once are fine.
 - You can also copy files into the KB folder (hover the counter next to "Knowledge base" to see it); they are indexed automatically.
 - Extraction, indexing and search run locally. AI features can send retrieved passages to your selected provider. Review sensitive documents before using them with AI.
 - Search shows passages with highlighted words and a citation such as `user:runbook.pdf:43 (page 2)`. Click it to open the document at that line; "Open original" opens the PDF or Office file.
