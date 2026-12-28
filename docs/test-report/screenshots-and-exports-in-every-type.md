@@ -4,7 +4,7 @@
 
 ## TC-063 Screenshots: 5 kinds x PNG, PDF, clipboard, chat
 
-**✅ Passed** · 121.3 s
+**✅ Passed** · 116.2 s
 
 **Steps**
 
@@ -39,7 +39,7 @@
 
 ## TC-064 Screenshot options: name, hidden addresses, light and dark
 
-**✅ Passed** · 28.2 s
+**✅ Passed** · 27.0 s
 
 **Steps**
 
@@ -59,7 +59,7 @@
 
 ## TC-065 Terminal output: 48 combinations and every place
 
-**✅ Passed** · 10.6 s
+**✅ Passed** · 10.1 s
 
 **Steps**
 
@@ -83,7 +83,7 @@
 
 ## TC-066 Chats: 4 choices x 5 types, 5 sections, ZIP, clipboard
 
-**✅ Passed** · 10.5 s
+**✅ Passed** · 10.0 s
 
 **Steps**
 

@@ -102,7 +102,7 @@
 
 ## TC-149 Multi-tab mode - Collect: one command on 3 site tabs, results side by side, differences highlighted
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -190,7 +190,7 @@
 - ✅ Compare with Brain sends the results
 - ✅ Pulse probes both hosts after a question
 - ✅ a click on a host opens its tab
-- ✅ Insight asks Brain about the hosts
+- ✅ Diagnose asks Brain about the hosts
 - ✅ the command is in the history
 - ✅ clear empties the history
 

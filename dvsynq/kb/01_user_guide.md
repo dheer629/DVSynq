@@ -1,41 +1,45 @@
 # DVSynq AI User Guide
 
-DVSynq AI ("Think. Connect. Command.") is an intelligent terminal for Windows (SuperPuTTY-style)
-with MobaXterm/SecureCRT features and a built-in AI brain. Modules: DVSynq Connect (sessions), Transfer (SFTP/SCP),
-Kube (Kubernetes), Flow (snippets, macros, scripts), Pulse (monitoring), Insight (AI root cause), Vault (credentials),
-Memory (local RAG + command history), Brain (natural language to CLI) and Agents (approval-gated operations).
+DVSynq AI is an intelligent terminal for Windows: sessions in a tree as in SuperPuTTY, tunnels, file transfer, Kubernetes tools
+and Brain, an AI assistant that asks before every command. The window shows sessions, terminals and one box. The rest appears when you need it.
+
+## The box at the top (Ctrl+Shift+P or Ctrl+T)
+Type a host (`user@host:port`), a command (`pod logs`), a document, or what you want to do (`screenshot`, `compare`, `theme`). Up and Down choose, Enter opens,
+Esc goes back to the terminal. `?` at the start asks Brain. The dot shows the colour of a command: green only reads, orange can change, red can destroy.
+Nothing chosen here runs on a server by itself: a library command opens filled in, a saved command is typed at the prompt, and you press Enter there.
+Features that are in no menu are found here too. Help (F1) → All features lists every one of them.
 
 ## Tab colours
 Every tab gets its own colour (tab, terminal frame, pane header, status bar). Tab menu -> Colour... for swatches, custom, Auto or none.
 Settings -> Tab colours: every tab its own colour, one colour per site folder, or off. Alt+1..Alt+9 jump to tabs 1-9.
 
 ## Multi-tab command mode (Ctrl+Shift+B)
-The Multi-tab bar above the command bar picks target tabs: coloured chips, All, None, Invert, or a site folder (PROD/ALPHA).
+The Multi-tab bar at the bottom picks target tabs: coloured chips, All, None, Invert, or a site folder (PROD/ALPHA).
 Type mode: Enter types the command into every selected terminal. Collect mode: Enter runs it on every selected tab in parallel
 and shows the results side by side in the Multi-run panel (differences highlighted, copy/save/compare with Brain).
 Dangerous commands ask for confirmation with their impact. Start with # to let DVSynq Brain run and compare on the selected tabs.
 
-## DVSynq Kube
-Open with View → Kube or Ctrl+Shift+4. Fill context (optional) and namespace (empty = all), then: Health sweep, Nodes, Pods,
+## Kubernetes
+Open with View → Kubernetes or Ctrl+Shift+4. Fill context (optional) and namespace (empty = all), then: Health sweep, Nodes, Pods,
 Not running, Restarting, Warnings, Top pods, Deployments, Services, PVCs, Logs / Prev. logs / Describe (pod name; double-click
 a pod in the output to pick it). Commands run in the active tab's terminal and are shown literally.
 Rollout restart / Delete pod / Scale are only typed into the terminal - review and press Enter yourself.
 CLI: `dvsynq kube web-01 -n <namespace>` and `dvsynq kube web-01 previous -n <namespace> --pod <pod>`.
 
-## DVSynq Pulse
-Pulse shows every open host: load per CPU, memory, disk (/ and /var), uptime, failed systemd units and latency, plus
+## Health
+View → Health shows every open host: load per CPU, memory, disk (/ and /var), uptime, failed systemd units and latency, plus
 tunnel state. Warn at load 1.0/CPU, 85% memory or disk; critical at 2.0/CPU or 95%. It runs only when you choose Probe now, visibly in each terminal.
-"Insight" asks DVSynq Brain for the root cause of anything not OK. CLI: `dvsynq monitor web-01 web-02 --watch 30`.
+"Diagnose" asks Brain for the root cause of anything not OK. CLI: `dvsynq monitor web-01 web-02 --watch 30`.
 
-## DVSynq Transfer (SFTP and SCP) - WinSCP style
+## File transfer (SFTP and SCP) - WinSCP style
 Two panes: Local (this PC) and Remote (the tab's host). Drag files/folders between them (recursive), drop files from Explorer onto either
 pane, drag remote files out to Explorer. Ctrl/Shift multi-select, Upload -> / <- Download buttons, Ctrl+C then Ctrl+V on the other side, F2 rename, Del delete, F5 refresh, double-click to open a folder or
 transfer a file. Wide view docks Transfer full-width. Existing files are never overwritten without asking.
 Protocol selector: Auto (SFTP; asks before it uses SCP when the server has no SFTP subsystem), SFTP, or SCP.
 CLI: `dvsynq sftp web-01 ls|get|put ...`, `dvsynq scp ...` forces SCP.
 
-## DVSynq Memory - command history
-Memory panel -> Command history: every command sent from the command bar, Flow snippets, Brain/Agents, Kube, Transfer
+## Memory - command history
+Memory panel -> Command history: every command sent from the command bar, snippets, Brain, Kubernetes, Transfer
 and the CLI, with session, host and exit code (stored in dvsynq.db). Click to reuse, ▶ to run on the active tab.
 CLI: `dvsynq history <words> [--source agent|cmdbar|kube|transfer|cli|flow] [--unique]`.
 
@@ -49,14 +53,15 @@ Settings live in `dvsynq.yaml` in the data folder (`%APPDATA%\DVSynq`). Edit it 
 Secrets are never written there (they stay encrypted in secrets.json).
 
 ## Layout of the window
-- Left dock: Connect (session tree, folders), Tunnels, Flow (snippets, macros, scripts), Tools (Vault, Insight, network, JWT...).
-- Center: terminal tabs. View modes (toolbar): Tabs, Grid (all tabs tiled), Split vertical, Split horizontal.
-- Bottom: command bar (SecureCRT "chat window" / SuperPuTTY command bar) and button bar.
-- Right dock: Brain (AI, Ctrl+Shift+A), Transfer (SFTP/SCP, Ctrl+Shift+8), Kube, Pulse, Memory (knowledge base + command history), Documents.
-- Footer status bar: connection status, latency (SSH keepalive RTT), bytes, log/recording indicators.
+- Top: logo, AI ON/OFF, six menus, and the box for hosts, commands and actions.
+- Left: Sessions (folders), Tunnels, Snippets (with macros and scripts).
+- Center: terminal tabs. View → Tabs, Grid, Split vertical, Split horizontal.
+- Right, opened from View or Tools: Brain (Ctrl+Shift+A), File transfer (Ctrl+Shift+8), Kubernetes, Health, Memory (documents and command history), Documents.
+- Off at first, turned on in View: command bar, format bar, toolbar with all buttons (Ctrl+F1). DVSynq remembers the bars you turn on.
+- Status bar: connection status, latency (SSH keepalive RTT), bytes, log/recording indicators.
 
-## Quick connect
-Type `user@host:port` or `ssh -p 2222 user@host` in the quick connect box and press Enter. Prefix with `telnet://`, `raw://`, `serial://COM3@115200` or `local://` for other protocols. Tick "save" to store it as a session.
+## Connect to a host
+Type `user@host:port` or `ssh -p 2222 user@host` in the box at the top and press Enter. Prefix with `telnet://`, `raw://`, `serial://COM3@115200` or `local://` for other protocols. The second line, "Connect and save", stores it as a session.
 
 ## Sessions and folders
 - New session: sidebar "+" button or Ctrl+N. Fields: name, folder (use `/` for nesting, e.g. `PROD/ALPHA`), protocol, host, port, username, authentication (auto, password, key, agent/Pageant), key file (PuTTY .ppk, OpenSSH or .pem, no conversion needed), identity (credential vault), jump host (another saved SSH session used as bastion).
@@ -92,10 +97,10 @@ File → Import sessions:
 - Tick the checkbox on tabs to put them in the broadcast group.
 - Copy on select and right-click paste work like PuTTY (configurable).
 
-## MultiExec (MobaXterm) and command bar
-- Check the current terminal and at least one other connected terminal. Press Ctrl+Shift+M and confirm the list. MultiExec mirrors typing only to that group. Changing selection, leaving the group, losing a connection or reloading stops mirroring. Disable it before typing credentials.
+## Mirror your typing (MultiExec) and command bar
+- Press Ctrl+Shift+B and select the terminals. Choose Mirror my typing, or press Ctrl+Shift+M, and confirm the list. It mirrors typing only to that group. Changing selection, leaving the group, losing a connection or reloading stops mirroring. Disable it before typing credentials.
 - A snippet keeps its initial destinations. If delivery stops, inspect each terminal before retrying. Earlier commands can already have run.
-- Command bar: type a command, choose target (Active / Selected / All) and press Enter. History with Up/Down.
+- Command bar (View → Command bar): type a command and press Enter. It goes to the current terminal, or to the selected ones in Multi-tab. History with Up/Down.
 - Start the command bar line with `#` to ask the AI to write the command for you (it is inserted, not executed).
 
 ## Snippets, command builder and button bar
@@ -107,7 +112,7 @@ File → Import sessions:
 Tab menu → Record macro, type, then Stop and name it. Replay from the Snippets panel (Macros section) on any tab. Timing is preserved (max 2 s per step).
 
 ## Scripts (SecureCRT style)
-Tools → Scripts. Python scripts with the `dt` object:
+Tools → Commands → Scripts. Python scripts with the `dt` object:
 `dt.open(session)`, `dt.send(tab, text)`, `dt.sendline(tab, text)`, `dt.wait_for(tab, regex, timeout)`, `dt.run(tab, command)`, `dt.screen(tab, lines)`, `dt.broadcast(text)`, `dt.log(...)`, `dt.sleep(s)`, `dt.tabs()`.
 Scripts are stored in `%APPDATA%\DVSynq\scripts`.
 
@@ -133,7 +138,7 @@ File → Session layouts: save the open tabs and view, restore later. The last l
 RDP and VNC sessions launch mstsc / vncviewer. Configure PuTTY and WinSCP paths in Settings to open sessions there.
 
 ## JWT decoder
-Tools → JWT decoder: paste a token (Keycloak / Entra / OIDC). Shows header, claims, expiry, roles, groups. Signature is not verified (offline).
+Tools → Text tools → Token (JWT): paste a token (Keycloak / Entra / OIDC). Shows header, claims, expiry, roles, groups. Signature is not verified (offline).
 
 ## Documents and MOPs
 **Tools → Check a MOP** validates a procedure from Memory, Documents, an attached file (Word, PDF, Markdown, text, HTML, script) or pasted text: missing rollback or verification, blanks, typographic characters, unsafe or misspelled commands, passwords. It needs no AI and runs nothing. Compare it with a template, save a report, or let Brain review the content. In a console: `dvsynq check-mop FILE`.
@@ -145,15 +150,15 @@ Every new MOP is also saved to the `MOP` folder of the knowledge base (local RAG
 `DVSynq.exe --browser` (Edge app window), `--port N`, `--data-dir PATH`, `--smoke` (installation checks), `--selftest` (end-to-end tests), `--version`.
 
 ## Review and format output
-Use − and + to zoom all open and future tabs, including previous output. Ctrl+0 resets zoom. Choose Sans serif, emphasis and spacing from the toolbar. Page view displays a snapshot with natural spacing. Use Format → Save default to retain changes. Reset clears overrides and Save default persists the reset.
+Use − and + to zoom all open and future tabs, including previous output. Ctrl+0 resets zoom. Choose Sans serif, emphasis and spacing from the format bar (View → Format bar). Page view displays a snapshot with natural spacing. Use Format → Save default to retain changes. Reset clears overrides and Save default persists the reset.
 
 ## Keyboard shortcuts
 Press Ctrl+/ for the full list, or F1 for Help. Help has tabs for shortcuts, DevOps commands, a command builder, tips and tricks, all features, colours, the command line and troubleshooting, with one search box for everything.
 
 | Keys | Action |
 |---|---|
-| Ctrl+Shift+P | Command palette (all actions, sessions, snippets) |
-| Ctrl+T | Quick connect |
+| Ctrl+Shift+P | The box at the top: host, command or action |
+| Ctrl+T | The box at the top |
 | Ctrl+N | New session |
 | Ctrl+W | Close tab |
 | Ctrl+Shift+D | Duplicate tab |
@@ -163,7 +168,7 @@ Press Ctrl+/ for the full list, or F1 for Help. Help has tabs for shortcuts, Dev
 | Ctrl+Shift+H | Find across all terminal tabs |
 | F3 / Shift+F3 | Next / previous match |
 | F1, Ctrl+/ | Help, all keyboard shortcuts |
-| Ctrl+Shift+M | MultiExec on/off |
+| Ctrl+Shift+M | Mirror typing on/off |
 | Ctrl+Shift+A | AI agent panel |
 | Ctrl+Shift+8 | Transfer panel (SFTP, SCP) |
 | Ctrl+Shift+S | Save terminal output as |
@@ -182,7 +187,7 @@ Press Ctrl+/ for the full list, or F1 for Help. Help has tabs for shortcuts, Dev
 - **Ask the agent about …** answers from your documents and cites the passage. Check each citation against the original document before acting.
 - Scanned PDFs and images (PNG/JPG/GIF/BMP/WEBP/TIFF screenshots, whiteboard photos) are read with **local OCR**, offline, and get an OCR badge. Recognition can contain small errors (0/O, l/1).
 - Any Notepad++ text file works: UTF-8, UTF-8-BOM, ANSI, UCS-2/UTF-16, any line ending, any extension (hosts, .bak, .log.1, .cfg ...).
-- Text workbench → "⇤ file" opens a file and shows its encoding and line endings, like Notepad++'s status bar. Save .txt lets you choose UTF-8 / UTF-8-BOM and CR LF / LF.
+- Text tools → Workbench → "⇤ file" opens a file and shows its encoding and line endings, like Notepad++'s status bar. Save .txt lets you choose UTF-8 / UTF-8-BOM and CR LF / LF.
 
 ## Custom APIs and locally running AI
 
@@ -235,11 +240,11 @@ Save to Downloads, to a file you choose, or to the end of a log file (.log, .txt
 
 ## Export terminal output
 
-The arrow button above the terminal, File -> Export output of terminals, or the tab menu: one, chosen or all tabs; a separate file for each terminal
+File -> Export output of terminals, or the tab menu: one, chosen or all tabs; a separate file for each terminal
 or all in one file; everything still in the scrollback, the last lines, or only what is visible; to Downloads, a file or folder you choose, the end of
 a log file, or the clipboard. "Hide IP addresses and user@host" covers them.
 
 ## Colours and hidden commands
 Every suggested command has a colour from DVSynq's own rules: green SAFE (only reads), amber CHECK FIRST (changes something, can show
-secrets, or is unknown), red NOT SAFE (can delete, stop or restart something). DVSynq has no hidden commands: Kube, Collect, Pulse, Tunnel
+secrets, or is unknown), red NOT SAFE (can delete, stop or restart something). DVSynq has no hidden commands: Kubernetes, Collect, Health, Tunnel
 Doctor and Brain all run in a terminal you can see. Brain opens sessions only after you approve them.

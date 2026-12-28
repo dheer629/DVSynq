@@ -12,9 +12,9 @@ Each result names the document and line. Click it to open the source there. Brai
 
 ## Command history
 
-The **Command history** tab lists commands that DVSynq sent or ran for you: from the command bar, Brain, Kube, Flow, Transfer and the command line. It shows the host and exit code. Click a command to put it in the command bar.
+The **Command history** tab lists commands that DVSynq sent or ran for you: from the command bar, Brain, Kubernetes, snippets, Transfer and the command line. It shows the host and exit code. Click a command to put it in the command bar.
 
-![Command history with commands from Brain, Kube and Transfer](images/command-history.webp)
+![Command history with commands from Brain, Kubernetes and Transfer](images/command-history.webp)
 
 Commands you type directly in a terminal are not recorded here. Use [session logs](terminal.md#session-logs) for those.
 

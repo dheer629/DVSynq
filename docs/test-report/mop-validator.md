@@ -51,7 +51,7 @@
 
 ## TC-294 Check a MOP: attached, dropped and pasted
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 

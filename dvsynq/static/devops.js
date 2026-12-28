@@ -112,11 +112,11 @@ function deck(preset = {}) {
   const t = S.tabs.get(S.active), seen = t ? harvest(t) : {}, known = { ctx: t?.kube?.flag ? t.kube.ctx : "", ns: t?.kube?.ns || "", ...preset.values };
   let recent = []; try { recent = JSON.parse(localStorage.getItem("dvsynq_deck") || "[]"); } catch (e) { /* private mode */ }
   const areas = [...new Set(DECK.map(d => d.area))]; let area = "", list = [], cur = null;
-  const m = modal(`⌨ Command deck <span class="muted small">${DECK.length} commands. They are typed at your prompt; you press Enter</span>`, `<input id="dk-q" type="search" placeholder="Find: pod logs, restart, certificate, port …" aria-label="Find a command" spellcheck="false" autocomplete="off">
+  const m = family("commands", "library", modal(`⌨ Commands <span class="muted small">${DECK.length} commands. They are typed at your prompt; you press Enter</span>`, `<input id="dk-q" type="search" placeholder="Find: pod logs, restart, certificate, port …" aria-label="Find a command" spellcheck="false" autocomplete="off">
     <div id="dk-areas" class="row wrap">${["All", ...areas].map(a => `<button type="button" class="btn small" data-a="${a === "All" ? "" : a}">${a}</button>`).join("")}</div>
     <div class="dk"><div id="dk-list" role="listbox" aria-label="Commands"></div><div id="dk-side"><div class="form" id="dk-form"></div><label class="muted small">Command <span id="dk-risk"></span></label><pre class="out" id="dk-prev"></pre></div></div>`,
     [["Type at the prompt", "primary", () => use(c => typeCommand(c))], ["Copy", "", () => use(c => { clipWrite(c); toast("Copied", "ok", "", 1000); return true; })],
-     ["Save as snippet", "", () => use(async c => { S.state.snippets.push({ id: "u" + Date.now().toString(36), name: cur.title, command: c, folder: "Deck" }); saveSnippets(); toast("Saved in Snippets, folder Deck", "ok"); return true; })]], { wide: true });
+     ["Save as snippet", "", () => use(async c => { S.state.snippets.push({ id: "u" + Date.now().toString(36), name: cur.title, command: c, folder: "Deck" }); saveSnippets(); toast("Saved in Snippets, folder Deck", "ok"); return true; })]], { wide: true }));
   const el = s => $(s, m.el), vals = () => Object.fromEntries($$("[data-f]", m.el).map(i => [i.dataset.f, i.value]));
   function use(fn) {
     if (!cur) return false;
@@ -179,7 +179,7 @@ async function clickMenu(e, hit, t) {
   menu(e, [["Copy " + hit.name, () => clipWrite(hit.name)], "-",
     ...items.map((d, i) => { const open = /<[a-z ()]+>/.test(filled[i]);
       return [`${{ safe: "🟢", check: "🟠", danger: "🔴" }[riskOf(risks[i])] || ""} ${d.title.replace(/ \(.*\)$/, "")}${open ? "…" : ""}`, () => open ? deck({ values, kinds: [field] }) : typeCommand(filled[i], t)]; }), "-",
-    ["More in the command deck…", () => deck({ values, kinds: [field] })]], false);
+    ["More commands…", () => deck({ values, kinds: [field] })]], false);
 }
 function tokensAt(t, y) {                                  // y = buffer row (from 0); → [{kind, name, ns, start, end, row, parts}]
   const b = t.term.buffer.active; let row = y; while (row > 0 && b.getLine(row)?.isWrapped) row--;

@@ -1,5 +1,6 @@
-/* DVSynq menu bar (File / View / Tools / AI / Help) - the minimal, SuperPuTTY-style way into every feature.
-   Shown in the minimal look; View -> "Full toolbar" brings back all the buttons. Loaded last. */
+/* Everything DVSynq can do, in one list. The menus, the box at the top (omni.js) and Help are built from it, so none of them can fall behind.
+   A new feature gets one line here. It gets no button: the box finds it.
+   ACTIONS: id: [group, label, what it does, function, { k: key, ai: needs AI, tab: needs a terminal, on: () => is it on, w: more words to find it }] */
 "use strict";
 
 function menuAt(btn, items) {
@@ -12,173 +13,158 @@ function menuAt(btn, items) {
 const ck = b => (b ? "☑ " : "☐ ");
 const curTab = () => S.active && S.tabs.get(S.active);
 function cycleTab(d) { if (!S.order.length) return; const i = S.order.indexOf(S.active); activate(S.order[(i + d + S.order.length) % S.order.length]); }
-const MENUS = {
-  file: () => [
-    ["New session…   Ctrl+N", () => editSession({})],
-    ["Quick connect   Ctrl+T", () => $("#qc-target").focus()],
-    "-",
-    ["⤓ Import sessions / restore configuration…   Ctrl+Shift+I", () => importDlg()],
-    ["⤒ Export configuration (backup)…   Ctrl+Shift+X", () => exportDlg()],
-    "-",
-    ["Credential vault…", () => identitiesDlg()],
-    ["Session layouts…", () => layoutsDlg()],
-    ["Session logs…", () => logsDlg()],
-    ["Open text file…   Ctrl+O", () => $("#tw-file",textWorkbench("").el).click()],
-    ["Save tab output to file   Ctrl+S", () => saveOutput()],
-    ["Export output of terminals…", () => exportTerminals()],
-    ["Print…   Ctrl+P", () => printCurrent()],
-    ["Open data folder", () => tool("datadir")],
-    "-",
-    ["Settings…   Ctrl+,", () => settingsDlg()],
-  ],
-  edit: () => {
-    const t = curTab();
-    const need = f => () => t ? f(t) : toast("Open a session first", "warn");
-    return [
-      ["Copy   Ctrl+Shift+C", need(t => clipWrite(t.term.getSelection()))],
-      ["Paste   Ctrl+Shift+V", need(t => pasteInto(t))],
-      ["Select all   Ctrl+A", need(t => t.term.selectAll())],
-      "-",
-      ["Find in this tab…   Ctrl+F", need(t => findBox(t))],
-      ["Replace in copy…   Ctrl+H", need(t => SearchUI.open(true,t))],
-      ["Find next   F3", () => SearchUI.step(false)],
-      ["Find previous   Shift+F3", () => SearchUI.step(true)],
-      ["Go to line…   Ctrl+G", SearchUI.goToLine],
-      [ck(shellKeys()) + "Pass Ctrl and Alt keys to shell", toggleShellKeys],
-      ["Find in all tabs…   Ctrl+Shift+H", () => { if (!L.hotbar) toggleBar("hotbar"); globalShortcutsExtra.h(); }],
-      ["Toggle bookmark   Ctrl+F2", () => toggleBookmark()], ["List bookmarks", () => listBookmarks()],
-      "-",
-      ["Copy all output", () => copyOutput()],
-      ["Clear scrollback", need(t => t.term.clear())],
-      ["Send Ctrl+C", need(t => wsSend({ t: "in", tab: t.id, connection: t.info.connection_id, d: "\x03" }))],
-    ];
-  },
-  session: () => {
-    const t = curTab(), i = t && t.info;
-    const need = f => () => t ? f(t) : toast("Open a session first", "warn");
-    return [
-      ["New session…   Ctrl+N", () => editSession({})],
-      ["Change Settings…   Ctrl+Shift+O", need(t => tabSettings(t))],
-      ["Tunnels / port forwarding…", need(t => tabSettings(t, "tunnels"))],
-      ["Check tunnels   Ctrl+Shift+U", need(t => checkTunnels(t))],
-      "-",
-      ["Duplicate session   Ctrl+Shift+D", need(t => tabAction(t.id, "duplicate"))],
-      ["Reconnect", need(t => tabAction(t.id, "reconnect"))],
-      ["Rename tab…", need(t => renameTab(t))],
-      ["Tab colour…", need(t => colourPicker(t))],
-      ["Save as session…", need(saveAsSession)],
-      "-",
-      ["Open file transfer for this session", need(t => { S.sftp.tab = t.id; S.sftp.path = "."; showPanel("sftp"); })],
-      [i && i.recording ? "■ Stop macro recording" : "● Record macro", need(t => t.info.recording ? tabAction(t.id, "record_stop", { name: prompt("Macro name", "macro-" + Date.now() % 100000) || "" }) : tabAction(t.id, "record_start"))],
-      ["Start logging", need(async t => { const r = await tabAction(t.id, "log_start"); r && toast("Logging to " + r.file, "ok"); })],
-      ["Stop logging", need(t => tabAction(t.id, "log_stop"))],
-      "-",
-      ["Close tab   Ctrl+W", need(t => closeTab(t.id))],
-    ];
-  },
-  window: () => [
-    ...[["tabs", "Tabs"], ["grid", "Grid   Ctrl+Shift+G"], ["split-v", "Split vertical"], ["split-h", "Split horizontal"]].map(([v, l]) => [(S.view === v ? "◉ " : "○ ") + l, () => setView(v)]),
-    "-",
-    ["Find a tab…   Ctrl+Shift+Space", findTerminal],
-    ["Reopen closed tab   Ctrl+Shift+T", () => reopenTab()],
-    ["Next part of the window   F6", () => nextPart(false)],
-    ["Next tab   Ctrl+Tab", () => cycleTab(1)], ["Previous tab   Ctrl+Shift+Tab", () => cycleTab(-1)],
-    ["Close all tabs", () => { if (S.order.length && confirm(`Close all ${S.order.length} tabs?`)) [...S.order].forEach(id => closeTab(id)); }],
-    ...(S.order.length ? ["-"] : []),
-    ...S.order.slice(0, 20).map((id, n) => [(id === S.active ? "● " : "   ") + (n < 9 ? `${n + 1}  ` : "") + S.tabs.get(id).info.title + (n < 9 ? `   Alt+${n + 1}` : ""), () => activate(id)]),
-  ],
-  view: () => [
-    [(L.minimal ? "◉ " : "○ ") + "Minimal look (SuperPuTTY style)   Ctrl+F1", () => setUiMode("minimal")],
-    [(!L.minimal ? "◉ " : "○ ") + "Quick-access toolbar (all buttons)   Ctrl+F1", () => setUiMode("full")],
-    [ck(!!S.settings.tree_hosts) + "Always show host/IP in the session tree", guard(async () => { const r = await post("/api/settings", { tree_hosts: !S.settings.tree_hosts }); S.settings = r.settings || r; applySettings(); })],
-    [ck(S.settings.show_cmdbar !== false) + "Command bar (bottom)", guard(async () => { const on = S.settings.show_cmdbar === false; const r = await post("/api/settings", { show_cmdbar: on }); S.settings = r.settings || r; applyCmdbar(); })],
-    [ck(S.settings.start_minimal !== false) + "Always start in the minimal view", guard(async () => { const r = await post("/api/settings", { start_minimal: S.settings.start_minimal === false }); S.settings = r.settings || r; })],
-    "-",
-    [ck(panelVisible("sessions")) + "Sessions", () => togglePanel("sessions")],
-    [ck(panelVisible("tunnels")) + "Tunnels", () => togglePanel("tunnels")],
-    [ck(panelVisible("snippets")) + "Snippets / Flow", () => togglePanel("snippets")],
-    [ck(panelVisible("sftp")) + "Transfer (SFTP/SCP)   Ctrl+Shift+8", () => togglePanel("sftp")],
-    [ck(panelVisible("kube")) + "Kube", () => togglePanel("kube")],
-    [ck(panelVisible("pulse")) + "Pulse (monitoring)", () => togglePanel("pulse")],
-    [ck(panelVisible("kb")) + "Memory (knowledge base, history)", () => togglePanel("kb")],
-    [ck(panelVisible("docs")) + "Documents / MOPs", () => togglePanel("docs")],
-    "-",
-    [ck(L.hotbar) + "Hot-button toolbar", () => toggleBar("hotbar")],
-    [ck(L.buttonbar) + "Button bar (snippet buttons)", () => toggleBar("buttonbar")],
-    [ck(L.cmdbar) + "Command bar", () => toggleBar("cmdbar")],
-    "-",
-    ...[["tabs", "Tabs"], ["grid", "Grid   Ctrl+Shift+G"], ["split-v", "Split vertical"], ["split-h", "Split horizontal"]].map(([v, l]) => [(S.view === v ? "◉ " : "○ ") + l, () => setView(v)]),
-    [ck(L.focus) + "Focus terminals   Ctrl+Shift+Z", () => toggleFocus()],
-    ["Full screen   F11", () => fullScreen()],
-    ["⟲ Reset view to default   Ctrl+Shift+0", () => resetLayout()],
-    "-",
-    ["◐ Theme…", () => themeMenu({ clientX: 120, clientY: 60, stopPropagation() { } })],
-    [ck(aiOn()) + "AI features", () => setAi(!aiOn())],
-    [ck(S.settings.futuristic !== false) + "Futuristic look", () => setFuture(S.settings.futuristic === false)],
-  ],
-  tools: () => [
-    ["Command deck…   Ctrl+Shift+Q", () => deck()],
-    ["Command builder…", () => helpCenter("build")],
-    ["Last output as table or tree…   Ctrl+Shift+9", () => outputView()],
-    "-",
-    ["Find in all tabs…   Ctrl+Shift+H", () => { if (!L.hotbar) toggleBar("hotbar"); globalShortcutsExtra.h(); }],
-    ["Filter lines (grep output)…   Ctrl+Shift+L", () => filterDlg()],
-    ["Compare tabs (diff)…   Ctrl+Shift+K", () => compareDlg()],
-    ["Screenshot of this terminal   Ctrl+Shift+J", () => shoot("tab")],
-    ["Screenshots of all tabs", () => shoot("all")],
-    ["Screenshot of the DVSynq window", () => shoot("window")],
-    ["Text workbench…   Ctrl+Shift+Y", () => textWorkbench()],
-    ["Regex tester…", () => regexDlg()],
-    "-",
-    [ck(S.multiTab) + "Multi-tab command mode   Ctrl+Shift+B", () => setMultiTab(!S.multiTab)],
-    [ck(S.multiexec) + "MultiExec (mirror keystrokes)   Ctrl+Shift+M", () => setMultiExec(!S.multiexec)],
-    "-",
-    ["New tunnel…", () => editTunnel({})],
-    ["Network tools…", () => networkDlg()],
-    ["JWT decoder…", () => jwtDlg()],
-    ["Scripts…", () => scriptsDlg()],
-    ["New MOP…", () => newMop()],
-    ["Check a MOP…", () => mopCheck()],
-    ["New cheat sheet…", () => newCheatsheet()],
-    ...(aiOn() ? [] : [["Safe diagnosis · Evidence only…", () => safeDiagnosis()]]),       // its local part needs no AI
-    "-",
-    ["Command palette…   Ctrl+Shift+P", () => palette()],
-  ],
-  ai: () => [
-    [ck(panelVisible("agent")) + "DVSynq Brain (AI assistant)   Ctrl+Shift+A", () => togglePanel("agent")],
-    ["Explain selected output   Ctrl+Shift+E", () => explainSelection()],
-    ["Diagnose the active tab", () => diagnoseTab()],
-    ["Safe diagnosis · Evidence only…", () => safeDiagnosis()],
-    ["Insight - root cause analysis…", () => insightDlg()],
-    "-",
-    ["AI settings (provider, key, sign in)…", () => { settingsDlg(); setTimeout(() => $(".mtabs [data-mt=ai]")?.click(), 50); }],
-    ["Turn off AI features", () => setAi(false)],
-  ],
-  help: () => [
-    ["Help   F1", () => helpCenter()],
-    ["Keyboard shortcuts   Ctrl+/", () => helpCenter("keys")],
-    ["DevOps commands", () => helpCenter("cmds")],
-    ["Command builder", () => helpCenter("build")],
-    ["Tips and tricks", () => helpCenter("tricks")],
-    ["User guide", () => helpCenter("guide")],
-    ["Troubleshooting", () => helpCenter("fix")],
-    "-",
-    ["Show the key of every button   Alt", () => setTimeout(() => KeyTips.show(), 0)],
-    ["Command palette   Ctrl+Shift+P", () => palette()],
-    "-",
-    ["Releases and updates on GitHub", () => post("/api/open_url", { url: "https://github.com/dheer629/DVSynq/releases/latest" }).catch(e => toast(e.message, "err"))],
-    ["Open data and log folder", () => tool("datadir")],
-    "-",
-    ["About DVSynq AI", () => brandAbout()],
-  ],
+const setSetting = guard(async o => { const r = await post("/api/settings", o); S.settings = r.settings || r; applySettings(); });
+const aiSettings = () => { settingsDlg(); setTimeout(() => $(".mtabs [data-mt=ai]")?.click(), 50); };
+
+const ACTIONS = {
+  // ---- sessions and configuration
+  newSession: ["Sessions", "New session…", "Save the address, user and settings of a host", () => editSession({}), { w: "add host" }],
+  quickConnect: ["Sessions", "Connect to a host…", "Type user@host in the box at the top. Nothing is saved", () => Omni.open(), { w: "quick connect ssh open" }],
+  localShell: ["Sessions", "Local shell", "PowerShell, cmd or bash on this PC", () => openSession(parseQuick("", "local")), { w: "powershell cmd bash windows terminal" }],
+  newFolder: ["Sessions", "New folder…", "A folder in the session tree", () => newFolder()],
+  importCfg: ["Sessions", "⤓ Import sessions / restore configuration…", "From PuTTY, SuperPuTTY, MobaXterm, SecureCRT, OpenSSH or a DVSynq file", () => importDlg()],
+  exportCfg: ["Sessions", "⤒ Export configuration (backup)…", "Everything in one file. Passwords only with a passphrase", () => exportDlg()],
+  vault: ["Sessions", "Credential vault…", "One user name with password or key for many sessions", () => identitiesDlg(), { w: "identity password key" }],
+  layouts: ["Sessions", "Session layouts…", "Save a set of open tabs and open it again", () => layoutsDlg(), { w: "workspace save load" }],
+  logs: ["Sessions", "Session logs…", "Recordings of terminal sessions", () => logsDlg()],
+  settings: ["Sessions", "Settings…", "Themes, terminal, highlighting and more", () => settingsDlg(), { w: "options preferences" }],
+  // ---- the current terminal
+  tabSettings: ["This terminal", "Change Settings…", "All settings of the current session, as in PuTTY", t => tabSettings(t), { tab: 1 }],
+  tabTunnels: ["This terminal", "Tunnels / port forwarding…", "Local, remote and SOCKS forwards of this session", t => tabSettings(t, "tunnels"), { tab: 1 }],
+  checkTunnels: ["This terminal", "Check tunnels", "Test the proxy and every forward of this session", t => checkTunnels(t), { tab: 1 }],
+  duplicate: ["This terminal", "Duplicate session", "Open the same host in another tab", t => tabAction(t.id, "duplicate"), { tab: 1 }],
+  reconnect: ["This terminal", "Reconnect", "Connect again in the same tab", t => tabAction(t.id, "reconnect"), { tab: 1 }],
+  renameTab: ["This terminal", "Rename tab…", "Another name for this tab", t => renameTab(t), { tab: 1 }],
+  tabColour: ["This terminal", "Tab colour…", "Another colour for this tab", t => colourPicker(t), { tab: 1, w: "color" }],
+  saveAsSession: ["This terminal", "Save as session…", "Keep a quick connection", t => saveAsSession(t), { tab: 1 }],
+  tabFiles: ["This terminal", "Open file transfer for this session", "Copy files with SFTP or SCP", t => { S.sftp.tab = t.id; S.sftp.path = "."; showPanel("sftp"); }, { tab: 1, w: "sftp scp upload download" }],
+  macro: ["This terminal", () => curTab()?.info.recording ? "■ Stop macro recording" : "● Record macro", "Record what you type and replay it later", t => recordMacro(t), { tab: 1, k: "Ctrl+Shift+F9" }],
+  logStart: ["This terminal", "Start logging", "Write this session to a file", async t => { const r = await tabAction(t.id, "log_start"); r && toast("Logging to " + r.file, "ok"); }, { tab: 1 }],
+  logStop: ["This terminal", "Stop logging", "End the log file", t => tabAction(t.id, "log_stop"), { tab: 1 }],
+  closeTab: ["This terminal", "Close tab", "End this session", t => closeTab(t.id), { tab: 1, k: "Ctrl+W" }],
+  copy: ["This terminal", "Copy", "Copy the selection", t => clipWrite(t.term.getSelection()), { tab: 1 }],
+  paste: ["This terminal", "Paste", "Asks first when the text has several lines", t => pasteInto(t), { tab: 1 }],
+  selectAll: ["This terminal", "Select all", "The whole output of this tab", t => t.term.selectAll(), { tab: 1 }],
+  clear: ["This terminal", "Clear scrollback", "Remove earlier output from this tab", t => t.term.clear(), { tab: 1 }],
+  ctrlC: ["This terminal", "Send Ctrl+C", "Interrupt the running program", t => wsSend({ t: "in", tab: t.id, connection: t.info.connection_id, d: "\x03" }), { tab: 1, w: "stop interrupt" }],
+  shellKeys: ["This terminal", "Pass Ctrl and Alt keys to shell", "For nano, emacs, tmux and other programs that need Ctrl and Alt keys", () => toggleShellKeys(), { on: () => shellKeys() }],
+  // ---- find
+  find: ["Find", "Find in this tab…", "With case, whole words and regular expressions", t => findBox(t), { tab: 1, k: "Ctrl+F", w: "search" }],
+  findAll: ["Find", "Find in all tabs…", "Search every open terminal at once", () => SearchUI.allTabs(), { k: "Ctrl+Shift+H", w: "search" }],
+  replace: ["Find", "Replace in copy…", "Search and replace in an editable copy, the terminal stays as it is", t => SearchUI.open(true, t), { tab: 1 }],
+  findNext: ["Find", "Find next", "Next match", () => SearchUI.step(false), { k: "F3" }],
+  findPrev: ["Find", "Find previous", "Previous match", () => SearchUI.step(true), { k: "Shift+F3" }],
+  goLine: ["Find", "Go to line…", "Jump to a line of the output", () => SearchUI.goToLine(), { k: "Ctrl+G" }],
+  bookmark: ["Find", "Toggle bookmark", "Mark a line and come back to it", () => toggleBookmark(), { k: "Ctrl+F2" }],
+  bookmarks: ["Find", "List bookmarks", "All marked lines", () => listBookmarks()],
+  markAll: ["Find", "Mark all matches", "Colour every match of the search in all tabs", () => markAll()],
+  clearMarks: ["Find", "Clear marks", "Remove the colours again", () => clearMarks()],
+  // ---- output
+  outputView: ["Output", "Last output as table or tree…", "Sort, filter and copy output. JSON as a tree", () => outputView(), { w: "json kubectl" }],
+  exportOut: ["Output", "Export output of terminals…", "One or all tabs, in one or separate files, or to the clipboard", () => exportTerminals(), { w: "save log" }],
+  saveOut: ["Output", "Save tab output to file", "The output of this tab as a text file", () => saveOutput(), { k: "Ctrl+S" }],
+  copyOut: ["Output", "Copy all output", "Everything in the scrollback of this tab", () => copyOutput()],
+  print: ["Output", "Print…", "The selection, or the output of this tab", () => printCurrent()],
+  shotTab: ["Output", "Screenshot of this terminal", "Also with earlier output", () => shoot("tab"), { k: "Ctrl+Shift+J", w: "picture image" }],
+  shotAll: ["Output", "Screenshots of all tabs", "One picture per terminal", () => shoot("all")],
+  shotWindow: ["Output", "Screenshot of the DVSynq window", "The whole window as a picture", () => shoot("window")],
+  pageView: ["Output", "Page view", "Long output as a page with a reading font", t => pageView(t), { tab: 1, w: "read document" }],
+  // ---- commands, text, network
+  commands: ["Tools", "Commands…", "160 DevOps commands filled in from your screen, a builder, your own commands and scripts", () => deck(), { k: "Ctrl+Shift+Q", w: "command deck library kubectl helm" }],
+  builder: ["Tools", "Command builder…", "Choose a task and options, and get the finished command", () => commandBuilder()],
+  myCommands: ["Tools", "My commands…", "Your saved commands and macros", () => myCommands(), { w: "snippets macros" }],
+  scripts: ["Tools", "Scripts…", "Python scripts that drive terminals", () => scriptsDlg(), { w: "python automation" }],
+  textTools: ["Tools", "Text tools…", "Sort, clean, format, encode and extract text. Filter, compare, regular expressions, tokens", () => textWorkbench(), { k: "Ctrl+Shift+Y", w: "text workbench base64 json yaml epoch" }],
+  openText: ["Tools", "Open text file…", "Open any text file in the text tools", () => $("#tw-file", textWorkbench("").el).click(), { k: "Ctrl+O" }],
+  filter: ["Tools", "Filter lines (grep output)…", "Only the lines that match, with ready-made filters", () => filterDlg(), { k: "Ctrl+Shift+L" }],
+  compare: ["Tools", "Compare tabs (diff)…", "Differences between two terminals", () => compareDlg(), { k: "Ctrl+Shift+K" }],
+  regex: ["Tools", "Regex tester…", "Try a regular expression and get the grep command", () => regexDlg()],
+  jwt: ["Tools", "JWT decoder…", "Claims and expiry of a token, offline", () => jwtDlg(), { w: "token" }],
+  network: ["Tools", "Network tools…", "Ping, port check, port scan, DNS, certificate", () => networkDlg(), { w: "ping dns port tls" }],
+  newTunnel: ["Tools", "New tunnel…", "A port forward that does not belong to a session", () => editTunnel({}), { w: "forward socks" }],
+  multiTab: ["Tools", "Multi-tab…", "One command for several hosts: send it, collect the results side by side, or mirror your typing", () => setMultiTab(!S.multiTab), { on: () => S.multiTab, k: "Ctrl+Shift+B", w: "broadcast several hosts multi-tab command mode" }],
+  mirror: ["Tools", "Mirror my typing to several terminals", "Every key goes to all checked tabs (MultiExec)", () => mirrorKeys(), { on: () => S.multiexec, k: "Ctrl+Shift+M", w: "multiexec broadcast" }],
+  newMop: ["Tools", "New MOP…", "Write a procedure with steps, checks and rollback", () => newMop(), { w: "runbook procedure" }],
+  checkMop: ["Tools", "Check a MOP…", "Find missing sections, blanks, unsafe commands and passwords in a procedure", () => mopCheck(), { w: "validate runbook procedure" }],
+  cheatsheet: ["Tools", "New cheat sheet…", "A short list of commands to print or keep", () => newCheatsheet()],
+  // ---- AI
+  brain: ["Brain (AI)", "Brain…", "Ask about what is on your screen. Every command waits for your approval", () => togglePanel("agent"), { ai: 1, on: () => panelVisible("agent"), k: "Ctrl+Shift+A", w: "ai assistant chat" }],
+  diagnose: ["Brain (AI)", "Diagnose…", "Find the cause of a problem: selection, terminal, host, cluster, tunnels or a trace ID", () => diagnoseDlg(), { w: "root cause analysis insight troubleshoot why" }],
+  explain: ["Brain (AI)", "Explain selected output", "Select text first", () => explainSelection(), { ai: 1, k: "Ctrl+Shift+E" }],
+  evidence: ["Brain (AI)", "Safe diagnosis · Evidence only…", "Checks output on this PC. You see every masked line before anything is sent", () => safeDiagnosis(), { w: "incident root cause" }],
+  exportChats: ["Brain (AI)", "Export chats…", "Chats, commands and summaries as files", () => exportChats(), { ai: 1 }],
+  aiSettings: ["Brain (AI)", "AI settings…", "Choose the AI, enter a key or sign in, and test it", () => aiSettings(), { ai: 1, w: "provider key model sign in" }],
+  aiOn: ["Brain (AI)", "AI features", "Turn all AI off or on", () => setAi(!aiOn()), { on: () => aiOn(), w: "turn off turn on" }],
+  // ---- view
+  pSessions: ["View", "Sessions", "The tree of your saved sessions", () => togglePanel("sessions"), { on: () => panelVisible("sessions") }],
+  pTunnels: ["View", "Tunnels", "Start, stop and repair port forwards", () => togglePanel("tunnels"), { on: () => panelVisible("tunnels") }],
+  pSnippets: ["View", "Snippets", "Saved commands, macros and scripts", () => togglePanel("snippets"), { on: () => panelVisible("snippets"), w: "flow" }],
+  pFiles: ["View", "File transfer", "Copy, edit and rename files on the server", () => togglePanel("sftp"), { on: () => panelVisible("sftp"), w: "sftp scp" }],
+  pKube: ["View", "Kubernetes", "Pods, logs, events and health of a cluster", () => togglePanel("kube"), { on: () => panelVisible("kube"), w: "kube" }],
+  pHealth: ["View", "Health", "Load, memory and disk of your hosts", () => togglePanel("pulse"), { on: () => panelVisible("pulse"), w: "pulse monitoring" }],
+  pMemory: ["View", "Memory", "Search your documents and earlier commands", () => togglePanel("kb"), { on: () => panelVisible("kb"), w: "knowledge base rag history" }],
+  pDocs: ["View", "Documents", "Procedures, cheat sheets and reports you made", () => togglePanel("docs"), { on: () => panelVisible("docs"), w: "mop files" }],
+  vTabs: ["View", "Tabs", "One terminal at a time", () => setView("tabs"), { on: () => S.view === "tabs", r: 1 }],
+  vGrid: ["View", "Grid", "All terminals next to each other", () => setView("grid"), { on: () => S.view === "grid", r: 1, k: "Ctrl+Shift+G" }],
+  vSplitV: ["View", "Split vertical", "Two terminals side by side", () => setView("split-v"), { on: () => S.view === "split-v", r: 1 }],
+  vSplitH: ["View", "Split horizontal", "Two terminals above each other", () => setView("split-h"), { on: () => S.view === "split-h", r: 1 }],
+  cmdbar: ["View", "Command bar", "A line at the bottom that sends a command to the terminal", () => toggleBar("cmdbar"), { on: () => L.cmdbar }],
+  formatBar: ["View", "Format bar", "Font, size and style above the terminal", () => toggleBar("typebar"), { on: () => L.typebar, w: "bold italic font" }],
+  toolbar: ["View", "Toolbar", "All buttons, for those who prefer them", () => toggleQuickbar(), { on: () => !L.minimal, k: "Ctrl+F1", w: "quick access buttons" }],
+  buttonBar: ["View", "Button bar", "Your starred snippets as buttons", () => toggleBar("buttonbar"), { on: () => L.buttonbar }],
+  hotbar: ["View", "Search and text buttons", "Search, bookmarks and text tools above the terminal", () => { const all = L.hotbar && L.findOnly; L.findOnly = false; if (all) { renderLayout(); saveLayout(); } else toggleBar("hotbar"); }, { on: () => L.hotbar && !L.findOnly, w: "hot-button toolbar" }],
+  focus: ["View", "Focus terminals", "Hide everything except the terminals", () => toggleFocus(), { on: () => L.focus, k: "Ctrl+Shift+Z", w: "only terminals" }],
+  fullScreen: ["View", "Full screen", "The window without title bar and taskbar", () => fullScreen()],
+  resetView: ["View", "⟲ Reset view to default", "Put all panels back in their place", () => resetLayout(), { k: "Ctrl+Shift+0" }],
+  theme: ["View", "◐ Theme…", "Light and dark themes for window and terminal", () => themeMenu({ clientX: 120, clientY: 60, stopPropagation() { } }), { w: "colours dark light" }],
+  futuristic: ["View", "Futuristic look", "Live header, frame and glow around the terminal", () => setFuture(S.settings.futuristic === false), { on: () => S.settings.futuristic !== false }],
+  treeHosts: ["View", "Always show host/IP in the session tree", "Otherwise only when you point at a session", () => setSetting({ tree_hosts: !S.settings.tree_hosts }), { on: () => !!S.settings.tree_hosts }],
+  startMinimal: ["View", "Always start in the minimal view", "Ignore the last arrangement at the next start", () => setSetting({ start_minimal: S.settings.start_minimal === false }), { on: () => S.settings.start_minimal !== false }],
+  // ---- tabs
+  findTab: ["Tabs", "Find a tab…", "Type part of a name or host", () => findTerminal(), { k: "Ctrl+Shift+Space", w: "switch terminal" }],
+  reopenTab: ["Tabs", "Reopen closed tab", "Open the tab you closed last", () => reopenTab()],
+  nextTab: ["Tabs", "Next tab", "The tab to the right", () => cycleTab(1), { k: "Ctrl+Tab" }],
+  prevTab: ["Tabs", "Previous tab", "The tab to the left", () => cycleTab(-1), { k: "Ctrl+Shift+Tab" }],
+  nextPart: ["Tabs", "Next part of the window", "Move between menu, panels and terminal with the keyboard", () => nextPart(false), { k: "F6" }],
+  closeAll: ["Tabs", "Close all tabs", "Asks first", () => { if (S.order.length && confirm(`Close all ${S.order.length} tabs?`)) [...S.order].forEach(id => closeTab(id)); }],
+  // ---- help
+  help: ["Help", "Help", "Everything about DVSynq, with a search", () => helpCenter(), { k: "F1" }],
+  shortcuts: ["Help", "Keyboard shortcuts", "Every key in one list", () => helpCenter("keys"), { k: "Ctrl+/" }],
+  showKeys: ["Help", "Show the key of every button", "A yellow key on every button and field", () => setTimeout(() => KeyTips.show(), 0), { k: "Alt" }],
+  updates: ["Help", "Releases and updates on GitHub", "Download a newer version", () => post("/api/open_url", { url: "https://github.com/dheer629/DVSynq/releases/latest" }).catch(e => toast(e.message, "err"))],
+  dataDir: ["Help", "Open data and log folder", "Settings, sessions, logs and documents on this PC", () => tool("datadir")],
+  about: ["Help", "About DVSynq AI", "Version and licences", () => brandAbout()],
 };
+const actionLabel = id => { const l = ACTIONS[id][1]; return typeof l === "function" ? l() : l; };
+const actionOn = id => !(ACTIONS[id][4]?.ai && !aiOn());
+function runAction(id) {
+  const [, , , fn, o = {}] = ACTIONS[id];
+  if (o.ai && !aiOn()) return aiOffHint();
+  const t = curTab();
+  if (o.tab && !t) return toast("Open a session first", "warn");
+  return fn(t);
+}
+// The menus: the everyday part. All the rest is one word away in the box
+const MENU_ITEMS = {
+  file: "newSession quickConnect - importCfg exportCfg - vault layouts logs - exportOut print - settings",
+  edit: "copy paste selectAll - find findAll goLine bookmark - clear shellKeys",
+  view: "pSessions pTunnels pSnippets pFiles pKube pHealth pMemory pDocs - vTabs vGrid vSplitV vSplitH - cmdbar formatBar toolbar - focus fullScreen resetView - theme futuristic",
+  session: "tabSettings tabTunnels checkTunnels - duplicate reconnect saveAsSession tabFiles - macro logStart logStop - reopenTab closeTab closeAll",
+  tools: "commands multiTab outputView textTools shotTab network - newMop checkMop cheatsheet - brain diagnose aiSettings aiOn",
+  help: "help shortcuts showKeys - updates dataDir - about",
+};
+const MENUS = Object.fromEntries(Object.entries(MENU_ITEMS).map(([name, ids]) => [name, () => ids.split(" ").map(id => {
+  if (id === "-") return "-";
+  const o = ACTIONS[id][4] || {}, mark = o.on ? (o.r ? (o.on() ? "◉ " : "○ ") : ck(o.on())) : "", lab = actionLabel(id);
+  return [mark + lab + (o.k ? "   " + o.k : ""), () => runAction(id), o.ai ? "ai" : ""];
+})]));
 for (const b of $$("#menubar [data-menu]")) {
   b.onclick = e => { e.stopPropagation(); if (openMenuName === b.dataset.menu) { $("#ctxmenu").classList.add("hidden"); return; } openMenu(b.dataset.menu); };
   b.onmouseenter = () => { if (openMenuName && openMenuName !== b.dataset.menu) openMenu(b.dataset.menu); };
 }
 
 // ---- Windows-style keyboard access: Alt+F/E/V/S/T/A/W/H, arrows move, Enter runs, Esc closes
-const MENU_KEYS = { f: "file", e: "edit", v: "view", s: "session", t: "tools", a: "ai", w: "window", h: "help" };
+const MENU_KEYS = { f: "file", e: "edit", v: "view", s: "session", t: "tools", h: "help" };
 let openMenuName = null;
 function openMenu(name) {
   const b = $(`#menubar [data-menu=${name}]`);

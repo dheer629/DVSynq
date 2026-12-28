@@ -8,7 +8,7 @@ function safeDiagnosis() {
     if (review) request({action:"discard", review:review.review}).catch(() => {});
     review = result = null;
   }
-  const modalView = modal("Insight · Safe diagnosis", `
+  const modalView = modal("Safe diagnosis · evidence only", `
     <div id="rca-entry">
       <strong>Investigate existing evidence</strong>
       <p>No shell commands, agent tools or automatic changes. ${aiOn() ? "Start locally and decide later whether to share with AI." : "The evidence is checked on this PC only."}</p>
@@ -113,7 +113,7 @@ function safeDiagnosis() {
   });
   function reportText() {
     const r = result?.report;
-    return ["DVSynq Insight | Safe diagnosis", get("origin").textContent, review.payload.question,
+    return ["Safe diagnosis", get("origin").textContent, review.payload.question,
       "LOCAL SIGNALS", get("signals").innerText,
       ...(r ? ["AI HYPOTHESES | Unverified | " + review.provider + " / " + result.model, r.summary,
         ...r.hypotheses.map(h => [h.cause + " [lines " + h.evidence.join(", ") + "]", "Alternative · " + h.alternative, "Verify · " + h.verify].join("\n")),

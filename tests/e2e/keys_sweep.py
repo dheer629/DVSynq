@@ -106,7 +106,7 @@ async def run(out: Path):
         async def s_menus(r):
             S(r, "the menu names show their letter", await js("[...document.querySelectorAll('#menubar [data-menu]')].every(b => b.querySelector('u'))"))
             direct = {}
-            for name, k in (("file", "f"), ("edit", "e"), ("view", "v"), ("session", "s"), ("tools", "t"), ("ai", "a"), ("window", "w"), ("help", "h")):
+            for name, k in (("file", "f"), ("edit", "e"), ("view", "v"), ("session", "s"), ("tools", "t"), ("help", "h")):
                 await term()
 
                 async def opener(k=k):
@@ -151,7 +151,7 @@ async def run(out: Path):
             await key("ArrowDown")
             S(r, "from the last entry to the first", await js("[...document.querySelectorAll('#ctxmenu > div')].findIndex(x => x.classList.contains('hl'))") == 0)
             await key("ArrowRight")
-            S(r, "→ opens the next menu", await js("openMenuName") == "ai")
+            S(r, "→ opens the next menu", await js("openMenuName") == "help")
             for c in "zq9":
                 await key(c, 20)
             await key("Escape")
@@ -250,7 +250,7 @@ async def run(out: Path):
             n = await js("sel => { window.__h = [...document.querySelectorAll(sel)].filter(e => KeyTips.codeOf(e) || e.closest('#menubar')); return window.__h.length; }", sel)
             bad, seen = [], 0
             for i in range(n):
-                box = await js(f"(() => {{ const r = window.__h[{i}].getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }})()")
+                box = await js(f"(() => {{ window.__h[{i}].scrollIntoView({{ block: 'nearest', inline: 'nearest' }}); const r = window.__h[{i}].getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }})()")
                 await pg.mouse.move(*box)
                 await pg.wait_for_timeout(90 if i else 550)
                 tip = await js("(() => { const t = document.querySelector('#tip'); return t.hidden ? null : {text: t.querySelector('.tip-t').textContent, keys: [...t.querySelectorAll('kbd')].map(k => k.textContent)}; })()")
@@ -313,9 +313,9 @@ async def run(out: Path):
             await js("SHOTS.length = 0")
             await W.close_modal()
             await key("Control+Shift+p", 300)
-            await pg.fill("#pal-q", "reconnect")
-            await pg.fill("#pal-q", "screenshot")
-            k = await js("[...document.querySelectorAll('.palette .pi kbd')].map(k => k.textContent)")
+            await pg.fill("#qc-target", "reconnect")
+            await pg.fill("#qc-target", "screenshot")
+            k = await js("[...document.querySelectorAll('#pal-l .pi kbd')].map(k => k.textContent)")
             S(r, "the command palette shows the keys", {"Ctrl+Shift+J", "Ctrl+Shift+F10", "Ctrl+Shift+F11"} <= set(k), k)
             await pic("a_palette")
             await key("Escape")

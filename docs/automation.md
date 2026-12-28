@@ -1,12 +1,14 @@
 # Automation
 
-The **Flow** panel on the left holds snippets, macros and scripts.
+The **Snippets** panel on the left holds snippets, macros and scripts.
 
 ## Snippets
 
 A snippet is a saved command. Click it to run it in the current tab, or **Shift+click** to run it in the checked tabs. ★ pins it to the button bar.
 
-The [command deck](devops-tools.md#command-deck) can save a finished command as a snippet, in the folder **Deck**.
+**Tools → Commands → My commands** lists your snippets and macros too, with a search. There a command is only typed at the prompt.
+
+The [command library](devops-tools.md#command-library) can save a finished command as a snippet, in the folder **Deck**.
 
 Placeholders ask for values before the command is sent:
 
@@ -22,23 +24,23 @@ A snippet stays with the terminals it was started for. If you switch tabs or a c
 
 ## Macros
 
-Right-click a tab and choose **Record macro**, work as usual, then stop and name it. Replay it from Flow in any similar terminal.
+Right-click a tab and choose **Record macro**, work as usual, then stop and name it. Replay it from **Snippets** in any similar terminal.
 
-## MultiExec
+## Mirror your typing
 
-MultiExec mirrors everything you type to several terminals.
+Everything you type goes to several terminals at once. Other programs call this MultiExec.
 
-1. Check the current tab and at least one other.
-2. Press **Ctrl+Shift+M** and confirm the list of terminals.
+1. Press **Ctrl+Shift+B** for Multi-tab and select the terminals.
+2. Choose **Mirror my typing**, or press **Ctrl+Shift+M**, and confirm the list.
 3. To stop, click the warning, or press **Ctrl+Shift+M** again.
 
 It also stops when you change the selection, switch to another tab or lose a connection.
 
-> Turn MultiExec off before you type a password.
+> Turn it off before you type a password.
 
 ## Python scripts
 
-**Tools → Scripts** runs Python with a `dt` object that controls your sessions:
+**Tools → Commands → Scripts** runs Python with a `dt` object that controls your sessions:
 
 ```python
 tab = dt.open("lon-web-01")

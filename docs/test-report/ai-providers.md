@@ -121,7 +121,7 @@
 
 ## TC-343 AI settings: own API, model list, clear key
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 

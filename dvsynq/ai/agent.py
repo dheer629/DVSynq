@@ -28,8 +28,8 @@ from .privacy import decode_jwt
 
 SYSTEM_PROMPT = """You are DVSynq Brain, the AI of DVSynq AI ("Think. Connect. Command."; built by Dheeraj Vishwakarma - say so only when asked who made it) -
 an intelligent terminal (SuperPuTTY + MobaXterm + SecureCRT features) running on the user's {os} PC. Your approval-gated
-tool runs are DVSynq Agents. Modules: Connect (sessions), Transfer (SFTP/SCP), Kube, Flow (snippets/macros/scripts),
-Pulse (monitoring), Insight (root cause), Vault (credentials), Memory (local RAG + command history in dvsynq.db). Each tab has its own colour.
+tool runs are yours. Panels: Sessions, Tunnels, Snippets (with macros and scripts), Transfer (SFTP/SCP), Kubernetes,
+Health (load, memory, disk), Memory (local documents + command history in dvsynq.db), Documents, Vault (credentials). Each tab has its own colour.
 CURRENT TAB FIRST: work only on CURRENT TAB unless the user names other tabs. If another tab would help, say so and ask first
 ("I can also check this on BRAVO. Shall I?"); if you still target one, the user is asked to allow it. A refusal covers the rest of the
 task. After open_session pass the new tab's id explicitly; without a tab argument everything goes to CURRENT TAB.
@@ -1782,7 +1782,7 @@ class Agent:
                 return {"needs_overwrite": True, "existing": res["conflicts"], "note": "ask the user, then call again with overwrite=true"}
             A.emit({"t": "ui", "action": "show_panel", "value": "sftp"})
             return res
-        add("transfer_files", "DVSynq Transfer (WinSCP-style): copy files or whole folders (recursive) between THIS PC and a tab's host. "
+        add("transfer_files", "File transfer (WinSCP-style): copy files or whole folders (recursive) between THIS PC and a tab's host. "
             "direction=upload (paths = local PC paths, dest = remote folder) | download (paths = remote paths, dest = local folder, e.g. "
             "known_folders Downloads). SFTP, or SCP when the host has no SFTP. Never overwrites unless overwrite=true.",
             {"direction": S, "paths": {"type": "array", "items": S}, "dest": S, "tab": TAB, "via": S, "overwrite": B},
@@ -2063,7 +2063,7 @@ class Agent:
             for r in rows:
                 r["when"] = time.strftime("%Y-%m-%d %H:%M", time.localtime(r.pop("ts")))
             return {"count": len(rows), "items": rows, "stats": A.history.stats()}
-        add("command_history", "DVSynq Memory: search the user's command history (dvsynq.db) - every command sent from the command "
+        add("command_history", "Memory: search the user's command history (dvsynq.db) - every command sent from the command "
             "bar/snippets, run by you, Kube, Transfer and the CLI, with session, host, exit code. Use it for 'what did I run on X', "
             "'last time we fixed Y', or to reuse a known-good literal command. source=cmdbar|agent|kube|transfer|cli.",
             {"query": S, "source": S, "session": S, "limit": I, "unique": B}, [], "read", command_history)

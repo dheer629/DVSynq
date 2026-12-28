@@ -10,13 +10,13 @@ async function mopCheck(src = "", opt = {}) {
   const opts = (list, val, label) => list.map(d => `<option value="${esc(val(d))}">${esc(label(d))}</option>`).join("");
   const group = (t, inner) => inner && `<optgroup label="${t}">${inner}</optgroup>`;
   const all = group("Procedures in Memory", opts(mops, d => d.id, d => `${d.title}  (${d.name})`)) + group("Documents", opts(have.documents, d => "document:" + d.name, d => d.name)) + group("Other files in Memory", opts(other, d => d.id, d => `${d.title}  (${d.name})`));
-  const m = modal("✔ Check a MOP", `<div class="mc-src">
+  const m = family("mop", "check", modal("✔ Check a MOP", `<div class="mc-src">
       <div class="row"><select id="mc-doc" title="A procedure from Memory or Documents"><option value="">From Memory or Documents…</option>${mops.length > 1 ? `<option value="*">All ${mops.length} procedures in Memory</option>` : ""}${all}</select>
         <button class="btn" id="mc-attach">📎 Attach files</button><input type="file" id="mc-file" multiple hidden><button class="btn" id="mc-paste">Paste text</button><span class="grow"></span>
         <label class="mc-ref">Compare with <select id="mc-ref" title="A template or an approved procedure"><option value="">nothing</option>${all}</select></label></div>
       <div id="mc-pasted" hidden><textarea id="mc-text" rows="8" spellcheck="false" placeholder="Paste the procedure here"></textarea><button class="btn primary" id="mc-go">Check</button></div></div>
     <div id="mc-out"><p class="mc-hint">Choose a procedure, attach a Word, PDF, Markdown, text or HTML file, or drop it here.<br><span class="muted">DVSynq reads the document and looks for missing sections, values to fill in, unsafe or misspelled commands and passwords. It runs nothing.</span></p></div>`,
-    [["✦ Review with Brain", "", () => brain(), "ai"], ["Copy report", "", () => report(false)], ["Save report", "", () => report(true)], ["Check again", "primary", () => run()]], { wide: true, cls: "mopcheck" });
+    [["✦ Review with Brain", "", () => brain(), "ai"], ["Copy report", "", () => report(false)], ["Save report", "", () => report(true)], ["Check again", "primary", () => run()]], { wide: true, cls: "mopcheck" }));
   const q = s => $(s, m.el), out = q("#mc-out"), foot = [...m.el.querySelectorAll(".mf button")];
   const cur = () => st.results[st.open];
   const buttons = () => foot.forEach(b => { b.disabled = !st.results.some(r => !r.error) || (/Brain/.test(b.textContent) && (!cur() || !!cur().error)); });

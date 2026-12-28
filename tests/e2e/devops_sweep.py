@@ -7,6 +7,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -18,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 for d in (ROOT / "tests", Path(__file__).resolve().parent, ROOT):
     sys.path.insert(0, str(d))
 
+os.environ.setdefault("DVSYNQ_UI", "minimal")                # the view of a new installation
 from ui_sweep import PW, Sweep, evidence_shots  # noqa: E402
 from dvsynq import __version__  # noqa: E402
 from dvsynq.__main__ import _free_port, start_server  # noqa: E402
@@ -301,6 +303,7 @@ kube-system   coredns-66bc5c9577-8fpzv    1/1     Running            0          
             S(r, "also for pasted lines", any(x.startswith("PRODUCTION") and "pasted_x" in x for x in asked), asked)
             await pg.keyboard.press("Control+c")
             await js("window.confirm = m => { window.__n.push(m); return false; }; window.__n = []")
+            await js("L.cmdbar || toggleBar('cmdbar')")
             await pg.fill("#cmd-input", "sudo systemctl stop nginx")
             await pg.press("#cmd-input", "Enter")
             await pg.wait_for_timeout(500)

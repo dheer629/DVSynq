@@ -2,19 +2,19 @@
 
   dvsynq                                   open the DVSynq window
   dvsynq connect web-01                      open a session tab (in the running window, or start one)
-  dvsynq sessions [--json]                 list saved sessions (DVSynq Connect)
-  dvsynq kube web-01 [-n NS] [--context C]   Kubernetes health sweep over SSH (DVSynq Kube)
-  dvsynq monitor [web-01 ...] [--watch 30]   load / memory / disk / latency of hosts (DVSynq Pulse)
-  dvsynq sftp web-01 ls [PATH]               DVSynq Transfer: ls | get REMOTE [LOCAL] | put LOCAL [REMOTE]  (--scp forces SCP)
+  dvsynq sessions [--json]                 list saved sessions
+  dvsynq kube web-01 [-n NS] [--context C]   Kubernetes health sweep over SSH
+  dvsynq monitor [web-01 ...] [--watch 30]   load / memory / disk / latency of hosts
+  dvsynq sftp web-01 ls [PATH]               File transfer: ls | get REMOTE [LOCAL] | put LOCAL [REMOTE]  (--scp forces SCP)
   dvsynq ai [--session web-01]               interactive DVSynq Brain chat in this console
   dvsynq ask "Why are my pods restarting?" [--session web-01 ...] [--attach FILE] [--mode readonly|ask|auto]
-  dvsynq history [QUERY] [--source agent]  DVSynq Memory command history (dvsynq.db)
+  dvsynq history [QUERY] [--source agent]  command history (dvsynq.db)
   dvsynq check-mop FILE [--reference FILE]  check a procedure; runs nothing, exit code 1 when something must be fixed
   dvsynq config [--path]                   show dvsynq.yaml (settings) location / contents
   dvsynq version
 
 Session names match the session name or Folder/Name, case-insensitively. Saved passwords, keys and
-DVSynq Vault identities are used; otherwise you are asked for the password (never echoed, never stored)."""
+Vault identities are used; otherwise you are asked for the password (never echoed, never stored)."""
 from __future__ import annotations
 
 import argparse
@@ -192,7 +192,7 @@ def cmd_sessions(a) -> int:
         out(json.dumps([{k: s.get(k) for k in ("id", "name", "folder", "protocol", "host", "port", "username")} for s in rows], indent=2))
         return 0
     banner()
-    out(c("bold", f"DVSynq Connect · {len(rows)} session(s)"))
+    out(c("bold", f"Sessions · {len(rows)} session(s)"))
     cur = None
     for s in rows:
         if s.get("folder") != cur:
@@ -249,7 +249,7 @@ def cmd_kube(a) -> int:
         r = h.run(h.core.kube(tab, "health", a.namespace, a.context))
         s = r["summary"]
         lvl = "red" if (s["not_running"] or s["nodes_not_ready"]) else ("yellow" if (s["high_restarts"] or s["warnings"]) else "green")
-        out(c("bold", f"DVSynq Kube · {tab.title}") + "  " + c(lvl, f"nodes {s['nodes']} (NotReady {s['nodes_not_ready']}) · not running {s['not_running']} "
+        out(c("bold", f"Kubernetes · {tab.title}") + "  " + c(lvl, f"nodes {s['nodes']} (NotReady {s['nodes_not_ready']}) · not running {s['not_running']} "
                                                               f"· restarts>3 {s['high_restarts']} · warnings {s['warnings']}"))
         for k, v in r["sections"].items():
             out(c("cyan", f"\n## {k.replace('_', ' ')}") + c("dim", f"   $ {r['commands'][k]}"))
@@ -278,7 +278,7 @@ def cmd_monitor(a) -> int:
             h.run(h.core.tabs.measure_latency())
             d = h.run(h.core.pulse(True))
             banner()
-            out(c("bold", f"DVSynq Pulse · {time.strftime('%H:%M:%S')} · overall {d['overall'].upper()}"))
+            out(c("bold", f"Health · {time.strftime('%H:%M:%S')} · overall {d['overall'].upper()}"))
             out(f"  {'host':<24} {'state':<6} {'lat ms':>7} {'load/cpu':>9} {'mem%':>6} {'disk%':>6} {'uptime':>9}  issues")
             for r in d["hosts"]:
                 col = {"ok": "green", "warn": "yellow", "crit": "red"}.get(r.get("level", "ok"), "dim")
@@ -336,7 +336,7 @@ def cmd_sftp(a) -> int:
             else:
                 d = h.run(in_thread(scpmod.listdir, sh, p))
                 rp, ents = d["path"], d["entries"]
-            out(c("bold", f"DVSynq Transfer · {tab.title}:{rp}") + c("dim", f"  ({via})"))
+            out(c("bold", f"File transfer · {tab.title}:{rp}") + c("dim", f"  ({via})"))
             for e in ents:
                 out(f"  {e['mode']:<11} {e['size']:>12}  {time.strftime('%Y-%m-%d %H:%M', time.localtime(e['mtime']))}  "
                     f"{c('cyan', e['name'] + '/') if e['dir'] else e['name']}")
@@ -691,12 +691,12 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--context", default="")
     p.add_argument("--pod", default="")
     p.add_argument("--tail", type=int, default=300)
-    p = sub.add_parser("monitor", help="DVSynq Pulse: host health")
+    p = sub.add_parser("monitor", help="Health: host health")
     p.add_argument("sessions", nargs="*")
     p.add_argument("--watch", type=int, default=0, help="refresh every N seconds")
     p.add_argument("--max", type=int, default=10, help="with no sessions named: monitor the first N SSH sessions")
     for name in ("sftp", "scp"):
-        p = sub.add_parser(name, help="DVSynq Transfer: ls | get | put" + (" (SCP)" if name == "scp" else ""))
+        p = sub.add_parser(name, help="File transfer: ls | get | put" + (" (SCP)" if name == "scp" else ""))
         p.add_argument("session")
         p.add_argument("op", choices=["ls", "get", "put"])
         p.add_argument("args", nargs="*")
@@ -722,7 +722,7 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--report", metavar="FILE", default="", help="also write the report as Markdown")
     p.add_argument("--strict", action="store_true", help="exit code 1 also for points to check")
     p.add_argument("--json", action="store_true")
-    p = sub.add_parser("history", help="DVSynq Memory command history")
+    p = sub.add_parser("history", help="Command history")
     p.add_argument("query", nargs="*")
     p.add_argument("--source", default="")
     p.add_argument("--limit", type=int, default=50)

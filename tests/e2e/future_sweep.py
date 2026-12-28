@@ -7,6 +7,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import os
 import shutil
 import sys
 import tempfile
@@ -17,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 for d in (ROOT / "tests", Path(__file__).resolve().parent, ROOT):
     sys.path.insert(0, str(d))
 
+os.environ.setdefault("DVSYNQ_UI", "minimal")                # the view of a new installation
 from ui_sweep import PW, Sweep, evidence_shots  # noqa: E402
 from dvsynq import __version__  # noqa: E402
 from dvsynq.__main__ import _free_port, start_server  # noqa: E402
@@ -104,7 +106,7 @@ async def run(out: Path):
         async def s_nothing_hidden(r):
             async def last_row():
                 return await js("""(() => { const w = document.querySelector('.tw.active'), rows = [...w.querySelectorAll('.xterm-rows > div')], x = rows.at(-1).getBoundingClientRect(), box = w.querySelector('.tx').getBoundingClientRect(), bar = document.querySelector('#cmdbar').getBoundingClientRect(), hud = w.querySelector('.hud').getBoundingClientRect();
-                    return { below: x.bottom <= box.bottom + 0.5 && x.bottom <= bar.top + 0.5, above: rows[0].getBoundingClientRect().top >= hud.bottom - 0.5 }; })()""")
+                    return { below: x.bottom <= box.bottom + 0.5 && (!bar.height || x.bottom <= bar.top + 0.5), above: rows[0].getBoundingClientRect().top >= hud.bottom - 0.5 }; })()""")
             await term()
             for size in ((1600, 940), (1100, 640), (820, 520)):
                 await pg.set_viewport_size({"width": size[0], "height": size[1]})
@@ -157,8 +159,8 @@ async def run(out: Path):
             S(r, "Settings > General turns it on", await is_on() and st.settings["futuristic"] is True)
             for _ in range(2):
                 await pg.keyboard.press("Control+Shift+P")
-                await pg.fill("#pal-q", "futuristic")
-                await pg.press("#pal-q", "Enter")
+                await pg.fill("#qc-target", "futuristic")
+                await pg.press("#qc-target", "Enter")
                 await pg.wait_for_timeout(400)
             S(r, "the command palette switches it twice", await is_on())
             for th in ("windows-light", "dracula", "dvsynq"):

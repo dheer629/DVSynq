@@ -12,6 +12,7 @@ import collections
 import csv
 import hashlib
 import json
+import os
 import random
 import re
 import shutil
@@ -25,6 +26,7 @@ ROOT = Path(__file__).resolve().parents[2]
 for d in (Path(__file__).resolve().parent, ROOT):
     sys.path.insert(0, str(d))
 
+os.environ.setdefault("DVSYNQ_UI", "minimal")                # the view of a new installation
 from ui_sweep import PW, Sweep, evidence_shots  # noqa: E402
 from dvsynq import __version__, diagnosis, texttools  # noqa: E402
 from dvsynq.__main__ import _free_port, start_server  # noqa: E402

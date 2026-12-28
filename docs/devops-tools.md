@@ -2,21 +2,25 @@
 
 Everything here works without AI. DVSynq reads what is on the screen and types commands at your prompt. **You press Enter.** Nothing runs on your servers by itself.
 
-## Command deck
+## Command library
 
-Press **Ctrl+Shift+Q** for more than 160 commands: pods, logs, workloads, cluster, services, Helm, GitOps, containers, Linux, network, certificates, Git, Terraform and data.
+Press **Ctrl+Shift+Q** for the **Commands** window. It has four pages: **Library**, **Build a command**, **My commands** and **Scripts**. The library has more than 160 commands: pods, logs, workloads, cluster, services, Helm, GitOps, containers, Linux, network, certificates, Git, Terraform and data. The [box at the top](getting-started.md#the-box-at-the-top) finds them too.
 
 1. Type a few words, such as `log restart` or `certificate`.
 2. Check the fields. DVSynq offers the pods, namespaces, addresses, files and services it finds in the terminal.
 3. Read the finished command and its colour, then press Enter to type it at the prompt.
 
-![The command deck with a command filled in from the pods on the screen](images/command-deck.webp)
+![The command library with a command filled in from the pods on the screen](images/command-deck.webp)
 
 **Copy** and **Save as snippet** are there too. Values with spaces or special characters are quoted, so the shell reads them as text. If the terminal is busy or there is already text at the prompt, the command is copied instead.
 
+**My commands** lists what you saved, and your macros.
+
+![My commands, with the colour of each one](images/my-commands.webp)
+
 ## Command builder
 
-You know what you want, but not the options? Choose **Tools → Command builder**. It is a tab of the [Help window](getting-started.md#help).
+You know what you want, but not the options? Choose **Build a command** in the Commands window. It is also a tab of the [Help window](getting-started.md#help).
 
 **1. Say what you want to do.** Choose a task, or type it in your own words, such as `logs of a pod` or `find big files`, and press Enter.
 

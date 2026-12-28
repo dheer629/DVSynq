@@ -469,6 +469,7 @@ async def run(only: set[str]) -> int:
         await part("screenshots", shots)
 
         async def multi():
+            await pg.mouse.move(900, 400)                    # no session card over the picture
             await js("setMultiTab(true); S.order.forEach(i => S.tabs.get(i).sel = true); renderTabbar(); renderMultibar(); setMultiMode('collect')")
             await pg.fill("#cmd-input", "cat app.conf")
             await pg.press("#cmd-input", "Enter")
@@ -860,11 +861,12 @@ Check that payments work.
 
         # ------------------------------------------------------------ look
         async def look():
-            await js("palette()")
+            await js("Omni.open()")
             await nap()
-            await pg.keyboard.type("theme", delay=20)
-            await nap()
-            await save("command-palette")
+            await pg.keyboard.type("pod logs", delay=20)
+            await nap(0.8)
+            await save("box")
+            await pg.keyboard.press("Escape")
             await pg.keyboard.press("Escape")
             await js("settingsDlg()")
             await nap(0.5)
@@ -872,7 +874,8 @@ Check that payments work.
             await js("document.querySelectorAll('.overlay').forEach(o => o.querySelector('[data-close]').click())")
             await type_in(lon, "kubectl -n shop get pods", "tail -n 6 orders.log")
             await js("setUiMode('full')")
-            await nap(0.6)
+            await pg.mouse.move(900, 600)
+            await nap(0.9)
             await save("toolbar")
             await js("setUiMode('minimal')")
             await nap(0.4)
@@ -919,13 +922,13 @@ Check that payments work.
             pics = []
             await pg.set_viewport_size({"width": SIZE["width"], "height": 1000})
             await nap(0.6)
-            for m in ("file", "edit", "view", "session", "tools", "ai", "window", "help"):
+            for m in ("file", "edit", "view", "session", "tools", "help"):
                 await js(f"openMenu('{m}')")
                 await nap(0.3)
                 r = await pg.locator("#ctxmenu").bounding_box()
                 pics.append(await grab({"x": r["x"], "y": max(0, r["y"] - 32), "width": r["width"], "height": min(1000 - max(0, r["y"] - 32), r["height"] + 32)}))
                 await js(shut)
-            sheet("menus", pics, 4)
+            sheet("menus", pics, 3)
             await pg.set_viewport_size(SIZE)
             await nap(0.6)
             await js("document.querySelectorAll('#sess-tree .folder.collapsed > .row').forEach(r => r.click())")
@@ -993,9 +996,14 @@ Check that payments work.
             await save("session-logs", ".modal")
             await js(shut)
             await js(f"tabAction('{lon}', 'log_stop')")
-            await js("insightDlg()")
+            await js("diagnoseDlg()")
+            await pg.fill("#dg-q", "The checkout pods restart every few minutes since the upgrade")
             await nap(0.5)
-            await save("insight", ".modal")
+            await save("diagnose", ".modal")
+            await js(shut)
+            await js("myCommands()")
+            await nap(0.8)
+            await save("my-commands", ".modal")
         await part("tools", tools)
 
         async def views2():

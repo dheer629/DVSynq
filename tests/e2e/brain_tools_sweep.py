@@ -23,6 +23,7 @@ for d in (ROOT / "tests", Path(__file__).resolve().parent, ROOT):
     sys.path.insert(0, str(d))
 
 from aiohttp import web  # noqa: E402
+os.environ.setdefault("DVSYNQ_UI", "minimal")                # the view of a new installation
 from dvsynq_sweep import KUBE_STUB, real_kube  # noqa: E402
 from run_e2e import jwt_token, prepare_host_files  # noqa: E402
 from test_agent_chat import Model  # noqa: E402

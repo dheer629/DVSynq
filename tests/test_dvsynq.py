@@ -16,12 +16,9 @@ from dvsynq.history import History  # noqa: E402
 
 
 def test_brand_identity():
-    assert APP_NAME == "DVSynq AI" and __version__ == "1.1.56"
+    assert APP_NAME == "DVSynq AI" and __version__ == "1.2.0"
     assert brand.TAGLINE == "Think. Connect. Command." and brand.DEVELOPER == "Dheeraj Vishwakarma"
     assert brand.LINKEDIN == "https://www.linkedin.com/in/dheeraj-vishwakarma-61350918"
-    names = [m[2] for m in brand.MODULES]
-    assert names == ["DVSynq", "DVSynq Brain", "DVSynq Connect", "DVSynq Transfer", "DVSynq Kube", "DVSynq Flow", "DVSynq Pulse",
-                     "DVSynq Insight", "DVSynq Vault", "DVSynq Memory", "DVSynq Agents"]
     assert brand.COLOURS == {"midnight_black": "#07090D", "electric_cyan": "#00E5FF", "neon_violet": "#A855F7"}
     info = brand.info(__version__)
     assert info["exe"] == "DVSynq.exe" and info["cli"] == "dvsynq" and info["config"] == "dvsynq.yaml" and info["database"] == "dvsynq.db"
@@ -132,7 +129,7 @@ def test_static_ui_brand():
         assert s in html, s
     assert "Dheeraj" not in html and "linkedin" not in html.lower()          # name + LinkedIn live in About only
     mods = (ROOT / "dvsynq" / "static" / "modules.js").read_text(encoding="utf-8")
-    assert "Connect on LinkedIn" in mods and "brandAbout" in mods
+    assert "LinkedIn" in mods and "brandAbout" in mods
     svg = (ROOT / "dvsynq" / "static" / "logo.svg").read_text(encoding="utf-8")
     assert all(c in svg for c in ("#FFFFFF", "#FF8A00", "#1E88FF", "#000000", "#22C55E"))   # white, orange, blue, black, green
 

@@ -4,7 +4,7 @@
 
 ## TC-113 Two real SSH tabs with output
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 3.6 s
 
 **Steps**
 
@@ -73,7 +73,7 @@
 
 ## TC-117 Tab menu: every entry
 
-**✅ Passed** · 10.2 s
+**✅ Passed** · 10.1 s
 
 **Steps**
 
@@ -164,7 +164,7 @@
 
 ## TC-121 Views: grid, split vertical, split horizontal
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -200,7 +200,7 @@
 
 ## TC-123 Terminal typography, page view and local spelling
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -293,7 +293,7 @@
 
 ## TC-127 Windows search shortcuts in a terminal and scratch copy
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -341,7 +341,7 @@
 
 ## TC-130 Find in all tabs -> Search results panel (Notepad++ style)
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -472,7 +472,7 @@
 
 ## TC-137 Screenshot of the current terminal
 
-**✅ Passed** · 4.7 s
+**✅ Passed** · 4.6 s
 
 **Steps**
 
@@ -508,7 +508,7 @@
 
 ## TC-139 Screenshots of all tabs: PNG, PDF, attach
 
-**✅ Passed** · 6.8 s
+**✅ Passed** · 7.6 s
 
 **Steps**
 
@@ -566,7 +566,7 @@
 
 ## TC-142 Add to a log file, choose a file, copy
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 

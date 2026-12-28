@@ -24,14 +24,14 @@ The button next to the logo shows whether AI is on. Click it to turn all AI off 
 | AI is on | Green, **AI ON** | Green mark **AI** |
 | AI is off | Red outline, **AI OFF** | Grey mark **NO AI** |
 
-The same switch is in **View → AI features** and in **Settings → AI agent**.
+The same switch is in **Tools → AI features** and in **Settings → AI agent**.
 
 ![The switch in Settings with AI features turned off](images/ai-off.webp)
 
-- The Brain panel, the AI menu and every AI button, menu entry and shortcut disappear.
+- The Brain panel and every AI button, menu entry, shortcut and result in the box disappear.
 - DVSynq sends nothing to an AI provider. `dvsynq ask`, `dvsynq ai` and `dvsynq login` stop with a message.
 - If Brain is working, DVSynq asks first and then stops the task.
-- Terminals, Transfer, Tunnels, Kube, Pulse, the [DevOps tools](devops-tools.md), Memory search, procedures and all other tools work as before. The local part of [Safe diagnosis](#safe-diagnosis) moves to the **Tools** menu.
+- Terminals, Transfer, Tunnels, Kubernetes, Health, the [DevOps tools](devops-tools.md), Memory search, procedures and all other tools work as before. **Tools → Diagnose** then opens the local part of [Safe diagnosis](#safe-diagnosis).
 - Your provider, keys and conversations are kept. Turn the switch on again and they are back.
 
 Restoring a configuration can turn AI off, but never on.
@@ -177,13 +177,19 @@ While you type, DVSynq suggests corrections for misspelled English words. This c
 | Selected text | **Ctrl+Shift+E** explains it |
 | The command bar | Start with `#` and describe what you want. Brain writes the command and you decide whether to send it. |
 | Search, filter and compare windows | Their **Ask AI** button |
-| **AI → Insight** | Ready-made investigations, such as restarts, hosts, tunnels and certificates |
+| The box at the top | Start with `?` |
 
-![Insight: ready-made investigations](images/insight.webp)
+## Diagnose
+
+**Tools → Diagnose** is one window for every "what is wrong?". Describe the problem if you like, and choose where Brain should look: the selected text, this terminal, this host, the cluster, all open hosts, tunnels, certificates, or an ID in all open tabs.
+
+![Diagnose: what is wrong, and where should Brain look](images/diagnose.webp)
+
+**Start** hands the question to Brain, which shows every command and waits for your approval. **Check only the text** opens Safe diagnosis instead.
 
 ## Safe diagnosis
 
-Use **AI → Safe diagnosis** when you want to decide exactly which lines an AI sees. It has no tools and cannot run anything.
+Choose **Check only the text** in **Diagnose** when you want to decide exactly which lines an AI sees. It has no tools and cannot run anything.
 
 1. Paste output, or choose **Use last 300 lines**.
 2. Choose **Review locally**. DVSynq masks known secrets and identifiers, numbers the lines and marks errors it recognises. Nothing has left your PC.

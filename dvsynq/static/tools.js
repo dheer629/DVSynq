@@ -101,7 +101,7 @@ function renderHotbar() {
   const q = $("#hb-q");
   q.onkeydown = e => {
     if (e.key === "Enter") { e.preventDefault(); e.shiftKey ? findStep(-1) : findAll(); }
-    if (e.key === "Escape") { q.blur(); clearMarks(); S.active && S.tabs.get(S.active).term.focus(); }
+    if (e.key === "Escape") { q.blur(); clearMarks(); if (L.findOnly) { L.findOnly = false; toggleBar("hotbar"); } S.active && S.tabs.get(S.active).term.focus(); }
   };
   $("#hb-findall").onclick = () => findAll();
   $("#hb-findnext").onclick = () => findStep(1);
@@ -262,7 +262,7 @@ document.addEventListener("keydown", e => {
 function filterDlg(preset = {}) {
   const tabs = tabOrder(); if (!tabs.length) return toast("Open a tab first", "warn");
   const sel = S.tabs.get(S.active)?.term.getSelection().trim();
-  const m = modal("⧩ Filter lines (grep the terminal output)", `<div class="form-grid">
+  const m = family("text", "filter", modal("Tт Text tools · Filter lines", `<div class="form-grid">
       <label>Tab</label><select id="fl-tab">${tabs.map(id => `<option value="${id}" ${id === S.active ? "selected" : ""}>${esc(S.tabs.get(id).info.title)}</option>`).join("")}<option value="*">All tabs</option></select>
       <label>Pattern</label><input id="fl-q" value="${esc(preset.q || (sel && !sel.includes("\n") ? sel : ""))}" placeholder="e.g. ERROR|CrashLoopBackOff|Evicted" spellcheck="false">
       <label>Options</label><div class="row wrap"><label><input type="checkbox" id="fl-rx" checked> regex</label><label><input type="checkbox" id="fl-mc"> match case</label>
@@ -275,7 +275,7 @@ function filterDlg(preset = {}) {
      ["Open in Text workbench", "", () => { textWorkbench($("#fl-out", m.el).value); return true; }],
      ["Copy", "", () => { clipWrite($("#fl-out", m.el).value); toast("Copied", "ok", "", 1000); }],
      ["Save .txt", "", () => download(`filtered_${Date.now()}.txt`, $("#fl-out", m.el).value.replace(/\n/g, "\r\n"))],
-     ["Ask AI", "primary", () => { askAgent(`Analyse these filtered terminal lines (pattern "${$("#fl-q", m.el).value}"). What is wrong and what should I run next?\n\n\`\`\`\n${$("#fl-out", m.el).value.slice(0, 12000)}\n\`\`\``); return true; }, "ai"]], { wide: true });
+     ["Ask AI", "primary", () => { askAgent(`Analyse these filtered terminal lines (pattern "${$("#fl-q", m.el).value}"). What is wrong and what should I run next?\n\n\`\`\`\n${$("#fl-out", m.el).value.slice(0, 12000)}\n\`\`\``); return true; }, "ai"]], { wide: true }));
   const run = () => {
     const q = $("#fl-q", m.el).value, inv = $("#fl-inv", m.el).checked, ctx = +$("#fl-ctx", m.el).value || 0, tid = $("#fl-tab", m.el).value;
     let rx; try { rx = q ? buildRegex(q, { regex: $("#fl-rx", m.el).checked, mc: $("#fl-mc", m.el).checked }, false) : null; } catch (e) { $("#fl-stat", m.el).textContent = "⚠ " + e.message; return; }
@@ -327,7 +327,7 @@ function diffLines(a, b) {
 function compareDlg() {
   const tabs = tabOrder();
   const opts = tabs.map(id => `<option value="${id}">${esc(S.tabs.get(id).info.title)}</option>`).join("") + `<option value="#paste">Pasted text…</option>`;
-  const m = modal("⇋ Compare tabs / outputs", `<div class="row wrap">
+  const m = family("text", "compare", modal("Tт Text tools · Compare tabs", `<div class="row wrap">
       <label>Left <select id="cp-a">${opts}</select></label><label>Right <select id="cp-b">${opts}</select></label>
       <label><input type="checkbox" id="cp-ws" checked> ignore whitespace</label><label><input type="checkbox" id="cp-num"> ignore numbers / ages / timestamps</label>
       <label><input type="checkbox" id="cp-case"> ignore case</label><label><input type="checkbox" id="cp-only" checked> only differences (±3 lines)</label>
@@ -336,7 +336,7 @@ function compareDlg() {
     <div class="muted small" id="cp-stat"></div><div id="cp-out" class="diffview"></div>`,
     [["Copy unified diff", "", () => { clipWrite(S.lastDiff || ""); toast("Diff copied", "ok", "", 1000); }],
      ["Save .diff", "", () => download(`compare_${Date.now()}.diff`, (S.lastDiff || "").replace(/\n/g, "\r\n"))],
-     ["Ask AI to explain", "primary", () => { askAgent(`Explain the differences between these two terminal outputs (left = ${S.diffNames[0]}, right = ${S.diffNames[1]}). Which differences matter operationally and what should I do?\n\n\`\`\`diff\n${(S.lastDiff || "").slice(0, 12000)}\n\`\`\``); return true; }, "ai"]], { wide: true, cls: "xwide" });
+     ["Ask AI to explain", "primary", () => { askAgent(`Explain the differences between these two terminal outputs (left = ${S.diffNames[0]}, right = ${S.diffNames[1]}). Which differences matter operationally and what should I do?\n\n\`\`\`diff\n${(S.lastDiff || "").slice(0, 12000)}\n\`\`\``); return true; }, "ai"]], { wide: true, cls: "xwide" }));
   if (tabs.length > 1) $("#cp-b", m.el).value = tabs.find(x => x !== S.active) || tabs[1];
   $("#cp-a", m.el).value = S.active || tabs[0] || "#paste";
   const src = (sel, ta) => {
@@ -420,7 +420,7 @@ const TEXT_OPS = [
 function textWorkbench(input) {
   const t = S.tabs.get(S.active);
   input = input ?? (selOrBuffer(t) || "");
-  const m = modal("Tт Text workbench", `<div class="tw-grid">
+  const m = family("text", "bench", modal("Tт Text tools · Workbench", `<div class="tw-grid">
       <div class="tw-col"><div class="row"><b>Input</b><span class="grow"></span><button class="btn small" type="button" id="tw-fromsel" title="Load the active tab's selection">⇤ selection</button>
         <button class="btn small" type="button" id="tw-fromtab" title="Load the whole output of the active tab">⇤ tab output</button><button class="btn small" type="button" id="tw-fromclip">⇤ clipboard</button>
         <label class="btn small" title="Open any text file (any encoding / EOL, like Notepad++)">⇤ file<input type="file" id="tw-file" hidden></label></div>
@@ -434,7 +434,7 @@ function textWorkbench(input) {
     [["Copy output", "", () => { clipWrite($("#tw-out", m.el).value); toast("Copied", "ok", "", 1000); }],
      ["Save .txt", "", () => saveText($("#tw-out", m.el).value || $("#tw-in", m.el).value, $("#tw-save", m.el).value, S.twName)],
      ["Send to terminal", "", () => { const v = $("#tw-out", m.el).value; if (!S.active) return toast("No active tab", "warn"); if (confirm(`Type ${v.split("\n").length} line(s) into ${S.tabs.get(S.active).info.title}?`)) { sendText(v.split("\n").join("\r")); return true; } }],
-     ["Ask AI", "primary", () => { askAgent(`Look at this text and tell me what stands out (problems, anomalies, next steps):\n\n\`\`\`\n${($("#tw-out", m.el).value || $("#tw-in", m.el).value).slice(0, 12000)}\n\`\`\``); return true; }, "ai"]], { wide: true, cls: "xwide" });
+     ["Ask AI", "primary", () => { askAgent(`Look at this text and tell me what stands out (problems, anomalies, next steps):\n\n\`\`\`\n${($("#tw-out", m.el).value || $("#tw-in", m.el).value).slice(0, 12000)}\n\`\`\``); return true; }, "ai"]], { wide: true, cls: "xwide" }));
   const inp = $("#tw-in", m.el), out = $("#tw-out", m.el), stat = $("#tw-stat", m.el);
   const show = (v, n) => { out.value = v; stat.textContent = `${n}: ${v.split("\n").length} line(s)`; stat.className = "muted small"; };
   const fail = e => { stat.textContent = "⚠ " + e.message; stat.className = "fail-t small"; };
@@ -485,13 +485,13 @@ async function runTextOp(name, text) { const f = TEXT_OPS.flatMap(g => g[1]).fin
 // ------------------------------------------------------------------ Regex tester
 function regexDlg(pat = "", sample) {
   sample = sample ?? (selOrBuffer(S.tabs.get(S.active)) || "2026-12-16 05:43:10 ERROR pod web-7d9f8b6c5d-x2k4q restarted 3 times\n2026-12-16 05:43:12 INFO  connected to 10.20.30.40:8443\n2026-12-16 05:44:01 WARN  disk 91% on /var/lib");
-  const m = modal(".* Regex tester", `<div class="row wrap"><input id="rx-p" class="mono grow" value="${esc(pat)}" placeholder="pattern e.g. (ERROR|WARN)\\s+(.*)" spellcheck="false" style="min-width:320px">
+  const m = family("text", "regex", modal("Tт Text tools · Regular expression (regex)", `<div class="row wrap"><input id="rx-p" class="mono grow" value="${esc(pat)}" placeholder="pattern e.g. (ERROR|WARN)\\s+(.*)" spellcheck="false" style="min-width:320px">
       <label><input type="checkbox" id="rx-i" checked> i</label><label><input type="checkbox" id="rx-m" checked> m</label><label><input type="checkbox" id="rx-s"> s</label></div>
     <div class="muted small" id="rx-stat"></div>
     <div class="row" style="align-items:stretch"><textarea id="rx-t" class="mono" rows="9" spellcheck="false" style="flex:1">${esc(sample)}</textarea><div id="rx-v" class="rx-view mono" style="flex:1"></div></div>
     <div id="rx-g" class="rx-groups"></div><div class="muted small">grep: <code id="rx-grep"></code></div>`,
     [["Find all in tabs", "primary", () => { $("#hb-q").value = $("#rx-p", m.el).value; findOpts.regex = true; renderHotbar(); $("#hb-q").value = $("#rx-p", m.el).value; findAll(); return true; }],
-     ["Copy grep command", "", () => { clipWrite($("#rx-grep", m.el).textContent); toast("Copied", "ok", "", 1000); }]], { wide: true });
+     ["Copy grep command", "", () => { clipWrite($("#rx-grep", m.el).textContent); toast("Copied", "ok", "", 1000); }]], { wide: true }));
   const run = () => {
     const p = $("#rx-p", m.el).value, txt = $("#rx-t", m.el).value;
     const fl = "g" + ($("#rx-i", m.el).checked ? "i" : "") + ($("#rx-m", m.el).checked ? "m" : "") + ($("#rx-s", m.el).checked ? "s" : "");

@@ -7,7 +7,7 @@ Drag a panel's tab to the left, right or bottom edge, onto another panel, or int
 | To | Press |
 |---|---|
 | Hide everything except terminals | **Ctrl+Shift+Z** |
-| Show the toolbar | **Ctrl+F1** |
+| Show or hide the toolbar | **Ctrl+F1** |
 | Restore the default arrangement | **Ctrl+Shift+0** |
 
 Three resets are easy to confuse: **Ctrl+0** resets the text size, **Reset** in the format bar resets fonts and colours, and **Ctrl+Shift+0** resets the panels. None of them clears a terminal.
@@ -59,8 +59,6 @@ DVSynq colours errors red, warnings yellow and success green. Change the rules i
 
 ![Highlighting rules in Settings](images/settings-highlighting.webp)
 
-## Command palette
+## Command bar, format bar, toolbar
 
-**Ctrl+Shift+P** finds any action, session, snippet or theme by name.
-
-![The command palette listing themes](images/command-palette.webp)
+They are off at first. Turn them on in **View**. DVSynq remembers your choice. To start every time with the slim window, keep **Always start in the slim view** on in **Settings → General**. The toolbar is then hidden at each start, and the bars you chose stay.

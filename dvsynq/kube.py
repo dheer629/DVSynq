@@ -1,4 +1,4 @@
-"""DVSynq Kube - Kubernetes cluster management over any connected SSH/local tab.
+"""Kubernetes cluster management over any connected SSH/local tab.
 
 Builds literal kubectl commands (real context / namespace / pod names, no shell variables) so every command
 shown in the panel, the history and MOPs can be copied and run as-is. Read actions run on the tab's exec

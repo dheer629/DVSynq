@@ -1,8 +1,8 @@
 # Sessions
 
-## Quick connect
+## Connect to a host
 
-Press **Ctrl+T** and type an address. Select **save** to keep it as a session.
+Type an address in the box at the top (**Ctrl+T**) and press Enter. The second line, **Connect and save**, keeps it as a session.
 
 | Address | Opens |
 |---|---|
@@ -25,7 +25,7 @@ If the session has no user name, the terminal asks `login as:`, as PuTTY does. A
 - Right-click a session to connect, edit, duplicate, move or delete it, open it in PuTTY or WinSCP, or copy it as an `ssh` command.
 ![The right-click menu of a session](images/session-menu.webp)
 
-- **View → Always show host/IP in the session tree** keeps the addresses visible.
+- **Settings → General → Always show host/IP in the session tree** keeps the addresses visible.
 
 ## Save and change a session
 

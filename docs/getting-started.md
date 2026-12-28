@@ -13,7 +13,7 @@ DVSynq runs on 64-bit Windows. Download one of these from the [latest release](h
 Compare the hash of your download with its line in `SHA256SUMS.txt` before you open it:
 
 ```powershell
-Get-FileHash .\DVSynq-Setup-1.1.56.exe -Algorithm SHA256
+Get-FileHash .\DVSynq-Setup-1.2.0.exe -Algorithm SHA256
 ```
 
 The builds are not code-signed, so Windows may show a SmartScreen warning.
@@ -38,20 +38,36 @@ To bring your existing sessions, choose **Import sessions** on the start screen.
 
 ## The window
 
-![The session tree on the left, three open tabs, and the command bar at the bottom](images/workspace.webp)
+![The slim window: sessions on the left, three open tabs, and the box at the top](images/workspace.webp)
 
 | Area | What it is for |
 |---|---|
-| Menu bar | Every feature. Press **Alt** and the first letter, for example **Alt+S** for Session. |
-| Quick connect | Type an address and press Enter |
-| Left panels | **Connect** (sessions), **Tunnels**, **Flow** (snippets and scripts) and **Tools** |
+| The box at the top | Type a host, a command or what you want to do. **Ctrl+Shift+P** or **Ctrl+T** |
+| Menus | The everyday features. Press **Alt** and the first letter, for example **Alt+S** for Session. |
+| Left panels | **Sessions**, **Tunnels** and **Snippets** |
 | Tabs | One per terminal, each with its own colour |
-| Command bar | Send a command to the current tab, checked tabs or all tabs |
-| Right panels | **Brain**, **Transfer**, **Kube**, **Pulse**, **Memory** and **Documents**. Open them from **View**. |
 
-![All eight menus, with the key of every entry](images/menus.webp)
+Everything else is hidden until you need it. **View** opens **File transfer**, **Kubernetes**, **Health**, **Memory** and **Documents**. **Tools → Brain** opens the assistant.
 
-DVSynq starts with only the essentials. **Ctrl+F1** shows the toolbar, **Ctrl+Shift+P** finds any action, session or theme by name, and **Ctrl+Shift+Q** opens a library of [DevOps commands](devops-tools.md).
+### The box at the top
+
+![The box with commands, actions and documents for "pod logs"](images/box.webp)
+
+| Type | You get |
+|---|---|
+| `web-01` | The session or the open tab with that name |
+| `user@host`, `telnet://host:23` | A connection. The second line also saves it as a session. |
+| `pod logs`, `check port` | Commands from the [library](devops-tools.md#command-library), filled in from your screen, and your own commands |
+| `screenshot`, `compare`, `theme` | Any feature, by its name or by what it does |
+| `? why is the disk full` | An answer from Brain |
+
+Choose with **↑** and **↓**, press Enter, or leave with **Esc**. The coloured dot shows whether a command only reads (green) or can change (orange) or destroy something (red). Nothing you choose here runs on a server by itself: a command opens filled in or stands at your prompt, and you press Enter there.
+
+![The six menus, with the key of every entry](images/menus.webp)
+
+### If you like buttons
+
+**Ctrl+F1** shows the toolbar with all buttons, and hides it again. **View** also has the command bar and the format bar. DVSynq remembers which of them you turned on.
 
 ![The toolbar opened above the terminal](images/toolbar.webp)
 
@@ -65,13 +81,13 @@ Press **F1**. The Help window has eleven tabs, from first steps to troubleshooti
 |---|---|
 | **Start here** | First steps and the parts of the window |
 | **Keyboard shortcuts** | Every key. **Ctrl+/** opens this tab. |
-| **DevOps commands** | Every command of the [command deck](devops-tools.md#command-deck). **Fill in** takes one to the deck, **Copy** copies it. |
+| **DevOps commands** | Every command of the [library](devops-tools.md#command-library). **Fill in** opens it with names from your screen, **Copy** copies it. |
 | **Command builder** | [Choose a task and options](devops-tools.md#command-builder) and get the finished command. |
 | **Tips and tricks** | Faster ways to do everyday things |
-| **All features** | Every menu entry, what it does, its key and a button that opens it |
+| **All features** | Every feature, what it does, its key and a button that opens it. This includes features that are in no menu. |
 | **Colours and marks** | The colours of commands, the marks on tabs, the header of a terminal |
 | **Brain (AI)** | Questions to ask, approvals and modes. Hidden when AI is off. |
-| **Command line** | Quick connect, `dvsynq`, start options and script functions |
+| **Command line** | Addresses you can type, `dvsynq`, start options and script functions |
 | **Troubleshooting**, **User guide** | The guide with an index, offline |
 
 ![Tips and tricks, many with a button to try them](images/help-tips.webp)

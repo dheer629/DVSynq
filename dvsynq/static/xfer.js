@@ -1,4 +1,4 @@
-/* DVSynq Transfer - WinSCP-style dual pane: Local (this PC) | Remote (the tab's host).
+/* File transfer - WinSCP-style dual pane: Local (this PC) | Remote (the tab's host).
    Click selects (Ctrl/Shift for many), double-click opens a folder or transfers a file to the other side,
    drag & drop between panes (files and folders, recursive), drop files from Windows Explorer onto either pane,
    drag remote files out to Explorer/desktop, Upload -> / <- Download buttons, Ctrl+C and Ctrl+V between the panes (winkeys.js). */

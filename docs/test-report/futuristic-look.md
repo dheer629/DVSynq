@@ -4,7 +4,7 @@
 
 ## TC-281 Futuristic look: every value in the header is true
 
-**✅ Passed** · 7.8 s
+**✅ Passed** · 7.9 s
 
 **Steps**
 
@@ -46,7 +46,7 @@
 
 ## TC-283 Futuristic look: large output is as quick as before
 
-**✅ Passed** · 11.5 s
+**✅ Passed** · 10.7 s
 
 **Steps**
 
@@ -55,7 +55,7 @@
 
 **Checked results**
 
-- ✅ 3 MB of output: 1.53 s with the look, 1.44 s without
+- ✅ 3 MB of output: 1.39 s with the look, 1.23 s without
 
 ![TC-283: Futuristic look: large output is as quick as before](images/tc-283.webp)
 

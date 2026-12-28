@@ -2,9 +2,9 @@
 
 [Test report](README.md) · 30 test cases
 
-## TC-069 DVSynq Connect: sessions by folder, open LONDON over SSH
+## TC-069 Sessions: sessions by folder, open LONDON over SSH
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -16,7 +16,7 @@
 - ✅ Connect panel lists the PROD sessions by folder
 - ✅ LONDON connected to the real SSH host
 
-![TC-069: DVSynq Connect: sessions by folder, open LONDON over SSH](images/tc-069.webp)
+![TC-069: Sessions: sessions by folder, open LONDON over SSH](images/tc-069.webp)
 
 ## TC-070 New session editor (password, logon action, startup command, logging)
 
@@ -37,7 +37,7 @@
 
 ## TC-071 Session settings: all 25 pages, every field saved and restored
 
-**✅ Passed** · 6.8 s
+**✅ Passed** · 6.4 s
 
 **Steps**
 
@@ -113,7 +113,7 @@
 
 ## TC-072 Session options work on a live server (size, environment, compression, keys, look, log)
 
-**✅ Passed** · 2.4 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -158,7 +158,7 @@
 
 ## TC-074 Close on exit and warn before closing
 
-**✅ Passed** · 6.6 s
+**✅ Passed** · 6.3 s
 
 **Steps**
 
@@ -207,7 +207,7 @@
 
 ## TC-077 Credential vault: add, use, delete
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -224,7 +224,7 @@
 
 ![TC-077: Credential vault: add, use, delete](images/tc-077.webp)
 
-## TC-078 DVSynq Vault + DVSynq Brain / Agents identity
+## TC-078 Vault and Brain
 
 **✅ Passed** · 0.5 s
 
@@ -235,16 +235,16 @@
 
 **Checked results**
 
-- ✅ Vault dialog opens from 'DVSynq Vault'
-- ✅ Brain greets as DVSynq Brain with the tagline and Agents
-- ✅ approval selector is labelled for DVSynq Agents
-- ✅ agent system prompt carries the brand and every module
+- ✅ Vault opens from the Tools panel
+- ✅ Brain says that every command needs approval
+- ✅ the approval selector has a name
+- ✅ the instructions of Brain name every panel
 
-![TC-078: DVSynq Vault + DVSynq Brain / Agents identity](images/tc-078.webp)
+![TC-078: Vault and Brain](images/tc-078.webp)
 
 ## TC-079 Folder menu: new, rename, connect all, delete with or without sessions
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -325,7 +325,7 @@
 
 ## TC-083 Import OpenSSH config (with LocalForward)
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.1 s
 
 **Steps**
 
@@ -467,7 +467,7 @@
 
 ## TC-091 Configuration import: preview, wrong passphrase refused, merge restores sessions + passwords + settings, backup first
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -525,7 +525,7 @@
 
 ## TC-094 Layouts: save, load, delete
 
-**✅ Passed** · 2.4 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -563,7 +563,7 @@
 
 ## TC-096 Settings: all four pages, every setting saved, reloaded and used
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -578,7 +578,7 @@
 - ✅ the test knows every setting
 - ✅ highlight rules: add one, remove one
 - ✅ the AI switch works at once, off and on
-- ✅ 40 settings are the same after saving and opening again
+- ✅ 42 settings are the same after saving and opening again
 - ✅ they are in the file on disk
 - ✅ the new highlight rule colours the terminal (magenta)
 - ✅ font size is used at once
@@ -594,7 +594,7 @@
 
 ## TC-097 Settings that act on connecting: SFTP, logging, latency, confirm, default user
 
-**✅ Passed** · 13.7 s
+**✅ Passed** · 16.6 s
 
 **Steps**
 
@@ -614,7 +614,7 @@
 
 ## TC-098 Session window: saved list, connection type, forwards list, proxy test
 
-**✅ Passed** · 3.2 s
+**✅ Passed** · 3.1 s
 
 **Steps**
 

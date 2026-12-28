@@ -118,8 +118,8 @@ class Sweep:
         return bool(ok)
 
     # ---------------------------------------------------------------- helpers
-    async def js(self, code):
-        return await self.pg.evaluate(code)
+    async def js(self, code, *arg):
+        return await self.pg.evaluate(code, *arg)
 
     async def active(self):
         return await self.js("S.active")

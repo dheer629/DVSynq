@@ -1,4 +1,4 @@
-"""DVSynq Transfer - WinSCP-style local <-> remote file transfer.
+"""File transfer - WinSCP-style local <-> remote file transfer.
 
 The engine runs on the user's PC (DVSynq is local-first), so "local" is the real Windows filesystem: browse drives and
 folders, and copy files or whole folders (recursively) to/from the SSH host over SFTP, or SCP when the server has no SFTP

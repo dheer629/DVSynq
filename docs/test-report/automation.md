@@ -2,9 +2,9 @@
 
 [Test report](README.md) · 8 test cases
 
-## TC-154 DVSynq Flow: snippets, macros, MultiExec and scripts in one panel
+## TC-154 Snippets, macros and scripts in one panel
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -17,14 +17,14 @@
 - ✅ switching Flow/Tools tabs repeatedly never closes a panel
 - ✅ Flow panel: snippets, macros, scripts & automation
 - ✅ empty selection cannot broadcast
-- ✅ MultiExec toggled from Flow
-- ✅ Python scripts opened from Flow
+- ✅ MultiExec toggled from the Snippets panel
+- ✅ Python scripts opened from the Snippets panel
 
-![TC-154: DVSynq Flow: snippets, macros, MultiExec and scripts in one panel](images/tc-154.webp)
+![TC-154: Snippets, macros and scripts in one panel](images/tc-154.webp)
 
 ## TC-155 Button bar snippet
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 
@@ -71,7 +71,7 @@
 
 ## TC-158 Snippet menu: every entry; delete a macro
 
-**✅ Passed** · 4.1 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -112,7 +112,7 @@
 
 ## TC-160 SecureCRT-style Python script (dt API)
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 

@@ -4,7 +4,7 @@
 
 ## TC-286 Help: every tab
 
-**✅ Passed** · 4.3 s
+**✅ Passed** · 4.4 s
 
 **Steps**
 
@@ -81,7 +81,7 @@
 
 ## TC-289 Help: every button
 
-**✅ Passed** · 17.2 s
+**✅ Passed** · 17.6 s
 
 **Steps**
 
@@ -91,7 +91,7 @@
 
 **Checked results**
 
-- ✅ 31 buttons in the tabs do their work without an error
+- ✅ 32 buttons in the tabs do their work without an error
 - ✅ Put in Brain writes the question and does not send it
 - ✅ every command has its colour
 - ✅ Copy leaves Help open

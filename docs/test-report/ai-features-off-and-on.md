@@ -4,7 +4,7 @@
 
 ## TC-304 Turn AI features off while Brain waits for an approval
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -17,14 +17,14 @@
 - ✅ while Brain works DVSynq asks first, and No changes nothing
 - ✅ Yes: the task stops
 - ✅ the command that waited for approval did not run
-- ✅ the Brain panel and the AI menu are gone
+- ✅ the Brain panel and the AI entries are gone
 - ✅ a message says where to turn them on again
 
 ![TC-304: Turn AI features off while Brain waits for an approval](images/tc-304.webp)
 
 ## TC-305 Off: no AI in any menu, panel, dialog or tooltip
 
-**✅ Passed** · 10.0 s
+**✅ Passed** · 9.9 s
 
 **Steps**
 
@@ -44,8 +44,6 @@
 - ✅ no AI in: menu session
 - ✅ menu tools: no line at the start, at the end or twice
 - ✅ no AI in: menu tools
-- ✅ menu window: no line at the start, at the end or twice
-- ✅ no AI in: menu window
 - ✅ menu help: no line at the start, at the end or twice
 - ✅ no AI in: menu help
 - ✅ palette, 'ai': only the switch
@@ -98,7 +96,7 @@
 - ✅ no AI in: shortcuts
 - ✅ safe diagnosis is open
 - ✅ no AI in: safe diagnosis
-- ✅ About lists only the other modules
+- ✅ About is open
 - ✅ Settings, AI agent: only the switch
 
 ![TC-305: Off: no AI in any menu, panel, dialog or tooltip](images/tc-305.webp)
@@ -129,7 +127,7 @@
 
 ## TC-307 Off: everything else works
 
-**✅ Passed** · 3.0 s
+**✅ Passed** · 2.9 s
 
 **Steps**
 
@@ -168,7 +166,7 @@
 - ✅ the switch in Settings works at once and shows the options
 - ✅ the Brain panel is back where it was
 - ✅ the chat is still there
-- ✅ the AI menu is back
+- ✅ the AI entries are back
 - ✅ Brain answers and still knows the chat
 - ✅ full look: the button next to the logo says AI ON or AI OFF and changes colour
 - ✅ full look: every open tab changes colour too
@@ -176,7 +174,7 @@
 - ✅ minimal look: the button next to the logo says AI ON or AI OFF and changes colour
 - ✅ minimal look: every open tab changes colour too
 - ✅ minimal look: the space bar turns it on again
-- ✅ View > AI features switches off and on
+- ✅ Tools > AI features switches off and on
 - ✅ the command palette too
 
 ![TC-308: On again: chat, settings and panel as before](images/tc-308.webp)

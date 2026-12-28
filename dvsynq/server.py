@@ -131,7 +131,7 @@ class App:
             pass
 
     def remember(self, command: str, source: str, tab=None, exit_code=None, seconds=None) -> None:
-        """DVSynq Memory: record a command in dvsynq.db (and tell open windows)."""
+        """Memory: record a command in dvsynq.db (and tell open windows)."""
         try:
             sess = tab.title if tab is not None else ""
             host = (tab.session.get("host") or "") if tab is not None else ""
@@ -143,7 +143,7 @@ class App:
 
     async def kube(self, tab, action: str, namespace: str = "", context: str = "", pod: str = "", deploy: str = "",
                    replicas=None, tail: int = 300) -> dict:
-        """DVSynq Kube. Read actions run in the tab's terminal, where the user sees them; write actions are typed (no Enter) for review."""
+        """Kubernetes. Read actions run in the tab's terminal, where the user sees them; write actions are typed (no Enter) for review."""
         # Pin the entire sweep, including follow-up reads after an await.
         route = {tab.id: tab.connection_id}
 
@@ -264,7 +264,7 @@ class App:
             None, lambda: diagnose(spec, self.store, client=client, running_tunnel=self.tunnels.active.get(spec.get("id", ""))))
 
     async def pulse(self, probe: bool = True) -> dict:
-        """DVSynq Pulse: health of every open tab and every tunnel. Runs only when the user asks for it."""
+        """Health: health of every open tab and every tunnel. Runs only when the user asks for it."""
         async def one(tab):
             info = tab.info()
             row = {"id": tab.id, "title": tab.title, "host": tab.session.get("host") or "", "protocol": info.get("protocol"),
@@ -1024,7 +1024,7 @@ def build_app(core: App) -> web.Application:
         return await asyncio.get_running_loop().run_in_executor(None, fn, *a)
 
     def transfer_mode(req):
-        """DVSynq Transfer: (tab, sftp-or-None). via=scp forces SCP; via=auto falls back to SCP when the
+        """File transfer: (tab, sftp-or-None). via=scp forces SCP; via=auto falls back to SCP when the
         server has no SFTP subsystem."""
         t = core.tabs.get(req.match_info["tid"])
         if not t or not t.transport or t.status != "connected" or getattr(t.transport, "protocol", "") != "ssh":
@@ -1932,7 +1932,7 @@ def build_app(core: App) -> web.Application:
             core.clients.discard(ws)
         return ws
 
-    # ---- DVSynq Kube / Pulse / Memory history / brand
+    # ---- Kubernetes / Health / command history / brand
     async def kube_post(req):
         b = await body(req)
         tid = req.match_info["tid"]
@@ -1948,7 +1948,7 @@ def build_app(core: App) -> web.Application:
         return J(await core.multirun(b.get("tabs") or [], b.get("command", ""), float(b.get("timeout") or 120),
                                      "multirun", bool(b.get("confirmed"))))
 
-    # ---- DVSynq Transfer: local filesystem + WinSCP-style local <-> remote transfers
+    # ---- File transfer: local filesystem + WinSCP-style local <-> remote transfers
     async def local_list(req):
         return J(await io(xfer.list_local, req.query.get("path", "")))
 

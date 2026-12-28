@@ -4,7 +4,7 @@
 
 ## TC-219 Knowledge base panel
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -19,7 +19,7 @@
 
 ## TC-220 Upload real runbooks in 6 formats + a scanned PDF
 
-**✅ Passed** · 6.5 s
+**✅ Passed** · 6.4 s
 
 **Steps**
 
@@ -119,7 +119,7 @@
 
 ## TC-225 Agent RAG answer with citation (OpenRouter / OpenAI protocol)
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -216,7 +216,7 @@
 
 ![TC-230: Persistence across restart (extraction cache reused)](images/tc-230.webp)
 
-## TC-231 Scale: 300 runbooks (3.4 MB, 5613 passages)
+## TC-231 Scale: 300 runbooks (3.4 MB, 5614 passages)
 
 **✅ Passed** · 0.61 s
 
@@ -231,7 +231,7 @@
 - ✅ median search 4 ms
 - ✅ needle-in-haystack: 20/20 unique markers found at rank 1
 
-![TC-231: Scale: 300 runbooks (3.4 MB, 5613 passages)](images/tc-231.webp)
+![TC-231: Scale: 300 runbooks (3.4 MB, 5614 passages)](images/tc-231.webp)
 
 ## TC-232 Knowledge base search + article
 
@@ -281,7 +281,7 @@
 
 ## TC-235 Every Notepad++ encoding: UTF-8, UTF-8-BOM, ANSI, UCS-2 LE/BE BOM, UTF-16 without BOM
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -352,13 +352,13 @@
 
 - ✅ Hindi + emoji text searchable
 - ✅ tab-separated file indexed
-- ✅ 5 MB single-line minified JSON: needle found in 4 ms, cited as line 1
+- ✅ 5 MB single-line minified JSON: needle found in 5 ms, cited as line 1
 
 ![TC-238: Content corner cases: Hindi/emoji, tabs, 5 MB single line](images/tc-238.webp)
 
 ## TC-239 Edge files: empty, whitespace, renamed binary, NUL bytes, duplicate upload
 
-**✅ Passed** · 2.4 s
+**✅ Passed** · 2.5 s
 
 **Steps**
 
@@ -391,7 +391,7 @@
 
 ## TC-241 Upload images and scans: PNG, JPG photo, thin-font photo, GIF, BMP, WEBP, TIFF, tiny, huge, transparent, EXIF, blank, corrupt, scanned PDF
 
-**✅ Passed** · 41.9 s
+**✅ Passed** · 41.8 s
 
 **Steps**
 
@@ -399,7 +399,7 @@
 
 **Checked results**
 
-- ✅ 14 images / scanned docs uploaded and OCR'd in 41.1 s
+- ✅ 14 images / scanned docs uploaded and OCR'd in 41.0 s
 - ✅ terminal_screenshot.png: OCR text found by search (rank 1)
 - ✅ whiteboard_photo.jpg: OCR text found by search (rank 1)
 - ✅ whiteboard_thin_font.jpg: OCR text found by search (rank 1)
@@ -437,7 +437,7 @@
 
 ## TC-243 Restart: OCR results cached (no re-OCR), everything still searchable
 
-**✅ Passed** · 0.42 s
+**✅ Passed** · 0.41 s
 
 **Steps**
 
@@ -447,7 +447,7 @@
 
 **Checked results**
 
-- ✅ re-index after restart 0.42 s (13 images would take ~15 s to OCR again)
+- ✅ re-index after restart 0.41 s (13 images would take ~15 s to OCR again)
 - ✅ image + Notepad++ needles still found
 
 ![TC-243: Restart: OCR results cached (no re-OCR), everything still searchable](images/tc-243.webp)
@@ -468,7 +468,7 @@
 
 ![TC-244: AI: screenshot to a text-only model (OCR), RAG answer from a whiteboard photo](images/tc-244.webp)
 
-## TC-245 DVSynq Memory: command history in dvsynq.db (command bar, Flow, Kube, Transfer)
+## TC-245 Memory: command history in dvsynq.db (command bar, Flow, Kube, Transfer)
 
 **✅ Passed** · 1.9 s
 
@@ -487,7 +487,7 @@
 - ✅ search filters the history
 - ✅ click puts the command back in the command bar
 
-![TC-245: DVSynq Memory: command history in dvsynq.db (command bar, Flow, Kube, Transfer)](images/tc-245.webp)
+![TC-245: Memory: command history in dvsynq.db (command bar, Flow, Kube, Transfer)](images/tc-245.webp)
 
 ## TC-246 Memory panel: write an article, re-index, open, delete
 

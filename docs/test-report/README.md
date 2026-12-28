@@ -1,10 +1,8 @@
-# Test report: DVSynq 1.1.56
+# Test report: DVSynq 1.2.0
 
-> The browser tests ran on the same program code just before the version number was raised, so a few results and pictures still show 1.1.55. Only the version number, the package limits and the documents changed afterwards; the unit tests were repeated on 1.1.56.
+**361 of 362 test cases passed**, 0 failed, 1 skipped. 2199 single results were checked.
 
-**350 of 351 test cases passed**, 0 failed, 1 skipped. 2119 single results were checked.
-
-Run on 2026-12-28 10:00 on Linux, after commit `5e54e41`. Unit tests: 726 passed, 4 skipped.
+Run on 2026-12-28 17:53 on Linux, after commit `94aa184`. Unit tests: 726 passed, 4 skipped.
 
 - [Feature list](features.md): every menu entry, setting, shortcut, AI tool and command
 - [test-cases.csv](test-cases.csv): all test cases with steps and results, for Excel or a test management tool
@@ -13,8 +11,8 @@ Run on 2026-12-28 10:00 on Linux, after commit `5e54e41`. Unit tests: 726 passed
 
 | Area | Test cases | Results checked | Passed | Failed | Skipped |
 |---|---|---|---|---|---|
-| [Start, look and window](start-look-and-window.md) | 49 | 354 | 49 | 0 | 0 |
-| [Keys on every button and option](keys-on-every-button-and-option.md) | 13 | 191 | 13 | 0 | 0 |
+| [Start, look and window](start-look-and-window.md) | 49 | 337 | 49 | 0 | 0 |
+| [Keys on every button and option](keys-on-every-button-and-option.md) | 13 | 185 | 13 | 0 | 0 |
 | [Screenshots and exports in every type](screenshots-and-exports-in-every-type.md) | 6 | 47 | 6 | 0 | 0 |
 | [Sessions and settings](sessions-and-settings.md) | 30 | 139 | 30 | 0 | 0 |
 | [Connections](connections.md) | 14 | 48 | 14 | 0 | 0 |
@@ -32,11 +30,12 @@ Run on 2026-12-28 10:00 on Linux, after commit `5e54e41`. Unit tests: 726 passed
 | [Help window](help-window.md) | 6 | 76 | 6 | 0 | 0 |
 | [MOP validator](mop-validator.md) | 5 | 29 | 5 | 0 | 0 |
 | [DevOps tools](devops-tools.md) | 7 | 61 | 7 | 0 | 0 |
-| [AI features off and on](ai-features-off-and-on.md) | 5 | 102 | 5 | 0 | 0 |
+| [AI features off and on](ai-features-off-and-on.md) | 5 | 100 | 5 | 0 | 0 |
 | [AI assistant: safety](ai-assistant-safety.md) | 10 | 64 | 10 | 0 | 0 |
 | [AI assistant: every tool](ai-assistant-every-tool.md) | 19 | 132 | 19 | 0 | 0 |
 | [AI providers](ai-providers.md) | 6 | 51 | 6 | 0 | 0 |
 | [Command line](command-line.md) | 8 | 48 | 8 | 0 | 0 |
+| [Slim window](slim-window.md) | 11 | 105 | 11 | 0 | 0 |
 
 ## How complete the tests are
 
@@ -46,7 +45,7 @@ Measured while the tests ran, not estimated:
 |---|---|
 | Tools of the AI assistant | 77 of 77 (100%) |
 | API addresses | 89 of 99 (89%) |
-| Functions of the interface | 2216 of 2476 (89%) |
+| Functions of the interface | 2316 of 2525 (91%) |
 
 The rest is mostly error handling, rare cases and shortcuts to functions that a test reached another way. The addresses not reached are browser sign-ins with real provider accounts, the Windows file window, and a few that only scripts use. Unit tests cover the sign-ins against a local server.
 

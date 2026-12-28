@@ -1,6 +1,6 @@
 # Screenshots
 
-All 90 pictures of DVSynq 1.1.56. They are taken from the running program with an invented company. Cluster data and AI answers are samples.
+All 90 pictures of DVSynq 1.2.0. They are taken from the running program with an invented company. Cluster data and AI answers are samples.
 
 Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Terminal](#terminal) · [Several hosts](#several-hosts) · [DevOps tools](#devops-tools) · [Kubernetes and monitoring](#kubernetes-and-monitoring) · [Tunnels and files](#tunnels-and-files) · [Brain, the AI assistant](#brain-the-ai-assistant) · [Knowledge and documents](#knowledge-and-documents) · [Automation](#automation) · [Settings and look](#settings-and-look) · [Help](#help)
 
@@ -10,25 +10,25 @@ Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Term
 
 ![The start screen, with Import, Export and New session](images/start-screen.webp)
 
-**The session tree on the left, three open tabs, and the command bar at the bottom**
+**The slim window: sessions on the left, three open tabs, and the box at the top**
 
-![The session tree on the left, three open tabs, and the command bar at the bottom](images/workspace.webp)
+![The slim window: sessions on the left, three open tabs, and the box at the top](images/workspace.webp)
 
 **The toolbar opened above the terminal**
 
 ![The toolbar opened above the terminal](images/toolbar.webp)
 
-**All eight menus, with the key of every entry**
+**The six menus, with the key of every entry**
 
-![All eight menus, with the key of every entry](images/menus.webp)
+![The six menus, with the key of every entry](images/menus.webp)
 
 **Keys on every button after tapping Alt**
 
 ![Keys on every button after tapping Alt](images/key-tips.webp)
 
-**The command palette listing themes**
+**The box with commands, actions and documents for "pod logs"**
 
-![The command palette listing themes](images/command-palette.webp)
+![The box with commands, actions and documents for "pod logs"](images/box.webp)
 
 ## Sessions
 
@@ -74,9 +74,9 @@ Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Term
 
 ![Three terminals in the grid view](images/grid-view.webp)
 
-**Two terminals side by side, after Window → Split vertical**
+**Two terminals side by side, after View → Split vertical**
 
-![Two terminals side by side, after Window → Split vertical](images/split-view.webp)
+![Two terminals side by side, after View → Split vertical](images/split-view.webp)
 
 **Switch terminal: type part of a name or host**
 
@@ -106,9 +106,9 @@ Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Term
 
 ![Two configuration files compared line by line](images/compare-tabs.webp)
 
-**JSON formatted in the text workbench**
+**JSON formatted in the workbench**
 
-![JSON formatted in the text workbench](images/text-workbench.webp)
+![JSON formatted in the workbench](images/text-workbench.webp)
 
 **The regex tester with two matches**
 
@@ -146,9 +146,13 @@ Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Term
 
 ## DevOps tools
 
-**The command deck with a command filled in from the pods on the screen**
+**The command library with a command filled in from the pods on the screen**
 
-![The command deck with a command filled in from the pods on the screen](images/command-deck.webp)
+![The command library with a command filled in from the pods on the screen](images/command-deck.webp)
+
+**My commands, with the colour of each one**
+
+![My commands, with the colour of each one](images/my-commands.webp)
 
 **Step 1: tasks in plain words, the most used first**
 
@@ -188,9 +192,9 @@ Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Term
 
 ![Log of the crashed container, with the command that fetched it](images/kube-logs.webp)
 
-**Pulse with load, memory, disk and uptime of three hosts**
+**Health with load, memory, disk and uptime of three hosts**
 
-![Pulse with load, memory, disk and uptime of three hosts](images/pulse.webp)
+![Health with load, memory, disk and uptime of three hosts](images/pulse.webp)
 
 ## Tunnels and files
 
@@ -256,9 +260,9 @@ Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Term
 
 ![The Export chats window](images/export-chats.webp)
 
-**Insight: ready-made investigations**
+**Diagnose: what is wrong, and where should Brain look**
 
-![Insight: ready-made investigations](images/insight.webp)
+![Diagnose: what is wrong, and where should Brain look](images/diagnose.webp)
 
 **Safe diagnosis with masked, numbered lines and local findings**
 
@@ -282,9 +286,9 @@ Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Term
 
 ![Search results from a procedure and a cheat sheet, with their source and line](images/memory-search.webp)
 
-**Command history with commands from Brain, Kube and Transfer**
+**Command history with commands from Brain, Kubernetes and Transfer**
 
-![Command history with commands from Brain, Kube and Transfer](images/command-history.webp)
+![Command history with commands from Brain, Kubernetes and Transfer](images/command-history.webp)
 
 **The New MOP window**
 

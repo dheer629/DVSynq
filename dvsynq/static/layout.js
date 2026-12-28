@@ -4,18 +4,18 @@
 "use strict";
 
 const PANELS = {
-  sessions: { title: "Connect", full: "DVSynq Connect — SSH manager: sessions, folders, import", icon: "🖧", home: "left" },
-  tunnels: { title: "Tunnels", full: "DVSynq Connect — SSH tunnels", icon: "⇄", home: "left" },
-  snippets: { title: "Flow", full: "DVSynq Flow — workflow automation: snippets, macros, scripts", icon: "⚡", home: "left" },
-  tools: { title: "Tools", full: "Tools — Vault, network, JWT, logs, MOPs", icon: "🧰", home: "left" },
-  agent: { title: "Brain", full: "DVSynq Brain — AI assistant (natural language to CLI); runs DVSynq Agents", icon: "✦", home: "right" },
-  sftp: { title: "Transfer", full: "DVSynq Transfer — SFTP and SCP", icon: "🗂", home: "right" },
-  kube: { title: "Kube", full: "DVSynq Kube — Kubernetes cluster management", icon: "☸", home: "right" },
-  pulse: { title: "Pulse", full: "DVSynq Pulse — infrastructure monitoring", icon: "💓", home: "right" },
-  kb: { title: "Memory", full: "DVSynq Memory — local RAG knowledge base and command history", icon: "📖", home: "right" },
-  docs: { title: "Documents", full: "Documents and MOPs", icon: "📋", home: "right" },
-  search: { title: "Search results", full: "Search results (find in all tabs)", icon: "🔎", home: "bottom" },
-  multirun: { title: "Multi-run", full: "Multi-run results: one command on many tabs, side by side", icon: "⧉", home: "bottom" },
+  sessions: { title: "Sessions", full: "Sessions — saved hosts in folders", icon: "🖧", home: "left" },
+  tunnels: { title: "Tunnels", full: "Tunnels — SSH port forwards", icon: "⇄", home: "left" },
+  snippets: { title: "Snippets", full: "Snippets — saved commands, macros, scripts", icon: "⚡", home: "left" },
+  tools: { title: "Tools", full: "Tools — vault, network, tokens, logs, MOPs", icon: "🧰", home: "left" },
+  agent: { title: "Brain", full: "Brain — AI assistant. Every command waits for your approval", icon: "✦", home: "right" },
+  sftp: { title: "Transfer", full: "File transfer — SFTP and SCP", icon: "🗂", home: "right" },
+  kube: { title: "Kubernetes", full: "Kubernetes — pods, logs, events, health", icon: "☸", home: "right" },
+  pulse: { title: "Health", full: "Health — load, memory and disk of your hosts", icon: "💓", home: "right" },
+  kb: { title: "Memory", full: "Memory — your documents and command history", icon: "📖", home: "right" },
+  docs: { title: "Documents", full: "Documents — procedures, cheat sheets, reports", icon: "📋", home: "right" },
+  search: { title: "Search results", full: "Search results — find in all tabs", icon: "🔎", home: "bottom" },
+  multirun: { title: "Results", full: "Results — one command on several hosts, side by side", icon: "⧉", home: "bottom" },
 };
 const PANEL_EL = { sessions: "side-sessions", tunnels: "side-tunnels", snippets: "side-snippets", tools: "side-tools",
   agent: "rp-agent", sftp: "rp-sftp", kube: "rp-kube", pulse: "rp-pulse", kb: "rp-kb", docs: "rp-docs", search: "sr-panel", multirun: "rp-multirun" };
@@ -26,14 +26,14 @@ const UI_DEFAULT_MINIMAL = () => (window.DVSYNQ_UI || "minimal") !== "full";
 const DEFAULT_LAYOUT = () => ({
   v: LAYOUT_VERSION,
   docks: {
-    left: { size: 280, hidden: false, groups: [{ id: "g1", panels: ["sessions", "tunnels", "snippets", "tools"], active: "sessions", w: 1 }] },
+    left: { size: 280, hidden: false, groups: [{ id: "g1", panels: ["sessions", "tunnels", "snippets", ...(UI_DEFAULT_MINIMAL() ? [] : ["tools"])], active: "sessions", w: 1 }] },
     right: { size: 440, hidden: false, groups: [] },
     bottom: { size: 260, hidden: false, groups: [] },
   },
   floating: {},          // pid -> {x, y, w, h, z}
-  closed: ["agent", "sftp", "kube", "pulse", "kb", "docs", "search", "multirun"],
+  closed: [...(UI_DEFAULT_MINIMAL() ? ["tools"] : []), "agent", "sftp", "kube", "pulse", "kb", "docs", "search", "multirun"],
   last: {},              // pid -> last dock ("left" | "right" | "bottom")
-  buttonbar: !UI_DEFAULT_MINIMAL(), cmdbar: true, hotbar: !UI_DEFAULT_MINIMAL(), focus: false, minimal: UI_DEFAULT_MINIMAL(),
+  buttonbar: !UI_DEFAULT_MINIMAL(), cmdbar: !UI_DEFAULT_MINIMAL(), typebar: !UI_DEFAULT_MINIMAL(), hotbar: !UI_DEFAULT_MINIMAL(), focus: false, minimal: UI_DEFAULT_MINIMAL(), slim: 1,
 });
 const DOCK_MIN = { left: 180, right: 260, bottom: 110 }, DOCK_MAX_FRAC = { left: 0.6, right: 0.7, bottom: 0.75 };
 let L = DEFAULT_LAYOUT(), zTop = 60, saveT = 0;
@@ -77,7 +77,15 @@ function normalize(x) {
     x.closed = (x.closed || []).filter(p => PANELS[p] && !seen.has(p) && seen.add(p));
     for (const p of Object.keys(PANELS)) if (!seen.has(p)) x.closed.push(p);   // never lose a panel
     x.last = x.last || {};
-    ["buttonbar", "cmdbar", "hotbar"].forEach(k => { if (typeof x[k] !== "boolean") x[k] = true; });
+    if (x.slim !== 1) {                                  // saved before 1.2.0: once into the slim window. View brings each bar back
+      x.slim = 1;
+      if (UI_DEFAULT_MINIMAL()) {
+        x.cmdbar = x.typebar = false;
+        const g = x.docks.left.groups.find(g => g.panels.includes("tools"));
+        if (g && g.panels.length > 1) { g.panels = g.panels.filter(p => p !== "tools"); if (g.active === "tools") g.active = g.panels[0]; x.closed.push("tools"); }
+      }
+    }
+    ["buttonbar", "cmdbar", "hotbar", "typebar"].forEach(k => { if (typeof x[k] !== "boolean") x[k] = !UI_DEFAULT_MINIMAL(); });
     if (typeof x.minimal !== "boolean") {                // layouts saved before the minimal look: switch once
       x.minimal = UI_DEFAULT_MINIMAL();
       if (x.minimal) { x.hotbar = false; x.buttonbar = false; }
@@ -103,7 +111,8 @@ async function initLayout() {
   // panels keep their places and come back from the menus. Settings / View can turn this off.
   const sm = typeof S === "undefined" || !S.settings || S.settings.start_minimal !== false;
   if (UI_DEFAULT_MINIMAL() && sm) {
-    L.minimal = true; L.hotbar = false; L.buttonbar = false; L.focus = false;
+    if (!L.minimal) Object.assign(L, { cmdbar: false, typebar: false }, L.own);
+    L.minimal = true; L.hotbar = L.findOnly = false; L.buttonbar = false; L.focus = false;
     L.docks.right.hidden = true; L.docks.bottom.hidden = true;
     for (const pid of Object.keys(L.floating)) { L.closed.push(pid); delete L.floating[pid]; }
   }
@@ -173,12 +182,14 @@ function toggleDock(dn) { L.docks[dn].hidden = !L.docks[dn].hidden; renderLayout
 function toggleFocus() { L.focus = !L.focus; renderLayout(); saveLayout(); }
 function toggleBar(k) { L[k] = !L[k]; renderLayout(); saveLayout(); }
 function setUiMode(mode) {
+  const was = L.minimal;
   L.minimal = mode === "minimal";
-  L.hotbar = L.buttonbar = !L.minimal;
+  if (!L.minimal && was) L.own = { cmdbar: L.cmdbar, typebar: L.typebar };          // what was on in the slim view comes back with it
+  Object.assign(L, { findOnly: false, hotbar: !L.minimal, buttonbar: !L.minimal }, L.minimal ? { cmdbar: false, typebar: false, ...L.own } : { cmdbar: true, typebar: true });
   if (L.minimal) { L.docks.right.hidden = true; L.docks.bottom.hidden = true; }
   else { L.docks.right.hidden = false; L.docks.bottom.hidden = false; }
   renderLayout(); saveLayout();
-  if (typeof toast === "function") toast(L.minimal ? "Toolbar minimised - everything is in the menus (Ctrl+F1 or ▾ Toolbar shows it again)" : "Quick-access toolbar shown (Ctrl+F1 or ▴ minimises it)", "ok", "", 3500);
+  if (typeof toast === "function") toast(L.minimal ? "Slim view. The box at the top finds everything (Ctrl+Shift+P)" : "Toolbar shown. Ctrl+F1 or ▴ hides it", "ok", "", 3500);
 }
 function runHook(pid) { try { PANEL_HOOKS[pid] && PANEL_HOOKS[pid](); } catch (e) { console.error(e); } }
 function fitTerms() { requestAnimationFrame(() => { try { S.tabs.forEach(fitTab); } catch (e) { } }); }
@@ -207,6 +218,7 @@ function renderLayout() {
       el.append(ge);
       const pe = panelEl(g.active);
       if (pe) { lq(".dbody", ge).append(pe); pe.classList.add("shown"); }
+      const bar = lq(".dtabs", ge), on = lq(".dtab.active", ge); if (on && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = on.offsetLeft - bar.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2;
     });
   }
   // floating windows
@@ -223,8 +235,8 @@ function renderLayout() {
     const pe = panelEl(pid); lq(".dbody", w).append(pe); pe.classList.add("shown");
   }
   lq("#buttonbar").classList.toggle("off", !L.buttonbar);
-  lq("#cmdbar").classList.toggle("hidden", !L.cmdbar);
-  const hb = lq("#hotbar"); hb && hb.classList.toggle("hidden", !L.hotbar);
+  applyBars();
+  const hb = lq("#hotbar"); if (hb) { hb.classList.toggle("hidden", !L.hotbar); hb.classList.toggle("find-only", !!L.findOnly); }
   main.classList.toggle("focus-mode", L.focus);
   document.documentElement.classList.toggle("ui-minimal", !!L.minimal);
   // toolbar toggle states
@@ -232,6 +244,11 @@ function renderLayout() {
   const fb = lq("#btn-focus"); fb && fb.classList.toggle("on", L.focus);
   if (typeof S !== "undefined") S.panel = Object.keys(PANELS).find(p => PANELS[p].home === "right" && panelVisible(p)) || null;
   fitTerms();
+}
+/** Command bar and format bar. Multi-tab always has the command bar. */
+function applyBars() {
+  lq("#cmdbar").classList.toggle("hidden", !L.cmdbar && !(typeof S !== "undefined" && S.multiTab));
+  document.documentElement.classList.toggle("no-typebar", !L.typebar);
 }
 function clampDock(dn) {
   const d = L.docks[dn], r = lq("#main").getBoundingClientRect();
@@ -377,7 +394,7 @@ function panelMenu(e, pid) {
 function viewMenu(e) {
   const chk = b => (b ? "☑ " : "☐ ");
   menu(e, [
-    [(L.minimal ? "◉ " : "○ ") + "Minimal look (SuperPuTTY style)", () => setUiMode("minimal")], [(!L.minimal ? "◉ " : "○ ") + "Full toolbar (all buttons)", () => setUiMode("full")],
+    [(L.minimal ? "◉ " : "○ ") + "Slim view", () => setUiMode("minimal")], [(!L.minimal ? "◉ " : "○ ") + "Toolbar (all buttons)", () => setUiMode("full")],
     "-",
     ...panelList().map(([p, v]) => [chk(findPanel(p).where !== "closed") + v.icon + " " + v.title, () => findPanel(p).where === "closed" ? showPanel(p) : hidePanel(p)]),
     "-",

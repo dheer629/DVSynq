@@ -4,7 +4,7 @@
 
 ## TC-001 Start DVSynq (empty workspace)
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -20,7 +20,7 @@
 
 ## TC-002 Brand: home screen (logo, tagline, Import / Export / New session)
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -39,7 +39,7 @@
 
 ## TC-003 Brand: subtle toolbar + status bar (name and LinkedIn only in About)
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.1 s
 
 **Steps**
 
@@ -48,7 +48,7 @@
 
 **Checked results**
 
-- ✅ status bar: just 'DVSynq AI v1.1.55' (opens About)
+- ✅ status bar: just 'DVSynq AI v1.2.0' (opens About)
 - ✅ toolbar: no name or LinkedIn; Import and Export visible with their words
 - ✅ toolbar module buttons: Brain, Transfer, Kube, Pulse, Memory
 - ✅ every toolbar control fits and nothing overlaps
@@ -57,47 +57,40 @@
 
 ![TC-003: Brand: subtle toolbar + status bar (name and LinkedIn only in About)](images/tc-003.webp)
 
-## TC-004 Brand: About dialog - product ecosystem table + identity + LinkedIn
+## TC-004 Brand: About dialog
 
 **✅ Passed** · 0.4 s
 
 **Steps**
 
 1. Choose Help > About
-2. Read the module table and open the link
+2. Read version and data folder
+3. Open the link
 
 **Checked results**
 
-- ✅ ecosystem table has the 11 modules exactly as specified
-- ✅ identity shows DVSynq.exe
-- ✅ identity shows dvsynq.yaml
-- ✅ identity shows dvsynq.db
-- ✅ identity shows #07090D
-- ✅ identity shows #00E5FF
-- ✅ identity shows #A855F7
-- ✅ identity shows Windows-native, local-first, AI-enabled
-- ✅ identity shows Dheeraj Vishwakarma
+- ✅ About shows v1.2.0
+- ✅ About shows Data folder
+- ✅ About shows Dheeraj Vishwakarma
+- ✅ and no table of invented product names
 - ✅ About -> Connect on LinkedIn opens https://www.linkedin.com/in/dheeraj-vishwakarma-61350918
 
-![TC-004: Brand: About dialog - product ecosystem table + identity + LinkedIn](images/tc-004.webp)
+![TC-004: Brand: About dialog](images/tc-004.webp)
 
-## TC-005 Brand: ecosystem rows open their module; module names on every panel
+## TC-005 Brand: plain names on every panel
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 0.1 s
 
 **Steps**
 
-1. In About, click every module row
-2. Check that its panel opens with its name
+1. Read the name of every panel
 
 **Checked results**
 
-- ✅ clicking 'DVSynq Kube' opens the Kube panel
-- ✅ clicking 'DVSynq Memory' opens the Memory panel
-- ✅ panel names: Connect, Flow, Brain, Transfer, Kube, Pulse, Memory
-- ✅ Brain panel header 'DVSynq Brain', Vault and Insight in Tools
+- ✅ panels have plain names
+- ✅ no panel uses an invented name
 
-![TC-005: Brand: ecosystem rows open their module; module names on every panel](images/tc-005.webp)
+![TC-005: Brand: plain names on every panel](images/tc-005.webp)
 
 ## TC-006 Brand: theme (Midnight Black, Electric Cyan, Neon Violet)
 
@@ -154,32 +147,31 @@
 
 ![TC-008: Configuration dvsynq.yaml + local database dvsynq.db](images/tc-008.webp)
 
-## TC-009 Minimal look (SuperPuTTY style): menu bar + quick connect + sessions; View -> Full toolbar
+## TC-009 Slim view: menus, box and sessions; Ctrl+F1 for the toolbar
 
-**✅ Passed** · 3.2 s
+**✅ Passed** · 3.0 s
 
 **Steps**
 
-1. Start in the minimal look
-2. Choose View > Quick-access toolbar
-3. Press Ctrl+F1
+1. Start in the slim view
+2. Press Ctrl+F1
+3. Hide the toolbar again
 
 **Checked results**
 
-- ✅ menu bar File / View / Tools / AI / Help shown
+- ✅ menu bar shown
 - ✅ only the essentials: logo, menus, quick connect
 - ✅ hot-button toolbar hidden (View menu brings it back)
 - ✅ File menu: New session, Import, Export, Vault, Settings
 - ✅ View menu: quick-access toolbar on/off, show any panel or bar
-- ✅ Windows-style menu bar: File Edit View Session Tools AI Window Help
+- ✅ Windows-style menu bar: File Edit View Session Tools Help
 - ✅ Alt+E opens Edit (Copy, Paste, Find)
 - ✅ arrow keys move to the next menu (View)
-- ✅ Window menu lists the open tabs
-- ✅ the ▾ Toolbar button expands the quick-access toolbar (menus stay)
-- ✅ Ctrl+F1 minimises it again
+- ✅ Ctrl+F1 shows the toolbar (menus stay)
+- ✅ its ▴ button hides it again
 - ✅ full toolbar restored
 
-![TC-009: Minimal look (SuperPuTTY style): menu bar + quick connect + sessions; View -> Full toolbar](images/tc-009.webp)
+![TC-009: Slim view: menus, box and sessions; Ctrl+F1 for the toolbar](images/tc-009.webp)
 
 ## TC-010 Theme menu: Windows light (white background, system colours)
 
@@ -450,7 +442,7 @@
 
 ## TC-025 Windows High Contrast mode: app follows the system colours
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -535,7 +527,7 @@
 
 ## TC-030 Workspace: layout persists across restart + View menu
 
-**✅ Passed** · 3.6 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -589,7 +581,7 @@
 
 ## TC-033 Menu File: every entry
 
-**✅ Passed** · 5.3 s
+**✅ Passed** · 5.1 s
 
 **Steps**
 
@@ -609,13 +601,13 @@
 - ✅ File > Quick connect puts the cursor in the box
 - ✅ File > Open text file shows it in the workbench
 - ✅ File > Save tab output to file
-- ✅ File > Open data folder
+- ✅ Help > Open data and log folder
 
 ![TC-033: Menu File: every entry](images/tc-033.webp)
 
 ## TC-034 Menu Edit: every entry
 
-**✅ Passed** · 6.5 s
+**✅ Passed** · 6.3 s
 
 **Steps**
 
@@ -642,7 +634,7 @@
 
 ## TC-035 Menu Session: every entry
 
-**✅ Passed** · 6.3 s
+**✅ Passed** · 6.1 s
 
 **Steps**
 
@@ -670,7 +662,7 @@
 
 ## TC-036 Menu View: every entry
 
-**✅ Passed** · 11.1 s
+**✅ Passed** · 11.0 s
 
 **Steps**
 
@@ -678,22 +670,22 @@
 
 **Checked results**
 
-- ✅ View > Minimal look
-- ✅ View > Quick-access toolbar
-- ✅ View > Always show host/IP is saved
-- ✅ View > Command bar (bottom) is saved
-- ✅ View > Always start in the minimal view is saved
+- ✅ View > Toolbar: all buttons
+- ✅ View > Toolbar: the slim view
+- ✅ Always show host/IP is saved
+- ✅ Always start in the minimal view is saved
 - ✅ View > Sessions shows and hides the panel
 - ✅ View > Tunnels shows and hides the panel
-- ✅ View > Snippets / Flow shows and hides the panel
-- ✅ View > Transfer (SFTP/SCP) shows and hides the panel
-- ✅ View > Kube shows and hides the panel
-- ✅ View > Pulse shows and hides the panel
+- ✅ View > Snippets shows and hides the panel
+- ✅ View > File transfer shows and hides the panel
+- ✅ View > Kubernetes shows and hides the panel
+- ✅ View > Health shows and hides the panel
 - ✅ View > Memory shows and hides the panel
-- ✅ View > Documents / MOPs shows and hides the panel
-- ✅ View > Hot-button toolbar
-- ✅ View > Button bar (snippet buttons)
+- ✅ View > Documents shows and hides the panel
+- ✅ View > Search and text buttons
+- ✅ View > Button bar
 - ✅ View > Command bar
+- ✅ View > Format bar
 - ✅ View > Grid
 - ✅ View > Split vertical
 - ✅ View > Split horizontal
@@ -726,25 +718,25 @@
 
 - ✅ Tools > Filter lines
 - ✅ Tools > Compare tabs
-- ✅ Tools > Text workbench
+- ✅ Tools > Text tools
 - ✅ Tools > Regex tester
 - ✅ Tools > New tunnel
 - ✅ Tools > Network tools
 - ✅ Tools > JWT decoder
 - ✅ Tools > Scripts
+- ✅ Tools > My commands
 - ✅ Tools > New MOP
 - ✅ Tools > Check a MOP
 - ✅ Tools > New cheat sheet
-- ✅ Tools > Command builder
-- ✅ Tools > Command deck
+- ✅ Command builder
+- ✅ Tools > Commands
 - ✅ Tools > Last output as table or tree
-- ✅ Tools > Command palette
 - ✅ Tools > Find in all tabs
 - ✅ Tools > Screenshot of this terminal
 - ✅ Tools > Screenshots of all tabs
 - ✅ Tools > Screenshot of the DVSynq window
-- ✅ Tools > Multi-tab command mode
-- ✅ Tools > MultiExec explains that it needs two checked terminals
+- ✅ Tools > Multi-tab
+- ✅ Mirror my typing explains that it needs two checked terminals
 
 ![TC-037: check a mop](images/tc-037-check-a-mop.webp)
 
@@ -753,6 +745,8 @@
 ![TC-037: filter lines](images/tc-037-filter-lines.webp)
 
 ![TC-037: jwt decoder](images/tc-037-jwt-decoder.webp)
+
+![TC-037: my commands](images/tc-037-my-commands.webp)
 
 ![TC-037: network tools](images/tc-037-network-tools.webp)
 
@@ -766,11 +760,11 @@
 
 ![TC-037: scripts](images/tc-037-scripts.webp)
 
-![TC-037: text workbench](images/tc-037-text-workbench.webp)
+![TC-037: text tools](images/tc-037-text-tools.webp)
 
 ## TC-038 Menu AI: every entry
 
-**✅ Passed** · 3.6 s
+**✅ Passed** · 3.3 s
 
 **Steps**
 
@@ -779,20 +773,19 @@
 
 **Checked results**
 
-- ✅ AI > DVSynq Brain shows or hides the panel
+- ✅ Tools > Brain shows or hides the panel
 - ✅ AI > Explain selected output sends the terminal text
-- ✅ AI > Diagnose the active tab sends the terminal text
+- ✅ AI > Diagnose sends the terminal text
 - ✅ AI > Safe diagnosis
-- ✅ AI > Insight
 - ✅ AI > AI settings opens that page
-- ✅ AI > Turn off AI features
-- ✅ View > AI features turns them on again
+- ✅ Tools > AI features turns them off
+- ✅ Tools > AI features turns them on again
 
 ![TC-038: Menu AI: every entry](images/tc-038.webp)
 
 ## TC-039 Menu Window: every entry
 
-**✅ Passed** · 6.5 s
+**✅ Passed** · 6.1 s
 
 **Steps**
 
@@ -824,7 +817,7 @@
 
 ## TC-040 Menu Help: every entry
 
-**✅ Passed** · 7.5 s
+**✅ Passed** · 3.2 s
 
 **Steps**
 
@@ -834,32 +827,16 @@
 
 - ✅ Help > Help
 - ✅ Help > Keyboard shortcuts
-- ✅ Help > DevOps commands
-- ✅ Help > Command builder
-- ✅ Help > Tips and tricks
-- ✅ Help > User guide
-- ✅ Help > Troubleshooting
 - ✅ Help > About DVSynq AI
 - ✅ Help > Show the key of every button
-- ✅ Help > Command palette
 - ✅ Help > Releases and updates opens the project page
 - ✅ Help > Open data and log folder
 
 ![TC-040: about dvsynq ai](images/tc-040-about-dvsynq-ai.webp)
 
-![TC-040: command builder](images/tc-040-command-builder.webp)
-
-![TC-040: devops commands](images/tc-040-devops-commands.webp)
-
 ![TC-040: help](images/tc-040-help.webp)
 
 ![TC-040: keyboard shortcuts](images/tc-040-keyboard-shortcuts.webp)
-
-![TC-040: tips and tricks](images/tc-040-tips-and-tricks.webp)
-
-![TC-040: troubleshooting](images/tc-040-troubleshooting.webp)
-
-![TC-040: user guide](images/tc-040-user-guide.webp)
 
 ## TC-041 Menus with the keyboard (Alt+letter, arrows, Enter, Escape)
 
@@ -880,29 +857,27 @@
 - ✅ Alt+V opens view
 - ✅ Alt+S opens session
 - ✅ Alt+T opens tools
-- ✅ Alt+A opens ai
-- ✅ Alt+W opens window
 - ✅ Alt+H opens help
 - ✅ Escape closes the menu
 
 ![TC-041: Menus with the keyboard (Alt+letter, arrows, Enter, Escape)](images/tc-041.webp)
 
-## TC-042 Check: no menu entry was left out
+## TC-042 Check: no action was left out
 
 **✅ Passed** · 0.0 s
 
 **Steps**
 
-1. Read all menu entries from the running app
-2. Compare them with the entries used above
+1. Read the list of all actions from the running app
+2. Compare it with the actions used above, from a menu or from the box
 
 **Checked results**
 
-- ✅ all 118 menu entries of the running app were used
+- ✅ all 108 actions of the running app were used, from a menu or from the box
 
 ## TC-043 Command palette (Ctrl+Shift+P)
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -919,7 +894,7 @@
 
 ## TC-044 Command palette: every entry runs
 
-**✅ Passed** · 14.9 s
+**✅ Passed** · 16.9 s
 
 **Steps**
 
@@ -930,11 +905,11 @@
 
 **Checked results**
 
-- ✅ the palette has an entry for sessions, tabs, snippets, layouts, themes, views and actions
+- ✅ the box knows sessions, open tabs, actions, commands, documents, layouts, themes and panels
 - ✅ the entry turns AI off
-- ✅ 149 entries run without an error
-- ✅ typing 'theme nord' and Enter
-- ✅ typing 'theme dvsynq' and Enter
+- ✅ 179 entries run without an error
+- ✅ typing 'nord window' and Enter
+- ✅ typing 'dvsynq brand window' and Enter
 - ✅ a session opens from the palette
 - ✅ '?' asks the AI
 
@@ -979,7 +954,7 @@
 - ✅ Control+Shift+X: export
 - ✅ Control+h: replace in copy
 - ✅ Control+g: go to line
-- ✅ Ctrl+T: quick connect
+- ✅ Ctrl+T: the box at the top
 - ✅ Ctrl+F: find
 - ✅ Ctrl+Shift+H: find in all tabs
 - ✅ Control+Tab: changes the tab
@@ -1014,7 +989,7 @@
 
 ## TC-047 Panel menu: dock, split, float, close, reset
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -1037,7 +1012,7 @@
 
 ## TC-048 Quick-access toolbar: every button and the search results buttons
 
-**✅ Passed** · 7.5 s
+**✅ Passed** · 7.3 s
 
 **Steps**
 
@@ -1072,7 +1047,7 @@
 
 ## TC-049 The window loses its connection to DVSynq
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 

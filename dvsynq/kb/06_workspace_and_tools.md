@@ -1,4 +1,4 @@
-# Workspace layout, hot-button toolbar and Notepad++-style tools
+# Workspace layout, toolbar and text tools
 
 ## Windows keyboard shortcuts
 
@@ -13,9 +13,9 @@ Press **Ctrl+/** for a searchable guide. In the desktop app, select **Edit → P
 | Ctrl+Shift+H | Show the all-tabs search field even when the toolbar is hidden. Enter lists results. |
 | F4, Shift+F4 | Next or previous result in the Search panel |
 | Ctrl+G | Go to a line in output or an editor |
-| Ctrl+N, Ctrl+T, Ctrl+O | New session, quick connect, open a text file |
+| Ctrl+N, Ctrl+T, Ctrl+O | New session, the box at the top, open a text file |
 | Ctrl+S | Save terminal output, the current file or the editable copy |
-| Ctrl+Shift+1 to 8 | Show or hide Sessions, Tunnels, Snippets, Kube, Pulse, Memory, Documents, Transfer |
+| Ctrl+Shift+1 to 8 | Show or hide Sessions, Tunnels, Snippets, Kubernetes, Health, Memory, Documents, Transfer |
 | Ctrl+Shift+R | Reconnect |
 | Ctrl+Shift+T | Reopen the closed tab |
 | Ctrl+Shift+S, Ctrl+P | Save terminal output as, print |
@@ -43,11 +43,12 @@ Search supports case, whole words, match counts and JavaScript regular expressio
   - Drop it in the open area to float it as a window.
 - **Panel ⋮ menu** (or right-click a tab): Dock left / right / bottom, Add as tab, Split into its own pane, Float as window, Close, Reset view.
 - **Floating window:** drag the title bar to move it, drag the corner to resize it, and use ⇤ / ⤓ / ⇥ to dock it back.
-- **View ▾** menu: show or hide each panel, each dock, the hot-button toolbar, the button bar and the command bar. Focus terminals (Ctrl+Shift+Z) hides everything except the terminals.
-- **Reset view** (⟲ button, View menu, Settings → General, command palette, or **Ctrl+Shift+0**): restores the default layout when the alignment gets messed up.
+- **View** menu: show or hide each panel, the command bar, the format bar and the toolbar. Focus terminals (Ctrl+Shift+Z) hides everything except the terminals.
+- **Reset view** (⟲ button, View menu, Settings → General, the box at the top, or **Ctrl+Shift+0**): restores the default layout when the alignment gets messed up.
 - The layout is saved automatically in `ui_layout.json` in the data folder and restored at the next launch.
 
-## Hot-button toolbar (above the terminals)
+## The toolbar (Ctrl+F1)
+Off at first. All of this is also in the menus or in the box at the top.
 | Button | What it does | Shortcut |
 |---|---|---|
 | ＋ ⧉ ⟳ ✕ | new session, duplicate, reconnect, close tab | Ctrl+N / Ctrl+Shift+D / tab menu / Ctrl+W |
@@ -56,12 +57,12 @@ Search supports case, whole words, match counts and JavaScript regular expressio
 | 🔖 ⇡ ⇣ ☰ | toggle bookmark, previous / next bookmark, list bookmarks | Ctrl+F2, Shift+F2 / F2 |
 | ⧩ | Filter lines (grep the output) | Ctrl+Shift+L |
 | ⇋ | Compare tabs (diff) | Ctrl+Shift+K |
-| Tт | Text workbench | Ctrl+Shift+Y |
+| Tт | Text tools | Ctrl+Shift+Y |
 | .* | Regex tester | |
 | 📡 🔐 | Network tools, JWT decoder | |
 | 💾 📋 🧹 | save output to .txt, copy output, clear scrollback | |
 | A− A+ | font size | Ctrl+- / Ctrl+= |
-| 📢 | MultiExec | Ctrl+Shift+M |
+| 📢 | Mirror typing | Ctrl+Shift+M |
 | ✦? ✦🔎 ✦🩺 | AI: explain selection, analyse search results, diagnose tab | Ctrl+Shift+E |
 
 ## Search results panel
@@ -93,7 +94,7 @@ Search supports case, whole words, match counts and JavaScript regular expressio
 - `ui_action`: `reset_layout`, `show_panel`, `hide_panel`, `dock_panel('<panel>:left|right|bottom|float')`, `focus_mode`, `find_all`.
 
 ## DevOps tools (no AI needed, commands are only typed at the prompt)
-- **Command deck** (Ctrl+Shift+Q, Tools menu): 163 DevOps commands, filled in from pods, namespaces, addresses and files on the screen. Enter types the command, it does not run it.
+- **Commands** (Ctrl+Shift+Q, Tools menu): 163 DevOps commands, filled in from pods, namespaces, addresses and files on the screen. Enter types the command, it does not run it.
 - **Command builder** (Tools menu, tab of Help): choose a task or type what you want ("logs of a pod", "find big files") and press Enter, fill in the needed fields (one click for names on the screen; more under More options), then type the command at the prompt, copy it or save it as a snippet.
 - **Ctrl + click** on a pod, deployment, service, node, address, unit, image or file in the output: commands for it.
 - **Last output as table or tree** (Ctrl+Shift+9): sort, filter, copy as Markdown / JSON, save as CSV. JSON opens as a tree; click a name to copy its jq path.

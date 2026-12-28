@@ -8,6 +8,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import os
 import shutil
 import sys
 import tempfile
@@ -21,6 +22,7 @@ for d in (ROOT / "tests", Path(__file__).resolve().parent, ROOT):
     sys.path.insert(0, str(d))
 
 from test_agent_chat import Model  # noqa: E402
+os.environ.setdefault("DVSYNQ_UI", "minimal")                # the view of a new installation
 from ui_sweep import PW, Sweep, evidence_shots  # noqa: E402
 from dvsynq import __version__  # noqa: E402
 from dvsynq.__main__ import _free_port, start_server  # noqa: E402
@@ -364,6 +366,7 @@ async def run(out: Path):
             S(r, "the text for copy and run is unchanged", await pre.locator("code").evaluate("x => x.textContent") == block.split("```bash\n")[1].split("\n```")[0])
             await shot("a_colours")
             for text, want in (("uptime", "SAFE"), ("systemctl restart nginx", "NOT SAFE"), ("some-unknown-tool --x", "CHECK FIRST")):
+                await pg.evaluate("L.cmdbar || toggleBar('cmdbar')")
                 await pg.fill("#cmd-input", text)
                 await pg.wait_for_timeout(700)
                 got = await pg.inner_text("#cmd-risk")

@@ -2,6 +2,20 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.2.0 (2026-12-28)
+
+The slim window: one box instead of many buttons. A new window shows 20 controls with two sessions open, 50 before.
+
+- **The box at the top** (Ctrl+Shift+P or Ctrl+T) replaces quick connect, the command palette and the search of the command deck. Type a host, a command or what you want to do. It finds sessions, open tabs, the 163 library commands, your own commands, documents, themes and every feature. `?` asks Brain.
+- Nothing chosen in the box runs on a server by itself. A library command opens filled in, a saved command is typed at the prompt, and you press Enter there.
+- **Six short menus** with 71 entries, 120 before. Features that are in no menu are in the box and in Help → All features.
+- **One window for one job.** Commands: library, builder, my commands, scripts. Text tools: workbench, filter, compare, regular expression, token. MOPs: write, check, cheat sheet. Diagnose: one question, and where to look. Multi-tab: type, collect, or mirror your typing.
+- **Plain names:** Sessions, Snippets, Kubernetes and Health instead of Connect, Flow, Kube and Pulse. Insight and Agents are gone; their questions are in Diagnose.
+- Command bar, format bar and toolbar are off at first. Turn them on in View, and DVSynq remembers it. Ctrl+F1 shows the toolbar with all buttons.
+- All shortcuts work as before, except Alt+A and Alt+W: the AI and Window menus are now part of Tools, View and Session.
+- **Fixed:** when a terminal opened while you typed in another field, the rest of your text could land at its prompt. A field you type in now keeps the keys.
+- **Fixed:** "Open SFTP panel when an SSH session connects" also works when the right side was hidden before.
+
 ## 1.1.56 (2026-12-28)
 
 A check of every package, function call and API address, with the corrections it led to.

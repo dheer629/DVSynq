@@ -1,22 +1,22 @@
 # DVSynq AI documentation
 
-Start with [Getting started](getting-started.md) if DVSynq is new to you. Every guide is also in the [PDF](releases/DVSynq-User-Guide-1.1.56.pdf).
+Start with [Getting started](getting-started.md) if DVSynq is new to you. Every guide is also in the [PDF](releases/DVSynq-User-Guide-1.2.0.pdf).
 
 ## Guides
 
 | Guide | What it covers |
 |---|---|
 | [Getting started](getting-started.md) | Install, upgrade, first session, a tour of the window |
-| [Sessions](sessions.md) | Quick connect, saved sessions, import, keys, credentials, backup |
+| [Sessions](sessions.md) | Connect to a host, saved sessions, import, keys, credentials, backup |
 | [Terminal](terminal.md) | Tabs and grids, several hosts at once, find, filter, compare, logs, reading and formatting |
 | [Tunnels](tunnels.md) | Port forwards, sessions that depend on a gateway, checking and repairing |
 | [File transfer](file-transfer.md) | SFTP and SCP, the queue, editing remote files |
-| [Kubernetes and monitoring](kubernetes-and-monitoring.md) | Kube panel, Pulse host health, certificates |
-| [DevOps tools](devops-tools.md) | Command deck, command builder, commands for what you click, tables and JSON, production guard |
+| [Kubernetes and monitoring](kubernetes-and-monitoring.md) | Pods, logs, health of clusters and hosts, certificates |
+| [DevOps tools](devops-tools.md) | Command library, command builder, commands for what you click, tables and JSON, production guard |
 | [Brain, the AI assistant](brain.md) | Asking, approving commands, queue, tabs, attachments, Safe diagnosis |
 | [AI providers](ai-providers.md) | Accounts and keys, company sign-in, custom APIs, AI on your own PC |
 | [Knowledge and documents](knowledge-and-documents.md) | Runbook search, command history, procedures, cheat sheets |
-| [Automation](automation.md) | Snippets, macros, MultiExec, Python scripts |
+| [Automation](automation.md) | Snippets, macros, mirrored typing, Python scripts |
 | [Personalize](personalize.md) | Panels, layouts, themes, highlighting |
 
 ## Reference

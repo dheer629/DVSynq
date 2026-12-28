@@ -20,7 +20,7 @@
 
 ## TC-271 Transfer real logs and pages both ways, compare checksums
 
-**✅ Passed** · 7.5 s
+**✅ Passed** · 7.0 s
 
 **Steps**
 
@@ -37,7 +37,7 @@
 
 ## TC-272 Show 16 real logs in the terminal, compare every line
 
-**✅ Passed** · 4.5 s
+**✅ Passed** · 4.9 s
 
 **Steps**
 
@@ -163,7 +163,7 @@
 
 ## TC-278 Tables: real outputs of 27 programs, compare every cell
 
-**✅ Passed** · 10.7 s
+**✅ Passed** · 10.4 s
 
 **Steps**
 

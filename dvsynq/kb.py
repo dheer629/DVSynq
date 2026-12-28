@@ -416,7 +416,7 @@ class KnowledgeBase:
             content = f"# {title}\n\n" + content
         if tags:
             content += "\n\nTags: " + ", ".join(tags) + "\n"
-        content += f"\n_Saved {time.strftime('%Y-%m-%d %H:%M')} by DVSynq{' Agents' if learned else ''}_\n"
+        content += f"\n_Saved {time.strftime('%Y-%m-%d %H:%M')} by DVSynq{' (Brain)' if learned else ''}_\n"
         p.write_text(content, encoding="utf-8")
         self.reindex()
         return self._doc_id("learned" if learned else "user", p)

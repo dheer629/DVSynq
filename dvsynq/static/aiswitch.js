@@ -17,7 +17,6 @@ function applyAi() {
   const b = $("#ai-toggle"); b.setAttribute("aria-checked", on); b.setAttribute("aria-label", "AI features"); delete b._title;
   b.title = on ? "AI is ON. Click to turn off all AI features in every tab" : "AI is OFF in every tab. Nothing is sent to an AI. Click to turn it on";
   renderTabbar();
-  if (typeof renderHero === "function") renderHero();
   if (typeof renderMultibar === "function") renderMultibar();
 }
 // returns what is set afterwards

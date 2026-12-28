@@ -1,88 +1,31 @@
-/* DVSynq AI product modules: brand (hero, About + ecosystem, LinkedIn), DVSynq Kube, DVSynq Pulse,
-   DVSynq Memory command history, DVSynq Insight, DVSynq Flow shortcuts.  Loaded after app.js. */
+/* About, Kubernetes, Health, command history. Loaded after app.js. */
 "use strict";
 
-// ------------------------------------------------------------------ brand
-const BRAND = () => (S.state && S.state.brand) || { product: "DVSynq AI", tagline: "Think. Connect. Command.", developer: "Dheeraj Vishwakarma",
-  linkedin: "https://www.linkedin.com/in/dheeraj-vishwakarma-61350918", modules: [] };
-const LI_SVG = `<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><rect width="24" height="24" rx="4" fill="#0A66C2"/><path fill="#fff" d="M6.9 9.4h-3v10h3v-10zM5.4 4.6a1.7 1.7 0 1 0 0 3.5 1.7 1.7 0 0 0 0-3.5zM20.5 13.6c0-3-1.6-4.4-3.8-4.4-1.7 0-2.5 1-2.9 1.6V9.4h-3v10h3v-5.3c0-1.4.3-2.7 2-2.7s1.7 1.6 1.7 2.8v5.2h3v-5.8z"/></svg>`;
-const openLinkedIn = guard(async () => {
-  const url = BRAND().linkedin;
-  try { await post("/api/open_url", { url }); } catch (e) { window.open(url, "_blank"); }
-});
-const MODULE_OPEN = {
-  main: () => brandAbout(), brain: () => showPanel("agent"), agents: () => showPanel("agent"), connect: () => showPanel("sessions"),
-  transfer: () => showPanel("sftp"), kube: () => showPanel("kube"), flow: () => showPanel("snippets"), pulse: () => showPanel("pulse"),
-  insight: () => insightDlg(), vault: () => tool("identities"), memory: () => showPanel("kb"),
-};
-const brandModules = () => BRAND().modules.filter(m => aiOn() || !["brain", "agents", "insight"].includes(m.key));
-function renderHero() {
-  const box = $("#hero-modules"); if (!box) return;
-  box.innerHTML = brandModules().filter(m => m.key !== "main").map(m =>
-    `<button data-k="${m.key}" title="${esc(m.module)} — ${esc(m.capability)}\n${esc(m.where)}"><b>${esc(m.name.replace("DVSynq ", ""))}</b> · ${esc(m.capability)}</button>`).join("");
-}
-// the developer's name and LinkedIn live in About only (logo in the toolbar, version in the status bar)
-$("#hero-modules")?.addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (b && MODULE_OPEN[b.dataset.k]) MODULE_OPEN[b.dataset.k](); });
+// ------------------------------------------------------------------ about
+const BRAND = () => (S.state && S.state.brand) || { product: "DVSynq AI", tagline: "Think. Connect. Command.", developer: "", linkedin: "" };
+const openLinkedIn = guard(async () => { const url = BRAND().linkedin; try { await post("/api/open_url", { url }); } catch (e) { window.open(url, "_blank"); } });
 $("#brand").onclick = () => brandAbout();
 if ($("#st-about")) $("#st-about").onclick = () => brandAbout();
-
+// the developer's name lives here only
 function brandAbout() {
   const b = BRAND(), st = S.state || {};
-  const m = modal(`About ${esc(b.product)}`, `
-    <div class="devcard"><img src="/static/logo.svg" alt="DVSynq logo">
+  const m = modal(`About ${esc(b.product)}`, `<div class="devcard"><img src="/static/logo.svg" alt="DVSynq logo">
       <div style="flex:1"><div style="font-size:20px;font-weight:800">${esc(b.product)} <span class="muted" style="font-size:13px;font-weight:400">v${esc(st.version || "")}</span></div>
-        <div style="color:var(--acc);letter-spacing:1.5px;text-transform:uppercase;font-size:12px">${esc(b.tagline)}</div>
-        <div class="muted small" style="margin-top:4px">${esc(b.architecture || "")}</div></div>
-      <div style="text-align:right"><div class="muted small">Developer</div><div style="font-weight:700">${esc(b.developer)}</div>
-        <button class="li-pill" id="ab-li" style="margin-top:6px">${LI_SVG} Connect on LinkedIn</button></div>
-    </div>
-    <h4 class="sub">Product ecosystem <span class="muted small">(click a row to open it)</span></h4>
-    <table class="eco"><tr><th>Module</th><th>Brand name</th><th>Capabilities</th><th>In the app</th></tr>
-    ${brandModules().map(x => `<tr data-k="${x.key}"><td>${esc(x.module)}</td><td><b>${esc(x.name)}</b></td><td>${esc(x.capability)}</td><td class="muted">${esc(x.where)}</td></tr>`).join("")}</table>
-    <h4 class="sub">Identity</h4>
-    <table class="eco"><tr><td>Executable</td><td><code>${esc(b.exe || "DVSynq.exe")}</code></td><td>CLI</td><td><code>${esc(b.cli || "dvsynq")}</code></td></tr>
-    <tr><td>Configuration</td><td><code>${esc((st.data_dir || "") + sepOf(st.data_dir) + (b.config || "dvsynq.yaml"))}</code></td><td>Local database</td><td><code>${esc(b.database || "dvsynq.db")}</code> · ${(st.history && st.history.count) || 0} commands</td></tr>
-    <tr><td>Brand colours</td><td colspan="3">${Object.entries(b.colours || {}).map(([k, v]) => `<span style="display:inline-flex;align-items:center;gap:5px;margin-right:12px"><span style="width:14px;height:14px;border-radius:3px;background:${v};border:1px solid var(--bd)"></span>${esc(k.replace(/_/g, " "))} <code>${v}</code></span>`).join("")}</td></tr></table>
-    <p class="muted small" style="margin-top:10px">xterm.js · paramiko · aiohttp · RapidOCR · Built by ${esc(b.developer)}.</p>`, [], { wide: true });
+        <div class="muted">Terminal for Windows with sessions, tunnels, file transfer and an AI assistant that asks before every command</div></div></div>
+    <table class="grid"><tr><td>Data folder</td><td><code>${esc(st.data_dir || "")}</code></td></tr>
+      <tr><td>Updates</td><td><button type="button" class="btn small" id="ab-up">Releases on GitHub</button></td></tr>
+      <tr><td>Built with</td><td>xterm.js · paramiko · aiohttp · RapidOCR</td></tr>
+      <tr><td>Developer</td><td>${esc(b.developer)} <button type="button" class="btn small" id="ab-li">LinkedIn</button></td></tr></table>`, [["Open data folder", "", () => { tool("datadir"); return false; }]]);
   $("#ab-li", m.el).onclick = openLinkedIn;
-  $(".eco", m.el).addEventListener("click", e => { const r = e.target.closest("tr[data-k]"); if (r && MODULE_OPEN[r.dataset.k] && r.dataset.k !== "main") { m.close(); MODULE_OPEN[r.dataset.k](); } });
-}
-const sepOf = p => (p || "").includes("\\") ? "\\" : "/";
-
-// ------------------------------------------------------------------ DVSynq Insight (AI root cause)
-function insightDlg() {
-  const t = S.active && S.tabs.get(S.active);
-  const m = modal("DVSynq Insight — AI root cause analysis", `<button class="btn primary" id="safe-start">Safe diagnosis · Evidence only</button>
-    <p>Review existing output locally. Optional AI analysis has no tools or command access.</p>
-    <hr><strong>Brain workflows · Tools available</strong>
-    <p>These separate workflows can request shell commands and other agent actions.</p>
-    <div class="tools-grid">
-      <button class="tool" data-i="screen">🖥 Analyze the active screen${t ? ` (${esc(t.info.title)})` : ""}</button>
-      <button class="tool" data-i="pods">☸ Why are my pods restarting?</button>
-      <button class="tool" data-i="pulse">💓 Root cause of Pulse warnings</button>
-      <button class="tool" data-i="tunnel">⇄ Tunnel doctor</button>
-      <button class="tool" data-i="certs">🔐 Certificates expiring in 30 days</button>
-      <button class="tool" data-i="trace">🧵 Trace an ID across tabs</button>
-    </div>`);
-  m.el.addEventListener("click", e => {
-    if (e.target.id === "safe-start") { m.close(); safeDiagnosis(); return; }
-    const b = e.target.closest("[data-i]"); if (!b) return;
-    const k = b.dataset.i; m.close();
-    if (k === "screen") askAgent("DVSynq Insight: analyze the last 300 lines of the active terminal, find the root cause with evidence and give literal fix commands.");
-    if (k === "pods") askAgent("DVSynq Insight: why are my Kubernetes pods restarting? Use k8s_health and k8s_logs (previous container) on the active tab, find the root cause per pod with evidence, and give literal fix commands.");
-    if (k === "pulse") pulseInsight();
-    if (k === "tunnel") askAgent("List my tunnels, diagnose any that are not running, and propose fixes.");
-    if (k === "certs") askAgent("DVSynq Insight: find certificates on the active host that expire within 30 days (check /etc/pki, /etc/ssl, /etc/kubernetes/pki, /var/lib/rancher/rke2 and kubernetes TLS secrets if kubectl works) with openssl, and list file/secret, subject, expiry date and days left in a table.");
-    if (k === "trace") { const v = prompt("ID / string to trace across all connected tabs' logs"); if (v) askAgent(`Trace "${v}" across all connected tabs with trace_id and explain the timeline.`); }
-  });
+  $("#ab-up", m.el).onclick = () => runAction("updates");
 }
 
-// ------------------------------------------------------------------ DVSynq Flow shortcuts
+// ------------------------------------------------------------------ snippets panel
 $("#flow-scripts").onclick = () => tool("scripts");
-$("#flow-multiexec").onclick = () => setMultiExec(!S.multiexec);
+$("#flow-multiexec").onclick = () => mirrorKeys();
 $("#flow-record").onclick = () => { if (!S.active) return toast("Open a tab first", "warn"); tabAction(S.active, S.tabs.get(S.active).info.recording ? "record_stop" : "record_start"); };
 
-// ------------------------------------------------------------------ DVSynq Kube
+// ------------------------------------------------------------------ Kubernetes
 const KUBE_READ = [["health", "Health sweep"], ["nodes", "Nodes"], ["pods", "Pods"], ["notrunning", "Not running"], ["restarts", "Restarting"],
   ["events", "Warnings"], ["top", "Top pods"], ["deploy", "Deployments"], ["svc", "Services"], ["pvc", "PVCs"], ["logs", "Logs"],
   ["previous", "Prev. logs"], ["describe", "Describe"], ["contexts", "Contexts"]];
@@ -173,19 +116,19 @@ $("#kube-out").addEventListener("dblclick", () => {
 $("#kube-ai").onclick = () => {
   const l = KS.last; if (!l) return askAgent("Run a Kubernetes health sweep on the active tab and summarise problems in a table.");
   const text = l.sections ? Object.entries(l.sections).map(([k, v]) => `## ${k}\n${v}`).join("\n") : (l.stdout || "") + "\n" + (l.stderr || "");
-  askAgent(`DVSynq Kube result from ${l.tab}${l.command ? ` (\`${l.command}\`)` : " (health sweep)"} — explain it, find the root cause of any problem (use k8s_logs/describe if needed) and give literal fix commands:\n\`\`\`\n${text.slice(0, 8000)}\n\`\`\``);
+  askAgent(`Kubernetes result from ${l.tab}${l.command ? ` (\`${l.command}\`)` : " (health sweep)"} — explain it, find the root cause of any problem (use k8s_logs/describe if needed) and give literal fix commands:\n\`\`\`\n${text.slice(0, 8000)}\n\`\`\``);
 };
 
-// ------------------------------------------------------------------ DVSynq Pulse
+// ------------------------------------------------------------------ Health
 const PS = { ok: false, last: null, busy: false };
 const bar = (pct, lv) => `<div class="pbar ${lv || ""}"><i style="width:${Math.max(2, Math.min(100, pct || 0))}%"></i></div>`;
 const lvOf = (v, w, c) => v == null ? "" : v >= c ? "crit" : v >= w ? "warn" : "";
 async function pulseRefresh() {
   if (PS.busy) return;
   const on = [...S.tabs.values()].filter(t => t.info.status === "connected" && t.info.protocol === "ssh");
-  if (on.length && !PS.ok) {                                // Pulse never starts by itself: say where it runs and what
+  if (on.length && !PS.ok) {                                // Health never starts by itself: say where it runs and what
     const { command } = await api("/api/pulse");
-    if (!confirm(`Pulse runs one read-only command on ${on.length} connected host${on.length > 1 ? "s" : ""}. It is typed into these terminals, where you see it:\n\n${on.map(t => "• " + t.info.title).join("\n")}\n\nCommand:\n${command}\n\nRun it now? You will not be asked again until you restart DVSynq.`)) return;
+    if (!confirm(`Health runs one read-only command on ${on.length} connected host${on.length > 1 ? "s" : ""}. It is typed into these terminals, where you see it:\n\n${on.map(t => "• " + t.info.title).join("\n")}\n\nCommand:\n${command}\n\nRun it now? You will not be asked again until you restart DVSynq.`)) return;
     PS.ok = true;
   }
   PS.busy = true;
@@ -204,21 +147,20 @@ async function pulseRefresh() {
       ${(h.issues || []).length ? `<div class="iss">⚠ ${esc(h.issues.join(" · "))}</div>` : ""}</div>`).join("")
       : `<p class="muted" style="padding:8px">Open sessions to monitor them. Press Probe now to check them.</p>`;
     $("#pulse-tunnels").innerHTML = d.tunnels.length ? d.tunnels.map(t => `<div class="kv" style="padding:2px 10px;display:flex;justify-content:space-between"><span>${esc(t.name || t.id)} <span class="muted small">${esc(t.type || "")} ${esc(String(t.listen_port || ""))}</span></span><span class="pill ${t.status === "running" ? "ok" : t.autostart ? "warn" : ""}">${esc(t.status || "stopped")}</span></div>`).join("") : `<p class="muted small" style="padding:0 10px">No tunnels.</p>`;
-  } catch (e) { $("#pulse-when").textContent = "Pulse error: " + e.message; }
+  } catch (e) { $("#pulse-when").textContent = "Health check failed: " + e.message; }
   finally { PS.busy = false; }
 }
 const fmtUp = s => { const d = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60); return d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${m}m`; };
 $("#pulse-refresh").onclick = pulseRefresh;
 $("#pulse-hosts").addEventListener("click", e => { const c = e.target.closest("[data-tab]"); if (c && S.tabs.get(c.dataset.tab)) activate(c.dataset.tab); });
 function pulseInsight() {
-  const d = PS.last;
-  const bad = d ? d.hosts.filter(h => h.level && h.level !== "ok") : [];
-  if (!bad.length) return askAgent("DVSynq Insight: run a read-only health check (load, memory, disk, failed units, recent errors in journal) on every connected tab and report anything wrong with root cause and literal fixes.");
-  askAgent(`DVSynq Insight: Pulse flags these hosts:\n${bad.map(h => `- ${h.title} (${h.host}): ${h.issues.join("; ")}`).join("\n")}\nFind the root cause on each host with read-only commands (top processes, largest dirs on full filesystems, journal errors, failed unit logs), cite evidence, and give literal fix commands with impact.`);
+  const bad = PS.last ? PS.last.hosts.filter(h => h.level && h.level !== "ok") : [];
+  if (!bad.length) return askAgent(DIAGNOSE.hosts[3](""));
+  askAgent(`The Health panel flags these hosts:\n${bad.map(h => `- ${h.title} (${h.host}): ${h.issues.join("; ")}`).join("\n")}\nFind the root cause on each host with read-only commands (top processes, largest folders on full filesystems, journal errors, failed units) and give literal fix commands.`);
 }
 $("#pulse-ai").onclick = pulseInsight;
 
-// ------------------------------------------------------------------ DVSynq Memory: command history (dvsynq.db)
+// ------------------------------------------------------------------ Memory: command history (dvsynq.db)
 $("#mem-tabs").addEventListener("click", e => {
   const b = e.target.closest("[data-mt]"); if (!b) return;
   $$("#mem-tabs button").forEach(x => x.classList.toggle("on", x === b));
@@ -237,7 +179,7 @@ async function historyLoad() {
       <span class="src ${esc(h.source)}">${esc(h.source)}</span> <code data-risk>${esc(h.command)}</code>
       <div class="meta">${new Date(h.ts * 1000).toLocaleString()} · ${esc(h.session || "-")}${h.host ? " · " + esc(h.host) : ""}${h.exit_code != null ? ` · exit ${h.exit_code}` : ""}
         <span style="float:right"><button class="icon" data-h="run" title="Run in the active tab">▶</button><button class="icon" data-h="copy" title="Copy">📋</button></span></div></div>`).join("")
-    : `<p class="muted">No commands yet. Everything sent from the command bar, Flow snippets, ${aiOn() ? "Brain/Agents, " : ""}Kube, Transfer and the CLI is remembered here.</p>`;
+    : `<p class="muted">No commands yet. Everything sent from the command bar, snippets, ${aiOn() ? "Brain, " : ""}Kubernetes, Transfer and the CLI is remembered here.</p>`;
 }
 $("#hist-list").addEventListener("click", guard(async e => {
   const r = e.target.closest(".hist-row"); if (!r) return;
@@ -249,6 +191,7 @@ $("#hist-list").addEventListener("click", guard(async e => {
   }
   if (a === "copy") { await clipWrite(c).catch(() => { }); return toast("Copied", "ok", "", 1500); }
   S.draftDestination = "history"; // Review even if no original connection was recorded.
+  if (!L.cmdbar) toggleBar("cmdbar");
   $("#cmd-input").value = c; $("#cmd-input").focus();
 }));
 ["#hist-q"].forEach(s => $(s).oninput = () => { clearTimeout(histT); histT = setTimeout(historyLoad, 200); });
@@ -260,6 +203,6 @@ Object.assign(PANEL_HOOKS, {
   kube: () => kubeTab(),
 });
 (function waitState() {
-  if (S.state) { renderHero(); if (S.state.config_error) toast(S.state.config_error, "warn"); return; }
+  if (S.state) { if (S.state.config_error) toast(S.state.config_error, "warn"); return; }
   setTimeout(waitState, 100);
 })();

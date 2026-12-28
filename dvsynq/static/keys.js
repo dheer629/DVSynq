@@ -8,12 +8,12 @@ const DIRECT_KEYS = {
   "Change Settings": "Ctrl+Shift+O", "Check tunnels": "Ctrl+Shift+U", "Duplicate": "Ctrl+Shift+D", "Duplicate session": "Ctrl+Shift+D", "Reconnect": "Ctrl+Shift+R",
   "Close": "Ctrl+W", "Screenshot": "Ctrl+Shift+J", "Copy": "Ctrl+Shift+C", "Paste": "Ctrl+Shift+V", "Select all": "Ctrl+A", "Find": "Ctrl+F", "Replace in copy": "Ctrl+H",
   "Explain selection with AI": "Ctrl+Shift+E", "Open SFTP": "Ctrl+Shift+8", "Record macro": "Ctrl+Shift+F9", "Stop macro recording": "Ctrl+Shift+F9",
-  "Sessions": "Ctrl+Shift+1", "Connect": "Ctrl+Shift+1", "Flow": "Ctrl+Shift+3", "Transfer": "Ctrl+Shift+8", "Pulse": "Ctrl+Shift+5", "Memory": "Ctrl+Shift+6", "Brain": "Ctrl+Shift+A", "Tunnels": "Ctrl+Shift+2", "Snippets / Flow": "Ctrl+Shift+3", "Kube": "Ctrl+Shift+4", "Pulse (monitoring)": "Ctrl+Shift+5",
+  "Sessions": "Ctrl+Shift+1", "Snippets": "Ctrl+Shift+3", "Transfer": "Ctrl+Shift+8", "Health": "Ctrl+Shift+5", "Memory": "Ctrl+Shift+6", "Brain": "Ctrl+Shift+A", "Tunnels": "Ctrl+Shift+2", "Kubernetes": "Ctrl+Shift+4",
   "Memory (knowledge base, history)": "Ctrl+Shift+6", "Documents / MOPs": "Ctrl+Shift+7", "Knowledge base": "Ctrl+Shift+6", "Documents": "Ctrl+Shift+7", "SFTP": "Ctrl+Shift+8", "AI agent": "Ctrl+Shift+A",
   "Screenshots of all tabs": "Ctrl+Shift+F10", "All tabs": "Ctrl+Shift+F10", "Screenshot of the DVSynq window": "Ctrl+Shift+F11", "The whole DVSynq window": "Ctrl+Shift+F11",
   "Export output of terminals": "Ctrl+Shift+S", "Export output": "Ctrl+Shift+S", "Export terminal output": "Ctrl+Shift+S",
-  "New session": "Ctrl+N", "Command deck": "Ctrl+Shift+Q", "Last output as table or tree": "Ctrl+Shift+9", "Print": "Ctrl+P", "Full screen": "F11", "Reopen closed tab": "Ctrl+Shift+T", "Settings": "Ctrl+,", "Import sessions / restore configuration": "Ctrl+Shift+I", "Help": "F1", "Toggle MultiExec": "Ctrl+Shift+M", "Save tab output to file": "Ctrl+S",
-  "View: grid": "Ctrl+Shift+G", "Minimal look (SuperPuTTY style)": "Ctrl+F1", "Full toolbar (all buttons)": "Ctrl+F1",
+  "New session": "Ctrl+N", "Commands": "Ctrl+Shift+Q", "Last output as table or tree": "Ctrl+Shift+9", "Print": "Ctrl+P", "Full screen": "F11", "Reopen closed tab": "Ctrl+Shift+T", "Settings": "Ctrl+,", "Import sessions / restore configuration": "Ctrl+Shift+I", "Help": "F1", "Toggle MultiExec": "Ctrl+Shift+M", "Save tab output to file": "Ctrl+S",
+  "View: grid": "Ctrl+Shift+G", "Slim view": "Ctrl+F1", "Toolbar (all buttons)": "Ctrl+F1", "Toolbar": "Ctrl+F1", "File transfer": "Ctrl+Shift+8", "Connect to a host": "Ctrl+T",
 };
 const PANEL_KEYS = ["sessions", "tunnels", "snippets", "kube", "pulse", "kb", "docs", "sftp"];   // Ctrl+Shift+1 … 8
 const plainLabel = s => s.replace(/^[^\p{L}\p{N}]+/u, "").replace(/\s*\(\d+\)$/, "").replace(/…$/, "").trim();

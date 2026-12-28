@@ -1,4 +1,4 @@
-"""DVSynq Memory - command history in the local SQLite database dvsynq.db.
+"""Memory - command history in the local SQLite database dvsynq.db.
 
 Every command DVSynq runs or sends on your behalf is recorded with where it ran and how it ended:
 command bar / MultiExec sends, AI agent commands, Kube and Pulse probes, Transfer operations and CLI runs.
