@@ -1,10 +1,10 @@
 # Keys on every button and option
 
-[Test report](README.md) · 13 test cases
+[Test report](README.md) · 15 test cases
 
-## TC-050 Menus: an underlined letter on every entry
+## TC-060 Menus: an underlined letter on every entry
 
-**✅ Passed** · 5.4 s
+**✅ Passed** · 5.6 s
 
 **Steps**
 
@@ -21,7 +21,7 @@
 - ✅ Alt+E, edit: each of 9 entries has its own underlined letter
 - ✅ Alt+E, edit: every letter runs its own entry
 - ✅ Alt+E, edit: the letter is part of the name
-- ✅ Alt+V, view: each of 20 entries has its own underlined letter
+- ✅ Alt+V, view: each of 21 entries has its own underlined letter
 - ✅ Alt+V, view: every letter runs its own entry
 - ✅ Alt+V, view: the letter is part of the name
 - ✅ Alt+S, session: each of 13 entries has its own underlined letter
@@ -34,25 +34,25 @@
 - ✅ Alt+H, help: every letter runs its own entry
 - ✅ Alt+H, help: the letter is part of the name
 
-![TC-050: edit](images/tc-050-edit.webp)
+![TC-060: edit](images/tc-060-edit.webp)
 
-![TC-050: file](images/tc-050-file.webp)
+![TC-060: file](images/tc-060-file.webp)
 
-![TC-050: help](images/tc-050-help.webp)
+![TC-060: help](images/tc-060-help.webp)
 
-![TC-050: session](images/tc-050-session.webp)
+![TC-060: session](images/tc-060-session.webp)
 
-![TC-050: tools](images/tc-050-tools.webp)
+![TC-060: tools](images/tc-060-tools.webp)
 
-![TC-050: view](images/tc-050-view.webp)
+![TC-060: view](images/tc-060-view.webp)
 
-## TC-051 Right-click menus: an underlined letter on every entry
+## TC-061 Right-click menus: an underlined letter on every entry
 
-**✅ Passed** · 6.3 s
+**✅ Passed** · 5.1 s
 
 **Steps**
 
-1. Open nine right-click and button menus
+1. Open eight right-click and button menus
 2. Type the letter of every entry
 
 **Checked results**
@@ -75,9 +75,6 @@
 - ✅ View button: each of 27 entries has its own underlined letter
 - ✅ View button: every letter runs its own entry
 - ✅ View button: the letter is part of the name
-- ✅ Theme: each of 25 entries has its own underlined letter
-- ✅ Theme: every letter runs its own entry
-- ✅ Theme: the letter is part of the name
 - ✅ Screenshots: each of 4 entries has its own underlined letter
 - ✅ Screenshots: every letter runs its own entry
 - ✅ Screenshots: the letter is part of the name
@@ -88,11 +85,11 @@
 - ✅ the menu of another tab does not, because shortcuts act on the current tab
 - ✅ Esc closes it
 
-![TC-051: tab menu](images/tc-051-tab-menu.webp)
+![TC-061: tab menu](images/tc-061-tab-menu.webp)
 
-## TC-052 Menus and key tips never type into the terminal
+## TC-062 Menus and key tips never type into the terminal
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.4 s
 
 **Steps**
 
@@ -113,11 +110,11 @@
 - ✅ Alt+Tab does not show them
 - ✅ with 'Pass Ctrl and Alt keys to shell' Alt+F goes to the shell
 
-![TC-052: Menus and key tips never type into the terminal](images/tc-052.webp)
+![TC-062: Menus and key tips never type into the terminal](images/tc-062.webp)
 
-## TC-053 Alt: a key on every button and field
+## TC-063 Alt: a key on every button and field
 
-**✅ Passed** · 5.7 s
+**✅ Passed** · 5.8 s
 
 **Steps**
 
@@ -141,13 +138,13 @@
 - ✅ panel kb: no visible button without a key
 - ✅ panel docs: no visible button without a key
 
-![TC-053: keytips](images/tc-053-keytips.webp)
+![TC-063: keytips](images/tc-063-keytips.webp)
 
-![TC-053: after q](images/tc-053-after-q.webp)
+![TC-063: after q](images/tc-063-after-q.webp)
 
-## TC-054 Alt in dialogs: a key on every option
+## TC-064 Alt in dialogs: a key on every option
 
-**✅ Passed** · 9.1 s
+**✅ Passed** · 9.2 s
 
 **Steps**
 
@@ -157,7 +154,7 @@
 
 **Checked results**
 
-- ✅ Settings: 38 buttons and fields, each with its own key
+- ✅ Settings: 34 buttons and fields, each with its own key
 - ✅ Settings: every key presses its own button
 - ✅ Settings: Esc hides the keys, the dialog stays open
 - ✅ Session window: 48 buttons and fields, each with its own key
@@ -189,13 +186,13 @@
 - ✅ JWT decoder: 8 buttons and fields, each with its own key
 - ✅ JWT decoder: every key presses its own button
 
-![TC-054: export terminal output](images/tc-054-export-terminal-output.webp)
+![TC-064: export terminal output](images/tc-064-export-terminal-output.webp)
 
-![TC-054: session window](images/tc-054-session-window.webp)
+![TC-064: session window](images/tc-064-session-window.webp)
 
-![TC-054: settings](images/tc-054-settings.webp)
+![TC-064: settings](images/tc-064-settings.webp)
 
-## TC-055 Hovering: name and keys of every button
+## TC-065 Hovering: name and keys of every button
 
 **✅ Passed** · 17.8 s
 
@@ -216,11 +213,11 @@
 - ✅ #menubar [data-menu=file]: Alt+F
 - ✅ no second tooltip from the browser, and the title is back afterwards
 
-![TC-055: tooltip](images/tc-055-tooltip.webp)
+![TC-065: tooltip](images/tc-065-tooltip.webp)
 
-## TC-056 New direct shortcuts
+## TC-066 New direct shortcuts
 
-**✅ Passed** · 5.9 s
+**✅ Passed** · 6.0 s
 
 **Steps**
 
@@ -245,11 +242,11 @@
 - ✅ Esc closes the palette
 - ✅ the keyboard guide explains Alt and lists the new keys
 
-![TC-056: palette](images/tc-056-palette.webp)
+![TC-066: palette](images/tc-066-palette.webp)
 
-## TC-057 Session list with the standard keys
+## TC-067 Session list with the standard keys
 
-**✅ Passed** · 6.1 s
+**✅ Passed** · 6.2 s
 
 **Steps**
 
@@ -282,11 +279,11 @@
 - ✅ Esc empties the filter
 - ✅ Esc again goes to the terminal
 
-![TC-057: tree](images/tc-057-tree.webp)
+![TC-067: tree](images/tc-067-tree.webp)
 
-## TC-058 File lists with the keys of Windows Explorer
+## TC-068 File lists with the keys of Windows Explorer
 
-**✅ Passed** · 9.7 s
+**✅ Passed** · 9.8 s
 
 **Steps**
 
@@ -311,9 +308,9 @@
 - ✅ Enter opens a folder
 - ✅ Alt+↑ goes up
 
-![TC-058: files](images/tc-058-files.webp)
+![TC-068: files](images/tc-068-files.webp)
 
-## TC-059 Dialogs with the standard keys
+## TC-069 Dialogs with the standard keys
 
 **✅ Passed** · 2.0 s
 
@@ -333,9 +330,9 @@
 - ✅ Enter in a field presses the main button
 - ✅ in the list of forwards Enter adds the forward
 
-![TC-059: Dialogs with the standard keys](images/tc-059.webp)
+![TC-069: Dialogs with the standard keys](images/tc-069.webp)
 
-## TC-060 F5, F6, F10, F11, Shift+F10, menu key, scrolling
+## TC-070 F5, F6, F10, F11, Shift+F10, menu key, scrolling
 
 **✅ Passed** · 8.0 s
 
@@ -358,9 +355,9 @@
 - ✅ a full-screen program gets F6, F10 and F11 itself
 - ✅ F5 and Ctrl+R never reload the window under the terminals
 
-![TC-060: F5, F6, F10, F11, Shift+F10, menu key, scrolling](images/tc-060.webp)
+![TC-070: F5, F6, F10, F11, Shift+F10, menu key, scrolling](images/tc-070.webp)
 
-## TC-061 Print, save as, close and reopen
+## TC-071 Print, save as, close and reopen
 
 **✅ Passed** · 4.0 s
 
@@ -380,19 +377,58 @@
 - ✅ Alt+Enter: the settings of the current session
 - ✅ nothing to reopen is explained
 
-![TC-061: Print, save as, close and reopen](images/tc-061.webp)
+![TC-071: Print, save as, close and reopen](images/tc-071.webp)
 
-## TC-062 Keys are readable in every theme
+## TC-072 Keys are readable in every theme
 
-**✅ Passed** · 6.8 s
+**✅ Passed** · 12.0 s
 
 **Steps**
 
-1. Choose each of the 12 themes
+1. Choose each of the 22 themes
 2. Measure the contrast of the keys
 
 **Checked results**
 
-- ✅ keys and the marked entry are readable in all 12 themes
+- ✅ keys and the marked entry are readable in all 22 themes
 
-![TC-062: light](images/tc-062-light.webp)
+![TC-072: light](images/tc-072-light.webp)
+
+## TC-073 Every shortcut does what it did before
+
+**✅ Passed** · 103.2 s
+
+**Steps**
+
+1. Press 179 key combinations with the focus in a terminal, in the slim view and with all toolbars
+2. Compare what happens with the list recorded from version 1.1.56
+
+**Checked results**
+
+- ✅ slim view: 137 of 179 key combinations do something, each as recorded
+- ✅ all toolbars: 137 of 179 key combinations do something, each as recorded
+
+![TC-073: Every shortcut does what it did before](images/tc-073.webp)
+
+## TC-074 Alt+A and Alt+W open their menus
+
+**✅ Passed** · 2.2 s
+
+**Steps**
+
+1. Press Alt+A and Alt+W in the slim view
+2. Look at the entries
+3. Turn AI off and press them again
+
+**Checked results**
+
+- ✅ Alt+A opens its menu although it has no button
+- ✅ Alt+W opens its menu although it has no button
+- ✅ Alt+W also lists the open tabs
+- ✅ with AI off there is no Brain menu
+- ✅ ... and the other one still works
+- ✅ the menus write nothing in the terminal
+
+![TC-074: alt a](images/tc-074-alt-a.webp)
+
+![TC-074: alt w](images/tc-074-alt-w.webp)

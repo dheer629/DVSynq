@@ -1,6 +1,7 @@
 """DVSynq AI 1.0: brand, migration, dvsynq.yaml, dvsynq.db history, Kube command builder, Pulse parser, SCP, CLI."""
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -16,7 +17,7 @@ from dvsynq.history import History  # noqa: E402
 
 
 def test_brand_identity():
-    assert APP_NAME == "DVSynq AI" and __version__ == "1.2.1"
+    assert APP_NAME == "DVSynq AI" and __version__ == "1.3.0"
     assert brand.TAGLINE == "Think. Connect. Command." and brand.DEVELOPER == "Dheeraj Vishwakarma"
     assert brand.LINKEDIN == "https://www.linkedin.com/in/dheeraj-vishwakarma-61350918"
     assert brand.COLOURS == {"midnight_black": "#07090D", "electric_cyan": "#00E5FF", "neon_violet": "#A855F7"}
@@ -208,6 +209,19 @@ def test_every_terminal_scheme_is_readable():
             if n in ("black", "white", "brightBlack", "brightWhite"):
                 continue
             assert cr(c, v["bg"]) >= 3.0, f"{k}.{n} {c} on {v['bg']} = {cr(c, v['bg']):.2f}"
+    # the ten themes of 1.3 promise more: text 7:1, every colour 4.5:1, dim grey 3:1, also in the window
+    css = (ROOT / "dvsynq" / "static" / "app.css").read_text(encoding="utf-8")
+    new = "graphite paper arctic deep-sea pine ember aurora ink blueprint clear-sight".split()
+    for k in new:
+        v = t[k]
+        assert cr(v["fg"], v["bg"]) >= 7, k
+        for n, c in zip(names[1:], v["ansi"][1:]):
+            assert cr(c, v["bg"]) >= (3 if n == "brightBlack" else 4.5), f"{k}.{n} {cr(c, v['bg']):.2f}"
+        w = dict(re.findall(r"--(\w+):(#\w{6})", re.search(r"body\.theme-" + k + r"\{([^}]*)\}", css).group(1)))
+        assert w["term"] == v["bg"]
+        for b in ("bg", "bg2", "bg3", "term"):
+            assert cr(w["fg"], w[b]) >= 7 and all(cr(w[c], w[b]) >= 4.5 for c in ("mut", "acc", "ok", "warn", "err")), f"{k} on --{b}"
+        assert cr(w["pri"], w["acc"]) >= 4.5, k
 
 
 def test_transfer_local_side(tmp_path):

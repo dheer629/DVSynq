@@ -26,6 +26,17 @@ body.theme-solarized-dark{--bg:#00252e;--bg2:#002b36;--bg3:#073642;--bd:#0d4a57;
 body.theme-dracula{--bg:#21222c;--bg2:#282a36;--bg3:#343746;--bd:#44475a;--fg:#f8f8f2;--mut:#a5a9c4;--acc:#bd93f9;--acc2:#ff79c6;--term:#282a36}
 body.theme-nord{--bg:#272c36;--bg2:#2e3440;--bg3:#3b4252;--bd:#434c5e;--fg:#eceff4;--mut:#a3adbf;--acc:#88c0d0;--acc2:#b48ead;--term:#2e3440}
 body.theme-matrix{--bg:#020a02;--bg2:#051205;--bg3:#0a1f0a;--bd:#164d16;--fg:#b7f7b7;--mut:#5fa35f;--acc:#22c55e;--term:#000800}
+/* Ten themes with a style of their own (1.3): colours here, shapes in .st-* at the end of this file */
+body.theme-graphite{--bg:#141517;--bg2:#1b1c1f;--bg3:#27292d;--bd:#33363b;--fg:#e8e9eb;--mut:#a0a4ab;--acc:#8ab4f8;--acc2:#5a8fe0;--ok:#7bc88f;--warn:#e3b566;--err:#f28b82;--term:#17181a;--pri:#0c1a2e;color-scheme:dark}
+body.theme-paper{--bg:#f4f0e7;--bg2:#fbf8f1;--bg3:#ebe5d8;--bd:#d6cebd;--fg:#2b2721;--mut:#686052;--acc:#94411f;--acc2:#4f6b3a;--ok:#3f6b2c;--warn:#8a5a00;--err:#a8281e;--term:#fbf8f1;--pri:#ffffff;color-scheme:light}
+body.theme-arctic{--bg:#eef3f8;--bg2:#ffffff;--bg3:#e1e9f1;--bd:#cbd7e3;--fg:#17222e;--mut:#4f6173;--acc:#0b63c4;--acc2:#0a7a78;--ok:#0e7048;--warn:#875400;--err:#bd2236;--term:#ffffff;--pri:#ffffff;color-scheme:light}
+body.theme-deep-sea{--bg:#071a26;--bg2:#0b2331;--bg3:#123243;--bd:#1d4256;--fg:#e1f0f5;--mut:#8fb0be;--acc:#2dd4bf;--acc2:#38a3e0;--ok:#4ade9b;--warn:#f5c563;--err:#ff8080;--term:#081e2b;--pri:#04201d;color-scheme:dark}
+body.theme-pine{--bg:#151c18;--bg2:#1b2420;--bg3:#27332d;--bd:#34433b;--fg:#e2e8dd;--mut:#a0aea3;--acc:#a3c585;--acc2:#7fa8a0;--ok:#9ccc8a;--warn:#dfbd72;--err:#ea8f80;--term:#18201c;--pri:#16200f;color-scheme:dark}
+body.theme-ember{--bg:#181210;--bg2:#211916;--bg3:#31251f;--bd:#46362d;--fg:#f5e9e0;--mut:#bda698;--acc:#ffa94d;--acc2:#ff7a59;--ok:#a9cf6b;--warn:#ffd166;--err:#ff7f6e;--term:#1a1412;--pri:#241300;color-scheme:dark}
+body.theme-aurora{--bg:#0e0c1c;--bg2:#151228;--bg3:#211d3b;--bd:#352f58;--fg:#ece9fb;--mut:#a59fc7;--acc:#7cf5c4;--acc2:#b28dff;--ok:#7cf5a4;--warn:#ffd479;--err:#ff7fa3;--term:#0f0d1f;--pri:#052317;color-scheme:dark}
+body.theme-ink{--bg:#f7f7f7;--bg2:#ffffff;--bg3:#ececec;--bd:#d0d0d0;--fg:#111111;--mut:#595959;--acc:#111111;--acc2:#444444;--ok:#17692c;--warn:#7d5200;--err:#b3201f;--term:#ffffff;--pri:#ffffff;color-scheme:light}
+body.theme-blueprint{--bg:#0c2344;--bg2:#112c54;--bg3:#1a3b6b;--bd:#2f5690;--fg:#eef5ff;--mut:#a9c3e6;--acc:#ffffff;--acc2:#7fc4ff;--ok:#8ff0b5;--warn:#ffe07a;--err:#ffa39a;--term:#0d2649;--pri:#0c2344;color-scheme:dark}
+body.theme-clear-sight{--bg:#101418;--bg2:#171c22;--bg3:#242b33;--bd:#3a444f;--fg:#f2f5f8;--mut:#aeb9c4;--acc:#56b4e9;--acc2:#e6a5cf;--ok:#56b4e9;--warn:#f0e442;--err:#ff9440;--term:#12161b;--pri:#04182a;color-scheme:dark}
 body.is-light .btn.primary,body.is-light .msg.user{color:#fff}
 body.theme-windows-light .btn.primary,body.theme-windows-light .msg.user{background:Highlight;color:HighlightText;border-color:Highlight}
 body.theme-windows-light #toolbar,body.theme-windows-light .dock,body.theme-windows-light .fwin{box-shadow:0 0 0 1px #e5e5e5}
@@ -165,6 +176,16 @@ h4.sub{margin:12px 4px 4px;color:var(--mut);font-size:11px;text-transform:upperc
 body{--current:#90dfff;--current-ink:#061829;--notice:#ffda86;--notice-ink:#291800}
 body.theme-dvsynq{--current:#60e9f6}
 body:is(.theme-light,.theme-windows-light,.theme-solarized-light){--current:#09396f;--current-ink:#fff;--notice:#763900;--notice-ink:#fff}
+body.theme-graphite{--current:#d9dce1;--current-ink:#141517}
+body.theme-paper{--current:#2b2721;--current-ink:#fbf8f1;--notice:#763900;--notice-ink:#fff}
+body.theme-arctic{--current:#0b4f9e;--current-ink:#ffffff;--notice:#763900;--notice-ink:#fff}
+body.theme-deep-sea{--current:#2dd4bf;--current-ink:#04201d}
+body.theme-pine{--current:#c8dcb2;--current-ink:#18201c}
+body.theme-ember{--current:#ffa94d;--current-ink:#241300}
+body.theme-aurora{--current:#b9a2ff;--current-ink:#130b2b}
+body.theme-ink{--current:#111111;--current-ink:#ffffff;--notice:#763900;--notice-ink:#fff}
+body.theme-blueprint{--current:#ffffff;--current-ink:#0c2344}
+body.theme-clear-sight{--current:#f0e442;--current-ink:#191700}
 #session-strip:not([hidden]){display:flex;align-items:center;flex:none;background:var(--bg2);border-bottom:1px solid var(--bd);gap:6px;padding:4px 6px}
 #tabbar{display:flex;min-width:0;flex:1;gap:4px;overflow-x:auto;scrollbar-width:thin;scrollbar-color:var(--mut) transparent}
 #tab-finder{flex:none;font-size:12px;height:32px}
@@ -828,8 +849,15 @@ body .approval.risk-danger{background:color-mix(in srgb,var(--rk-danger) 16%,var
 
 /* Futuristic look (future.js). Colours come from the theme, so it fits every one; text keeps its full contrast. */
 .hud{display:none}
-.future .tw .hud{display:flex;align-items:center;gap:9px;flex:none;height:23px;padding:0 10px;overflow:hidden;white-space:nowrap;font:11px var(--mono);letter-spacing:.06em;color:var(--mut);
-  background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 13%,var(--bg2)),var(--bg2) 45%,color-mix(in srgb,var(--acc2) 13%,var(--bg2)));border-bottom:1px solid color-mix(in srgb,var(--acc) 45%,transparent)}
+.info-line .tw .hud{display:flex;align-items:center;gap:10px;flex:none;height:23px;padding:0 10px;overflow:hidden;white-space:nowrap;font:11px var(--mono);letter-spacing:.02em;color:var(--mut);background:var(--bg2);border-bottom:1px solid var(--bd)}
+.future .tw .hud{background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 13%,var(--bg2)),var(--bg2) 45%,color-mix(in srgb,var(--acc2) 13%,var(--bg2)));border-bottom-color:color-mix(in srgb,var(--acc) 45%,transparent)}
+.hud [hidden]{display:none!important}
+.hud>[data-i]{flex:0 0 auto;cursor:pointer}.hud>[data-i]:hover{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+.hud>.hud-name,.hud>.hud-who,.hud>.hud-ctx,.hud>.hud-cmd,.hud>.hud-git,.hud>.hud-via{overflow:hidden;text-overflow:ellipsis;min-width:28px}
+.hud>.hud-name{flex-shrink:3}.hud>.hud-who{flex-shrink:2;color:var(--fg)}.hud>.hud-ctx,.hud>.hud-cmd,.hud>.hud-git,.hud>.hud-via{flex-shrink:1}
+.hud-root{display:none;color:#fff;background:#a3370a;padding:1px 6px;border-radius:3px}.hud.as-root .hud-root{display:inline}
+.hud [data-c=ok]{color:var(--ok)}.hud [data-c=bad]{color:var(--err);font-weight:700}.hud [data-c=run]{color:var(--warn)}
+.thx{color:inherit;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;font-family:var(--mono)}
 .hud-led{width:7px;height:7px;flex:none;transform:rotate(45deg);background:var(--warn);box-shadow:0 0 7px var(--warn)}
 .hud-state{color:var(--warn);font-weight:700}
 .hud[data-st=connected] .hud-led,.hud[data-st=running] .hud-led{background:var(--ok);box-shadow:0 0 7px var(--ok)}
@@ -838,14 +866,18 @@ body .approval.risk-danger{background:color-mix(in srgb,var(--rk-danger) 16%,var
 .hud[data-st=error] .hud-state,.hud[data-st=closed] .hud-state{color:var(--err)}
 .hud[data-st=connecting] .hud-led{animation:hudpulse .9s ease-in-out infinite alternate}
 @keyframes hudpulse{to{opacity:.25}}
-.hud-name{color:var(--fg);overflow:hidden;text-overflow:ellipsis;min-width:30px}
-.hud-line{flex:1;min-width:10px;height:1px;background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 60%,transparent),transparent 40%,transparent 60%,color-mix(in srgb,var(--acc2) 60%,transparent))}
+.hud-name{color:var(--fg);font-weight:600}
+.hud-line{flex:1;min-width:6px;height:1px}
+.future .hud-line{background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 60%,transparent),transparent 40%,transparent 60%,color-mix(in srgb,var(--acc2) 60%,transparent))}
 .hud canvas{flex:none;width:120px;height:14px}
-.hud-rate{min-width:78px;text-align:right;color:var(--acc)}
+.hud-rate{min-width:70px;text-align:right;color:var(--acc)}
 .tw{container-type:inline-size}
-@container (max-width:620px){.hud canvas,.hud-size{display:none}}
-@container (max-width:430px){.hud-up,.hud-rate{display:none!important}}
-.future #terms:not(.view-tabs) .tw .hud{display:none}                    /* grid and split view have a header of their own */
+/* narrow terminals keep what matters most: state, production, root, place, last command, errors */
+@container (max-width:1050px){.hud canvas,.hud-size{display:none}}
+@container (max-width:860px){.hud-up,.hud-via,.hud-ping{display:none}}
+@container (max-width:700px){.hud-rate,.hud-git,.hud-name{display:none}}
+@container (max-width:430px){.hud-tun,.hud-rec,.hud-ctx{display:none}}
+.info-line #terms:not(.view-tabs) .tw .hud{display:none}                    /* grid and split view have a header of their own */
 .future .tw .tx{position:relative;background:
   linear-gradient(color-mix(in srgb,var(--acc) 5%,transparent) 1px,transparent 1px) 0 0/34px 34px,
   linear-gradient(90deg,color-mix(in srgb,var(--acc) 5%,transparent) 1px,transparent 1px) 0 0/34px 34px,
@@ -880,10 +912,9 @@ body .approval.risk-danger{background:color-mix(in srgb,var(--rk-danger) 16%,var
 .hud-prod{display:none;color:#fff;background:#b3122f;padding:1px 7px;border-radius:3px;letter-spacing:.08em}
 .tw.prod .hud-prod{display:inline}
 .future .tw.prod{--acc:#ff3b5c;--acc2:#ff7a45}
+.info-line .tw.prod .hud{border-bottom-color:#ff3b5c}
 html:not(.future) .tw.prod .tx{box-shadow:inset 0 2px 0 #ff3b5c}
-.hud-ctx{color:var(--acc);overflow:hidden;text-overflow:ellipsis;flex:0 1 auto}.hud-cmd{color:var(--mut)}
-.hud-ctx:empty,.hud-cmd:empty{display:none}
-@container (max-width:760px){.hud-ctx,.hud-cmd{display:none}}
+.hud-ctx{color:var(--acc)}
 #dk-q{width:100%;font-size:15px;padding:9px 12px}#dk-areas{gap:4px;margin:8px 0}#dk-areas .btn.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
 .dk{display:grid;grid-template-columns:minmax(220px,5fr) minmax(260px,6fr);gap:12px;height:min(52vh,470px)}
 #dk-list{overflow:auto;border:1px solid var(--bd);border-radius:6px}
@@ -978,3 +1009,58 @@ html.no-typebar #typebar{display:none!important}
 html.ui-minimal #btn-multitab{display:none}
 #sess-tree .btn{white-space:normal;max-width:100%}
 #hotbar.find-only>:not(.hb-find){display:none}#hotbar.find-only .hb-find{flex:1 1 auto}
+
+/* Theme gallery */
+.th-win #th-kind{align-items:center;gap:8px;margin-bottom:10px}
+#th-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:10px;max-height:min(62vh,640px);overflow:auto;padding:3px}
+.thc{display:flex;flex-direction:column;gap:2px;text-align:left;padding:6px 6px 8px;background:var(--bg);color:var(--fg);border:1px solid var(--bd);border-radius:8px;cursor:pointer}
+.thc[hidden]{display:none}.thc:hover{border-color:var(--mut)}
+.thc.sel,.thc:focus-visible{outline:2px solid var(--acc);outline-offset:0;border-color:var(--acc)}
+.thc.sel b::after{content:" ✓";color:var(--acc)}
+.thc b,.thc small{padding:0 3px}.thc small{color:var(--mut);font-size:11.5px;line-height:1.3}
+.thp{display:block;border:1px solid var(--bd);border-radius:5px;overflow:hidden;background:var(--t);margin-bottom:4px}
+.thb{display:flex;gap:4px;align-items:center;height:20px;padding:0 5px;background:var(--b)}
+.thb i{width:34px;height:10px;background:color-mix(in srgb,var(--f) 22%,var(--b));border-radius:3px}.thb i.on{background:var(--a)}
+.tht{display:block;padding:6px 7px 8px;font:11px/1.5 var(--mono);color:var(--f);white-space:nowrap;overflow:hidden}
+.p-pill .thb i{border-radius:9px}.p-block .thb i{border-radius:0;height:20px}.p-block .thb{gap:0;padding-left:0}.p-line .thb i{background:none;border-radius:0;border-bottom:1px solid color-mix(in srgb,var(--f) 35%,transparent)}.p-line .thb i.on{border-bottom:2px solid var(--a)}
+.p-flat .thb i{background:none}.p-flat .thb i.on{background:color-mix(in srgb,var(--a) 34%,var(--b));border-radius:4px}.p-glow .thb i.on{box-shadow:0 0 8px var(--a)}
+
+/* Shapes of the ten new themes. Only looks: sizes of rows and places of buttons stay. */
+.st .btn.primary,.st .msg.user,.st .seg button.on,.st .btn.toggle.on{background:var(--acc);border-color:var(--acc);color:var(--pri)!important;font-weight:600}
+.st .msg.user .chip{color:inherit;background:color-mix(in srgb,var(--pri) 14%,transparent);border-color:color-mix(in srgb,var(--pri) 35%,transparent)}
+.st ::selection{background:color-mix(in srgb,var(--acc) 32%,transparent)}
+.st #toolbar{background:var(--bg2)}
+.st #terms .tw.active .th{background:var(--current);color:var(--current-ink)}
+.st .dghost{color:var(--pri)}
+/* flat: no lines, only surfaces */
+.st-flat #session-strip:not([hidden]),.st-flat #toolbar,.st-flat #statusbar,.st-flat .tw .hud{border-color:transparent}
+.st-flat .tab{background:transparent;border-color:transparent}.st-flat .tab:hover{background:var(--bg3);border-color:transparent}
+.st-flat .tab.active{background:color-mix(in srgb,var(--acc) 24%,var(--bg2));color:var(--fg);border-color:transparent}
+.st-flat .tab.active .current-tag{background:var(--current);color:var(--current-ink)}.st-flat .tab.active input[type=checkbox]{accent-color:var(--acc)}
+.st-flat .btn:not(.primary):not(.on){border-color:transparent}.st-flat .modal,.st-flat #ctxmenu{border-color:var(--bd)}
+/* line: hairlines and an underline, like a printed page */
+.st-line .tab{background:transparent;border-color:transparent;border-radius:0;border-bottom:2px solid transparent}
+.st-line .tab:hover{border-color:transparent transparent var(--mut)}
+.st-line .tab.active{background:transparent;color:var(--fg);border-color:transparent transparent var(--current)}
+.st-line .tab.active .current-tag{background:var(--current);color:var(--current-ink)}.st-line .tab.active input[type=checkbox]{accent-color:var(--current)}
+.st-line :is(.btn,.icon,input,select,textarea,.modal,#ctxmenu,#ctxmenu div,.card,.tool,.msg,.toolcard,.toast,.seg,.current-tag){border-radius:2px}
+.st-line .btn:not(.primary):not(.on){background:transparent}
+.st-line .hud-led{border-radius:50%;box-shadow:none!important}
+/* pill: round shapes, facts as chips */
+.st-pill .tab{border-radius:17px;padding-left:14px}.st-pill .tab .cbar{left:6px;top:9px;bottom:9px}.st-pill .tab .x{border-radius:50%}
+.st-pill :is(.btn,.icon,.seg,input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),select){border-radius:15px}
+.st-pill :is(.modal,.msg,.card,.toast,#ctxmenu){border-radius:14px}.st-pill #ctxmenu div{border-radius:9px}
+.st-pill .current-tag{border-radius:9px}.st-pill .hud-led{border-radius:50%;box-shadow:none!important}
+.info-line .st-pill .tw .hud{height:25px;gap:5px}
+.st-pill .hud>span[data-i]{background:var(--bg3);border-radius:9px;padding:1px 9px;line-height:16px}.st-pill .hud>.hud-rate{min-width:0}
+/* block: solid fields side by side */
+.st-block :is(.tab,.btn,.icon,.seg,input,select,textarea,.modal,#ctxmenu,#ctxmenu div,.card,.tool,.msg,.toolcard,.toast,.current-tag,.tab .x,.hud-prod,.hud-root){border-radius:0}
+.st-block #tabbar{gap:1px}.st-block .tab{border-color:transparent}
+.info-line .st-block .tw .hud{padding:0;gap:1px}
+.st-block .hud-led{display:none}.st-block .hud-state{align-self:stretch;display:flex;align-items:center;padding:0 10px;background:var(--warn);color:var(--bg)!important}
+.st-block .hud[data-st=connected] .hud-state,.st-block .hud[data-st=running] .hud-state{background:var(--ok)}
+.st-block .hud[data-st=error] .hud-state,.st-block .hud[data-st=closed] .hud-state{background:var(--err)}
+.st-block .hud>span[data-i]{background:var(--bg3);padding:0 9px;line-height:23px;height:23px}.st-block .hud canvas{margin:0 6px}
+.st-block .hud-prod,.st-block .hud-root{line-height:23px;padding:0 9px}
+.theme-blueprint .tw .tx,.theme-blueprint #empty{background:linear-gradient(#7fc4ff14 1px,transparent 1px) 0 0/26px 26px,linear-gradient(90deg,#7fc4ff14 1px,transparent 1px) 0 0/26px 26px,var(--tbg,var(--term))}
+.theme-blueprint .tw .tx .xterm,.theme-blueprint .tw .xterm .xterm-viewport,.theme-blueprint .tw .xterm .xterm-scrollable-element{background-color:transparent!important}

@@ -157,11 +157,22 @@ class Tab:
             "connection_id": self.connection_id, "connected_at": self.connected_at, "bytes_in": self.bytes_in, "bytes_out": self.bytes_out,
             "supports_sftp": bool(t and t.supports_sftp and self.status == "connected"),
             "supports_exec": bool(t and self.status == "connected"),
-            "recording": self.recording is not None, "latency_ms": self.latency_ms,
+            "recording": self.recording is not None, "logging": self.log_fh is not None, "via": self.via(), "port": self.session.get("port"), "latency_ms": self.latency_ms,
             "tunnels": [tn.info() for tn in self.tunnels],
             "view": {k: self.session.get(k) for k in VIEW_KEYS if self.session.get(k)},
             "lines": len(self.lines), "prod": production(self.session, self.title),
         }
+
+    def via(self) -> str:
+        """How the connection gets there: the jump host or the proxy, without any password."""
+        s = self.session
+        px = s.get("proxy") or {}
+        if s.get("jump_session"):
+            other = self.mgr.store.find_session(s["jump_session"])
+            return other["name"] if other else str((s.get("jump") or {}).get("host") or s["jump_session"])
+        if px.get("type") and px["type"] != "none" and px.get("host"):
+            return f"{px['type']} {px['host']}:{px.get('port') or ''}".rstrip(":")
+        return ""
 
     @property
     def stream_end(self) -> int:
@@ -1016,6 +1027,7 @@ class TabManager:
         if tab.log_fh:
             tab.log_fh.close()
             tab.log_fh = None
+            self._changed(tab)
 
     # --------------------------------------------------------------- macros
     def start_recording(self, tab: Tab) -> None:

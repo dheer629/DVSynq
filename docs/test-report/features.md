@@ -1,4 +1,4 @@
-# Features of DVSynq 1.2.1
+# Features of DVSynq 1.3.0
 
 [Test report](README.md)
 
@@ -10,7 +10,7 @@ This list is read from the running application, so nothing is missing. The tests
 |---|---|
 | File | New session…, Connect to a host…, Import sessions / restore configuration…, Export configuration (backup)…, Credential vault…, Session layouts…, Session logs…, Export output of terminals…, Print…, Settings… |
 | Edit | Copy, Paste, Select all, Find in this tab…, Find in all tabs…, Go to line…, Toggle bookmark, Clear scrollback, Pass Ctrl and Alt keys to shell |
-| View | Sessions, Tunnels, Snippets, File transfer, Kubernetes, Health, Memory, Documents, Tabs, Grid, Split vertical, Split horizontal, Command bar, Format bar, Toolbar, Focus terminals, Full screen, Reset view to default, Theme…, Futuristic look |
+| View | Sessions, Tunnels, Snippets, File transfer, Kubernetes, Health, Memory, Documents, Tabs, Grid, Split vertical, Split horizontal, Info line, Command bar, Format bar, Toolbar, Focus terminals, Full screen, Reset view to default, Theme…, Futuristic look |
 | Session | Change Settings…, Tunnels / port forwarding…, Check tunnels, Duplicate session, Reconnect, Save as session…, Open file transfer for this session, Record macro, Start logging, Stop logging, Reopen closed tab, Close tab, Close all tabs |
 | Tools | Commands…, Multi-tab…, Last output as table or tree…, Text tools…, Screenshot of this terminal, Network tools…, New MOP…, Check a MOP…, New cheat sheet…, Brain…, Diagnose…, AI settings…, AI features |
 | Help | Help, Keyboard shortcuts, Show the key of every button, Releases and updates on GitHub, Open data and log folder, About DVSynq AI |
@@ -67,7 +67,7 @@ This list is read from the running application, so nothing is missing. The tests
 
 | Page | Settings |
 |---|---|
-| General | App theme, Terminal colours, futuristic look: live header with speed and time online, glow and frame around the terminal, Tab colours, Backup & restore, Window layout, always start in the slim view, always show host/IP in the session tree, Default protocol, Default username, Keepalive (s), restore last layout at startup, open SFTP panel when an SSH session connects (MobaXterm) - off = plain terminal, like PuTTY, show live latency on tabs (sends an SSH keepalive every 20 s), ask before a red command is sent to a production system, confirm before closing connected tabs, log all sessions, timestamp every log line, save every new MOP to Memory (local RAG folder), save every new cheat sheet to Memory (local RAG folder), PuTTY path, WinSCP path |
+| General | App theme, Terminal colours, futuristic look: glow and frame around the terminal, in the themes that have it, info line above the terminal: user, folder, Kubernetes, last command, errors, tunnels (right-click it to choose), Tab colours, Backup & restore, Window layout, always start in the slim view, always show host/IP in the session tree, Default protocol, Default username, Keepalive (s), restore last layout at startup, open SFTP panel when an SSH session connects (MobaXterm) - off = plain terminal, like PuTTY, show live latency on tabs (sends an SSH keepalive every 20 s), ask before a red command is sent to a production system, confirm before closing connected tabs, log all sessions, timestamp every log line, save every new MOP to Memory (local RAG folder), save every new cheat sheet to Memory (local RAG folder), PuTTY path, WinSCP path |
 | Terminal | Font family, Font size, Scrollback lines, blinking cursor, copy on select (PuTTY), right-click pastes (Shift+right-click for menu) |
 | Highlighting | keyword highlighting enabled, Aa, on, Aa, on, Aa, on, Aa, on |
 | AI agent | AI features, Provider, Custom & local, Browser, API key, Model, free, tools, Mode, stream replies (with Stop), redact secrets before sending to AI, pseudonymize subscriber IDs (IMSI/MSISDN/IMEI), full output to AI (no truncation, more tokens), send attached images / PDFs to the model (vision); text is always extracted locally, Advanced Base URL Temperature Max tokens (0=auto) Max steps Max output chars Proxy CA bundle (PEM) Timeout (s) Extra dangerous regex Extra safe prefixes, Base URL, Temperature, Max tokens (0=auto), Max steps, Max output chars, Proxy, CA bundle (PEM), Timeout (s), Extra dangerous regex, Extra safe prefixes |
@@ -85,6 +85,7 @@ This list is read from the running application, so nothing is missing. The tests
 |---|---|
 | `Alt / F10` | Show a key on every button, also in dialogs. Type it to press the button |
 | `Alt+F / E / V / S / T / H` | Open a menu. Then type the underlined letter |
+| `Alt+W` | Menu of tabs and views |
 | `↑ / ↓ / Enter / Esc` | Move in a menu / choose / close |
 | `Shift+F10 / Menu key` | Right-click menu of the terminal, session or panel |
 | `F6 / Shift+F6` | Next / previous part of the window |
@@ -122,6 +123,7 @@ This list is read from the running application, so nothing is missing. The tests
 | `Ctrl+Shift+O / U` | Change settings / check tunnels |
 | `Ctrl+Shift+I / X` | Import / export configuration |
 | `Ctrl+Shift+F9` | Start / stop macro recording |
+| `Alt+A` | Menu of Brain |
 | `Ctrl+Shift+A` | Open or close Brain |
 | `Ctrl+Shift+E` | Explain the selected text |
 | `Enter / Ctrl+Enter` | Main / second button: Send, Queue or Send now |
@@ -168,8 +170,8 @@ This list is read from the running application, so nothing is missing. The tests
 
 | Kind | Choices |
 |---|---|
-| Window | DVSynq (brand default) – midnight black, cyan, violet, System (follow Windows light/dark), Windows light – white, system colours, Windows dark, GitHub light, Midnight, Solarized light, Solarized dark, Dracula, Nord, High contrast, Matrix |
-| Terminal | Match app theme, DVSynq brand, White (system colours), One Half Light, Campbell (Windows Terminal), PuTTY classic, Midnight, Solarized light, Solarized dark, Dracula, Nord, High contrast, Matrix |
+| Window | DVSynq (brand default) – midnight black, cyan, violet, System (follow Windows light/dark), Windows light – white, system colours, Windows dark, GitHub light, Midnight, Solarized light, Solarized dark, Dracula, Nord, High contrast, Matrix, Graphite – neutral grey, quiet and flat, Paper – warm white, for long reading, Arctic – cool white with soft round shapes, Deep sea – navy with teal, round, Pine – quiet green, easy on the eyes, Ember – warm dark with amber blocks, Aurora – violet and green with a glow, Ink – black on white, colour only for a status, Blueprint – engineering blue on a grid, Clear sight – safe for colour blindness |
+| Terminal | Match app theme, DVSynq brand, White (system colours), One Half Light, Campbell (Windows Terminal), PuTTY classic, Midnight, Solarized light, Solarized dark, Dracula, Nord, High contrast, Matrix, Graphite, Paper, Arctic, Deep sea, Pine, Ember, Aurora, Ink, Blueprint, Clear sight |
 
 ## AI providers
 

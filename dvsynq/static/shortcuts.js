@@ -271,6 +271,7 @@ function shortcutGroups() {
     "Keys for every button and option": [
       ["Alt / F10","Show a key on every button, also in dialogs. Type it to press the button"],
       ["Alt+F / E / V / S / T / H","Open a menu. Then type the underlined letter"],
+      ["Alt+W","Menu of tabs and views"],
       ["↑ / ↓ / Enter / Esc","Move in a menu / choose / close"],
       ["Shift+F10 / Menu key","Right-click menu of the terminal, session or panel"],
       ["F6 / Shift+F6","Next / previous part of the window"],
@@ -304,6 +305,7 @@ function shortcutGroups() {
       ["Ctrl+Shift+I / X","Import / export configuration"],["Ctrl+Shift+F9","Start / stop macro recording"]
     ],
     ...(aiOn() ? {"Brain (AI)": [
+      ["Alt+A","Menu of Brain"],
       ["Ctrl+Shift+A","Open or close Brain"],["Ctrl+Shift+E","Explain the selected text"],["Enter / Ctrl+Enter","Main / second button: Send, Queue or Send now"],["Shift+Enter","New line"],
       ["Alt+Y / Alt+N","Approve / reject a command"],["↑ in an empty box","Edit your last message"],["Esc in an empty box","Stop the task"]
     ]} : {}),

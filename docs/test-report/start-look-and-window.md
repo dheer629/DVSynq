@@ -1,6 +1,6 @@
 # Start, look and window
 
-[Test report](README.md) · 49 test cases
+[Test report](README.md) · 59 test cases
 
 ## TC-001 Start DVSynq (empty workspace)
 
@@ -20,7 +20,7 @@
 
 ## TC-002 Brand: home screen (logo, tagline, Import / Export / New session)
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -39,7 +39,7 @@
 
 ## TC-003 Brand: subtle toolbar + status bar (name and LinkedIn only in About)
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.1 s
 
 **Steps**
 
@@ -48,7 +48,7 @@
 
 **Checked results**
 
-- ✅ status bar: just 'DVSynq AI v1.2.1' (opens About)
+- ✅ status bar: just 'DVSynq AI v1.3.0' (opens About)
 - ✅ toolbar: no name or LinkedIn; Import and Export visible with their words
 - ✅ toolbar module buttons: Brain, Transfer, Kube, Pulse, Memory
 - ✅ every toolbar control fits and nothing overlaps
@@ -69,7 +69,7 @@
 
 **Checked results**
 
-- ✅ About shows v1.2.1
+- ✅ About shows v1.3.0
 - ✅ About shows Data folder
 - ✅ About shows Dheeraj Vishwakarma
 - ✅ and no table of invented product names
@@ -94,7 +94,7 @@
 
 ## TC-006 Brand: theme (Midnight Black, Electric Cyan, Neon Violet)
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -149,7 +149,7 @@
 
 ## TC-009 Slim view: menus, box and sessions; Ctrl+F1 for the toolbar
 
-**✅ Passed** · 3.1 s
+**✅ Passed** · 3.0 s
 
 **Steps**
 
@@ -179,7 +179,8 @@
 
 **Steps**
 
-1. Choose View > Theme > Windows light
+1. Open View > Theme
+2. Click Windows light
 
 **Checked results**
 
@@ -424,7 +425,190 @@
 
 ![TC-023: Theme gallery: matrix](images/tc-023.webp)
 
-## TC-024 System theme follows Windows light/dark mode live (white CLI in light mode)
+## TC-024 Theme gallery: graphite
+
+**✅ Passed** · 0.8 s
+
+**Steps**
+
+1. Choose the theme
+2. Look at window, panels and terminal
+
+**Checked results**
+
+- ✅ graphite applied
+- ✅ terminal (CLI) really renders the scheme background #17181a
+- ✅ distinct look (toolbar colour + accent differ from every other theme)
+- ✅ coloured CLI output visible in the terminal
+
+![TC-024: Theme gallery: graphite](images/tc-024.webp)
+
+## TC-025 Theme gallery: paper
+
+**✅ Passed** · 0.8 s
+
+**Steps**
+
+1. Choose the theme
+2. Look at window, panels and terminal
+
+**Checked results**
+
+- ✅ paper applied
+- ✅ terminal (CLI) really renders the scheme background #fbf8f1
+- ✅ white/light CLI background (#fbf8f1)
+- ✅ distinct look (toolbar colour + accent differ from every other theme)
+- ✅ coloured CLI output visible in the terminal
+
+![TC-025: Theme gallery: paper](images/tc-025.webp)
+
+## TC-026 Theme gallery: arctic
+
+**✅ Passed** · 0.8 s
+
+**Steps**
+
+1. Choose the theme
+2. Look at window, panels and terminal
+
+**Checked results**
+
+- ✅ arctic applied
+- ✅ terminal (CLI) really renders the scheme background #ffffff
+- ✅ white/light CLI background (#ffffff)
+- ✅ distinct look (toolbar colour + accent differ from every other theme)
+- ✅ coloured CLI output visible in the terminal
+
+![TC-026: Theme gallery: arctic](images/tc-026.webp)
+
+## TC-027 Theme gallery: deep-sea
+
+**✅ Passed** · 0.8 s
+
+**Steps**
+
+1. Choose the theme
+2. Look at window, panels and terminal
+
+**Checked results**
+
+- ✅ deep-sea applied
+- ✅ terminal (CLI) really renders the scheme background #081e2b
+- ✅ distinct look (toolbar colour + accent differ from every other theme)
+- ✅ coloured CLI output visible in the terminal
+
+![TC-027: Theme gallery: deep-sea](images/tc-027.webp)
+
+## TC-028 Theme gallery: pine
+
+**✅ Passed** · 0.8 s
+
+**Steps**
+
+1. Choose the theme
+2. Look at window, panels and terminal
+
+**Checked results**
+
+- ✅ pine applied
+- ✅ terminal (CLI) really renders the scheme background #18201c
+- ✅ distinct look (toolbar colour + accent differ from every other theme)
+- ✅ coloured CLI output visible in the terminal
+
+![TC-028: Theme gallery: pine](images/tc-028.webp)
+
+## TC-029 Theme gallery: ember
+
+**✅ Passed** · 0.8 s
+
+**Steps**
+
+1. Choose the theme
+2. Look at window, panels and terminal
+
+**Checked results**
+
+- ✅ ember applied
+- ✅ terminal (CLI) really renders the scheme background #1a1412
+- ✅ distinct look (toolbar colour + accent differ from every other theme)
+- ✅ coloured CLI output visible in the terminal
+
+![TC-029: Theme gallery: ember](images/tc-029.webp)
+
+## TC-030 Theme gallery: aurora
+
+**✅ Passed** · 0.8 s
+
+**Steps**
+
+1. Choose the theme
+2. Look at window, panels and terminal
+
+**Checked results**
+
+- ✅ aurora applied
+- ✅ terminal (CLI) really renders the scheme background #0f0d1f
+- ✅ distinct look (toolbar colour + accent differ from every other theme)
+- ✅ coloured CLI output visible in the terminal
+
+![TC-030: Theme gallery: aurora](images/tc-030.webp)
+
+## TC-031 Theme gallery: ink
+
+**✅ Passed** · 0.8 s
+
+**Steps**
+
+1. Choose the theme
+2. Look at window, panels and terminal
+
+**Checked results**
+
+- ✅ ink applied
+- ✅ terminal (CLI) really renders the scheme background #ffffff
+- ✅ white/light CLI background (#ffffff)
+- ✅ distinct look (toolbar colour + accent differ from every other theme)
+- ✅ coloured CLI output visible in the terminal
+
+![TC-031: Theme gallery: ink](images/tc-031.webp)
+
+## TC-032 Theme gallery: blueprint
+
+**✅ Passed** · 0.8 s
+
+**Steps**
+
+1. Choose the theme
+2. Look at window, panels and terminal
+
+**Checked results**
+
+- ✅ blueprint applied
+- ✅ terminal (CLI) really renders the scheme background #0d2649
+- ✅ distinct look (toolbar colour + accent differ from every other theme)
+- ✅ coloured CLI output visible in the terminal
+
+![TC-032: Theme gallery: blueprint](images/tc-032.webp)
+
+## TC-033 Theme gallery: clear-sight
+
+**✅ Passed** · 0.8 s
+
+**Steps**
+
+1. Choose the theme
+2. Look at window, panels and terminal
+
+**Checked results**
+
+- ✅ clear-sight applied
+- ✅ terminal (CLI) really renders the scheme background #12161b
+- ✅ distinct look (toolbar colour + accent differ from every other theme)
+- ✅ coloured CLI output visible in the terminal
+
+![TC-033: Theme gallery: clear-sight](images/tc-033.webp)
+
+## TC-034 System theme follows Windows light/dark mode live (white CLI in light mode)
 
 **✅ Passed** · 1.4 s
 
@@ -438,9 +622,9 @@
 - ✅ System theme + Windows dark mode -> Windows dark (dark CLI)
 - ✅ System theme + Windows light mode -> Windows light (white CLI)
 
-![TC-024: System theme follows Windows light/dark mode live (white CLI in light mode)](images/tc-024.webp)
+![TC-034: System theme follows Windows light/dark mode live (white CLI in light mode)](images/tc-034.webp)
 
-## TC-025 Windows High Contrast mode: app follows the system colours
+## TC-035 Windows High Contrast mode: app follows the system colours
 
 **✅ Passed** · 0.9 s
 
@@ -453,9 +637,9 @@
 - ✅ Windows High Contrast (forced colours) overrides the app theme with system colours
 - ✅ the CLI switches to a high-contrast scheme too
 
-![TC-025: Windows High Contrast mode: app follows the system colours](images/tc-025.webp)
+![TC-035: Windows High Contrast mode: app follows the system colours](images/tc-035.webp)
 
-## TC-026 Workspace: resize docks with splitters
+## TC-036 Workspace: resize docks with splitters
 
 **✅ Passed** · 1.1 s
 
@@ -470,9 +654,9 @@
 - ✅ double-click splitter restores default size
 - ✅ terminal re-fitted after resize
 
-![TC-026: Workspace: resize docks with splitters](images/tc-026.webp)
+![TC-036: Workspace: resize docks with splitters](images/tc-036.webp)
 
-## TC-027 Workspace: drag panels to dock bottom / onto another group
+## TC-037 Workspace: drag panels to dock bottom / onto another group
 
 **✅ Passed** · 1.7 s
 
@@ -488,9 +672,9 @@
 - ✅ bottom dock visible with Snippets tree
 - ✅ Tools dropped onto right group as a tab
 
-![TC-027: Workspace: drag panels to dock bottom / onto another group](images/tc-027.webp)
+![TC-037: Workspace: drag panels to dock bottom / onto another group](images/tc-037.webp)
 
-## TC-028 Workspace: split a dock into resizable panes
+## TC-038 Workspace: split a dock into resizable panes
 
 **✅ Passed** · 0.6 s
 
@@ -505,9 +689,9 @@
 - ✅ pane splitter resizes the stacked panes
 - ✅ panel ⋮ menu offers dock/float/split/close/reset
 
-![TC-028: Workspace: split a dock into resizable panes](images/tc-028.webp)
+![TC-038: Workspace: split a dock into resizable panes](images/tc-038.webp)
 
-## TC-029 Workspace: float a panel as a movable, resizable window
+## TC-039 Workspace: float a panel as a movable, resizable window
 
 **✅ Passed** · 2.2 s
 
@@ -523,9 +707,9 @@
 - ✅ window resized from its corner
 - ✅ floating SFTP still lists remote files
 
-![TC-029: Workspace: float a panel as a movable, resizable window](images/tc-029.webp)
+![TC-039: Workspace: float a panel as a movable, resizable window](images/tc-039.webp)
 
-## TC-030 Workspace: layout persists across restart + View menu
+## TC-040 Workspace: layout persists across restart + View menu
 
 **✅ Passed** · 3.7 s
 
@@ -542,9 +726,9 @@
 - ✅ floating window restored
 - ✅ View menu lists panels, docks, focus and Reset view
 
-![TC-030: Workspace: layout persists across restart + View menu](images/tc-030.webp)
+![TC-040: Workspace: layout persists across restart + View menu](images/tc-040.webp)
 
-## TC-031 Workspace: focus mode + Reset view (Ctrl+Shift+0)
+## TC-041 Workspace: focus mode + Reset view (Ctrl+Shift+0)
 
 **✅ Passed** · 1.5 s
 
@@ -560,11 +744,11 @@
 - ✅ saved layout file removed
 - ✅ default panels usable again
 
-![TC-031: Workspace: focus mode + Reset view (Ctrl+Shift+0)](images/tc-031.webp)
+![TC-041: Workspace: focus mode + Reset view (Ctrl+Shift+0)](images/tc-041.webp)
 
-## TC-032 Hot-button toolbar above the terminals
+## TC-042 Hot-button toolbar above the terminals
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -577,11 +761,11 @@
 - ✅ toolbar sits directly above the terminal area
 - ✅ every hot button has a tooltip
 
-![TC-032: Hot-button toolbar above the terminals](images/tc-032.webp)
+![TC-042: Hot-button toolbar above the terminals](images/tc-042.webp)
 
-## TC-033 Menu File: every entry
+## TC-043 Menu File: every entry
 
-**✅ Passed** · 5.1 s
+**✅ Passed** · 5.2 s
 
 **Steps**
 
@@ -603,11 +787,11 @@
 - ✅ File > Save tab output to file
 - ✅ Help > Open data and log folder
 
-![TC-033: Menu File: every entry](images/tc-033.webp)
+![TC-043: Menu File: every entry](images/tc-043.webp)
 
-## TC-034 Menu Edit: every entry
+## TC-044 Menu Edit: every entry
 
-**✅ Passed** · 6.6 s
+**✅ Passed** · 6.5 s
 
 **Steps**
 
@@ -630,11 +814,11 @@
 - ✅ Edit > Send Ctrl+C stops the command
 - ✅ Edit > Clear scrollback
 
-![TC-034: Menu Edit: every entry](images/tc-034.webp)
+![TC-044: Menu Edit: every entry](images/tc-044.webp)
 
-## TC-035 Menu Session: every entry
+## TC-045 Menu Session: every entry
 
-**✅ Passed** · 6.4 s
+**✅ Passed** · 6.2 s
 
 **Steps**
 
@@ -658,11 +842,11 @@
 - ✅ Session > Start logging, Stop logging: only what ran between them
 - ✅ Session > Close tab
 
-![TC-035: Menu Session: every entry](images/tc-035.webp)
+![TC-045: Menu Session: every entry](images/tc-045.webp)
 
-## TC-036 Menu View: every entry
+## TC-046 Menu View: every entry
 
-**✅ Passed** · 11.4 s
+**✅ Passed** · 12.0 s
 
 **Steps**
 
@@ -693,20 +877,22 @@
 - ✅ View > Focus terminals
 - ✅ View > Reset view to default
 - ✅ View > Theme lists the themes
+- ✅ View > Info line: off
+- ✅ View > Info line: on
 
-![TC-036: docs](images/tc-036-docs.webp)
+![TC-046: docs](images/tc-046-docs.webp)
 
-![TC-036: kb](images/tc-036-kb.webp)
+![TC-046: kb](images/tc-046-kb.webp)
 
-![TC-036: kube](images/tc-036-kube.webp)
+![TC-046: kube](images/tc-046-kube.webp)
 
-![TC-036: pulse](images/tc-036-pulse.webp)
+![TC-046: pulse](images/tc-046-pulse.webp)
 
-![TC-036: sftp](images/tc-036-sftp.webp)
+![TC-046: sftp](images/tc-046-sftp.webp)
 
-![TC-036: tunnels](images/tc-036-tunnels.webp)
+![TC-046: tunnels](images/tc-046-tunnels.webp)
 
-## TC-037 Menu Tools: every entry
+## TC-047 Menu Tools: every entry
 
 **✅ Passed** · 21.3 s
 
@@ -738,31 +924,31 @@
 - ✅ Tools > Multi-tab
 - ✅ Mirror my typing explains that it needs two checked terminals
 
-![TC-037: check a mop](images/tc-037-check-a-mop.webp)
+![TC-047: check a mop](images/tc-047-check-a-mop.webp)
 
-![TC-037: compare tabs](images/tc-037-compare-tabs.webp)
+![TC-047: compare tabs](images/tc-047-compare-tabs.webp)
 
-![TC-037: filter lines](images/tc-037-filter-lines.webp)
+![TC-047: filter lines](images/tc-047-filter-lines.webp)
 
-![TC-037: jwt decoder](images/tc-037-jwt-decoder.webp)
+![TC-047: jwt decoder](images/tc-047-jwt-decoder.webp)
 
-![TC-037: my commands](images/tc-037-my-commands.webp)
+![TC-047: my commands](images/tc-047-my-commands.webp)
 
-![TC-037: network tools](images/tc-037-network-tools.webp)
+![TC-047: network tools](images/tc-047-network-tools.webp)
 
-![TC-037: new cheat sheet](images/tc-037-new-cheat-sheet.webp)
+![TC-047: new cheat sheet](images/tc-047-new-cheat-sheet.webp)
 
-![TC-037: new mop](images/tc-037-new-mop.webp)
+![TC-047: new mop](images/tc-047-new-mop.webp)
 
-![TC-037: new tunnel](images/tc-037-new-tunnel.webp)
+![TC-047: new tunnel](images/tc-047-new-tunnel.webp)
 
-![TC-037: regex tester](images/tc-037-regex-tester.webp)
+![TC-047: regex tester](images/tc-047-regex-tester.webp)
 
-![TC-037: scripts](images/tc-037-scripts.webp)
+![TC-047: scripts](images/tc-047-scripts.webp)
 
-![TC-037: text tools](images/tc-037-text-tools.webp)
+![TC-047: text tools](images/tc-047-text-tools.webp)
 
-## TC-038 Menu AI: every entry
+## TC-048 Menu AI: every entry
 
 **✅ Passed** · 3.4 s
 
@@ -781,11 +967,11 @@
 - ✅ Tools > AI features turns them off
 - ✅ Tools > AI features turns them on again
 
-![TC-038: Menu AI: every entry](images/tc-038.webp)
+![TC-048: Menu AI: every entry](images/tc-048.webp)
 
-## TC-039 Menu Window: every entry
+## TC-049 Menu Window: every entry
 
-**✅ Passed** · 6.0 s
+**✅ Passed** · 6.1 s
 
 **Steps**
 
@@ -813,9 +999,9 @@
 - ✅ File > Print… prints the terminal
 - ✅ Window > Close all tabs asks, then closes
 
-![TC-039: Menu Window: every entry](images/tc-039.webp)
+![TC-049: Menu Window: every entry](images/tc-049.webp)
 
-## TC-040 Menu Help: every entry
+## TC-050 Menu Help: every entry
 
 **✅ Passed** · 3.2 s
 
@@ -832,13 +1018,13 @@
 - ✅ Help > Releases and updates opens the project page
 - ✅ Help > Open data and log folder
 
-![TC-040: about dvsynq ai](images/tc-040-about-dvsynq-ai.webp)
+![TC-050: about dvsynq ai](images/tc-050-about-dvsynq-ai.webp)
 
-![TC-040: help](images/tc-040-help.webp)
+![TC-050: help](images/tc-050-help.webp)
 
-![TC-040: keyboard shortcuts](images/tc-040-keyboard-shortcuts.webp)
+![TC-050: keyboard shortcuts](images/tc-050-keyboard-shortcuts.webp)
 
-## TC-041 Menus with the keyboard (Alt+letter, arrows, Enter, Escape)
+## TC-051 Menus with the keyboard (Alt+letter, arrows, Enter, Escape)
 
 **✅ Passed** · 0.2 s
 
@@ -860,9 +1046,9 @@
 - ✅ Alt+H opens help
 - ✅ Escape closes the menu
 
-![TC-041: Menus with the keyboard (Alt+letter, arrows, Enter, Escape)](images/tc-041.webp)
+![TC-051: Menus with the keyboard (Alt+letter, arrows, Enter, Escape)](images/tc-051.webp)
 
-## TC-042 Check: no action was left out
+## TC-052 Check: no action was left out
 
 **✅ Passed** · 0.0 s
 
@@ -873,11 +1059,11 @@
 
 **Checked results**
 
-- ✅ all 109 actions of the running app were used, from a menu or from the box
+- ✅ all 110 actions of the running app were used, from a menu or from the box
 
-## TC-043 Command palette (Ctrl+Shift+P)
+## TC-053 Command palette (Ctrl+Shift+P)
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -890,11 +1076,11 @@
 - ✅ typed text went to the palette, not the shell
 - ✅ palette switched the theme
 
-![TC-043: Command palette (Ctrl+Shift+P)](images/tc-043.webp)
+![TC-053: Command palette (Ctrl+Shift+P)](images/tc-053.webp)
 
-## TC-044 Command palette: every entry runs
+## TC-054 Command palette: every entry runs
 
-**✅ Passed** · 17.5 s
+**✅ Passed** · 20.1 s
 
 **Steps**
 
@@ -907,17 +1093,17 @@
 
 - ✅ the box knows sessions, open tabs, actions, commands, documents, layouts, themes and panels
 - ✅ the entry turns AI off
-- ✅ 183 entries run without an error
+- ✅ 204 entries run without an error
 - ✅ typing 'nord window' and Enter
 - ✅ typing 'dvsynq brand window' and Enter
 - ✅ a session opens from the palette
 - ✅ '?' asks the AI
 
-![TC-044: Command palette: every entry runs](images/tc-044.webp)
+![TC-054: Command palette: every entry runs](images/tc-054.webp)
 
-## TC-045 Searchable keyboard guide
+## TC-055 Searchable keyboard guide
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 
@@ -928,11 +1114,11 @@
 
 - ✅ keyboard guide lists Windows shortcuts
 
-![TC-045: Searchable keyboard guide](images/tc-045.webp)
+![TC-055: Searchable keyboard guide](images/tc-055.webp)
 
-## TC-046 Keyboard shortcuts: every one in the shortcut list
+## TC-056 Keyboard shortcuts: every one in the shortcut list
 
-**✅ Passed** · 30.6 s
+**✅ Passed** · 31.4 s
 
 **Steps**
 
@@ -985,11 +1171,11 @@
 - ✅ Ctrl+W: close
 - ✅ Ctrl+F4: close
 
-![TC-046: Keyboard shortcuts: every one in the shortcut list](images/tc-046.webp)
+![TC-056: Keyboard shortcuts: every one in the shortcut list](images/tc-056.webp)
 
-## TC-047 Panel menu: dock, split, float, close, reset
+## TC-057 Panel menu: dock, split, float, close, reset
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -1008,11 +1194,11 @@
 - ✅ Close panel
 - ✅ Reset view
 
-![TC-047: Panel menu: dock, split, float, close, reset](images/tc-047.webp)
+![TC-057: Panel menu: dock, split, float, close, reset](images/tc-057.webp)
 
-## TC-048 Quick-access toolbar: every button and the search results buttons
+## TC-058 Quick-access toolbar: every button and the search results buttons
 
-**✅ Passed** · 7.0 s
+**✅ Passed** · 7.4 s
 
 **Steps**
 
@@ -1043,11 +1229,11 @@
 - ✅ Clear the scrollback
 - ✅ Hide this toolbar
 
-![TC-048: Quick-access toolbar: every button and the search results buttons](images/tc-048.webp)
+![TC-058: Quick-access toolbar: every button and the search results buttons](images/tc-058.webp)
 
-## TC-049 The window loses its connection to DVSynq
+## TC-059 The window loses its connection to DVSynq
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -1062,4 +1248,4 @@
 - ✅ the link comes back by itself with the terminals
 - ✅ a paste event reaches the shell
 
-![TC-049: The window loses its connection to DVSynq](images/tc-049.webp)
+![TC-059: The window loses its connection to DVSynq](images/tc-059.webp)

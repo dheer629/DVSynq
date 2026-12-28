@@ -101,9 +101,19 @@ const THEMES = {
   nord: P("#2e3440", "#d8dee9", "#d8dee9", "#434c5e", ["#3b4252", "#bf616a", "#a3be8c", "#ebcb8b", "#81a1c1", "#b48ead", "#88c0d0", "#e5e9f0", "#4c566a", "#bf616a", "#a3be8c", "#ebcb8b", "#81a1c1", "#b48ead", "#8fbcbb", "#eceff4"]),
   "high-contrast": P("#000000", "#ffffff", "#ffff00", "#1aebff", ["#000000", "#ff6b6b", "#3ff23f", "#ffff00", "#6fa8ff", "#ff6bff", "#1aebff", "#ffffff", "#c0c0c0", "#ff8a8a", "#7dff7d", "#ffff80", "#9cc4ff", "#ff9cff", "#80f7ff", "#ffffff"]),
   matrix: P("#000800", "#33ff66", "#33ff66", "#0f4f1f", ["#001100", "#ff5555", "#33ff66", "#ccff66", "#33ccff", "#cc66ff", "#33ffcc", "#b7f7b7", "#336633", "#ff7777", "#66ff99", "#eeff99", "#66ddff", "#dd99ff", "#66ffdd", "#ffffff"]),
+  graphite: P("#17181a", "#e4e6e9", "#8ab4f8", "#36435a", ["#27292d", "#f28b82", "#81c995", "#e6c07b", "#8ab4f8", "#c9a5f7", "#78d0db", "#d5d8dc", "#7b8088", "#ffa29a", "#a0dcae", "#f5d695", "#adcbfa", "#dcc2fb", "#9ee1e9", "#ffffff"]),
+  paper: P("#fbf8f1", "#2b2721", "#94411f", "#e6d9b8", ["#2b2721", "#a8281e", "#3f6b2c", "#7f5500", "#2a5a94", "#83407f", "#1e6a6a", "#5f584b", "#7a7264", "#bf3428", "#467a30", "#8a5e00", "#336bb0", "#964c91", "#247676", "#2b2721"]),
+  arctic: P("#ffffff", "#17222e", "#0b63c4", "#c6defa", ["#17222e", "#bd2236", "#0e7048", "#875400", "#0b5fc0", "#7a3cb8", "#0a7078", "#526476", "#6e7f90", "#cf3348", "#12805a", "#946000", "#1f74d6", "#8d4fcb", "#0e7f88", "#17222e"]),
+  "deep-sea": P("#081e2b", "#dcedf3", "#2dd4bf", "#17506a", ["#123243", "#ff8080", "#4ade9b", "#f5c563", "#5cb8f5", "#c3a0ff", "#2dd4bf", "#cfe3ea", "#6d8f9e", "#ff9f9f", "#7eeab8", "#ffd98a", "#8ccdfa", "#d8c0ff", "#73e8d8", "#ffffff"]),
+  pine: P("#18201c", "#dfe6da", "#a3c585", "#3a5146", ["#27332d", "#ea8f80", "#a3c585", "#dfbd72", "#8fb8d8", "#cba6d0", "#87c5b8", "#d3dbce", "#75857b", "#f5a99c", "#bbd9a1", "#ecd193", "#afcfe6", "#dcc0e0", "#a8d8cd", "#ffffff"]),
+  ember: P("#1a1412", "#f3e6dc", "#ffa94d", "#5c3d22", ["#31251f", "#ff7f6e", "#a9cf6b", "#ffd166", "#82b1e8", "#e29ad0", "#7fcfc0", "#e6d6ca", "#8c766a", "#ff9f92", "#c2e08c", "#ffe08f", "#a6c9f2", "#efb8e1", "#a3e0d5", "#ffffff"]),
+  aurora: P("#0f0d1f", "#ebe8fa", "#7cf5c4", "#43357a", ["#211d3b", "#ff7fa3", "#7cf5a4", "#ffd479", "#80a8ff", "#c49bff", "#6fe6ee", "#dcd8f0", "#7c75a3", "#ff9dba", "#a5fbc2", "#ffe3a3", "#a9c4ff", "#d9bfff", "#9cf1f6", "#ffffff"]),
+  ink: P("#ffffff", "#111111", "#111111", "#d4d4d4", ["#111111", "#b3201f", "#17692c", "#7d5200", "#1d4f91", "#70367c", "#1b666b", "#595959", "#737373", "#c93a34", "#237d3b", "#8c5f00", "#2f66b0", "#864794", "#26777d", "#111111"]),
+  blueprint: P("#0d2649", "#eaf3ff", "#ffffff", "#33639f", ["#1a3b6b", "#ffa39a", "#8ff0b5", "#ffe07a", "#93c8ff", "#dcb8ff", "#85e8f2", "#dbe8f9", "#7f9cc4", "#ffbdb6", "#b2f7cd", "#ffeba6", "#b7daff", "#e9d1ff", "#aef1f7", "#ffffff"]),
+  "clear-sight": P("#12161b", "#eef2f5", "#f0e442", "#2d4d68", ["#242b33", "#ff9440", "#56b4e9", "#f0e442", "#8c9eff", "#e6a5cf", "#5fd6c0", "#dde3e9", "#7d8994", "#ffb27a", "#8accf2", "#f7ef86", "#b0bcff", "#f2c6e2", "#93e5d5", "#ffffff"]),
 };
 THEMES.light = THEMES["one-half-light"];
-// app theme -> [label, isLight, default terminal scheme, swatch colours]
+// app theme -> [label, isLight, default terminal scheme, swatch colours, style of the shapes: flat | line | pill | block | glow (app.css); none = as always]
 const APP_THEMES = {
   "dvsynq": ["DVSynq (brand default) – midnight black, cyan, violet", false, "dvsynq", ["#0D1118", "#07090D", "#00E5FF", "#A855F7"]],
   "system": ["System (follow Windows light/dark)", null, null, ["#ffffff", "#f3f3f3", "#0067c0", "#202020"]],
@@ -117,9 +127,20 @@ const APP_THEMES = {
   "nord": ["Nord", false, "nord", ["#2e3440", "#272c36", "#88c0d0", "#eceff4"]],
   "high-contrast": ["High contrast", false, "high-contrast", ["#000000", "#000000", "#1aebff", "#ffffff"]],
   "matrix": ["Matrix", false, "matrix", ["#051205", "#020a02", "#22c55e", "#b7f7b7"]],
+  "graphite": ["Graphite \u2013 neutral grey, quiet and flat", false, "graphite", ["#1b1c1f", "#141517", "#8ab4f8", "#e8e9eb"], "flat"],
+  "paper": ["Paper \u2013 warm white, for long reading", true, "paper", ["#fbf8f1", "#f4f0e7", "#94411f", "#2b2721"], "line"],
+  "arctic": ["Arctic \u2013 cool white with soft round shapes", true, "arctic", ["#ffffff", "#eef3f8", "#0b63c4", "#17222e"], "pill"],
+  "deep-sea": ["Deep sea \u2013 navy with teal, round", false, "deep-sea", ["#0b2331", "#071a26", "#2dd4bf", "#e1f0f5"], "pill"],
+  "pine": ["Pine \u2013 quiet green, easy on the eyes", false, "pine", ["#1b2420", "#151c18", "#a3c585", "#e2e8dd"], "flat"],
+  "ember": ["Ember \u2013 warm dark with amber blocks", false, "ember", ["#211916", "#181210", "#ffa94d", "#f5e9e0"], "block"],
+  "aurora": ["Aurora \u2013 violet and green with a glow", false, "aurora", ["#151228", "#0e0c1c", "#7cf5c4", "#ece9fb"], "glow"],
+  "ink": ["Ink \u2013 black on white, colour only for a status", true, "ink", ["#ffffff", "#f7f7f7", "#111111", "#111111"], "line"],
+  "blueprint": ["Blueprint \u2013 engineering blue on a grid", false, "blueprint", ["#112c54", "#0c2344", "#ffffff", "#eef5ff"], "block"],
+  "clear-sight": ["Clear sight \u2013 safe for colour blindness", false, "clear-sight", ["#171c22", "#101418", "#56b4e9", "#f2f5f8"], "line"],
 };
 const TERM_SCHEMES = { auto: "Match app theme", dvsynq: "DVSynq brand", white: "White (system colours)", "one-half-light": "One Half Light", campbell: "Campbell (Windows Terminal)",
-  putty: "PuTTY classic", midnight: "Midnight", "solarized-light": "Solarized light", "solarized-dark": "Solarized dark", dracula: "Dracula", nord: "Nord", "high-contrast": "High contrast", matrix: "Matrix" };
+  putty: "PuTTY classic", midnight: "Midnight", "solarized-light": "Solarized light", "solarized-dark": "Solarized dark", dracula: "Dracula", nord: "Nord", "high-contrast": "High contrast", matrix: "Matrix",
+  graphite: "Graphite", paper: "Paper", arctic: "Arctic", "deep-sea": "Deep sea", pine: "Pine", ember: "Ember", aurora: "Aurora", ink: "Ink", blueprint: "Blueprint", "clear-sight": "Clear sight" };
 const darkMQ = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
 const forcedMQ = window.matchMedia ? matchMedia("(forced-colors: active)") : null;
 forcedMQ && forcedMQ.addEventListener && forcedMQ.addEventListener("change", () => S.settings && applySettings());
@@ -138,7 +159,7 @@ function termTheme() {
 darkMQ && darkMQ.addEventListener && darkMQ.addEventListener("change", () => S.settings && S.settings.theme === "system" && applySettings());
 function applySettings() {
   const st = S.settings, app = resolvedAppTheme();
-  document.body.className = "theme-" + app + (APP_THEMES[app][1] ? " is-light" : "");
+  document.body.className = "theme-" + app + (APP_THEMES[app][1] ? " is-light" : "") + (APP_THEMES[app][4] ? " st st-" + APP_THEMES[app][4] : "");
   const tt = termTheme();
   document.documentElement.classList.toggle("tree-hosts", !!st.tree_hosts);
   for (const t of S.tabs.values()) applyTabView(t, true);
@@ -155,9 +176,23 @@ const setTheme = guard(async (theme, term_theme) => {
   const body = { theme }; if (term_theme) body.term_theme = term_theme;
   S.settings = await post("/api/settings", body); applySettings();
 });
-function themeMenu(e) {
-  menu(e, [...Object.entries(APP_THEMES).map(([k, v]) => [(S.settings.theme === k ? "● " : "○ ") + v[0], () => setTheme(k)]), "-",
-    ...Object.entries(TERM_SCHEMES).map(([k, v]) => [((S.settings.term_theme || "auto") === k ? "● " : "○ ") + "Terminal: " + v, () => setTheme(S.settings.theme, k)])]);
+/** All themes as small pictures. A click applies one at once; terminal colours can differ from the window. */
+function themeDlg() {
+  const card = ([k, v]) => {
+    const real = k === "system" ? (darkMQ?.matches ? "windows-dark" : "windows-light") : k, t = THEMES[APP_THEMES[real][2]], [bar, bg, acc] = v[3], [name, about = ""] = v[0].split(" – ");
+    return `<button class="thc p-${v[4] || "std"}" data-v="${k}" data-kind="${APP_THEMES[real][1] ? "light" : "dark"}" title="${esc(v[0])}" style="--b:${bar};--g:${bg};--a:${acc};--t:${t.background};--f:${t.foreground}">
+      <span class="thp"><span class="thb"><i class="on"></i><i></i><i></i></span><span class="tht"><span style="color:${t.green}">web-01</span> <span style="color:${t.blue}">~/app</span> $ status<br><span style="color:${t.green}">ready</span> <span style="color:${t.yellow}">waiting</span> <span style="color:${t.red}">failed</span></span></span>
+      <b>${esc(name)}</b><small>${esc(about)}</small></button>`;
+  };
+  const rank = (k, v) => k === "dvsynq" ? 0 : k === "system" ? 1 : v[4] ? 2 : 3;
+  const m = modal("◐ Themes", `<div class="row" id="th-kind"><div class="seg">${[["", "All"], ["dark", "Dark"], ["light", "Light"]].map(([k, n]) => `<button data-k="${k}" class="${k ? "" : "on"}">${n}</button>`).join("")}</div><span class="grow"></span>
+    <label for="th-term">Terminal colours</label><select id="th-term">${Object.entries(TERM_SCHEMES).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join("")}</select></div>
+    <div id="th-list">${Object.entries(APP_THEMES).sort(([a, x], [b, y]) => rank(a, x) - rank(b, y)).map(card).join("")}</div>`, [["Close", "primary", () => true]], { wide: true, cls: "th-win" });
+  const mark = () => { const now = S.settings.theme || "dvsynq"; $$(".thc", m.el).forEach(b => { b.classList.toggle("sel", b.dataset.v === now); b.setAttribute("aria-pressed", b.dataset.v === now); }); $("#th-term", m.el).value = S.settings.term_theme || "auto"; };
+  $$(".thc", m.el).forEach(b => b.onclick = async () => { await setTheme(b.dataset.v); mark(); });
+  $("#th-term", m.el).onchange = async e => { await setTheme(S.settings.theme, e.target.value); mark(); };
+  $$("#th-kind [data-k]", m.el).forEach(b => b.onclick = () => { $$("#th-kind [data-k]", m.el).forEach(x => x.classList.toggle("on", x === b)); $$(".thc", m.el).forEach(c => { c.hidden = !!b.dataset.k && c.dataset.kind !== b.dataset.k; }); });
+  mark(); setTimeout(() => { const s = $(".thc.sel", m.el); s?.focus(); s?.scrollIntoView({ block: "nearest" }); }, 0);
 }
 function swatches(sel, kind) {
   const src = kind === "app" ? Object.entries(APP_THEMES).map(([k, v]) => [k, v[0], v[3]])
@@ -171,7 +206,7 @@ function ensureTab(info) {
   if (!t) {
     const wrap = document.createElement("div");
     wrap.className = "tw"; wrap.dataset.id = info.id;
-    wrap.innerHTML = `<div class="th"><span class="dot"></span><span class="tt"></span><span class="grow"></span><button class="icon small" data-a="max" title="Focus">&#9634;</button></div><div class="hud" aria-hidden="true"></div><div class="tx"></div>`;
+    wrap.innerHTML = `<div class="th"><span class="dot"></span><span class="tt"></span><span class="thx"></span><span class="grow"></span><button class="icon small" data-a="max" title="Focus">&#9634;</button></div><div class="hud" aria-hidden="true"></div><div class="tx"></div>`;
     $("#terms").append(wrap);
     const st = S.settings;
     const term = new Terminal({
@@ -202,7 +237,7 @@ function ensureTab(info) {
         sendRoute(S.mirror, d);
       } else { if (!ops.typed(t, d)) return; wsSend({ t: "in", tab: info.id, connection: t.info.connection_id, d }); }
     });
-    ops.links(t);
+    ops.links(t); ops.reports(t);
     let selT = 0;
     term.onSelectionChange(() => { const cs = (t.info.view || {}).copy_on_select; if ((cs ? cs === "on" : S.settings.copy_on_select) && term.hasSelection()) { clearTimeout(selT); selT = setTimeout(() => term.hasSelection() && clipWrite(term.getSelection()), 120); } });
     term.attachCustomKeyEventHandler(e => keyHandler(e, t));
@@ -342,6 +377,7 @@ function renderTabbar() {
     el.dataset.tid = id;
     if (i.color) el.style.setProperty("--tc", i.color); else el.style.removeProperty("--tc");
     el.title = `${i.title} · ${i.protocol} ${i.username ? i.username + "@" : ""}${i.host || ""}  [${i.status}${i.reason ? ": " + i.reason : ""}]`;
+    el.onmouseenter = () => { const o = infoOf(t), more = ["who", "git", "kube", "cmd", "errs", "tun", "via", "up"].filter(k => o[k]).map(k => k === "cmd" && t.done && !t.run ? `${cut(t.done.cmd, 60)}: ${o.cmd[0]}` : o[k][0]).join("\n"); const s = `${i.title} · ${i.protocol} ${i.username ? i.username + "@" : ""}${i.host || ""}  [${i.status}]${more ? "\n" + more : ""}`; if (el._title) el._title = s; else el.title = s; };
     const n = bar.childElementCount + 1;
     const current = id === S.active;
     const state = i.status === "connected" ? "" : (i.status || "opening").replaceAll("_", " ");
@@ -2192,7 +2228,7 @@ for (const id of ["#btn-export", "#btn-sess-export", "#hero-export"]) { const b 
 if ($("#hero-new")) $("#hero-new").onclick = () => editSession({});
 Object.assign(globalShortcutsExtra, { i: () => importDlg(), x: () => exportDlg(),
   o: () => S.active && tabSettings(S.tabs.get(S.active)), u: () => S.active && checkTunnels(S.tabs.get(S.active)) });
-$("#btn-theme").onclick = e => themeMenu(e);
+$("#btn-theme").onclick = () => themeDlg();
 function settingsDlg() {
   const st = S.settings, ai = st.ai;
   const provs = Object.keys(S.settings.ai.providers || S.state.providers);
@@ -2201,7 +2237,8 @@ function settingsDlg() {
   <div class="mtab active" data-mt="g"><div class="form">
     <label>App theme</label><div>${swatches(st.theme || "midnight", "app")}<input type="hidden" id="s-theme" value="${esc(st.theme || "midnight")}"></div>
     <label>Terminal colours</label><div>${swatches(st.term_theme || "auto", "term")}<input type="hidden" id="s-termtheme" value="${esc(st.term_theme || "auto")}"></div>
-    <label></label><label class="chk"><input type="checkbox" id="s-future" ${st.futuristic !== false ? "checked" : ""}> futuristic look: live header with speed and time online, glow and frame around the terminal</label>
+    <label></label><label class="chk"><input type="checkbox" id="s-future" ${st.futuristic !== false ? "checked" : ""}> futuristic look: glow and frame around the terminal, in the themes that have it</label>
+    <label></label><label class="chk"><input type="checkbox" id="s-info" ${infoOn() ? "checked" : ""}> info line above the terminal: user, folder, Kubernetes, last command, errors, tunnels (right-click it to choose)</label>
     <label>Tab colours</label><select id="s-tabcolors"><option value="distinct">Every tab its own colour (default)</option><option value="folder">One colour per site folder (tabs of one folder alike)</option><option value="off">Off</option></select>
     <label>Backup &amp; restore</label><div><button class="btn" type="button" id="s-export">⤒ Export configuration</button> <button class="btn" type="button" id="s-import">⤓ Import / restore</button> <span class="muted small">sessions, vault, tunnels, snippets, macros, layouts, settings (Ctrl+Shift+X / I)</span></div>
     <label>Window layout</label><div><button class="btn" type="button" id="s-resetview">⟲ Reset view to default</button> <span class="muted small">panels, docks, sizes and floating windows (Ctrl+Shift+0)</span></div>
@@ -2499,7 +2536,7 @@ function settingsDlg() {
     const v = id => $("#" + id).value, c = id => $("#" + id).checked;
     const rules = $$("#hl-rows .hl-row").map(r => ({ pattern: $(".p", r).value, color: $(".c", r).value, ignore_case: $(".i", r).checked, enabled: $(".e", r).checked })).filter(r => r.pattern);
     const body = {
-      futuristic: c("s-future"), start_minimal: c("s-minimal"), tree_hosts: c("s-treehosts"), prod_guard: c("s-prodguard"), theme: v("s-theme"), term_theme: v("s-termtheme"), tab_colors: v("s-tabcolors"), default_protocol: v("s-proto"), default_username: v("s-user"), keepalive_seconds: +v("s-ka"), restore_last_layout: c("s-restore"),
+      futuristic: c("s-future"), info_line: c("s-info"), start_minimal: c("s-minimal"), tree_hosts: c("s-treehosts"), prod_guard: c("s-prodguard"), theme: v("s-theme"), term_theme: v("s-termtheme"), tab_colors: v("s-tabcolors"), default_protocol: v("s-proto"), default_username: v("s-user"), keepalive_seconds: +v("s-ka"), restore_last_layout: c("s-restore"),
       sftp_auto_open: c("s-sftp"), show_latency: c("s-latency"), confirm_close_tab: c("s-confirm"), log_all_sessions: c("s-logall"), log_timestamps: c("s-logts"), mop_to_memory: c("s-mopmem"), cheatsheet_to_memory: c("s-csmem"), putty_path: v("s-putty"), winscp_path: v("s-winscp"),
       font_family: v("s-font"), font_size: +v("s-fs"), scrollback: Math.max(1000, Math.min(+v("s-sb") || 100000, 1000000)), cursor_blink: c("s-blink"), copy_on_select: c("s-cos"), right_click_paste: c("s-rcp"),
       highlight_enabled: c("s-hl"), highlight_rules: rules,

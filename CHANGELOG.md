@@ -2,6 +2,19 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.3.0 (2026-12-28)
+
+More facts above each terminal, ten new themes, and every shortcut checked.
+
+- **Info line:** the line above each terminal now also shows user, host and folder, a ROOT mark, the Git branch from your prompt, the running command with its time, errors in the last output, tunnels, jump host, recording, log and latency. What does not apply is hidden, and narrow windows keep the important facts.
+- **Click a fact** for the next step: errors jump to the last one, the command opens its output as a table, tunnels are tested, the folder and the Kubernetes context offer commands. Commands only open filled in. Right-click the line to choose what it shows. Turn it on or off in View → Info line.
+- **Exit codes:** ✔ or ✖ with the code, when the shell reports it. The library has a line that turns this on for the current shell.
+- Grid and split view show the main facts in the header of each terminal, and the tooltip of a tab has them too.
+- DVSynq runs nothing on your server for any of this.
+- **Ten themes** for window and terminal, in five styles: Graphite, Paper, Arctic, Deep sea, Pine, Ember, Aurora, Ink, Blueprint, and Clear sight for colour blindness. Text has a contrast of at least 7:1 and terminal colours 4.5:1, except dim grey. View → Theme shows all 22 as pictures.
+- **Shortcuts:** 179 key combinations were pressed in 1.1.56 and in this version. Two were missing since 1.2.0 and are back: **Alt+A** (Brain) and **Alt+W** (tabs and views). A test now checks all of them for every version.
+- The futuristic look only controls glow and frame now. The info line has its own switch, also in high contrast.
+
 ## 1.2.1 (2026-12-28)
 
 Every test case of 1.1.56 and new corner cases, run against the slim window. Nothing of 1.1.56 was lost except what 1.2.0 removed on purpose: the Insight window, the product table in About, and the AI and Window menus. Fixed:

@@ -121,6 +121,7 @@ Linux | Last restarts of the host | last -x reboot | head
 Linux | Version of the system | cat /etc/os-release
 Linux | CPU, disk and swap every 2 seconds, 5 times | vmstat 2 5
 Linux | Restart a service | sudo systemctl restart {unit}
+Linux | Show exit codes in the info line, in this shell | PROMPT_COMMAND='printf "\\033]133;D;%s\\007" "$?"'"\${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
 Linux | Reload the service definitions | sudo systemctl daemon-reload
 Network | Listening ports and their programs | sudo ss -ltnp
 Network | Connections to a port | ss -tnp state established '( dport = :{port} or sport = :{port} )'

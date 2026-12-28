@@ -1022,13 +1022,18 @@ Check that payments work.
             await js(f"activate('{lon}')")
             await type_in(lon, "kubectl -n shop get pods", "tail -n 6 orders.log")
             pics = []
-            for th in ("dvsynq", "windows-light", "windows-dark", "light", "midnight", "solarized-light", "solarized-dark", "dracula", "nord", "high-contrast", "matrix", "system"):
+            for th in ("dvsynq", "windows-light", "windows-dark", "light", "midnight", "solarized-light", "solarized-dark", "dracula", "nord", "high-contrast", "matrix", "system",
+                       "graphite", "paper", "arctic", "deep-sea", "pine", "ember", "aurora", "ink", "blueprint", "clear-sight"):
                 await js(f"setTheme('{th}', 'auto')")
                 await nap(0.9)
                 await js("document.querySelectorAll('.toast').forEach(t => t.remove())")
                 im = await grab({"x": 0, "y": 0, "width": 1100, "height": 420})
                 pics.append(im.resize((im.width // 2, im.height // 2), Image.LANCZOS))
             sheet("themes", pics, 3)
+            await js("setTheme('dvsynq', 'auto').then(() => themeDlg())")
+            await nap(0.8)
+            await save("theme-gallery", ".modal")
+            await js(shut)
             await js("setTheme('dvsynq', 'auto')")
         await part("views and themes", views2)
         await b.close()

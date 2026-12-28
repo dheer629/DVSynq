@@ -707,7 +707,11 @@ async def run(out: Path, only: str = ""):
             S(r, "View > Reset view to default", not await js("panelVisible('kube')"))
             await js("setUiMode('minimal')")
             await menu_item("view", "Theme")
-            S(r, "View > Theme lists the themes", await pg.locator("#ctxmenu > div").count() > 10)
+            S(r, "View > Theme lists the themes", await pg.locator(".thc").count() == 22)
+            await W.close_modal()
+            for want in (False, True):
+                await menu_item("view", "Info line")
+                S(r, f"View > Info line: {'on' if want else 'off'}", await until(lambda: st.settings["info_line"] is want, 5))
         await step("Menu View: every entry", m_view)
 
         async def m_tools(r):

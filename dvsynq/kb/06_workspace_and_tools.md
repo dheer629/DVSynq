@@ -94,10 +94,13 @@ Off at first. All of this is also in the menus or in the box at the top.
 - `ui_action`: `reset_layout`, `show_panel`, `hide_panel`, `dock_panel('<panel>:left|right|bottom|float')`, `focus_mode`, `find_all`.
 
 ## DevOps tools (no AI needed, commands are only typed at the prompt)
-- **Commands** (Ctrl+Shift+Q, Tools menu): 163 DevOps commands, filled in from pods, namespaces, addresses and files on the screen. Enter types the command, it does not run it.
+- **Commands** (Ctrl+Shift+Q, Tools menu): 164 DevOps commands, filled in from pods, namespaces, addresses and files on the screen. Enter types the command, it does not run it.
 - **Command builder** (Tools menu, tab of Help): choose a task or type what you want ("logs of a pod", "find big files") and press Enter, fill in the needed fields (one click for names on the screen; more under More options), then type the command at the prompt, copy it or save it as a snippet.
 - **Ctrl + click** on a pod, deployment, service, node, address, unit, image or file in the output: commands for it.
 - **Last output as table or tree** (Ctrl+Shift+9): sort, filter, copy as Markdown / JSON, save as CSV. JSON opens as a tree; click a name to copy its jq path.
 - **Production system** (right-click a tab): red PROD mark, and a question before a red command. The question is turned off in Settings → General.
 - **Ctrl+Alt+↑ / ↓**: previous / next command. **Ctrl+Alt+PgUp / PgDn**: previous / next error.
-- The header shows the time of the last command and the Kubernetes context and namespace of the last kubectl.
+- Info line above each terminal (View -> Info line): state, session, user@host:folder and Git branch from the prompt, ROOT, Kubernetes context and namespace of the last kubectl/helm/flux, running command with its time, last command with time and exit code, errors in the last output, tunnels, jump host, recording, log, latency, graph, speed, time online, size. Click an item for the next step, right-click to choose items. It runs nothing on the server.
+- Exit codes in the info line need a shell that reports them (OSC 133): Commands -> search "exit codes" -> run the line in bash.
+- Themes: View -> Theme shows 22 as pictures. With their own style: Graphite, Pine (flat), Paper, Ink, Clear sight for colour blindness (lines), Arctic, Deep sea (round), Ember, Blueprint (blocks), Aurora (glow).
+- Alt+A opens the Brain menu, Alt+W the menu of tabs and views.

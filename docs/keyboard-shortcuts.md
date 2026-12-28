@@ -99,6 +99,7 @@ Press **Ctrl+/** for a searchable list. It is a tab of the [Help window](getting
 | Shift+F10, menu key | Right-click menu |
 | Alt, F10 | Show a key on every button and field |
 | Alt+F, E, V, S, T, H | Open a menu |
+| Alt+A, Alt+W | Menu of Brain, menu of tabs and views. They have no button on the menu bar |
 | Ctrl+Shift+1 to Ctrl+Shift+8 | Show or hide Sessions, Tunnels, Snippets, Kubernetes, Health, Memory, Documents, Transfer |
 | Ctrl+plus, Ctrl+minus, Ctrl+0 | Text size |
 | Ctrl+Shift+Z | Terminals only |

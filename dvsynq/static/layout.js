@@ -410,6 +410,6 @@ function viewMenu(e) {
     "-", ...[["tabs", "Tabs"], ["grid", "Grid   Ctrl+Shift+G"], ["split-v", "Split vertical"], ["split-h", "Split horizontal"]].map(([v, l]) => [(S.view === v ? "◉ " : "○ ") + l, () => setView(v)]),
     "-", [chk(L.focus) + "Focus terminals (hide all panels)   Ctrl+Shift+Z", toggleFocus],
     ["⟲ Reset view to default   Ctrl+Shift+0", resetLayout],
-    "-", ["◐ Theme…", () => typeof themeMenu === "function" ? themeMenu() : settingsDlg()],
+    "-", ["◐ Theme…", () => themeDlg()],
   ]);
 }

@@ -1,6 +1,6 @@
 # Screenshots
 
-All 90 pictures of DVSynq 1.2.1. They are taken from the running program with an invented company. Cluster data and AI answers are samples.
+All 90 pictures of DVSynq 1.3.0. They are taken from the running program with an invented company. Cluster data and AI answers are samples.
 
 Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Terminal](#terminal) · [Several hosts](#several-hosts) · [DevOps tools](#devops-tools) · [Kubernetes and monitoring](#kubernetes-and-monitoring) · [Tunnels and files](#tunnels-and-files) · [Brain, the AI assistant](#brain-the-ai-assistant) · [Knowledge and documents](#knowledge-and-documents) · [Automation](#automation) · [Settings and look](#settings-and-look) · [Help](#help)
 
@@ -66,9 +66,9 @@ Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Term
 
 ## Terminal
 
-**A terminal with the live header: ONLINE, the session, the Kubernetes context, the time of the last command, a graph of the output, its speed, the time online and the size**
+**The info line: ONLINE, the session, user, host and folder, the Kubernetes context, the last command, errors, a graph of the output, its speed, the time online and the size**
 
-![A terminal with the live header: ONLINE, the session, the Kubernetes context, the time of the last command, a graph of the output, its speed, the time online and the size](images/futuristic.webp)
+![The info line: ONLINE, the session, user, host and folder, the Kubernetes context, the last command, errors, a graph of the output, its speed, the time online and the size](images/futuristic.webp)
 
 **Three terminals in the grid view**
 
@@ -338,9 +338,13 @@ Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Term
 
 ![Two saved layouts](images/layouts.webp)
 
-**All 12 themes**
+**The theme window with all 22 themes**
 
-![All 12 themes](images/themes.webp)
+![The theme window with all 22 themes](images/theme-gallery.webp)
+
+**All 22 themes**
+
+![All 22 themes](images/themes.webp)
 
 **The workspace in the Windows light theme**
 

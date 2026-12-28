@@ -12,7 +12,7 @@ dvsynq|Brand: theme|Look at the default colours of the window and the terminal
 dvsynq|Migration: DheerTerm data|Put a data folder of the old product in place;Start DVSynq for the first time
 dvsynq|Configuration dvsynq.yaml|Change settings;Open dvsynq.yaml and the database file on disk
 dvsynq|Slim view|Start in the slim view;Press Ctrl+F1;Hide the toolbar again
-ui|Theme menu: Windows light|Choose View > Theme > Windows light
+ui|Theme menu: Windows light|Open View > Theme;Click Windows light
 ui|Settings: theme swatches|Open Settings > General;Click several app and terminal colour swatches;Save
 ui|Theme gallery: dvsynq|Choose the theme;Look at window, panels, dialogs and terminal
 ui|Theme gallery: windows-light|Choose the theme;Look at window, panels and terminal
@@ -26,6 +26,16 @@ ui|Theme gallery: dracula|Choose the theme;Look at window, panels and terminal
 ui|Theme gallery: nord|Choose the theme;Look at window, panels and terminal
 ui|Theme gallery: high-contrast|Choose the theme;Look at window, panels and terminal
 ui|Theme gallery: matrix|Choose the theme;Look at window, panels and terminal
+ui|Theme gallery: graphite|Choose the theme;Look at window, panels and terminal
+ui|Theme gallery: paper|Choose the theme;Look at window, panels and terminal
+ui|Theme gallery: arctic|Choose the theme;Look at window, panels and terminal
+ui|Theme gallery: deep-sea|Choose the theme;Look at window, panels and terminal
+ui|Theme gallery: pine|Choose the theme;Look at window, panels and terminal
+ui|Theme gallery: ember|Choose the theme;Look at window, panels and terminal
+ui|Theme gallery: aurora|Choose the theme;Look at window, panels and terminal
+ui|Theme gallery: ink|Choose the theme;Look at window, panels and terminal
+ui|Theme gallery: blueprint|Choose the theme;Look at window, panels and terminal
+ui|Theme gallery: clear-sight|Choose the theme;Look at window, panels and terminal
 ui|System theme follows|Choose System;Switch the operating system between light and dark
 ui|Windows High Contrast|Switch on High Contrast in the operating system
 ui|Workspace: resize docks|Drag the splitters of the left, right and bottom docks
@@ -55,7 +65,7 @@ complete|The window loses|Cut the link between the window and DVSynq while typin
 
 [Keys on every button and option]
 keys|Menus: an underlined|Open each menu with Alt and its letter;Type the underlined letter of every entry;Check that exactly this entry runs
-keys|Right-click menus|Open nine right-click and button menus;Type the letter of every entry
+keys|Right-click menus|Open eight right-click and button menus;Type the letter of every entry
 keys|Menus and key tips never|Type letters with a menu or the keys open;Look at the terminal;Press Alt twice, Alt+Tab and another shortcut;Switch on Pass Ctrl and Alt keys to shell
 keys|Alt: a key on every|Show all toolbars;Tap Alt;Type the key of each button;Check that exactly this button is pressed;Repeat for each panel
 keys|Alt in dialogs|Open 14 dialogs;Tap Alt;Type the key of each option
@@ -66,7 +76,9 @@ keys|File lists with the keys|Select with the arrow keys;Copy with Ctrl+C and Ct
 keys|Dialogs with the standard|Press Ctrl+Tab, Tab, Enter and Esc in dialogs;Check where the focus goes
 keys|F5, F6, F10, F11|Press each key at the prompt and in a full-screen program;Scroll with the keyboard;Check that F5 never reloads the window
 keys|Print, save as|Press Ctrl+P with and without a selection;Press Ctrl+Shift+S;Close a tab and press Ctrl+Shift+T
-keys|Keys are readable|Choose each of the 12 themes;Measure the contrast of the keys
+keys|Keys are readable|Choose each of the 22 themes;Measure the contrast of the keys
+keys|Every shortcut does what|Press 179 key combinations with the focus in a terminal, in the slim view and with all toolbars;Compare what happens with the list recorded from version 1.1.56
+keys|Alt+A and Alt+W|Press Alt+A and Alt+W in the slim view;Look at the entries;Turn AI off and press them again
 
 [Screenshots and exports in every type]
 export|Screenshots: 5 kinds|Take this terminal, earlier output, all tabs, checked tabs and the window;Save each as PNG and PDF, copy it, attach it;Open each file and read its text
@@ -316,7 +328,12 @@ realdata|Command builder: ask in|Ask the builder with the descriptions of real h
 future|Futuristic look: every value|Compare state, time online, size, graph and status bar with the connection;Wait and check that nothing is sent to the server
 future|Futuristic look: no line|Resize the window to three sizes;Look at the first and last line;Select text at a corner;Open split view
 future|Futuristic look: large output|Print 3 MB with and without the look;Compare the time
-future|Futuristic look: on, off|Switch in the View menu, Settings and the command palette;Reload;Try four themes and high contrast
+future|Futuristic look: on, off|Switch the look and the info line in the View menu, Settings and the box;Reload;Try four themes and high contrast
+future|Info line: prompts of many|Read user, host, folder, branch and root from 15 kinds of prompts
+future|Info line: place, command|Change the folder;Print errors;Run a long command;Turn on exit codes in the shell;Become root on another host;Compare each value with the line
+future|Info line: a click|Click errors, place, command and name;Check that nothing is sent;Right-click and hide an item;Start and stop a log
+future|Info line: narrow|Use four window widths and split view;Look for facts that are cut off;Point at a tab
+future|Themes: ten new ones|Open View > Theme;Filter by light;Click each new theme;Choose other terminal colours;Measure the contrast of every text
 future|Futuristic look: connection|Close and reopen a connection;Turn on 'reduce motion'
 
 [Help window]

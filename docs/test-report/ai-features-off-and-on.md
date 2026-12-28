@@ -2,9 +2,9 @@
 
 [Test report](README.md) · 5 test cases
 
-## TC-304 Turn AI features off while Brain waits for an approval
+## TC-321 Turn AI features off while Brain waits for an approval
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -20,11 +20,11 @@
 - ✅ the Brain panel and the AI entries are gone
 - ✅ a message says where to turn them on again
 
-![TC-304: Turn AI features off while Brain waits for an approval](images/tc-304.webp)
+![TC-321: Turn AI features off while Brain waits for an approval](images/tc-321.webp)
 
-## TC-305 Off: no AI in any menu, panel, dialog or tooltip
+## TC-322 Off: no AI in any menu, panel, dialog or tooltip
 
-**✅ Passed** · 9.9 s
+**✅ Passed** · 10.2 s
 
 **Steps**
 
@@ -99,11 +99,11 @@
 - ✅ About is open
 - ✅ Settings, AI agent: only the switch
 
-![TC-305: Off: no AI in any menu, panel, dialog or tooltip](images/tc-305.webp)
+![TC-322: Off: no AI in any menu, panel, dialog or tooltip](images/tc-322.webp)
 
-## TC-306 Off: no request leaves, whatever is pressed or sent
+## TC-323 Off: no request leaves, whatever is pressed or sent
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -123,11 +123,11 @@
 - ✅ nothing was sent to the provider
 - ✅ dvsynq ask in the console says that AI is off
 
-![TC-306: Off: no request leaves, whatever is pressed or sent](images/tc-306.webp)
+![TC-323: Off: no request leaves, whatever is pressed or sent](images/tc-323.webp)
 
-## TC-307 Off: everything else works
+## TC-324 Off: everything else works
 
-**✅ Passed** · 2.9 s
+**✅ Passed** · 3.0 s
 
 **Steps**
 
@@ -147,11 +147,11 @@
 - ✅ after a reload AI is still off
 - ✅ Save in Settings does not turn it on
 
-![TC-307: Off: everything else works](images/tc-307.webp)
+![TC-324: Off: everything else works](images/tc-324.webp)
 
-## TC-308 On again: chat, settings and panel as before
+## TC-325 On again: chat, settings and panel as before
 
-**✅ Passed** · 9.8 s
+**✅ Passed** · 10.1 s
 
 **Steps**
 
@@ -177,4 +177,4 @@
 - ✅ Tools > AI features switches off and on
 - ✅ the command palette too
 
-![TC-308: On again: chat, settings and panel as before](images/tc-308.webp)
+![TC-325: On again: chat, settings and panel as before](images/tc-325.webp)

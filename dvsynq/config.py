@@ -85,6 +85,8 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "settings_rev": 3,
     "tree_hosts": False,      # session tree shows host/IP on hover only (View -> Always show host/IP)
     "prod_guard": True,       # ask before a red command is sent to a production system
+    "info_line": None,        # line of facts above each terminal (View -> Info line); None = as the futuristic look, for settings from before 1.3
+    "info_hide": [],          # facts not shown there (right-click on the line)
     "futuristic": True,       # terminal look: live header, glow and frame (View -> Futuristic look); False = plain
     "show_cmdbar": True,      # bottom command bar (View -> Command bar); Ctrl+Shift+B shows it for multi-tab
     "highlight_enabled": True,

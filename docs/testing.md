@@ -13,7 +13,7 @@ The [test report](test-report/README.md) shows every feature, every test case wi
 | `ui_sweep` | Sessions, tabs, search, text tools, themes, settings |
 | `chat_sweep` | Queue, Send now, approval cards, colours, opening sessions, versions, reload |
 | `aiswitch_sweep` | AI features off: nothing AI is left in the window, no request leaves, all else works. On again: all is as before |
-| `future_sweep` | The futuristic look: values are true, no line is hidden, large output is as quick as without it, themes and high contrast |
+| `future_sweep` | Info line, futuristic look and the ten new themes: values are true, no line is hidden, large output is as quick as without them, contrast of every text |
 | `slim_sweep` | The default window: the box at the top, menus, windows with pages, Diagnose, Multi-tab. Nothing chosen in the box runs by itself |
 | `devops_sweep` | Command library, Ctrl + click, tables and JSON, production guard, time, context and jumping. Nothing runs by itself |
 | `help_sweep` | The Help window: every tab, the search, every button, all menu entries explained, with and without AI |

@@ -117,8 +117,9 @@ const ACTIONS = {
   focus: ["View", "Focus terminals", "Hide everything except the terminals", () => toggleFocus(), { on: () => L.focus, k: "Ctrl+Shift+Z", w: "only terminals hide all panels" }],
   fullScreen: ["View", "Full screen", "The window without title bar and taskbar", () => fullScreen()],
   resetView: ["View", "⟲ Reset view to default", "Put all panels back in their place", () => resetLayout(), { k: "Ctrl+Shift+0" }],
-  theme: ["View", "◐ Theme…", "Light and dark themes for window and terminal", () => themeMenu({ clientX: 120, clientY: 60, stopPropagation() { } }), { w: "colours dark light" }],
-  futuristic: ["View", "Futuristic look", "Live header, frame and glow around the terminal", () => setFuture(S.settings.futuristic === false), { on: () => S.settings.futuristic !== false }],
+  theme: ["View", "◐ Theme…", "Light and dark themes for window and terminal", () => themeDlg(), { w: "colours dark light" }],
+  infoLine: ["View", "Info line", "Facts above the terminal: user, folder, Kubernetes, last command, errors, tunnels. Right-click it to choose", () => setInfoLine(!infoOn()), { on: () => infoOn(), w: "header status geek hud exit code" }],
+  futuristic: ["View", "Futuristic look", "Frame and glow around the terminal, in the themes that have it", () => setFuture(S.settings.futuristic === false), { on: () => S.settings.futuristic !== false }],
   treeHosts: ["View", "Always show host/IP in the session tree", "Otherwise only when you point at a session", () => setSetting({ tree_hosts: !S.settings.tree_hosts }), { on: () => !!S.settings.tree_hosts }],
   startMinimal: ["View", "Always start in the minimal view", "Ignore the last arrangement at the next start", () => setSetting({ start_minimal: S.settings.start_minimal === false }), { on: () => S.settings.start_minimal !== false }],
   // ---- tabs
@@ -149,28 +150,35 @@ function runAction(id) {
 const MENU_ITEMS = {
   file: "newSession quickConnect - importCfg exportCfg - vault layouts logs - exportOut print - settings",
   edit: "copy paste selectAll - find findAll goLine bookmark - clear shellKeys",
-  view: "pSessions pTunnels pSnippets pFiles pKube pHealth pMemory pDocs - vTabs vGrid vSplitV vSplitH - cmdbar formatBar toolbar - focus fullScreen resetView - theme futuristic",
+  view: "pSessions pTunnels pSnippets pFiles pKube pHealth pMemory pDocs - vTabs vGrid vSplitV vSplitH - infoLine cmdbar formatBar toolbar - focus fullScreen resetView - theme futuristic",
   session: "tabSettings tabTunnels checkTunnels - duplicate reconnect saveAsSession tabFiles - macro logStart logStop - reopenTab closeTab closeAll",
   tools: "commands multiTab outputView textTools shotTab network - newMop checkMop cheatsheet - brain diagnose aiSettings aiOn",
   help: "help shortcuts showKeys - updates dataDir - about",
 };
-const MENUS = Object.fromEntries(Object.entries(MENU_ITEMS).map(([name, ids]) => [name, () => ids.split(" ").map(id => {
+// No button on the menu bar, but Alt+A and Alt+W open them, as in 1.1
+const KEY_MENUS = {
+  ai: "brain explain diagnose evidence - askResults exportChats - aiSettings aiOn",
+  window: "vTabs vGrid vSplitV vSplitH - findTab reopenTab nextPart nextTab prevTab closeAll",
+};
+const menuOf = ids => ids.split(" ").map(id => {
   if (id === "-") return "-";
   const o = ACTIONS[id][4] || {}, mark = o.on ? (o.r ? (o.on() ? "◉ " : "○ ") : ck(o.on())) : "", lab = actionLabel(id);
   return [mark + lab + (o.k ? "   " + o.k : ""), () => runAction(id), o.ai ? "ai" : ""];
-})]));
+});
+const MENUS = Object.fromEntries(Object.entries(MENU_ITEMS).map(([name, ids]) => [name, () => menuOf(ids)]));
+const openTabs = () => S.order.slice(0, 20).map((id, n) => [(id === S.active ? "● " : "   ") + (n < 9 ? `${n + 1}  ` : "") + S.tabs.get(id).info.title + (n < 9 ? `   Alt+${n + 1}` : ""), () => activate(id)]);
 for (const b of $$("#menubar [data-menu]")) {
   b.onclick = e => { e.stopPropagation(); if (openMenuName === b.dataset.menu) { $("#ctxmenu").classList.add("hidden"); return; } openMenu(b.dataset.menu); };
   b.onmouseenter = () => { if (openMenuName && openMenuName !== b.dataset.menu) openMenu(b.dataset.menu); };
 }
 
 // ---- Windows-style keyboard access: Alt+F/E/V/S/T/A/W/H, arrows move, Enter runs, Esc closes
-const MENU_KEYS = { f: "file", e: "edit", v: "view", s: "session", t: "tools", h: "help" };
+const MENU_KEYS = { f: "file", e: "edit", v: "view", s: "session", t: "tools", h: "help", a: "ai", w: "window" };
 let openMenuName = null;
 function openMenu(name) {
-  const b = $(`#menubar [data-menu=${name}]`);
-  if (!b || !b.offsetParent) return false;
-  openMenuName = name; menuAt(b, MENUS[name]());
+  const b = $(`#menubar [data-menu=${KEY_MENUS[name] ? (name === "ai" ? "tools" : "view") : name}]`);
+  if (!b || !b.offsetParent || (name === "ai" && !aiOn())) return false;
+  menuAt(b, KEY_MENUS[name] ? [...menuOf(KEY_MENUS[name]), ...(name === "window" && S.order.length ? ["-", ...openTabs()] : [])] : MENUS[name]()); openMenuName = name;
   $$("#menubar button").forEach(x => x.classList.toggle("open", x === b));
   const first = $("#ctxmenu > div"); first && first.classList.add("hl");
   return true;
@@ -181,7 +189,7 @@ document.addEventListener("keydown", e => {
   if (!toShell && e.altKey && !e.ctrlKey && !e.shiftKey && MENU_KEYS[key] && !$("#modal-root .overlay") && openMenu(MENU_KEYS[key])) { e.preventDefault(); e.stopPropagation(); return; }
   if (!open) return;
   const items = $$("#ctxmenu > div"), i = items.findIndex(x => x.classList.contains("hl")), n = items.length;
-  const names = $$("#menubar [data-menu]").map(b => b.dataset.menu), k = names.indexOf(openMenuName);
+  const names = $$("#menubar [data-menu]").map(b => b.dataset.menu), k = names.indexOf(openMenuName === "ai" ? "tools" : openMenuName === "window" ? "view" : openMenuName);
   const mark = x => { items.forEach(y => y.classList.toggle("hl", y === x)); x?.scrollIntoView({ block: "nearest" }); };
   const take = () => { e.preventDefault(); e.stopImmediatePropagation(); };
   if (e.key === "ArrowDown") { take(); mark(items[(i + 1) % n]); }

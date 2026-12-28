@@ -56,7 +56,7 @@ Type a host, a command or what you want to do. The box finds your sessions, open
 2. Compare the file with `SHA256SUMS.txt` from the same release:
 
    ```powershell
-   Get-FileHash .\DVSynq-Setup-1.2.1.exe -Algorithm SHA256
+   Get-FileHash .\DVSynq-Setup-1.3.0.exe -Algorithm SHA256
    ```
 
 3. Start DVSynq, type `user@host` in the box at the top and press Enter.
@@ -72,13 +72,13 @@ The builds are not code-signed, so Windows may show a SmartScreen warning. [Gett
 | ![The command library, filled in from the pods on the screen](docs/images/command-deck.webp) | ![Commands for a failing pod after Ctrl and click](docs/images/ctrl-click.webp) |
 | 160 commands, filled in from the screen | Ctrl+click a pod for its commands |
 | ![Kubernetes health sweep next to the terminal](docs/images/kube-health.webp) | ![The same workspace in the light theme](docs/images/theme-light.webp) |
-| Kubernetes health sweep | Light theme, one of 12 |
+| Kubernetes health sweep | Light theme, one of 22 |
 
 [All screenshots on one page](docs/screenshots.md). They show the current version with an invented demo company. Cluster data and AI answers are samples.
 
 ## Tested
 
-The [test report](docs/test-report/README.md) lists every feature and each of the 364 test cases, with steps, checked results and pictures. [Check with real data](docs/real-data-check.md) has the results with real outputs, logs and commands.
+The [test report](docs/test-report/README.md) lists every feature and each of the 381 test cases, with steps, checked results and pictures. [Check with real data](docs/real-data-check.md) has the results with real outputs, logs and commands.
 
 ## Command line
 

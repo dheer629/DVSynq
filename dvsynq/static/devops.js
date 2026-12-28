@@ -366,7 +366,7 @@ window.addEventListener("keydown", e => {
 }, true);
 
 // ---- what happens in a terminal: production, time of a command, Kubernetes context
-const took = ms => ms < 9950 ? (ms / 1000).toFixed(1) + " s" : ms < 60000 ? Math.round(ms / 1000) + " s" : `${Math.floor(ms / 60000)} m ${Math.round(ms / 1000) % 60} s`;
+const took = ms => ms < 95 ? "<0.1 s" : ms < 9950 ? (ms / 1000).toFixed(1) + " s" : ms < 60000 ? Math.round(ms / 1000) + " s" : `${Math.floor(ms / 60000)} m ${Math.round(ms / 1000) % 60} s`;
 /** The colour of a command, at once. The engine is on this PC and answers in a few milliseconds; the key must not go out before the answer. */
 function riskNow(cmds) {
   const ask = cmds.filter(c => !riskSeen.has(c));
@@ -411,7 +411,8 @@ const ops = {
     return true;
   },
   began(t, cmd, head) {
-    t.run = { cmd, key: promptKey(head), from: performance.now() }; t.took = null;
+    t.run?.mark?.dispose();
+    t.run = { cmd, key: promptKey(head), from: performance.now(), mark: t.term.registerMarker(0) }; t.took = null; t.code = null; t.cwd = null; t.done = null;
     const k = kubeOf(cmd);
     if (k.kube && (k.ctx || k.ns || !t.kube)) t.kube = { ctx: k.ctx || t.kube?.ctx || "", ns: k.ns || (k.ctx ? "" : t.kube?.ns) || "", flag: /--context/.test(cmd) || (!k.ctx && !!t.kube?.flag) };
   },
@@ -422,14 +423,32 @@ const ops = {
     t.run.timer = setTimeout(() => {
       const r = t.run; if (!r || t.term.buffer.active.type === "alternate") return;
       const p = splitPrompt(cursorLine(t).text); if (!p || p.cmd.trim() || promptKey(p.head) !== r.key) return;
-      const ms = r.last - r.from; t.run = null; t.took = ms; hudDraw(t);
+      const ms = r.last - r.from; t.run = null; t.took = ms; t.done = { cmd: r.cmd, ms, code: t.code, errs: this.errors(t, r.mark) }; r.mark?.dispose(); hudDraw(t);
       if (ms >= 15000 && (t.id !== S.active || document.hidden || !document.hasFocus())) toast(`${t.info.title}: finished after ${took(ms)}\n${r.cmd.slice(0, 120)}`, "ok", "", 15000);
     }, 150);
   },
-  hud(t, h) {
-    const k = t.kube, c = $(".hud-ctx", h), m = $(".hud-cmd", h);
-    c.textContent = k && (k.ctx || k.ns) ? `⎈ ${[k.ctx, k.ns].filter(Boolean).join(" / ")}` : "";
-    m.textContent = t.info.status !== "connected" ? "" : t.run ? (performance.now() - t.run.from > 1500 ? "⏱ " + took(performance.now() - t.run.from) + " …" : "") : t.took != null ? "⏱ " + took(t.took) : "";
+  /** Lines with an error between the command and its prompt, 3,000 lines at most. */
+  errors(t, mark) {
+    const b = t.term.buffer.active, end = b.baseY + b.cursorY; if (!mark || mark.line < 0) return 0;
+    let n = 0;
+    for (let y = Math.max(mark.line + 1, end - 3000); y < end && n < 99; y++) { const l = b.getLine(y); if (l && !l.isWrapped && ERROR_LINE.test(l.translateToString(true))) n++; }
+    return n;
+  },
+  /** Where am I: from the prompt on the last line. Kept while a command runs. */
+  where(t) {
+    const p = splitPrompt(cursorLine(t).text); if (!p) return;
+    if (t.run) t.run.inner = promptKey(p.head) !== t.run.key;      // ssh, sudo -i, a database: its own prompt waits for you
+    if (p.head === t.whereHead) return;
+    t.whereHead = p.head; const w = readPrompt(p.head), told = t.cwd && w.host && (t.cwd.host === w.host || !t.cwd.host) ? t.cwd.dir : "";
+    t.homeHost ||= w.host; w.far = !!(w.host && t.homeHost && w.host !== t.homeHost); if (told && !/^[~\/]/.test(w.dir || "")) w.dir = told;      // what the prompt says itself comes first
+    t.where = w;
+  },
+  /** Shells that report by themselves: exit code of the last command (OSC 133 or 633) and folder (OSC 7). */
+  reports(t) {
+    // the first report after a command counts: a second one would be the code of the first
+    const code = d => { const m = /^D(?:;(\d+))?/.exec(d); if (m && m[1] !== undefined) { if (t.run) t.code ??= +m[1]; else if (t.done && t.done.code == null) { t.done.code = +m[1]; hudDraw(t); } } return false; };
+    t.term.parser.registerOscHandler(133, code); t.term.parser.registerOscHandler(633, code);
+    t.term.parser.registerOscHandler(7, d => { const m = /^file:\/\/([^/]*)(\/.*)$/.exec(d); if (m) try { t.cwd = { host: m[1], dir: decodeURIComponent(m[2]) }; t.whereHead = ""; } catch (e) { /* not a folder */ } return false; });
   },
   links(t) {
     t.term.registerLinkProvider({ provideLinks(y, cb) {
