@@ -19,7 +19,7 @@
 
 ## TC-220 Upload real runbooks in 6 formats + a scanned PDF
 
-**✅ Passed** · 6.8 s
+**✅ Passed** · 6.5 s
 
 **Steps**
 
@@ -40,7 +40,7 @@
 
 ## TC-221 Golden question set: retrieval quality (hit@1 / hit@3)
 
-**✅ Passed** · 7.4 s
+**✅ Passed** · 7.3 s
 
 **Steps**
 
@@ -119,7 +119,7 @@
 
 ## TC-225 Agent RAG answer with citation (OpenRouter / OpenAI protocol)
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -218,7 +218,7 @@
 
 ## TC-231 Scale: 300 runbooks (3.4 MB, 5613 passages)
 
-**✅ Passed** · 0.62 s
+**✅ Passed** · 0.61 s
 
 **Steps**
 
@@ -358,7 +358,7 @@
 
 ## TC-239 Edge files: empty, whitespace, renamed binary, NUL bytes, duplicate upload
 
-**✅ Passed** · 2.5 s
+**✅ Passed** · 2.4 s
 
 **Steps**
 
@@ -391,7 +391,7 @@
 
 ## TC-241 Upload images and scans: PNG, JPG photo, thin-font photo, GIF, BMP, WEBP, TIFF, tiny, huge, transparent, EXIF, blank, corrupt, scanned PDF
 
-**✅ Passed** · 40.7 s
+**✅ Passed** · 41.9 s
 
 **Steps**
 
@@ -399,7 +399,7 @@
 
 **Checked results**
 
-- ✅ 14 images / scanned docs uploaded and OCR'd in 39.9 s
+- ✅ 14 images / scanned docs uploaded and OCR'd in 41.1 s
 - ✅ terminal_screenshot.png: OCR text found by search (rank 1)
 - ✅ whiteboard_photo.jpg: OCR text found by search (rank 1)
 - ✅ whiteboard_thin_font.jpg: OCR text found by search (rank 1)
@@ -454,7 +454,7 @@
 
 ## TC-244 AI: screenshot to a text-only model (OCR), RAG answer from a whiteboard photo
 
-**✅ Passed** · 6.0 s
+**✅ Passed** · 6.1 s
 
 **Steps**
 

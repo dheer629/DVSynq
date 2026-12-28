@@ -231,11 +231,11 @@ PROVIDER_ENV_KEYS = {
 }
 
 # fast, capable, cheap tool-calling defaults per provider (same picks as video-ai); any model can be chosen
-FAST_MODEL = {"openrouter": "auto", "openai": "gpt-4.1-mini", "anthropic": "claude-haiku-4-5",
-              "gemini": "gemini-2.5-flash", "groq": "llama-3.3-70b-versatile", "cerebras": "llama-3.3-70b",
-              "mistral": "mistral-small-latest", "deepseek": "deepseek-chat", "xai": "grok-3-mini",
-              "together": "meta-llama/Llama-3.3-70B-Instruct-Turbo", "fireworks": "accounts/fireworks/models/llama-v3p3-70b-instruct",
-              "perplexity": "sonar", "ollama": "qwen2.5:7b", "lmstudio": "local-model"}
+# Checked against the providers' own pages on 2026-12-28. "auto" asks the provider for its list; a model that is gone is replaced (ai/llm.py)
+FAST_MODEL = {"openrouter": "auto", "openai": "gpt-6-luna", "anthropic": "claude-haiku-5-5",
+              "gemini": "gemini-3.8-flash", "groq": "openai/gpt-oss-120b", "cerebras": "gpt-oss-120b",
+              "mistral": "mistral-small-latest", "deepseek": "deepseek-flash", "xai": "grok-4.3",
+              "together": "auto", "fireworks": "auto", "perplexity": "sonar", "ollama": "auto", "lmstudio": "auto"}
 
 SESSION_FIELDS: dict[str, Any] = {
     "id": "",

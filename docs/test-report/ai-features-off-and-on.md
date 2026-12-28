@@ -4,7 +4,7 @@
 
 ## TC-304 Turn AI features off while Brain waits for an approval
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -24,7 +24,7 @@
 
 ## TC-305 Off: no AI in any menu, panel, dialog or tooltip
 
-**✅ Passed** · 9.9 s
+**✅ Passed** · 10.0 s
 
 **Steps**
 
@@ -129,7 +129,7 @@
 
 ## TC-307 Off: everything else works
 
-**✅ Passed** · 2.8 s
+**✅ Passed** · 3.0 s
 
 **Steps**
 

@@ -81,7 +81,7 @@
 
 ## TC-289 Help: every button
 
-**✅ Passed** · 17.0 s
+**✅ Passed** · 17.2 s
 
 **Steps**
 

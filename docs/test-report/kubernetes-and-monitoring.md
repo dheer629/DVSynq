@@ -40,7 +40,7 @@
 
 ## TC-204 DVSynq Kube: changing actions are typed for review, never run; injection refused
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -60,7 +60,7 @@
 
 ## TC-205 DVSynq Pulse: host health checked against /proc and df on the host
 
-**✅ Passed** · 2.9 s
+**✅ Passed** · 3.0 s
 
 **Steps**
 

@@ -4,7 +4,7 @@
 
 ## TC-319 Tools: sessions, folders, vault list, import
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -49,7 +49,7 @@
 
 ## TC-321 Tools: drive the window (views, panels, tabs, notification)
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -77,7 +77,7 @@
 
 ## TC-322 Tools: commands, keys, reading, waiting, comparing
 
-**✅ Passed** · 5.9 s
+**✅ Passed** · 6.1 s
 
 **Steps**
 
@@ -104,7 +104,7 @@
 
 ## TC-323 Tools: text operations and token decoder
 
-**✅ Passed** · 2.8 s
+**✅ Passed** · 2.5 s
 
 **Steps**
 
@@ -120,7 +120,7 @@
 
 ## TC-324 Tools: logs, digest, certificates, request tracing
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 4.1 s
 
 **Steps**
 
@@ -143,7 +143,7 @@
 
 ## TC-325 Tools: Kubernetes health and pod logs
 
-**✅ Passed** · 3.6 s
+**✅ Passed** · 3.8 s
 
 **Steps**
 
@@ -159,7 +159,7 @@
 
 ## TC-326 Tools: network checks, tunnels, Tunnel Doctor and fix
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 4.1 s
 
 **Steps**
 
@@ -210,7 +210,7 @@
 
 ## TC-328 Tools: files on this PC
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -229,7 +229,7 @@
 
 ## TC-329 Tools: attachments, pictures, screen
 
-**✅ Passed** · 3.5 s
+**✅ Passed** · 3.9 s
 
 **Steps**
 
@@ -251,7 +251,7 @@
 
 ## TC-330 Tools: snippets, macros, scripts, layouts, settings, programs
 
-**✅ Passed** · 5.6 s
+**✅ Passed** · 5.9 s
 
 **Steps**
 
@@ -278,7 +278,7 @@
 
 ## TC-331 Tools: knowledge base, documents, history
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -302,7 +302,7 @@
 
 ## TC-332 Tools: read a web page, web search
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 
@@ -348,7 +348,7 @@
 
 ## TC-335 AI helper: Tunnel doctor chip (real sshd probe, port conflict)
 
-**✅ Passed** · 3.1 s
+**✅ Passed** · 3.0 s
 
 **Steps**
 

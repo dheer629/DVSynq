@@ -40,7 +40,7 @@
 
 ## TC-164 DVSynq Transfer: SFTP upload + download (byte-identical)
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -56,7 +56,7 @@
 
 ## TC-165 DVSynq Transfer: SCP mode - list, upload, download, mkdir, move, edit, delete
 
-**✅ Passed** · 2.7 s
+**✅ Passed** · 2.8 s
 
 **Steps**
 
@@ -95,7 +95,7 @@
 
 ## TC-167 DVSynq Transfer: WinSCP-style dual pane - Local (this PC) | Remote, wide view
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -165,7 +165,7 @@
 
 ## TC-171 DVSynq Transfer: double-click navigation, New folder, drop from Explorer, drag out to Explorer
 
-**✅ Passed** · 6.4 s
+**✅ Passed** · 6.3 s
 
 **Steps**
 

@@ -57,7 +57,7 @@
 
 ## TC-299 Output as a table and as a JSON tree
 
-**✅ Passed** · 10.3 s
+**✅ Passed** · 10.4 s
 
 **Steps**
 
@@ -116,7 +116,7 @@
 
 ## TC-301 Time of a command and Kubernetes context
 
-**✅ Passed** · 6.6 s
+**✅ Passed** · 6.7 s
 
 **Steps**
 
@@ -155,7 +155,7 @@
 
 ## TC-303 DevOps features: quiet and quick
 
-**✅ Passed** · 4.5 s
+**✅ Passed** · 4.4 s
 
 **Steps**
 
@@ -165,6 +165,6 @@
 **Checked results**
 
 - ✅ nothing is sent to the server by itself
-- ✅ 60,000 lines in 0.3 s, and reading the screen takes 20 ms
+- ✅ 60,000 lines in 0.3 s, and reading the screen takes 38 ms
 
 ![TC-303: DevOps features: quiet and quick](images/tc-303.webp)

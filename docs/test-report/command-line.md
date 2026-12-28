@@ -46,13 +46,13 @@
 **Checked results**
 
 - ✅ Pulse table for both hosts
-- ✅ memory % / disk % columns match the host (~11.0% / 42%)
+- ✅ memory % / disk % columns match the host (~11.1% / 45%)
 
 ![TC-346: CLI: dvsynq monitor (DVSynq Pulse in the console)](images/tc-346.webp)
 
 ## TC-347 CLI: dvsynq sftp / scp put + get (SHA-256) and SCP fallback
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.5 s
 
 **Steps**
 
@@ -86,7 +86,7 @@
 
 ## TC-349 CLI: dvsynq ask / ai (DVSynq Brain in the console, tools on the real host)
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -121,7 +121,7 @@
 
 ## TC-351 CLI: every other option of every command
 
-**✅ Passed** · 23.6 s
+**✅ Passed** · 23.9 s
 
 **Steps**
 

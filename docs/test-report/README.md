@@ -1,8 +1,10 @@
-# Test report: DVSynq 1.1.55
+# Test report: DVSynq 1.1.56
+
+> The browser tests ran on the same program code just before the version number was raised, so a few results and pictures still show 1.1.55. Only the version number, the package limits and the documents changed afterwards; the unit tests were repeated on 1.1.56.
 
 **350 of 351 test cases passed**, 0 failed, 1 skipped. 2119 single results were checked.
 
-Run on 2026-12-27 23:05 on Linux, after commit `0d202ae`. Unit tests: 696 passed, 4 skipped.
+Run on 2026-12-28 10:00 on Linux, after commit `5e54e41`. Unit tests: 726 passed, 4 skipped.
 
 - [Feature list](features.md): every menu entry, setting, shortcut, AI tool and command
 - [test-cases.csv](test-cases.csv): all test cases with steps and results, for Excel or a test management tool
@@ -44,7 +46,7 @@ Measured while the tests ran, not estimated:
 |---|---|
 | Tools of the AI assistant | 77 of 77 (100%) |
 | API addresses | 89 of 99 (89%) |
-| Functions of the interface | 2214 of 2474 (89%) |
+| Functions of the interface | 2216 of 2476 (89%) |
 
 The rest is mostly error handling, rare cases and shortcuts to functions that a test reached another way. The addresses not reached are browser sign-ins with real provider accounts, the Windows file window, and a few that only scripts use. Unit tests cover the sign-ins against a local server.
 

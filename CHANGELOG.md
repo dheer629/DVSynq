@@ -2,6 +2,19 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.1.56 (2026-12-28)
+
+A check of every package, function call and API address, with the corrections it led to.
+
+- **Safety:** deleting or renaming on this PC needs a complete path. Drives, system folders, your home folder and DVSynq's own folders are always refused. Before, a request without a path would have deleted the folder DVSynq runs in. The window never sent such a request.
+- **Safety:** an incomplete request can no longer empty the list of snippets or change sessions outside folders.
+- **Safety:** DVSynq's server answers only its own page. Pages of other programs on the same PC are refused.
+- **AI models:** new default models for nine providers, because old ones were switched off or will be. Your own choice of model is not changed.
+- **AI models:** DVSynq now also notices a retired model at DeepSeek, Groq, Gemini, Together and Anthropic, and does not replace it with a model for speech, pictures or filtering.
+- **AI models:** sends the setting that GPT-5.4 and newer need for Brain's tools with an OpenAI or Azure key. Checked against OpenAI's documentation, not yet with a live account.
+- Clear messages instead of Python errors when a request is wrong.
+- Packages: higher lowest versions for those who run DVSynq from source.
+
 ## 1.1.55 (2026-12-27)
 
 - **MOP validator** (**Tools → Check a MOP**): checks procedures from Memory, Documents, attached or dropped files (Word, PDF, Markdown, text, HTML, scripts) and pasted text. It finds missing sections, values to fill in, characters from Word that a shell does not understand, misspelled and unsafe commands, missing namespaces, names with typing mistakes, and passwords. It needs no AI and runs nothing.

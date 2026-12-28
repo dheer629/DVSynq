@@ -67,7 +67,7 @@
 
 ## TC-273 Filter lines on real logs, compare with grep
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -112,7 +112,7 @@
 
 ## TC-275 Safe diagnosis on real incidents
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -187,7 +187,7 @@
 
 ## TC-279 Errors, prompts and names in 32,000 real log lines
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 

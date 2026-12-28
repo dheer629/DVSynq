@@ -1,4 +1,4 @@
-# Features of DVSynq 1.1.55
+# Features of DVSynq 1.1.56
 
 [Test report](README.md)
 

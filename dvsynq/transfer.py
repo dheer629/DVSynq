@@ -60,8 +60,34 @@ def list_local(path: str = "") -> dict:
     return {"path": str(p), "parent": parent, "entries": ents, "places": places(), "drives": drives(), "sep": os.sep}
 
 
-def local_op(action: str, path: str, new_name: str = "") -> dict:
+def full_path(path: str) -> Path:
+    """Only a complete path: an empty or relative one would mean the folder DVSynq happens to run in."""
+    if not isinstance(path, str) or not path.strip() or "\0" in path:
+        raise ValueError("No file or folder given")
     p = Path(path)
+    if not p.is_absolute() or ".." in p.parts:
+        raise ValueError(f"'{path}' is not a complete path")
+    return p
+
+
+def _keep() -> list[Path]:
+    """Folders that are never deleted or renamed as a whole, and neither is a folder that contains one of them."""
+    from .config import data_dir
+    env = [os.environ.get(k) for k in ("SystemRoot", "ProgramFiles", "ProgramFiles(x86)", "ProgramData", "LOCALAPPDATA", "APPDATA", "PUBLIC")]
+    unix = [] if IS_WINDOWS else ["/bin", "/boot", "/dev", "/etc", "/home", "/lib", "/opt", "/proc", "/root", "/run", "/sbin", "/srv", "/sys", "/usr", "/var", "/tmp"]
+    return [Path(os.path.realpath(x)) for x in [*places().values(), str(data_dir()), str(Path(__file__).parent), os.getcwd(), *filter(None, env), *unix]]
+
+
+def _may_remove(p: Path) -> None:
+    real = Path(os.path.realpath(p)) if not p.is_symlink() else Path(os.path.realpath(p.parent)) / p.name       # a link is removed, not what it points to
+    if real == Path(real.anchor) or any(k == real or real in k.parents for k in _keep()):
+        raise ValueError(f"'{p}' is a drive, a system folder or a folder that Windows or DVSynq needs. DVSynq does not delete or rename it.")
+
+
+def local_op(action: str, path: str, new_name: str = "") -> dict:
+    p = full_path(path)
+    if action in ("rename", "delete"):
+        _may_remove(p)
     if action == "mkdir":
         p.mkdir(parents=False, exist_ok=False)
     elif action == "rename":

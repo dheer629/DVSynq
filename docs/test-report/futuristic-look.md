@@ -46,7 +46,7 @@
 
 ## TC-283 Futuristic look: large output is as quick as before
 
-**✅ Passed** · 10.7 s
+**✅ Passed** · 11.5 s
 
 **Steps**
 
@@ -55,7 +55,7 @@
 
 **Checked results**
 
-- ✅ 3 MB of output: 1.55 s with the look, 1.30 s without
+- ✅ 3 MB of output: 1.53 s with the look, 1.44 s without
 
 ![TC-283: Futuristic look: large output is as quick as before](images/tc-283.webp)
 

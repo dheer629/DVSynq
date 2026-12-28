@@ -664,8 +664,27 @@ def build_app(core: App) -> web.Application:
             return await handler(request)
         except web.HTTPException:
             raise
+        except KeyError as e:                            # KeyError('path'): a field of the request; a longer text: a message of ours
+            m = str(e.args[0]) if e.args else ""
+            return web.json_response({"error": m if " " in m else f"'{m}' is missing in the request, or there is no such item"}, status=400)
+        except ValueError as e:
+            return web.json_response({"error": str(e) or "wrong value"}, status=400)
         except Exception as e:
             return web.json_response({"error": f"{type(e).__name__}: {e}"}, status=400)
+
+    @web.middleware
+    async def same_page(request, handler):
+        """The cookie of 127.0.0.1 is shared by all ports, so a page of another local program could use this server with it.
+        Only DVSynq's own page may: the browser says in these headers which page is asking. Other programs, such as the
+        dvsynq command, send none and need the token."""
+        host = (request.host or "").rsplit(":", 1)[0].strip("[]").lower()
+        if host not in ("127.0.0.1", "localhost", "::1"):
+            return web.Response(status=403, text="DVSynq: wrong address.")
+        origin, site = request.headers.get("Origin"), request.headers.get("Sec-Fetch-Site", "")
+        own = f"http://{request.host}".lower()
+        if (origin is not None and origin.lower() != own) or (request.path.startswith(("/api/", "/ws")) and site in ("cross-site", "same-site") and request.headers.get("Sec-Fetch-Mode") != "navigate"):
+            return web.Response(status=403, text="DVSynq: this request comes from another page.")
+        return await handler(request)
 
     AI_PATHS = ("/api/ai/", "/api/agent/", "/api/attachments", "/oauth/", "/auth/callback")
 
@@ -675,18 +694,22 @@ def build_app(core: App) -> web.Application:
             return web.json_response({"error": AI_OFF, "ai_off": True}, status=403)
         return await handler(request)
 
-    app = web.Application(middlewares=[errors, auth, ai_switch], client_max_size=1024 ** 3)
+    app = web.Application(middlewares=[errors, same_page, auth, ai_switch], client_max_size=1024 ** 3)
     r = app.router
     J = web.json_response
 
-    async def body(req):
+    async def body(req) -> dict:
         try:
-            return await req.json()
+            b = await req.json()
         except Exception:
             return {}
+        if b is not None and not isinstance(b, dict):
+            raise ValueError("The request must be a JSON object")
+        return b or {}
 
     async def index(req):
-        return web.FileResponse(STATIC / "index.html", headers={"Cache-Control": "no-store"})
+        return web.FileResponse(STATIC / "index.html", headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff",
+                                                                    "Content-Security-Policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"})
 
     async def state(req):
         return J(core.state())
@@ -716,6 +739,8 @@ def build_app(core: App) -> web.Application:
     async def folders(req):
         b = await body(req)
         a = b.get("action")
+        if not str(b.get("path") or "").strip("/ ") and a != "move":            # "" is the top of the tree: every session without a folder
+            return J({"error": "No folder given. Nothing was changed."}, status=400)
         if a == "create":
             core.store.ensure_folder(b["path"])
         elif a == "rename":
@@ -988,6 +1013,8 @@ def build_app(core: App) -> web.Application:
 
     async def tab_scrollback(req):
         t = core.tabs.get(req.match_info["tid"])
+        if t is None:
+            raise ValueError("This tab is closed")
         txt = "\r\n".join(t.tail_lines(0))
         fn = re.sub(r"[^A-Za-z0-9._-]+", "_", t.title) + time.strftime("_%Y%m%d_%H%M%S.txt")
         return web.Response(text=txt, headers={"Content-Disposition": f"attachment; filename={fn}"})
@@ -1267,7 +1294,9 @@ def build_app(core: App) -> web.Application:
     # ---- misc collections
     async def snippets_post(req):
         b = await body(req)
-        core.store.snippets = b.get("snippets", [])
+        if not isinstance(b.get("snippets"), list) or not all(isinstance(x, dict) for x in b["snippets"]):
+            return J({"error": "The list of snippets is missing. Nothing was changed."}, status=400)
+        core.store.snippets = b["snippets"]
         core.store.save_snippets()
         core.emit({"t": "snippets"})
         return J({"ok": True})
@@ -1581,7 +1610,7 @@ def build_app(core: App) -> web.Application:
         else:
             b = await body(req)
             if b.get("text") is not None:
-                metas.append(await io(lambda: core.attachments.add(b.get("name") or "note.txt", b["text"].encode("utf-8"), b.get("source", "paste"))))
+                metas.append(await io(lambda: core.attachments.add(b.get("name") or "note.txt", str(b["text"]).encode("utf-8"), b.get("source", "paste"))))
             elif b.get("tab"):
                 t = core.tabs.get(b["tab"])
                 txt = "\n".join(t.tail_lines(int(b.get("lines", 0) or 0)))
@@ -1939,7 +1968,7 @@ def build_app(core: App) -> web.Application:
                 dest = await part.text()
                 continue
             if part.name == "file":
-                target = Path(dest) / Path(part.filename).name
+                target = xfer.full_path(dest) / Path(part.filename).name
                 if target.exists():
                     return J({"error": f"'{target.name}' already exists in {dest}", "exists": True}, status=409)
                 with open(target, "wb") as fh:

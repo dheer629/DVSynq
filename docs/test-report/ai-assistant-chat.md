@@ -4,7 +4,7 @@
 
 ## TC-247 Type and send while an approval is waiting
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -54,7 +54,7 @@
 
 **Checked results**
 
-- ✅ Ctrl+Enter: the model is interrupted and answers the new message (0.1s)
+- ✅ Ctrl+Enter: the model is interrupted and answers the new message (0.0s)
 - ✅ Send now on a queued message does the same
 
 ![TC-249: Send now interrupts and redirects](images/tc-249.webp)
@@ -314,7 +314,7 @@
 
 ## TC-265 AI chat attachments: image, log, PDF, XLSX, ZIP, terminal capture
 
-**✅ Passed** · 4.4 s
+**✅ Passed** · 4.3 s
 
 **Steps**
 
