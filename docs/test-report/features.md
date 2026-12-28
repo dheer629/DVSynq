@@ -1,4 +1,4 @@
-# Features of DVSynq 1.2.0
+# Features of DVSynq 1.2.1
 
 [Test report](README.md)
 
@@ -14,7 +14,7 @@ This list is read from the running application, so nothing is missing. The tests
 | Session | Change Settings…, Tunnels / port forwarding…, Check tunnels, Duplicate session, Reconnect, Save as session…, Open file transfer for this session, Record macro, Start logging, Stop logging, Reopen closed tab, Close tab, Close all tabs |
 | Tools | Commands…, Multi-tab…, Last output as table or tree…, Text tools…, Screenshot of this terminal, Network tools…, New MOP…, Check a MOP…, New cheat sheet…, Brain…, Diagnose…, AI settings…, AI features |
 | Help | Help, Keyboard shortcuts, Show the key of every button, Releases and updates on GitHub, Open data and log folder, About DVSynq AI |
-| Box at the top only | Local shell, New folder…, Rename tab…, Tab colour…, Send Ctrl+C, Replace in copy…, Find next, Find previous, List bookmarks, Mark all matches, Clear marks, Save tab output to file, Copy all output, Screenshots of all tabs, Screenshot of the DVSynq window, Page view, Command builder…, My commands…, Scripts…, Open text file…, Filter lines (grep output)…, Compare tabs (diff)…, Regex tester…, JWT decoder…, New tunnel…, Mirror my typing to several terminals, Explain selected output, Safe diagnosis · Evidence only…, Export chats…, Button bar, Search and text buttons, Always show host/IP in the session tree, Always start in the minimal view, Find a tab…, Next tab, Previous tab, Next part of the window |
+| Box at the top only | Local shell, New folder…, Rename tab…, Tab colour…, Send Ctrl+C, Replace in copy…, Find next, Find previous, List bookmarks, Mark all matches, Clear marks, Save tab output to file, Copy all output, Screenshots of all tabs, Screenshot of the DVSynq window, Page view, Command builder…, My commands…, Scripts…, Open text file…, Filter lines (grep output)…, Compare tabs (diff)…, Regex tester…, JWT decoder…, New tunnel…, Mirror my typing to several terminals, Explain selected output, Safe diagnosis · Evidence only…, Ask Brain about the search results, Export chats…, Button bar, Search and text buttons, Always show host/IP in the session tree, Always start in the minimal view, Find a tab…, Next tab, Previous tab, Next part of the window |
 
 ## Panels
 

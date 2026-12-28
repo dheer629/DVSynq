@@ -413,3 +413,5 @@ slim|Multi-tab: type, collect or mirror|Send to two hosts;Mirror typing;Stop it;
 slim|Bars come back when wanted|Show command bar and format bar;Toolbar on and off;Load a layout of version 1.1
 slim|Small and large windows|Open the box at 1024 x 640 and 1920 x 1080
 complete|Actions that are only in the box|Type the name of each action that is in no menu;Press it;Look at the result
+slim|Corner cases of the box|Switch from the toolbar to the slim view with All tabs, Telnet and save chosen;Choose saved commands with several lines;Type wrong addresses, signs and very long text;Close a tab while the list is open;Press keys while the window loads
+slim|Every name of version 1.1.56|Type each old menu and palette name;Compare the first results with the feature

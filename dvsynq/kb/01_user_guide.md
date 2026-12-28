@@ -6,7 +6,7 @@ and Brain, an AI assistant that asks before every command. The window shows sess
 ## The box at the top (Ctrl+Shift+P or Ctrl+T)
 Type a host (`user@host:port`), a command (`pod logs`), a document, or what you want to do (`screenshot`, `compare`, `theme`). Up and Down choose, Enter opens,
 Esc goes back to the terminal. `?` at the start asks Brain. The dot shows the colour of a command: green only reads, orange can change, red can destroy.
-Nothing chosen here runs on a server by itself: a library command opens filled in, a saved command is typed at the prompt, and you press Enter there.
+Nothing chosen here runs on a server by itself: a library command opens filled in, a saved command is typed at the prompt, and you press Enter there. A saved command with several lines is shown first and asks.
 Features that are in no menu are found here too. Help (F1) → All features lists every one of them.
 
 ## Tab colours

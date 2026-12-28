@@ -4,7 +4,7 @@
 
 ## TC-270 A slow folder never replaces a newer one
 
-**✅ Passed** · 3.1 s
+**✅ Passed** · 3.2 s
 
 **Steps**
 
@@ -20,7 +20,7 @@
 
 ## TC-271 Transfer real logs and pages both ways, compare checksums
 
-**✅ Passed** · 7.0 s
+**✅ Passed** · 7.1 s
 
 **Steps**
 
@@ -130,7 +130,7 @@
 
 ## TC-276 Memory search over 3,000 real pages
 
-**✅ Passed** · 3.0 s
+**✅ Passed** · 3.1 s
 
 **Steps**
 

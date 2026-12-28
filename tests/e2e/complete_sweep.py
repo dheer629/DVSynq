@@ -803,6 +803,11 @@ async def run(out: Path, only: str = ""):
             S(r, "Mark all matches", await js("S.marked || ''"), await js("S.marked"))
             await menu_item("", "Clear marks")
             S(r, "Clear marks", not await js("S.marked"))
+            await js("findAll('quota')")
+            k = len(model.requests)
+            model.script = [{"content": "Two lines about the quota."}]
+            await menu_item("", "Ask Brain about the search results")
+            S(r, "Ask Brain about the search results", await until(lambda: len(model.requests) > k and "quota" in str(model.requests[-1]), 8), await toast_text())
             await js("toggleBar('hotbar')")
             n = len(core.tabs.tabs)
             await menu_item("", "Local shell")

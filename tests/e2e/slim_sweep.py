@@ -26,6 +26,39 @@ from dvsynq.__main__ import _free_port, start_server  # noqa: E402
 CONTROLS = """() => [...document.querySelectorAll('button,select,input,a,textarea')].filter(e => { const r = e.getBoundingClientRect(); return r.width > 3 && r.height > 3 && r.top < innerHeight && r.left < innerWidth && !e.closest('.xterm') && e.checkVisibility({visibilityProperty: true}); }).length"""
 
 
+OLD_NAMES = {                                                # names in the menus and the palette of 1.1.56 -> action now
+    "Quick connect": "Connect to a host", "Open data folder": "Open data and log folder", "Snippets / Flow": "Snippets", "Transfer (SFTP/SCP)": "File transfer", "Kube": "Kubernetes",
+    "Pulse (monitoring)": "Health", "Memory (knowledge base, history)": "Memory", "Documents / MOPs": "Documents", "Hot-button toolbar": "Search and text buttons",
+    "Button bar (snippet buttons)": "Button bar", "Command bar (bottom)": "Command bar", "Minimal look (SuperPuTTY style)": "Toolbar", "Quick-access toolbar (all buttons)": "Toolbar",
+    "Command deck": "Commands", "Text workbench": "Text tools", "Multi-tab command mode": "Multi-tab", "MultiExec (mirror keystrokes)": "Mirror my typing to several terminals",
+    "DVSynq Brain (AI assistant)": "Brain", "Diagnose the active tab": "Diagnose", "Insight - root cause analysis": "Diagnose", "AI settings (provider, key, sign in)": "AI settings",
+    "Turn off AI features": "AI features", "Turn on AI features": "AI features", "DevOps commands": "Commands", "Tips and tricks": "Help", "User guide": "Help", "Troubleshooting": "Help",
+    "Switch terminal": "Find a tab", "AI: diagnose the active tab": "Diagnose", "AI: analyse latest search results": "Ask Brain about the search results",
+    "Safe diagnosis · Incident investigation": "Safe diagnosis · Evidence only", "Export terminal output": "Export output of terminals", "Copy tab output": "Copy all output",
+    "Save layout": "Session layouts", "SFTP": "File transfer", "Knowledge base": "Memory", "Toggle MultiExec": "Mirror my typing to several terminals", "AI agent": "Brain",
+    "Explain selection with AI": "Explain selected output", "View: show/hide left dock": "Hide the left side", "Focus terminals (hide all panels)": "Focus terminals",
+    "Reset view to the default layout": "Reset view to default", "New session": "New session", "Import sessions / restore configuration": "Import sessions / restore configuration",
+    "Export configuration (backup)": "Export configuration (backup)", "Credential vault": "Credential vault", "Session layouts": "Session layouts", "Session logs": "Session logs",
+    "Open text file": "Open text file", "Save tab output to file": "Save tab output to file", "Export output of terminals": "Export output of terminals", "Print": "Print", "Settings": "Settings",
+    "Copy": "Copy", "Paste": "Paste", "Select all": "Select all", "Find in this tab": "Find in this tab", "Replace in copy": "Replace in copy", "Find next": "Find next",
+    "Find previous": "Find previous", "Go to line": "Go to line", "Pass Ctrl and Alt keys to shell": "Pass Ctrl and Alt keys to shell", "Find in all tabs": "Find in all tabs",
+    "Toggle bookmark": "Toggle bookmark", "List bookmarks": "List bookmarks", "Copy all output": "Copy all output", "Clear scrollback": "Clear scrollback", "Send Ctrl+C": "Send Ctrl+C",
+    "Change Settings": "Change Settings", "Tunnels / port forwarding": "Tunnels / port forwarding", "Check tunnels": "Check tunnels", "Duplicate session": "Duplicate session",
+    "Reconnect": "Reconnect", "Rename tab": "Rename tab", "Tab colour": "Tab colour", "Save as session": "Save as session",
+    "Open file transfer for this session": "Open file transfer for this session", "Record macro": "Record macro", "Start logging": "Start logging", "Stop logging": "Stop logging",
+    "Close tab": "Close tab", "Reopen closed tab": "Reopen closed tab", "Next part of the window": "Next part of the window", "Next tab": "Next tab", "Previous tab": "Previous tab",
+    "Close all tabs": "Close all tabs", "Always show host/IP in the session tree": "Always show host/IP in the session tree", "Always start in the minimal view": "Always start in the minimal view",
+    "Sessions": "Sessions", "Tunnels": "Tunnels", "Tabs": "Tabs", "Grid": "Grid", "Split vertical": "Split vertical", "Split horizontal": "Split horizontal", "Focus terminals": "Focus terminals",
+    "Full screen": "Full screen", "Theme": "Theme", "Futuristic look": "Futuristic look", "Command builder": "Command builder", "Last output as table or tree": "Last output as table or tree",
+    "Filter lines (grep output)": "Filter lines (grep output)", "Compare tabs (diff)": "Compare tabs (diff)", "Screenshot of this terminal": "Screenshot of this terminal",
+    "Screenshots of all tabs": "Screenshots of all tabs", "Screenshot of the DVSynq window": "Screenshot of the DVSynq window", "Regex tester": "Regex tester", "New tunnel": "New tunnel",
+    "Network tools": "Network tools", "JWT decoder": "JWT decoder", "Scripts": "Scripts", "New MOP": "New MOP", "Check a MOP": "Check a MOP", "New cheat sheet": "New cheat sheet",
+    "Explain selected output": "Explain selected output", "Keyboard shortcuts": "Keyboard shortcuts", "Show the key of every button": "Show the key of every button",
+    "Releases and updates on GitHub": "Releases and updates on GitHub", "Open data and log folder": "Open data and log folder", "About DVSynq AI": "About DVSynq AI",
+    "Mark all matches": "Mark all matches", "Clear marks": "Clear marks", "Export chats": "Export chats",
+}
+
+
 async def run(out: Path):
     from playwright.async_api import async_playwright
     W, loop = Sweep(out), asyncio.get_running_loop()
@@ -335,6 +368,119 @@ async def run(out: Path):
             got = await js("o => normalize(o).cmdbar", {**old, "slim": 1})
             S(r, "a bar turned on later stays on", got is True, got)
         await W.step("Bars come back when wanted, old layouts are taken over", s_view)
+
+        async def s_corner(r):
+            async def full(on):
+                await js(f"setUiMode('{'full' if on else 'minimal'}')")
+                await pg.wait_for_timeout(150)
+            await pg.set_viewport_size({"width": 1800, "height": 900})
+            await full(True)
+            await pg.select_option("#cmd-target", "all")
+            await full(False)
+            await js("L.cmdbar || toggleBar('cmdbar')")
+            await js(f"activate('{A.id}')")
+            await pg.fill("#cmd-input", "echo ONLY_$((5+5))")
+            await pg.press("#cmd-input", "Enter")
+            await W.wait_text(A.id, "ONLY_10")
+            S(r, "'All tabs' chosen in the toolbar does not act unseen in the slim view", "ONLY_10" in W.lines(A.id) and "ONLY_10" not in W.lines(B.id))
+            await js("toggleBar('cmdbar')")
+            await full(True)
+            await pg.select_option("#qc-proto", "telnet")
+            await full(False)
+            S(r, "nor does a protocol: a name finds the session, not a Telnet connection", (await js("Omni.find('london').map(i => i.kind)"))[0] in ("Session", "Open tab") and await js("Omni.find('ops@192.0.2.9')[0].more") == "SSH")
+            await full(True)
+            await pg.check("#qc-save")
+            n, tabs = len(st.sessions), len(core.tabs.tabs)
+            await pg.fill("#qc-target", "opsuser@127.0.0.1:2222")
+            await pg.press("#qc-target", "Enter")
+            S(r, "toolbar: 'save' and Enter keep the session", await until(lambda: len(st.sessions) == n + 1 and len(core.tabs.tabs) == tabs + 1, 6), len(st.sessions) - n)
+            await full(False)
+            S(r, "and the tick is gone in the slim view", not await js("document.querySelector('#qc-save').checked"))
+            await js("document.querySelectorAll('.overlay').forEach(o => o.remove())")
+            for x in list(core.tabs.tabs.values())[tabs:]:
+                core.tabs.loop.call_soon_threadsafe(core.tabs.close, x)
+            await until(lambda: len(core.tabs.tabs) == tabs)
+            await js(f"activate('{A.id}'); S.state.snippets.push({{ id: 'c1', name: 'Two lines', command: 'echo RAN_$((1+1))\\necho RAN_$((2+2))', folder: 'T' }}, {{ id: 'c2', name: 'With a field', command: 'echo {{{{word}}}}', folder: 'T' }})")
+            await pg.wait_for_timeout(200)
+            await typed("two lines")
+            await pg.keyboard.press("Enter")
+            await pg.wait_for_timeout(500)
+            S(r, "a saved command with several lines is shown first and runs nothing", await pg.locator(".overlay pre code").count() == 2 and "RAN_2" not in W.lines(A.id))
+            await pic("a_lines")
+            await pg.get_by_role("button", name="Cancel").click()
+            await pg.wait_for_timeout(300)
+            S(r, "Cancel runs nothing", "RAN_2" not in W.lines(A.id))
+            await typed("two lines")
+            await pg.keyboard.press("Enter")
+            await pg.get_by_role("button", name="Run", exact=True).click()
+            S(r, "Run runs both lines, in this terminal only", await W.wait_text(A.id, "RAN_4") and "RAN_2" in W.lines(A.id) and "RAN_4" not in W.lines(B.id))
+            await typed("with a field")
+            await pg.keyboard.press("Enter")
+            S(r, "a command with a field asks for it", await pg.locator("[data-ph=word]").count() == 1)
+            await close()
+            n = len(core.tabs.tabs)
+            for q in ("user@host:99999", "user@host:0", "ssh -J jump host", "ssh://", "ssh -Z host", "ops@"):
+                await js("document.querySelectorAll('.toast').forEach(t => t.remove())")
+                await typed(q)
+                await pg.keyboard.press("Enter")
+                await pg.wait_for_timeout(250)
+                S(r, f"'{q}' is refused with a reason", len(core.tabs.tabs) == n and bool(await js("[...document.querySelectorAll('.toast')].map(t => t.innerText).join()")), len(core.tabs.tabs) - n)
+                await js("Omni.hide(); document.querySelector('#qc-target').value = ''")
+            bad = await js("""['(', '[', '\\\\', '*', '+', '<img src=x onerror=window.__x=1>', "'; rm -rf /", 'a'.repeat(5000), '\u200b', 'веб', '日本', '?', '??', '/', '...'].filter(q => { try { Omni.open(q); return !!document.querySelector('#pal-l img'); } catch (e) { return true; } })""")
+            S(r, "signs, HTML, other scripts and 5,000 letters do no harm", not bad and not await js("window.__x"), bad)
+            await js("Omni.hide(); document.querySelector('#qc-target').value = ''")
+            t = await asyncio.wrap_future(asyncio.run_coroutine_threadsafe(core.tabs.open(dict(st.find_session("OSLO")) | {"name": "SHORT LIFE"}, PW), core.tabs.loop))
+            await pg.wait_for_timeout(500)
+            await js(f"activate('{A.id}')")
+            await typed("short life")
+            core.tabs.loop.call_soon_threadsafe(core.tabs.close, t)
+            await pg.wait_for_timeout(600)
+            await pg.keyboard.press("Enter")
+            await pg.wait_for_timeout(300)
+            S(r, "a tab that closes while the list is open: the current terminal stays", await js("S.active") == A.id)
+            await js("Omni.hide(); document.querySelector('#qc-target').value = ''; settingsDlg()")
+            await pg.keyboard.press("Control+Shift+P")
+            await pg.wait_for_timeout(150)
+            S(r, "the box does not open behind a dialog", not await pg.locator("#pal-l").is_visible())
+            await close()
+            await pg.click(".tw.active .xterm")
+            was = await line(A)
+            for _ in range(5):                                              # no pause between the keys
+                await pg.keyboard.press("Control+Shift+P")
+                await pg.keyboard.type("zz", delay=0)
+                await pg.keyboard.press("Escape")
+                await pg.keyboard.press("Escape")
+            S(r, "fast keys: nothing reaches the shell", await line(A) == was, await line(A))
+            ms = await js("(() => { const keep = S.state.sessions.sessions; S.state.sessions.sessions = [...Array(3000)].map((_, i) => ({ id: 'n' + i, name: 'node-' + i, folder: 'F', host: 'h' + i, protocol: 'ssh' })); const t = performance.now(); const hit = Omni.find('node-2999')[0].label; const ms = performance.now() - t; S.state.sessions.sessions = keep; return [hit, Math.round(ms)]; })()")
+            S(r, "3,000 sessions are searched in less than 0.2 s", ms[0] == "node-2999" and ms[1] < 200, ms)
+            old = {"v": 2, "docks": {"left": {"size": 280, "groups": [{"id": "g", "panels": ["sessions", "tunnels", "snippets", "tools"], "active": "sessions", "w": 1}]}, "right": {"groups": []}, "bottom": {"groups": []}},
+                   "floating": {}, "closed": [], "buttonbar": True, "cmdbar": True, "hotbar": True, "minimal": False}
+            S(r, "who worked with the toolbar in 1.1 keeps bars and Tools panel", await js("o => { const x = normalize(o); return [x.cmdbar, x.typebar, x.hotbar, x.docks.left.groups[0].panels.includes('tools')].every(Boolean); }", old))
+            early = await ctx.new_page()
+            await early.route("**/api/state", lambda route: asyncio.ensure_future(slow(route)))
+
+            async def slow(route):
+                await asyncio.sleep(1.2)
+                await route.continue_()
+            early.on("pageerror", lambda e: errors.append("at start: " + str(e)))
+            await early.goto(link)
+            await early.keyboard.press("Control+Shift+P")
+            await early.keyboard.type("he")
+            await early.wait_for_timeout(2500)
+            S(r, "keys pressed while the window still loads cause no error", not errors, errors)
+            await early.close()
+            await pg.set_viewport_size({"width": 1366, "height": 768})
+        await W.step("Corner cases of the box and the slim view", s_corner)
+
+        async def s_names(r):
+            # name in version 1.1.56 -> what the box must offer among its first three
+            missing = []
+            for was, now in OLD_NAMES.items():
+                got = await js("q => Omni.find(q).filter(i => i.kind !== 'Connect').slice(0, 3).map(i => i.label)", was)
+                if now not in got:
+                    missing.append((was, now, got))
+            S(r, f"{len(OLD_NAMES)} names of version 1.1.56 find their feature", not missing, missing)
+        await W.step("Every name of version 1.1.56 finds its feature", s_names)
 
         async def s_small(r):
             for w, h in ((1024, 640), (1920, 1080)):

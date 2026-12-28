@@ -32,6 +32,16 @@ function commandBuilder(q = "") {
   box.focus();
 }
 
+/** A saved command: typed at the prompt without Enter. Fields to fill in have their own window with a Send button.
+    Several lines cannot wait at one prompt, so they are shown first and run only after a yes. */
+function useSaved(c) {
+  const text = c.command.trim(), lines = text.split(/\r?\n/).filter(x => x.trim());
+  if (/\{\{/.test(text)) return runSnippet(c, "active");
+  if (lines.length < 2) return typeCommand(text);
+  const t = curTab(); if (!t || t.info.status !== "connected") return toast("No connected terminal here", "warn");
+  modal(`Run ${lines.length} commands?`, `<p><b>${esc(c.name)}</b> has several lines. They run one after the other in <b>${esc(t.info.title)}</b>${t.info.prod ? ' <b class="prod-tag">PROD</b>' : ""}.</p><pre class="out">${lines.map(l => `<code data-risk>${esc(l)}</code>`).join("\n")}</pre>`,
+    [["Cancel", "", () => true], ["Run", "primary", () => { runSnippet(c, "active"); return true; }], ["Copy", "", () => { clipWrite(text); toast("Copied", "ok", "", 1000); return true; }]]);
+}
 function myCommands() {
   const m = modal("⌨ Commands · My commands", `<div class="row"><input id="mc-q" type="search" class="grow" placeholder="Find one of your commands" aria-label="Find one of your commands" spellcheck="false" autocomplete="off"><button type="button" class="btn" id="mc-new">+ New command</button></div><div id="mc-list"></div>`, [], { wide: true, cls: "cmd-win" });
   family("commands", "mine", m);
@@ -49,7 +59,7 @@ function myCommands() {
     if (a === "play") { const t = curTab(); if (!t) return toast("Open a session first", "warn"); m.close(); return tabAction(t.id, "play_macro", { name: r.dataset.m, connection: t.info.connection_id }); }
     const s = S.state.snippets.find(x => x.id === r.dataset.id); m.close();
     if (a === "edit") return editSnippet(s);
-    /\n/.test(s.command.trim()) || /\{\{/.test(s.command) ? runSnippet(s, "active") : typeCommand(s.command.trim());
+    useSaved(s);
   });
   draw(); el("#mc-q").focus();
 }

@@ -165,6 +165,6 @@
 **Checked results**
 
 - ✅ nothing is sent to the server by itself
-- ✅ 60,000 lines in 0.3 s, and reading the screen takes 34 ms
+- ✅ 60,000 lines in 0.3 s, and reading the screen takes 42 ms
 
 ![TC-303: DevOps features: quiet and quick](images/tc-303.webp)

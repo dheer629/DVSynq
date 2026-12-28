@@ -6,7 +6,7 @@ The **Snippets** panel on the left holds snippets, macros and scripts.
 
 A snippet is a saved command. Click it to run it in the current tab, or **Shift+click** to run it in the checked tabs. ★ pins it to the button bar.
 
-**Tools → Commands → My commands** lists your snippets and macros too, with a search. There a command is only typed at the prompt.
+**Tools → Commands → My commands** lists your snippets and macros too, with a search. There a command is only typed at the prompt. A command with several lines is shown first and runs after **Run**.
 
 The [command library](devops-tools.md#command-library) can save a finished command as a snippet, in the folder **Deck**.
 

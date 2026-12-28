@@ -4,7 +4,7 @@
 
 ## TC-292 Check a MOP: from Memory (RAG)
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -72,7 +72,7 @@
 
 ## TC-295 Check a MOP: reference, Documents and Memory panels
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -89,7 +89,7 @@
 
 ## TC-296 Check a MOP: Brain review, without AI, small window
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 

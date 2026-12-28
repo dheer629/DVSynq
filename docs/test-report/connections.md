@@ -4,7 +4,7 @@
 
 ## TC-099 Connect (double-click) + logon actions + startup commands
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.3 s
 
 **Steps**
 
@@ -38,7 +38,7 @@
 
 ## TC-101 Quick connect understands host, port and ssh command forms
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -107,7 +107,7 @@
 
 ## TC-105 Local shell
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -143,7 +143,7 @@
 
 ## TC-107 SSH agent sign-in and agent forwarding
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -160,7 +160,7 @@
 
 ## TC-108 X11 forwarding with a real X server
 
-**✅ Passed** · 11.0 s
+**✅ Passed** · 10.8 s
 
 **Steps**
 
@@ -177,7 +177,7 @@
 
 ## TC-109 PuTTY .ppk keys and an EC2 .pem on a key-only server (EC2 style)
 
-**✅ Passed** · 7.1 s
+**✅ Passed** · 7.2 s
 
 **Steps**
 

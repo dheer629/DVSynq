@@ -2,6 +2,19 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.2.1 (2026-12-28)
+
+Every test case of 1.1.56 and new corner cases, run against the slim window. Nothing of 1.1.56 was lost except what 1.2.0 removed on purpose: the Insight window, the product table in About, and the AI and Window menus. Fixed:
+
+- **Safety:** "All tabs" or "Selected tabs", chosen in the toolbar, stayed active in the slim view, where it cannot be seen. A command could go to more terminals than expected. The slim view now always sends to the current terminal.
+- **Safety:** a saved command with several lines ran at once when chosen in the box or in My commands. It is now shown first and runs only after **Run**.
+- A protocol chosen in the toolbar, such as Telnet, no longer acts unseen in the slim view.
+- Toolbar: **save** also works with Enter.
+- Who worked with the toolbar in 1.1 keeps the command bar, the format bar and the Tools panel after the update.
+- The box finds every feature by its old name too, such as "command deck", "MultiExec" or "Insight". New there: show or hide the left, right and bottom side, and ask Brain about the search results.
+- A port over 65535 is refused with a reason. When nothing is found, Enter says so.
+- A tab that closes while the list is open, or keys pressed while the window still loads, cause no error.
+
 ## 1.2.0 (2026-12-28)
 
 The slim window: one box instead of many buttons. A new window shows 20 controls with two sessions open, 50 before.

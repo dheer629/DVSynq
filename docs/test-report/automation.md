@@ -39,7 +39,7 @@
 
 ## TC-156 Command builder snippet with {{placeholder}} choices
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -71,7 +71,7 @@
 
 ## TC-158 Snippet menu: every entry; delete a macro
 
-**✅ Passed** · 4.0 s
+**✅ Passed** · 4.1 s
 
 **Steps**
 
@@ -112,7 +112,7 @@
 
 ## TC-160 SecureCRT-style Python script (dt API)
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 

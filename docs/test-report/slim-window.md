@@ -1,10 +1,10 @@
 # Slim window
 
-[Test report](README.md) · 11 test cases
+[Test report](README.md) · 13 test cases
 
 ## TC-352 The default window has few controls
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.3 s
 
 **Steps**
 
@@ -25,7 +25,7 @@
 
 ## TC-353 The box finds hosts, commands and actions
 
-**✅ Passed** · 4.9 s
+**✅ Passed** · 5.0 s
 
 **Steps**
 
@@ -136,7 +136,7 @@
 
 ## TC-357 One window for one job
 
-**✅ Passed** · 5.1 s
+**✅ Passed** · 5.3 s
 
 **Steps**
 
@@ -194,7 +194,7 @@
 
 ## TC-359 Multi-tab: type, collect or mirror
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -217,7 +217,7 @@
 
 ## TC-360 Bars come back when wanted, old layouts are taken over
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -256,7 +256,7 @@
 
 ## TC-362 Actions that are only in the box
 
-**✅ Passed** · 2.4 s
+**✅ Passed** · 2.8 s
 
 **Steps**
 
@@ -271,6 +271,60 @@
 - ✅ Export chats
 - ✅ Mark all matches
 - ✅ Clear marks
+- ✅ Ask Brain about the search results
 - ✅ Local shell opens a tab or says why not
 
 ![TC-362: Actions that are only in the box](images/tc-362.webp)
+
+## TC-363 Corner cases of the box and the slim view
+
+**✅ Passed** · 12.0 s
+
+**Steps**
+
+1. Switch from the toolbar to the slim view with All tabs, Telnet and save chosen
+2. Choose saved commands with several lines
+3. Type wrong addresses, signs and very long text
+4. Close a tab while the list is open
+5. Press keys while the window loads
+
+**Checked results**
+
+- ✅ 'All tabs' chosen in the toolbar does not act unseen in the slim view
+- ✅ nor does a protocol: a name finds the session, not a Telnet connection
+- ✅ toolbar: 'save' and Enter keep the session
+- ✅ and the tick is gone in the slim view
+- ✅ a saved command with several lines is shown first and runs nothing
+- ✅ Cancel runs nothing
+- ✅ Run runs both lines, in this terminal only
+- ✅ a command with a field asks for it
+- ✅ 'user@host:99999' is refused with a reason
+- ✅ 'user@host:0' is refused with a reason
+- ✅ 'ssh -J jump host' is refused with a reason
+- ✅ 'ssh://' is refused with a reason
+- ✅ 'ssh -Z host' is refused with a reason
+- ✅ 'ops@' is refused with a reason
+- ✅ signs, HTML, other scripts and 5,000 letters do no harm
+- ✅ a tab that closes while the list is open: the current terminal stays
+- ✅ the box does not open behind a dialog
+- ✅ fast keys: nothing reaches the shell
+- ✅ 3,000 sessions are searched in less than 0.2 s
+- ✅ who worked with the toolbar in 1.1 keeps bars and Tools panel
+- ✅ keys pressed while the window still loads cause no error
+
+![TC-363: Corner cases of the box and the slim view](images/tc-363.webp)
+
+## TC-364 Every name of version 1.1.56 finds its feature
+
+**✅ Passed** · 0.4 s
+
+**Steps**
+
+1. Type each old menu and palette name
+2. Compare the first results with the feature
+
+**Checked results**
+
+- ✅ 122 names of version 1.1.56 find their feature
+
+![TC-364: Every name of version 1.1.56 finds its feature](images/tc-364.webp)

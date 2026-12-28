@@ -4,7 +4,7 @@
 
 ## TC-202 Kubernetes: health sweep + pods (kubectl stand-in: no cluster on this machine)
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -23,7 +23,7 @@
 
 ## TC-203 Kubernetes: previous logs of the crash-looping pod (root cause)
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -40,7 +40,7 @@
 
 ## TC-204 Kubernetes: changing actions are typed for review, never run; injection refused
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 3.9 s
 
 **Steps**
 

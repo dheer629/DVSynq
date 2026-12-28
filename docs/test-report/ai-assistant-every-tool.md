@@ -27,7 +27,7 @@
 
 ## TC-320 Tools: open, connect, duplicate, reconnect, close tabs
 
-**✅ Passed** · 4.3 s
+**✅ Passed** · 4.2 s
 
 **Steps**
 
@@ -77,7 +77,7 @@
 
 ## TC-322 Tools: commands, keys, reading, waiting, comparing
 
-**✅ Passed** · 5.9 s
+**✅ Passed** · 6.0 s
 
 **Steps**
 
@@ -104,7 +104,7 @@
 
 ## TC-323 Tools: text operations and token decoder
 
-**✅ Passed** · 3.0 s
+**✅ Passed** · 2.8 s
 
 **Steps**
 
@@ -120,7 +120,7 @@
 
 ## TC-324 Tools: logs, digest, certificates, request tracing
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -159,7 +159,7 @@
 
 ## TC-326 Tools: network checks, tunnels, Tunnel Doctor and fix
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 3.8 s
 
 **Steps**
 
@@ -186,7 +186,7 @@
 
 ## TC-327 Tools: files on the server (SFTP) and copies both ways
 
-**✅ Passed** · 5.0 s
+**✅ Passed** · 5.1 s
 
 **Steps**
 
@@ -210,7 +210,7 @@
 
 ## TC-328 Tools: files on this PC
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -229,7 +229,7 @@
 
 ## TC-329 Tools: attachments, pictures, screen
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 3.6 s
 
 **Steps**
 
@@ -348,7 +348,7 @@
 
 ## TC-335 AI helper: Tunnel doctor chip (real sshd probe, port conflict)
 
-**✅ Passed** · 3.0 s
+**✅ Passed** · 2.9 s
 
 **Steps**
 
@@ -368,7 +368,7 @@
 
 ## TC-336 AI helper: apply the Tunnel Doctor fix after approval
 
-**✅ Passed** · 7.5 s
+**✅ Passed** · 7.4 s
 
 **Steps**
 

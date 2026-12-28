@@ -92,7 +92,7 @@
 
 ## TC-052 Menus and key tips never type into the terminal
 
-**✅ Passed** · 2.5 s
+**✅ Passed** · 2.3 s
 
 **Steps**
 
@@ -249,7 +249,7 @@
 
 ## TC-057 Session list with the standard keys
 
-**✅ Passed** · 6.2 s
+**✅ Passed** · 6.1 s
 
 **Steps**
 
@@ -286,7 +286,7 @@
 
 ## TC-058 File lists with the keys of Windows Explorer
 
-**✅ Passed** · 9.8 s
+**✅ Passed** · 9.7 s
 
 **Steps**
 
@@ -337,7 +337,7 @@
 
 ## TC-060 F5, F6, F10, F11, Shift+F10, menu key, scrolling
 
-**✅ Passed** · 8.1 s
+**✅ Passed** · 8.0 s
 
 **Steps**
 

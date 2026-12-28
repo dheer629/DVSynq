@@ -13,7 +13,7 @@ DVSynq runs on 64-bit Windows. Download one of these from the [latest release](h
 Compare the hash of your download with its line in `SHA256SUMS.txt` before you open it:
 
 ```powershell
-Get-FileHash .\DVSynq-Setup-1.2.0.exe -Algorithm SHA256
+Get-FileHash .\DVSynq-Setup-1.2.1.exe -Algorithm SHA256
 ```
 
 The builds are not code-signed, so Windows may show a SmartScreen warning.
@@ -61,7 +61,7 @@ Everything else is hidden until you need it. **View** opens **File transfer**, *
 | `screenshot`, `compare`, `theme` | Any feature, by its name or by what it does |
 | `? why is the disk full` | An answer from Brain |
 
-Choose with **↑** and **↓**, press Enter, or leave with **Esc**. The coloured dot shows whether a command only reads (green) or can change (orange) or destroy something (red). Nothing you choose here runs on a server by itself: a command opens filled in or stands at your prompt, and you press Enter there.
+Choose with **↑** and **↓**, press Enter, or leave with **Esc**. The coloured dot shows whether a command only reads (green) or can change (orange) or destroy something (red). Nothing you choose here runs on a server by itself: a command opens filled in or stands at your prompt, and you press Enter there. A saved command with several lines asks first.
 
 ![The six menus, with the key of every entry](images/menus.webp)
 

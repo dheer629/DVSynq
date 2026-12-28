@@ -500,6 +500,7 @@ function parseQuick(str, proto) {
   if (proto === "serial") { const [p, b] = str.split("@"); s.serial_port = p || "COM1"; s.baud = +b || 115200; s.name = `${s.serial_port}@${s.baud}`; return s; }
   m = str.match(/^(?:([^@\s]+)@)?(\[[^\]]+\]|[^:\s]+)(?::(\d+))?$/);
   if (!m) throw new Error("Use user@host:port");
+  if (m[3] && !(+m[3] >= 1 && +m[3] <= 65535)) throw new Error(`${m[3]} is not a port. Use 1 to 65535.`);
   s.username = m[1] || S.settings.default_username || ""; s.host = m[2].replace(/[\[\]]/g, ""); s.port = +m[3] || { ssh: 22, telnet: 23, raw: 23 }[proto];
   s.name = (s.username ? s.username + "@" : "") + s.host + (m[3] ? ":" + m[3] : "");
   return s;
@@ -1098,7 +1099,7 @@ $$("#viewbtns .icon").forEach(b => b.onclick = () => setView(b.dataset.view));
 // ------------------------------------------------------------------ command bar & button bar
 // A draft can outlive a focus change, reconnect or an asynchronous AI response.
 function draftDestination() {
-  const mode = S.multiTab ? "selected" : $("#cmd-target").value;
+  const mode = S.multiTab ? "selected" : L.minimal ? "active" : $("#cmd-target").value;
   return JSON.stringify(targets(mode).map(id => [id, S.tabs.get(id).info.connection_id]));
 }
 $("#cmd-input").addEventListener("input", e => {

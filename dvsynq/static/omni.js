@@ -11,7 +11,7 @@ const Omni = (() => {
   let cur = [], sel = 0, back = null, seq = 0, all = null;
 
   const plain = s => plainLabel(s.replace(/…$/, ""));
-  const proto = () => $("#qc-proto").value;
+  const proto = () => L.minimal ? "ssh" : $("#qc-proto").value;             // the field is only visible with the toolbar
   /** An address, not a word: user@host, host:port, an IP, ssh://…, "ssh -p 22 host" */
   const isAddress = v => /^(ssh|telnet|raw|serial|local):\/\//i.test(v) || /^ssh\s+\S/i.test(v) || /^[^@\s]+@[^@\s]+$/.test(v) || /^[\w.-]+:\d+$/.test(v) || /^\d{1,3}(\.\d{1,3}){3}$/.test(v) || /^\[?[0-9a-f]*:[0-9a-f:]+\]?(:\d+)?$/i.test(v) || (proto() !== "ssh" && !!v);
   const couldBeHost = v => /^[a-z0-9]([\w.-]*[a-z0-9])?$/i.test(v) && !/^\d+$/.test(v);
@@ -25,7 +25,7 @@ const Omni = (() => {
     const st = S.state, out = [];
     const add = (kind, label, more, fn, o = {}) => out.push({ kind, label, more: more || "", fn, words: (label + " " + (more || "") + " " + (o.w || "") + " " + kind).toLowerCase().replace(/\s+/g, " "), ...o });
     for (const s of st.sessions.sessions) add("Session", s.name, [s.folder, s.username && s.host ? s.username + "@" + s.host : s.host].filter(Boolean).join(" · "), () => openSession(s.id), { base: 6, w: "connect open" });
-    for (const id of S.order) if (id !== S.active) add("Open tab", S.tabs.get(id).info.title, S.tabs.get(id).info.host, () => { activate(id); revealCurrent(); }, { base: 7, w: "go to tab" });
+    for (const id of S.order) if (id !== S.active) add("Open tab", S.tabs.get(id).info.title, S.tabs.get(id).info.host, () => { if (!S.tabs.has(id)) return toast("This tab was closed", "warn"); activate(id); revealCurrent(); }, { base: 7, w: "go to tab" });
     for (const id of Object.keys(ACTIONS)) if (actionOn(id)) { const a = ACTIONS[id], o = a[4] || {}; add("Action", plain(actionLabel(id)), a[2], () => runAction(id), { base: 8, id, key: o.k || directKey(actionLabel(id)), w: (o.w || "") + " " + a[0], state: o.on ? (o.on() ? "on" : "off") : "" }); }
     for (const c of st.snippets) add("My command", c.name, c.command, () => useSnippet(c), { base: 4, cmd: c.command, w: c.folder });
     for (const d of DECK) add("Command", d.title, deckFill(d.cmd, {}), () => deck({ title: d.title }), { base: 2, cmd: deckFill(d.cmd, DECK_EG), w: d.area });
@@ -33,17 +33,17 @@ const Omni = (() => {
     for (const n of st.layouts || []) if (n !== "__last__") add("Layout", n, "Open these tabs again", () => post("/api/layouts", { action: "load", name: n }), { base: 3, w: "load layout" });
     for (const [k, v] of Object.entries(APP_THEMES)) add("Theme", v[0], "Window", () => setTheme(k), { base: 0 });
     for (const [k, v] of Object.entries(TERM_SCHEMES)) add("Theme", v, "Terminal colours", () => setTheme(S.settings.theme, k), { base: 0 });
+    for (const [d, n] of [["left", "left"], ["right", "right"], ["bottom", "bottom"]]) if (L.docks[d].groups.length) add("Panel", `${L.docks[d].hidden ? "Show" : "Hide"} the ${n} side`, "All panels there", () => toggleDock(d), { base: 9, w: "dock hide/show show/hide view" });
     for (const [p, v] of panelList()) for (const w of ["left", "right", "bottom", "float"]) add("Panel", `${v.title}: ${w === "float" ? "as a window" : "dock " + w}`, "Move this panel", () => movePanel(p, w), { base: -4, w: "view float" });
     return out;
   }
   const DECK_EG = Object.fromEntries(Object.entries(DECK_FIELDS).map(([k, v]) => [k, v[1] || (["ctx", "ns"].includes(k) ? "" : "x")]));
-  /** Typed at the prompt without Enter. Several lines or fields to fill in open the window instead. */
-  function useSnippet(c) { return /\n/.test(c.command.trim()) || /\{\{/.test(c.command) ? runSnippet(c, "active") : typeCommand(c.command.trim()); }
+  const useSnippet = c => useSaved(c);
 
   const rx = s => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  const FILLER = /^(a|an|the|of|to|in|on|for|my|me|how|do|i|is|with|and|want|can|please|show)$/;
+  const FILLER = /^(a|an|the|of|to|in|on|for|my|me|how|do|i|is|with|and|want|can|please|show|active|current)$/;
   function search(q) {
-    const typed = q.toLowerCase().split(/\s+/).filter(Boolean), real = typed.filter(w => !FILLER.test(w)), words = real.length ? real : typed, full = typed.join(" ");
+    const typed = q.toLowerCase().replace(/[():,;…]+/g, " ").split(/\s+/).filter(w => /[^\/·|,…]/.test(w)), real = typed.filter(w => !FILLER.test(w)), words = real.length ? real : typed, full = typed.join(" ");
     const at = (w, text) => new RegExp("(^|[^a-z0-9])" + rx(w)).test(text), scored = [], part = [];
     for (const i of all) {
       const L = i.label.toLowerCase(); let n = i.base, found = 0;
@@ -63,9 +63,9 @@ const Omni = (() => {
     if (q.startsWith("?") && aiOn()) { const t = q.slice(1).trim(); return [{ kind: "Brain", label: t ? "Ask: " + t : "Ask Brain a question", more: "", fn: () => t ? askAgent(t) : showPanel("agent") }]; }
     if (!q) return [...all.filter(i => i.kind === "Open tab").slice(0, 5), ...all.filter(i => i.kind === "Session").slice(0, 8), ...START.filter(actionOn).filter(id => !ACTIONS[id][4]?.tab || curTab()).map(id => all.find(i => i.id === id))];
     const hits = search(q).slice(0, 40), to = plus => ({ kind: "Connect", label: (plus ? "Connect and save " : "Connect to ") + q, more: plus ? "Keep it in the session tree" : proto() === "ssh" && !/^\w+:\/\//.test(q) ? "SSH" : "", fn: () => connect(q, plus) });
-    if (isAddress(q)) { const own = hits.filter(i => i.kind === "Session" && i.words.includes(q.toLowerCase())); return [to(false), to(true), ...own, ...hits.filter(i => !own.includes(i))].slice(0, 40); }
+    if (isAddress(q)) { const own = hits.filter(i => i.kind === "Session" && i.words.includes(q.toLowerCase())), keep = !L.minimal && $("#qc-save").checked; return [to(keep), to(!keep), ...own, ...hits.filter(i => !own.includes(i))].slice(0, 40); }
     if (!couldBeHost(q)) return hits;
-    return q.includes(".") && !hits.some(i => i.kind === "Session") ? [to(false), to(true), ...hits] : [...hits, to(false)];
+    return q.includes(".") && !hits.some(i => i.kind === "Session") ? [to(false), to(true), ...hits] : [...hits, to(!L.minimal && $("#qc-save").checked)];
   }
   function draw() {
     const mine = ++seq, q = box.value.trim(), ai = aiOn();
@@ -82,10 +82,10 @@ const Omni = (() => {
     cur.length ? box.setAttribute("aria-activedescendant", "om-" + sel) : box.removeAttribute("aria-activedescendant");
   }
   function place() { const r = box.getBoundingClientRect(), w = Math.min(Math.max(r.width, 640), innerWidth - 16); Object.assign(list.style, { left: Math.max(8, Math.min(r.left, innerWidth - w - 8)) + "px", top: r.bottom + 4 + "px", width: w + "px" }); }
-  function show() { if (list.hidden) { all = items(); sel = 0; list.hidden = false; box.setAttribute("aria-expanded", "true"); api("/api/state").then(s => { if (!list.hidden && s.kb && JSON.stringify(s.kb) !== JSON.stringify(S.state.kb)) { S.state.kb = s.kb; all = items(); draw(); } }).catch(() => { /* offline: the list we have */ }); } place(); draw(); }
+  function show() { if (!S.state) return; if (list.hidden) { all = items(); sel = 0; list.hidden = false; box.setAttribute("aria-expanded", "true"); api("/api/state").then(s => { if (!list.hidden && s.kb && JSON.stringify(s.kb) !== JSON.stringify(S.state.kb)) { S.state.kb = s.kb; all = items(); draw(); } }).catch(() => { /* offline: the list we have */ }); } place(); draw(); }
   function hide() { list.hidden = true; seq++; box.setAttribute("aria-expanded", "false"); box.removeAttribute("aria-activedescendant"); }
   function open(text) {
-    if ($("#modal-root .overlay")) return;
+    if (!S.state || $("#modal-root .overlay")) return;
     if (document.activeElement !== box) back = document.activeElement;
     if (text !== undefined) box.value = text;
     $("#ctxmenu").classList.add("hidden");
@@ -93,7 +93,7 @@ const Omni = (() => {
     setTimeout(() => { if (document.activeElement !== box) { box.focus(); show(); } }, 0);               // opened from inside a terminal: after its key handler
   }
   function leave() { hide(); box.value = ""; const t = curTab(); if (t) t.term.focus(); else if (back?.isConnected) back.focus(); back = null; }
-  function choose(n) { const i = cur[n]; if (!i) return; const t = curTab(); hide(); box.value = ""; box.blur(); if (t && i.kind !== "Connect") t.term.focus(); i.fn(); }
+  function choose(n) { const i = cur[n]; if (!i) return toast(box.value.includes("@") ? "Use user@host:port" : "Nothing found for this. Try another word, or user@host.", "warn"); const t = curTab(); hide(); box.value = ""; box.blur(); if (t && i.kind !== "Connect") t.term.focus(); i.fn(); }
 
   box.addEventListener("input", () => { sel = 0; show(); });
   box.addEventListener("blur", hide);

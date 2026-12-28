@@ -79,7 +79,8 @@ function normalize(x) {
     x.last = x.last || {};
     if (x.slim !== 1) {                                  // saved before 1.2.0: once into the slim window. View brings each bar back
       x.slim = 1;
-      if (UI_DEFAULT_MINIMAL()) {
+      if (x.minimal === false) { x.typebar = true; x.cmdbar = x.cmdbar !== false; }        // who keeps the toolbar keeps the bars
+      else if (UI_DEFAULT_MINIMAL()) {
         x.cmdbar = x.typebar = false;
         const g = x.docks.left.groups.find(g => g.panels.includes("tools"));
         if (g && g.panels.length > 1) { g.panels = g.panels.filter(p => p !== "tools"); if (g.active === "tools") g.active = g.panels[0]; x.closed.push("tools"); }
@@ -181,6 +182,11 @@ function resetLayout() {
 function toggleDock(dn) { L.docks[dn].hidden = !L.docks[dn].hidden; renderLayout(); saveLayout(); }
 function toggleFocus() { L.focus = !L.focus; renderLayout(); saveLayout(); }
 function toggleBar(k) { L[k] = !L[k]; renderLayout(); saveLayout(); }
+/** Slim view: target and protocol cannot be seen, so they go back to the current terminal and SSH. */
+function plainChoices() {
+  const t = lq("#cmd-target"), p = lq("#qc-proto"), s = lq("#qc-save");
+  if (L.minimal && t) { t.value = "active"; p.value = "ssh"; s.checked = false; }
+}
 function setUiMode(mode) {
   const was = L.minimal;
   L.minimal = mode === "minimal";
@@ -235,7 +241,7 @@ function renderLayout() {
     const pe = panelEl(pid); lq(".dbody", w).append(pe); pe.classList.add("shown");
   }
   lq("#buttonbar").classList.toggle("off", !L.buttonbar);
-  applyBars();
+  plainChoices(); applyBars();
   const hb = lq("#hotbar"); if (hb) { hb.classList.toggle("hidden", !L.hotbar); hb.classList.toggle("find-only", !!L.findOnly); }
   main.classList.toggle("focus-mode", L.focus);
   document.documentElement.classList.toggle("ui-minimal", !!L.minimal);

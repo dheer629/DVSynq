@@ -39,7 +39,7 @@
 
 ## TC-287 Help: one search for all tabs
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
