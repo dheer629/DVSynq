@@ -5,14 +5,32 @@
 
 // ---- reading the screen
 const PROMPT = /^((?:\([\w.\- ]{1,40}\) ?)?(?:\[[^\]\n]{1,90}\]|PS [^>\n]{1,160}|[A-Za-z]:\\[^>\n]{0,160}|[\w.\-]+@[\w.\-]+[^$#%>❯\n]{0,120}|(?:ba|z|k|da)?sh-[\d.]+|[\w.\-]{1,30}(?=[>=#$]))?[ ]?(?:[$#%❯➜>]|=[#>]) )(.*)$/;
-const splitPrompt = line => { if (!/[$#%❯➜>]/.test(line)) return null; const m = PROMPT.exec(line) || /^([A-Za-z]:\\[^>\n]{0,160}>)(.*)$/.exec(line); return m ? { head: m[1], cmd: m[2] } : null; };
+// Prompts of zsh and fish themes. Each has a mark that program output hardly ever has in this place
+const THEMED = [
+  /^([^\n]*\ue0b0 )(.*)$/,                                              // powerline: agnoster and its relatives
+  /^(➜ {1,2}[\w.\-]+@[\w.\-]+ {1,2}\S+ (?:git:\([^)\n]*\) (?:[^\w\s$#~\/.\-] )?)?)(.*)$/,
+  /^(➜ {2}\S+ (?:(?:git:)?\([^)\n]*\) (?:[^\w\s$#~\/.\-] )?)?)(.*)$/,                                                        // robbyrussell, the default of Oh My Zsh
+  /^([╰└][─-]*(?:\[[^\]\n]{1,60}\][─-]*(?: ?<[^>\n]{1,80}>)?[$#%>❯➤±➜]{0,2}|[$#%>❯➤±➜]{1,2}) )(.*)$/,              // two lines: bira, Kali. Not └── of tree
+  /^((?:(?=[^\n»⇒➤➭ᐅ]*[~\/@:‹(•])[^\n»⇒➤➭ᐅ]{0,120}[^\n»⇒➤➭ᐅ\w,;.])?[»⇒➤➭ᐅ] )(.*)$/,
+  /^((?=[^\n]{0,120}?(?:[~\/([‹]))(?:[\w.\-]+:(?=[\w~\/]))?(?:[~\/]?[\w.\-~]+(?:\/[\w.\-]*)*|~|(?:\[[^\]\n]{1,80}\])+) {0,2}(?:[(\[‹][\w.\-\/]+[^\w)\]›\n]{0,4}[)\]›])? ?[$%] )(.*)$/,     // ~/shop (main) $
+];
+const splitPrompt = line => {
+  if (!/[$#%❯➜>\ue0b0»⇒➤➭ᐅ╰└]/.test(line) || /^\s?-+> (?!%)/.test(line)) return null;      // -> Running in 3f2a
+  let m = /^[➜\ue0b0╰└]/.test(line) ? null : PROMPT.exec(line);
+  for (let i = 0; !m && i < THEMED.length; i++) m = THEMED[i].exec(line);
+  m ||= PROMPT.exec(line) || /^([A-Za-z]:\\[^>\n]{0,160}>)(.*)$/.exec(line);
+  return m ? { head: m[1], cmd: m[2] } : null;
+};
 function cursorLine(t) {
   const b = t.term.buffer.active; let y = b.baseY + b.cursorY, s = "";
   while (y > 0 && b.getLine(y)?.isWrapped) y--;
-  for (let i = y; i === y || b.getLine(i)?.isWrapped; i++) s += b.getLine(i)?.translateToString(false) ?? "";
+  for (let i = y; i === y || (i < b.length && b.getLine(i)?.isWrapped); i++) s += b.getLine(i)?.translateToString(false) ?? "";      // after a clear, xterm still hands out old lines beyond b.length
+  // a prompt on the right side (time, branch) is not part of the line
+  if (s.trimEnd().length >= t.term.cols - 2 && s.length <= t.term.cols) { const m = /^(.*?\S) {4,}\S(?:.{0,78}\S)?\s*$/.exec(s), at = b.cursorX; if (m && m[1].length <= at + 60 && s.slice(at).trimStart() !== s.slice(at)) s = m[1] + " "; }
   return { row: y, text: s.trimEnd() + (/ $/.test(s) ? " " : "") };
 }
-const promptKey = head => (/^(?:\([^)]*\) ?)?(\[?[\w.\-]+@[\w.\-]+|PS |[A-Za-z]:\\|[\w.\-]*)/.exec(head)?.[1] || "") + head.trim().at(-1);
+const lineAbove = t => { const c = cursorLine(t).row; return c ? t.term.buffer.active.getLine(c - 1)?.translateToString(true).replace(/ {4,}\S.*$/, "") || "" : ""; };
+const promptKey = head => /^➜/.test(head) ? "➜" : /^[╰└]/.test(head) ? head[0] : /\ue0b0/.test(head) ? "\ue0b0" : (/^(?:\([^)]*\) ?)?(\[?[\w.\-]+@[\w.\-]+|PS |[A-Za-z]:\\|[\w.\-]*)/.exec(head)?.[1] || "") + head.trim().at(-1);
 /** The commands on the screen: [{row, head, cmd, from, to}], from..to = its output as lines of logicalLines. */
 function screenCommands(t, lines = logicalLines(t)) {
   const now = splitPrompt(cursorLine(t).text), key = now ? promptKey(now.head) : null, out = [];
@@ -183,7 +201,7 @@ async function clickMenu(e, hit, t) {
 }
 function tokensAt(t, y) {                                  // y = buffer row (from 0); → [{kind, name, ns, start, end, row, parts}]
   const b = t.term.buffer.active; let row = y; while (row > 0 && b.getLine(row)?.isWrapped) row--;
-  const parts = []; for (let i = row; i === row || b.getLine(i)?.isWrapped; i++) { const l = b.getLine(i); if (!l) break; parts.push(l.translateToString(false)); }
+  const parts = []; for (let i = row; i === row || (i < b.length && b.getLine(i)?.isWrapped); i++) { const l = b.getLine(i); if (!l) break; parts.push(l.translateToString(false)); }
   const text = parts.join("").trimEnd(), out = [], free = (a, z) => !out.some(o => a < o.end && z > o.start);
   if (!text) return out;
   let head = "";
@@ -389,14 +407,17 @@ const ops = {
       if (/[\r\n]/.test(d)) {
         const pasted = d.length > 1 ? d : "", line = cursorLine(t).text, p = splitPrompt(line), cmds = [p ? p.cmd : line, (t.input || "") + pasted.replace(/\r/g, "\n")];
         if (!prodQuestion(t, cmds)) { t.term.focus(); return false; }
-        const echo = (p?.cmd || "").trim(), keys = (t.input || "").trim(), cmd = keys.startsWith(echo) ? keys : echo; t.input = "";     // typed faster than the server echoes: the keys know more
+        const echo = (p?.cmd || "").trim(), keys = (t.input || "").trim(), cmd = (keys && !t.edited) || keys.startsWith(echo) ? keys : echo; t.input = ""; t.edited = false;     // typed faster than the server echoes, or the shell shows a suggestion: the keys know more
         if (p && cmd) this.began(t, cmd, p.head);
+        else if (!p && t.run && keys.length > 3) this.unknown(t, keys);
         return true;
       }
+      if (d < " " && d !== "\b") t.edited = !/[\x03\x15\x04]/.test(d);             // Tab, Ctrl+W …: the shell changes the line, only the screen knows it
       if (d === "\x7f" || d === "\b") t.input = (t.input || "").slice(0, -1);
       else if (d === "\x03" || d === "\x15" || d === "\x04") t.input = "";
       else if (d >= " ") t.input = ((t.input || "") + d).slice(-20000);
-    } else if (d.startsWith("\x1b[200~")) t.input = ((t.input || "") + d.replace(/\x1b\[20[01]~/g, "").replace(/\r/g, "\n")).slice(-20000);
+    } else if (!d.startsWith("\x1b[200~")) t.edited = true;
+    else t.input = ((t.input || "") + d.replace(/\x1b\[20[01]~/g, "").replace(/\r/g, "\n")).slice(-20000);
     return true;
   },
   /** Commands from the command bar, snippets and buttons. */
@@ -409,6 +430,14 @@ const ops = {
       const cmd = (before + d).trim(); t.input = ""; if (p && cmd) this.began(t, cmd, p.head);
     }
     return true;
+  },
+  /** Text and Enter at a prompt that is not known. When the server has shown the text it was a command (a password is not shown), so the one before has ended. */
+  unknown(t, keys) {
+    const r = t.run, m = t.term.registerMarker(0);
+    setTimeout(() => {
+      const l = m && m.line >= 0 ? t.term.buffer.active.getLine(m.line)?.translateToString(true) : ""; m?.dispose();
+      if (t.run === r && l?.trimEnd().endsWith(keys)) { r.mark?.dispose(); t.run = null; hudDraw(t); }
+    }, 400);
   },
   began(t, cmd, head) {
     t.run?.mark?.dispose();
@@ -429,9 +458,13 @@ const ops = {
   },
   /** Lines with an error between the command and its prompt, 3,000 lines at most. */
   errors(t, mark) {
-    const b = t.term.buffer.active, end = b.baseY + b.cursorY; if (!mark || mark.line < 0) return 0;
+    const b = t.term.buffer.active, end = b.baseY + b.cursorY; if (!mark) return 0;      // no line any more: cleared or scrolled away, so all that is left is output
     let n = 0;
-    for (let y = Math.max(mark.line + 1, end - 3000); y < end && n < 99; y++) { const l = b.getLine(y); if (l && !l.isWrapped && ERROR_LINE.test(l.translateToString(true))) n++; }
+    for (let y = Math.max(mark.line + 1, 0, end - 3000); y < end && n < 99;) {
+      let s = "", l = b.getLine(y);                       // a long line takes several rows: the word can be in any of them
+      do { s += l?.translateToString(!b.getLine(y + 1)?.isWrapped) ?? ""; l = b.getLine(++y); } while (l?.isWrapped && y < end);
+      if (ERROR_LINE.test(s)) n++;
+    }
     return n;
   },
   /** Where am I: from the prompt on the last line. Kept while a command runs. */
@@ -439,7 +472,7 @@ const ops = {
     const p = splitPrompt(cursorLine(t).text); if (!p) return;
     if (t.run) t.run.inner = promptKey(p.head) !== t.run.key;      // ssh, sudo -i, a database: its own prompt waits for you
     if (p.head === t.whereHead) return;
-    t.whereHead = p.head; const w = readPrompt(p.head), told = t.cwd && w.host && (t.cwd.host === w.host || !t.cwd.host) ? t.cwd.dir : "";
+    t.whereHead = p.head; const w = readPrompt(/^[╰└]/.test(p.head) ? lineAbove(t) + " " + p.head : p.head), told = t.cwd && w.host && (t.cwd.host === w.host || !t.cwd.host) ? t.cwd.dir : "";
     t.homeHost ||= w.host; w.far = !!(w.host && t.homeHost && w.host !== t.homeHost); if (told && !/^[~\/]/.test(w.dir || "")) w.dir = told;      // what the prompt says itself comes first
     t.where = w;
   },

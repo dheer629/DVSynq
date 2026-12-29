@@ -2,6 +2,16 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.4.1 (2026-12-29)
+
+Checked with real shells, programs, repositories and documents. Everything found is fixed. Results: `docs/real-data-check.md`.
+
+- **Info line, a command that never ended:** after `clear` with a long scrollback, an old line could stick to the prompt. The time of the command then kept running and its result was missing.
+- **Info line, errors:** an error word in the second row of a long line was not counted, and nothing was counted when the command itself cleared the screen.
+- **Prompts of zsh:** with the default theme of Oh My Zsh, `➜  shop git:(main) ✗ ls` was read as the command `shop git:(main) ✗ ls`. Two-line prompts (Kali, bira), powerline prompts and `»` prompts are recognised now, and text on the right side of a prompt is no longer added to the command.
+- **Documents:** the title in the page header (Hugo, Jekyll, Docusaurus, Obsidian) is used, and a document whose title is the question comes first. In the Kubernetes documentation the right page was first for 196 of 300 titles, now for 297.
+- New test suite `realuse_sweep`, on GitHub for every push.
+
 ## 1.4.0 (2026-12-29)
 
 Faster, above all with a lot of output, many files and many sessions. Nothing works differently. Measurements: `docs/performance.md`.

@@ -4,7 +4,7 @@
 
 ## TC-060 Menus: an underlined letter on every entry
 
-**✅ Passed** · 5.5 s
+**✅ Passed** · 5.4 s
 
 **Steps**
 
@@ -48,7 +48,7 @@
 
 ## TC-061 Right-click menus: an underlined letter on every entry
 
-**✅ Passed** · 5.1 s
+**✅ Passed** · 4.9 s
 
 **Steps**
 
@@ -89,7 +89,7 @@
 
 ## TC-062 Menus and key tips never type into the terminal
 
-**✅ Passed** · 2.4 s
+**✅ Passed** · 2.3 s
 
 **Steps**
 
@@ -144,7 +144,7 @@
 
 ## TC-064 Alt in dialogs: a key on every option
 
-**✅ Passed** · 9.0 s
+**✅ Passed** · 9.1 s
 
 **Steps**
 
@@ -217,7 +217,7 @@
 
 ## TC-066 New direct shortcuts
 
-**✅ Passed** · 5.9 s
+**✅ Passed** · 6.0 s
 
 **Steps**
 
@@ -359,7 +359,7 @@
 
 ## TC-071 Print, save as, close and reopen
 
-**✅ Passed** · 4.0 s
+**✅ Passed** · 4.1 s
 
 **Steps**
 
@@ -396,7 +396,7 @@
 
 ## TC-073 Every shortcut does what it did before
 
-**✅ Passed** · 102.4 s
+**✅ Passed** · 102.3 s
 
 **Steps**
 

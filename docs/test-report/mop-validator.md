@@ -2,9 +2,9 @@
 
 [Test report](README.md) · 5 test cases
 
-## TC-309 Check a MOP: from Memory (RAG)
+## TC-310 Check a MOP: from Memory (RAG)
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -24,11 +24,11 @@
 - ✅ one click opens the details, and back again
 - ✅ the list is back
 
-![TC-309: Check a MOP: from Memory (RAG)](images/tc-309.webp)
+![TC-310: Check a MOP: from Memory (RAG)](images/tc-310.webp)
 
-## TC-310 Check a MOP: details, lines, commands, report
+## TC-311 Check a MOP: details, lines, commands, report
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.3 s
 
 **Steps**
 
@@ -47,11 +47,11 @@
 - ✅ the report is Markdown with findings and commands
 - ✅ the report is saved in Downloads
 
-![TC-310: Check a MOP: details, lines, commands, report](images/tc-310.webp)
+![TC-311: Check a MOP: details, lines, commands, report](images/tc-311.webp)
 
-## TC-311 Check a MOP: attached, dropped and pasted
+## TC-312 Check a MOP: attached, dropped and pasted
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -68,9 +68,9 @@
 - ✅ pasted text
 - ✅ nothing of these files is kept
 
-![TC-311: Check a MOP: attached, dropped and pasted](images/tc-311.webp)
+![TC-312: Check a MOP: attached, dropped and pasted](images/tc-312.webp)
 
-## TC-312 Check a MOP: reference, Documents and Memory panels
+## TC-313 Check a MOP: reference, Documents and Memory panels
 
 **✅ Passed** · 1.0 s
 
@@ -85,11 +85,11 @@
 - ✅ the button of a document checks it
 - ✅ the same from a file open in Memory
 
-![TC-312: Check a MOP: reference, Documents and Memory panels](images/tc-312.webp)
+![TC-313: Check a MOP: reference, Documents and Memory panels](images/tc-313.webp)
 
-## TC-313 Check a MOP: Brain review, without AI, small window
+## TC-314 Check a MOP: Brain review, without AI, small window
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -106,4 +106,4 @@
 - ✅ it fits a small window
 - ✅ no command was sent to a terminal in the whole test
 
-![TC-313: Check a MOP: Brain review, without AI, small window](images/tc-313.webp)
+![TC-314: Check a MOP: Brain review, without AI, small window](images/tc-314.webp)

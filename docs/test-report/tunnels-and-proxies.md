@@ -21,7 +21,7 @@
 
 ## TC-188 Create SOCKS5 (-D) tunnel
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -51,7 +51,7 @@
 
 ## TC-190 Tunnel Doctor on real hardened sshd (AllowTcpForwarding no)
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -70,7 +70,7 @@
 
 ## TC-191 Tunnel Doctor: port in use -> Apply fix
 
-**✅ Passed** · 3.0 s
+**✅ Passed** · 2.9 s
 
 **Steps**
 
@@ -97,9 +97,9 @@
 
 - ✅ password asked in the terminal for the imported PuTTY session; connected to real sshd
 - ✅ PuTTY: 3 tunnels started with the tab
-- ✅ PuTTY: -L 60723 -> web server through SSH
-- ✅ PuTTY: -D 47161 SOCKS5 CONNECT -> web server
-- ✅ PuTTY: -R 48659 on the SSH server -> back to this PC
+- ✅ PuTTY: -L 34569 -> web server through SSH
+- ✅ PuTTY: -D 58425 SOCKS5 CONNECT -> web server
+- ✅ PuTTY: -R 39415 on the SSH server -> back to this PC
 - ✅ PuTTY: live connection counters (each tunnel used once)
 - ✅ PuTTY: Tunnels panel lists them under 'Running inside tabs'
 - ✅ PuTTY: status bar shows 3 tunnel(s)
@@ -108,7 +108,7 @@
 
 ## TC-193 Change Settings on an open tab: add and remove a forward live
 
-**✅ Passed** · 2.4 s
+**✅ Passed** · 2.5 s
 
 **Steps**
 
@@ -120,7 +120,7 @@
 
 - ✅ Tunnels page marks the forwards running on this connection
 - ✅ Check tunnels: L forwards verified through the server, D and R listed
-- ✅ Apply started L51373 on the open connection (real traffic)
+- ✅ Apply started L51431 on the open connection (real traffic)
 - ✅ the change was saved to the session
 - ✅ Remove + Apply stopped it again
 
@@ -128,7 +128,7 @@
 
 ## TC-194 SuperPuTTY session using a PuTTY saved session: same tunnels work
 
-**✅ Passed** · 5.8 s
+**✅ Passed** · 5.7 s
 
 **Steps**
 
@@ -140,9 +140,9 @@
 - ✅ closing the tab stops its tunnels (port freed)
 - ✅ SuperPuTTY session connected
 - ✅ SuperPuTTY (via PuTTY session): 3 tunnels started with the tab
-- ✅ SuperPuTTY (via PuTTY session): -L 60723 -> web server through SSH
-- ✅ SuperPuTTY (via PuTTY session): -D 47161 SOCKS5 CONNECT -> web server
-- ✅ SuperPuTTY (via PuTTY session): -R 48659 on the SSH server -> back to this PC
+- ✅ SuperPuTTY (via PuTTY session): -L 34569 -> web server through SSH
+- ✅ SuperPuTTY (via PuTTY session): -D 58425 SOCKS5 CONNECT -> web server
+- ✅ SuperPuTTY (via PuTTY session): -R 39415 on the SSH server -> back to this PC
 - ✅ SuperPuTTY (via PuTTY session): live connection counters (each tunnel used once)
 - ✅ SuperPuTTY (via PuTTY session): Tunnels panel lists them under 'Running inside tabs'
 - ✅ SuperPuTTY (via PuTTY session): status bar shows 3 tunnel(s)
@@ -162,9 +162,9 @@
 
 - ✅ SuperPuTTY ExtraArgs session connected
 - ✅ ExtraArgs: 3 tunnels started with the tab
-- ✅ ExtraArgs: -L 60629 -> web server through SSH
-- ✅ ExtraArgs: -D 57489 SOCKS5 CONNECT -> web server
-- ✅ ExtraArgs: -R 36237 on the SSH server -> back to this PC
+- ✅ ExtraArgs: -L 60347 -> web server through SSH
+- ✅ ExtraArgs: -D 44101 SOCKS5 CONNECT -> web server
+- ✅ ExtraArgs: -R 33921 on the SSH server -> back to this PC
 - ✅ ExtraArgs: live connection counters (each tunnel used once)
 - ✅ ExtraArgs: Tunnels panel lists them under 'Running inside tabs'
 - ✅ ExtraArgs: status bar shows 3 tunnel(s)
@@ -173,7 +173,7 @@
 
 ## TC-196 PuTTY session on hardened sshd: refused forward reported + Tunnel Doctor
 
-**✅ Passed** · 5.5 s
+**✅ Passed** · 5.6 s
 
 **Steps**
 
@@ -232,15 +232,15 @@
 **Checked results**
 
 - ✅ gateway connected with its three forwards running
-- ✅ -L 50747 -> web server through SSH
-- ✅ -D 33517 SOCKS5 by IP
+- ✅ -L 48373 -> web server through SSH
+- ✅ -D 54943 SOCKS5 by IP
 - ✅ -D SOCKS5 by host name (resolved on the server side)
 - ✅ -D to a closed port: SOCKS error returned, listener stays up
-- ✅ -R 40987: the server reaches back to this PC
+- ✅ -R 49545: the server reaches back to this PC
 
 ## TC-200 Data integrity (32 MB) and 30 parallel connections
 
-**✅ Passed** · 5.1 s
+**✅ Passed** · 5.0 s
 
 **Steps**
 
@@ -250,7 +250,7 @@
 
 **Checked results**
 
-- ✅ 32 MB through -L: SHA-256 identical (30.1 MB/s)
+- ✅ 32 MB through -L: SHA-256 identical (31.1 MB/s)
 - ✅ 32 MB through -D SOCKS5: SHA-256 identical
 - ✅ 30 parallel connections through -L all answered correctly
 - ✅ 30 parallel SOCKS5 connections all answered correctly
@@ -314,7 +314,7 @@
 
 ## TC-205 Forwards over a key-only server with a PuTTY .ppk key (EC2 style)
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -387,7 +387,7 @@
 
 ## TC-210 Reconnect restarts every forward
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 

@@ -19,7 +19,7 @@
 
 ## TC-220 Network tools: all six, and no command injection
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -79,7 +79,7 @@
 
 ## TC-223 Text workbench: every tool with a known result
 
-**✅ Passed** · 3.4 s
+**✅ Passed** · 3.3 s
 
 **Steps**
 
@@ -147,7 +147,7 @@
 
 ## TC-226 Documents: new MOP and cheat sheet, open, folder, delete
 
-**✅ Passed** · 6.5 s
+**✅ Passed** · 6.7 s
 
 **Steps**
 
@@ -166,7 +166,7 @@
 
 ## TC-227 MOP .txt export opens cleanly in Notepad++ (UTF-8-BOM, CR LF)
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 

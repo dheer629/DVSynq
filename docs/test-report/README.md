@@ -1,8 +1,8 @@
-# Test report: DVSynq 1.4.0
+# Test report: DVSynq 1.4.1
 
-**381 of 382 test cases passed**, 0 failed, 1 skipped. 2336 single results were checked.
+**389 of 390 test cases passed**, 0 failed, 1 skipped. 2362 single results were checked.
 
-Run on 2026-12-29 10:14 on Linux, after commit `d031845`. Unit tests: 734 passed, 4 skipped.
+Run on 2026-12-29 13:51 on Linux, after commit `8256d11`. Unit tests: 734 passed, 4 skipped.
 
 - [Feature list](features.md): every menu entry, setting, shortcut, AI tool and command
 - [test-cases.csv](test-cases.csv): all test cases with steps and results, for Excel or a test management tool
@@ -25,8 +25,8 @@ Run on 2026-12-29 10:14 on Linux, after commit `d031845`. Unit tests: 734 passed
 | [Tools and documents](tools-and-documents.md) | 12 | 64 | 12 | 0 | 0 |
 | [Knowledge base and history](knowledge-base-and-history.md) | 28 | 124 | 28 | 0 | 0 |
 | [AI assistant: chat](ai-assistant-chat.md) | 23 | 86 | 23 | 0 | 0 |
-| [Real public data](real-public-data.md) | 11 | 58 | 11 | 0 | 0 |
-| [Futuristic look](futuristic-look.md) | 10 | 81 | 10 | 0 | 0 |
+| [Real public data](real-public-data.md) | 12 | 59 | 12 | 0 | 0 |
+| [Futuristic look](futuristic-look.md) | 10 | 84 | 10 | 0 | 0 |
 | [Help window](help-window.md) | 6 | 76 | 6 | 0 | 0 |
 | [MOP validator](mop-validator.md) | 5 | 29 | 5 | 0 | 0 |
 | [DevOps tools](devops-tools.md) | 8 | 69 | 8 | 0 | 0 |
@@ -35,7 +35,7 @@ Run on 2026-12-29 10:14 on Linux, after commit `d031845`. Unit tests: 734 passed
 | [AI assistant: every tool](ai-assistant-every-tool.md) | 19 | 132 | 19 | 0 | 0 |
 | [AI providers](ai-providers.md) | 6 | 51 | 6 | 0 | 0 |
 | [Command line](command-line.md) | 8 | 48 | 8 | 0 | 0 |
-| [Slim window](slim-window.md) | 13 | 128 | 13 | 0 | 0 |
+| [Slim window](slim-window.md) | 20 | 150 | 20 | 0 | 0 |
 
 ## How complete the tests are
 
@@ -45,7 +45,7 @@ Measured while the tests ran, not estimated:
 |---|---|
 | Tools of the AI assistant | 77 of 77 (100%) |
 | API addresses | 90 of 100 (90%) |
-| Functions of the interface | 2381 of 2598 (91%) |
+| Functions of the interface | 2418 of 2635 (91%) |
 
 The rest is mostly error handling, rare cases and shortcuts to functions that a test reached another way. The addresses not reached are browser sign-ins with real provider accounts, the Windows file window, and a few that only scripts use. Unit tests cover the sign-ins against a local server.
 

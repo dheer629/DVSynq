@@ -41,7 +41,7 @@
 
 ## TC-158 MultiExec (MobaXterm-style mirrored typing)
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -141,7 +141,7 @@
 
 ## TC-163 Multi-tab with DVSynq Brain: '#' on selected tabs, Brain selects tabs and runs side by side
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -159,7 +159,7 @@
 
 ## TC-164 Multi-tab mode keyboard toggle (Ctrl+Shift+B)
 
-**✅ Passed** · 0.6 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -174,7 +174,7 @@
 
 ## TC-165 Collect, Pulse and history: every button
 
-**✅ Passed** · 2.9 s
+**✅ Passed** · 3.2 s
 
 **Steps**
 

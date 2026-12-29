@@ -1,6 +1,6 @@
 # Real public data
 
-[Test report](README.md) · 11 test cases
+[Test report](README.md) · 12 test cases
 
 ## TC-282 A slow folder never replaces a newer one
 
@@ -20,7 +20,7 @@
 
 ## TC-283 Transfer real logs and pages both ways, compare checksums
 
-**✅ Passed** · 7.8 s
+**✅ Passed** · 7.0 s
 
 **Steps**
 
@@ -37,7 +37,7 @@
 
 ## TC-284 Show 16 real logs in the terminal, compare every line
 
-**✅ Passed** · 3.4 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -67,7 +67,7 @@
 
 ## TC-285 Filter lines on real logs, compare with grep
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -84,7 +84,7 @@
 
 ## TC-286 Log analysis of real logs, compare with the experts' labels
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 
@@ -163,7 +163,7 @@
 
 ## TC-290 Tables: real outputs of 27 programs, compare every cell
 
-**✅ Passed** · 11.3 s
+**✅ Passed** · 10.5 s
 
 **Steps**
 
@@ -187,7 +187,7 @@
 
 ## TC-291 Errors, prompts and names in 32,000 real log lines
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -203,7 +203,22 @@
 
 ![TC-291: Errors, prompts and names in 32,000 real log lines](images/tc-291.webp)
 
-## TC-292 Command builder: ask in the words of real help pages
+## TC-292 Info line: errors in the output of real logs
+
+**✅ Passed** · 5.7 s
+
+**Steps**
+
+1. Print 300 lines of each of the 16 real logs
+2. Compare the number of errors in the info line with the lines of the log
+
+**Checked results**
+
+- ✅ 300 lines of each of the 16 logs: the info line counts the same lines as the log itself has (611 in all)
+
+![TC-292: Info line: errors in the output of real logs](images/tc-292.webp)
+
+## TC-293 Command builder: ask in the words of real help pages
 
 **✅ Passed** · 0.5 s
 
@@ -217,4 +232,4 @@
 - ✅ 1,870 real descriptions: the builder offers something for 1,750
 - ✅ for 994 the right program is among the first four (many ask for things the builder has no task for)
 
-![TC-292: Command builder: ask in the words of real help pages](images/tc-292.webp)
+![TC-293: Command builder: ask in the words of real help pages](images/tc-293.webp)

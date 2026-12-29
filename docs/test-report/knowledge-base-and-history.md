@@ -19,7 +19,7 @@
 
 ## TC-232 Upload real runbooks in 6 formats + a scanned PDF
 
-**✅ Passed** · 6.7 s
+**✅ Passed** · 6.5 s
 
 **Steps**
 
@@ -119,7 +119,7 @@
 
 ## TC-237 Agent RAG answer with citation (OpenRouter / OpenAI protocol)
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -136,7 +136,7 @@
 
 ## TC-238 Agent RAG from the compressed PDF (Anthropic protocol)
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -180,7 +180,7 @@
 
 ## TC-241 User cheat sheets are filed in the RAG folder automatically
 
-**✅ Passed** · 4.5 s
+**✅ Passed** · 4.4 s
 
 **Steps**
 
@@ -211,14 +211,14 @@
 **Checked results**
 
 - ✅ all uploaded documents still indexed after restart
-- ✅ restart re-index 22 ms using cached PDF/Office text
+- ✅ restart re-index 21 ms using cached PDF/Office text
 - ✅ same answer after restart
 
 ![TC-242: Persistence across restart (extraction cache reused)](images/tc-242.webp)
 
 ## TC-243 Scale: 300 runbooks (3.4 MB, 5615 passages)
 
-**✅ Passed** · 0.61 s
+**✅ Passed** · 0.59 s
 
 **Steps**
 
@@ -228,7 +228,7 @@
 **Checked results**
 
 - ✅ full index built in 0.6 s
-- ✅ median search 3 ms
+- ✅ median search 2 ms
 - ✅ needle-in-haystack: 20/20 unique markers found at rank 1
 
 ![TC-243: Scale: 300 runbooks (3.4 MB, 5615 passages)](images/tc-243.webp)
@@ -358,7 +358,7 @@
 
 ## TC-251 Edge files: empty, whitespace, renamed binary, NUL bytes, duplicate upload
 
-**✅ Passed** · 2.4 s
+**✅ Passed** · 2.5 s
 
 **Steps**
 
@@ -391,7 +391,7 @@
 
 ## TC-253 Upload images and scans: PNG, JPG photo, thin-font photo, GIF, BMP, WEBP, TIFF, tiny, huge, transparent, EXIF, blank, corrupt, scanned PDF
 
-**✅ Passed** · 35.9 s
+**✅ Passed** · 35.8 s
 
 **Steps**
 
@@ -399,7 +399,7 @@
 
 **Checked results**
 
-- ✅ 14 images / scanned docs uploaded and OCR'd in 35.0 s
+- ✅ 14 images / scanned docs uploaded and OCR'd in 34.9 s
 - ✅ terminal_screenshot.png: OCR text found by search (rank 1)
 - ✅ whiteboard_photo.jpg: OCR text found by search (rank 1)
 - ✅ whiteboard_thin_font.jpg: OCR text found by search (rank 1)
@@ -437,7 +437,7 @@
 
 ## TC-255 Restart: OCR results cached (no re-OCR), everything still searchable
 
-**✅ Passed** · 0.42 s
+**✅ Passed** · 0.43 s
 
 **Steps**
 
@@ -447,7 +447,7 @@
 
 **Checked results**
 
-- ✅ re-index after restart 0.42 s (13 images would take ~15 s to OCR again)
+- ✅ re-index after restart 0.43 s (13 images would take ~15 s to OCR again)
 - ✅ image + Notepad++ needles still found
 
 ![TC-255: Restart: OCR results cached (no re-OCR), everything still searchable](images/tc-255.webp)

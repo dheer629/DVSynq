@@ -2,7 +2,7 @@
 
 [Test report](README.md) · 6 test cases
 
-## TC-303 Help: every tab
+## TC-304 Help: every tab
 
 **✅ Passed** · 4.4 s
 
@@ -35,9 +35,9 @@
 - ✅ the guide shows formatted text, not marks
 - ✅ Esc closes it, and nothing was sent to the server
 
-![TC-303: Help: every tab](images/tc-303.webp)
+![TC-304: Help: every tab](images/tc-304.webp)
 
-## TC-304 Help: one search for all tabs
+## TC-305 Help: one search for all tabs
 
 **✅ Passed** · 3.8 s
 
@@ -60,9 +60,9 @@
 - ✅ nothing found is said, and the text is not run as HTML
 - ✅ an empty search shows everything again
 
-![TC-304: Help: one search for all tabs](images/tc-304.webp)
+![TC-305: Help: one search for all tabs](images/tc-305.webp)
 
-## TC-305 Help: all features are explained
+## TC-306 Help: all features are explained
 
 **✅ Passed** · 0.1 s
 
@@ -77,11 +77,11 @@
 - ✅ and none is missing
 - ✅ the keys in the list are the keys in the menus
 
-![TC-305: Help: all features are explained](images/tc-305.webp)
+![TC-306: Help: all features are explained](images/tc-306.webp)
 
-## TC-306 Help: every button
+## TC-307 Help: every button
 
-**✅ Passed** · 17.6 s
+**✅ Passed** · 18.2 s
 
 **Steps**
 
@@ -99,11 +99,11 @@
 - ✅ it is typed at the prompt and not run
 - ✅ Open starts the feature
 
-![TC-306: Help: every button](images/tc-306.webp)
+![TC-307: Help: every button](images/tc-307.webp)
 
-## TC-307 Help: command builder
+## TC-308 Help: command builder
 
-**✅ Passed** · 11.9 s
+**✅ Passed** · 12.1 s
 
 **Steps**
 
@@ -150,9 +150,9 @@
 - ✅ the command works on the server
 - ✅ what you used last is first the next time
 
-![TC-307: Help: command builder](images/tc-307.webp)
+![TC-308: Help: command builder](images/tc-308.webp)
 
-## TC-308 Help: without AI, small window, light theme
+## TC-309 Help: without AI, small window, light theme
 
 **✅ Passed** · 3.4 s
 
@@ -168,4 +168,4 @@
 - ✅ it also fits a small window and a light theme
 - ✅ asked again, the open window changes its tab
 
-![TC-308: Help: without AI, small window, light theme](images/tc-308.webp)
+![TC-309: Help: without AI, small window, light theme](images/tc-309.webp)

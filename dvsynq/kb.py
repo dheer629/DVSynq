@@ -274,8 +274,12 @@ class KnowledgeBase:
                               "no extractable text - scanned/image-only document and local OCR is " + __import__("dvsynq.ocr", fromlist=["x"]).status())
         chunks: list[dict] = []
         doc_title = p.stem.replace("_", " ")
+        front = re.match(r"\ufeff?---\s*\n(.*?)\n---\s*(?:\n|$)", text[:6000], re.S)            # Hugo, Jekyll, Docusaurus, Obsidian
+        named = re.search(r"^title:\s*(['\"]?)(.+?)\1\s*$", front.group(1), re.M) if front else None
         m = re.search(r"^#\s+(.+)$", text, re.M)
-        if m:
+        if named:
+            doc_title = named.group(2)
+        elif m:
             doc_title = m.group(1).strip()
         lines, phys = [], []
         for no, ln in enumerate(text.splitlines(), 1):
@@ -291,6 +295,7 @@ class KnowledgeBase:
         else:
             many = None
         is_ocr = str(p) in self._ocr_docs
+        name = frozenset(_tok(doc_title))
         # sections start at markdown headings (#..###) or PDF page markers
         starts = [i for i, ln in enumerate(lines) if re.match(r"^#{1,3}\s+\S", ln) or MARK.match(ln)]
         if not starts or starts[0] != 0:
@@ -313,6 +318,7 @@ class KnowledgeBase:
                                "tokens": Counter(_tok(heading + " " + heading + " " + body)),
                                # OCR often drops spaces ("walrusscreenshotmarker"): keep a space-free copy for matching
                                "flat": _ocr_fold(heading + " " + body) if is_ocr else ""})
+                chunks[-1]["name"] = name
                 chunks[-1]["size"] = sum(chunks[-1]["tokens"].values())
         return chunks, many, ""
 
@@ -387,6 +393,8 @@ class KnowledgeBase:
                 if not s or matched < need:
                     continue
                 s *= 1 + 0.5 * (matched / len(qset)) ** 2      # reward chunks that cover more of the question
+                if qset & c["name"]:                            # the question is the title of the document, or most of it
+                    s *= 1 + 0.8 * (len(qset & c["name"]) / len(qset | c["name"])) ** 2
                 if c["source"] == "learned":
                     s *= 1.15
                 elif c["source"] == "user":       # the user's own runbooks are authoritative for their environment

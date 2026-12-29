@@ -24,7 +24,7 @@
 
 ## TC-167 Button bar snippet
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 

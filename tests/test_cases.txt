@@ -322,6 +322,7 @@ realdata|Memory search over|Add 3,000 real pages;Ask 200 real questions;Look for
 realdata|Session log after|Print megabytes of logs;Look for every line in the session log on disk
 realdata|Tables: real outputs|Open 341 real outputs of 27 programs as a table;Compare rows and cells with the reference;Run df, free, ps, ls and mount on the server
 realdata|Errors, prompts and names|Look for errors in 32,000 real log lines;Compare with the experts' labels;Look for false prompts, files and images
+realdata|Info line: errors|Print 300 lines of each of the 16 real logs;Compare the number of errors in the info line with the lines of the log
 realdata|Command builder: ask in|Ask the builder with the descriptions of real help pages;Look for the right program
 
 [Futuristic look]
@@ -433,3 +434,10 @@ slim|Small and large windows|Open the box at 1024 x 640 and 1920 x 1080
 complete|Actions that are only in the box|Type the name of each action that is in no menu;Press it;Look at the result
 slim|Corner cases of the box|Switch from the toolbar to the slim view with All tabs, Telnet and save chosen;Choose saved commands with several lines;Type wrong addresses, signs and very long text;Close a tab while the list is open;Press keys while the window loads
 slim|Every name of version 1.1.56|Type each old menu and palette name;Compare the first results with the feature
+realuse|Prompts of all Oh My Zsh|Start zsh with each of the 143 themes in a real repository;Compare user, host, folder and branch with the truth;Type a command and compare what DVSynq read
+realuse|Exit codes of real|Turn on exit codes with the line of the library;Run 26 commands;Compare each code with bash
+realuse|Screens of real programs|Run vim, less, nano, git, ls and Midnight Commander;Run the same in tmux;Compare every line of the screen
+realuse|A real documentation tree|Upload 1,860 files with their folders;Download them again;Compare every checksum
+realuse|Compare: real changes|Compare two versions of 222 real files;Count added and removed lines with git
+realuse|Knowledge: the real Kubernetes|Read 1,792 real pages;Search for the titles of 300 of them;Add one more document
+realuse|MOP validator: real runbooks|Check 119 real runbooks;Look for their commands in the result

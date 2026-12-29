@@ -1,6 +1,6 @@
 # Screenshots
 
-All 90 pictures of DVSynq 1.4.0. They are taken from the running program with an invented company. Cluster data and AI answers are samples.
+All 90 pictures of DVSynq 1.4.1. They are taken from the running program with an invented company. Cluster data and AI answers are samples.
 
 Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Terminal](#terminal) · [Several hosts](#several-hosts) · [DevOps tools](#devops-tools) · [Kubernetes and monitoring](#kubernetes-and-monitoring) · [Tunnels and files](#tunnels-and-files) · [Brain, the AI assistant](#brain-the-ai-assistant) · [Knowledge and documents](#knowledge-and-documents) · [Automation](#automation) · [Settings and look](#settings-and-look) · [Help](#help)
 
@@ -399,3 +399,35 @@ Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Term
 ## Every test case
 
 The [test report](test-report/README.md) has a picture for almost every one of its test cases.
+
+## Real programs and data
+
+From the [check with real data](real-data-check.md).
+
+**A zsh prompt with the default theme of Oh My Zsh**
+
+![A zsh prompt with the default theme of Oh My Zsh](images/real-prompt.webp)
+
+**Real commands and an exit code**
+
+![Real commands and an exit code](images/real-exit-code.webp)
+
+**vim with two pages side by side**
+
+![vim with two pages side by side](images/real-vim.webp)
+
+**The history of a real repository**
+
+![The history of a real repository](images/real-git-log.webp)
+
+**Midnight Commander**
+
+![Midnight Commander](images/real-mc.webp)
+
+**Uploading 1,860 real files**
+
+![Uploading 1,860 real files](images/real-upload.webp)
+
+**A search in 1,792 real pages**
+
+![A search in 1,792 real pages](images/real-search.webp)

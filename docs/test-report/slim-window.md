@@ -1,8 +1,8 @@
 # Slim window
 
-[Test report](README.md) · 13 test cases
+[Test report](README.md) · 20 test cases
 
-## TC-370 The default window has few controls
+## TC-371 The default window has few controls
 
 **✅ Passed** · 2.3 s
 
@@ -21,9 +21,9 @@
 - ✅ format bar, command bar, toolbar and check boxes are hidden
 - ✅ the AI switch and the AI mark of each tab are there
 
-![TC-370: The default window has few controls](images/tc-370.webp)
+![TC-371: The default window has few controls](images/tc-371.webp)
 
-## TC-371 The box finds hosts, commands and actions
+## TC-372 The box finds hosts, commands and actions
 
 **✅ Passed** · 5.0 s
 
@@ -57,11 +57,11 @@
 - ✅ no result is said plainly
 - ✅ a click elsewhere closes the list
 
-![TC-371: The box finds hosts, commands and actions](images/tc-371.webp)
+![TC-372: The box finds hosts, commands and actions](images/tc-372.webp)
 
-## TC-372 The box connects
+## TC-373 The box connects
 
-**✅ Passed** · 3.3 s
+**✅ Passed** · 3.4 s
 
 **Steps**
 
@@ -84,11 +84,11 @@
 - ✅ Enter on an open tab goes to it, no second connection
 - ✅ half an address opens nothing
 
-![TC-372: The box connects](images/tc-372.webp)
+![TC-373: The box connects](images/tc-373.webp)
 
-## TC-373 Nothing chosen in the box runs by itself
+## TC-374 Nothing chosen in the box runs by itself
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 3.6 s
 
 **Steps**
 
@@ -108,9 +108,9 @@
 - ✅ '?' asks Brain
 - ✅ a terminal that opens never takes the keys from a field somebody types in
 
-![TC-373: Nothing chosen in the box runs by itself](images/tc-373.webp)
+![TC-374: Nothing chosen in the box runs by itself](images/tc-374.webp)
 
-## TC-374 Short menus
+## TC-375 Short menus
 
 **✅ Passed** · 1.4 s
 
@@ -132,11 +132,11 @@
 - ✅ no entry is in two menus
 - ✅ every action has a name and an explanation
 
-![TC-374: Short menus](images/tc-374.webp)
+![TC-375: Short menus](images/tc-375.webp)
 
-## TC-375 One window for one job
+## TC-376 One window for one job
 
-**✅ Passed** · 5.2 s
+**✅ Passed** · 5.1 s
 
 **Steps**
 
@@ -162,11 +162,11 @@
 - ✅ My commands: search
 - ✅ My commands types at the prompt, without Enter
 
-![TC-375: One window for one job](images/tc-375.webp)
+![TC-376: One window for one job](images/tc-376.webp)
 
-## TC-376 Diagnose: one window
+## TC-377 Diagnose: one window
 
-**✅ Passed** · 2.6 s
+**✅ Passed** · 2.5 s
 
 **Steps**
 
@@ -190,9 +190,9 @@
 - ✅ with AI off, Diagnose is the local check
 - ✅ with AI off, the box has no AI entries
 
-![TC-376: Diagnose: one window](images/tc-376.webp)
+![TC-377: Diagnose: one window](images/tc-377.webp)
 
-## TC-377 Multi-tab: type, collect or mirror
+## TC-378 Multi-tab: type, collect or mirror
 
 **✅ Passed** · 0.8 s
 
@@ -213,9 +213,9 @@
 - ✅ it stops
 - ✅ Multi-tab off: the bar is gone again
 
-![TC-377: Multi-tab: type, collect or mirror](images/tc-377.webp)
+![TC-378: Multi-tab: type, collect or mirror](images/tc-378.webp)
 
-## TC-378 Bars come back when wanted, old layouts are taken over
+## TC-379 Bars come back when wanted, old layouts are taken over
 
 **✅ Passed** · 2.2 s
 
@@ -237,11 +237,11 @@
 - ✅ a layout of version 1.1 becomes slim once and keeps its sizes
 - ✅ a bar turned on later stays on
 
-![TC-378: Bars come back when wanted, old layouts are taken over](images/tc-378.webp)
+![TC-379: Bars come back when wanted, old layouts are taken over](images/tc-379.webp)
 
-## TC-379 Small and large windows
+## TC-380 Small and large windows
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -252,11 +252,11 @@
 - ✅ 1024x640: the list is inside the window
 - ✅ 1920x1080: the list is inside the window
 
-![TC-379: Small and large windows](images/tc-379.webp)
+![TC-380: Small and large windows](images/tc-380.webp)
 
-## TC-380 Actions that are only in the box
+## TC-381 Actions that are only in the box
 
-**✅ Passed** · 2.7 s
+**✅ Passed** · 2.8 s
 
 **Steps**
 
@@ -274,11 +274,11 @@
 - ✅ Ask Brain about the search results
 - ✅ Local shell opens a tab or says why not
 
-![TC-380: Actions that are only in the box](images/tc-380.webp)
+![TC-381: Actions that are only in the box](images/tc-381.webp)
 
-## TC-381 Corner cases of the box and the slim view
+## TC-382 Corner cases of the box and the slim view
 
-**✅ Passed** · 12.0 s
+**✅ Passed** · 11.9 s
 
 **Steps**
 
@@ -312,9 +312,9 @@
 - ✅ who worked with the toolbar in 1.1 keeps bars and Tools panel
 - ✅ keys pressed while the window still loads cause no error
 
-![TC-381: Corner cases of the box and the slim view](images/tc-381.webp)
+![TC-382: Corner cases of the box and the slim view](images/tc-382.webp)
 
-## TC-382 Every name of version 1.1.56 finds its feature
+## TC-383 Every name of version 1.1.56 finds its feature
 
 **✅ Passed** · 0.4 s
 
@@ -327,4 +327,129 @@
 
 - ✅ 122 names of version 1.1.56 find their feature
 
-![TC-382: Every name of version 1.1.56 finds its feature](images/tc-382.webp)
+![TC-383: Every name of version 1.1.56 finds its feature](images/tc-383.webp)
+
+## TC-384 Prompts of all Oh My Zsh themes in a real repository
+
+**✅ Passed** · 195.9 s
+
+**Steps**
+
+1. Start zsh with each of the 143 themes in a real repository
+2. Compare user, host, folder and branch with the truth
+3. Type a command and compare what DVSynq read
+
+**Checked results**
+
+- ✅ 143 real zsh themes: the prompt is found in 93, user in 16, folder in 28, branch in 32
+- ✅ the typed command is read right in all 93, never mixed with the prompt or text on its right
+- ✅ never a wrong user, host, folder, branch or ROOT
+
+![TC-384: Prompts of all Oh My Zsh themes in a real repository](images/tc-384.webp)
+
+## TC-385 Exit codes of real commands
+
+**✅ Passed** · 15.5 s
+
+**Steps**
+
+1. Turn on exit codes with the line of the library
+2. Run 26 commands
+3. Compare each code with bash
+
+**Checked results**
+
+- ✅ 26 real commands: the same exit code as bash itself reports
+
+![TC-385: Exit codes of real commands](images/tc-385.webp)
+
+## TC-386 Screens of real programs, compared with tmux
+
+**✅ Passed** · 36.1 s
+
+**Steps**
+
+1. Run vim, less, nano, git, ls and Midnight Commander
+2. Run the same in tmux
+3. Compare every line of the screen
+
+**Checked results**
+
+- ✅ vim: the 50 lines are the same as in tmux
+- ✅ vim, two windows: the 50 lines are the same as in tmux
+- ✅ less: the 50 lines are the same as in tmux
+- ✅ nano: the 50 lines are the same as in tmux
+- ✅ git log as a graph: the 50 lines are the same as in tmux
+- ✅ git show with colours: the 50 lines are the same as in tmux
+- ✅ ls in colour: the 50 lines are the same as in tmux
+- ✅ Midnight Commander: the 50 lines are the same as in tmux
+
+![TC-386: Screens of real programs, compared with tmux](images/tc-386.webp)
+
+## TC-387 A real documentation tree with many small files, both ways
+
+**✅ Passed** · 9.9 s
+
+**Steps**
+
+1. Upload 1,860 files with their folders
+2. Download them again
+3. Compare every checksum
+
+**Checked results**
+
+- ✅ upload of a real tree with 1860 files in 4 s: every checksum is right
+- ✅ download of the same tree: every checksum is right
+- ✅ the terminal and its connection still work
+
+![TC-387: A real documentation tree with many small files, both ways](images/tc-387.webp)
+
+## TC-388 Compare: real changes, against git
+
+**✅ Passed** · 1.8 s
+
+**Steps**
+
+1. Compare two versions of 222 real files
+2. Count added and removed lines with git
+
+**Checked results**
+
+- ✅ 222 real changes (6187 lines): as many lines added and removed as git diff --minimal finds
+
+![TC-388: Compare: real changes, against git](images/tc-388.webp)
+
+## TC-389 Knowledge: the real Kubernetes documentation
+
+**✅ Passed** · 13.8 s
+
+**Steps**
+
+1. Read 1,792 real pages
+2. Search for the titles of 300 of them
+3. Add one more document
+
+**Checked results**
+
+- ✅ 1792 real pages are read in 3.0 s
+- ✅ one more document: found after 0.3 s
+- ✅ search for the title of 300 pages: the page itself is among the first three for 300, first for 297
+- ✅ the slowest search takes 0.16 s
+
+![TC-389: Knowledge: the real Kubernetes documentation](images/tc-389.webp)
+
+## TC-390 MOP validator: real runbooks
+
+**✅ Passed** · 0.2 s
+
+**Steps**
+
+1. Check 119 real runbooks
+2. Look for their commands in the result
+
+**Checked results**
+
+- ✅ 119 real runbooks are checked without an error in 0.2 s
+- ✅ 45 kubectl, curl and systemctl lines in their code blocks: every one is seen as a command
+
+![TC-390: MOP validator: real runbooks](images/tc-390.webp)

@@ -336,6 +336,26 @@ async def run(out: Path, data: Path):
             some, right = sum(1 for x in found if x[0]), sum(1 for x in found if x[1])
             S(r, f"{len(asked):,} real descriptions: the builder offers something for {some:,}", some > len(asked) * .85, some)
             S(r, f"for {right:,} the right program is among the first four (many ask for things the builder has no task for)", right > len(asked) * .45, right)
+        async def s_infoline(r):
+            await js(f"activate('{T.id}')")
+            bad, total = [], 0
+            for n in logs:
+                part = logs[n].read_bytes().decode("utf-8", "replace").replace("\r", "").split("\n")[:300]
+                f = server / "part.log"
+                Path("/tmp/dvs_part.log").write_text("\n".join(part) + "\n", encoding="utf-8")
+                subprocess.run(["sudo", "install", "-o", "opsuser", "/tmp/dvs_part.log", str(f)], check=True)
+                want = await js("l => Math.min(99, l.filter(x => ERROR_LINE.test(x)).length)", part)
+                await pg.click(".tw.active .xterm")
+                await pg.keyboard.type(f"clear; cat {f}\n")
+                await until(lambda: js(f"(t => !t.run && t.done?.cmd.includes('part.log'))(S.tabs.get('{T.id}'))"), 10)
+                got = await js(f"S.tabs.get('{T.id}').done?.errs")
+                total += want
+                await js(f"S.tabs.get('{T.id}').done = null")
+                if got != want:
+                    bad.append((n, got, want))
+            S(r, f"300 lines of each of the 16 logs: the info line counts the same lines as the log itself has ({total} in all)", not bad and total > 50, bad)
+        await W.step("Info line: errors in the output of real logs", s_infoline)
+
         await W.step("Command builder: ask in the words of real help pages", s_questions)
         await b.close()
     stop()

@@ -53,13 +53,15 @@ const cut = (s, n) => s.length > n ? s.slice(0, n - 1) + "…" : s, cutLeft = (s
 
 /** user, host, folder, branch and root from a prompt. Only what is really written there. */
 function readPrompt(head) {
-  const p = { root: /#\s*$/.test(head) }, h = head.replace(/^\((?!.*@.*\))[^)]*\)\s*/, "");
-  const at = /([\w.\-\\]+)@([\w.\-]+)/.exec(h);
-  if (at) {
-    [, p.user, p.host] = at; if (p.user === "root") p.root = true;
-    p.dir = /^[:\s]+((?:~|\/)[^\s$#%>❯()\]]*|[\w.\-]+(?=\]|\s\())/.exec(h.slice(at.index + at[0].length))?.[1] || "";
-  } else { const w = /^(?:PS )?([A-Za-z]:\\[^>]*)>/.exec(h); if (w) p.dir = w[1].trim(); p.root = p.root && !/^[\w.\-]*=#/.test(h); }
-  p.git = /git:\(([\w.\-/]+)\)/.exec(h)?.[1] || /(?:~|\/|\]|\w)\s*[\[(]([\w.\-/]+)[ *+!?%$=<>|]*[\])]\]?\s*[$#%❯➜>]\s*$/.exec(h)?.[1] || "";
+  const p = { root: /#\s*$/.test(head) }, h = head.replace(/㉿/g, "@").replace(/^\((?!.*@.*\))[^)]*\)\s*/, "").replace(/^\[[\d.:]+\]\s*/, "");
+  const at = /(?:^|[\s(\[─])([\w.\-\\]+)@([\w.\-]+)/.exec(h), marks = "[^\\w)\\]›>/]{0,6}", end = "[)\\]›]";
+  if (at) { [, p.user, p.host] = at; if (p.user === "root") p.root = true; }
+  const rest = at ? h.slice(at.index + at[0].length) : h, folder = "((?:~|\\/)[^\\s$#%>❯»()\\[\\]‹›|\ue0b0{}]*)";
+  const w = !at && /^(?:PS )?([A-Za-z]:\\[^>]*)>/.exec(h), arrow = /^➜ {2}([\w.\-~\/]+) /.exec(h);
+  p.dir = w ? w[1].trim() : new RegExp("(?:^|[\\s:(\\[{\ue0b0])" + folder).exec(rest)?.[1] || arrow?.[1] || (at && /^[:\s]+([\w.\-]+)(?=\]|\s\()/.exec(rest)?.[1]) || "";
+  if (!at) p.root = p.root && !/^[\w.\-]*=#/.test(h);
+  p.git = /\ue0a0 ?([\w.\-/]+)/.exec(h)?.[1] || /git:\(([\w.\-/]+)/.exec(h)?.[1] || new RegExp("‹([\\w.\\-/]+)" + marks + "›").exec(h)?.[1]
+    || new RegExp("(?:~|/|\\]|\\w)\\s*[\\[(]([\\w.\\-/]+)" + marks + end + "\\]?\\s*[^\\w\\s]?\\s*[$#%❯➜>»]\\s*$").exec(h)?.[1] || "";
   return p;
 }
 /** What the line shows for a terminal: also for the tooltip of its tab and the header in grid and split view. */

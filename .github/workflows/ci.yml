@@ -133,7 +133,7 @@ jobs:
       - name: Install
         run: |
           sudo apt-get update -q
-          sudo apt-get install -y -q openssh-server netcat-openbsd putty-tools socat inetutils-telnetd xvfb x11-utils xauth poppler-utils
+          sudo apt-get install -y -q openssh-server netcat-openbsd putty-tools socat inetutils-telnetd xvfb x11-utils xauth poppler-utils zsh vim nano less mc tmux
           python -m pip install -r requirements-dev.txt playwright reportlab python-docx openpyxl python-pptx
           python -m playwright install --with-deps chromium
       - name: Real OpenSSH hosts (2222 forwarding on, 2223 forwarding off, 2224 no SFTP subsystem) + 4 site accounts
@@ -254,6 +254,15 @@ jobs:
           rc=$?
           sudo chown -R "$USER" e2e_out
           python tests/e2e/make_ui_report.py e2e_out/realdata
+          exit $rc
+      - name: Real programs, shells, repositories and documents
+        if: always()
+        run: |
+          set +e
+          sudo -E env "PATH=$PATH" python tests/e2e/realuse_sweep.py --out e2e_out/realuse
+          rc=$?
+          sudo chown -R "$USER" e2e_out
+          python tests/e2e/make_ui_report.py e2e_out/realuse
           exit $rc
       - name: Screenshots and chat export
         if: always()

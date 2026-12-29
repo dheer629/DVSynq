@@ -43,7 +43,7 @@ function drawTerminal(t, rows = "screen", opt = shotOpt) {
     const line = buf.getLine(y); if (!line) continue;
     const top = head + pad + (y - start) * lh, hide = new Set();
     if (opt.mask) {                                 // match on the whole wrapped line, so that an address split over two rows is found too
-      let a = y, b = y; while (a > 0 && buf.getLine(a)?.isWrapped) a--; while (buf.getLine(b + 1)?.isWrapped) b++;
+      let a = y, b = y; while (a > 0 && buf.getLine(a)?.isWrapped) a--; while (b + 1 < buf.length && buf.getLine(b + 1)?.isWrapped) b++;
       let txt = "", at = [];
       for (let r = a; r <= b; r++) { const l = buf.getLine(r); for (let x = 0; x < term.cols; x++) { const c = l.getCell(x, cell); if (!c || !c.getWidth()) continue; const ch = c.getChars() || " "; for (let k = 0; k < ch.length; k++) at.push([r, x]); txt += ch; } }
       for (const rx of MASK_RX) for (const h of txt.matchAll(rx)) for (let k = h.index; k < h.index + h[0].length; k++) if (at[k]?.[0] === y) hide.add(at[k][1]);

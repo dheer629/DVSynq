@@ -194,9 +194,12 @@ async def run(out: Path):
                 "opsuser@web-gw-1:~$ ": ("opsuser", "web-gw-1", "~", "", False), "root@web-gw-1:/var/log# ": ("root", "web-gw-1", "/var/log", "", True),
                 "[opsuser@db-1 releases]$ ": ("opsuser", "db-1", "releases", "", False), "[root@db-1 ~]# ": ("root", "db-1", "~", "", True),
                 "opsuser@lon-web-01:~/shop (main)$ ": ("opsuser", "lon-web-01", "~/shop", "main", False), "[opsuser@db-1 shop (feature/cart *)]$ ": ("opsuser", "db-1", "shop", "feature/cart", False),
-                "(venv) opsuser@web-gw-1:/srv/app$ ": ("opsuser", "web-gw-1", "/srv/app", "", False), "➜  shop git:(main) ": ("", "", "", "main", False),
+                "(venv) opsuser@web-gw-1:/srv/app$ ": ("opsuser", "web-gw-1", "/srv/app", "", False), "➜  shop git:(main) ": ("", "", "shop", "main", False),
                 "$ ": ("", "", "", "", False), "# ": ("", "", "", "", True), "shopdb=# ": ("", "", "", "", False), "shopdb=> ": ("", "", "", "", False),
                 "PS C:\\Users\\ops> ": ("", "", "C:\\Users\\ops", "", False), "sh-5.1# ": ("", "", "", "", True), "lon-sw-1# ": ("", "", "", "", True),
+                "➜  shop git:(feature/cart) ✗ ": ("", "", "shop", "feature/cart", False), "➜  ~ ": ("", "", "~", "", False), "┌──(opsuser㉿web-gw-1)-[~/shop] └─$ ": ("opsuser", "web-gw-1", "~/shop", "", False),
+                "┌──(root㉿web-gw-1)-[/etc] └─# ": ("root", "web-gw-1", "/etc", "", True), " opsuser@web-gw-1 \ue0b0 ~/shop \ue0b0 \ue0a0 main \ue0b0 ": ("opsuser", "web-gw-1", "~/shop", "main", False),
+                "web-gw-1 :: ~/shop ‹main*› » ": ("", "", "~/shop", "main", False), "[13:19:39] opsuser@web-gw-1:~/shop (main ✗) $ ": ("opsuser", "web-gw-1", "~/shop", "main", False),
             }
             bad = []
             for head, w in want.items():
@@ -205,6 +208,13 @@ async def run(out: Path):
                 if got != w:
                     bad.append((head, got, w))
             S(r, f"user, host, folder, branch and root are read right from {len(want)} kinds of prompts", not bad, bad)
+            lines = {"➜  shop git:(main) ✗ ls -la": "ls -la", "➜  shop git:(main) kubectl get pods": "kubectl get pods", "➜  ~ ls": "ls", "└─$ nmap -h": "nmap -h", "╰─$ make": "make", "~/shop (main) $ git diff": "git diff", " a@b \ue0b0 ~ \ue0b0 top": "top",
+                     "vm :: ~/shop » df -h": "df -h", "opsuser@web-gw-1:~$ echo a » b": "echo a » b", "[opsuser@db-1 shop]$ x=1; echo $x # y": "x=1; echo $x # y"}
+            got = {k: await js("l => splitPrompt(l)?.cmd", k) for k in lines}
+            S(r, "the command after a prompt is read right", got == lines, {k: v for k, v in got.items() if v != lines[k]})
+            text = ["95% of the disk is full", "Price: 5 $ each", "a » b", "total 48", "50% done", "-> Running in 3f2a", "└── index.js", "├── src", "Done in 3s ✗ failed", "see [the docs](https://example.net) % x", "/var/log 95% used", "~ 30% faster"]
+            wrong = [x for x in text if await js("l => !!splitPrompt(l)", x)]
+            S(r, "ordinary output is not taken for a prompt", not wrong, wrong)
         await W.step("Info line: prompts of many systems", s_prompts)
 
         async def s_info(r):
@@ -239,6 +249,10 @@ async def run(out: Path):
             await type_("PS1='root@web-gw-1:/etc# '")
             S(r, "root is marked, and that you went to another host", await pg.locator(".tw.active .hud-root").is_visible() and await item("who") == "↪ root@web-gw-1:/etc", await item("who"))
             S(r, "... and at the prompt of another system nothing counts as running", "▶" not in await item("cmd"), await item("cmd"))
+            await type_("PS1='Prompt_'")
+            await type_("sleep 3")
+            S(r, "... nor at a prompt that is not known", "PS1" not in await item("cmd"), await item("cmd"))
+            await pg.wait_for_timeout(1500)
             await pic("c_root")
             await type_("unset PROMPT_COMMAND; PS1='\\u@\\h:\\w\\$ '; clear; cd")
             S(r, "... and not any more afterwards", not await pg.locator(".tw.active .hud-root").is_visible() and "↪" not in await item("who"), await item("who"))
