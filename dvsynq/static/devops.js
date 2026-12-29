@@ -4,7 +4,7 @@
 "use strict";
 
 // ---- reading the screen
-const PROMPT = /^((?:\([\w.\- ]{1,40}\) ?)?(?:\[[^\]\n]{1,90}\]|PS [^>\n]{1,160}|[A-Za-z]:\\[^>\n]{0,160}|[\w.\-]+@[\w.\-]+[^$#%>❯\n]{0,120}|(?:ba|z|k|da)?sh-[\d.]+|[\w.\-]{1,30}(?=[>=#$]))?[ ]?(?:[$#%❯➜>]|=[#>]) )(.*)$/;
+const PROMPT = /^((?:\((?:[\w.\- ]{1,40}|⎈[^)\n]{1,200})\) ?)?(?:\[[^\]\n]{1,90}\]|PS [^>\n]{1,160}|[A-Za-z]:\\[^>\n]{0,160}|[\w.\-]+@[\w.\-]+[^$#%>❯\n]{0,120}|(?:ba|z|k|da)?sh-[\d.]+|[\w.\-]{1,30}(?=[>=#$]))?[ ]?(?:[$#%❯➜>]|=[#>]) )(.*)$/;
 // Prompts of zsh and fish themes. Each has a mark that program output hardly ever has in this place
 const THEMED = [
   /^([^\n]*\ue0b0 )(.*)$/,                                              // powerline: agnoster and its relatives
@@ -444,6 +444,7 @@ const ops = {
     t.run = { cmd, key: promptKey(head), from: performance.now(), mark: t.term.registerMarker(0) }; t.took = null; t.code = null; t.cwd = null; t.done = null;
     const k = kubeOf(cmd);
     if (k.kube && (k.ctx || k.ns || !t.kube)) t.kube = { ctx: k.ctx || t.kube?.ctx || "", ns: k.ns || (k.ctx ? "" : t.kube?.ns) || "", flag: /--context/.test(cmd) || (!k.ctx && !!t.kube?.flag) };
+    paintTab(t);
   },
   /** Output arrived: when the prompt is back, the command is done. */
   output(t) {
@@ -452,7 +453,7 @@ const ops = {
     t.run.timer = setTimeout(() => {
       const r = t.run; if (!r || t.term.buffer.active.type === "alternate") return;
       const p = splitPrompt(cursorLine(t).text); if (!p || p.cmd.trim() || promptKey(p.head) !== r.key) return;
-      const ms = r.last - r.from; t.run = null; t.took = ms; t.done = { cmd: r.cmd, ms, code: t.code, errs: this.errors(t, r.mark) }; r.mark?.dispose(); hudDraw(t);
+      const ms = r.last - r.from; t.run = null; t.took = ms; t.done = { cmd: r.cmd, ms, code: t.code, errs: this.errors(t, r.mark) }; this.where(t); if (!(t.kubeSaid > r.from)) kubeAfter(t, r.cmd, r.mark); paintTab(t); r.mark?.dispose(); hudDraw(t);
       if (ms >= 15000 && (t.id !== S.active || document.hidden || !document.hasFocus())) toast(`${t.info.title}: finished after ${took(ms)}\n${r.cmd.slice(0, 120)}`, "ok", "", 15000);
     }, 150);
   },
@@ -474,13 +475,14 @@ const ops = {
     if (p.head === t.whereHead) return;
     t.whereHead = p.head; const w = readPrompt(/^[╰└]/.test(p.head) ? lineAbove(t) + " " + p.head : p.head), told = t.cwd && w.host && (t.cwd.host === w.host || !t.cwd.host) ? t.cwd.dir : "";
     t.homeHost ||= w.host; w.far = !!(w.host && t.homeHost && w.host !== t.homeHost); if (told && !/^[~\/]/.test(w.dir || "")) w.dir = told;      // what the prompt says itself comes first
-    t.where = w;
+    t.where = w; kubeAtPrompt(t, p.head);
   },
   /** Shells that report by themselves: exit code of the last command (OSC 133 or 633) and folder (OSC 7). */
   reports(t) {
     // the first report after a command counts: a second one would be the code of the first
     const code = d => { const m = /^D(?:;(\d+))?/.exec(d); if (m && m[1] !== undefined) { if (t.run) t.code ??= +m[1]; else if (t.done && t.done.code == null) { t.done.code = +m[1]; hudDraw(t); } } return false; };
     t.term.parser.registerOscHandler(133, code); t.term.parser.registerOscHandler(633, code);
+    kubeReports(t);
     t.term.parser.registerOscHandler(7, d => { const m = /^file:\/\/([^/]*)(\/.*)$/.exec(d); if (m) try { t.cwd = { host: m[1], dir: decodeURIComponent(m[2]) }; t.whereHead = ""; } catch (e) { /* not a folder */ } return false; });
   },
   links(t) {

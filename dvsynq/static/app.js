@@ -386,12 +386,12 @@ function renderTabbar() {
     el.dataset.tid = id;
     if (i.color) el.style.setProperty("--tc", i.color); else el.style.removeProperty("--tc");
     el.title = `${i.title} · ${i.protocol} ${i.username ? i.username + "@" : ""}${i.host || ""}  [${i.status}${i.reason ? ": " + i.reason : ""}]`;
-    el.onmouseenter = () => { const o = infoOf(t), more = ["who", "git", "kube", "cmd", "errs", "tun", "via", "up"].filter(k => o[k]).map(k => k === "cmd" && t.done && !t.run ? `${cut(t.done.cmd, 60)}: ${o.cmd[0]}` : o[k][0]).join("\n"); const s = `${i.title} · ${i.protocol} ${i.username ? i.username + "@" : ""}${i.host || ""}  [${i.status}]${more ? "\n" + more : ""}`; if (el._title) el._title = s; else el.title = s; };
+    el.onmouseenter = () => { const o = infoOf(t), more = [o.who?.[0], t.factTip, t.done && !t.run && o.cmd ? `Last command: ${cut(t.done.cmd, 60)}: ${o.cmd[0]}` : "", o.via?.[0], o.up?.[0]].filter(Boolean).join("\n"); const s = `${i.title} · ${i.protocol} ${i.username ? i.username + "@" : ""}${i.host || ""}  [${i.status}]${more ? "\n" + more : ""}`; if (el._title) el._title = s; else el.title = s; };
     const n = bar.childElementCount + 1;
     const current = id === S.active;
     const state = i.status === "connected" ? "" : (i.status || "opening").replaceAll("_", " ");
     el.innerHTML = `${i.color ? `<span class="cbar"></span>` : ""}<span class="tn" title="${n <= 9 ? 'Alt+' + n : 'Tab ' + n}">${n}</span><input type="checkbox" aria-label="Select ${esc(i.title)} for multiple targets" title="Select for Multi-tab / MultiExec" ${t.sel ? "checked" : ""}>
-      <span class="dot ${i.status}"></span><button class="t-title" aria-current="${current}" aria-label="${esc(i.title)} · ${esc(i.status)}">${esc(i.title)}</button>
+      <span class="dot ${i.status}"></span><span class="t-two"><button class="t-title" aria-current="${current}" aria-label="${esc(i.title)} · ${esc(i.status)}">${esc(i.title)}</button><span class="t-facts"></span></span>
       ${current ? '<b class="current-tag">Current</b>' : '<b class="unread-tag">New</b>'}
       <b class="ai-mark" title="${aiOn() ? "AI is on. Brain can work in this tab, after you approve each command" : "AI is off. Nothing from this tab goes to an AI"}">${aiOn() ? "AI" : "NO AI"}</b>
       ${i.prod ? '<b class="prod-tag" title="Production system. DVSynq asks before a red command is sent here. Right-click the tab to change it.">PROD</b>' : ""}${waiting.has(id) ? '<b class="asked-tag" title="Brain asks to use this tab. See the card in the chat.">Brain asks</b>' : ""}${state ? `<b class="tab-state">${esc(state)}</b>` : ""}${i.recording ? '<span class="rec">●REC</span>' : ""}<button class="x" title="Close" aria-label="Close ${esc(i.title)}">✕</button>`;
@@ -399,7 +399,7 @@ function renderTabbar() {
     el.oncontextmenu = e => { e.preventDefault(); tabMenu(e, t); };
     el.ondblclick = () => renameTab(t);
     el.onauxclick = e => { if (e.button === 1) closeTab(id); };
-    bar.append(el);
+    bar.append(el); paintTab(t, el);
     if (focused?.dataset.tid === id) el.querySelector(part).focus({preventScroll:true});
   }
   bar.scrollLeft = scroll;
@@ -1008,6 +1008,8 @@ function tabMenu(e, t) {
     ["Reconnect", () => tabAction(t.id, "reconnect")],
     ["Rename…", () => renameTab(t)],
     ["Colour…", () => colourPicker(t)],
+    ["Kubernetes context…", () => menu(e, kubeMenu(t), false)],
+    ["Shown on the tabs…", () => menu(e, tabFactMenu(), false)],
     [(i.prod ? "☑ " : "☐ ") + "Production system", () => tabAction(t.id, "production", { value: i.prod ? "off" : "on" })],
     "-",
     [i.recording ? "■ Stop macro recording" : "● Record macro", () => i.recording ? tabAction(t.id, "record_stop", { name: prompt("Macro name", "macro-" + Date.now() % 100000) || "" }) : tabAction(t.id, "record_start")],

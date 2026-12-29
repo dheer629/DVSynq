@@ -48,7 +48,7 @@
 
 **Checked results**
 
-- ✅ status bar: just 'DVSynq AI v1.4.2' (opens About)
+- ✅ status bar: just 'DVSynq AI v1.5.0' (opens About)
 - ✅ toolbar: no name or LinkedIn; Import and Export visible with their words
 - ✅ toolbar module buttons: Brain, Transfer, Kube, Pulse, Memory
 - ✅ every toolbar control fits and nothing overlaps
@@ -69,7 +69,7 @@
 
 **Checked results**
 
-- ✅ About shows v1.4.2
+- ✅ About shows v1.5.0
 - ✅ About shows Data folder
 - ✅ About shows Dheeraj Vishwakarma
 - ✅ and no table of invented product names
@@ -149,7 +149,7 @@
 
 ## TC-009 Slim view: menus, box and sessions; Ctrl+F1 for the toolbar
 
-**✅ Passed** · 3.0 s
+**✅ Passed** · 3.1 s
 
 **Steps**
 
@@ -658,7 +658,7 @@
 
 ## TC-037 Workspace: drag panels to dock bottom / onto another group
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -748,7 +748,7 @@
 
 ## TC-042 Hot-button toolbar above the terminals
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -846,7 +846,7 @@
 
 ## TC-046 Menu View: every entry
 
-**✅ Passed** · 12.1 s
+**✅ Passed** · 12.0 s
 
 **Steps**
 
@@ -971,7 +971,7 @@
 
 ## TC-049 Menu Window: every entry
 
-**✅ Passed** · 6.2 s
+**✅ Passed** · 7.0 s
 
 **Steps**
 
@@ -996,6 +996,8 @@
 - ✅ ... and back
 - ✅ View > Futuristic look: off
 - ✅ View > Futuristic look: on
+- ✅ Clean look: on
+- ✅ Clean look: off
 - ✅ File > Print… prints the terminal
 - ✅ Window > Close all tabs asks, then closes
 
@@ -1003,7 +1005,7 @@
 
 ## TC-050 Menu Help: every entry
 
-**✅ Passed** · 3.4 s
+**✅ Passed** · 3.2 s
 
 **Steps**
 
@@ -1059,7 +1061,7 @@
 
 **Checked results**
 
-- ✅ all 110 actions of the running app were used, from a menu or from the box
+- ✅ all 111 actions of the running app were used, from a menu or from the box
 
 ## TC-053 Command palette (Ctrl+Shift+P)
 
@@ -1080,7 +1082,7 @@
 
 ## TC-054 Command palette: every entry runs
 
-**✅ Passed** · 19.9 s
+**✅ Passed** · 20.1 s
 
 **Steps**
 
@@ -1093,7 +1095,7 @@
 
 - ✅ the box knows sessions, open tabs, actions, commands, documents, layouts, themes and panels
 - ✅ the entry turns AI off
-- ✅ 204 entries run without an error
+- ✅ 205 entries run without an error
 - ✅ typing 'nord window' and Enter
 - ✅ typing 'dvsynq brand window' and Enter
 - ✅ a session opens from the palette
@@ -1175,7 +1177,7 @@
 
 ## TC-057 Panel menu: dock, split, float, close, reset
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -1233,7 +1235,7 @@
 
 ## TC-059 The window loses its connection to DVSynq
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 

@@ -468,6 +468,25 @@ async def run(only: set[str]) -> int:
             await pg.set_viewport_size(SIZE)
         await part("screenshots", shots)
 
+        async def tab_facts():
+            await home()
+            await js("""(() => { const T = [...S.tabs.values()], w = (u, h, d, g) => ({ user: u, host: h, dir: d, git: g || '', root: u === 'root', far: false });
+              paintTab = (o => (t, el) => { const f = t.demo; if (f) { t.kset = f.kset; t.kube = null; t.where = f.where; t.run = f.run; t.done = f.done; } return o(t, el); })(paintTab);
+              const now = Date.now(), k = (c, n) => ({ ctx: c, ns: n, how: 'shell', at: now, old: false });
+              const D = [{ kset: k('london-k8s', 'shop'), where: w('lon-ops', 'lon-web-01', '~') }, { kset: k('oslo-k8s', 'shop'), where: w('osl-ops', 'osl-web-01', '~'), run: { cmd: 'helm upgrade checkout ./chart', from: performance.now() - 72000, key: '$' } }, { kset: k('dublin-k8s', 'payments'), where: w('dub-ops', 'dub-web-01', '~'), done: { cmd: 'flux reconcile helmrelease ledger', ms: 4100, code: 1, errs: 1 } }];
+              T.forEach((t, i) => { t.demo = D[i % 3]; if (t.demo.run) t.demo.run.key = promptKey(splitPrompt(cursorLine(t).text)?.head || ''); paintTab(t); }); })()""")
+            await nap(0.6)
+            for n, on in (("tabs-details", False), ("tabs-clean", True)):
+                await js(f"setClean({str(on).lower()})")
+                await nap(1.3)
+                box = await js("(() => { const a = document.querySelector('#tabbar').getBoundingClientRect(), z = document.querySelector('.tw.active').getBoundingClientRect(); return { x: 0, y: 0, width: innerWidth, height: Math.min(innerHeight, z.top + 150) }; })()")
+                if not only or n in only:
+                    Image.open(io.BytesIO(await pg.screenshot(clip=box))).convert("RGB").save(OUT / f"{n}.webp", quality=90, method=6)
+                    done.append(n)
+            await js("setClean(false)")
+            await js("[...S.tabs.values()].forEach(t => { t.demo = null; t.run = t.done = t.kset = null; paintTab(t); })")
+        await part("tab facts", tab_facts)
+
         async def multi():
             await pg.mouse.move(900, 400)                    # no session card over the picture
             await js("setMultiTab(true); S.order.forEach(i => S.tabs.get(i).sel = true); renderTabbar(); renderMultibar(); setMultiMode('collect')")

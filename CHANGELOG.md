@@ -2,6 +2,18 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.5.0 (2026-12-29)
+
+Tabs that tell you what happens in each terminal, and a clean look with one click.
+
+- **Kubernetes context and namespace on every tab.** It is what is set in that shell, and it changes when you switch. DVSynq reads the output of `use-context`, `kubectx`, `kubens`, `get-contexts` and others, and prompts such as kube-ps1. For an exact value, also after an alias, run one line from the library: right-click a tab → Kubernetes context.
+- It says how certain it is: what was only seen in an output is underlined, and **?** means that it may have changed, for example in another terminal with the same kubeconfig.
+- **Live facts on the tabs,** also in the background: running command with its time, failed command with its exit code, errors, ROOT, another host, Git branch and tunnels that do not run. Right-click a tab to choose them.
+- **DETAILS or CLEAN,** a switch at the top. Details: tabs with two lines and the info line. Clean: thin tabs with the one fact that matters most now, and more room for the terminal. PROD and ROOT are always shown.
+- The info line shows the same context. Before, it showed the one of your last command, also when another one was set.
+- A prompt that starts with the context of kube-ps1 is recognised.
+- DVSynq runs nothing on your server for any of this and asks no cluster.
+
 ## 1.4.2 (2026-12-29)
 
 Everything around documents, search and what Brain gets was checked with about 100 corner cases. Everything found is fixed.

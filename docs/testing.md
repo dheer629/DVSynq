@@ -19,6 +19,7 @@ The [test report](test-report/README.md) shows every feature, every test case wi
 | `help_sweep` | The Help window: every tab, the search, every button, all menu entries explained, with and without AI |
 | `realdata_sweep` | Real public data: server logs of 16 systems from [loghub](https://github.com/logpai/loghub) command pages from [tldr](https://github.com/tldr-pages/tldr) and command outputs from [jc](https://github.com/kellyjonbrazil/jc), fetched at fixed versions. Transfer, terminal, filter, log analysis, Safe diagnosis, Memory search, session log, tables, errors, names and the search of the command builder are compared with the files, `grep` and the experts' labels |
 | `realuse_sweep` | Real programs and documents: all Oh My Zsh themes, exit codes, screens of vim, less, nano, git and Midnight Commander against tmux, 1,860 files both ways, compare against git, search in the Kubernetes documentation, real runbooks |
+| `tabs_sweep` | Facts on the tabs and the clean look: Kubernetes context from commands, shells and prompts, running and failed commands, root, another host, contrast in every theme. With the real `kubectl` on GitHub |
 | `cluster_check` | Every reading Kubernetes command of the deck and the builder on a real cluster, and its output as a table. Runs on GitHub |
 | `capture_sweep` | Screenshots, hiding and blacking out, export of chats and terminal output |
 | `keys_sweep` | A key on every menu entry, button and option. Types every one of them |

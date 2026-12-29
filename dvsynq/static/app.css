@@ -196,6 +196,32 @@ body.theme-clear-sight{--current:#f0e442;--current-ink:#191700}
 .tab.active,#terms .tw.active .th,#tab-results button[aria-current=true]{background:var(--current);color:var(--current-ink);border-color:var(--current);font-weight:700}
 .tab button,#terms .tw.active .th button{background:transparent;color:inherit;font:inherit;border:none;padding:0;cursor:pointer}
 .tab .t-title{min-width:32px}
+/* tabs with facts: details = two lines, clean = one thin line with the one fact that matters */
+.t-two{display:flex;flex-direction:column;align-items:flex-start;min-width:0;gap:2px;line-height:1.25}
+.t-two .t-title{max-width:100%}
+.t-facts{display:flex;gap:9px;align-items:center;max-width:380px;min-width:0;overflow:hidden;font:600 11px/1.35 var(--mono);font-variant-numeric:tabular-nums}
+.tf{display:inline-flex;gap:4px;align-items:center;min-width:0;flex:0 1 auto;overflow:hidden;white-space:nowrap}
+.tf:not(.tf-kube){flex-shrink:0}
+.tf i{font-style:normal}.tf span{overflow:hidden;text-overflow:ellipsis;min-width:0}
+.tf.unsure span{font-style:italic;text-decoration:underline dotted;text-underline-offset:2px}
+.tf b{background:var(--notice);color:var(--notice-ink);border-radius:3px;padding:0 4px;flex:none}
+.tf.bad{background:#8b1831;color:#fff;border-radius:3px;padding:0 5px}
+.tf.run{background:var(--notice);color:var(--notice-ink);border-radius:3px;padding:0 5px}
+html:not(.clean) .tab{min-height:48px;max-width:500px;min-width:150px}
+html:not(.clean) .t-facts{min-height:15px}
+html.clean .tab{min-height:28px;height:28px;max-width:420px;padding-block:0}
+html.clean .t-two{flex-direction:row;align-items:center;gap:8px}
+html.clean .t-two .t-title{max-width:200px}
+html.clean .t-facts{max-width:260px}
+html.clean .tab :is(.tn,.ai-mark){display:none}
+html.clean #session-strip:not([hidden]){padding-block:2px}
+html.clean .tab .x{height:20px}
+body.theme-solarized-light :is(.tab:not(.active),#look-toggle){color:#3f575f}
+#look-toggle{display:inline-flex;align-items:center;gap:7px;flex:none;height:26px;padding:0 10px 0 5px;margin:0 6px 0 0;border-radius:13px;border:1.5px solid var(--bd);background:var(--bg3);color:var(--fg);font:800 11px var(--font);letter-spacing:.05em;cursor:pointer;white-space:nowrap}
+#look-toggle i{position:relative;width:26px;height:16px;border-radius:8px;background:color-mix(in srgb,var(--fg) 35%,transparent)}
+#look-toggle i::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--fg);transition:left .15s}
+#look-toggle[aria-checked=true]{border-color:var(--acc)}#look-toggle[aria-checked=true] i{background:var(--acc)}#look-toggle[aria-checked=true] i::after{left:12px;background:var(--bg)}
+#look-toggle:hover{border-color:var(--acc)}#look-toggle:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .tab .t-title,.tw .tt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tab .x{min-width:24px;height:24px;border-radius:4px}
 .tab .x:hover{background:#9f102b;color:white}
@@ -596,7 +622,7 @@ body.multitab #cmd-input{border-color:var(--acc2)}
 #menubar button{background:none;border:0;color:var(--fg);font:inherit;font-size:13px;padding:6px 10px;border-radius:4px;cursor:pointer}
 #menubar button:hover,#menubar button:focus-visible{background:var(--bg3,rgba(127,127,127,.18));outline:none}
 html.ui-minimal #menubar{display:flex}
-html.ui-minimal #toolbar>*:not(#brand):not(#ai-toggle):not(#menubar):not(#qc):not(#btn-quickbar){display:none!important}
+html.ui-minimal #toolbar>*:not(#brand):not(#ai-toggle):not(#look-toggle):not(#menubar):not(#qc):not(#btn-quickbar){display:none!important}
 html.ui-minimal #toolbar{height:38px;gap:10px}
 html.ui-minimal #qc{max-width:none;flex:1 1 auto}
 html.ui-minimal #qc-target{max-width:520px}

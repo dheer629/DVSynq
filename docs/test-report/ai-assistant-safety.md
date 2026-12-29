@@ -19,7 +19,7 @@
 
 ## TC-330 Approve read-only commands for this task
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -63,7 +63,7 @@
 
 ## TC-332 Brain opens sessions only after approval, several with one card
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -85,7 +85,7 @@
 
 ## TC-333 Stay on the current tab, ask before another one
 
-**✅ Passed** · 2.8 s
+**✅ Passed** · 2.6 s
 
 **Steps**
 
@@ -135,7 +135,7 @@
 
 ## TC-335 AI commands are shown in the target terminal and run only after approval (auto and ask)
 
-**✅ Passed** · 2.7 s
+**✅ Passed** · 2.6 s
 
 **Steps**
 

@@ -37,7 +37,7 @@
 
 ## TC-285 Show 16 real logs in the terminal, compare every line
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 3.6 s
 
 **Steps**
 
@@ -67,7 +67,7 @@
 
 ## TC-286 Filter lines on real logs, compare with grep
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.3 s
 
 **Steps**
 
@@ -112,7 +112,7 @@
 
 ## TC-288 Safe diagnosis on real incidents
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -130,7 +130,7 @@
 
 ## TC-289 Memory search over 3,000 real pages
 
-**✅ Passed** · 3.5 s
+**✅ Passed** · 3.3 s
 
 **Steps**
 

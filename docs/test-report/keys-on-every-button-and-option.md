@@ -21,7 +21,7 @@
 - ✅ Alt+E, edit: each of 9 entries has its own underlined letter
 - ✅ Alt+E, edit: every letter runs its own entry
 - ✅ Alt+E, edit: the letter is part of the name
-- ✅ Alt+V, view: each of 21 entries has its own underlined letter
+- ✅ Alt+V, view: each of 22 entries has its own underlined letter
 - ✅ Alt+V, view: every letter runs its own entry
 - ✅ Alt+V, view: the letter is part of the name
 - ✅ Alt+S, session: each of 13 entries has its own underlined letter
@@ -48,7 +48,7 @@
 
 ## TC-061 Right-click menus: an underlined letter on every entry
 
-**✅ Passed** · 5.0 s
+**✅ Passed** · 5.2 s
 
 **Steps**
 
@@ -63,7 +63,7 @@
 - ✅ Folder: each of 7 entries has its own underlined letter
 - ✅ Folder: every letter runs its own entry
 - ✅ Folder: the letter is part of the name
-- ✅ Tab: each of 18 entries has its own underlined letter
+- ✅ Tab: each of 20 entries has its own underlined letter
 - ✅ Tab: every letter runs its own entry
 - ✅ Tab: the letter is part of the name
 - ✅ Terminal: each of 11 entries has its own underlined letter
@@ -114,7 +114,7 @@
 
 ## TC-063 Alt: a key on every button and field
 
-**✅ Passed** · 5.6 s
+**✅ Passed** · 5.8 s
 
 **Steps**
 
@@ -127,7 +127,7 @@
 **Checked results**
 
 - ✅ after the first letter only the matching keys stay
-- ✅ Main window with all toolbars: 120 buttons and fields, each with its own key
+- ✅ Main window with all toolbars: 121 buttons and fields, each with its own key
 - ✅ Main window with all toolbars: every key presses its own button
 - ✅ panel tunnels: no visible button without a key
 - ✅ panel snippets: no visible button without a key
@@ -144,7 +144,7 @@
 
 ## TC-064 Alt in dialogs: a key on every option
 
-**✅ Passed** · 9.0 s
+**✅ Passed** · 9.2 s
 
 **Steps**
 
@@ -194,7 +194,7 @@
 
 ## TC-065 Hovering: name and keys of every button
 
-**✅ Passed** · 17.9 s
+**✅ Passed** · 18.0 s
 
 **Steps**
 
@@ -203,7 +203,7 @@
 
 **Checked results**
 
-- ✅ hovering shows the name and the keys for each of 111 buttons
+- ✅ hovering shows the name and the keys for each of 112 buttons
 - ✅ the tooltip goes away
 - ✅ #btn-settings: Ctrl+,
 - ✅ #hb-recon: Ctrl+Shift+R
@@ -412,7 +412,7 @@
 
 ## TC-074 Alt+A and Alt+W open their menus
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 

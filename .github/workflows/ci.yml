@@ -260,6 +260,7 @@ jobs:
         run: |
           set +e
           sudo -E env "PATH=$PATH" python tests/e2e/realuse_sweep.py --out e2e_out/realuse
+          sudo -E env "PATH=$PATH" python tests/e2e/tabs_sweep.py --out e2e_out/tabs
           rc=$?
           sudo chown -R "$USER" e2e_out
           python tests/e2e/make_ui_report.py e2e_out/realuse

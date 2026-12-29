@@ -28,7 +28,7 @@
 
 ## TC-312 Check a MOP: details, lines, commands, report
 
-**✅ Passed** · 1.3 s
+**✅ Passed** · 1.2 s
 
 **Steps**
 
@@ -51,7 +51,7 @@
 
 ## TC-313 Check a MOP: attached, dropped and pasted
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -72,7 +72,7 @@
 
 ## TC-314 Check a MOP: reference, Documents and Memory panels
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 

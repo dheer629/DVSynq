@@ -442,3 +442,9 @@ realuse|A real documentation tree|Upload 1,860 files with their folders;Download
 realuse|Compare: real changes|Compare two versions of 222 real files;Count added and removed lines with git
 realuse|Knowledge: the real Kubernetes|Read 1,792 real pages;Search for the titles of 300 of them;Add one more document
 realuse|MOP validator: real runbooks|Check 119 real runbooks;Look for their commands in the result
+tabs|Context on the tab: from|Run get-contexts, use-context, set-context, kubens and own functions;Try a switch that fails, options of one command and text from a file
+tabs|Context on the tab: reported|Run the line from the command library in three tabs;Switch with an alias that prints nothing and with another KUBECONFIG;Switch in one of two tabs that share a file
+tabs|Context on the tab: other|Wait and check that nothing runs;Try zsh, kube-ps1, long names and names that cannot be names;Use the right-click menu;Close the connection
+tabs|Live tabs: running|Run a command in a tab in the background;Let commands fail and print errors;Change the prompt to root on another host
+tabs|Clean look|Click the switch at the top;Run and fail a command;Reload the window;Click the switch again
+tabs|Live tabs: readable|Measure the contrast of every fact in all themes

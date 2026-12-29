@@ -4,7 +4,7 @@
 
 ## TC-081 Sessions: sessions by folder, open LONDON over SSH
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -37,7 +37,7 @@
 
 ## TC-083 Session settings: all 25 pages, every field saved and restored
 
-**✅ Passed** · 7.4 s
+**✅ Passed** · 6.7 s
 
 **Steps**
 
@@ -158,7 +158,7 @@
 
 ## TC-086 Close on exit and warn before closing
 
-**✅ Passed** · 6.4 s
+**✅ Passed** · 6.6 s
 
 **Steps**
 
@@ -207,7 +207,7 @@
 
 ## TC-089 Credential vault: add, use, delete
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -265,7 +265,7 @@
 
 ## TC-092 Session menu, hover card, drag to a folder, filter
 
-**✅ Passed** · 24.7 s
+**✅ Passed** · 24.8 s
 
 **Steps**
 
@@ -325,7 +325,7 @@
 
 ## TC-095 Import OpenSSH config (with LocalForward)
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.1 s
 
 **Steps**
 
@@ -448,7 +448,7 @@
 
 ## TC-102 Configuration export: everything to one file, passwords encrypted with a passphrase
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 
@@ -525,7 +525,7 @@
 
 ## TC-106 Layouts: save, load, delete
 
-**✅ Passed** · 2.4 s
+**✅ Passed** · 2.7 s
 
 **Steps**
 
@@ -563,7 +563,7 @@
 
 ## TC-108 Settings: all four pages, every setting saved, reloaded and used
 
-**✅ Passed** · 4.0 s
+**✅ Passed** · 4.2 s
 
 **Steps**
 
@@ -594,7 +594,7 @@
 
 ## TC-109 Settings that act on connecting: SFTP, logging, latency, confirm, default user
 
-**✅ Passed** · 7.6 s
+**✅ Passed** · 6.7 s
 
 **Steps**
 

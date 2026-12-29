@@ -1,6 +1,6 @@
 # Screenshots
 
-All 90 pictures of DVSynq 1.4.2. They are taken from the running program with an invented company. Cluster data and AI answers are samples.
+All 90 pictures of DVSynq 1.5.0. They are taken from the running program with an invented company. Cluster data and AI answers are samples.
 
 Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Terminal](#terminal) · [Several hosts](#several-hosts) · [DevOps tools](#devops-tools) · [Kubernetes and monitoring](#kubernetes-and-monitoring) · [Tunnels and files](#tunnels-and-files) · [Brain, the AI assistant](#brain-the-ai-assistant) · [Knowledge and documents](#knowledge-and-documents) · [Automation](#automation) · [Settings and look](#settings-and-look) · [Help](#help)
 
@@ -65,6 +65,14 @@ Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Term
 ![The credential vault with two identities](images/vault.webp)
 
 ## Terminal
+
+**Details: two lines on each tab**
+
+![Details: two lines on each tab, with the Kubernetes context, a running command and a failed one](images/tabs-details.webp)
+
+**Clean: thin tabs with one fact each**
+
+![Clean: thin tabs with one fact each](images/tabs-clean.webp)
 
 **The info line: ONLINE, the session, user, host and folder, the Kubernetes context, the last command, errors, a graph of the output, its speed, the time online and the size**
 

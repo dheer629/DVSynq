@@ -853,6 +853,9 @@ async def run(out: Path, only: str = ""):
             for want in (False, True):
                 await menu_item("view", "Futuristic look")
                 S(r, f"View > Futuristic look: {'on' if want else 'off'}", await until(lambda: st.settings["futuristic"] is want, 5))
+            for want in (True, False):
+                await menu_item("view", "Clean look")
+                S(r, f"Clean look: {'on' if want else 'off'}", await until(lambda: st.settings["clean_look"] is want, 5))
             await js(f"activate('{t.id}')")
             await menu_item("file", "Print…")
             S(r, "File > Print… prints the terminal", await until(lambda: js("!!window.__printed"), 5) and t.title in await js("window.__printed"))

@@ -57,7 +57,7 @@
 
 ## TC-318 Output as a table and as a JSON tree
 
-**✅ Passed** · 10.5 s
+**✅ Passed** · 10.4 s
 
 **Steps**
 
@@ -108,7 +108,7 @@
 - ✅ ... and the whole command is shown, not the part on the screen
 - ✅ also for pasted lines
 - ✅ also from the command bar
-- ✅ the check takes 2 ms
+- ✅ the check takes 3 ms
 - ✅ the question can be turned off in Settings
 - ✅ the mark can be removed
 
@@ -116,7 +116,7 @@
 
 ## TC-320 Time of a command and Kubernetes context
 
-**✅ Passed** · 6.7 s
+**✅ Passed** · 6.6 s
 
 **Steps**
 
@@ -135,7 +135,7 @@
 
 ## TC-321 Jump between commands and errors
 
-**✅ Passed** · 5.0 s
+**✅ Passed** · 5.1 s
 
 **Steps**
 
@@ -155,7 +155,7 @@
 
 ## TC-322 DevOps features: quiet and quick
 
-**✅ Passed** · 4.7 s
+**✅ Passed** · 4.6 s
 
 **Steps**
 
@@ -165,13 +165,13 @@
 **Checked results**
 
 - ✅ nothing is sent to the server by itself
-- ✅ 60,000 lines in 0.4 s, and reading the screen takes 48 ms
+- ✅ 60,000 lines in 0.4 s, and reading the screen takes 54 ms
 
 ![TC-322: DevOps features: quiet and quick](images/tc-322.webp)
 
 ## TC-323 Large output: complete, and Ctrl+C works at once
 
-**✅ Passed** · 9.3 s
+**✅ Passed** · 8.8 s
 
 **Steps**
 
@@ -184,7 +184,7 @@
 - ✅ 300,000 lines arrive
 - ✅ no line is missing, twice or out of order
 - ✅ the engine keeps the same lines
-- ✅ Ctrl+C stops an endless log within 5 s (0.7 s)
+- ✅ Ctrl+C stops an endless log within 5 s (0.4 s)
 - ✅ the reader goes on afterwards
 - ✅ and the terminal answers
 - ✅ a minimized window does not hold the server up

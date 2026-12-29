@@ -1,6 +1,6 @@
 # Slim window
 
-[Test report](README.md) · 20 test cases
+[Test report](README.md) · 26 test cases
 
 ## TC-372 The default window has few controls
 
@@ -25,7 +25,7 @@
 
 ## TC-373 The box finds hosts, commands and actions
 
-**✅ Passed** · 5.3 s
+**✅ Passed** · 5.5 s
 
 **Steps**
 
@@ -61,7 +61,7 @@
 
 ## TC-374 The box connects
 
-**✅ Passed** · 3.4 s
+**✅ Passed** · 3.9 s
 
 **Steps**
 
@@ -88,7 +88,7 @@
 
 ## TC-375 Nothing chosen in the box runs by itself
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 3.9 s
 
 **Steps**
 
@@ -112,7 +112,7 @@
 
 ## TC-376 Short menus
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -136,7 +136,7 @@
 
 ## TC-377 One window for one job
 
-**✅ Passed** · 5.2 s
+**✅ Passed** · 5.5 s
 
 **Steps**
 
@@ -166,7 +166,7 @@
 
 ## TC-378 Diagnose: one window
 
-**✅ Passed** · 2.6 s
+**✅ Passed** · 2.8 s
 
 **Steps**
 
@@ -194,7 +194,7 @@
 
 ## TC-379 Multi-tab: type, collect or mirror
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -217,7 +217,7 @@
 
 ## TC-380 Bars come back when wanted, old layouts are taken over
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.3 s
 
 **Steps**
 
@@ -241,7 +241,7 @@
 
 ## TC-381 Small and large windows
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -256,7 +256,7 @@
 
 ## TC-382 Actions that are only in the box
 
-**✅ Passed** · 2.9 s
+**✅ Passed** · 2.8 s
 
 **Steps**
 
@@ -278,7 +278,7 @@
 
 ## TC-383 Corner cases of the box and the slim view
 
-**✅ Passed** · 12.1 s
+**✅ Passed** · 12.6 s
 
 **Steps**
 
@@ -331,7 +331,7 @@
 
 ## TC-385 Prompts of all Oh My Zsh themes in a real repository
 
-**✅ Passed** · 196.6 s
+**✅ Passed** · 197.5 s
 
 **Steps**
 
@@ -341,7 +341,7 @@
 
 **Checked results**
 
-- ✅ 143 real zsh themes: the prompt is found in 93, user in 16, folder in 28, branch in 32
+- ✅ 143 real zsh themes: the prompt is found in 93, user in 16, folder in 29, branch in 33
 - ✅ the typed command is read right in all 93, never mixed with the prompt or text on its right
 - ✅ never a wrong user, host, folder, branch or ROOT
 
@@ -349,7 +349,7 @@
 
 ## TC-386 Exit codes of real commands
 
-**✅ Passed** · 15.4 s
+**✅ Passed** · 15.5 s
 
 **Steps**
 
@@ -365,7 +365,7 @@
 
 ## TC-387 Screens of real programs, compared with tmux
 
-**✅ Passed** · 37.7 s
+**✅ Passed** · 36.9 s
 
 **Steps**
 
@@ -375,20 +375,20 @@
 
 **Checked results**
 
-- ✅ vim: the 50 lines are the same as in tmux
-- ✅ vim, two windows: the 50 lines are the same as in tmux
-- ✅ less: the 50 lines are the same as in tmux
-- ✅ nano: the 50 lines are the same as in tmux
-- ✅ git log as a graph: the 50 lines are the same as in tmux
-- ✅ git show with colours: the 50 lines are the same as in tmux
-- ✅ ls in colour: the 50 lines are the same as in tmux
-- ✅ Midnight Commander: the 50 lines are the same as in tmux
+- ✅ vim: the 49 lines are the same as in tmux
+- ✅ vim, two windows: the 49 lines are the same as in tmux
+- ✅ less: the 49 lines are the same as in tmux
+- ✅ nano: the 49 lines are the same as in tmux
+- ✅ git log as a graph: the 49 lines are the same as in tmux
+- ✅ git show with colours: the 49 lines are the same as in tmux
+- ✅ ls in colour: the 49 lines are the same as in tmux
+- ✅ Midnight Commander: the 49 lines are the same as in tmux
 
 ![TC-387: Screens of real programs, compared with tmux](images/tc-387.webp)
 
 ## TC-388 A real documentation tree with many small files, both ways
 
-**✅ Passed** · 9.6 s
+**✅ Passed** · 10.1 s
 
 **Steps**
 
@@ -398,7 +398,7 @@
 
 **Checked results**
 
-- ✅ upload of a real tree with 1860 files in 3 s: every checksum is right
+- ✅ upload of a real tree with 1860 files in 4 s: every checksum is right
 - ✅ download of the same tree: every checksum is right
 - ✅ the terminal and its connection still work
 
@@ -406,7 +406,7 @@
 
 ## TC-389 Compare: real changes, against git
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -421,7 +421,7 @@
 
 ## TC-390 Knowledge: the real Kubernetes documentation
 
-**✅ Passed** · 12.6 s
+**✅ Passed** · 15.5 s
 
 **Steps**
 
@@ -431,16 +431,16 @@
 
 **Checked results**
 
-- ✅ 1792 real pages are read in 4.7 s
-- ✅ one more document: found after 0.2 s
+- ✅ 1792 real pages are read in 4.8 s
+- ✅ one more document: found after 0.3 s
 - ✅ search for the title of 300 pages: the page itself is among the first three for 300, first for 298
-- ✅ the slowest search takes 0.13 s
+- ✅ the slowest search takes 0.17 s
 
 ![TC-390: Knowledge: the real Kubernetes documentation](images/tc-390.webp)
 
 ## TC-391 MOP validator: real runbooks
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -453,3 +453,158 @@
 - ✅ 45 kubectl, curl and systemctl lines in their code blocks: every one is seen as a command
 
 ![TC-391: MOP validator: real runbooks](images/tc-391.webp)
+
+## TC-392 Context on the tab: from the output of commands
+
+**✅ Passed** · 9.0 s
+
+**Steps**
+
+1. Run get-contexts, use-context, set-context, kubens and own functions
+2. Try a switch that fails, options of one command and text from a file
+
+**Checked results**
+
+- ✅ nothing is shown before it is known
+- ✅ get-contexts: the line with the star
+- ✅ use-context: the new context at once, the namespace is not guessed
+- ✅ set-context --current: the namespace too
+- ✅ it says that it was seen in the output of a command
+- ✅ the info line says the same
+- ✅ a switch that failed changes nothing
+- ✅ --context and -n of one command do not change what is set
+- ✅ ... the tooltip has them
+- ✅ a change to another context changes nothing here
+- ✅ text from a file that looks like it is not believed
+- ✅ an own function that prints the answer of kubectl is understood
+- ✅ kubens
+- ✅ a switch without an answer: the old value gets a question mark
+- ✅ other tabs show nothing they do not know
+
+![TC-392: Context on the tab: from the output of commands](images/tc-392.webp)
+
+## TC-393 Context on the tab: reported by the shell
+
+**✅ Passed** · 11.4 s
+
+**Steps**
+
+1. Run the line from the command library in three tabs
+2. Switch with an alias that prints nothing and with another KUBECONFIG
+3. Switch in one of two tabs that share a file
+
+**Checked results**
+
+- ✅ the line from the library is typed, not run
+- ✅ then the shell reports the truth, also after a silent switch
+- ✅ every tab has its own
+- ✅ it is marked as certain
+- ✅ an alias that prints nothing: found at the next prompt
+- ✅ another KUBECONFIG
+- ✅ ... and back
+- ✅ a tab with the same file shows the same
+- ✅ a switch in this tab
+- ✅ the other tab with the same user and host gets a question mark: it may have changed there too
+- ✅ ... and is right again after Enter
+- ✅ the text is inside its tab
+
+![TC-393: Context on the tab: reported by the shell](images/tc-393.webp)
+
+## TC-394 Context on the tab: other shells, prompts and odd cases
+
+**✅ Passed** · 15.5 s
+
+**Steps**
+
+1. Wait and check that nothing runs
+2. Try zsh, kube-ps1, long names and names that cannot be names
+3. Use the right-click menu
+4. Close the connection
+
+**Checked results**
+
+- ✅ nothing is sent and kubectl is not called while you do nothing
+- ✅ exit codes and the context work together
+- ✅ no context set: nothing is shown
+- ✅ ... and it comes back
+- ✅ a prompt that shows the context (kube-ps1)
+- ✅ a context with colons in its name
+- ✅ names that cannot be names are ignored
+- ✅ ... and nothing of them is in the page
+- ✅ zsh, for another user and host: its own value
+- ✅ ... and back: the value of the first shell
+- ✅ right-click → Shown on the tabs turns it off
+- ✅ ... and on
+- ✅ right-click: copy, switch and set, all through the library
+- ✅ a closed connection shows nothing
+
+![TC-394: Context on the tab: other shells, prompts and odd cases](images/tc-394.webp)
+
+## TC-395 Live tabs: running, failed, root and another host
+
+**✅ Passed** · 12.3 s
+
+**Steps**
+
+1. Run a command in a tab in the background
+2. Let commands fail and print errors
+3. Change the prompt to root on another host
+
+**Checked results**
+
+- ✅ a running command and its time, also in a tab in the background
+- ✅ ... and the time goes on
+- ✅ it goes when the command has ended
+- ✅ a failed command with its exit code
+- ✅ ... the tooltip explains it
+- ✅ errors in the output of a command that ended well
+- ✅ the next good command clears it
+- ✅ root, another host and the Git branch, from the prompt
+- ✅ ... and not the context of the first user and host
+- ✅ nothing else to say: the folder
+- ✅ all tabs have the same height
+
+![TC-395: Live tabs: running, failed, root and another host](images/tc-395.webp)
+
+## TC-396 Clean look: thin tabs with the one fact that matters
+
+**✅ Passed** · 12.4 s
+
+**Steps**
+
+1. Click the switch at the top
+2. Run and fail a command
+3. Reload the window
+4. Click the switch again
+
+**Checked results**
+
+- ✅ one click at the top: thin tabs, no info line
+- ✅ the terminal gets the room
+- ✅ the switch says CLEAN
+- ✅ one fact on a tab: the context
+- ✅ a running command takes its place
+- ✅ then a failure
+- ✅ then what remains: the other host
+- ✅ root is always shown beside it
+- ✅ the tooltip has all of them
+- ✅ the mark of a production system stays
+- ✅ it is kept after a restart of the window
+- ✅ one click brings everything back
+- ✅ it is in the box at the top too
+
+![TC-396: Clean look: thin tabs with the one fact that matters](images/tc-396.webp)
+
+## TC-397 Live tabs: readable in every theme
+
+**✅ Passed** · 4.1 s
+
+**Steps**
+
+1. Measure the contrast of every fact in all themes
+
+**Checked results**
+
+- ✅ the text can be read in every theme
+
+![TC-397: Live tabs: readable in every theme](images/tc-397.webp)

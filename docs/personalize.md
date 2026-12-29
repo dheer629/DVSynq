@@ -40,6 +40,55 @@ If Windows uses a high-contrast mode, DVSynq follows it. You can also set the th
 
 ![Themes and terminal colours in Settings](images/settings-general.webp)
 
+## Details or clean look
+
+The switch beside **AI ON** at the top changes between two looks. So does `clean look` in the [box at the top](getting-started.md#the-box-at-the-top).
+
+| | **DETAILS** | **CLEAN** |
+|---|---|---|
+| Tabs | Two lines with all facts | One thin line with the one fact that matters most now |
+| Info line and frame | Shown | Hidden, so the terminal gets the room |
+| **PROD**, **ROOT**, state of the connection | Shown | Shown |
+
+![Details: two lines on each tab, with the Kubernetes context, a running command and a failed one](images/tabs-details.webp)
+
+![Clean: thin tabs with one fact each](images/tabs-clean.webp)
+
+### Facts on the tabs
+
+The facts change while you work, also on tabs in the background. In the clean look the first one that applies is shown.
+
+| Fact | Meaning |
+|---|---|
+| **ROOT** | You are root there |
+| **✖ 1 helm upgrade** | The last command failed, with its exit code |
+| **▶ helm upgrade 1 m 12 s** | A command runs for more than 3 seconds |
+| **⇄ 1/2** | One of two port forwards does not run |
+| **3 errors** | Lines with an error in the last output |
+| **⎈ london-k8s / shop** | Kubernetes context and namespace |
+| **↪ web-gw-1** | You went further, to another host |
+| **⑂ main** | Git branch, if your prompt shows it |
+| **⏱ 2 m 5 s** | The last command took more than 15 seconds |
+
+Point at a tab for all of them in words. **Right-click a tab → Shown on the tabs** chooses the facts. Exit codes need a shell that reports them, see [below](#info-line).
+
+### Kubernetes context and namespace
+
+The tab shows what is **set** in that shell: what `kubectl` uses without `--context` and `-n`. Options of a single command do not change it. DVSynq never asks a cluster and never types anything for it. It knows it from:
+
+1. **Your shell**, if you turn that on. This is exact, also after an alias, a script or another `KUBECONFIG`. **Right-click a tab → Kubernetes context → Show the current Kubernetes context on the tab, exactly**, then press Enter. The line runs `kubectl config view` before each prompt. That reads your kubeconfig file, does not contact the cluster, and takes a moment (about 0.05 to 0.1 seconds). It lasts until you close that shell. Add the line to `~/.bashrc` or `~/.zshrc` to keep it.
+2. **The output of commands**: `use-context`, `set-context --current`, `get-contexts`, `current-context`, `kubectx`, `kubens`, `oc project`. An alias that prints nothing is not noticed.
+3. **Your prompt**, if it shows the context, as kube-ps1 and starship do.
+
+| You see | Meaning |
+|---|---|
+| ⎈ london-k8s / shop | Certain: from your shell or your prompt |
+| *⎈ london-k8s / shop*, underlined | Last seen in an output, or used by your last command |
+| ⎈ london-k8s / shop **?** | It may have changed since, for example by a switch in another terminal with the same kubeconfig |
+| ⎈ london-k8s / **?** | The namespace is not known |
+
+> Look at the context in the command itself before you change something in production. In `tmux` and `screen` the report of the shell does not reach DVSynq.
+
 ## Info line
 
 The line above each terminal tells you where you are and what happened. Items that do not apply are hidden.
@@ -53,7 +102,7 @@ The line above each terminal tells you where you are and what happened. Items th
 | Session | Its name | Settings of this terminal |
 | `user@host:folder` | From your prompt. **↪** means that you went further, to another host | Folder commands, file transfer |
 | **⑂** | Git branch, if your prompt shows it | Git commands |
-| **⎈** | Kubernetes context and namespace of your last `kubectl`, `helm` or `flux` command | Kubernetes commands and panel |
+| **⎈** | Kubernetes [context and namespace](#kubernetes-context-and-namespace) | Kubernetes commands and panel |
 | **▶**, **⏱**, **✔**, **✖ 2** | Running command with its time; time of the last one; success; exit code | Its output as a table |
 | **2 errors** | Lines with an error in the last output | Go to the last one |
 | **⇄ 2/3** | Two of three port forwards run | Test the tunnels |

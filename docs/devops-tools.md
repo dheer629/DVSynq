@@ -71,7 +71,7 @@ The guard recognises commands by their text. It does not see into scripts, alias
 | | |
 |---|---|
 | **Time** | The [info line](personalize.md#info-line) shows the running command and how long the last one took, its exit code if the shell reports it, and the errors in its output. If a command took more than 15 seconds and you are in another tab or program, a message tells you that it is finished. |
-| **Kubernetes** | The info line shows the context and namespace of your last `kubectl`, `helm` or `flux` command, as you typed them. DVSynq does not ask the cluster. |
+| **Kubernetes** | Each tab and the info line show the current [context and namespace](personalize.md#kubernetes-context-and-namespace). DVSynq does not ask the cluster. |
 | **Ctrl+Alt+↑**, **Ctrl+Alt+↓** | Previous, next command in the output |
 | **Ctrl+Alt+PgUp**, **Ctrl+Alt+PgDn** | Previous, next error |
 

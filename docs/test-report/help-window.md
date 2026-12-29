@@ -39,7 +39,7 @@
 
 ## TC-306 Help: one search for all tabs
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 3.8 s
 
 **Steps**
 
@@ -64,7 +64,7 @@
 
 ## TC-307 Help: all features are explained
 
-**✅ Passed** · 0.1 s
+**✅ Passed** · 0.0 s
 
 **Steps**
 
@@ -103,7 +103,7 @@
 
 ## TC-309 Help: command builder
 
-**✅ Passed** · 11.9 s
+**✅ Passed** · 11.8 s
 
 **Steps**
 

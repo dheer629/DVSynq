@@ -4,7 +4,7 @@
 
 ## TC-339 Tools: sessions, folders, vault list, import
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.3 s
 
 **Steps**
 
@@ -77,7 +77,7 @@
 
 ## TC-342 Tools: commands, keys, reading, waiting, comparing
 
-**✅ Passed** · 6.0 s
+**✅ Passed** · 5.9 s
 
 **Steps**
 
@@ -159,7 +159,7 @@
 
 ## TC-346 Tools: network checks, tunnels, Tunnel Doctor and fix
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 4.1 s
 
 **Steps**
 
@@ -210,7 +210,7 @@
 
 ## TC-348 Tools: files on this PC
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -229,7 +229,7 @@
 
 ## TC-349 Tools: attachments, pictures, screen
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -251,7 +251,7 @@
 
 ## TC-350 Tools: snippets, macros, scripts, layouts, settings, programs
 
-**✅ Passed** · 5.9 s
+**✅ Passed** · 6.0 s
 
 **Steps**
 
@@ -278,7 +278,7 @@
 
 ## TC-351 Tools: knowledge base, documents, history
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 

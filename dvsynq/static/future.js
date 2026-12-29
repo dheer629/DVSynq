@@ -4,14 +4,16 @@
    On and off: View -> Info line, View -> Futuristic look. Right-click on the line to choose what it shows. */
 "use strict";
 
-const infoOn = () => S.settings?.info_line ?? S.settings?.futuristic !== false;
-const futureOn = () => S.settings?.futuristic !== false && resolvedAppTheme() !== "high-contrast" && [undefined, "glow"].includes(APP_THEMES[resolvedAppTheme()][4]) && !forcedMQ?.matches;
+const cleanOn = () => !!S.settings?.clean_look;
+const infoWanted = () => S.settings?.info_line ?? S.settings?.futuristic !== false;
+const infoOn = () => infoWanted() && !cleanOn();
+const futureOn = () => !cleanOn() && S.settings?.futuristic !== false && resolvedAppTheme() !== "high-contrast" && [undefined, "glow"].includes(APP_THEMES[resolvedAppTheme()][4]) && !forcedMQ?.matches;
 const HUD_WORD = { connected: "ONLINE", running: "ONLINE", connecting: "LINKING", need_password: "SIGN IN", error: "FAILED", closed: "OFFLINE" };
 const HUD_N = 40;                                          // seconds in the graph
 // what the line can show: key -> [name in the menu, explanation]
 const INFO = {
   name: ["Session", "Name of the session and its protocol"], who: ["User, host and folder", "From the prompt. Another host than the session's is marked: you went further from there"],
-  git: ["Git branch", "When your prompt shows it"], kube: ["Kubernetes context and namespace", "Of your last kubectl, helm or flux command here"],
+  git: ["Git branch", "When your prompt shows it"], kube: ["Kubernetes context and namespace", "What is set in this shell, else what your last kubectl, helm or flux command used"],
   cmd: ["Command and its time", "The running or the last command, how long it took and how it ended"], errs: ["Errors", "Lines with an error in the output of the last command"],
   tun: ["Tunnels", "Port forwards of this session that run"], via: ["Way", "Jump host or proxy"], rec: ["Recording and log", "A macro is recorded or a log file is written"],
   ping: ["Latency", "When Settings → General → Show live latency is on"], graph: ["Graph", "Output of the last 40 seconds"], rate: ["Speed", "Output per second"], up: ["Time online", "Since you signed in"], size: ["Size", "Columns and lines"],
@@ -20,12 +22,12 @@ const infoShown = k => !(S.settings?.info_hide || []).includes(k);
 
 function applyFuture() {
   const root = document.documentElement, was = root.className;
-  root.classList.toggle("future", futureOn()); root.classList.toggle("info-line", infoOn());
+  root.classList.toggle("future", futureOn()); root.classList.toggle("info-line", infoOn()); root.classList.toggle("clean", cleanOn()); drawLookToggle();
   if (root.className !== was) requestAnimationFrame(() => S.tabs.forEach(fitTab));
   for (const t of S.tabs.values()) { if (t.hud) t.hud.sig = ""; hudState(t); }
 }
-const setFuture = guard(async on => { S.settings = await post("/api/settings", { futuristic: on, info_line: infoOn() }); applySettings(); });
-const setInfoLine = guard(async on => { S.settings = await post("/api/settings", { info_line: on }); applySettings(); });
+const setFuture = guard(async on => { S.settings = await post("/api/settings", { futuristic: on, info_line: infoWanted(), clean_look: on ? false : cleanOn() }); applySettings(); });
+const setInfoLine = guard(async on => { S.settings = await post("/api/settings", { info_line: on, clean_look: on ? false : cleanOn() }); applySettings(); });
 
 const HUD_HTML = `<span class="hud-led"></span><b class="hud-state"></b><span class="hud-name" data-i="name"></span><b class="hud-prod">PRODUCTION</b><b class="hud-root" title="You are root here">ROOT</b><span class="hud-who" data-i="who"></span>`
   + `<span class="hud-git" data-i="git"></span><span class="hud-ctx" data-i="kube"></span><span class="hud-line"></span><span class="hud-cmd" data-i="cmd"></span><span class="hud-errs" data-i="errs"></span><span class="hud-tun" data-i="tun"></span>`
@@ -40,7 +42,7 @@ function hudState(t, was) {
   h.dataset.st = HUD_WORD[st] ? st : "connecting";
   $(".hud-state", h).textContent = HUD_WORD[st] || String(st).replaceAll("_", " ").toUpperCase();
   if (was && was !== "connected" && st === "connected" && futureOn()) { t.wrap.classList.add("linked"); setTimeout(() => t.wrap.classList.remove("linked"), 900); }
-  if (st !== "connected" && st !== "running") { t.where = null; t.run = null; }
+  if (st !== "connected" && st !== "running") { t.where = null; t.run = null; kubeGone(t); }
   hudDraw(t);
 }
 function hudData(t, n) { ops.output(t); t.info.bytes_in = (t.info.bytes_in || 0) + n; if (t.hud) t.hud.now += n; }
@@ -66,11 +68,11 @@ function readPrompt(head) {
 }
 /** What the line shows for a terminal: also for the tooltip of its tab and the header in grid and split view. */
 function infoOf(t) {
-  const i = t.info, live = i.status === "connected" || i.status === "running", o = {}, w = live ? t.where : null, r = t.run?.inner ? null : t.run, d = t.done, k = t.kube;
+  const i = t.info, live = i.status === "connected" || i.status === "running", o = {}, w = live ? t.where : null, r = t.run?.inner ? null : t.run, d = t.done, k = kubeNow(t);
   o.name = [`${i.title}${i.protocol && i.protocol !== "ssh" ? " · " + i.protocol.toUpperCase() : ""}`, `${i.title}: ${String(i.protocol || "").toUpperCase()} ${i.username ? i.username + "@" : ""}${i.host || ""}${i.port ? ":" + i.port : ""}. Click for its settings`];
   if (w && (w.user || w.dir)) o.who = [`${w.far ? "↪ " : ""}${w.user ? w.user + "@" + w.host : ""}${w.user && w.dir ? ":" : ""}${cutLeft(w.dir || "", 34)}`, `${w.far ? "You went further from " + (i.host || i.title) + ". " : ""}${w.user ? w.user + "@" + w.host + " " : ""}${w.dir || ""}. Click for folder commands`];
   if (w?.git) o.git = ["⑂ " + cut(w.git, 26), "Git branch: " + w.git + ". Click for Git commands"];
-  if (live && k && (k.ctx || k.ns)) o.kube = ["⎈ " + cut([k.ctx, k.ns].filter(Boolean).join(" / "), 40), `Kubernetes${k.ctx ? " context " + k.ctx : ""}${k.ns ? ", namespace " + k.ns : ""}, from your last command here. Click for commands`];
+  if (k) o.kube = [cut(kubeText(k), 60), k.tip + "\nClick for commands", k.old ? "bad" : ""];
   if (live && r && performance.now() - r.from > 1500) o.cmd = [`▶ ${cut(r.cmd, 26)} ${took(performance.now() - r.from)}`, `Runs for ${took(performance.now() - r.from)}: ${cut(r.cmd, 300)}`, "run"];
   else if (live && d) o.cmd = [`${d.code === 0 ? "✔ " : d.code > 0 ? "✖ " + d.code + " " : "⏱ "}${took(d.ms)}`, `${cut(d.cmd, 300)}\n${took(d.ms)}${d.code != null ? ", exit code " + d.code + exitWord(d.code) : ""}. Click for its output as a table or tree`, d.code === 0 ? "ok" : d.code > 0 ? "bad" : ""];
   if (live && d?.errs && !r) o.errs = [`${d.errs}${d.errs > 98 ? "+" : ""} error${d.errs === 1 ? "" : "s"}`, `Lines with an error in the output of: ${cut(d.cmd, 200)}. Click to go to the last one`, "bad"];
@@ -115,12 +117,12 @@ function infoClick(e, t) {
   const k = e.target.closest("[data-i]")?.dataset.i; if (!k) return;
   if (t.id !== S.active) activate(t.id);
   const cmd = (titles, values) => titles.map(x => [x, () => deck({ title: x, values })]);
-  const copy = s => [`Copy  ${cut(s, 40)}`, () => { clipWrite(s); toast("Copied", "ok", "", 1000); }], w = t.where || {}, kb = t.kube || {};
+  const copy = s => [`Copy  ${cut(s, 40)}`, () => { clipWrite(s); toast("Copied", "ok", "", 1000); }], w = t.where || {}, kb = kubeNow(t) || {};
   const path = w.dir && !/^[~A-Za-z]:?\\/.test(w.dir) ? w.dir : "", show = items => { e.stopPropagation(); menu(e, items, false); };
   if (k === "name") return tabSettings(t);
   if (k === "who") return show([...(w.dir ? [copy(w.dir)] : []), ...(w.host ? [copy(w.host)] : []), "-", ...(path ? cmd(["Biggest folders", "Biggest files", "Files changed in the last hour"], { path }) : []), ...cmd(["Load, memory, disk in one view", "Failed services"], {}), "-", ["Open file transfer for this session", () => runAction("tabFiles")]]);
   if (k === "git") return show([copy(w.git), "-", ...cmd(["State in short", "Last commits as a graph", "What changed since the last commit", "Branches, newest first"], {})]);
-  if (k === "kube") { const v = { ctx: kb.ctx || "", ns: kb.ns || "" }; return show([...(kb.ctx ? [copy(kb.ctx)] : []), ...(kb.ns ? [copy(kb.ns)] : []), "-", ...cmd(["List pods with node and IP", "Pods that are not healthy, all namespaces", "Pods sorted by restarts", "Warning events, newest last", "Load of nodes"], v), "-",
+  if (k === "kube") { const v = { ctx: kb.ctx || "", ns: kb.ns || "" }; return show([...kubeMenu(t), "-", ...cmd(["List pods with node and IP", "Pods that are not healthy, all namespaces", "Pods sorted by restarts", "Warning events, newest last", "Load of nodes"], v), "-",
     ["Kubernetes panel", () => { showPanel("kube"); $("#kube-ctx").value = v.ctx; $("#kube-ns").value = v.ns; }]]); }
   if (k === "cmd") return t.run ? show([copy(t.run.cmd)]) : outputView();
   if (k === "errs") return jump("error", -1);
