@@ -1448,7 +1448,7 @@ async function kbStats() {
   try { const st = await api("/api/kb/stats"); $("#kb-stats").textContent = `${st.documents} docs · ${st.chunks} passages`; $("#kb-stats").title = "KB folder: " + st.folder; } catch (e) { }
 }
 function kbHl(text, q) {
-  const words = q.toLowerCase().split(/[^\p{L}\p{N}_.\-/]+/u).filter(w => w.length > 2).map(w => w.replace(/(ing|ed|es|s)$/, "")).filter(Boolean);
+  const words = q.toLowerCase().split(/[^\p{L}\p{N}_.\-/]+/u).filter(w => w.length > 2).map(w => w.length > 4 ? w.replace(/(?:ies|ing|ed|es|s|e|y)$/, "").replace(/([bdgmnprt])\1$/, "$1") : w).filter(Boolean);
   let h = esc(text);
   if (words.length) h = h.replace(new RegExp(`(${words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})[\\w.-]*`, "gi"), "<mark>$&</mark>");
   return h;
@@ -1485,8 +1485,23 @@ async function openKbDoc(doc, line = 0) {
   if (bin) btns.push(["Open original " + d.ext, "", () => { window.open(`/api/kb/doc?doc=${encodeURIComponent(doc)}&raw=1`); }]);
   if (del) btns.push(["Check as MOP", "", () => { mopCheck(doc); return true; }]);
   if (del) btns.push(["Delete", "danger", async () => { if (confirm("Delete this document?")) { await post("/api/kb", { action: "delete", doc }); kbSearch(); return true; } }]);
-  modal(`${KB_ICON[d.ext] || "📄"} ${esc(d.name)} <span class="muted small">${esc(doc)}</span>`, body, btns, { wide: true, onopen: ov => { const el = line && $("#kbl-" + line, ov); el && el.scrollIntoView({ block: "center" }); } });
+  modal(`${KB_ICON[d.ext] || "📄"} ${esc(d.name)} <span class="muted small">${esc(doc)}</span>`, body, btns, { wide: true, onopen: ov => { const el = line && ($("#kbl-" + line, ov) || kbPlace(ov, d.content, line)); el && el.scrollIntoView({ block: "center" }); } });
 }
+/** The place of a line in a Markdown page that is shown formatted: the smallest element with its text. */
+function kbPlace(ov, text, line) {
+  const box = $(".msg.ai", ov), plain = x => x.replace(/^[\s>#|*+-]+|^\d+\.\s+/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*`|#\s]+/g, "");
+  if (!box) return null;
+  const lines = text.split(/\r\n|\r|\n/), all = [...box.querySelectorAll("h1,h2,h3,li,tr,pre,code,b,div")].map(e => [e, plain(e.textContent)]);
+  for (let i = line - 1; i < Math.min(lines.length, line + 5); i++) {
+    const want = plain(lines[i] || ""); if (want.length < 3) continue;
+    const hit = all.filter(([, t]) => t.includes(want)).sort((a, b) => a[1].length - b[1].length)[0]?.[0];
+    if (hit) { hit.classList.add("kb-here"); return hit; }
+    const walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);                    // a line of a paragraph
+    for (let n; (n = walk.nextNode());) if (plain(n.data).length > 2 && (plain(n.data).includes(want) || want.startsWith(plain(n.data)))) { const m = document.createElement("mark"); m.className = "kb-here"; n.replaceWith(m); m.append(n); return m; }
+  }
+  return null;
+}
+document.addEventListener("click", guard(async e => { const c = e.target.closest?.("a.cite"); if (!c) return; e.preventDefault(); await openKbDoc(c.dataset.doc, +c.dataset.line || 0); }));
 $("#kb-add").onclick = () => modal("Add knowledge-base article", `<div class="form"><label>Title</label><input id="kb-t"><label>Markdown</label><textarea id="kb-c" rows="14"></textarea></div>`,
   [["Save", "primary", async () => { await post("/api/kb", { title: $("#kb-t").value, content: $("#kb-c").value }); kbSearch(); return true; }]], { wide: true });
 $("#kb-upload").onchange = guard(async e => {
@@ -1592,6 +1607,9 @@ function md(src) {
   s = s.replace(/^### (.*)$/gm, "<h3>$1</h3>").replace(/^## (.*)$/gm, "<h2>$1</h2>").replace(/^# (.*)$/gm, "<h1>$1</h1>")
     .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/`([^`\n]+)`/g, "<code>$1</code>")
     .replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" target="_blank">$1</a>')
+    .replace(/\[((?:user|builtin):(?:[^\]\n]|\[OCR\])*)\]/g, (all, x) => {                                // a source: [user:MOP/web.md:12]
+      const one = p => { const m = /^((?:user|builtin):.+?)(?::(\d+)(?:\s*[-–]\s*\d+)?)?((?: \((?:page|slide|sheet) [^)]*\))?(?: \[OCR\])?)$/.exec(p.trim()); return m && `<a href="#" class="cite" data-doc="${m[1]}" data-line="${m[2] || 0}" title="Open this place in the document">${p.trim()}</a>`; };
+      const parts = x.split(/[;,]\s*(?=(?:user|builtin):)/).map(one); return parts.every(Boolean) ? `[${parts.join("; ")}]` : all; })
     .replace(/^(?:[-*] .*(?:\n|$))+/gm, m => `<ul>${m.trim().split("\n").map(l => `<li>${l.slice(2)}</li>`).join("")}</ul>`)
     .replace(/^(?:\d+\. .*(?:\n|$))+/gm, m => `<ol>${m.trim().split("\n").map(l => `<li>${l.replace(/^\d+\.\s/, "")}</li>`).join("")}</ol>`)
     .replace(/\n{2,}/g, "<p></p>").replace(/\n/g, "<br>");

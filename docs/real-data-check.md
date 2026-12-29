@@ -15,7 +15,7 @@ New in 1.4.1. The answer always comes from another program.
 | Screens | vim, less, nano, git, ls, Midnight Commander: 8 screens of 50 lines | The same program in tmux | Not checked | **Every line the same** |
 | Files up and down | 1,860 files of the [Kubernetes documentation](https://github.com/kubernetes/website), 6 channels | SHA-256 | All right | **All right** |
 | Compare | 222 changes in the history of [tldr](https://github.com/tldr-pages/tldr) | `git diff --minimal` | All the same | **All the same** |
-| Search for the title of a page | 300 pages among 1,792 | The page itself comes first | 196 | **297** |
+| Search for the title of a page | 300 pages among 1,792 | The page itself comes first | 196 | **298** (297 in 1.4.1) |
 | Errors counted in the info line | 300 lines of each of 16 server logs, 611 errors | The lines of the log | 3 logs right | **16 logs right** |
 | MOP validator | 119 [runbooks of the Prometheus operator](https://github.com/prometheus-operator/runbooks) | The 45 commands in their code blocks | Not checked | **All found, no error** |
 

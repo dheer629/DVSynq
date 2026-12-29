@@ -4,7 +4,7 @@
 
 ## TC-060 Menus: an underlined letter on every entry
 
-**✅ Passed** · 5.4 s
+**✅ Passed** · 5.5 s
 
 **Steps**
 
@@ -48,7 +48,7 @@
 
 ## TC-061 Right-click menus: an underlined letter on every entry
 
-**✅ Passed** · 4.9 s
+**✅ Passed** · 5.0 s
 
 **Steps**
 
@@ -144,7 +144,7 @@
 
 ## TC-064 Alt in dialogs: a key on every option
 
-**✅ Passed** · 9.1 s
+**✅ Passed** · 9.0 s
 
 **Steps**
 
@@ -312,7 +312,7 @@
 
 ## TC-069 Dialogs with the standard keys
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -359,7 +359,7 @@
 
 ## TC-071 Print, save as, close and reopen
 
-**✅ Passed** · 4.1 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -381,7 +381,7 @@
 
 ## TC-072 Keys are readable in every theme
 
-**✅ Passed** · 11.8 s
+**✅ Passed** · 11.9 s
 
 **Steps**
 
@@ -396,7 +396,7 @@
 
 ## TC-073 Every shortcut does what it did before
 
-**✅ Passed** · 102.3 s
+**✅ Passed** · 102.5 s
 
 **Steps**
 
@@ -412,7 +412,7 @@
 
 ## TC-074 Alt+A and Alt+W open their menus
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 

@@ -129,7 +129,7 @@ The Screenshots window collects your pictures until you remove them or close DVS
 
 - **Hide IP addresses and user@host** covers them in terminal pictures. Other names stay visible.
 - Click a picture and drag over anything else that must not be seen. It is removed from the picture, not just covered.
-- Pictures you attach to Brain go to your AI provider. Text in pictures is not masked automatically.
+- Pictures you attach to Brain go to your AI provider. If DVSynq recognises a password, key or subscriber number in a picture, it sends only the text with that hidden. Text recognition can miss some, so look at the picture first.
 
 ## Export terminal output
 

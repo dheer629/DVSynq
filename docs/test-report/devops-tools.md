@@ -2,7 +2,7 @@
 
 [Test report](README.md) · 8 test cases
 
-## TC-315 Command deck
+## TC-316 Command deck
 
 **✅ Passed** · 4.8 s
 
@@ -29,9 +29,9 @@
 - ✅ Save as snippet adds one and keeps all others
 - ✅ the area buttons narrow the list
 
-![TC-315: Command deck](images/tc-315.webp)
+![TC-316: Command deck](images/tc-316.webp)
 
-## TC-316 Ctrl + click on what the output shows
+## TC-317 Ctrl + click on what the output shows
 
 **✅ Passed** · 11.1 s
 
@@ -53,11 +53,11 @@
 - ✅ address and port go into the command
 - ✅ a path over two screen lines is taken as a whole
 
-![TC-316: Ctrl + click on what the output shows](images/tc-316.webp)
+![TC-317: Ctrl + click on what the output shows](images/tc-317.webp)
 
-## TC-317 Output as a table and as a JSON tree
+## TC-318 Output as a table and as a JSON tree
 
-**✅ Passed** · 10.3 s
+**✅ Passed** · 10.5 s
 
 **Steps**
 
@@ -81,9 +81,9 @@
 - ✅ real output of ls: a table or a clear message
 - ✅ JSON opens as a tree, and a copied path works in the real jq
 
-![TC-317: Output as a table and as a JSON tree](images/tc-317.webp)
+![TC-318: Output as a table and as a JSON tree](images/tc-318.webp)
 
-## TC-318 Question before a red command on production
+## TC-319 Question before a red command on production
 
 **✅ Passed** · 8.0 s
 
@@ -108,15 +108,15 @@
 - ✅ ... and the whole command is shown, not the part on the screen
 - ✅ also for pasted lines
 - ✅ also from the command bar
-- ✅ the check takes 3 ms
+- ✅ the check takes 2 ms
 - ✅ the question can be turned off in Settings
 - ✅ the mark can be removed
 
-![TC-318: Question before a red command on production](images/tc-318.webp)
+![TC-319: Question before a red command on production](images/tc-319.webp)
 
-## TC-319 Time of a command and Kubernetes context
+## TC-320 Time of a command and Kubernetes context
 
-**✅ Passed** · 6.6 s
+**✅ Passed** · 6.7 s
 
 **Steps**
 
@@ -131,11 +131,11 @@
 - ✅ the deck uses them too
 - ✅ a long command that ends in another tab is announced
 
-![TC-319: Time of a command and Kubernetes context](images/tc-319.webp)
+![TC-320: Time of a command and Kubernetes context](images/tc-320.webp)
 
-## TC-320 Jump between commands and errors
+## TC-321 Jump between commands and errors
 
-**✅ Passed** · 5.1 s
+**✅ Passed** · 5.0 s
 
 **Steps**
 
@@ -151,9 +151,9 @@
 - ✅ Ctrl+Alt+PgDn goes to the next error
 - ✅ a full-screen program keeps its keys
 
-![TC-320: Jump between commands and errors](images/tc-320.webp)
+![TC-321: Jump between commands and errors](images/tc-321.webp)
 
-## TC-321 DevOps features: quiet and quick
+## TC-322 DevOps features: quiet and quick
 
 **✅ Passed** · 4.7 s
 
@@ -165,13 +165,13 @@
 **Checked results**
 
 - ✅ nothing is sent to the server by itself
-- ✅ 60,000 lines in 0.3 s, and reading the screen takes 33 ms
+- ✅ 60,000 lines in 0.4 s, and reading the screen takes 48 ms
 
-![TC-321: DevOps features: quiet and quick](images/tc-321.webp)
+![TC-322: DevOps features: quiet and quick](images/tc-322.webp)
 
-## TC-322 Large output: complete, and Ctrl+C works at once
+## TC-323 Large output: complete, and Ctrl+C works at once
 
-**✅ Passed** · 9.0 s
+**✅ Passed** · 9.3 s
 
 **Steps**
 
@@ -184,10 +184,10 @@
 - ✅ 300,000 lines arrive
 - ✅ no line is missing, twice or out of order
 - ✅ the engine keeps the same lines
-- ✅ Ctrl+C stops an endless log within 5 s (0.5 s)
+- ✅ Ctrl+C stops an endless log within 5 s (0.7 s)
 - ✅ the reader goes on afterwards
 - ✅ and the terminal answers
 - ✅ a minimized window does not hold the server up
 - ✅ ... and shows everything afterwards
 
-![TC-322: Large output: complete, and Ctrl+C works at once](images/tc-322.webp)
+![TC-323: Large output: complete, and Ctrl+C works at once](images/tc-323.webp)

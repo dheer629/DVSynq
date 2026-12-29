@@ -180,7 +180,8 @@ def parse(text: str, name: str = "") -> dict:
     """-> {title, headings: [{line, level, text, section}], sections: {key: line}, fields, steps: [{line, n, title, expected}], commands, lines, pages}"""
     ext = Path(name).suffix.lower()
     if ext in (".html", ".htm") or re.match(r"\s*(<!doctype html|<html\b)", text, re.I):
-        text = _html_text(text)
+        if re.search(r"(?i)</(p|div|h[1-6]|body|table|pre|li|html)>", text):       # not yet converted (kb.extract_text)
+            text = _html_text(text)
         ext = ".html"
     text = text.replace("\r\n", "\n").replace("\r", "\n")
     lines = text.split("\n")

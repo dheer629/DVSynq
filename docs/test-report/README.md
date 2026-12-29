@@ -1,8 +1,8 @@
-# Test report: DVSynq 1.4.1
+# Test report: DVSynq 1.4.2
 
-**389 of 390 test cases passed**, 0 failed, 1 skipped. 2362 single results were checked.
+**390 of 391 test cases passed**, 0 failed, 1 skipped. 2374 single results were checked.
 
-Run on 2026-12-29 13:51 on Linux, after commit `8256d11`. Unit tests: 734 passed, 4 skipped.
+Run on 2026-12-29 17:32 on Linux, after commit `2206380`. Unit tests: 803 passed, 4 skipped.
 
 - [Feature list](features.md): every menu entry, setting, shortcut, AI tool and command
 - [test-cases.csv](test-cases.csv): all test cases with steps and results, for Excel or a test management tool
@@ -23,7 +23,7 @@ Run on 2026-12-29 13:51 on Linux, after commit `8256d11`. Unit tests: 734 passed
 | [Tunnels and proxies](tunnels-and-proxies.md) | 27 | 96 | 26 | 0 | 1 |
 | [Kubernetes and monitoring](kubernetes-and-monitoring.md) | 5 | 25 | 5 | 0 | 0 |
 | [Tools and documents](tools-and-documents.md) | 12 | 64 | 12 | 0 | 0 |
-| [Knowledge base and history](knowledge-base-and-history.md) | 28 | 124 | 28 | 0 | 0 |
+| [Knowledge base and history](knowledge-base-and-history.md) | 29 | 136 | 29 | 0 | 0 |
 | [AI assistant: chat](ai-assistant-chat.md) | 23 | 86 | 23 | 0 | 0 |
 | [Real public data](real-public-data.md) | 12 | 59 | 12 | 0 | 0 |
 | [Futuristic look](futuristic-look.md) | 10 | 84 | 10 | 0 | 0 |
@@ -45,7 +45,7 @@ Measured while the tests ran, not estimated:
 |---|---|
 | Tools of the AI assistant | 77 of 77 (100%) |
 | API addresses | 90 of 100 (90%) |
-| Functions of the interface | 2418 of 2635 (91%) |
+| Functions of the interface | 2391 of 2609 (91%) |
 
 The rest is mostly error handling, rare cases and shortcuts to functions that a test reached another way. The addresses not reached are browser sign-ins with real provider accounts, the Windows file window, and a few that only scripts use. Unit tests cover the sign-ins against a local server.
 

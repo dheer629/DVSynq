@@ -261,9 +261,10 @@ rag|Knowledge base panel|Open the Memory panel
 rag|Upload real runbooks|Upload runbooks in six formats and a scanned PDF
 rag|Golden question set|Ask ten questions with known answers;Count the right first and top-three results
 rag|Citations|Click a citation;Open the original file
+rag|Documents: corner|Upload Word, Excel, Hindi, a private key, a damaged PDF and a web page;Search and open a hit;Look at what Brain would get;Save two articles with the same title
 rag|Live folder sync|Put a file in the knowledge folder;Change it;Delete it
 rag|Security: traversal|Upload files with bad names and types;Ask for a path outside the folder
-rag|Agent RAG answer|Ask Brain a question that a runbook answers
+rag|Agent RAG answer|Ask Brain a question that a runbook answers;Click the source in the answer
 rag|Agent RAG from|Ask about a compressed PDF with another AI protocol
 rag|Agent RAG: question|Ask something that no document covers
 rag|Learned fixes|Save a fix;Search for it

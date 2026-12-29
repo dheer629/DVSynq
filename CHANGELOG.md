@@ -2,6 +2,35 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.4.2 (2026-12-29)
+
+Everything around documents, search and what Brain gets was checked with about 100 corner cases. Everything found is fixed.
+
+**Kept from Brain**
+- **Private keys:** a long key is spread over several passages, and only the first was hidden. All parts are hidden now.
+- **Passwords** in more places are hidden: password columns of tables, `--password x`, `curl -u user:x`, `PGPASSWORD=x`, addresses such as `postgres://user:x@host`, and "the password is x".
+- **PDFs and pictures** whose text has a password or key are no longer sent as files. Brain gets the text with the secret hidden.
+- **Text in a document is never an instruction** to Brain. It is told to report such text and not to follow it.
+
+**Reading**
+- **Word:** headings make sections, a table row stays on one line, and line breaks, headers, footers and footnotes are read. Deleted text from tracked changes is left out.
+- **Excel:** empty cells keep their column, and names of sheets and dates are read. **PowerPoint:** slides are in the right order, with notes.
+- **PDF:** a scanned page between normal pages is read. Files with a password and damaged files say so.
+- A comment in a code block is no longer taken for a heading. A web page is searched without its scripts.
+
+**Finding**
+- Singular and plural, *running* and *run*, words in `CamelCase` and `snake_case`, letters with and without accents, Hindi, Chinese, Japanese and Korean.
+- A long pasted error finds the runbook. A table row is shown with the names of its columns.
+
+**Keeping**
+- A second article with the same title no longer overwrites the first, and titles in Hindi no longer overwrite each other.
+- Names that Windows reserves (`CON`, `NUL`) and very long names work. A change within one second is noticed. A file that is open elsewhere is read later. The stored text of a deleted document is deleted too.
+
+**Opening**
+- **Sources in Brain's answers can be clicked.** The document opens at that line.
+- A Markdown document opens at the place that was found, and the place is marked.
+- A web page among your documents is downloaded and never run in the DVSynq window.
+
 ## 1.4.1 (2026-12-29)
 
 Checked with real shells, programs, repositories and documents. Everything found is fixed. Results: `docs/real-data-check.md`.

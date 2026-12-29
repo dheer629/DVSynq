@@ -8,7 +8,18 @@
 
 PDF, Word, Excel, PowerPoint, Markdown, images and any text file work. Text in images and scanned PDFs is recognised on your PC. Check recognised commands character by character before you use them, because 0 and O or 1 and l can be confused.
 
-Each result names the document and line. Click it to open the source there. Brain uses the same search and cites the same way. The passages it uses are sent to your AI provider.
+Each result names the document and line. Click it to open the source there. Brain uses the same search and cites the same way: click a source in its answer to check it. The passages it uses are sent to your AI provider.
+
+![A source opened at the line that was found](images/memory-source.webp)
+
+- **Word forms and names:** *drain nodes* finds *drain the node*, *crash loop back off* finds `CrashLoopBackOff`, and *Mullerweg* finds *Müllerweg*. Hindi, Chinese, Japanese and Korean text is found too. The search does not translate, and it looks for words, not for meaning.
+- **Tables:** a row of an Excel or CSV file is shown with the names of its columns.
+- **Files that cannot be read** are listed with the reason, for example a PDF or Office file with a password, or an old `.doc`. A file that is open in another program is read a little later.
+- **Same title:** a second article with the title of an earlier one gets a number. Uploading a file with the name of an earlier one replaces it.
+
+### Passwords in documents
+
+You see your documents as they are. For Brain, DVSynq hides passwords, private keys and password columns of tables in the text. A PDF or picture whose text has such a secret is not sent as a file. Brain gets the text with the secret hidden. This cannot catch everything, so keep passwords out of runbooks. The switch is **Settings → AI agent → redact secrets before sending to AI**. It is on by default.
 
 ## Command history
 

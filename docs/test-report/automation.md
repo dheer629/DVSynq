@@ -24,7 +24,7 @@
 
 ## TC-167 Button bar snippet
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 
@@ -71,7 +71,7 @@
 
 ## TC-170 Snippet menu: every entry; delete a macro
 
-**✅ Passed** · 4.1 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -112,7 +112,7 @@
 
 ## TC-172 SecureCRT-style Python script (dt API)
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 

@@ -166,3 +166,19 @@ def pdf_text(data: bytes, max_pages: int = 60) -> tuple[str, int]:
         page.close()
     pdf.close()
     return "\n".join(parts), n
+
+
+def pdf_pages(data: bytes, pages: list[int], max_pages: int = 60) -> dict[int, str]:
+    """OCR only these pages (counted from 0): scans between pages that have text."""
+    eng = _get()
+    if eng is None:
+        return {}
+    import pypdfium2 as pdfium
+    pdf, out = pdfium.PdfDocument(data), {}
+    for i in pages[:max_pages]:
+        if i < len(pdf):
+            page = pdf[i]
+            out[i] = _ocr_best(eng, _prep(page.render(scale=200 / 72).to_pil()), True)
+            page.close()
+    pdf.close()
+    return out

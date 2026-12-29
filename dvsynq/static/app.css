@@ -466,6 +466,7 @@ details.run[open]>summary::before{content:"▾ ";}
 .sr-list{flex:1;overflow:auto;font-family:var(--mono,ui-monospace,Consolas,monospace);font-size:12.5px}
 .sr-head{background:color-mix(in srgb,var(--acc) 18%,var(--bg2));padding:3px 6px;cursor:pointer;font-family:var(--ui,system-ui);position:sticky;top:0;z-index:1}
 .sr-th{color:var(--ok,#3fb950);padding:2px 10px;cursor:pointer;font-weight:600}
+.kb-here{outline:2px solid var(--acc);outline-offset:3px;border-radius:3px}mark.kb-here{background:color-mix(in srgb,var(--acc) 28%,transparent);color:inherit}a.cite{color:var(--acc);text-decoration:underline dotted;text-underline-offset:3px;overflow-wrap:anywhere}
 .sr-hit{content-visibility:auto;contain-intrinsic-size:auto 18px;padding:1px 6px 1px 26px;cursor:pointer;white-space:pre;overflow:hidden;text-overflow:ellipsis}
 .sr-hit:hover{background:var(--bg3)} .sr-hit.sel{background:color-mix(in srgb,var(--acc) 30%,transparent)}
 .sr-hit .ln{color:var(--mut)} .sr-hit mark,.rx-view mark{background:#d29922;color:#000;border-radius:2px}

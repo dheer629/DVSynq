@@ -201,4 +201,4 @@ Each cause in the answer refers to line numbers, so you can check it. Masking ca
 
 ## What is sent to the AI
 
-Brain sends your message and the terminal output, files and documents it reads for the task to the provider you chose. Secrets are redacted and subscriber identifiers masked first, but this cannot catch everything. For confidential work, use a provider your organisation approved or an [AI on your own PC](ai-providers.md#ai-on-your-own-pc). More in [Security and privacy](../SECURITY.md).
+Brain sends your message and the terminal output, files and documents it reads for the task to the provider you chose. Secrets are redacted and subscriber identifiers masked first, and a PDF or picture whose text has a password or key is not sent as a file. This cannot catch everything. For confidential work, use a provider your organisation approved or an [AI on your own PC](ai-providers.md#ai-on-your-own-pc). More in [Security and privacy](../SECURITY.md).

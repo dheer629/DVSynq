@@ -96,59 +96,49 @@ def looks_binary(data: bytes) -> bool:
     return ctrl / len(s) > 0.10
 
 
-def _xml_text(xml: bytes, para_tags=("p", "tr", "row")) -> str:
-    s = xml.decode("utf-8", "replace")
-    for t in para_tags:
-        s = re.sub(rf"</(?:\w+:)?{t}>", "\n", s)
-    s = re.sub(r"<(?:\w+:)?(tab|c)\b[^>]*/?>", "\t", s)
-    s = re.sub(r"<[^>]+>", "", s)
-    import html as _h
-    return re.sub(r"\n{3,}", "\n\n", _h.unescape(s)).strip()
-
-
 def _office_text(name: str, data: bytes) -> str:
-    ext = Path(name).suffix.lower()
-    with zipfile.ZipFile(io.BytesIO(data)) as z:
-        names = z.namelist()
-        if ext == ".docx":
-            return _xml_text(z.read("word/document.xml"))
-        if ext == ".pptx":
-            slides = sorted((n for n in names if re.match(r"ppt/slides/slide\d+\.xml$", n)), key=lambda n: int(re.findall(r"\d+", n)[-1]))
-            return "\n\n".join(f"--- slide {i + 1} ---\n" + _xml_text(z.read(n)) for i, n in enumerate(slides))
-        if ext == ".xlsx":
-            shared = []
-            if "xl/sharedStrings.xml" in names:
-                shared = [re.sub(r"<[^>]+>", "", m) for m in re.findall(r"<si>(.*?)</si>", z.read("xl/sharedStrings.xml").decode("utf-8", "replace"), re.S)]
-            out = []
-            for n in sorted(x for x in names if re.match(r"xl/worksheets/sheet\d+\.xml$", x)):
-                out.append(f"--- {n.split('/')[-1]} ---")
-                for row in re.findall(r"<row[^>]*>(.*?)</row>", z.read(n).decode("utf-8", "replace"), re.S):
-                    cells = []
-                    for attrs, val in re.findall(r"<c([^>]*)>(.*?)</c>", row, re.S):
-                        v = re.search(r"<v>(.*?)</v>", val, re.S)
-                        t = re.search(r"<t[^>]*>(.*?)</t>", val, re.S)
-                        txt = v.group(1) if v else (t.group(1) if t else "")
-                        if 't="s"' in attrs and txt.isdigit() and int(txt) < len(shared):
-                            txt = shared[int(txt)]
-                        cells.append(txt)
-                    out.append("\t".join(cells))
-            return "\n".join(out)
-    return ""
+    from . import office
+    return office.text(name, data)
 
 
-def _pdf_text(data: bytes) -> tuple[str, int]:
+def _pdf_text(data: bytes, scans: bool = False) -> tuple[str, int]:
+    """Text of a PDF with a marker for each page. scans=True also reads pages that are only a picture (local OCR), marked (OCR)."""
     try:
         from pypdf import PdfReader
+        from pypdf.errors import PyPdfError
     except ImportError:
         return "(PDF text extraction needs pypdf; the PDF itself is still sent to document-capable models)", 0
-    r = PdfReader(io.BytesIO(data))
-    parts = []
-    for i, p in enumerate(r.pages):
+    try:
+        r = PdfReader(io.BytesIO(data))
+        if r.is_encrypted and not r.decrypt(""):
+            raise ValueError("the PDF is protected with a password. Save a copy without a password")
+        pages = list(r.pages)
+    except PyPdfError as e:
+        raise ValueError(f"the PDF is damaged or incomplete ({e})") from None
+    parts, pictures = [], []
+    for i, p in enumerate(pages):
         try:
-            parts.append(f"--- page {i + 1} ---\n" + (p.extract_text() or ""))
+            t = p.extract_text() or ""
+            parts.append(f"--- page {i + 1} ---\n" + t)
+            if len(t.strip()) < 20 and _has_picture(p):
+                pictures.append(i)
         except Exception:
             parts.append(f"--- page {i + 1} --- (unreadable)")
-    return "\n".join(parts), len(r.pages)
+    if scans and pictures and len(pictures) < len(parts):
+        from . import ocr
+        if ocr.available():
+            for i, t in ocr.pdf_pages(data, pictures).items():
+                if len(t.strip()) > len(parts[i].partition("\n")[2].strip()):
+                    parts[i] = f"--- page {i + 1} --- (OCR)\n" + t
+    return "\n".join(parts), len(parts)
+
+
+def _has_picture(page) -> bool:
+    try:
+        x = page["/Resources"]["/XObject"]
+        return any(x[n].get("/Subtype") in ("/Image", "/Form") for n in x)
+    except Exception:
+        return False
 
 
 def _archive_listing(name: str, data: bytes) -> tuple[str, dict]:
@@ -234,16 +224,17 @@ class AttachmentStore:
             if kind == "text":
                 return _decode(data), {}
             if kind == "gzip":
-                raw = gzip.decompress(data)[:50_000_000]
+                with gzip.GzipFile(fileobj=io.BytesIO(data)) as g:
+                    raw = g.read(50_000_000)               # never more, whatever the file claims
                 inner = name[:-3] if name.lower().endswith(".gz") else name
                 if name.lower().endswith((".tar.gz", ".tgz")):
                     listing, texts = _archive_listing(name, data)
                     return listing + "".join(f"\n\n===== {k} =====\n{v}" for k, v in texts.items()), {"members": listing.count("\n") + 1}
                 return _decode(raw) if _kind(inner, raw) == "text" else _hexdump(raw), {"uncompressed": len(raw)}
             if kind == "pdf":
-                t, pages = _pdf_text(data)
+                t, pages = _pdf_text(data, scans=True)
                 meta = {"pages": pages, "mime": "application/pdf"}
-                if not re.sub(r"--- page \d+ ---( \(unreadable\))?", "", t).strip():
+                if not re.sub(r"--- page \d+ ---( \((?:unreadable|OCR)\))?", "", t).strip():
                     from . import ocr
                     if ocr.available():
                         try:
@@ -295,11 +286,15 @@ class AttachmentStore:
         p = self.dir / f"{m['id']}.txt"
         return p.read_text("utf-8") if p.exists() else ""
 
-    def read(self, aid: str, start_line: int = 1, lines: int = 400, grep: str = "", context: int = 0) -> dict:
+    def read(self, aid: str, start_line: int = 1, lines: int = 400, grep: str = "", context: int = 0, hide: bool = False) -> dict:
         m = self.get(aid)
         if m["kind"] == "image":
             return {"id": m["id"], "name": m["name"], "kind": "image", "note": "Image - use view_image to look at it."}
-        all_lines = self.text(aid).splitlines()
+        text = self.text(aid)
+        if hide:                                           # for an AI: a part of a key or a table does not show what it is
+            from .ai.privacy import hide_in_document
+            text = hide_in_document(text)
+        all_lines = text.splitlines()
         if grep:
             rx = re.compile(grep, re.I)
             hits = [i for i, ln in enumerate(all_lines) if rx.search(ln)]

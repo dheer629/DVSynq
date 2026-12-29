@@ -1345,16 +1345,17 @@ def build_app(core: App) -> web.Application:
         return J({"error": "bad action"})
 
     async def kb_search(req):
-        return J(await io(core.kb.search, req.query.get("q", ""), int(req.query.get("k", 10)), req.query.get("source", "")))
+        return J(await io(core.kb.search, req.query.get("q", ""), int(k) if (k := req.query.get("k", "10")).isdigit() else 10, req.query.get("source", "")))
 
     async def kb_doc(req):
-        doc = req.query["doc"]
+        doc = req.query.get("doc", "")
         try:
             p = core.kb._path(doc)
         except (ValueError, FileNotFoundError) as e:
             return J({"error": str(e)}, status=404)
         if req.query.get("raw"):
-            return web.FileResponse(p, headers={"Content-Disposition": f'inline; filename="{p.name}"'})
+            show = p.suffix.lower() in (".pdf", ".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp")         # a page of somebody else must not run here
+            return web.FileResponse(p, headers={"Content-Disposition": f'{"inline" if show else "attachment"}; filename="{p.name}"', "X-Content-Type-Options": "nosniff"})
         return J({"doc": doc, "content": await io(core.kb.read, doc), "ext": p.suffix.lower(), "name": p.name})
 
     async def kb_stats(req):
@@ -1399,12 +1400,18 @@ def build_app(core: App) -> web.Application:
         if req.content_type.startswith("multipart/"):
             form = await req.post()
             folder = form.get("folder") or ""
-            res = []
-            for f in form.getall("file"):
-                try:
-                    res.append(await io(core.kb.add_file, f.filename, f.file.read(), folder))
-                except ValueError as e:
-                    res.append({"doc": f.filename, "chunks": 0, "error": str(e)})
+            def store() -> list[dict]:                 # all files first, then read them once
+                out, taken = [], set()
+                for f in form.getall("file", []):
+                    try:
+                        out.append(core.kb.add_file(f.filename, f.file.read(), folder, taken))
+                    except (ValueError, OSError) as e:
+                        out.append({"doc": getattr(f, "filename", ""), "chunks": 0, "error": str(e) if isinstance(e, ValueError) else f"cannot be saved: {e.strerror or e}"})
+                core.kb.reindex()
+                return [r if "error" in r else core.kb.file_result(r["doc"], r["replaced"]) for r in out]
+            res = await io(store)
+            if not res:
+                return J({"error": "choose a file"}, status=400)
             core.emit({"t": "kb"})
             return J({"files": res, "doc": res[0]["doc"] if res else ""})
         b = await body(req)
@@ -1414,7 +1421,7 @@ def build_app(core: App) -> web.Application:
             return J({"ok": True})
         if b.get("action") == "reindex":
             return J({"chunks": await io(core.kb.reindex, True)})
-        doc = await io(core.kb.add, b["title"], b["content"])
+        doc = await io(core.kb.add, b.get("title"), b.get("content"))
         core.emit({"t": "kb"})
         return J({"doc": doc})
 
@@ -1424,7 +1431,8 @@ def build_app(core: App) -> web.Application:
             return J(core.documents())
         p = core.store.root / "documents" / Path(name).name
         disp = "inline" if p.suffix in (".html", ".pdf", ".txt", ".md") and req.query.get("inline") else "attachment"
-        return web.FileResponse(p, headers={"Content-Disposition": f'{disp}; filename="{p.name}"'})
+        return web.FileResponse(p, headers={"Content-Disposition": f'{disp}; filename="{p.name}"', "X-Content-Type-Options": "nosniff",
+                                            "Content-Security-Policy": "sandbox allow-scripts allow-modals allow-popups"})       # its text can come from an AI: it cannot reach the program
 
     async def documents_delete(req):
         (core.store.root / "documents" / Path(req.match_info["name"]).name).unlink(missing_ok=True)

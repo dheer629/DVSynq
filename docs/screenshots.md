@@ -1,6 +1,6 @@
 # Screenshots
 
-All 90 pictures of DVSynq 1.4.1. They are taken from the running program with an invented company. Cluster data and AI answers are samples.
+All 90 pictures of DVSynq 1.4.2. They are taken from the running program with an invented company. Cluster data and AI answers are samples.
 
 Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Terminal](#terminal) · [Several hosts](#several-hosts) · [DevOps tools](#devops-tools) · [Kubernetes and monitoring](#kubernetes-and-monitoring) · [Tunnels and files](#tunnels-and-files) · [Brain, the AI assistant](#brain-the-ai-assistant) · [Knowledge and documents](#knowledge-and-documents) · [Automation](#automation) · [Settings and look](#settings-and-look) · [Help](#help)
 
@@ -285,6 +285,10 @@ Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Term
 **Search results from a procedure and a cheat sheet, with their source and line**
 
 ![Search results from a procedure and a cheat sheet, with their source and line](images/memory-search.webp)
+
+**A source opened at the line that was found**
+
+![A source opened at the line that was found](images/memory-source.webp)
 
 **Command history with commands from Brain, Kubernetes and Transfer**
 
