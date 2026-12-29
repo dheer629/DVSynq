@@ -1,8 +1,8 @@
-# Test report: DVSynq 1.3.0
+# Test report: DVSynq 1.4.0
 
-**380 of 381 test cases passed**, 0 failed, 1 skipped. 2328 single results were checked.
+**381 of 382 test cases passed**, 0 failed, 1 skipped. 2336 single results were checked.
 
-Run on 2026-12-28 21:45 on Linux, after commit `f85d36f`. Unit tests: 726 passed, 4 skipped.
+Run on 2026-12-29 10:14 on Linux, after commit `d031845`. Unit tests: 734 passed, 4 skipped.
 
 - [Feature list](features.md): every menu entry, setting, shortcut, AI tool and command
 - [test-cases.csv](test-cases.csv): all test cases with steps and results, for Excel or a test management tool
@@ -29,7 +29,7 @@ Run on 2026-12-28 21:45 on Linux, after commit `f85d36f`. Unit tests: 726 passed
 | [Futuristic look](futuristic-look.md) | 10 | 81 | 10 | 0 | 0 |
 | [Help window](help-window.md) | 6 | 76 | 6 | 0 | 0 |
 | [MOP validator](mop-validator.md) | 5 | 29 | 5 | 0 | 0 |
-| [DevOps tools](devops-tools.md) | 7 | 61 | 7 | 0 | 0 |
+| [DevOps tools](devops-tools.md) | 8 | 69 | 8 | 0 | 0 |
 | [AI features off and on](ai-features-off-and-on.md) | 5 | 100 | 5 | 0 | 0 |
 | [AI assistant: safety](ai-assistant-safety.md) | 10 | 64 | 10 | 0 | 0 |
 | [AI assistant: every tool](ai-assistant-every-tool.md) | 19 | 132 | 19 | 0 | 0 |
@@ -44,8 +44,8 @@ Measured while the tests ran, not estimated:
 | Part | Reached by the end-to-end tests |
 |---|---|
 | Tools of the AI assistant | 77 of 77 (100%) |
-| API addresses | 89 of 99 (89%) |
-| Functions of the interface | 2378 of 2595 (91%) |
+| API addresses | 90 of 100 (90%) |
+| Functions of the interface | 2381 of 2598 (91%) |
 
 The rest is mostly error handling, rare cases and shortcuts to functions that a test reached another way. The addresses not reached are browser sign-ins with real provider accounts, the Windows file window, and a few that only scripts use. Unit tests cover the sign-ins against a local server.
 

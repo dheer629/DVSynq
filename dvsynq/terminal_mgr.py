@@ -15,11 +15,13 @@ import datetime as dt
 import itertools
 import sys
 import re
+import threading
 import time
 import uuid
 from typing import Any, Callable
 
 from .config import Store, production
+from .outbox import HIGH, LOW
 from .transports import TRANSPORTS, NeedPassword, Transport, TransportError
 
 ANSI_RE = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)|\x1b[PX^_][^\x1b]*\x1b\\|\x1b[()][0-9A-Za-z]|\x1b[=>78DEHMNOZc]")
@@ -43,8 +45,11 @@ def _hash_idx(key: str) -> int:
     return h % len(TAB_PALETTE)
 
 
+CONTROL = re.compile(r"[\x00-\x08\x0a-\x1f]")
+
+
 def strip_ansi(s: str) -> str:
-    return ANSI_RE.sub("", s)
+    return ANSI_RE.sub("", s) if "\x1b" in s else s
 
 
 def _typed_echo(body: str, typed: str) -> int:
@@ -64,7 +69,7 @@ def _clean_line(line: str) -> str:
     while "\b" in line:
         i = line.index("\b")
         line = line[: max(0, i - 1)] + line[i + 1:]
-    return "".join(ch for ch in line if ch == "\t" or ch >= " ")
+    return CONTROL.sub("", line) if CONTROL.search(line) else line
 
 
 class Highlighter:
@@ -82,14 +87,22 @@ class Highlighter:
     def apply(self, text: str) -> str:
         if not self.rules or not text.strip():
             return text
-        spans: list[tuple[int, int, str]] = []
+        spans: list[tuple[int, int, str]] = []            # sorted and never overlapping: an earlier rule wins
         for rx, color in self.rules:
+            new, i, n = [], 0, len(spans)
             for m in rx.finditer(text):
-                if m.end() > m.start() and not any(a < m.end() and m.start() < b for a, b, _ in spans):
-                    spans.append((m.start(), m.end(), color))
+                a, b = m.span()
+                if a == b:
+                    continue
+                while i < n and spans[i][1] <= a:
+                    i += 1
+                if (i < n and spans[i][0] < b) or (new and new[-1][1] > a):
+                    continue
+                new.append((a, b, color))
+            if new:
+                spans = sorted(spans + new) if spans else new
         if not spans:
             return text
-        spans.sort()
         out, pos = [], 0
         for a, b, c in spans:
             out.append(text[pos:a])
@@ -145,6 +158,9 @@ class Tab:
         self.exec_lock = asyncio.Lock()
         self.tunnels: list[Any] = []
         self.latency_ms: float | None = None
+        self.slots = threading.Semaphore(8)      # pieces read from the server and not handled yet
+        self.gate = threading.Event()            # cleared while the window is far behind (outbox.py)
+        self.gate.set()
 
     # --------------------------------------------------------------- info
     def info(self) -> dict:
@@ -179,6 +195,12 @@ class Tab:
         return self.stream_off + len(self.stream)
 
     # --------------------------------------------------------------- data in
+    def arrived(self, data: bytes, slot: bool) -> None:
+        if slot:
+            self.slots.release()
+        self.ingest(data)
+        self.mgr.flow(self.id)
+
     def ingest(self, data: bytes) -> None:
         self.bytes_in += len(data)
         text = self.decoder.decode(data)
@@ -307,6 +329,7 @@ class TabManager:
         self.store = store
         self.loop = loop
         self._emit = emit
+        self.behind: Callable[[str], int] = lambda tab_id: 0      # the server knows the windows
         self.tabs: dict[str, Tab] = {}
         self.order: list[str] = []
         self.closed: list[dict] = []                      # sessions of closed tabs, newest last: Ctrl+Shift+T opens them again
@@ -317,6 +340,17 @@ class TabManager:
 
     def emit(self, ev: dict) -> None:
         self._emit(ev)
+
+    def flow(self, tab_id: str) -> None:
+        """Stop or go on reading, by how much the window still has to draw."""
+        tab = self.tabs.get(tab_id)
+        if tab is None:
+            return
+        n = self.behind(tab_id)
+        if n > HIGH:
+            tab.gate.clear()
+        elif n < LOW:
+            tab.gate.set()
 
     def list(self) -> list[dict]:
         return [self.tabs[i].info() for i in self.order if i in self.tabs]
@@ -730,8 +764,10 @@ class TabManager:
         cls = TRANSPORTS[tab.session.get("protocol", "ssh")]
         loop = self.loop
 
-        def on_data(b: bytes) -> None:
-            loop.call_soon_threadsafe(tab.ingest, b)
+        def on_data(b: bytes) -> None:                     # in the reader's thread: never far ahead of the program and the window
+            slot = tab.slots.acquire(timeout=2)
+            loop.call_soon_threadsafe(tab.arrived, b, slot)
+            tab.gate.wait(2)                                # a window that hangs slows the server down, it never stops it
 
         def on_close(reason: str) -> None:
             loop.call_soon_threadsafe(self._on_closed, tab, reason)

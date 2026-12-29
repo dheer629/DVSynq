@@ -5,7 +5,7 @@
 
 // ---- reading the screen
 const PROMPT = /^((?:\([\w.\- ]{1,40}\) ?)?(?:\[[^\]\n]{1,90}\]|PS [^>\n]{1,160}|[A-Za-z]:\\[^>\n]{0,160}|[\w.\-]+@[\w.\-]+[^$#%>❯\n]{0,120}|(?:ba|z|k|da)?sh-[\d.]+|[\w.\-]{1,30}(?=[>=#$]))?[ ]?(?:[$#%❯➜>]|=[#>]) )(.*)$/;
-const splitPrompt = line => { const m = PROMPT.exec(line) || /^([A-Za-z]:\\[^>\n]{0,160}>)(.*)$/.exec(line); return m ? { head: m[1], cmd: m[2] } : null; };
+const splitPrompt = line => { if (!/[$#%❯➜>]/.test(line)) return null; const m = PROMPT.exec(line) || /^([A-Za-z]:\\[^>\n]{0,160}>)(.*)$/.exec(line); return m ? { head: m[1], cmd: m[2] } : null; };
 function cursorLine(t) {
   const b = t.term.buffer.active; let y = b.baseY + b.cursorY, s = "";
   while (y > 0 && b.getLine(y)?.isWrapped) y--;

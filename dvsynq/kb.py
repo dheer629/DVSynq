@@ -102,7 +102,10 @@ def _is_text_file(p: Path) -> bool:
 
 
 class KnowledgeBase:
-    def __init__(self, data_root: Path):
+    def __init__(self, data_root: Path, later: bool = False):
+        """later=True reads the documents in the background. Whoever needs them first waits for them."""
+        self._done = threading.Event()
+        self._parts: dict[str, tuple] = {}          # what was read from each file, by path: only changed files are read again
         self.user_dir = data_root / "kb"
         self.learned_dir = self.user_dir / "learned"
         self.cache_dir = self.user_dir / ".cache"
@@ -113,9 +116,34 @@ class KnowledgeBase:
         self._phys: dict[str, list[int]] = {}
         self._sig: tuple = ()
         self._built = 0.0
-        self.chunks: list[dict] = []
-        self.errors: dict[str, str] = {}
-        self.reindex()
+        self._chunks: list[dict] = []
+        self._errors: dict[str, str] = {}
+        self.idf: dict[str, float] = {}
+        self.avgdl = 0.0
+        if later:
+            threading.Thread(target=self._first, daemon=True, name="documents").start()
+        else:
+            self.reindex()
+
+    def _first(self) -> None:
+        try:
+            self.reindex()
+        finally:
+            self._done.set()
+
+    @property
+    def ready(self) -> bool:
+        return self._done.is_set()
+
+    @property
+    def chunks(self) -> list[dict]:
+        self._done.wait()
+        return self._chunks
+
+    @property
+    def errors(self) -> dict[str, str]:
+        self._done.wait()
+        return self._errors
 
     # ------------------------------------------------------------------ files
     def _files(self) -> list[tuple[str, Path]]:
@@ -144,6 +172,7 @@ class KnowledgeBase:
         return tuple(sig)
 
     def _maybe_refresh(self) -> None:
+        self._done.wait()
         if time.time() - self._built < 1.0:
             return
         sig = self._signature()
@@ -195,76 +224,97 @@ class KnowledgeBase:
             i = max(k, i + 1)
         return out
 
-    def reindex(self) -> int:
+    def reindex(self, everything: bool = False) -> int:
+        """Read new and changed files. everything=True reads all of them again."""
         with self._lock:
-            chunks, errors = [], {}
+            chunks, errors, parts, phys = [], {}, {}, {}
             sig = self._signature()
             for src, p in self._files():
                 doc = self._doc_id(src, p)
                 try:
-                    if p.stat().st_size > MAX_FILE:
-                        raise ValueError(f"file larger than {MAX_FILE // 1048576} MB")
-                    text = self._text_of(p)
+                    st = p.stat()
+                    key = (st.st_size, st.st_mtime_ns, doc, src)
+                    part = None if everything else self._parts.get(str(p))
+                    if part is None or part[0] != key:
+                        part = (key, *self._read_one(src, p, doc))
                 except Exception as e:
                     errors[doc] = str(e)
                     continue
-                if not _has_text(text):
-                    ext = p.suffix.lower()
-                    errors[doc] = ("empty file" if not p.stat().st_size or ext not in BIN_EXT else
-                                   "no readable text found (OCR found nothing)" if ext in IMG_EXT else
-                                   "no extractable text - scanned/image-only document and local OCR is " + __import__("dvsynq.ocr", fromlist=["x"]).status())
+                if part[3]:
+                    errors[doc] = part[3]              # not kept: OCR or a reader may be installed later
                     continue
-                doc_title = p.stem.replace("_", " ")
-                m = re.search(r"^#\s+(.+)$", text, re.M)
-                if m:
-                    doc_title = m.group(1).strip()
-                lines, phys = [], []
-                for no, ln in enumerate(text.splitlines(), 1):
-                    if len(ln) <= MAX_LINE:
-                        lines.append(ln)
-                        phys.append(no)
-                    else:   # cut giant lines into pieces; every piece remembers its physical line for citations
-                        for i in range(0, len(ln), MAX_LINE):
-                            lines.append(("\u21aa " if i else "") + ln[i:i + MAX_LINE])
-                            phys.append(no)
-                if len(phys) != len(lines) or phys[-1:] != [len(lines)]:
-                    self._phys[doc] = phys
-                else:
-                    self._phys.pop(doc, None)
-                is_ocr = str(p) in self._ocr_docs
-                # sections start at markdown headings (#..###) or PDF page markers
-                starts = [i for i, ln in enumerate(lines) if re.match(r"^#{1,3}\s+\S", ln) or MARK.match(ln)]
-                if not starts or starts[0] != 0:
-                    starts = [0] + starts
-                page, unit = None, "page"
-                for si, a in enumerate(starts):
-                    b = starts[si + 1] if si + 1 < len(starts) else len(lines)
-                    sec = lines[a:b]
-                    if not sec:
-                        continue
-                    pm = MARK.match(sec[0])
-                    if pm:
-                        unit, page = pm.group(1), pm.group(2)
-                        page = int(page) if page.isdigit() else page
-                    h = re.match(r"^#{1,3}\s+(.+)$", sec[0])
-                    heading = h.group(1).strip() if h else (f"{doc_title} ({unit} {page})" if page else doc_title)
-                    for line_no, body in self._windows(sec, a + 1):
-                        chunks.append({"doc": doc, "source": src, "title": doc_title, "heading": heading, "line": line_no,
-                                       "page": page, "unit": unit, "text": body, "ext": p.suffix.lower(), "ocr": is_ocr,
-                                       "tokens": Counter(_tok(heading + " " + heading + " " + body)),
-                                       # OCR often drops spaces ("walrusscreenshotmarker"): keep a space-free copy for matching
-                                       "flat": _ocr_fold(heading + " " + body) if is_ocr else ""})
+                parts[str(p)] = part
+                chunks += part[1]
+                if part[2]:
+                    phys[doc] = part[2]
             n = len(chunks) or 1
             df = Counter()
             for c in chunks:
                 df.update(c["tokens"].keys())
-            self.chunks = chunks
-            self.avgdl = sum(sum(c["tokens"].values()) for c in chunks) / n
+            self._phys = phys
+            self._chunks = chunks
+            self.avgdl = sum(c["size"] for c in chunks) / n
             self.idf = {t: math.log(1 + (n - f + 0.5) / (f + 0.5)) for t, f in df.items()}
-            self.errors = errors
+            self._errors = errors
+            self._parts = parts
             self._sig = sig
             self._built = time.time()
+            self._done.set()
             return len(chunks)
+
+    def _read_one(self, src: str, p: Path, doc: str) -> tuple[list[dict], list[int] | None, str]:
+        """(passages, physical line numbers if they differ, why it cannot be read)"""
+        if p.stat().st_size > MAX_FILE:
+            raise ValueError(f"file larger than {MAX_FILE // 1048576} MB")
+        text = self._text_of(p)
+        if not _has_text(text):
+            ext = p.suffix.lower()
+            return [], None, ("empty file" if not p.stat().st_size or ext not in BIN_EXT else
+                              "no readable text found (OCR found nothing)" if ext in IMG_EXT else
+                              "no extractable text - scanned/image-only document and local OCR is " + __import__("dvsynq.ocr", fromlist=["x"]).status())
+        chunks: list[dict] = []
+        doc_title = p.stem.replace("_", " ")
+        m = re.search(r"^#\s+(.+)$", text, re.M)
+        if m:
+            doc_title = m.group(1).strip()
+        lines, phys = [], []
+        for no, ln in enumerate(text.splitlines(), 1):
+            if len(ln) <= MAX_LINE:
+                lines.append(ln)
+                phys.append(no)
+            else:   # cut giant lines into pieces; every piece remembers its physical line for citations
+                for i in range(0, len(ln), MAX_LINE):
+                    lines.append(("\u21aa " if i else "") + ln[i:i + MAX_LINE])
+                    phys.append(no)
+        if len(phys) != len(lines) or phys[-1:] != [len(lines)]:
+            many = phys
+        else:
+            many = None
+        is_ocr = str(p) in self._ocr_docs
+        # sections start at markdown headings (#..###) or PDF page markers
+        starts = [i for i, ln in enumerate(lines) if re.match(r"^#{1,3}\s+\S", ln) or MARK.match(ln)]
+        if not starts or starts[0] != 0:
+            starts = [0] + starts
+        page, unit = None, "page"
+        for si, a in enumerate(starts):
+            b = starts[si + 1] if si + 1 < len(starts) else len(lines)
+            sec = lines[a:b]
+            if not sec:
+                continue
+            pm = MARK.match(sec[0])
+            if pm:
+                unit, page = pm.group(1), pm.group(2)
+                page = int(page) if page.isdigit() else page
+            h = re.match(r"^#{1,3}\s+(.+)$", sec[0])
+            heading = h.group(1).strip() if h else (f"{doc_title} ({unit} {page})" if page else doc_title)
+            for line_no, body in self._windows(sec, a + 1):
+                chunks.append({"doc": doc, "source": src, "title": doc_title, "heading": heading, "line": line_no,
+                               "page": page, "unit": unit, "text": body, "ext": p.suffix.lower(), "ocr": is_ocr,
+                               "tokens": Counter(_tok(heading + " " + heading + " " + body)),
+                               # OCR often drops spaces ("walrusscreenshotmarker"): keep a space-free copy for matching
+                               "flat": _ocr_fold(heading + " " + body) if is_ocr else ""})
+                chunks[-1]["size"] = sum(chunks[-1]["tokens"].values())
+        return chunks, many, ""
 
     def _doc_id(self, src: str, p: Path) -> str:
         base = BUILTIN if src == "builtin" else self.user_dir
@@ -319,11 +369,11 @@ class KnowledgeBase:
         k1, b = 1.5, 0.75
         scored = []
         with self._lock:
-            for c in self.chunks:
+            for c in self._chunks:
                 if source and c["source"] != source:
                     continue
                 tf = c["tokens"]
-                dl = sum(tf.values()) or 1
+                dl = c["size"] or 1
                 s, matched = 0.0, 0
                 flat = c.get("flat")
                 for t in qset:

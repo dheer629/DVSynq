@@ -2,6 +2,19 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.4.0 (2026-12-29)
+
+Faster, above all with a lot of output, many files and many sessions. Nothing works differently. Measurements: `docs/performance.md`.
+
+- **Terminal output:** a log full of errors is drawn about 5 times as fast. **Ctrl+C** in an endless log works at once. Before, the window could take more than a minute to catch up. DVSynq now reads only as fast as the window draws. No line is lost.
+- **File transfer:** many small files use up to six channels, about 5 times as fast on a server far away. The check for files that already exist takes one look at a folder instead of one question for each file.
+- **Import and restore:** sessions are saved once at the end. 1,000 sessions take 0.1 s instead of 13 s.
+- **Documents:** only new and changed files are read again. At the start they are read in the background, so large documents no longer hold the window up.
+- **Compare tabs:** about 45 times as fast with long outputs that differ a lot.
+- **Find, filter, jump to an error and copy the last output** keep the lines they have read until the terminal changes. Long result lists draw only the lines you see.
+- **Settings:** a change is drawn once instead of twice, and terminals are drawn again only when their look changes.
+- `tools/benchmark.py` measures all of this and compares two versions.
+
 ## 1.3.0 (2026-12-28)
 
 More facts above each terminal, ten new themes, and every shortcut checked.

@@ -4,7 +4,7 @@
 
 ## TC-309 Check a MOP: from Memory (RAG)
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 

@@ -2,7 +2,7 @@
 
 [Test report](README.md) · 13 test cases
 
-## TC-369 The default window has few controls
+## TC-370 The default window has few controls
 
 **✅ Passed** · 2.3 s
 
@@ -21,11 +21,11 @@
 - ✅ format bar, command bar, toolbar and check boxes are hidden
 - ✅ the AI switch and the AI mark of each tab are there
 
-![TC-369: The default window has few controls](images/tc-369.webp)
+![TC-370: The default window has few controls](images/tc-370.webp)
 
-## TC-370 The box finds hosts, commands and actions
+## TC-371 The box finds hosts, commands and actions
 
-**✅ Passed** · 5.3 s
+**✅ Passed** · 5.0 s
 
 **Steps**
 
@@ -57,11 +57,11 @@
 - ✅ no result is said plainly
 - ✅ a click elsewhere closes the list
 
-![TC-370: The box finds hosts, commands and actions](images/tc-370.webp)
+![TC-371: The box finds hosts, commands and actions](images/tc-371.webp)
 
-## TC-371 The box connects
+## TC-372 The box connects
 
-**✅ Passed** · 3.6 s
+**✅ Passed** · 3.3 s
 
 **Steps**
 
@@ -84,11 +84,11 @@
 - ✅ Enter on an open tab goes to it, no second connection
 - ✅ half an address opens nothing
 
-![TC-371: The box connects](images/tc-371.webp)
+![TC-372: The box connects](images/tc-372.webp)
 
-## TC-372 Nothing chosen in the box runs by itself
+## TC-373 Nothing chosen in the box runs by itself
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -108,9 +108,9 @@
 - ✅ '?' asks Brain
 - ✅ a terminal that opens never takes the keys from a field somebody types in
 
-![TC-372: Nothing chosen in the box runs by itself](images/tc-372.webp)
+![TC-373: Nothing chosen in the box runs by itself](images/tc-373.webp)
 
-## TC-373 Short menus
+## TC-374 Short menus
 
 **✅ Passed** · 1.4 s
 
@@ -132,11 +132,11 @@
 - ✅ no entry is in two menus
 - ✅ every action has a name and an explanation
 
-![TC-373: Short menus](images/tc-373.webp)
+![TC-374: Short menus](images/tc-374.webp)
 
-## TC-374 One window for one job
+## TC-375 One window for one job
 
-**✅ Passed** · 5.3 s
+**✅ Passed** · 5.2 s
 
 **Steps**
 
@@ -162,11 +162,11 @@
 - ✅ My commands: search
 - ✅ My commands types at the prompt, without Enter
 
-![TC-374: One window for one job](images/tc-374.webp)
+![TC-375: One window for one job](images/tc-375.webp)
 
-## TC-375 Diagnose: one window
+## TC-376 Diagnose: one window
 
-**✅ Passed** · 2.5 s
+**✅ Passed** · 2.6 s
 
 **Steps**
 
@@ -190,9 +190,9 @@
 - ✅ with AI off, Diagnose is the local check
 - ✅ with AI off, the box has no AI entries
 
-![TC-375: Diagnose: one window](images/tc-375.webp)
+![TC-376: Diagnose: one window](images/tc-376.webp)
 
-## TC-376 Multi-tab: type, collect or mirror
+## TC-377 Multi-tab: type, collect or mirror
 
 **✅ Passed** · 0.8 s
 
@@ -213,9 +213,9 @@
 - ✅ it stops
 - ✅ Multi-tab off: the bar is gone again
 
-![TC-376: Multi-tab: type, collect or mirror](images/tc-376.webp)
+![TC-377: Multi-tab: type, collect or mirror](images/tc-377.webp)
 
-## TC-377 Bars come back when wanted, old layouts are taken over
+## TC-378 Bars come back when wanted, old layouts are taken over
 
 **✅ Passed** · 2.2 s
 
@@ -237,11 +237,11 @@
 - ✅ a layout of version 1.1 becomes slim once and keeps its sizes
 - ✅ a bar turned on later stays on
 
-![TC-377: Bars come back when wanted, old layouts are taken over](images/tc-377.webp)
+![TC-378: Bars come back when wanted, old layouts are taken over](images/tc-378.webp)
 
-## TC-378 Small and large windows
+## TC-379 Small and large windows
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -252,11 +252,11 @@
 - ✅ 1024x640: the list is inside the window
 - ✅ 1920x1080: the list is inside the window
 
-![TC-378: Small and large windows](images/tc-378.webp)
+![TC-379: Small and large windows](images/tc-379.webp)
 
-## TC-379 Actions that are only in the box
+## TC-380 Actions that are only in the box
 
-**✅ Passed** · 2.8 s
+**✅ Passed** · 2.7 s
 
 **Steps**
 
@@ -274,9 +274,9 @@
 - ✅ Ask Brain about the search results
 - ✅ Local shell opens a tab or says why not
 
-![TC-379: Actions that are only in the box](images/tc-379.webp)
+![TC-380: Actions that are only in the box](images/tc-380.webp)
 
-## TC-380 Corner cases of the box and the slim view
+## TC-381 Corner cases of the box and the slim view
 
 **✅ Passed** · 12.0 s
 
@@ -312,11 +312,11 @@
 - ✅ who worked with the toolbar in 1.1 keeps bars and Tools panel
 - ✅ keys pressed while the window still loads cause no error
 
-![TC-380: Corner cases of the box and the slim view](images/tc-380.webp)
+![TC-381: Corner cases of the box and the slim view](images/tc-381.webp)
 
-## TC-381 Every name of version 1.1.56 finds its feature
+## TC-382 Every name of version 1.1.56 finds its feature
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -327,4 +327,4 @@
 
 - ✅ 122 names of version 1.1.56 find their feature
 
-![TC-381: Every name of version 1.1.56 finds its feature](images/tc-381.webp)
+![TC-382: Every name of version 1.1.56 finds its feature](images/tc-382.webp)

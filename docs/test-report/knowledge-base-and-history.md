@@ -19,7 +19,7 @@
 
 ## TC-232 Upload real runbooks in 6 formats + a scanned PDF
 
-**✅ Passed** · 7.5 s
+**✅ Passed** · 6.7 s
 
 **Steps**
 
@@ -40,7 +40,7 @@
 
 ## TC-233 Golden question set: retrieval quality (hit@1 / hit@3)
 
-**✅ Passed** · 7.5 s
+**✅ Passed** · 7.4 s
 
 **Steps**
 
@@ -102,7 +102,7 @@
 
 ## TC-236 Security: traversal, file-name sanitising, unsupported types
 
-**✅ Passed** · 0.1 s
+**✅ Passed** · 0.0 s
 
 **Steps**
 
@@ -136,7 +136,7 @@
 
 ## TC-238 Agent RAG from the compressed PDF (Anthropic protocol)
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -151,7 +151,7 @@
 
 ## TC-239 Agent RAG: question not covered by the KB
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -180,7 +180,7 @@
 
 ## TC-241 User cheat sheets are filed in the RAG folder automatically
 
-**✅ Passed** · 4.7 s
+**✅ Passed** · 4.5 s
 
 **Steps**
 
@@ -201,7 +201,7 @@
 
 ## TC-242 Persistence across restart (extraction cache reused)
 
-**✅ Passed** · 0.03 s
+**✅ Passed** · 0.02 s
 
 **Steps**
 
@@ -211,14 +211,14 @@
 **Checked results**
 
 - ✅ all uploaded documents still indexed after restart
-- ✅ restart re-index 33 ms using cached PDF/Office text
+- ✅ restart re-index 22 ms using cached PDF/Office text
 - ✅ same answer after restart
 
 ![TC-242: Persistence across restart (extraction cache reused)](images/tc-242.webp)
 
 ## TC-243 Scale: 300 runbooks (3.4 MB, 5615 passages)
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 0.61 s
 
 **Steps**
 
@@ -227,8 +227,8 @@
 
 **Checked results**
 
-- ✅ full index built in 0.9 s
-- ✅ median search 8 ms
+- ✅ full index built in 0.6 s
+- ✅ median search 3 ms
 - ✅ needle-in-haystack: 20/20 unique markers found at rank 1
 
 ![TC-243: Scale: 300 runbooks (3.4 MB, 5615 passages)](images/tc-243.webp)
@@ -281,7 +281,7 @@
 
 ## TC-247 Every Notepad++ encoding: UTF-8, UTF-8-BOM, ANSI, UCS-2 LE/BE BOM, UTF-16 without BOM
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -302,7 +302,7 @@
 
 ## TC-248 Every EOL: Windows CR LF, Unix LF, Macintosh CR, mixed
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -320,7 +320,7 @@
 
 ## TC-249 Odd / no extensions: .bak .cfg .conf .log.1 .out .nfo .text .config hosts
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -352,13 +352,13 @@
 
 - ✅ Hindi + emoji text searchable
 - ✅ tab-separated file indexed
-- ✅ 5 MB single-line minified JSON: needle found in 6 ms, cited as line 1
+- ✅ 5 MB single-line minified JSON: needle found in 3 ms, cited as line 1
 
 ![TC-250: Content corner cases: Hindi/emoji, tabs, 5 MB single line](images/tc-250.webp)
 
 ## TC-251 Edge files: empty, whitespace, renamed binary, NUL bytes, duplicate upload
 
-**✅ Passed** · 2.5 s
+**✅ Passed** · 2.4 s
 
 **Steps**
 
@@ -377,7 +377,7 @@
 
 ## TC-252 Drop a Notepad++ file (UTF-16, no extension) into the KB folder
 
-**✅ Passed** · 2.8 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -391,7 +391,7 @@
 
 ## TC-253 Upload images and scans: PNG, JPG photo, thin-font photo, GIF, BMP, WEBP, TIFF, tiny, huge, transparent, EXIF, blank, corrupt, scanned PDF
 
-**✅ Passed** · 49.8 s
+**✅ Passed** · 35.9 s
 
 **Steps**
 
@@ -399,7 +399,7 @@
 
 **Checked results**
 
-- ✅ 14 images / scanned docs uploaded and OCR'd in 48.9 s
+- ✅ 14 images / scanned docs uploaded and OCR'd in 35.0 s
 - ✅ terminal_screenshot.png: OCR text found by search (rank 1)
 - ✅ whiteboard_photo.jpg: OCR text found by search (rank 1)
 - ✅ whiteboard_thin_font.jpg: OCR text found by search (rank 1)
@@ -437,7 +437,7 @@
 
 ## TC-255 Restart: OCR results cached (no re-OCR), everything still searchable
 
-**✅ Passed** · 0.44 s
+**✅ Passed** · 0.42 s
 
 **Steps**
 
@@ -447,14 +447,14 @@
 
 **Checked results**
 
-- ✅ re-index after restart 0.44 s (13 images would take ~15 s to OCR again)
+- ✅ re-index after restart 0.42 s (13 images would take ~15 s to OCR again)
 - ✅ image + Notepad++ needles still found
 
 ![TC-255: Restart: OCR results cached (no re-OCR), everything still searchable](images/tc-255.webp)
 
 ## TC-256 AI: screenshot to a text-only model (OCR), RAG answer from a whiteboard photo
 
-**✅ Passed** · 6.3 s
+**✅ Passed** · 6.0 s
 
 **Steps**
 

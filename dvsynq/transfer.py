@@ -5,11 +5,13 @@ folders, and copy files or whole folders (recursively) to/from the SSH host over
 subsystem. Progress is reported per file; nothing is overwritten unless the caller says so."""
 from __future__ import annotations
 
+import collections
 import os
 import posixpath
 import shutil
 import stat as st
 import sys
+import threading
 import time
 from pathlib import Path
 
@@ -148,6 +150,16 @@ class Remote:
         if code != 0:
             raise IOError(err.decode(errors="replace").strip() or f"cannot create {path}")
 
+    def mkdir(self, path: str) -> None:
+        """A folder whose parent is there."""
+        if self.sf is None:
+            return self.mkdir_p(path)
+        try:
+            self.sf.mkdir(path)
+        except IOError:
+            if self.is_dir(path) is not True:
+                raise
+
     def get(self, remote: str, local: str, cb=None) -> int:
         if self.sf is not None:
             self.sf.get(remote, local, callback=cb)
@@ -228,35 +240,89 @@ def plan(direction: str, remote: Remote, items: list[str], dest: str) -> list[tu
 
 
 def conflicts(direction: str, remote: Remote, jobs: list[tuple[str, str, bool]]) -> list[str]:
-    hits = []
-    for src, dst, isd in jobs:
-        if isd:
-            continue
-        exists = os.path.exists(dst) if direction == "download" else remote.is_dir(dst) is False
-        if exists:
-            hits.append(dst)
-    return hits
+    files = [dst for _, dst, isd in jobs if not isd]
+    if direction == "download":
+        return [dst for dst in files if os.path.exists(dst)]
+    per_folder = collections.Counter(posixpath.dirname(d) for d in files)
+    there: dict[str, set] = {}
+    if remote.sf is not None:                          # many files for one folder: one look at the folder, not one question for each file
+        for folder, n in per_folder.items():
+            if n > 3:
+                try:
+                    there[folder] = {a.filename for a in remote.sf.listdir_attr(folder)
+                                     if not st.S_ISDIR(a.st_mode or 0) and not (st.S_ISLNK(a.st_mode or 0) and remote.is_dir(posixpath.join(folder, a.filename)))}
+                except IOError:
+                    there[folder] = set()              # not there yet
+    return [d for d in files if (posixpath.basename(d) in there[posixpath.dirname(d)] if posixpath.dirname(d) in there else remote.is_dir(d) is False)]
+
+
+WORKERS = 6                    # SFTP channels for many files. A server allows 10 sessions in one connection
+
+
+def _more(remote: Remote, n: int) -> list[Remote]:
+    """Further channels in the same connection, as many as the server gives."""
+    out = [remote]
+    client = getattr(remote.tr, "client", None)
+    while remote.sf is not None and client is not None and len(out) < n:
+        try:
+            out.append(Remote(remote.tr, client.open_sftp()))
+        except Exception:
+            break
+    return out
 
 
 def run(direction: str, remote: Remote, jobs: list[tuple[str, str, bool]], progress=None) -> dict:
     files = [j for j in jobs if not j[2]]
     total = len(files)
     t0, nbytes, done = time.time(), 0, 0
-    for src, dst, isd in jobs:
-        if isd:
-            if direction == "upload":
-                remote.mkdir_p(dst)
+    made: set[str] = set()
+    for _, dst, isd in jobs:                            # folders first, parents before children
+        if isd and direction == "upload":
+            if posixpath.dirname(dst) in made:
+                remote.mkdir(dst)
             else:
-                os.makedirs(dst, exist_ok=True)
-            continue
-        if progress:
-            progress({"file": src, "dest": dst, "done": done, "total": total, "bytes": nbytes, "status": "running"})
-        if direction == "upload":
-            nbytes += remote.put(src, dst)
-        else:
-            os.makedirs(os.path.dirname(dst) or ".", exist_ok=True)
-            nbytes += remote.get(src, dst)
-        done += 1
+                remote.mkdir_p(dst)
+            made.add(dst)
+        elif isd:
+            os.makedirs(dst, exist_ok=True)
+    lock = threading.Lock()
+    queue = collections.deque(files)
+    failed: list[BaseException] = []
+
+    def work(r: Remote) -> None:
+        nonlocal nbytes, done
+        while not failed:
+            with lock:
+                if not queue:
+                    return
+                src, dst, _ = queue.popleft()
+                if progress:
+                    progress({"file": src, "dest": dst, "done": done, "total": total, "bytes": nbytes, "status": "running"})
+            try:
+                if direction == "upload":
+                    n = r.put(src, dst)
+                else:
+                    os.makedirs(os.path.dirname(dst) or ".", exist_ok=True)
+                    n = r.get(src, dst)
+            except BaseException as e:                  # noqa: BLE001 - told to the user below
+                failed.append(e)
+                return
+            with lock:
+                nbytes += n
+                done += 1
+    remotes = _more(remote, min(WORKERS, total // 4 + 1))
+    try:
+        threads = [threading.Thread(target=work, args=(r,), daemon=True) for r in remotes[1:]]
+        for t in threads:
+            t.start()
+        work(remote)
+        for t in threads:
+            t.join()
+    finally:
+        for r in remotes[1:]:
+            r.sf.close()
+    if failed:
+        raise failed[0]
     secs = round(time.time() - t0, 2)
     if progress:
         progress({"file": "", "done": done, "total": total, "bytes": nbytes, "status": "done", "seconds": secs})

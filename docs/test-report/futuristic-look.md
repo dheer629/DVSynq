@@ -46,7 +46,7 @@
 
 ## TC-295 Futuristic look: large output is as quick as before
 
-**✅ Passed** · 11.3 s
+**✅ Passed** · 9.2 s
 
 **Steps**
 
@@ -55,7 +55,7 @@
 
 **Checked results**
 
-- ✅ 3 MB of output: 1.61 s with the look, 1.43 s without
+- ✅ 3 MB of output: 1.24 s with the look, 1.10 s without
 
 ![TC-295: Futuristic look: large output is as quick as before](images/tc-295.webp)
 
@@ -177,7 +177,7 @@
 
 ## TC-301 Themes: ten new ones and the gallery
 
-**✅ Passed** · 12.1 s
+**✅ Passed** · 11.9 s
 
 **Steps**
 

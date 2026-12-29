@@ -44,9 +44,14 @@ function sendUI() {
   wsSend({ t: "ui_state", active_tab: S.active, selected_tabs: selectedTabs(), view: S.view });
 }
 
+/** Writes output and tells the engine what is on the screen, so a flood waits on the server and not in this window (outbox.py). */
+function drawn(t, d) {
+  const n = d.length, tell = () => { t.told = (t.told || 0) + n; if (t.told >= 30000) { wsSend({ t: "ack", tab: t.id, n: t.told }); t.told = 0; } };
+  if (document.hidden) { t.term.write(d); tell(); } else t.term.write(d, tell);      // a minimized window draws late: do not hold the server up
+}
 function onEvent(m) {
   switch (m.t) {
-    case "out": { const t = S.tabs.get(m.tab); if (t) { t.term.write(m.d); hudData(t, m.d.length); if (m.tab !== S.active && !t.activity) { t.activity = true; markActivity(m.tab); } } break; }
+    case "out": { const t = S.tabs.get(m.tab); if (t) { drawn(t, m.d); hudData(t, m.d.length); if (m.tab !== S.active && !t.activity) { t.activity = true; markActivity(m.tab); } } break; }
     case "replay":
       ensureTab(m.tab);
       if (!S.active) activate(m.tab.id);
@@ -157,12 +162,16 @@ function termTheme() {
   return THEMES[APP_THEMES[resolvedAppTheme()][2]] || THEMES.dvsynq;
 }
 darkMQ && darkMQ.addEventListener && darkMQ.addEventListener("change", () => S.settings && S.settings.theme === "system" && applySettings());
+let settingsShown = "", viewShown = "";
 function applySettings() {
-  const st = S.settings, app = resolvedAppTheme();
+  const st = S.settings, app = resolvedAppTheme(), { ai, info_hide, info_line, tree_hosts, futuristic, ...look } = st;
+  const all = JSON.stringify(st) + app + !!forcedMQ?.matches, view = JSON.stringify(look) + app;      // a change arrives twice, as the answer and as news to all windows: draw it once
+  if (all === settingsShown) return;
+  settingsShown = all;
   document.body.className = "theme-" + app + (APP_THEMES[app][1] ? " is-light" : "") + (APP_THEMES[app][4] ? " st st-" + APP_THEMES[app][4] : "");
   const tt = termTheme();
   document.documentElement.classList.toggle("tree-hosts", !!st.tree_hosts);
-  for (const t of S.tabs.values()) applyTabView(t, true);
+  if (view !== viewShown) { viewShown = view; for (const t of S.tabs.values()) applyTabView(t, true); }
   syncTypography();
   applyAi();
   applyFuture();
@@ -1451,7 +1460,7 @@ async function kbSearch() {
   const q = $("#kb-q").value.trim(), box = $("#kb-results");
   kbStats();
   if (!q) {
-    const docs = (await api("/api/state")).kb;
+    const docs = await api("/api/kb/docs");
     if (seq !== kbSeq) return;  // a newer search finished first
     box.innerHTML = docs.map(d => `<div class="kbhit" data-doc="${esc(d.doc)}"><b>${KB_ICON[d.ext] || "📄"} ${esc(d.title)}</b> <span class="src ${d.source}">${d.source}</span>${d.ocr ? ` <span class="src ocr" title="text recognised locally (OCR)">OCR</span>` : ""} <span class="muted small">${d.sections} passages</span>${d.error ? `<div class="err-text small">⚠ ${esc(d.error)}</div>` : ""}</div>`).join("");
     return;

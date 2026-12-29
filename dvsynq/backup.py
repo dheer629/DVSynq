@@ -153,21 +153,26 @@ def apply(st, doc: dict, mode: str = "merge", passphrase: str = "", sections=Non
                 if f and f not in st.folders:
                     st.folders.append(f)
                     rep["folders"] += 1
-            for s in doc["sessions"]:
-                s = dict(s)
-                if s.get("identity"):
-                    s["identity"] = idmap.get(s["identity"], s["identity"])
-                same = next((x for x in st.sessions if x["folder"] == s.get("folder", "") and x["name"] == s.get("name")), None)
-                old_id = s.get("id", "")
-                if same:
-                    s["id"] = same["id"]
-                    rep["sessions_updated"] += 1
-                else:
-                    if any(x["id"] == old_id for x in st.sessions):
-                        s["id"] = uuid.uuid4().hex[:12]
-                    rep["sessions_added"] += 1
-                saved = st.upsert_session(s)
-                sidmap[old_id] = saved["id"]
+            by_name = {(x["folder"], x["name"]): x for x in reversed(st.sessions)}
+            ids = {x["id"] for x in st.sessions}
+            with st.together():
+                for s in doc["sessions"]:
+                    s = dict(s)
+                    if s.get("identity"):
+                        s["identity"] = idmap.get(s["identity"], s["identity"])
+                    same = by_name.get((s.get("folder", ""), s.get("name")))
+                    old_id = s.get("id", "")
+                    if same:
+                        s["id"] = same["id"]
+                        rep["sessions_updated"] += 1
+                    else:
+                        if old_id in ids:
+                            s["id"] = uuid.uuid4().hex[:12]
+                        rep["sessions_added"] += 1
+                    saved = st.upsert_session(s)
+                    sidmap[old_id] = saved["id"]
+                    by_name[(saved["folder"], saved["name"])] = saved
+                    ids.add(saved["id"])
             for s in st.sessions:                       # jump hosts point at the new local ids
                 if s.get("jump_session") in sidmap:
                     s["jump_session"] = sidmap[s["jump_session"]]

@@ -10,6 +10,7 @@ Settings live in dvsynq.yaml (human-editable); command history in dvsynq.db (SQL
 from __future__ import annotations
 
 import base64
+import contextlib
 import copy
 import json
 import os
@@ -308,9 +309,12 @@ SESSION_FIELDS: dict[str, Any] = {
 }
 
 
-def hide_proxy_password(session: dict, flag: bool = True) -> dict:
-    """A copy without the proxy password: for the file on disk, the window and Brain. flag: say that there is one."""
-    s = copy.deepcopy(session)
+def hide_proxy_password(session: dict, flag: bool = True, to_write: bool = False) -> dict:
+    """A copy without the proxy password: for the file on disk, the window and Brain. flag: say that there is one.
+    to_write: the copy is only written out, so its lists can stay shared (much quicker with many sessions)."""
+    s = dict(session) if to_write else copy.deepcopy(session)
+    if to_write and s.get("proxy"):
+        s["proxy"] = dict(s["proxy"])
     px = s.get("proxy") or {}
     if px.pop("password", None) and flag:
         px["has_password"] = True
@@ -417,8 +421,8 @@ class SecretStore:
         with self._lock:
             if value:
                 self._data[key] = self._protect(value.encode("utf-8"))
-            else:
-                self._data.pop(key, None)
+            elif self._data.pop(key, None) is None:
+                return                                   # it was not there: nothing to write
             _atomic_write(self.path, self._data)
             if not IS_WINDOWS:
                 try:
@@ -557,14 +561,35 @@ class Store:
             tmp.write_text(head + body, encoding="utf-8")
             os.replace(tmp, self.root / CONFIG_NAME)
 
+    @contextlib.contextmanager
+    def together(self):
+        """Many changes to sessions, written to the disk once at the end (import, restore)."""
+        with self._lock:
+            self._hold = getattr(self, "_hold", 0) + 1
+            try:
+                yield
+            finally:
+                self._hold -= 1
+                if not self._hold and getattr(self, "_unsaved", False):
+                    self._unsaved = False
+                    self.save_sessions()
+
     def save_sessions(self) -> None:
         with self._lock:
-            out = [hide_proxy_password(s, flag=False) for s in self.sessions]
+            if getattr(self, "_hold", 0):
+                self._unsaved = True
+                return
+            out = [hide_proxy_password(s, flag=False, to_write=True) for s in self.sessions]
             for s in self.sessions:                       # proxy passwords are encrypted like every other password
                 pw, key = (s.get("proxy") or {}).get("password") or None, "proxypw:" + s["id"]
                 if pw != self.secrets.get(key):
                     self.secrets.set(key, pw)
-            _atomic_write(self.root / "sessions.json", {"folders": self.folders, "sessions": out})
+            # one line for each session: still readable, and much faster to write than an indented file
+            rows = ",\n".join(json.dumps(s, ensure_ascii=False) for s in out)
+            path = self.root / "sessions.json"
+            tmp = path.with_suffix(".json.tmp")
+            tmp.write_text(f'{{"folders": {json.dumps(self.folders, ensure_ascii=False)},\n"sessions": [\n{rows}\n]}}\n', encoding="utf-8")
+            os.replace(tmp, path)
 
     def _unlock_proxies(self) -> None:
         plain = False
@@ -861,7 +886,7 @@ class Store:
         with self._lock:
             out = []
             for s in self.sessions:
-                d = hide_proxy_password(s)
+                d = hide_proxy_password(s, to_write=True)
                 d["has_password"] = self.secrets.has("pw:" + s["id"])
                 out.append(d)
             return {"folders": list(self.folders), "sessions": out}

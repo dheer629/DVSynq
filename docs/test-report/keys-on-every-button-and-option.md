@@ -4,7 +4,7 @@
 
 ## TC-060 Menus: an underlined letter on every entry
 
-**✅ Passed** · 5.6 s
+**✅ Passed** · 5.5 s
 
 **Steps**
 
@@ -114,7 +114,7 @@
 
 ## TC-063 Alt: a key on every button and field
 
-**✅ Passed** · 5.8 s
+**✅ Passed** · 5.6 s
 
 **Steps**
 
@@ -144,7 +144,7 @@
 
 ## TC-064 Alt in dialogs: a key on every option
 
-**✅ Passed** · 9.2 s
+**✅ Passed** · 9.0 s
 
 **Steps**
 
@@ -194,7 +194,7 @@
 
 ## TC-065 Hovering: name and keys of every button
 
-**✅ Passed** · 17.8 s
+**✅ Passed** · 17.9 s
 
 **Steps**
 
@@ -217,7 +217,7 @@
 
 ## TC-066 New direct shortcuts
 
-**✅ Passed** · 6.0 s
+**✅ Passed** · 5.9 s
 
 **Steps**
 
@@ -312,7 +312,7 @@
 
 ## TC-069 Dialogs with the standard keys
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -381,7 +381,7 @@
 
 ## TC-072 Keys are readable in every theme
 
-**✅ Passed** · 12.0 s
+**✅ Passed** · 11.8 s
 
 **Steps**
 
@@ -396,7 +396,7 @@
 
 ## TC-073 Every shortcut does what it did before
 
-**✅ Passed** · 103.2 s
+**✅ Passed** · 102.4 s
 
 **Steps**
 
@@ -412,7 +412,7 @@
 
 ## TC-074 Alt+A and Alt+W open their menus
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 

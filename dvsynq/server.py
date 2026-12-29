@@ -27,6 +27,7 @@ from .config import AI_OFF, IS_WINDOWS, PROVIDERS, Store, hide_proxy_password, k
 from .history import History
 from .kb import KnowledgeBase
 from .scripting import ScriptRunner
+from .outbox import Outbox
 from .terminal_mgr import BRAIN, TabManager, VisibleShell
 from .transports import list_serial_ports
 from .tunnel_doctor import TabServer, apply_fix, diagnose, server_script
@@ -48,6 +49,7 @@ class App:
         policy.own_patterns = lambda: (list(self.store.settings["ai"].get("extra_dangerous_patterns") or []),
                                        list(self.store.settings["ai"].get("extra_safe_prefixes") or []))
         self.clients: set[web.WebSocketResponse] = set()
+        self.outboxes: dict[web.WebSocketResponse, Outbox] = {}
         self.ui_state: dict = {}
         self.last_tunnel_diag: dict = {}
         self.loop: asyncio.AbstractEventLoop | None = None
@@ -57,9 +59,10 @@ class App:
     async def startup(self, _app=None) -> None:
         self.loop = asyncio.get_running_loop()
         self.tabs = TabManager(self.store, self.loop, self.emit)
+        self.tabs.behind = self.behind
         self.tunnels = TunnelManager(self.store)
         self.scripts = ScriptRunner(self)
-        self.kb = KnowledgeBase(self.store.root)
+        self.kb = KnowledgeBase(self.store.root, later=not self.cli)       # large documents never hold the window up
         self.attachments = AttachmentStore(self.store.root)
         self.oauth: dict = {}
         self.pending_login = {}
@@ -118,17 +121,20 @@ class App:
     def emit(self, ev: dict) -> None:
         if not self.clients:
             return
-        data = json.dumps(ev, default=str)
+        out = ev.get("t") == "out"
+        data = None if out else json.dumps(ev, default=str)
         for ws in list(self.clients):
-            if not ws.closed:
-                asyncio.ensure_future(self._send(ws, data))
+            if ws.closed:
+                continue
+            box = self.outboxes.get(ws) or self.outboxes.setdefault(ws, Outbox(ws))
+            if out:
+                box.out(ev["tab"], ev["d"])
+            else:
+                box.put(data)
 
-    @staticmethod
-    async def _send(ws, data):
-        try:
-            await ws.send_str(data)
-        except Exception:
-            pass
+    def behind(self, tab_id: str) -> int:
+        """Characters of a terminal that the slowest window has not drawn yet."""
+        return max((b.waiting.get(tab_id, 0) for b in self.outboxes.values() if b.flow and not b.ws.closed), default=0)
 
     def remember(self, command: str, source: str, tab=None, exit_code=None, seconds=None) -> None:
         """Memory: record a command in dvsynq.db (and tell open windows)."""
@@ -337,21 +343,22 @@ class App:
         added = 0
         jumps = []
         new_sessions = []
-        for it in items:
-            if (it.get("folder", ""), it.get("name")) in existing:
-                continue
-            jump = it.pop("jump_session", "")
-            s = self.store.upsert_session(it)
-            new_sessions.append(s)
-            if jump:
-                jumps.append((s, jump))
-            added += 1
-        for s, j in jumps:
-            js = self.store.find_session(j) or next((x for x in self.store.sessions if x["host"] == j), None)
-            if js:
-                s["jump_session"] = js["id"]
-                self.store.upsert_session(s)
-        linked = self._link_putty_sessions()
+        with self.store.together():
+            for it in items:
+                if (it.get("folder", ""), it.get("name")) in existing:
+                    continue
+                jump = it.pop("jump_session", "")
+                s = self.store.upsert_session(it)
+                new_sessions.append(s)
+                if jump:
+                    jumps.append((s, jump))
+                added += 1
+            for s, j in jumps:
+                js = self.store.find_session(j) or next((x for x in self.store.sessions if x["host"] == j), None)
+                if js:
+                    s["jump_session"] = js["id"]
+                    self.store.upsert_session(s)
+            linked = self._link_putty_sessions()
         self.broadcast_sessions()
         new_ids = {s["id"] for s in new_sessions}
         detail = [{"name": s["name"], "folder": s["folder"], "protocol": s["protocol"], "host": s["host"], "port": s["port"],
@@ -590,7 +597,7 @@ footer{{text-align:center;opacity:.6;font-size:11px;padding:16px}}</style></head
             "snippets": self.store.snippets, "layouts": [k for k in self.store.layouts if k != "__last__"],
             "has_last_layout": "__last__" in self.store.layouts and bool(self.store.layouts["__last__"]["tabs"]),
             "macros": [{"name": k, "steps": len(v["steps"])} for k, v in self.store.macros.items()],
-            "scripts": self.scripts.list(), "kb": self.kb.list_docs(), "documents": self.documents(),
+            "scripts": self.scripts.list(), "documents": self.documents(),
             "serial_ports": list_serial_ports(), "providers": PROVIDERS, "data_dir": str(self.store.root),
             "is_windows": IS_WINDOWS, "brand": brand.info(__version__), "history": self.history.stats(),
             "config_error": self.store.config_error,
@@ -712,7 +719,7 @@ def build_app(core: App) -> web.Application:
                                                                     "Content-Security-Policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"})
 
     async def state(req):
-        return J(core.state())
+        return J({**core.state(), "kb": await io(core.kb.list_docs) if core.kb.ready else []})
 
     async def settings(req):
         b = await body(req)
@@ -1385,6 +1392,9 @@ def build_app(core: App) -> web.Application:
             pass
         return J({"path": str(p), **meta})
 
+    async def kb_docs(req):
+        return J(await io(core.kb.list_docs))
+
     async def kb_post(req):
         if req.content_type.startswith("multipart/"):
             form = await req.post()
@@ -1399,12 +1409,12 @@ def build_app(core: App) -> web.Application:
             return J({"files": res, "doc": res[0]["doc"] if res else ""})
         b = await body(req)
         if b.get("action") == "delete":
-            core.kb.delete(b["doc"])
+            await io(core.kb.delete, b["doc"])
             core.emit({"t": "kb"})
             return J({"ok": True})
         if b.get("action") == "reindex":
-            return J({"chunks": await io(core.kb.reindex)})
-        doc = core.kb.add(b["title"], b["content"])
+            return J({"chunks": await io(core.kb.reindex, True)})
+        doc = await io(core.kb.add, b["title"], b["content"])
         core.emit({"t": "kb"})
         return J({"doc": doc})
 
@@ -1907,13 +1917,14 @@ def build_app(core: App) -> web.Application:
         return J({"ok": True})
 
     async def ws_handler(req):
-        ws = web.WebSocketResponse(heartbeat=25, max_msg_size=64 * 1024 * 1024)
+        ws = web.WebSocketResponse(heartbeat=25, max_msg_size=64 * 1024 * 1024, compress=False)     # stays on this PC: nothing to gain
         await ws.prepare(req)
         core.clients.add(ws)
-        # replay terminal buffers
+        box = core.outboxes[ws] = Outbox(ws)
+        # replay terminal buffers, in one step: output that arrives meanwhile comes after it, once
         for tid in core.tabs.order:
             t = core.tabs.tabs[tid]
-            await ws.send_str(json.dumps({"t": "replay", "tab": t.info(), "d": "".join(t.replay)}))
+            box.put(json.dumps({"t": "replay", "tab": t.info(), "d": "".join(t.replay)}))
         try:
             async for msg in ws:
                 if msg.type != WSMsgType.TEXT:
@@ -1921,6 +1932,10 @@ def build_app(core: App) -> web.Application:
                 try:
                     m = json.loads(msg.data)
                 except json.JSONDecodeError:
+                    continue
+                if m.get("t") == "ack":
+                    box.ack(str(m.get("tab")), int(m.get("n") or 0))
+                    core.tabs.flow(str(m.get("tab")))
                     continue
                 try:
                     await handle_ws(m)
@@ -1930,6 +1945,9 @@ def build_app(core: App) -> web.Application:
                     await ws.send_json({"t": "input_rejected", "msg": str(exc)})
         finally:
             core.clients.discard(ws)
+            core.outboxes.pop(ws, None)
+            for tid in list(core.tabs.tabs):
+                core.tabs.flow(tid)
         return ws
 
     # ---- Kubernetes / Health / command history / brand
@@ -2136,6 +2154,7 @@ def build_app(core: App) -> web.Application:
     r.add_get("/api/kb/search", kb_search)
     r.add_get("/api/kb/doc", kb_doc)
     r.add_get("/api/kb/stats", kb_stats)
+    r.add_get("/api/kb/docs", kb_docs)
     r.add_post("/api/kb", kb_post)
     r.add_get("/api/documents", documents_get)
     r.add_get("/api/documents/{name}", documents_get)

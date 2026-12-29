@@ -359,6 +359,7 @@ devops|Question before a red|Mark a session as production;Run red commands: type
 devops|Time of a command|Run a command of two seconds;Run kubectl with a context;Let a long command end in another tab
 devops|Jump between|Print several outputs with an error;Press the keys;Try them in a full-screen program
 devops|DevOps features: quiet|Wait and check that nothing is sent;Print 60,000 lines and read the screen
+devops|Large output|Print 300,000 numbered lines and check that none is missing;Print a log with errors without end and press Ctrl+C;Print a large output while the window is minimized
 
 [AI features off and on]
 aiswitch|Turn AI features off|Let Brain ask for approval;Choose AI > Turn off AI features;Answer No, then Yes

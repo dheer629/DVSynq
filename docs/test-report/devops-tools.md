@@ -1,6 +1,6 @@
 # DevOps tools
 
-[Test report](README.md) · 7 test cases
+[Test report](README.md) · 8 test cases
 
 ## TC-314 Command deck
 
@@ -33,7 +33,7 @@
 
 ## TC-315 Ctrl + click on what the output shows
 
-**✅ Passed** · 11.0 s
+**✅ Passed** · 11.1 s
 
 **Steps**
 
@@ -155,7 +155,7 @@
 
 ## TC-320 DevOps features: quiet and quick
 
-**✅ Passed** · 4.5 s
+**✅ Passed** · 4.6 s
 
 **Steps**
 
@@ -165,6 +165,29 @@
 **Checked results**
 
 - ✅ nothing is sent to the server by itself
-- ✅ 60,000 lines in 0.4 s, and reading the screen takes 33 ms
+- ✅ 60,000 lines in 0.3 s, and reading the screen takes 37 ms
 
 ![TC-320: DevOps features: quiet and quick](images/tc-320.webp)
+
+## TC-321 Large output: complete, and Ctrl+C works at once
+
+**✅ Passed** · 9.0 s
+
+**Steps**
+
+1. Print 300,000 numbered lines and check that none is missing
+2. Print a log with errors without end and press Ctrl+C
+3. Print a large output while the window is minimized
+
+**Checked results**
+
+- ✅ 300,000 lines arrive
+- ✅ no line is missing, twice or out of order
+- ✅ the engine keeps the same lines
+- ✅ Ctrl+C stops an endless log within 5 s (0.7 s)
+- ✅ the reader goes on afterwards
+- ✅ and the terminal answers
+- ✅ a minimized window does not hold the server up
+- ✅ ... and shows everything afterwards
+
+![TC-321: Large output: complete, and Ctrl+C works at once](images/tc-321.webp)

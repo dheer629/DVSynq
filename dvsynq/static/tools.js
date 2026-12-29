@@ -12,8 +12,11 @@ try { Object.assign(findOpts, JSON.parse(localStorage.getItem("dt_findopts") || 
 // ------------------------------------------------------------------ buffer helpers
 function tabOrder() { return S.order.filter(id => S.tabs.has(id)); }
 function logicalLines(t) {
-  // terminal buffer as logical lines (soft-wrapped rows joined); row = first buffer row of the line
+  // terminal buffer as logical lines (soft-wrapped rows joined); row = first buffer row of the line.
+  // Kept until the terminal changes (at most 10 s): find, filter, jump and copy read the same lines again. Do not change them
   const b = t.term.buffer.active, out = [];
+  if (!t.linesWatch) { t.linesWatch = true; const old = () => { t.lines = null; }; t.term.onWriteParsed(old); t.term.onResize(old); t.term.buffer.onBufferChange(old); }
+  if (t.lines && t.linesAt === b.length + ":" + b.type) return t.lines;
   for (let y = 0; y < b.length; y++) {
     const l = b.getLine(y); if (!l) continue;
     const s = l.translateToString(true);
@@ -21,6 +24,7 @@ function logicalLines(t) {
     else out.push({ row: y, text: s, parts: [s.length] });
   }
   while (out.length && !out[out.length - 1].text.trim()) out.pop();
+  t.lines = out; t.linesAt = b.length + ":" + b.type; clearTimeout(t.linesT); t.linesT = setTimeout(() => { t.lines = null; }, 10000);
   return out;
 }
 function bufferText(t) { return logicalLines(t).map(l => l.text.replace(/\s+$/, "")).join("\n"); }
@@ -302,23 +306,26 @@ function filterDlg(preset = {}) {
 
 // ------------------------------------------------------------------ Compare tabs (diff)
 function diffLines(a, b) {
-  // Myers O(ND) on line arrays; returns ops [["=", ai, bi] | ["-", ai] | ["+", bi]]
-  const n = a.length, m = b.length, max = n + m, v = { 1: 0 }, trace = [];
+  // Myers O(ND) on line arrays; returns ops [["=", ai, bi] | ["-", ai] | ["+", bi]]. Lines become numbers and the
+  // steps small typed arrays, so two long outputs with nothing in common are compared in a moment
+  const ids = new Map(), num = l => { let i = ids.get(l); if (i === undefined) ids.set(l, i = ids.size); return i; };
+  const A = Int32Array.from(a, num), B = Int32Array.from(b, num), n = A.length, m = B.length, max = n + m, mid = Math.min(max, 4001) + 1;
+  const v = new Int32Array(2 * mid + 1), trace = [];
   outer: for (let d = 0; d <= max; d++) {
-    trace.push({ ...v });
+    trace.push(v.slice(mid - d - 1, mid + d + 2));          // what the way back needs of this step: -d-1 … d+1
     for (let k = -d; k <= d; k += 2) {
-      let x = (k === -d || (k !== d && v[k - 1] < v[k + 1])) ? v[k + 1] : v[k - 1] + 1, y = x - k;
-      while (x < n && y < m && a[x] === b[y]) { x++; y++; }
-      v[k] = x;
+      let x = (k === -d || (k !== d && v[mid + k - 1] < v[mid + k + 1])) ? v[mid + k + 1] : v[mid + k - 1] + 1, y = x - k;
+      while (x < n && y < m && A[x] === B[y]) { x++; y++; }
+      v[mid + k] = x;
       if (x >= n && y >= m) break outer;
     }
     if (d > 4000) return null;
   }
   const ops = []; let x = n, y = m;
   for (let d = trace.length - 1; d >= 0; d--) {
-    const vv = trace[d], k = x - y;
-    const pk = (k === -d || (k !== d && vv[k - 1] < vv[k + 1])) ? k + 1 : k - 1;
-    const px = vv[pk] ?? 0, py = px - pk;
+    const vv = trace[d], o = d + 1, k = x - y;
+    const pk = (k === -d || (k !== d && vv[o + k - 1] < vv[o + k + 1])) ? k + 1 : k - 1;
+    const px = vv[o + pk], py = px - pk;
     while (x > px && y > py) ops.push(["=", --x, --y]);
     if (d > 0) { if (x === px) ops.push(["+", --y]); else ops.push(["-", --x]); }
   }

@@ -40,7 +40,7 @@
 
 ## TC-216 Kubernetes: changing actions are typed for review, never run; injection refused
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 3.8 s
 
 **Steps**
 
@@ -60,7 +60,7 @@
 
 ## TC-217 Health: host health checked against /proc and df on the host
 
-**✅ Passed** · 3.0 s
+**✅ Passed** · 2.9 s
 
 **Steps**
 

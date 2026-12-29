@@ -468,7 +468,7 @@ class SSHTransport(Transport):
                 tr.sock.setsockopt(_so.IPPROTO_TCP, _so.TCP_NODELAY, 1)
             except Exception:
                 pass
-        chan = tr.open_session(timeout=15)
+        chan = tr.open_session(window_size=512 * 1024, timeout=15)      # what the server may send ahead: enough for a far server, little enough for Ctrl+C
         if self.session.get("agent_forward"):
             try:
                 chan.request_forward_agent(_agent_forward_handler)
