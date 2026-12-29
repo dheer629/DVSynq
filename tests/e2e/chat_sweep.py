@@ -482,6 +482,7 @@ async def run(out: Path):
             model.script = [{"hold": hold, "content": "ok"}]
             await say("small window")
             await until(lambda: a.busy)
+            await until(lambda: pg.locator("#agent-stop").is_visible())          # after a new connection a slow machine needs a moment
             await pg.wait_for_timeout(300)
             boxes = [await pg.locator(x).bounding_box() for x in ("#agent-stop", "#agent-alt", "#agent-send")]
             panel = await pg.locator("#rp-agent").bounding_box()
