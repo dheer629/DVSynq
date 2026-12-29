@@ -762,6 +762,11 @@ async def run(out: Path):
             S(r, "sftp --scp uses SCP", rc == 0 and "(scp)" in o and "shop-files.log" in o, o[-300:])
             for act, want in (("nodes", "STATUS"), ("pods", "crashy"), ("notrunning", "crashy"), ("restarts", "crashy"), ("events", ""), ("deploy", ""), ("svc", ""), ("pvc", ""), ("top", ""), ("contexts", ""), ("describe", "crashy"), ("logs", "")):
                 rc, o = await cli("kube", "LONDON", act, "-n", "prod-demo", "--pod", "crashy", "--tail", "20")
+                for _ in range(5):                         # the pod that crashes is really running for 2 s at each restart
+                    if want in o:
+                        break
+                    await asyncio.sleep(4)
+                    rc, o = await cli("kube", "LONDON", act, "-n", "prod-demo", "--pod", "crashy", "--tail", "20")
                 S(r, f"kube {act}", "Traceback" not in o and "$ kubectl" in o and want in o, o[-300:])
             p = await asyncio.create_subprocess_exec(sys.executable, "-m", "dvsynq", "--data-dir", str(data), "monitor", "--max", "1", "--watch", "5", cwd=str(ROOT), env=cli_env,
                                                      stdin=asyncio.subprocess.DEVNULL, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.STDOUT)
