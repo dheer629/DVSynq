@@ -485,7 +485,7 @@
 
 ## TC-393 Context on the tab: reported by the shell
 
-**✅ Passed** · 11.4 s
+**✅ Passed** · 11.3 s
 
 **Steps**
 
@@ -542,7 +542,7 @@
 
 ## TC-395 Live tabs: running, failed, root and another host
 
-**✅ Passed** · 12.3 s
+**✅ Passed** · 12.4 s
 
 **Steps**
 
@@ -568,7 +568,7 @@
 
 ## TC-396 Clean look: thin tabs with the one fact that matters
 
-**✅ Passed** · 12.4 s
+**✅ Passed** · 12.3 s
 
 **Steps**
 

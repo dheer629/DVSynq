@@ -56,8 +56,8 @@ else: print("NAME    READY   STATUS    RESTARTS   AGE\nweb-0   1/1     Running  
 
 def config():
     names = ("london-k8s", "oslo-k8s", "berlin-k8s")
-    return json.dumps({"apiVersion": "v1", "kind": "Config", "current-context": "london-k8s", "users": [{"name": "ops", "user": {}}],
-                       "clusters": [{"name": n, "cluster": {"server": "https://192.0.2.1:6443"}} for n in names],
+    return json.dumps({"apiVersion": "v1", "kind": "Config", "current-context": "london-k8s", "users": [{"name": "ops", "user": {"token": "test"}}],
+                       "clusters": [{"name": n, "cluster": {"server": "https://127.0.0.1:1"}} for n in names],
                        "contexts": [{"name": n, "context": {"cluster": n, "user": "ops", **({"namespace": "shop"} if n == "london-k8s" else {})}} for n in names]})
 
 

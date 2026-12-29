@@ -80,6 +80,15 @@ jobs:
         run: |
           choco install innosetup -y --no-progress
           & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\DVSynq.iss
+      - name: 5b. The window stays blank at the first attempt - DVSynq loads the page again by itself
+        shell: pwsh
+        run: |
+          $env:DVSYNQ_TEST_BLANK = "1"
+          ./tests/windows/gui_launch.ps1 -Exe dist\DVSynq\DVSynq.exe -Label 5b-blank
+          $code = $LASTEXITCODE
+          Remove-Item Env:DVSYNQ_TEST_BLANK
+          if ($code) { exit $code }
+          if (-not (Select-String -Path "$env:APPDATA\DVSynq\logs\startup.log" -Pattern "loading it again" -Quiet)) { Write-Host "the page was not loaded again"; exit 1 }
       - name: 6. Install silently and launch the installed app
         if: always()
         shell: pwsh

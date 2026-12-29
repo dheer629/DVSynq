@@ -715,6 +715,7 @@ def build_app(core: App) -> web.Application:
         return b or {}
 
     async def index(req):
+        core.page_asked = time.time()
         return web.FileResponse(STATIC / "index.html", headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff",
                                                                     "Content-Security-Policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"})
 

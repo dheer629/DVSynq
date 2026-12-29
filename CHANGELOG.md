@@ -2,6 +2,10 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.5.1 (2026-12-29)
+
+- **Blank window at the start:** now and then Windows opens the window without loading the page. DVSynq waited 40 seconds and then offered Edge. Now it loads the page again by itself after 8 seconds. A page that is only slow gets 20 seconds. A launch test on Windows starts with a blank window and checks this.
+
 ## 1.5.0 (2026-12-29)
 
 Tabs that tell you what happens in each terminal, and a clean look with one click.

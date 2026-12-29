@@ -2960,7 +2960,7 @@ OK: a tab with the same file shows the same
 OK: a switch in this tab
 OK: the other tab with the same user and host gets a question mark: it may have changed there too
 OK: ... and is right again after Enter
-OK: the text is inside its tab",PASS,11.4
+OK: the text is inside its tab",PASS,11.3
 TC-394,Slim window,"Context on the tab: other shells, prompts and odd cases","1. Wait and check that nothing runs
 2. Try zsh, kube-ps1, long names and names that cannot be names
 3. Use the right-click menu
@@ -2990,7 +2990,7 @@ OK: the next good command clears it
 OK: root, another host and the Git branch, from the prompt
 OK: ... and not the context of the first user and host
 OK: nothing else to say: the folder
-OK: all tabs have the same height",PASS,12.3
+OK: all tabs have the same height",PASS,12.4
 TC-396,Slim window,Clean look: thin tabs with the one fact that matters,"1. Click the switch at the top
 2. Run and fail a command
 3. Reload the window
@@ -3006,5 +3006,5 @@ OK: the tooltip has all of them
 OK: the mark of a production system stays
 OK: it is kept after a restart of the window
 OK: one click brings everything back
-OK: it is in the box at the top too",PASS,12.4
+OK: it is in the box at the top too",PASS,12.3
 TC-397,Slim window,Live tabs: readable in every theme,1. Measure the contrast of every fact in all themes,OK: the text can be read in every theme,PASS,4.1
