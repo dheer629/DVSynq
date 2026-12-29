@@ -8,6 +8,7 @@ import argparse
 import asyncio
 import json
 import os
+import re
 import shutil
 import sys
 import tempfile
@@ -133,6 +134,29 @@ async def run(out: Path):
             S(r, "the AI switch and the AI mark of each tab are there", await pg.locator("#ai-toggle").is_visible() and await pg.locator(".tab .ai-mark").count() == 2)
             await pic("b_two_sessions")
         await W.step("The default window has few controls", s_first)
+
+        async def s_late(r):
+            names = re.findall(r'<script src="/static/([\w.\-/]+\.js)"', (ROOT / "dvsynq/static/index.html").read_text("utf-8"))
+            bad = []
+            for late in names:
+                p2 = await ctx.new_page()
+                errs = []
+                p2.on("pageerror", lambda e: errs.append(str(e)))
+
+                async def slow(route):
+                    await asyncio.sleep(0.7)
+                    await route.continue_()
+                await p2.route("**/static/" + late, slow)
+                await p2.goto(link)
+                try:
+                    await p2.wait_for_function("ws?.readyState === 1 && document.querySelector('#menubar').innerText.includes('View')", timeout=8000)
+                except Exception:                          # noqa: BLE001
+                    bad.append((late, errs[:1]))
+                if errs:
+                    bad.append((late, errs[:1]))
+                await p2.close()
+            S(r, f"each of the {len(names)} scripts may come late, the window still starts", len(names) > 20 and not bad, bad)
+        await W.step("Start on a slow PC", s_late)
         A, B = list(core.tabs.tabs.values())
         await js("window.__asked = []; askAgent = q => { window.__asked.push(q); }; 0")      # what Brain would be asked
 

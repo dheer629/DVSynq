@@ -1,10 +1,10 @@
 # Slim window
 
-[Test report](README.md) · 26 test cases
+[Test report](README.md) · 27 test cases
 
 ## TC-372 The default window has few controls
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.4 s
 
 **Steps**
 
@@ -23,9 +23,24 @@
 
 ![TC-372: The default window has few controls](images/tc-372.webp)
 
-## TC-373 The box finds hosts, commands and actions
+## TC-373 Start on a slow PC
 
-**✅ Passed** · 5.5 s
+**✅ Passed** · 28.7 s
+
+**Steps**
+
+1. Let one script after the other arrive late
+2. Check that the window starts each time
+
+**Checked results**
+
+- ✅ each of the 30 scripts may come late, the window still starts
+
+![TC-373: Start on a slow PC](images/tc-373.webp)
+
+## TC-374 The box finds hosts, commands and actions
+
+**✅ Passed** · 5.0 s
 
 **Steps**
 
@@ -57,11 +72,11 @@
 - ✅ no result is said plainly
 - ✅ a click elsewhere closes the list
 
-![TC-373: The box finds hosts, commands and actions](images/tc-373.webp)
+![TC-374: The box finds hosts, commands and actions](images/tc-374.webp)
 
-## TC-374 The box connects
+## TC-375 The box connects
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 3.3 s
 
 **Steps**
 
@@ -84,11 +99,11 @@
 - ✅ Enter on an open tab goes to it, no second connection
 - ✅ half an address opens nothing
 
-![TC-374: The box connects](images/tc-374.webp)
+![TC-375: The box connects](images/tc-375.webp)
 
-## TC-375 Nothing chosen in the box runs by itself
+## TC-376 Nothing chosen in the box runs by itself
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -108,11 +123,11 @@
 - ✅ '?' asks Brain
 - ✅ a terminal that opens never takes the keys from a field somebody types in
 
-![TC-375: Nothing chosen in the box runs by itself](images/tc-375.webp)
+![TC-376: Nothing chosen in the box runs by itself](images/tc-376.webp)
 
-## TC-376 Short menus
+## TC-377 Short menus
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -132,11 +147,11 @@
 - ✅ no entry is in two menus
 - ✅ every action has a name and an explanation
 
-![TC-376: Short menus](images/tc-376.webp)
+![TC-377: Short menus](images/tc-377.webp)
 
-## TC-377 One window for one job
+## TC-378 One window for one job
 
-**✅ Passed** · 5.5 s
+**✅ Passed** · 5.2 s
 
 **Steps**
 
@@ -162,11 +177,11 @@
 - ✅ My commands: search
 - ✅ My commands types at the prompt, without Enter
 
-![TC-377: One window for one job](images/tc-377.webp)
+![TC-378: One window for one job](images/tc-378.webp)
 
-## TC-378 Diagnose: one window
+## TC-379 Diagnose: one window
 
-**✅ Passed** · 2.8 s
+**✅ Passed** · 2.5 s
 
 **Steps**
 
@@ -190,11 +205,11 @@
 - ✅ with AI off, Diagnose is the local check
 - ✅ with AI off, the box has no AI entries
 
-![TC-378: Diagnose: one window](images/tc-378.webp)
+![TC-379: Diagnose: one window](images/tc-379.webp)
 
-## TC-379 Multi-tab: type, collect or mirror
+## TC-380 Multi-tab: type, collect or mirror
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -213,11 +228,11 @@
 - ✅ it stops
 - ✅ Multi-tab off: the bar is gone again
 
-![TC-379: Multi-tab: type, collect or mirror](images/tc-379.webp)
+![TC-380: Multi-tab: type, collect or mirror](images/tc-380.webp)
 
-## TC-380 Bars come back when wanted, old layouts are taken over
+## TC-381 Bars come back when wanted, old layouts are taken over
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -237,9 +252,9 @@
 - ✅ a layout of version 1.1 becomes slim once and keeps its sizes
 - ✅ a bar turned on later stays on
 
-![TC-380: Bars come back when wanted, old layouts are taken over](images/tc-380.webp)
+![TC-381: Bars come back when wanted, old layouts are taken over](images/tc-381.webp)
 
-## TC-381 Small and large windows
+## TC-382 Small and large windows
 
 **✅ Passed** · 1.7 s
 
@@ -252,9 +267,9 @@
 - ✅ 1024x640: the list is inside the window
 - ✅ 1920x1080: the list is inside the window
 
-![TC-381: Small and large windows](images/tc-381.webp)
+![TC-382: Small and large windows](images/tc-382.webp)
 
-## TC-382 Actions that are only in the box
+## TC-383 Actions that are only in the box
 
 **✅ Passed** · 2.8 s
 
@@ -274,11 +289,11 @@
 - ✅ Ask Brain about the search results
 - ✅ Local shell opens a tab or says why not
 
-![TC-382: Actions that are only in the box](images/tc-382.webp)
+![TC-383: Actions that are only in the box](images/tc-383.webp)
 
-## TC-383 Corner cases of the box and the slim view
+## TC-384 Corner cases of the box and the slim view
 
-**✅ Passed** · 12.6 s
+**✅ Passed** · 12.1 s
 
 **Steps**
 
@@ -312,9 +327,9 @@
 - ✅ who worked with the toolbar in 1.1 keeps bars and Tools panel
 - ✅ keys pressed while the window still loads cause no error
 
-![TC-383: Corner cases of the box and the slim view](images/tc-383.webp)
+![TC-384: Corner cases of the box and the slim view](images/tc-384.webp)
 
-## TC-384 Every name of version 1.1.56 finds its feature
+## TC-385 Every name of version 1.1.56 finds its feature
 
 **✅ Passed** · 0.4 s
 
@@ -327,9 +342,9 @@
 
 - ✅ 122 names of version 1.1.56 find their feature
 
-![TC-384: Every name of version 1.1.56 finds its feature](images/tc-384.webp)
+![TC-385: Every name of version 1.1.56 finds its feature](images/tc-385.webp)
 
-## TC-385 Prompts of all Oh My Zsh themes in a real repository
+## TC-386 Prompts of all Oh My Zsh themes in a real repository
 
 **✅ Passed** · 197.5 s
 
@@ -345,9 +360,9 @@
 - ✅ the typed command is read right in all 93, never mixed with the prompt or text on its right
 - ✅ never a wrong user, host, folder, branch or ROOT
 
-![TC-385: Prompts of all Oh My Zsh themes in a real repository](images/tc-385.webp)
+![TC-386: Prompts of all Oh My Zsh themes in a real repository](images/tc-386.webp)
 
-## TC-386 Exit codes of real commands
+## TC-387 Exit codes of real commands
 
 **✅ Passed** · 15.5 s
 
@@ -361,9 +376,9 @@
 
 - ✅ 26 real commands: the same exit code as bash itself reports
 
-![TC-386: Exit codes of real commands](images/tc-386.webp)
+![TC-387: Exit codes of real commands](images/tc-387.webp)
 
-## TC-387 Screens of real programs, compared with tmux
+## TC-388 Screens of real programs, compared with tmux
 
 **✅ Passed** · 36.9 s
 
@@ -384,9 +399,9 @@
 - ✅ ls in colour: the 49 lines are the same as in tmux
 - ✅ Midnight Commander: the 49 lines are the same as in tmux
 
-![TC-387: Screens of real programs, compared with tmux](images/tc-387.webp)
+![TC-388: Screens of real programs, compared with tmux](images/tc-388.webp)
 
-## TC-388 A real documentation tree with many small files, both ways
+## TC-389 A real documentation tree with many small files, both ways
 
 **✅ Passed** · 10.1 s
 
@@ -402,9 +417,9 @@
 - ✅ download of the same tree: every checksum is right
 - ✅ the terminal and its connection still work
 
-![TC-388: A real documentation tree with many small files, both ways](images/tc-388.webp)
+![TC-389: A real documentation tree with many small files, both ways](images/tc-389.webp)
 
-## TC-389 Compare: real changes, against git
+## TC-390 Compare: real changes, against git
 
 **✅ Passed** · 2.0 s
 
@@ -417,9 +432,9 @@
 
 - ✅ 222 real changes (6187 lines): as many lines added and removed as git diff --minimal finds
 
-![TC-389: Compare: real changes, against git](images/tc-389.webp)
+![TC-390: Compare: real changes, against git](images/tc-390.webp)
 
-## TC-390 Knowledge: the real Kubernetes documentation
+## TC-391 Knowledge: the real Kubernetes documentation
 
 **✅ Passed** · 15.5 s
 
@@ -436,9 +451,9 @@
 - ✅ search for the title of 300 pages: the page itself is among the first three for 300, first for 298
 - ✅ the slowest search takes 0.17 s
 
-![TC-390: Knowledge: the real Kubernetes documentation](images/tc-390.webp)
+![TC-391: Knowledge: the real Kubernetes documentation](images/tc-391.webp)
 
-## TC-391 MOP validator: real runbooks
+## TC-392 MOP validator: real runbooks
 
 **✅ Passed** · 0.3 s
 
@@ -452,9 +467,9 @@
 - ✅ 119 real runbooks are checked without an error in 0.2 s
 - ✅ 45 kubectl, curl and systemctl lines in their code blocks: every one is seen as a command
 
-![TC-391: MOP validator: real runbooks](images/tc-391.webp)
+![TC-392: MOP validator: real runbooks](images/tc-392.webp)
 
-## TC-392 Context on the tab: from the output of commands
+## TC-393 Context on the tab: from the output of commands
 
 **✅ Passed** · 9.0 s
 
@@ -481,9 +496,9 @@
 - ✅ a switch without an answer: the old value gets a question mark
 - ✅ other tabs show nothing they do not know
 
-![TC-392: Context on the tab: from the output of commands](images/tc-392.webp)
+![TC-393: Context on the tab: from the output of commands](images/tc-393.webp)
 
-## TC-393 Context on the tab: reported by the shell
+## TC-394 Context on the tab: reported by the shell
 
 **✅ Passed** · 11.3 s
 
@@ -508,9 +523,9 @@
 - ✅ ... and is right again after Enter
 - ✅ the text is inside its tab
 
-![TC-393: Context on the tab: reported by the shell](images/tc-393.webp)
+![TC-394: Context on the tab: reported by the shell](images/tc-394.webp)
 
-## TC-394 Context on the tab: other shells, prompts and odd cases
+## TC-395 Context on the tab: other shells, prompts and odd cases
 
 **✅ Passed** · 15.5 s
 
@@ -538,9 +553,9 @@
 - ✅ right-click: copy, switch and set, all through the library
 - ✅ a closed connection shows nothing
 
-![TC-394: Context on the tab: other shells, prompts and odd cases](images/tc-394.webp)
+![TC-395: Context on the tab: other shells, prompts and odd cases](images/tc-395.webp)
 
-## TC-395 Live tabs: running, failed, root and another host
+## TC-396 Live tabs: running, failed, root and another host
 
 **✅ Passed** · 12.4 s
 
@@ -564,9 +579,9 @@
 - ✅ nothing else to say: the folder
 - ✅ all tabs have the same height
 
-![TC-395: Live tabs: running, failed, root and another host](images/tc-395.webp)
+![TC-396: Live tabs: running, failed, root and another host](images/tc-396.webp)
 
-## TC-396 Clean look: thin tabs with the one fact that matters
+## TC-397 Clean look: thin tabs with the one fact that matters
 
 **✅ Passed** · 12.3 s
 
@@ -593,9 +608,9 @@
 - ✅ one click brings everything back
 - ✅ it is in the box at the top too
 
-![TC-396: Clean look: thin tabs with the one fact that matters](images/tc-396.webp)
+![TC-397: Clean look: thin tabs with the one fact that matters](images/tc-397.webp)
 
-## TC-397 Live tabs: readable in every theme
+## TC-398 Live tabs: readable in every theme
 
 **✅ Passed** · 4.1 s
 
@@ -607,4 +622,4 @@
 
 - ✅ the text can be read in every theme
 
-![TC-397: Live tabs: readable in every theme](images/tc-397.webp)
+![TC-398: Live tabs: readable in every theme](images/tc-398.webp)

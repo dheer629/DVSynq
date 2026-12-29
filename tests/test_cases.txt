@@ -423,6 +423,7 @@ dvsynq|CLI: every other option|Run each command with each of its other options;A
 
 [Slim window]
 slim|The default window has few controls|Start a new installation;Count the buttons and fields;Open two sessions and count again
+slim|Start on a slow PC|Let one script after the other arrive late;Check that the window starts each time
 slim|The box finds hosts, commands and actions|Press Ctrl+Shift+P and Ctrl+T in a terminal;Search 14 things by name or by purpose;Press Escape;Click elsewhere
 slim|The box connects|Type addresses in six forms;Press Enter;Type an unknown name;Choose a tab that is open
 slim|Nothing chosen in the box runs by itself|Choose a saved command and a library command;Read the prompt;Ask Brain with ?;Open a terminal while typing in the box or the chat

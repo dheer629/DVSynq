@@ -4,7 +4,7 @@
 
 ## TC-060 Menus: an underlined letter on every entry
 
-**✅ Passed** · 5.5 s
+**✅ Passed** · 5.8 s
 
 **Steps**
 
@@ -21,7 +21,7 @@
 - ✅ Alt+E, edit: each of 9 entries has its own underlined letter
 - ✅ Alt+E, edit: every letter runs its own entry
 - ✅ Alt+E, edit: the letter is part of the name
-- ✅ Alt+V, view: each of 22 entries has its own underlined letter
+- ✅ Alt+V, view: each of 21 entries has its own underlined letter
 - ✅ Alt+V, view: every letter runs its own entry
 - ✅ Alt+V, view: the letter is part of the name
 - ✅ Alt+S, session: each of 13 entries has its own underlined letter
@@ -48,7 +48,7 @@
 
 ## TC-061 Right-click menus: an underlined letter on every entry
 
-**✅ Passed** · 5.2 s
+**✅ Passed** · 5.4 s
 
 **Steps**
 
@@ -89,7 +89,7 @@
 
 ## TC-062 Menus and key tips never type into the terminal
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.4 s
 
 **Steps**
 
@@ -114,7 +114,7 @@
 
 ## TC-063 Alt: a key on every button and field
 
-**✅ Passed** · 5.8 s
+**✅ Passed** · 6.0 s
 
 **Steps**
 
@@ -144,7 +144,7 @@
 
 ## TC-064 Alt in dialogs: a key on every option
 
-**✅ Passed** · 9.2 s
+**✅ Passed** · 9.4 s
 
 **Steps**
 
@@ -381,7 +381,7 @@
 
 ## TC-072 Keys are readable in every theme
 
-**✅ Passed** · 11.9 s
+**✅ Passed** · 12.0 s
 
 **Steps**
 
@@ -396,7 +396,7 @@
 
 ## TC-073 Every shortcut does what it did before
 
-**✅ Passed** · 102.5 s
+**✅ Passed** · 103.3 s
 
 **Steps**
 

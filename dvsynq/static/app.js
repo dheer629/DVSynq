@@ -2587,6 +2587,8 @@ setInterval(renderStatus, 5000);
 
 try { $("#agent-input").value = localStorage.getItem("dvsynq_draft") || ""; } catch (e) { /* private mode */ }
 (async function boot() {
+  // the scripts after this one may still be on their way (slow disk, virus scanner). Without them the start would stop halfway and the window stay empty
+  if (document.readyState === "loading") await new Promise(r => document.addEventListener("DOMContentLoaded", r, { once: true }));
   try {
     S.state = await api("/api/state");
   } catch (e) { document.body.innerHTML = `<p style="padding:30px">Cannot reach the DVSynq engine: ${esc(e.message)}</p>`; return; }

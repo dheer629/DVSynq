@@ -2,6 +2,11 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.5.2 (2026-12-29)
+
+- **Blank window at the start, the cause:** the page began before all its scripts had arrived. When one came late, for example on a slow disk or because of a virus scanner, the start stopped halfway and the window stayed empty. This was so since 1.3.0. The page now waits for all scripts. A test lets every script come late once.
+- The second attempt of 1.5.1 stays as a safety net. It did not remove the cause.
+
 ## 1.5.1 (2026-12-29)
 
 - **Blank window at the start:** now and then Windows opens the window without loading the page. DVSynq waited 40 seconds and then offered Edge. Now it loads the page again by itself after 8 seconds. A page that is only slow gets 20 seconds. A launch test on Windows starts with a blank window and checks this.

@@ -49,6 +49,7 @@ async def check(browser, mode: str, password: str) -> tuple[int, list]:
     async def press(k):
         await js(RESET, mode)
         await pg.wait_for_timeout(120)
+        await pg.wait_for_function("S.tabs.get(S.active)?.info.status === 'connected'", timeout=30000)
         await js("S.tabs.get(S.active).term.focus()")
         await pg.wait_for_timeout(60)
         before, n = await js(SIG), len(core.tabs.tabs)

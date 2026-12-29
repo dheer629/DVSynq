@@ -5,6 +5,7 @@
 | Symptom | What to do |
 |---|---|
 | Nothing appears | Start **DVSynq AI (debug start - shows errors)** from the Start menu. It shows every message. The log is `%APPDATA%\DVSynq\logs\startup.log`. |
+| The window stays empty | Install 1.5.2 or later. Versions 1.3.0 to 1.5.1 could do this on a slow start |
 | "Native window unavailable" | Install the Microsoft Edge WebView2 Runtime, or run `DVSynq.exe --browser` |
 | `dvsynq` is not found | Run Setup again, select **Add the dvsynq command to PATH**, and open a new console |
 
