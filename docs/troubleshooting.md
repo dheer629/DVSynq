@@ -5,6 +5,7 @@
 | Symptom | What to do |
 |---|---|
 | Nothing appears | Start **DVSynq AI (debug start - shows errors)** from the Start menu. It shows every message. The log is `%APPDATA%\DVSynq\logs\startup.log`. |
+| The window stays empty | Install 1.5.2 or later. Versions 1.3.0 to 1.5.1 could do this on a slow start |
 | "Native window unavailable" | Install the Microsoft Edge WebView2 Runtime, or run `DVSynq.exe --browser` |
 | `dvsynq` is not found | Run Setup again, select **Add the dvsynq command to PATH**, and open a new console |
 
@@ -27,7 +28,7 @@
 | Strange characters | Set the encoding of the session. Older devices may need `latin-1`. |
 | Ctrl keys do not reach vim or nano | Turn on **Edit → Pass Ctrl and Alt keys to shell** |
 | A panel disappeared | Open it from **View**, or press **Ctrl+Shift+0** |
-| The command deck copies instead of typing | The prompt is not free, holds text already, or does not end in `$`, `#`, `%`, `>` or `❯`. Paste the command yourself. |
+| A command is copied instead of typed | The prompt is not free, holds text already, or does not end in `$`, `#`, `%`, `>` or `❯`. Paste the command yourself. |
 | No question before a red command | The session is not marked. Right-click the tab and choose **Production system**. See [what the guard cannot see](devops-tools.md#production-guard). |
 | X11 programs show nothing | Start an X server such as VcXsrv, and turn on X11 in the session |
 

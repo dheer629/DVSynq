@@ -32,6 +32,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+os.environ.setdefault("DVSYNQ_UI", "minimal")                # the view of a new installation
 from ui_sweep import PW  # noqa: E402
 from dvsynq import __version__  # noqa: E402
 from dvsynq.__main__ import _free_port, start_server  # noqa: E402
@@ -224,6 +225,10 @@ async def run(out: Path):
 
     async def t_basic(r):
         T["gw"] = tab = await open_tab(gw)
+        for _ in range(100):                                  # the forwards start just after the session
+            if len(tab.tunnels) == 3 and all(x.running for x in tab.tunnels):
+                break
+            await asyncio.sleep(0.05)
         S(r, "gateway connected with its three forwards running", tab.status == "connected" and len(tab.tunnels) == 3
           and all(t.running for t in tab.tunnels), [t.describe() for t in tab.tunnels])
         body = await blocking(http_get, P["gw_l"], "/L")
@@ -327,6 +332,10 @@ async def run(out: Path):
                                    {"type": "D", "listen_port": P["ec2_d"]},
                                    {"type": "R", "listen_port": P["ec2_r"], "dest_host": "127.0.0.1", "dest_port": web}]})
         tab = await open_tab(s, None)
+        for _ in range(100):                                  # the forwards start just after the session
+            if len(tab.tunnels) == 3 and all(x.running for x in tab.tunnels):
+                break
+            await asyncio.sleep(0.05)
         S(r, "key-only server with a .ppk key: connected, three forwards running", tab.status == "connected"
           and len(tab.tunnels) == 3 and all(t.running for t in tab.tunnels), tab.reason)
         S(r, "-L over the .ppk session", TOKEN.encode() in await blocking(http_get, P["ec2_l"], "/ec2"))

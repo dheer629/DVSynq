@@ -13,16 +13,19 @@ The [test report](test-report/README.md) shows every feature, every test case wi
 | `ui_sweep` | Sessions, tabs, search, text tools, themes, settings |
 | `chat_sweep` | Queue, Send now, approval cards, colours, opening sessions, versions, reload |
 | `aiswitch_sweep` | AI features off: nothing AI is left in the window, no request leaves, all else works. On again: all is as before |
-| `future_sweep` | The futuristic look: values are true, no line is hidden, large output is as quick as without it, themes and high contrast |
-| `devops_sweep` | Command deck, Ctrl + click, tables and JSON, production guard, time, context and jumping. Nothing runs by itself |
+| `future_sweep` | Info line, futuristic look and the ten new themes: values are true, no line is hidden, large output is as quick as without them, contrast of every text |
+| `slim_sweep` | The default window: the box at the top, menus, windows with pages, Diagnose, Multi-tab. Nothing chosen in the box runs by itself |
+| `devops_sweep` | Command library, Ctrl + click, tables and JSON, production guard, time, context and jumping. Nothing runs by itself |
 | `help_sweep` | The Help window: every tab, the search, every button, all menu entries explained, with and without AI |
 | `realdata_sweep` | Real public data: server logs of 16 systems from [loghub](https://github.com/logpai/loghub) command pages from [tldr](https://github.com/tldr-pages/tldr) and command outputs from [jc](https://github.com/kellyjonbrazil/jc), fetched at fixed versions. Transfer, terminal, filter, log analysis, Safe diagnosis, Memory search, session log, tables, errors, names and the search of the command builder are compared with the files, `grep` and the experts' labels |
+| `realuse_sweep` | Real programs and documents: all Oh My Zsh themes, exit codes, screens of vim, less, nano, git and Midnight Commander against tmux, 1,860 files both ways, compare against git, search in the Kubernetes documentation, real runbooks |
+| `tabs_sweep` | Facts on the tabs and the clean look: Kubernetes context from commands, shells and prompts, running and failed commands, root, another host, contrast in every theme. With the real `kubectl` on GitHub |
 | `cluster_check` | Every reading Kubernetes command of the deck and the builder on a real cluster, and its output as a table. Runs on GitHub |
 | `capture_sweep` | Screenshots, hiding and blacking out, export of chats and terminal output |
 | `keys_sweep` | A key on every menu entry, button and option. Types every one of them |
 | `export_sweep` | Every kind of screenshot and export in every type. Opens each file and reads it back |
 | `ai_helpers_sweep` | All 16 provider protocols, approval modes, attachments |
-| `features_130_sweep` | Formatting, Page view, MultiExec, Safe diagnosis |
+| `features_130_sweep` | Formatting, Page view, mirrored typing, Safe diagnosis |
 | `tunnel_import_sweep`, `tunnel_matrix_sweep` | Imports and every kind of tunnel, with real traffic |
 | `rag_sweep`, `npp_ocr_sweep` | Document search, encodings, text recognition |
 | `run_e2e` | Questions to a live AI model. Needs an API key |

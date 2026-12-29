@@ -37,13 +37,6 @@ from dvsynq import __version__, brand  # noqa: E402
 from dvsynq.__main__ import _free_port, start_server  # noqa: E402
 
 LINKEDIN = "https://www.linkedin.com/in/dheeraj-vishwakarma-61350918"
-SPEC = [  # the user's product ecosystem table, verbatim
-    ("Main application", "DVSynq", "Intelligent terminal"), ("AI assistant", "DVSynq Brain", "Natural language to CLI"),
-    ("SSH manager", "DVSynq Connect", "Multi-session management"), ("File manager", "DVSynq Transfer", "SFTP and SCP"),
-    ("Kubernetes", "DVSynq Kube", "Cluster management"), ("Automation", "DVSynq Flow", "Workflow automation"),
-    ("Monitoring", "DVSynq Pulse", "Infrastructure monitoring"), ("Troubleshooting", "DVSynq Insight", "AI root cause analysis"),
-    ("Credential manager", "DVSynq Vault", "Secure credential storage"), ("Knowledge base", "DVSynq Memory", "Local RAG and command history"),
-    ("AI agents", "DVSynq Agents", "Assisted operations")]
 KUBE_STUB = r"""#!/bin/bash
 # kubectl stand-in used ONLY when this machine has no Kubernetes cluster (the CI run uses a real kind cluster)
 a="$*"
@@ -177,26 +170,22 @@ async def run(out: Path):
         async def b_about(r):
             await pg.click("#brand")
             await pg.wait_for_selector(".devcard")
-            rows = await W.js("[...document.querySelectorAll('.eco tr[data-k]')].map(t=>[...t.cells].slice(0,3).map(c=>c.innerText.trim()))")
-            S(r, "ecosystem table has the 11 modules exactly as specified", [tuple(x) for x in rows] == SPEC, rows)
             txt = await pg.inner_text(".modal")
-            for k in ("DVSynq.exe", "dvsynq.yaml", "dvsynq.db", "#07090D", "#00E5FF", "#A855F7", "Windows-native, local-first, AI-enabled", "Dheeraj Vishwakarma"):
-                S(r, f"identity shows {k}", k in txt)
+            for k in (f"v{__version__}", "Data folder", "Dheeraj Vishwakarma"):
+                S(r, f"About shows {k}", k in txt)
+            S(r, "and no table of invented product names", not [x for x in ("Connect", "Flow", "Pulse", "Insight", "Agents", "ecosystem") if x in txt])
             await pg.click("#ab-li"); await pg.wait_for_timeout(300)
             S(r, f"About -> Connect on LinkedIn opens {LINKEDIN}", await pg.locator(".toast >> text=dheeraj-vishwakarma").count() >= 1)
-        await W.step("Brand: About dialog - product ecosystem table + identity + LinkedIn", b_about)
+        await W.step("Brand: About dialog", b_about)
 
         async def b_eco_click(r):
-            await pg.click(".eco tr[data-k=kube]"); await pg.wait_for_timeout(400)
-            S(r, "clicking 'DVSynq Kube' opens the Kube panel", await W.js("panelVisible('kube')"))
-            await pg.click("#brand"); await pg.click(".eco tr[data-k=memory]"); await pg.wait_for_timeout(300)
-            S(r, "clicking 'DVSynq Memory' opens the Memory panel", await W.js("panelVisible('kb')"))
+            await W.close_modal()
             titles = await W.js("Object.fromEntries(Object.entries(PANELS).map(([k,v])=>[k,v.title]))")
-            S(r, "panel names: Connect, Flow, Brain, Transfer, Kube, Pulse, Memory",
-              [titles[k] for k in ("sessions", "snippets", "agent", "sftp", "kube", "pulse", "kb")] == ["Connect", "Flow", "Brain", "Transfer", "Kube", "Pulse", "Memory"], titles)
-            S(r, "Brain panel header 'DVSynq Brain', Vault and Insight in Tools", "DVSynq Brain" in await pg.inner_text("#rp-agent .rp-head")
-              and "DVSynq Vault" in await pg.inner_text("#side-tools") and "Insight" in await pg.inner_text("#side-tools"))
-        await W.step("Brand: ecosystem rows open their module; module names on every panel", b_eco_click)
+            S(r, "panels have plain names",
+              [titles[k] for k in ("sessions", "snippets", "agent", "sftp", "kube", "pulse", "kb")] == ["Sessions", "Snippets", "Brain", "Transfer", "Kubernetes", "Health", "Memory"], titles)
+            old = await W.js("(() => { document.querySelectorAll('.panel').forEach(p => p.hidden); return [...document.querySelectorAll('.panel')].map(p => p.textContent).join(' ').match(/DVSynq (Kube|Flow|Pulse|Insight|Agents|Connect|Transfer|Memory|Vault)/g); })()")
+            S(r, "no panel uses an invented name", not old, old)
+        await W.step("Brand: plain names on every panel", b_eco_click)
 
         async def b_theme(r):
             cls = await W.js("document.body.className")
@@ -259,7 +248,7 @@ async def run(out: Path):
             T["alpha"] = await open_tab("LONDON")
             await W.type_term("echo CONNECT_OK_$((6*7))\r")
             S(r, "LONDON connected to the real SSH host", await W.wait_text(T["alpha"].id, "CONNECT_OK_42"))
-        await W.step("DVSynq Connect: sessions by folder, open LONDON over SSH", m_connect)
+        await W.step("Sessions: sessions by folder, open LONDON over SSH", m_connect)
         async def m_reading(r):
             await W.js("showPanel('agent')")
             await pg.fill("#agent-input", "Plese check kubectl --namespace=prod")
@@ -303,7 +292,7 @@ async def run(out: Path):
             S(r, "upload over SFTP: byte-identical on the host", remote.exists() and sha(remote) == sha(f))
             d = await W.js(f"fetch('/api/sftp/{T['alpha'].id}/download?via=sftp&path=/home/opsuser/uploads/transfer_sftp.bin').then(async r=>[r.headers.get('X-DVSynq-Via'), (await r.arrayBuffer()).byteLength])")
             S(r, "download over SFTP returns the same size", d == ["sftp", 300000], d)
-        await W.step("DVSynq Transfer: SFTP upload + download (byte-identical)", m_transfer_sftp)
+        await W.step("File transfer: SFTP upload + download (byte-identical)", m_transfer_sftp)
 
         async def m_transfer_scp(r):
             await pg.select_option("#sftp-via", "scp")
@@ -328,7 +317,7 @@ async def run(out: Path):
             await W.js(f"post('/api/sftp/{T['alpha'].id}/op?via=scp', {{action:'delete', path:'/home/opsuser/uploads/scp-dir/moved.bin'}})")
             S(r, "delete in SCP mode", not Path("/home/opsuser/uploads/scp-dir/moved.bin").exists())
             await W.js("renderSftp()"); await pg.wait_for_timeout(700)
-        await W.step("DVSynq Transfer: SCP mode - list, upload, download, mkdir, move, edit, delete", m_transfer_scp)
+        await W.step("File transfer: SCP mode - list, upload, download, mkdir, move, edit, delete", m_transfer_scp)
 
         async def m_transfer_fallback(r):
             T["delta"] = await open_tab("DUBLIN-nosftp")
@@ -343,7 +332,7 @@ async def run(out: Path):
             S(r, "Auto mode uses SCP once the user chose it", lst.get("via") == "scp" and any(e["name"] == "shop-files.log" for e in lst["entries"]))
             d = await W.js(f"fetch('/api/sftp/{T['delta'].id}/download?path=/home/opsuser/logs/shop-files.log').then(async r=>[r.headers.get('X-DVSynq-Via'), await r.text()])")
             S(r, "download works on the no-SFTP host (via SCP)", d[0] == "scp" and d[1] == Path("/home/opsuser/logs/shop-files.log").read_text())
-        await W.step("DVSynq Transfer: host without SFTP subsystem -> SCP after the user chooses it", m_transfer_fallback)
+        await W.step("File transfer: host without SFTP subsystem -> SCP after the user chooses it", m_transfer_fallback)
 
         # =========================================================== Kube
         async def m_kube(r):
@@ -371,7 +360,7 @@ async def run(out: Path):
             cmd = await pg.inner_text("#kube-cmd")
             S(r, "pods view runs the literal command (no variables)", cmd.strip() == "$ kubectl get pods -n prod-demo -o wide", cmd)
             S(r, "pods: web Running", re.search(r"web-\S+\s+1/1\s+Running", pods) is not None, pods[:400])
-        await W.step("DVSynq Kube: health sweep + pods", m_kube)
+        await W.step("Kubernetes: health sweep + pods", m_kube)
 
         async def m_kube_logs(r):
             await pg.fill("#kube-pod", "crashy")
@@ -385,7 +374,7 @@ async def run(out: Path):
                   "previous container log not available" in txt and res.get("fallback_from", "").endswith("--previous --tail=300"), res.get("note"))
             S(r, "commands are literal (kubectl -n prod-demo logs crashy ...)",
               (res.get("fallback_from") or res.get("command")) == "kubectl -n prod-demo logs crashy --all-containers --timestamps --previous --tail=300", res.get("command"))
-        await W.step("DVSynq Kube: previous logs of the crash-looping pod (root cause)", m_kube_logs)
+        await W.step("Kubernetes: previous logs of the crash-looping pod (root cause)", m_kube_logs)
 
         async def m_kube_write(r):
             gen_before = subprocess.run(["su", "-", "opsuser", "-c", "kubectl -n prod-demo get deploy web -o jsonpath={.metadata.generation}"], capture_output=True, text=True).stdout.strip() if kube_real else "1"
@@ -404,7 +393,7 @@ async def run(out: Path):
             S(r, "switching hosts clears the Kubernetes target and result",
               await W.js("['ctx','ns','pod','deploy'].every(k => !$('#kube-'+k).value) && !KS.last && !$('#kube-out').textContent"))
             await W.js(f"activate('{T['alpha'].id}')")
-        await W.step("DVSynq Kube: changing actions are typed for review, never run; injection refused", m_kube_write)
+        await W.step("Kubernetes: changing actions are typed for review, never run; injection refused", m_kube_write)
 
         # =========================================================== Pulse
         async def m_pulse(r):
@@ -429,7 +418,7 @@ async def run(out: Path):
             S(r, "hostname and uptime reported", h.get("hostname") == tr["hostname"] and (h.get("uptime_s") or 0) > 0, h.get("hostname"))
             S(r, "the probe is visible in the terminal, not hidden", "loadavg" in W.lines(T["alpha"].id, 400))
             S(r, "overall state pill shown", (await pg.inner_text("#pulse-overall")).strip() in ("all healthy", "attention", "problem"))
-        await W.step("DVSynq Pulse: host health checked against /proc and df on the host", m_pulse)
+        await W.step("Health: host health checked against /proc and df on the host", m_pulse)
 
         async def m_pulse_grade(r):
             from dvsynq import pulse as P
@@ -438,7 +427,7 @@ async def run(out: Path):
             S(r, "98% memory and 97% disk -> crit", g["level"] == "crit" and g["mem_pct"] == 98.1 and g["disk_pct"] == 97, g)
             S(r, "failed systemd unit reported", "rke2-agent.service" in " ".join(g["issues"]), g["issues"])
             r["noshot"] = True
-        await W.step("DVSynq Pulse: thresholds (warn / crit) and failed units", m_pulse_grade)
+        await W.step("Health: thresholds (warn / crit) and failed units", m_pulse_grade)
 
         # =========================================================== Memory history / Flow / Insight
         async def m_memory(r):
@@ -465,7 +454,7 @@ async def run(out: Path):
             await pg.click(".hist-row code")
             S(r, "click puts the command back in the command bar", await pg.input_value("#cmd-input") == "echo MEMORY_CMDBAR_$((2+3))")
             await pg.fill("#cmd-input", "")
-        await W.step("DVSynq Memory: command history in dvsynq.db (command bar, Flow, Kube, Transfer)", m_memory)
+        await W.step("Memory: command history in dvsynq.db (command bar, Flow, Kube, Transfer)", m_memory)
 
         async def m_flow(r):
             await pg.click("[data-side=sessions]"); await pg.wait_for_timeout(150)
@@ -473,7 +462,7 @@ async def run(out: Path):
             S(r, "inactive dock tabs' close buttons can't be hit by a click on the tab", hidden_x)
             for _ in range(3):
                 await pg.click("[data-side=snippets]"); await pg.wait_for_timeout(120)
-                await pg.click("[data-side=tools]"); await pg.wait_for_timeout(120)
+                await W.js("showPanel('tools')"); await pg.wait_for_timeout(120)
             await pg.click("[data-side=snippets]"); await pg.wait_for_timeout(150)
             S(r, "switching Flow/Tools tabs repeatedly never closes a panel", await W.js("panelVisible('snippets') && findPanel('tools').where==='dock'"))
             txt = (await pg.inner_text("#side-snippets")).upper()
@@ -483,21 +472,21 @@ async def run(out: Path):
             S(r, "empty selection cannot broadcast", not await W.js("S.multiexec"))
             await W.js("document.querySelector('#mt-all').click()")
             await pg.click("#flow-multiexec"); await pg.wait_for_timeout(200)
-            S(r, "MultiExec toggled from Flow", await W.js("S.multiexec"))
+            S(r, "MultiExec toggled from the Snippets panel", await W.js("S.multiexec"))
             await pg.click("#flow-multiexec")
             await W.js("document.querySelector('#mt-none').click()")
             await pg.click("#flow-scripts"); await pg.wait_for_timeout(500)
-            S(r, "Python scripts opened from Flow", await pg.is_visible(".modal"))
+            S(r, "Python scripts opened from the Snippets panel", await pg.is_visible(".modal"))
             await W.close_modal()
-        await W.step("DVSynq Flow: snippets, macros, MultiExec and scripts in one panel", m_flow)
+        await W.step("Snippets, macros and scripts in one panel", m_flow)
 
         async def m_insight(r):
-            await pg.click("[data-side=tools]"); await pg.click("[data-tool=insight]")
-            opts = await W.js("[...document.querySelectorAll('[data-i]')].map(b=>b.dataset.i)")
-            S(r, "Insight offers 6 root-cause workflows", opts == ["screen", "pods", "pulse", "tunnel", "certs", "trace"], opts)
+            await W.js("showPanel('tools')"); await pg.click("[data-tool=insight]")
+            opts = await W.js("[...document.querySelectorAll('[name=dg]')].map(b=>b.value)")
+            S(r, "Diagnose offers places to look", {"screen", "host", "cluster", "tunnels", "certs", "trace"} <= set(opts), opts)
             await pg.screenshot(path=str(W.shots / "B_insight_dialog.png"))
             before = len(brain.requests)
-            await pg.click("#safe-start")
+            await pg.get_by_role("button", name="Check only the text").click()
             await pg.fill("#rca-input", "OOMKilled\ntoken=example-secret\nCrashLoopBackOff")
             await pg.click("#rca-preview")
             await pg.wait_for_selector("#rca-send")
@@ -505,24 +494,25 @@ async def run(out: Path):
             S(r, "Local review detects memory and restart signals without a model request",
               await pg.locator("#rca-signals [data-line]").count() == 2 and len(brain.requests) == before)
             await pg.locator(".rca [data-close]").click()
-            await W.js("insightDlg()")
-            await pg.click("[data-i=screen]")
-            await pg.wait_for_selector("#agent-log .msg.user >> text=DVSynq Insight", timeout=10000)
+            await W.js("diagnoseDlg()")
+            await pg.click("[name=dg][value=screen]")
+            await pg.locator(".dg .mf .primary").click()
+            await pg.wait_for_selector("#agent-log .msg.user >> text=find the root cause", timeout=10000)
             await pg.wait_for_selector("#agent-log .msg.ai >> text=OK:", timeout=40000)
-            S(r, "Insight hands the question to DVSynq Brain", True)
-        await W.step("DVSynq Insight: root-cause workflows -> Brain", m_insight)
+            S(r, "Diagnose hands the question to Brain", True)
+        await W.step("Diagnose: the question goes to Brain", m_insight)
 
         async def m_vault_brain(r):
-            await pg.click("[data-side=tools]"); await pg.click("[data-tool=identities]"); await pg.wait_for_timeout(300)
-            S(r, "Vault dialog opens from 'DVSynq Vault'", await pg.is_visible(".modal"))
+            await W.js("showPanel('tools')"); await pg.click("[data-tool=identities]"); await pg.wait_for_timeout(300)
+            S(r, "Vault opens from the Tools panel", await pg.is_visible(".modal"))
             await W.close_modal()
             await W.js("showPanel('agent')")
             first = await pg.inner_text("#agent-log .msg.ai >> nth=0")
-            S(r, "Brain greets as DVSynq Brain with the tagline and Agents", "DVSynq Brain" in first and "Think. Connect. Command." in first and "DVSynq Agents" in first, first[:200])
-            S(r, "approval selector is labelled for DVSynq Agents", "DVSynq Agents" in (await pg.get_attribute("#agent-mode", "title")))
+            S(r, "Brain says that every command needs approval", "Brain" in first and "approval" in first, first[:200])
+            S(r, "the approval selector has a name", "approval" in (await pg.get_attribute("#agent-mode", "title")))
             from dvsynq.ai.agent import SYSTEM_PROMPT
-            S(r, "agent system prompt carries the brand and every module", all(x in SYSTEM_PROMPT for x in ("DVSynq Brain", "DVSynq Agents", "Dheeraj Vishwakarma", "Kube", "Pulse", "Memory", "Transfer", "Flow", "Insight", "Vault")))
-        await W.step("DVSynq Vault + DVSynq Brain / Agents identity", m_vault_brain)
+            S(r, "the instructions of Brain name every panel", all(x in SYSTEM_PROMPT for x in ("DVSynq Brain", "Dheeraj Vishwakarma", "Kubernetes", "Health", "Memory", "Transfer", "Snippets", "Vault")))
+        await W.step("Vault and Brain", m_vault_brain)
 
         async def m_mop(r):
             from dvsynq import mop
@@ -530,7 +520,7 @@ async def run(out: Path):
             txt, html_, sh = mop.render(m, "txt").decode("utf-8-sig"), mop.render(m, "html").decode(), mop.render(m, "sh").decode()
             S(r, "MOP .txt footer: Generated by DVSynq AI (no personal name in documents)", "Generated by DVSynq AI" in txt and "Dheeraj" not in txt)
             S(r, "MOP .html and .sh carry the product brand only", "DVSynq AI" in html_ and "Dheeraj" not in html_ and "DVSynq AI" in sh and "Dheeraj" not in sh)
-            S(r, "MOP author defaults to DVSynq Agents", "DVSynq Agents" in txt)
+            S(r, "MOP author defaults to the product", "DVSynq AI" in txt)
             r["noshot"] = True
         await W.step("Brand on MOP exports (txt / html / sh)", m_mop)
 
@@ -695,7 +685,7 @@ async def run(out: Path):
             S(r, "Pulse table for both hosts", rc in (0, 1, 2) and "LONDON" in o and "DUBLIN-nosftp" in o and "load/cpu" in o, o[-500:])
             line = next((ln for ln in o.splitlines() if ln.strip().startswith("LONDON")), "")
             S(r, f"memory % / disk % columns match the host (~{tr['mem_pct']}% / {tr['disk_root']}%)", str(tr["disk_root"]) in line.split() or str(tr["disk_root"] + 1) in line.split() or str(tr["disk_root"] - 1) in line.split(), line)
-        await W.step("CLI: dvsynq monitor (DVSynq Pulse in the console)", c_monitor)
+        await W.step("CLI: dvsynq monitor (Health in the console)", c_monitor)
 
         async def c_transfer(r):
             f = out / "fixtures" / "cli_up.bin"; f.write_bytes(os.urandom(200_000))
@@ -713,7 +703,12 @@ async def run(out: Path):
         await W.step("CLI: dvsynq sftp / scp put + get (SHA-256) and SCP fallback", c_transfer)
 
         async def c_kube(r):
-            rc, o = await cli("kube", "LONDON", "-n", "prod-demo")
+            # As in the panel test: crashy is Running for two seconds after each restart, so look again
+            for attempt in range(3):
+                rc, o = await cli("kube", "LONDON", "-n", "prod-demo")
+                if not kube_real or rc == 1 or attempt == 2:
+                    break
+                await asyncio.sleep(3)
             card(r, "dvsynq kube LONDON -n prod-demo", rc, o)
             S(r, "health sweep in the console: crashy found, exit 1 (problem)", rc == 1 and "crashy" in o and "not running" in o, o[-500:])
             rc, o = await cli("kube", "LONDON", "previous", "-n", "prod-demo", "--pod", "crashy")
@@ -767,13 +762,18 @@ async def run(out: Path):
             S(r, "sftp --scp uses SCP", rc == 0 and "(scp)" in o and "shop-files.log" in o, o[-300:])
             for act, want in (("nodes", "STATUS"), ("pods", "crashy"), ("notrunning", "crashy"), ("restarts", "crashy"), ("events", ""), ("deploy", ""), ("svc", ""), ("pvc", ""), ("top", ""), ("contexts", ""), ("describe", "crashy"), ("logs", "")):
                 rc, o = await cli("kube", "LONDON", act, "-n", "prod-demo", "--pod", "crashy", "--tail", "20")
+                for _ in range(5):                         # the pod that crashes is really running for 2 s at each restart
+                    if want in o:
+                        break
+                    await asyncio.sleep(4)
+                    rc, o = await cli("kube", "LONDON", act, "-n", "prod-demo", "--pod", "crashy", "--tail", "20")
                 S(r, f"kube {act}", "Traceback" not in o and "$ kubectl" in o and want in o, o[-300:])
             p = await asyncio.create_subprocess_exec(sys.executable, "-m", "dvsynq", "--data-dir", str(data), "monitor", "--max", "1", "--watch", "5", cwd=str(ROOT), env=cli_env,
                                                      stdin=asyncio.subprocess.DEVNULL, stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.STDOUT)
             await asyncio.sleep(16)
             p.send_signal(2)
             o = (await asyncio.wait_for(p.communicate(), 20))[0].decode("utf-8", "replace")
-            S(r, "monitor --max 1 --watch repeats until Ctrl+C, and ends cleanly", o.count("DVSynq Pulse ·") >= 2 and "Traceback" not in o, o[-600:])
+            S(r, "monitor --max 1 --watch repeats until Ctrl+C, and ends cleanly", o.count("Health ·") >= 2 and "Traceback" not in o, o[-600:])
             z, other = out / "fixtures" / "all.json", out / "fixtures" / "other_pc"
             shutil.rmtree(other, ignore_errors=True)
             rc, o = await cli("config", "--export", str(z), "--passphrase", "correct horse")
@@ -797,7 +797,7 @@ async def run(out: Path):
         await W.step("CLI: every other option of every command", c_options)
 
 
-        # =========================================================== DVSynq Transfer - WinSCP-style dual pane
+        # =========================================================== File transfer - WinSCP-style dual pane
         LOC = Path(tempfile.mkdtemp(prefix="dvs_local_"))
         (LOC / "deploy-bundle" / "manifests").mkdir(parents=True)
         (LOC / "deploy-bundle" / "README.txt").write_text("bundle for LONDON\n")
@@ -819,7 +819,7 @@ async def run(out: Path):
             S(r, "panes are side by side in wide view", await W.js("(()=>{const a=document.querySelector('#xf-local').getBoundingClientRect(),b=document.querySelector('#xf-remote').getBoundingClientRect();return b.left>=a.right-2})()"))
             places = await W.js("[...document.querySelectorAll('#lc-places option')].map(o=>o.textContent)")
             S(r, "Places menu offers Home (and Desktop/Downloads/Documents where present)", "Home" in places, places)
-        await W.step("DVSynq Transfer: WinSCP-style dual pane - Local (this PC) | Remote, wide view", x_dual)
+        await W.step("File transfer: WinSCP-style dual pane - Local (this PC) | Remote, wide view", x_dual)
 
         async def x_drag_up(r):
             await pg.drag_and_drop("#lc-list tr[data-n='deploy-bundle']", "#sftp-list")
@@ -830,7 +830,7 @@ async def run(out: Path):
             q = await pg.inner_text("#xf-queue")
             S(r, "transfer queue shows files, folders, size and protocol", "3 file(s)" in q and "SFTP" in q, q)
             await pg.wait_for_selector("#sftp-list >> text=deploy-bundle", timeout=8000)
-        await W.step("DVSynq Transfer: drag a local folder onto Remote -> recursive upload", x_drag_up)
+        await W.step("File transfer: drag a local folder onto Remote -> recursive upload", x_drag_up)
 
         async def x_drag_down(r):
             (RUP / "server.log").write_text("2026-12-16 ERROR disk full on /data\n"); os.system(f"chown opsuser:opsuser {RUP / 'server.log'}")
@@ -842,7 +842,7 @@ async def run(out: Path):
             await pg.wait_for_timeout(2000)
             S(r, "dropping on a local folder row targets that folder (deploy-bundle/deploy-bundle)", (LOC / "deploy-bundle" / "deploy-bundle" / "manifests" / "app.yaml").exists())
             await W.js("renderLocal()"); await pg.wait_for_timeout(400)
-        await W.step("DVSynq Transfer: drag a remote file/folder onto Local -> download (folder-row targets)", x_drag_down)
+        await W.step("File transfer: drag a remote file/folder onto Local -> download (folder-row targets)", x_drag_down)
 
         async def x_multi(r):
             await pg.click("#lc-list tr[data-n='notes.txt'] td.n")
@@ -861,7 +861,7 @@ async def run(out: Path):
             await W.js(f"renderLocal({json.dumps(str(LOC / 'dl'))})"); await pg.wait_for_timeout(500)
             await pg.click("#sftp-list tr[data-n='notes.txt'] td.n"); await pg.keyboard.press("Control+c"); await pg.focus("#xf-local"); await pg.keyboard.press("Control+v"); await pg.wait_for_timeout(1500)
             S(r, "Ctrl+C in the Remote pane and Ctrl+V in the Local pane download the selection", (LOC / "dl" / "notes.txt").read_text() == "CHANGED locally\n")
-        await W.step("DVSynq Transfer: multi-select, Upload ->, overwrite confirm, Ctrl+C and Ctrl+V", x_multi)
+        await W.step("File transfer: multi-select, Upload ->, overwrite confirm, Ctrl+C and Ctrl+V", x_multi)
 
         async def x_nav(r):
             await W.js(f"renderLocal({json.dumps(str(LOC))})"); await pg.wait_for_timeout(400)
@@ -885,7 +885,7 @@ async def run(out: Path):
               tr.dispatchEvent(new DragEvent('dragstart',{dataTransfer:dt,bubbles:true}));v=dt.getData('DownloadURL');document.dispatchEvent(new DragEvent('dragend'));return v})()""")
             S(r, "remote files can be dragged out to Explorer/desktop (DownloadURL)", dl.startswith("application/octet-stream:") and "/download?path=" in dl, dl[:90])
             await W.js("S.sftp.path = '/home/opsuser/uploads'; renderSftp()"); await pg.wait_for_timeout(500)
-        await W.step("DVSynq Transfer: double-click navigation, New folder, drop from Explorer, drag out to Explorer", x_nav)
+        await W.step("File transfer: double-click navigation, New folder, drop from Explorer, drag out to Explorer", x_nav)
 
         async def x_scp(r):
             await W.js(f"S.sftp.tab = '{T['delta'].id}'; S.sftp.path = '/home/opsuser'; renderSftp()")
@@ -900,17 +900,17 @@ async def run(out: Path):
             want = sorted(x.name for x in Path("/home/opsuser/logs").glob("*"))
             S(r, "whole remote folder downloaded over SCP (drag)", got == want and got, got)
             await W.js(f"S.sftp.tab = '{T['alpha'].id}'; S.sftp.path = '/home/opsuser/uploads'; renderSftp()")
-        await W.step("DVSynq Transfer: folder download by drag on the host without SFTP (SCP)", x_scp)
+        await W.step("File transfer: folder download by drag on the host without SFTP (SCP)", x_scp)
 
         async def x_ai(r):
             (LOC / "ai").mkdir(exist_ok=True)
             await W.js(f"askAgent('Please download the remote folder /home/opsuser/uploads/deploy-bundle to {LOC / 'ai'}')")
             await pg.click("#agent-log button:has-text('Approve')", timeout=30000)
-            S(r, "the transfer asked for approval first (DVSynq Agents, ask mode)", True)
+            S(r, "the transfer asked for approval first (Brain, ask mode)", True)
             await pg.wait_for_selector("#agent-log .msg.ai >> text=XFER-AI-OK", timeout=40000)
             S(r, "DVSynq Brain downloaded the folder with transfer_files", (LOC / "ai" / "deploy-bundle" / "manifests" / "app.yaml").exists())
             S(r, "Brain's transfer is in the command history", any(x["source"] == "transfer" and "download" in x["command"] for x in core.history.search("deploy-bundle")))
-        await W.step("DVSynq Transfer with DVSynq Brain (transfer_files)", x_ai)
+        await W.step("File transfer with DVSynq Brain (transfer_files)", x_ai)
 
         # =========================================================== configuration export / import
         HOMEX = Path(tempfile.mkdtemp(prefix="dvs_home_"))
@@ -993,7 +993,7 @@ async def run(out: Path):
             await W.js("document.querySelectorAll('.overlay').forEach(o => o.remove())")
             await W.js("setUiMode('minimal')")
             await pg.wait_for_timeout(500)
-            S(r, "menu bar File / View / Tools / AI / Help shown", await pg.is_visible("#menubar [data-menu=file]") and await pg.is_visible("#menubar [data-menu=help]"))
+            S(r, "menu bar shown", await pg.is_visible("#menubar [data-menu=file]") and await pg.is_visible("#menubar [data-menu=help]"))
             S(r, "only the essentials: logo, menus, quick connect", not await pg.is_visible("#btn-view") and not await pg.is_visible(".right-toggles") and await pg.is_visible("#qc-target"))
             S(r, "hot-button toolbar hidden (View menu brings it back)", not await pg.is_visible("#hotbar"))
             await pg.click("#menubar [data-menu=file]")
@@ -1002,29 +1002,26 @@ async def run(out: Path):
             await pg.screenshot(path=str(W.shots / "M_minimal_file_menu.png"))
             await pg.click("#menubar [data-menu=view]")
             items = await pg.inner_text("#ctxmenu")
-            S(r, "View menu: quick-access toolbar on/off, show any panel or bar", "Quick-access toolbar" in items and "Hot-button toolbar" in items and "Transfer" in items)
+            S(r, "View menu: quick-access toolbar on/off, show any panel or bar", "Toolbar" in items and "Command bar" in items and "File transfer" in items)
             await pg.keyboard.press("Escape"); await W.js("$('#ctxmenu').classList.add('hidden')")
             names = await W.js("[...document.querySelectorAll('#menubar [data-menu]')].map(b=>b.innerText)")
-            S(r, "Windows-style menu bar: File Edit View Session Tools AI Window Help", names == ["File", "Edit", "View", "Session", "Tools", "AI", "Window", "Help"], names)
+            S(r, "Windows-style menu bar: File Edit View Session Tools Help", names == ["File", "Edit", "View", "Session", "Tools", "Help"], names)
             await pg.keyboard.press("Alt+e"); await pg.wait_for_timeout(200)
             em = await pg.inner_text("#ctxmenu")
             S(r, "Alt+E opens Edit (Copy, Paste, Find)", all(x in em for x in ("Copy", "Paste", "Find in this tab")), em[:200])
             await pg.keyboard.press("ArrowRight"); await pg.wait_for_timeout(200)
-            S(r, "arrow keys move to the next menu (View)", "Minimal look" in await pg.inner_text("#ctxmenu"))
+            S(r, "arrow keys move to the next menu (View)", "Futuristic look" in await pg.inner_text("#ctxmenu"))
             await pg.keyboard.press("Escape")
-            await pg.keyboard.press("Alt+w"); await pg.wait_for_timeout(200)
-            S(r, "Window menu lists the open tabs", "Next tab" in await pg.inner_text("#ctxmenu"))
-            await pg.keyboard.press("Escape")
-            await pg.click("#btn-quickbar"); await pg.wait_for_timeout(500)
-            S(r, "the ▾ Toolbar button expands the quick-access toolbar (menus stay)", await pg.is_visible("#btn-view") and await pg.is_visible("#hotbar") and await pg.is_visible("#menubar"))
+            await pg.keyboard.press("Control+F1"); await pg.wait_for_timeout(500)
+            S(r, "Ctrl+F1 shows the toolbar (menus stay)", await pg.is_visible("#btn-view") and await pg.is_visible("#hotbar") and await pg.is_visible("#menubar"))
             await pg.screenshot(path=str(W.shots / "M_quick_access_toolbar.png"))
-            await pg.keyboard.press("Control+F1"); await pg.wait_for_timeout(400)
-            S(r, "Ctrl+F1 minimises it again", not await pg.is_visible("#btn-view") and await pg.is_visible("#btn-quickbar"))
+            await pg.click("#btn-quickbar"); await pg.wait_for_timeout(400)
+            S(r, "its ▴ button hides it again", not await pg.is_visible("#btn-view") and not await pg.is_visible("#btn-quickbar"))
             await W.js("setUiMode('full')")
             await pg.wait_for_timeout(400)
             S(r, "full toolbar restored", await pg.is_visible("#btn-view") and await pg.is_visible("#hotbar"))
             await W.js("setUiMode('minimal')"); await pg.wait_for_timeout(400)
-        await W.step("Minimal look (SuperPuTTY style): menu bar + quick connect + sessions; View -> Full toolbar", ui_minimal)
+        await W.step("Slim view: menus, box and sessions; Ctrl+F1 for the toolbar", ui_minimal)
 
         await W.js("showPanel('kb')")
         await b.close()

@@ -2,9 +2,9 @@
 
 [Test report](README.md) · 5 test cases
 
-## TC-299 Turn AI features off while Brain waits for an approval
+## TC-324 Turn AI features off while Brain waits for an approval
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -17,14 +17,14 @@
 - ✅ while Brain works DVSynq asks first, and No changes nothing
 - ✅ Yes: the task stops
 - ✅ the command that waited for approval did not run
-- ✅ the Brain panel and the AI menu are gone
+- ✅ the Brain panel and the AI entries are gone
 - ✅ a message says where to turn them on again
 
-![TC-299: Turn AI features off while Brain waits for an approval](images/tc-299.webp)
+![TC-324: Turn AI features off while Brain waits for an approval](images/tc-324.webp)
 
-## TC-300 Off: no AI in any menu, panel, dialog or tooltip
+## TC-325 Off: no AI in any menu, panel, dialog or tooltip
 
-**✅ Passed** · 9.9 s
+**✅ Passed** · 10.1 s
 
 **Steps**
 
@@ -44,8 +44,6 @@
 - ✅ no AI in: menu session
 - ✅ menu tools: no line at the start, at the end or twice
 - ✅ no AI in: menu tools
-- ✅ menu window: no line at the start, at the end or twice
-- ✅ no AI in: menu window
 - ✅ menu help: no line at the start, at the end or twice
 - ✅ no AI in: menu help
 - ✅ palette, 'ai': only the switch
@@ -98,14 +96,14 @@
 - ✅ no AI in: shortcuts
 - ✅ safe diagnosis is open
 - ✅ no AI in: safe diagnosis
-- ✅ About lists only the other modules
+- ✅ About is open
 - ✅ Settings, AI agent: only the switch
 
-![TC-300: Off: no AI in any menu, panel, dialog or tooltip](images/tc-300.webp)
+![TC-325: Off: no AI in any menu, panel, dialog or tooltip](images/tc-325.webp)
 
-## TC-301 Off: no request leaves, whatever is pressed or sent
+## TC-326 Off: no request leaves, whatever is pressed or sent
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -125,11 +123,11 @@
 - ✅ nothing was sent to the provider
 - ✅ dvsynq ask in the console says that AI is off
 
-![TC-301: Off: no request leaves, whatever is pressed or sent](images/tc-301.webp)
+![TC-326: Off: no request leaves, whatever is pressed or sent](images/tc-326.webp)
 
-## TC-302 Off: everything else works
+## TC-327 Off: everything else works
 
-**✅ Passed** · 3.1 s
+**✅ Passed** · 2.9 s
 
 **Steps**
 
@@ -149,11 +147,11 @@
 - ✅ after a reload AI is still off
 - ✅ Save in Settings does not turn it on
 
-![TC-302: Off: everything else works](images/tc-302.webp)
+![TC-327: Off: everything else works](images/tc-327.webp)
 
-## TC-303 On again: chat, settings and panel as before
+## TC-328 On again: chat, settings and panel as before
 
-**✅ Passed** · 9.9 s
+**✅ Passed** · 9.7 s
 
 **Steps**
 
@@ -168,7 +166,7 @@
 - ✅ the switch in Settings works at once and shows the options
 - ✅ the Brain panel is back where it was
 - ✅ the chat is still there
-- ✅ the AI menu is back
+- ✅ the AI entries are back
 - ✅ Brain answers and still knows the chat
 - ✅ full look: the button next to the logo says AI ON or AI OFF and changes colour
 - ✅ full look: every open tab changes colour too
@@ -176,7 +174,7 @@
 - ✅ minimal look: the button next to the logo says AI ON or AI OFF and changes colour
 - ✅ minimal look: every open tab changes colour too
 - ✅ minimal look: the space bar turns it on again
-- ✅ View > AI features switches off and on
+- ✅ Tools > AI features switches off and on
 - ✅ the command palette too
 
-![TC-303: On again: chat, settings and panel as before](images/tc-303.webp)
+![TC-328: On again: chat, settings and panel as before](images/tc-328.webp)

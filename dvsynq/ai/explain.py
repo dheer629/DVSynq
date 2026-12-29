@@ -121,7 +121,7 @@ def _one(step: str) -> str:
             else:
                 args.append(w)
         obj = " ".join(args) or (re.search(r"\s-f\s+(\S+)", flags) or [None, "this"])[1]
-        text = table.get(verb, f"Runs {name} {verb}; not in DVSynq's list, so check what it does").format(o=_short(obj))
+        text = table[verb].format(o=_short(obj)) if verb in table else f"Runs {name} {_short(verb)}; not in DVSynq's list, so check what it does"
         for rx, t in ((r"\s(?:-n|--namespace)[= ]+(\S+)", "in namespace {0}"), (r"\s--context[= ]+(\S+)", "on cluster context {0}")):
             if m := re.search(rx, flags):
                 notes.append(t.format(m.group(1)))

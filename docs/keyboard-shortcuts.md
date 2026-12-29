@@ -16,7 +16,7 @@ Press **Ctrl+/** for a searchable list. It is a tab of the [Help window](getting
 
 | Keys | Action |
 |---|---|
-| Ctrl+T | Quick connect |
+| Ctrl+T | The box at the top |
 | Ctrl+N | New session |
 | Ctrl+Shift+O | Change settings of the current session |
 | Ctrl+Shift+D | Duplicate tab |
@@ -36,7 +36,7 @@ Press **Ctrl+/** for a searchable list. It is a tab of the [Help window](getting
 |---|---|
 | Ctrl+Shift+G | Grid view |
 | Ctrl+Shift+B | Multi-tab commands |
-| Ctrl+Shift+M | MultiExec |
+| Ctrl+Shift+M | Mirror typing to the selected terminals |
 
 ## Find and edit
 
@@ -51,7 +51,7 @@ Press **Ctrl+/** for a searchable list. It is a tab of the [Help window](getting
 | Ctrl+F2, F2, Shift+F2 | Set, next, previous bookmark |
 | Ctrl+Shift+L | Filter lines |
 | Ctrl+Shift+K | Compare tabs |
-| Ctrl+Shift+Y | Text workbench |
+| Ctrl+Shift+Y | Text tools |
 | Ctrl+Shift+J | Screenshot of this terminal |
 | Ctrl+Shift+F10, Ctrl+Shift+F11 | Screenshots of all tabs, of the DVSynq window |
 | Ctrl+Shift+F9 | Start, stop recording a macro |
@@ -68,7 +68,7 @@ Press **Ctrl+/** for a searchable list. It is a tab of the [Help window](getting
 
 | Keys | Action |
 |---|---|
-| Ctrl+Shift+Q | Command deck |
+| Ctrl+Shift+Q | Commands |
 | Ctrl+Shift+9 | Last output as a table or tree |
 | Ctrl + click | Commands for a pod, address, service or file in the output |
 | Ctrl+Alt+↑, Ctrl+Alt+↓ | Previous, next command in the output |
@@ -91,14 +91,16 @@ Press **Ctrl+/** for a searchable list. It is a tab of the [Help window](getting
 
 | Keys | Action |
 |---|---|
-| Ctrl+Shift+P | Command palette |
+| Ctrl+Shift+P | The box at the top: host, command or action |
+| ↑ ↓, Enter, Esc in the box | Choose, open, back to the terminal |
 | Ctrl+F1 | Toolbar |
 | F6, Shift+F6 | Next, previous part of the window |
 | F11 | Full screen |
 | Shift+F10, menu key | Right-click menu |
 | Alt, F10 | Show a key on every button and field |
-| Alt+F, E, V, S, T, A, W, H | Open a menu |
-| Ctrl+Shift+1 to Ctrl+Shift+8 | Show or hide Sessions, Tunnels, Snippets, Kube, Pulse, Memory, Documents, Transfer |
+| Alt+F, E, V, S, T, H | Open a menu |
+| Alt+A, Alt+W | Menu of Brain, menu of tabs and views. They have no button on the menu bar |
+| Ctrl+Shift+1 to Ctrl+Shift+8 | Show or hide Sessions, Tunnels, Snippets, Kubernetes, Health, Memory, Documents, Transfer |
 | Ctrl+plus, Ctrl+minus, Ctrl+0 | Text size |
 | Ctrl+Shift+Z | Terminals only |
 | Ctrl+Shift+0 | Reset panels |

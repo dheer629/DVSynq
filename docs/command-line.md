@@ -13,6 +13,7 @@ Setup can add `dvsynq` to your PATH. Open a new console after installing. Sessio
 | `dvsynq sftp web-01 ls /var/log` | Lists a remote folder |
 | `dvsynq sftp web-01 get /var/log/messages C:\Temp\messages` | Downloads a file |
 | `dvsynq sftp web-01 put C:\Temp\fix.yaml /home/ops/fix.yaml` | Uploads a file. `dvsynq scp` uses SCP. |
+| `dvsynq check-mop upgrade.docx` | [Checks a procedure](knowledge-and-documents.md#check-a-procedure-before-the-change). Exit code 1 when something must be fixed. `--reference`, `--report`, `--strict` and `--json` are optional |
 | `dvsynq history kubectl --unique` | Searches the command history |
 | `dvsynq config` | Shows the settings. `--path` prints the file. |
 | `dvsynq version` | Shows the version |

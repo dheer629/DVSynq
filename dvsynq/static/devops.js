@@ -4,15 +4,33 @@
 "use strict";
 
 // ---- reading the screen
-const PROMPT = /^((?:\([\w.\- ]{1,40}\) ?)?(?:\[[^\]\n]{1,90}\]|PS [^>\n]{1,160}|[A-Za-z]:\\[^>\n]{0,160}|[\w.\-]+@[\w.\-]+[^$#%>❯\n]{0,120}|(?:ba|z|k|da)?sh-[\d.]+|[\w.\-]{1,30}(?=[>=#$]))?[ ]?(?:[$#%❯➜>]|=[#>]) )(.*)$/;
-const splitPrompt = line => { const m = PROMPT.exec(line) || /^([A-Za-z]:\\[^>\n]{0,160}>)(.*)$/.exec(line); return m ? { head: m[1], cmd: m[2] } : null; };
+const PROMPT = /^((?:\((?:[\w.\- ]{1,40}|⎈[^)\n]{1,200})\) ?)?(?:\[[^\]\n]{1,90}\]|PS [^>\n]{1,160}|[A-Za-z]:\\[^>\n]{0,160}|[\w.\-]+@[\w.\-]+[^$#%>❯\n]{0,120}|(?:ba|z|k|da)?sh-[\d.]+|[\w.\-]{1,30}(?=[>=#$]))?[ ]?(?:[$#%❯➜>]|=[#>]) )(.*)$/;
+// Prompts of zsh and fish themes. Each has a mark that program output hardly ever has in this place
+const THEMED = [
+  /^([^\n]*\ue0b0 )(.*)$/,                                              // powerline: agnoster and its relatives
+  /^(➜ {1,2}[\w.\-]+@[\w.\-]+ {1,2}\S+ (?:git:\([^)\n]*\) (?:[^\w\s$#~\/.\-] )?)?)(.*)$/,
+  /^(➜ {2}\S+ (?:(?:git:)?\([^)\n]*\) (?:[^\w\s$#~\/.\-] )?)?)(.*)$/,                                                        // robbyrussell, the default of Oh My Zsh
+  /^([╰└][─-]*(?:\[[^\]\n]{1,60}\][─-]*(?: ?<[^>\n]{1,80}>)?[$#%>❯➤±➜]{0,2}|[$#%>❯➤±➜]{1,2}) )(.*)$/,              // two lines: bira, Kali. Not └── of tree
+  /^((?:(?=[^\n»⇒➤➭ᐅ]*[~\/@:‹(•])[^\n»⇒➤➭ᐅ]{0,120}[^\n»⇒➤➭ᐅ\w,;.])?[»⇒➤➭ᐅ] )(.*)$/,
+  /^((?=[^\n]{0,120}?(?:[~\/([‹]))(?:[\w.\-]+:(?=[\w~\/]))?(?:[~\/]?[\w.\-~]+(?:\/[\w.\-]*)*|~|(?:\[[^\]\n]{1,80}\])+) {0,2}(?:[(\[‹][\w.\-\/]+[^\w)\]›\n]{0,4}[)\]›])? ?[$%] )(.*)$/,     // ~/shop (main) $
+];
+const splitPrompt = line => {
+  if (!/[$#%❯➜>\ue0b0»⇒➤➭ᐅ╰└]/.test(line) || /^\s?-+> (?!%)/.test(line)) return null;      // -> Running in 3f2a
+  let m = /^[➜\ue0b0╰└]/.test(line) ? null : PROMPT.exec(line);
+  for (let i = 0; !m && i < THEMED.length; i++) m = THEMED[i].exec(line);
+  m ||= PROMPT.exec(line) || /^([A-Za-z]:\\[^>\n]{0,160}>)(.*)$/.exec(line);
+  return m ? { head: m[1], cmd: m[2] } : null;
+};
 function cursorLine(t) {
   const b = t.term.buffer.active; let y = b.baseY + b.cursorY, s = "";
   while (y > 0 && b.getLine(y)?.isWrapped) y--;
-  for (let i = y; i === y || b.getLine(i)?.isWrapped; i++) s += b.getLine(i)?.translateToString(false) ?? "";
+  for (let i = y; i === y || (i < b.length && b.getLine(i)?.isWrapped); i++) s += b.getLine(i)?.translateToString(false) ?? "";      // after a clear, xterm still hands out old lines beyond b.length
+  // a prompt on the right side (time, branch) is not part of the line
+  if (s.trimEnd().length >= t.term.cols - 2 && s.length <= t.term.cols) { const m = /^(.*?\S) {4,}\S(?:.{0,78}\S)?\s*$/.exec(s), at = b.cursorX; if (m && m[1].length <= at + 60 && s.slice(at).trimStart() !== s.slice(at)) s = m[1] + " "; }
   return { row: y, text: s.trimEnd() + (/ $/.test(s) ? " " : "") };
 }
-const promptKey = head => (/^(?:\([^)]*\) ?)?(\[?[\w.\-]+@[\w.\-]+|PS |[A-Za-z]:\\|[\w.\-]*)/.exec(head)?.[1] || "") + head.trim().at(-1);
+const lineAbove = t => { const c = cursorLine(t).row; return c ? t.term.buffer.active.getLine(c - 1)?.translateToString(true).replace(/ {4,}\S.*$/, "") || "" : ""; };
+const promptKey = head => /^➜/.test(head) ? "➜" : /^[╰└]/.test(head) ? head[0] : /\ue0b0/.test(head) ? "\ue0b0" : (/^(?:\([^)]*\) ?)?(\[?[\w.\-]+@[\w.\-]+|PS |[A-Za-z]:\\|[\w.\-]*)/.exec(head)?.[1] || "") + head.trim().at(-1);
 /** The commands on the screen: [{row, head, cmd, from, to}], from..to = its output as lines of logicalLines. */
 function screenCommands(t, lines = logicalLines(t)) {
   const now = splitPrompt(cursorLine(t).text), key = now ? promptKey(now.head) : null, out = [];
@@ -112,11 +130,11 @@ function deck(preset = {}) {
   const t = S.tabs.get(S.active), seen = t ? harvest(t) : {}, known = { ctx: t?.kube?.flag ? t.kube.ctx : "", ns: t?.kube?.ns || "", ...preset.values };
   let recent = []; try { recent = JSON.parse(localStorage.getItem("dvsynq_deck") || "[]"); } catch (e) { /* private mode */ }
   const areas = [...new Set(DECK.map(d => d.area))]; let area = "", list = [], cur = null;
-  const m = modal(`⌨ Command deck <span class="muted small">${DECK.length} commands. They are typed at your prompt; you press Enter</span>`, `<input id="dk-q" type="search" placeholder="Find: pod logs, restart, certificate, port …" aria-label="Find a command" spellcheck="false" autocomplete="off">
+  const m = family("commands", "library", modal(`⌨ Commands <span class="muted small">${DECK.length} commands. They are typed at your prompt; you press Enter</span>`, `<input id="dk-q" type="search" placeholder="Find: pod logs, restart, certificate, port …" aria-label="Find a command" spellcheck="false" autocomplete="off">
     <div id="dk-areas" class="row wrap">${["All", ...areas].map(a => `<button type="button" class="btn small" data-a="${a === "All" ? "" : a}">${a}</button>`).join("")}</div>
     <div class="dk"><div id="dk-list" role="listbox" aria-label="Commands"></div><div id="dk-side"><div class="form" id="dk-form"></div><label class="muted small">Command <span id="dk-risk"></span></label><pre class="out" id="dk-prev"></pre></div></div>`,
     [["Type at the prompt", "primary", () => use(c => typeCommand(c))], ["Copy", "", () => use(c => { clipWrite(c); toast("Copied", "ok", "", 1000); return true; })],
-     ["Save as snippet", "", () => use(async c => { S.state.snippets.push({ id: "u" + Date.now().toString(36), name: cur.title, command: c, folder: "Deck" }); saveSnippets(); toast("Saved in Snippets, folder Deck", "ok"); return true; })]], { wide: true });
+     ["Save as snippet", "", () => use(async c => { S.state.snippets.push({ id: "u" + Date.now().toString(36), name: cur.title, command: c, folder: "Deck" }); saveSnippets(); toast("Saved in Snippets, folder Deck", "ok"); return true; })]], { wide: true }));
   const el = s => $(s, m.el), vals = () => Object.fromEntries($$("[data-f]", m.el).map(i => [i.dataset.f, i.value]));
   function use(fn) {
     if (!cur) return false;
@@ -179,11 +197,11 @@ async function clickMenu(e, hit, t) {
   menu(e, [["Copy " + hit.name, () => clipWrite(hit.name)], "-",
     ...items.map((d, i) => { const open = /<[a-z ()]+>/.test(filled[i]);
       return [`${{ safe: "🟢", check: "🟠", danger: "🔴" }[riskOf(risks[i])] || ""} ${d.title.replace(/ \(.*\)$/, "")}${open ? "…" : ""}`, () => open ? deck({ values, kinds: [field] }) : typeCommand(filled[i], t)]; }), "-",
-    ["More in the command deck…", () => deck({ values, kinds: [field] })]], false);
+    ["More commands…", () => deck({ values, kinds: [field] })]], false);
 }
 function tokensAt(t, y) {                                  // y = buffer row (from 0); → [{kind, name, ns, start, end, row, parts}]
   const b = t.term.buffer.active; let row = y; while (row > 0 && b.getLine(row)?.isWrapped) row--;
-  const parts = []; for (let i = row; i === row || b.getLine(i)?.isWrapped; i++) { const l = b.getLine(i); if (!l) break; parts.push(l.translateToString(false)); }
+  const parts = []; for (let i = row; i === row || (i < b.length && b.getLine(i)?.isWrapped); i++) { const l = b.getLine(i); if (!l) break; parts.push(l.translateToString(false)); }
   const text = parts.join("").trimEnd(), out = [], free = (a, z) => !out.some(o => a < o.end && z > o.start);
   if (!text) return out;
   let head = "";
@@ -206,7 +224,8 @@ function tokensAt(t, y) {                                  // y = buffer row (fr
 function parseTables(text) {
   const lines = text.replace(/\r/g, "").split("\n").map(l => l.replace(/\t+/g, m => "  ".repeat(m.length)).trimEnd()), blocks = [[]];
   const rule = l => /^[\s|+\-=─═]+$/.test(l) && /[-=─═]/.test(l), words = l => [...l.matchAll(/\S+/g)].map(m => ({ w: m[0], a: m.index, z: m.index + m[0].length }));
-  for (const l of lines) { if (!l.trim()) { if (blocks.at(-1).length) blocks.push([]); continue; } if (/^(Active [A-Z]|Chain |Kernel )/.test(l) && blocks.at(-1).length) blocks.push([]); blocks.at(-1).push(l); }
+  for (const l of lines) { if (/^(Warning: |Defaulted container |Flag --|W\d{4} \d\d:)/.test(l)) continue;      // kubectl puts these above the table
+    if (!l.trim()) { if (blocks.at(-1).length) blocks.push([]); continue; } if (/^(Active [A-Z]|Chain |Kernel )/.test(l) && blocks.at(-1).length) blocks.push([]); blocks.at(-1).push(l); }
   const KNOWN = /^\s*(num\s+)?(pkts\s+bytes\s+)?target\s+prot\s+opt\b|^Filesystem\s|^\s*total\s+used\s+free\b|^Netid\s+State\b|^\s*[A-Z]*\s*PID\s|\bCPU\s+(%|intr|\S+\/s)/;
   // a line of names: no numbers, addresses, paths or assignments in it, and either capitals or numbers in the lines below
   const names = (l, below, b) => {
@@ -236,7 +255,7 @@ function parseTables(text) {
     const big = [...h.matchAll(/\S+(?: \S+)*/g)].map(m => ({ x: m.index, n: m[0] }));
     if (big.length > 1 && !/[a-z]{3}/.test(h.replace(/\(\w+\)/g, "")) && rows.every(l => big.every((c, i) => !i || l.length <= c.x || l[c.x - 1] === " "))) {
       const cut = rows.map(l => big.map((c, i) => l.slice(i ? c.x : 0, big[i + 1]?.x).trim())), half = c => c.n.split(" ").length;
-      if (!big.some((c, i) => half(c) > 1 && cut.every(r => r[i].split(/\s+/).length >= half(c)))) return { head: big.map(c => c.n), rows: cut };
+      if (!big.some((c, i) => half(c) > 1 && !/[/%]/.test(c.n) && cut.every(r => r[i].split(/\s+/).length >= half(c)))) return { head: big.map(c => c.n), rows: cut };
     }
     // 1. as many words as names in every line
     if (all.every(r => r.length === hw.length)) return { head: hw.map(x => x.w), rows: all.map(r => r.map(x => x.w)) };
@@ -365,7 +384,7 @@ window.addEventListener("keydown", e => {
 }, true);
 
 // ---- what happens in a terminal: production, time of a command, Kubernetes context
-const took = ms => ms < 9950 ? (ms / 1000).toFixed(1) + " s" : ms < 60000 ? Math.round(ms / 1000) + " s" : `${Math.floor(ms / 60000)} m ${Math.round(ms / 1000) % 60} s`;
+const took = ms => ms < 95 ? "<0.1 s" : ms < 9950 ? (ms / 1000).toFixed(1) + " s" : ms < 60000 ? Math.round(ms / 1000) + " s" : `${Math.floor(ms / 60000)} m ${Math.round(ms / 1000) % 60} s`;
 /** The colour of a command, at once. The engine is on this PC and answers in a few milliseconds; the key must not go out before the answer. */
 function riskNow(cmds) {
   const ask = cmds.filter(c => !riskSeen.has(c));
@@ -376,7 +395,8 @@ function prodQuestion(t, cmds) {
   if (!t.info.prod || S.settings.prod_guard === false) return true;
   const list = [...new Set(cmds.flatMap(c => [c.trim(), ...c.split("\n").map(x => x.trim())]).filter(Boolean))], rs = riskNow(list), red = list.filter((_, i) => rs[i] === "dangerous" || rs[i] === "unknown");
   if (!red.length) return true;
-  const show = red.reduce((a, b) => a.length <= b.length ? a : b).replace(/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/g, " ").slice(0, 600);
+  const whole = red.filter(c => !red.some(x => x !== c && x.startsWith(c)));                      // the screen may still lack the end of what was typed
+  const show = whole.reduce((a, b) => a.length <= b.length ? a : b).replace(/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/g, " ").slice(0, 600);
   return confirm(`PRODUCTION: ${t.info.title}\n\nThis command is NOT SAFE:\n\n${show}\n\nIt can delete, stop or restart something. Run it?`);
 }
 const ops = {
@@ -387,14 +407,17 @@ const ops = {
       if (/[\r\n]/.test(d)) {
         const pasted = d.length > 1 ? d : "", line = cursorLine(t).text, p = splitPrompt(line), cmds = [p ? p.cmd : line, (t.input || "") + pasted.replace(/\r/g, "\n")];
         if (!prodQuestion(t, cmds)) { t.term.focus(); return false; }
-        const echo = (p?.cmd || "").trim(), keys = (t.input || "").trim(), cmd = keys.startsWith(echo) ? keys : echo; t.input = "";     // typed faster than the server echoes: the keys know more
+        const echo = (p?.cmd || "").trim(), keys = (t.input || "").trim(), cmd = (keys && !t.edited) || keys.startsWith(echo) ? keys : echo; t.input = ""; t.edited = false;     // typed faster than the server echoes, or the shell shows a suggestion: the keys know more
         if (p && cmd) this.began(t, cmd, p.head);
+        else if (!p && t.run && keys.length > 3) this.unknown(t, keys);
         return true;
       }
+      if (d < " " && d !== "\b") t.edited = !/[\x03\x15\x04]/.test(d);             // Tab, Ctrl+W …: the shell changes the line, only the screen knows it
       if (d === "\x7f" || d === "\b") t.input = (t.input || "").slice(0, -1);
       else if (d === "\x03" || d === "\x15" || d === "\x04") t.input = "";
       else if (d >= " ") t.input = ((t.input || "") + d).slice(-20000);
-    } else if (d.startsWith("\x1b[200~")) t.input = ((t.input || "") + d.replace(/\x1b\[20[01]~/g, "").replace(/\r/g, "\n")).slice(-20000);
+    } else if (!d.startsWith("\x1b[200~")) t.edited = true;
+    else t.input = ((t.input || "") + d.replace(/\x1b\[20[01]~/g, "").replace(/\r/g, "\n")).slice(-20000);
     return true;
   },
   /** Commands from the command bar, snippets and buttons. */
@@ -408,10 +431,20 @@ const ops = {
     }
     return true;
   },
+  /** Text and Enter at a prompt that is not known. When the server has shown the text it was a command (a password is not shown), so the one before has ended. */
+  unknown(t, keys) {
+    const r = t.run, m = t.term.registerMarker(0);
+    setTimeout(() => {
+      const l = m && m.line >= 0 ? t.term.buffer.active.getLine(m.line)?.translateToString(true) : ""; m?.dispose();
+      if (t.run === r && l?.trimEnd().endsWith(keys)) { r.mark?.dispose(); t.run = null; hudDraw(t); }
+    }, 400);
+  },
   began(t, cmd, head) {
-    t.run = { cmd, key: promptKey(head), from: performance.now() }; t.took = null;
+    t.run?.mark?.dispose();
+    t.run = { cmd, key: promptKey(head), from: performance.now(), mark: t.term.registerMarker(0) }; t.took = null; t.code = null; t.cwd = null; t.done = null;
     const k = kubeOf(cmd);
     if (k.kube && (k.ctx || k.ns || !t.kube)) t.kube = { ctx: k.ctx || t.kube?.ctx || "", ns: k.ns || (k.ctx ? "" : t.kube?.ns) || "", flag: /--context/.test(cmd) || (!k.ctx && !!t.kube?.flag) };
+    paintTab(t);
   },
   /** Output arrived: when the prompt is back, the command is done. */
   output(t) {
@@ -420,14 +453,37 @@ const ops = {
     t.run.timer = setTimeout(() => {
       const r = t.run; if (!r || t.term.buffer.active.type === "alternate") return;
       const p = splitPrompt(cursorLine(t).text); if (!p || p.cmd.trim() || promptKey(p.head) !== r.key) return;
-      const ms = r.last - r.from; t.run = null; t.took = ms; hudDraw(t);
+      const ms = r.last - r.from; t.run = null; t.took = ms; t.done = { cmd: r.cmd, ms, code: t.code, errs: this.errors(t, r.mark) }; this.where(t); if (!(t.kubeSaid > r.from)) kubeAfter(t, r.cmd, r.mark); paintTab(t); r.mark?.dispose(); hudDraw(t);
       if (ms >= 15000 && (t.id !== S.active || document.hidden || !document.hasFocus())) toast(`${t.info.title}: finished after ${took(ms)}\n${r.cmd.slice(0, 120)}`, "ok", "", 15000);
     }, 150);
   },
-  hud(t, h) {
-    const k = t.kube, c = $(".hud-ctx", h), m = $(".hud-cmd", h);
-    c.textContent = k && (k.ctx || k.ns) ? `⎈ ${[k.ctx, k.ns].filter(Boolean).join(" / ")}` : "";
-    m.textContent = t.info.status !== "connected" ? "" : t.run ? (performance.now() - t.run.from > 1500 ? "⏱ " + took(performance.now() - t.run.from) + " …" : "") : t.took != null ? "⏱ " + took(t.took) : "";
+  /** Lines with an error between the command and its prompt, 3,000 lines at most. */
+  errors(t, mark) {
+    const b = t.term.buffer.active, end = b.baseY + b.cursorY; if (!mark) return 0;      // no line any more: cleared or scrolled away, so all that is left is output
+    let n = 0;
+    for (let y = Math.max(mark.line + 1, 0, end - 3000); y < end && n < 99;) {
+      let s = "", l = b.getLine(y);                       // a long line takes several rows: the word can be in any of them
+      do { s += l?.translateToString(!b.getLine(y + 1)?.isWrapped) ?? ""; l = b.getLine(++y); } while (l?.isWrapped && y < end);
+      if (ERROR_LINE.test(s)) n++;
+    }
+    return n;
+  },
+  /** Where am I: from the prompt on the last line. Kept while a command runs. */
+  where(t) {
+    const p = splitPrompt(cursorLine(t).text); if (!p) return;
+    if (t.run) t.run.inner = promptKey(p.head) !== t.run.key;      // ssh, sudo -i, a database: its own prompt waits for you
+    if (p.head === t.whereHead) return;
+    t.whereHead = p.head; const w = readPrompt(/^[╰└]/.test(p.head) ? lineAbove(t) + " " + p.head : p.head), told = t.cwd && w.host && (t.cwd.host === w.host || !t.cwd.host) ? t.cwd.dir : "";
+    t.homeHost ||= w.host; w.far = !!(w.host && t.homeHost && w.host !== t.homeHost); if (told && !/^[~\/]/.test(w.dir || "")) w.dir = told;      // what the prompt says itself comes first
+    t.where = w; kubeAtPrompt(t, p.head);
+  },
+  /** Shells that report by themselves: exit code of the last command (OSC 133 or 633) and folder (OSC 7). */
+  reports(t) {
+    // the first report after a command counts: a second one would be the code of the first
+    const code = d => { const m = /^D(?:;(\d+))?/.exec(d); if (m && m[1] !== undefined) { if (t.run) t.code ??= +m[1]; else if (t.done && t.done.code == null) { t.done.code = +m[1]; hudDraw(t); } } return false; };
+    t.term.parser.registerOscHandler(133, code); t.term.parser.registerOscHandler(633, code);
+    kubeReports(t);
+    t.term.parser.registerOscHandler(7, d => { const m = /^file:\/\/([^/]*)(\/.*)$/.exec(d); if (m) try { t.cwd = { host: m[1], dir: decodeURIComponent(m[2]) }; t.whereHead = ""; } catch (e) { /* not a folder */ } return false; });
   },
   links(t) {
     t.term.registerLinkProvider({ provideLinks(y, cb) {

@@ -14,13 +14,14 @@ import argparse
 import asyncio
 import json
 import os
-os.environ.setdefault("DVSYNQ_UI", "full")   # sweeps drive the full toolbar (sudo may drop the CI env); minimal look has its own steps
+os.environ.setdefault("DVSYNQ_UI", "minimal")   # the view of a new installation
 import shutil
 import statistics
 import sys
 import tempfile
 import time
 from pathlib import Path
+from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
@@ -155,6 +156,63 @@ async def run(out: Path):
             await W.close_modal()
         await W.step("Citations: open the document at the cited line + original file", s_cite)
 
+        async def s_corners(r):
+            import docx
+            import openpyxl
+            d = docx.Document()
+            d.add_heading("Gateway failover", 1)
+            d.add_heading("Rollback plan", 2)
+            t = d.add_table(2, 3)
+            for i, row in enumerate((("Host", "User", "Password"), ("web-gw-1", "admin", "Zx-Secr3t"))):
+                for j, x in enumerate(row):
+                    t.cell(i, j).text = x
+            w = openpyxl.Workbook()
+            w.active.title = "Prod hosts"
+            for row in (["Host", "Port", "Owner"], *[[f"web-{i}", 8000 + i, f"team {i % 5}"] for i in range(400)]):
+                w.active.append(row)
+            up = Path(tempfile.mkdtemp())
+            d.save(up / "failover.docx")
+            w.save(up / "hosts.xlsx")
+            key = "-----BEGIN RSA PRIVATE KEY-----\n" + "\n".join("MIIE" + "aB3x" * 15 for _ in range(40)) + "\n-----END RSA PRIVATE KEY-----"
+            (up / "keys.md").write_text("# Gurk access\n\n" + key + "\n\nafter the gurk key\n", encoding="utf-8")
+            (up / "long.md").write_text("# Long page\n\n" + "\n\n".join(f"Paragraph {i} about something" for i in range(200)) + "\n\n- drain the quokka node first\n\n" + "\n\n".join(f"End {i}" for i in range(80)), encoding="utf-8")
+            (up / "hindi.md").write_text("# सर्वर\n\nसर्वर को पुनः आरंभ करें\n", encoding="utf-8")
+            (up / "damaged.pdf").write_bytes(b"%PDF-1.4 broken")
+            (up / "evil.html").write_text("<h1>Portal</h1><p>quux page</p><script>window.top.__evil = 1</script>", encoding="utf-8")
+            await pg.set_input_files("#kb-upload", [str(x) for x in sorted(up.iterdir())])
+            await pg.wait_for_timeout(2500)
+            hits = await kbq("rollback web-gw-1") and core.kb.search("rollback web-gw-1")
+            S(r, "Word: the section and the whole row of the table are found", hits and hits[0]["heading"] == "Rollback plan" and "| web-gw-1 | admin | Zx-Secr3t |" in hits[0]["excerpt"], hits[:1])
+            hits = await kbq("web-399 port") and core.kb.search("web-399 port")
+            S(r, "Excel: a row far down, with the name of the sheet and its columns", hits and "Prod hosts" in hits[0]["heading"] and hits[0]["columns"].startswith("Host\tPort"), hits[:1])
+            hits = await kbq("पुनः आरंभ")
+            S(r, "a question in Hindi finds the page in Hindi", hits and hits[0]["doc"] == "user:hindi.md", hits[:1])
+            hits = await kbq("draining quokka nodes")
+            S(r, "draining nodes finds drain ... node", hits and hits[0]["doc"] == "user:long.md", hits[:1])
+            await pg.click("#kb-results .kbhit >> nth=0")
+            await pg.wait_for_selector(".overlay .kb-here")
+            await pg.wait_for_timeout(300)
+            S(r, "a Markdown page opens at the cited line, marked", "quokka" in await pg.inner_text(".overlay .kb-here") and await W.js("(e => { const r = e.getBoundingClientRect(); return r.top > 0 && r.bottom < innerHeight; })(document.querySelector('.overlay .kb-here'))"))
+            await pg.screenshot(path=str(W.shots / f"S{W.n:02d}a_markdown_place.png"))
+            await W.close_modal()
+            tool = core.agent.tools["kb_search"].fn
+            sent = core.masker().mask(json.dumps([await tool("gurk key access"), await tool("web-gw-1 password"), await core.agent.tools["kb_read"].fn("user:keys.md", 10, 8)], ensure_ascii=False))
+            S(r, "Brain gets neither the private key nor the password in the table", "aB3xaB3x" not in sent and "Zx-Secr3t" not in sent and "REDACTED" in sent, sent[:400])
+            await kbq("")
+            S(r, "a damaged file says so in the list", "damaged" in await pg.inner_text("#kb-results"))
+            resp = await pg.request.get(W.base + "/api/kb/doc?doc=user:evil.html&raw=1")
+            S(r, "a web page among the documents is never run", resp.headers["content-disposition"].startswith("attachment") and resp.headers.get("x-content-type-options") == "nosniff")
+            resp = await pg.request.get(W.base + "/api/kb/doc?raw=1&doc=" + quote("user:hindi.md"))
+            S(r, "the original of a page in Hindi can be downloaded", resp.status == 200 and "सर्वर" in (await resp.body()).decode("utf-8"), resp.status)
+            for _ in range(2):
+                await pg.click("#kb-add")
+                await pg.fill("#kb-t", "Restart notes")
+                await pg.fill("#kb-c", f"text number {_}")
+                await pg.click(".modal .btn.primary")
+                await pg.wait_for_timeout(600)
+            S(r, "two articles with one title are both kept", (core.kb.user_dir / "restart-notes.md").exists() and (core.kb.user_dir / "restart-notes-2.md").exists())
+        await W.step("Documents: corner cases", s_corners)
+
         async def s_live(r):
             f = core.kb.user_dir / "change_window_rules.md"
             f.write_text("# Change window rules\n\nProduction changes on BRAVO need a CAB ticket and a 30 minute zebra-freeze check.\n", encoding="utf-8")
@@ -199,6 +257,13 @@ async def run(out: Path):
             S(r, "answer quotes the literal command from the DOCX MOP", "patronictl -c /etc/patroni.yml failover --candidate shopdb-1" in ans, ans)
             S(r, "answer cites the source passage [doc:line]", "user:CHARLIE_ShopDB_failover_MOP.docx:" in ans, ans)
             calls = [t.get("function", {}).get("name") for q in brain.requests[-3:] for m in q["body"]["messages"] if m["role"] == "assistant" for t in (m.get("tool_calls") or [])]
+            S(r, "the source in the answer can be clicked", await pg.locator("#agent-log a.cite").count() > 0, await pg.inner_html("#agent-log"))
+            await pg.locator("#agent-log a.cite").last.click()
+            await pg.wait_for_selector(".overlay .kbdoc")
+            await pg.wait_for_timeout(300)
+            S(r, "... and opens the document at that line", "patronictl" in await W.js("[...document.querySelectorAll('.overlay .kbdoc .hl')].map(x => x.innerText).join(' ')"))
+            await pg.screenshot(path=str(W.shots / f"S{W.n:02d}b_source_opened.png"))
+            await W.close_modal()
             S(r, "agent used kb_search then kb_read (line range)", "kb_search" in calls and "kb_read" in calls, calls)
             await pg.screenshot(path=str(W.shots / f"S{W.n:02d}a_agent_rag_answer.png"))
         await W.step("Agent RAG answer with citation (OpenRouter / OpenAI protocol)", s_agent_openai)

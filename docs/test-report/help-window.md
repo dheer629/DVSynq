@@ -2,7 +2,7 @@
 
 [Test report](README.md) · 6 test cases
 
-## TC-286 Help: every tab
+## TC-305 Help: every tab
 
 **✅ Passed** · 4.4 s
 
@@ -35,9 +35,9 @@
 - ✅ the guide shows formatted text, not marks
 - ✅ Esc closes it, and nothing was sent to the server
 
-![TC-286: Help: every tab](images/tc-286.webp)
+![TC-305: Help: every tab](images/tc-305.webp)
 
-## TC-287 Help: one search for all tabs
+## TC-306 Help: one search for all tabs
 
 **✅ Passed** · 3.8 s
 
@@ -60,11 +60,11 @@
 - ✅ nothing found is said, and the text is not run as HTML
 - ✅ an empty search shows everything again
 
-![TC-287: Help: one search for all tabs](images/tc-287.webp)
+![TC-306: Help: one search for all tabs](images/tc-306.webp)
 
-## TC-288 Help: all features are explained
+## TC-307 Help: all features are explained
 
-**✅ Passed** · 0.1 s
+**✅ Passed** · 0.0 s
 
 **Steps**
 
@@ -77,11 +77,11 @@
 - ✅ and none is missing
 - ✅ the keys in the list are the keys in the menus
 
-![TC-288: Help: all features are explained](images/tc-288.webp)
+![TC-307: Help: all features are explained](images/tc-307.webp)
 
-## TC-289 Help: every button
+## TC-308 Help: every button
 
-**✅ Passed** · 16.8 s
+**✅ Passed** · 18.1 s
 
 **Steps**
 
@@ -91,7 +91,7 @@
 
 **Checked results**
 
-- ✅ 30 buttons in the tabs do their work without an error
+- ✅ 32 buttons in the tabs do their work without an error
 - ✅ Put in Brain writes the question and does not send it
 - ✅ every command has its colour
 - ✅ Copy leaves Help open
@@ -99,11 +99,11 @@
 - ✅ it is typed at the prompt and not run
 - ✅ Open starts the feature
 
-![TC-289: Help: every button](images/tc-289.webp)
+![TC-308: Help: every button](images/tc-308.webp)
 
-## TC-290 Help: command builder
+## TC-309 Help: command builder
 
-**✅ Passed** · 11.7 s
+**✅ Passed** · 11.8 s
 
 **Steps**
 
@@ -150,9 +150,9 @@
 - ✅ the command works on the server
 - ✅ what you used last is first the next time
 
-![TC-290: Help: command builder](images/tc-290.webp)
+![TC-309: Help: command builder](images/tc-309.webp)
 
-## TC-291 Help: without AI, small window, light theme
+## TC-310 Help: without AI, small window, light theme
 
 **✅ Passed** · 3.4 s
 
@@ -168,4 +168,4 @@
 - ✅ it also fits a small window and a light theme
 - ✅ asked again, the open window changes its tab
 
-![TC-291: Help: without AI, small window, light theme](images/tc-291.webp)
+![TC-310: Help: without AI, small window, light theme](images/tc-310.webp)

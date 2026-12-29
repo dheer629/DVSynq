@@ -14,13 +14,15 @@
 
 ![Three terminals in the grid view](images/grid-view.webp)
 
+![Two terminals side by side, after View → Split vertical](images/split-view.webp)
+
 These marks tell you where you are. They are independent of each other.
 
 | Mark | Meaning |
 |---|---|
-| **CURRENT** | The terminal that receives your typing |
+| Filled tab | The terminal that receives your typing. With the toolbar it also says **CURRENT** |
 | **NEW** | Output you have not seen yet |
-| Check mark | The tab is selected for commands to several hosts |
+| Check mark | The tab is selected for commands to several hosts. The boxes appear with Multi-tab |
 | **AI**, **NO AI** | AI features are [on or off](brain.md#turn-ai-off) |
 | **PROD** | A production system. DVSynq [asks before a red command](devops-tools.md#production-guard) |
 
@@ -39,6 +41,7 @@ Selecting text copies it, and a right-click pastes, as in PuTTY. **Shift+right-c
    |---|---|
    | **Collect** | Runs the command in all selected terminals at once and shows the results side by side. |
    | **Type** | Types the command into every selected terminal, for menus and interactive tools |
+   | **Mirror my typing** | Sends every key you type in the terminal to all of them. [How it works](automation.md#mirror-your-typing) |
 
 3. Check the number of targets, type the command and press Enter.
 
@@ -49,8 +52,6 @@ Lines that differ from the first host are highlighted. **Differences only** hide
 ![The multi-tab bar in Type mode with three targets](images/multi-tab.webp)
 
 Dangerous commands ask for confirmation. If a connection fails, check each terminal before you repeat a command, because some hosts may already have run it.
-
-To mirror every key you type, see [MultiExec](automation.md#multiexec).
 
 ## Find and replace
 
@@ -84,21 +85,25 @@ To sort output or read JSON, open it [as a table or a tree](devops-tools.md#outp
 
 ## Text tools
 
-**Ctrl+Shift+Y** opens the text workbench. It sorts, removes duplicates, formats JSON and YAML, encodes, converts times, and extracts IP addresses, pod names and errors. It opens and saves files in any common encoding and line ending.
+**Ctrl+Shift+Y** opens the text tools: **Workbench**, **Filter lines**, **Compare tabs**, **Regular expression** and **Token (JWT)**. The workbench sorts, removes duplicates, formats JSON and YAML, encodes, converts times, and extracts IP addresses, pod names and errors. It opens and saves files in any common encoding and line ending.
 
-![JSON formatted in the text workbench](images/text-workbench.webp)
+![JSON formatted in the workbench](images/text-workbench.webp)
 
-**Tools → Regex tester** shows matches and groups while you type, and writes the matching `grep` command.
+**Regular expression** shows matches and groups while you type, and writes the matching `grep` command.
 
 ![The regex tester with two matches](images/regex-tester.webp)
 
-**Tools** also has a JWT decoder and network tools such as ping, port check and DNS lookup. The JWT decoder shows the claims of a token but does not verify its signature.
+**Tools → Network tools** has ping, port check and DNS lookup. **Token (JWT)** shows the claims of a token but does not verify its signature.
+
+![Network tools: a port check](images/network-tools.webp)
+
+![The JWT decoder with the claims and the time left](images/jwt-decoder.webp)
 
 ## Read and format
 
 - **Ctrl+plus**, **Ctrl+minus** or **Ctrl+mouse wheel** changes the text size of all tabs. **Ctrl+0** resets it.
-- The format bar sets font, bold, italic, spacing and colours for earlier and new output. **Format → Save default** keeps them.
-- **Page view** shows the last 5,000 lines, or your selection, as a page with a reading font. It is a snapshot and does not update.
+- The format bar (**View → Format bar**) sets font, bold, italic, spacing and colours for earlier and new output. **Format → Save default** keeps them.
+- **Page view** (type it in the box at the top) shows the last 5,000 lines, or your selection, as a page with a reading font. It is a snapshot and does not update.
 
 ![Terminal output in Page view](images/page-view.webp)
 
@@ -124,11 +129,11 @@ The Screenshots window collects your pictures until you remove them or close DVS
 
 - **Hide IP addresses and user@host** covers them in terminal pictures. Other names stay visible.
 - Click a picture and drag over anything else that must not be seen. It is removed from the picture, not just covered.
-- Pictures you attach to Brain go to your AI provider. Text in pictures is not masked automatically.
+- Pictures you attach to Brain go to your AI provider. If DVSynq recognises a password, key or subscriber number in a picture, it sends only the text with that hidden. Text recognition can miss some, so look at the picture first.
 
 ## Export terminal output
 
-Choose **⇩** above the terminal, or **File → Export output of terminals**.
+Choose **File → Export output of terminals**.
 
 ![The Export terminal output window](images/export-terminals.webp)
 
@@ -150,5 +155,7 @@ An export contains what is still in the terminal's scrollback. To keep everythin
 ## Session logs
 
 Right-click a tab and start logging, or turn it on for a session in **Change Settings → Logging**. **File → Session logs** lists the recordings. They are stored in `%APPDATA%\DVSynq\logs`.
+
+![The list of session logs](images/session-logs.webp)
 
 Logs can contain passwords that someone typed or printed. Read them before you share them.

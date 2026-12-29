@@ -12,10 +12,10 @@ const TAB_COLOURS = ["#00E5FF", "#A855F7", "#2EE59D", "#FFB020", "#FF5D7A", "#3B
 
 function connectedTabs() { return S.order.filter(id => S.tabs.get(id).info.status === "connected"); }
 function setMultiTab(on) {
-  S.multiTab = !!on;
+  S.multiTab = !!on; S.barForMirror = false;
   $("#multibar").hidden = !S.multiTab;
   $("#btn-multitab").classList.toggle("on", S.multiTab);
-  document.documentElement.classList.toggle("cmdbar-off", !S.multiTab && (S.settings || {}).show_cmdbar === false);   // multi-tab needs the bar
+  applyBars();                                                                      // multi-tab needs the command bar
   requestAnimationFrame(() => S.tabs.forEach(fitTab));
   document.body.classList.toggle("multitab", S.multiTab);
   if (S.multiTab && !selectedTabs().length) { const a = S.active; if (a && S.tabs.has(a)) S.tabs.get(a).sel = true; }
@@ -29,7 +29,7 @@ function setMultiMode(m) {
 }
 function renderMultibar() {
   const chips = $("#mt-chips"); if (!chips) return;
-  $$("#mt-mode button").forEach(b => b.classList.toggle("on", b.dataset.m === S.multiMode));
+  $$("#mt-mode button").forEach(b => b.classList.toggle("on", b.dataset.m === "mirror" ? S.multiexec : b.dataset.m === S.multiMode));
   chips.innerHTML = S.order.map(id => {
     const t = S.tabs.get(id), i = t.info, c = i.color || "var(--mut)";
     return `<button type="button" class="mt-chip ${t.sel ? "on" : ""} ${i.status !== "connected" ? "off" : ""}" data-tid="${id}" style="--tc:${esc(c)}" title="${esc(i.title)} - ${esc(i.username ? i.username + "@" : "")}${esc(i.host || "")} [${esc(i.status)}]">${esc(i.title)}</button>`;
@@ -72,7 +72,7 @@ function renderDestinations() {
 $("#cmd-target").onchange = renderDestinations;
 $("#broadcast-stop").onclick = () => setMultiExec(false);
 $("#btn-multitab").onclick = () => setMultiTab(!S.multiTab);
-$("#mt-mode").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (b) setMultiMode(b.dataset.m); });
+$("#mt-mode").addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (b) b.dataset.m === "mirror" ? mirrorKeys() : setMultiMode(b.dataset.m); });
 $("#mt-chips").addEventListener("click", e => {
   const b = e.target.closest("[data-tid]"); if (!b) return;
   const t = S.tabs.get(b.dataset.tid); if (!t) return;
@@ -183,6 +183,8 @@ function updateTabCount() {
   const unread = S.order.filter(id => S.tabs.get(id).activity).length;
   $("#tab-finder").textContent = "Tabs " + S.order.length + (unread ? " · " + unread + " new" : "") + " ▾";
   $("#tab-finder").classList.toggle("unread", !!unread);
+  $("#tab-finder").classList.toggle("many", S.order.length > 6);
+  document.body.classList.toggle("has-sel", S.order.some(id => S.tabs.get(id).sel));
   $("#tab-results")?.dispatchEvent(new Event("refresh"));
 }
 $("#tab-finder").onclick = findTerminal;

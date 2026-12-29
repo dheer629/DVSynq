@@ -44,18 +44,23 @@ function sendUI() {
   wsSend({ t: "ui_state", active_tab: S.active, selected_tabs: selectedTabs(), view: S.view });
 }
 
+/** Writes output and tells the engine what is on the screen, so a flood waits on the server and not in this window (outbox.py). */
+function drawn(t, d) {
+  const n = d.length, tell = () => { t.told = (t.told || 0) + n; if (t.told >= 30000) { wsSend({ t: "ack", tab: t.id, n: t.told }); t.told = 0; } };
+  if (document.hidden) { t.term.write(d); tell(); } else t.term.write(d, tell);      // a minimized window draws late: do not hold the server up
+}
 function onEvent(m) {
   switch (m.t) {
-    case "out": { const t = S.tabs.get(m.tab); if (t) { t.term.write(m.d); hudData(t, m.d.length); if (m.tab !== S.active && !t.activity) { t.activity = true; markActivity(m.tab); } } break; }
+    case "out": { const t = S.tabs.get(m.tab); if (t) { drawn(t, m.d); hudData(t, m.d.length); if (m.tab !== S.active && !t.activity) { t.activity = true; markActivity(m.tab); } } break; }
     case "replay":
       ensureTab(m.tab);
       if (!S.active) activate(m.tab.id);
       S.tabs.get(m.tab.id).term.write(m.d);
       break;
-    case "tab_opened": ensureTab(m.tab); activate(m.tab.id); break;
+    case "tab_opened": ensureTab(m.tab); activate(m.tab.id, true); break;
     case "tab": ensureTab(m.tab); if (typeof panelVisible === "function" && panelVisible("tunnels")) renderTunnels(); break;
     case "tab_closed": removeTab(m.tab); break;
-    case "need_password": if (m.inline) { const t = S.tabs.get(m.tab); if (t) { activate(m.tab); t.term.focus(); } } else askPassword(m); break;
+    case "need_password": if (m.inline) { const t = S.tabs.get(m.tab); if (t) activate(m.tab, true); } else askPassword(m); break;
     case "sessions": S.state.sessions = m.data; renderSessions(); break;
     case "identities": S.state.identities = m.data; break;
     case "browser_auth": $("#a-prov")?.dispatchEvent(new CustomEvent("account", {detail: m})); break;
@@ -101,9 +106,19 @@ const THEMES = {
   nord: P("#2e3440", "#d8dee9", "#d8dee9", "#434c5e", ["#3b4252", "#bf616a", "#a3be8c", "#ebcb8b", "#81a1c1", "#b48ead", "#88c0d0", "#e5e9f0", "#4c566a", "#bf616a", "#a3be8c", "#ebcb8b", "#81a1c1", "#b48ead", "#8fbcbb", "#eceff4"]),
   "high-contrast": P("#000000", "#ffffff", "#ffff00", "#1aebff", ["#000000", "#ff6b6b", "#3ff23f", "#ffff00", "#6fa8ff", "#ff6bff", "#1aebff", "#ffffff", "#c0c0c0", "#ff8a8a", "#7dff7d", "#ffff80", "#9cc4ff", "#ff9cff", "#80f7ff", "#ffffff"]),
   matrix: P("#000800", "#33ff66", "#33ff66", "#0f4f1f", ["#001100", "#ff5555", "#33ff66", "#ccff66", "#33ccff", "#cc66ff", "#33ffcc", "#b7f7b7", "#336633", "#ff7777", "#66ff99", "#eeff99", "#66ddff", "#dd99ff", "#66ffdd", "#ffffff"]),
+  graphite: P("#17181a", "#e4e6e9", "#8ab4f8", "#36435a", ["#27292d", "#f28b82", "#81c995", "#e6c07b", "#8ab4f8", "#c9a5f7", "#78d0db", "#d5d8dc", "#7b8088", "#ffa29a", "#a0dcae", "#f5d695", "#adcbfa", "#dcc2fb", "#9ee1e9", "#ffffff"]),
+  paper: P("#fbf8f1", "#2b2721", "#94411f", "#e6d9b8", ["#2b2721", "#a8281e", "#3f6b2c", "#7f5500", "#2a5a94", "#83407f", "#1e6a6a", "#5f584b", "#7a7264", "#bf3428", "#467a30", "#8a5e00", "#336bb0", "#964c91", "#247676", "#2b2721"]),
+  arctic: P("#ffffff", "#17222e", "#0b63c4", "#c6defa", ["#17222e", "#bd2236", "#0e7048", "#875400", "#0b5fc0", "#7a3cb8", "#0a7078", "#526476", "#6e7f90", "#cf3348", "#12805a", "#946000", "#1f74d6", "#8d4fcb", "#0e7f88", "#17222e"]),
+  "deep-sea": P("#081e2b", "#dcedf3", "#2dd4bf", "#17506a", ["#123243", "#ff8080", "#4ade9b", "#f5c563", "#5cb8f5", "#c3a0ff", "#2dd4bf", "#cfe3ea", "#6d8f9e", "#ff9f9f", "#7eeab8", "#ffd98a", "#8ccdfa", "#d8c0ff", "#73e8d8", "#ffffff"]),
+  pine: P("#18201c", "#dfe6da", "#a3c585", "#3a5146", ["#27332d", "#ea8f80", "#a3c585", "#dfbd72", "#8fb8d8", "#cba6d0", "#87c5b8", "#d3dbce", "#75857b", "#f5a99c", "#bbd9a1", "#ecd193", "#afcfe6", "#dcc0e0", "#a8d8cd", "#ffffff"]),
+  ember: P("#1a1412", "#f3e6dc", "#ffa94d", "#5c3d22", ["#31251f", "#ff7f6e", "#a9cf6b", "#ffd166", "#82b1e8", "#e29ad0", "#7fcfc0", "#e6d6ca", "#8c766a", "#ff9f92", "#c2e08c", "#ffe08f", "#a6c9f2", "#efb8e1", "#a3e0d5", "#ffffff"]),
+  aurora: P("#0f0d1f", "#ebe8fa", "#7cf5c4", "#43357a", ["#211d3b", "#ff7fa3", "#7cf5a4", "#ffd479", "#80a8ff", "#c49bff", "#6fe6ee", "#dcd8f0", "#7c75a3", "#ff9dba", "#a5fbc2", "#ffe3a3", "#a9c4ff", "#d9bfff", "#9cf1f6", "#ffffff"]),
+  ink: P("#ffffff", "#111111", "#111111", "#d4d4d4", ["#111111", "#b3201f", "#17692c", "#7d5200", "#1d4f91", "#70367c", "#1b666b", "#595959", "#737373", "#c93a34", "#237d3b", "#8c5f00", "#2f66b0", "#864794", "#26777d", "#111111"]),
+  blueprint: P("#0d2649", "#eaf3ff", "#ffffff", "#33639f", ["#1a3b6b", "#ffa39a", "#8ff0b5", "#ffe07a", "#93c8ff", "#dcb8ff", "#85e8f2", "#dbe8f9", "#7f9cc4", "#ffbdb6", "#b2f7cd", "#ffeba6", "#b7daff", "#e9d1ff", "#aef1f7", "#ffffff"]),
+  "clear-sight": P("#12161b", "#eef2f5", "#f0e442", "#2d4d68", ["#242b33", "#ff9440", "#56b4e9", "#f0e442", "#8c9eff", "#e6a5cf", "#5fd6c0", "#dde3e9", "#7d8994", "#ffb27a", "#8accf2", "#f7ef86", "#b0bcff", "#f2c6e2", "#93e5d5", "#ffffff"]),
 };
 THEMES.light = THEMES["one-half-light"];
-// app theme -> [label, isLight, default terminal scheme, swatch colours]
+// app theme -> [label, isLight, default terminal scheme, swatch colours, style of the shapes: flat | line | pill | block | glow (app.css); none = as always]
 const APP_THEMES = {
   "dvsynq": ["DVSynq (brand default) – midnight black, cyan, violet", false, "dvsynq", ["#0D1118", "#07090D", "#00E5FF", "#A855F7"]],
   "system": ["System (follow Windows light/dark)", null, null, ["#ffffff", "#f3f3f3", "#0067c0", "#202020"]],
@@ -117,9 +132,20 @@ const APP_THEMES = {
   "nord": ["Nord", false, "nord", ["#2e3440", "#272c36", "#88c0d0", "#eceff4"]],
   "high-contrast": ["High contrast", false, "high-contrast", ["#000000", "#000000", "#1aebff", "#ffffff"]],
   "matrix": ["Matrix", false, "matrix", ["#051205", "#020a02", "#22c55e", "#b7f7b7"]],
+  "graphite": ["Graphite \u2013 neutral grey, quiet and flat", false, "graphite", ["#1b1c1f", "#141517", "#8ab4f8", "#e8e9eb"], "flat"],
+  "paper": ["Paper \u2013 warm white, for long reading", true, "paper", ["#fbf8f1", "#f4f0e7", "#94411f", "#2b2721"], "line"],
+  "arctic": ["Arctic \u2013 cool white with soft round shapes", true, "arctic", ["#ffffff", "#eef3f8", "#0b63c4", "#17222e"], "pill"],
+  "deep-sea": ["Deep sea \u2013 navy with teal, round", false, "deep-sea", ["#0b2331", "#071a26", "#2dd4bf", "#e1f0f5"], "pill"],
+  "pine": ["Pine \u2013 quiet green, easy on the eyes", false, "pine", ["#1b2420", "#151c18", "#a3c585", "#e2e8dd"], "flat"],
+  "ember": ["Ember \u2013 warm dark with amber blocks", false, "ember", ["#211916", "#181210", "#ffa94d", "#f5e9e0"], "block"],
+  "aurora": ["Aurora \u2013 violet and green with a glow", false, "aurora", ["#151228", "#0e0c1c", "#7cf5c4", "#ece9fb"], "glow"],
+  "ink": ["Ink \u2013 black on white, colour only for a status", true, "ink", ["#ffffff", "#f7f7f7", "#111111", "#111111"], "line"],
+  "blueprint": ["Blueprint \u2013 engineering blue on a grid", false, "blueprint", ["#112c54", "#0c2344", "#ffffff", "#eef5ff"], "block"],
+  "clear-sight": ["Clear sight \u2013 safe for colour blindness", false, "clear-sight", ["#171c22", "#101418", "#56b4e9", "#f2f5f8"], "line"],
 };
 const TERM_SCHEMES = { auto: "Match app theme", dvsynq: "DVSynq brand", white: "White (system colours)", "one-half-light": "One Half Light", campbell: "Campbell (Windows Terminal)",
-  putty: "PuTTY classic", midnight: "Midnight", "solarized-light": "Solarized light", "solarized-dark": "Solarized dark", dracula: "Dracula", nord: "Nord", "high-contrast": "High contrast", matrix: "Matrix" };
+  putty: "PuTTY classic", midnight: "Midnight", "solarized-light": "Solarized light", "solarized-dark": "Solarized dark", dracula: "Dracula", nord: "Nord", "high-contrast": "High contrast", matrix: "Matrix",
+  graphite: "Graphite", paper: "Paper", arctic: "Arctic", "deep-sea": "Deep sea", pine: "Pine", ember: "Ember", aurora: "Aurora", ink: "Ink", blueprint: "Blueprint", "clear-sight": "Clear sight" };
 const darkMQ = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
 const forcedMQ = window.matchMedia ? matchMedia("(forced-colors: active)") : null;
 forcedMQ && forcedMQ.addEventListener && forcedMQ.addEventListener("change", () => S.settings && applySettings());
@@ -136,13 +162,16 @@ function termTheme() {
   return THEMES[APP_THEMES[resolvedAppTheme()][2]] || THEMES.dvsynq;
 }
 darkMQ && darkMQ.addEventListener && darkMQ.addEventListener("change", () => S.settings && S.settings.theme === "system" && applySettings());
+let settingsShown = "", viewShown = "";
 function applySettings() {
-  const st = S.settings, app = resolvedAppTheme();
-  document.body.className = "theme-" + app + (APP_THEMES[app][1] ? " is-light" : "");
+  const st = S.settings, app = resolvedAppTheme(), { ai, info_hide, info_line, tree_hosts, futuristic, ...look } = st;
+  const all = JSON.stringify(st) + app + !!forcedMQ?.matches, view = JSON.stringify(look) + app;      // a change arrives twice, as the answer and as news to all windows: draw it once
+  if (all === settingsShown) return;
+  settingsShown = all;
+  document.body.className = "theme-" + app + (APP_THEMES[app][1] ? " is-light" : "") + (APP_THEMES[app][4] ? " st st-" + APP_THEMES[app][4] : "");
   const tt = termTheme();
-  document.documentElement.classList.toggle("cmdbar-off", st.show_cmdbar === false);
   document.documentElement.classList.toggle("tree-hosts", !!st.tree_hosts);
-  for (const t of S.tabs.values()) applyTabView(t, true);
+  if (view !== viewShown) { viewShown = view; for (const t of S.tabs.values()) applyTabView(t, true); }
   syncTypography();
   applyAi();
   applyFuture();
@@ -156,9 +185,23 @@ const setTheme = guard(async (theme, term_theme) => {
   const body = { theme }; if (term_theme) body.term_theme = term_theme;
   S.settings = await post("/api/settings", body); applySettings();
 });
-function themeMenu(e) {
-  menu(e, [...Object.entries(APP_THEMES).map(([k, v]) => [(S.settings.theme === k ? "● " : "○ ") + v[0], () => setTheme(k)]), "-",
-    ...Object.entries(TERM_SCHEMES).map(([k, v]) => [((S.settings.term_theme || "auto") === k ? "● " : "○ ") + "Terminal: " + v, () => setTheme(S.settings.theme, k)])]);
+/** All themes as small pictures. A click applies one at once; terminal colours can differ from the window. */
+function themeDlg() {
+  const card = ([k, v]) => {
+    const real = k === "system" ? (darkMQ?.matches ? "windows-dark" : "windows-light") : k, t = THEMES[APP_THEMES[real][2]], [bar, bg, acc] = v[3], [name, about = ""] = v[0].split(" – ");
+    return `<button class="thc p-${v[4] || "std"}" data-v="${k}" data-kind="${APP_THEMES[real][1] ? "light" : "dark"}" title="${esc(v[0])}" style="--b:${bar};--g:${bg};--a:${acc};--t:${t.background};--f:${t.foreground}">
+      <span class="thp"><span class="thb"><i class="on"></i><i></i><i></i></span><span class="tht"><span style="color:${t.green}">web-01</span> <span style="color:${t.blue}">~/app</span> $ status<br><span style="color:${t.green}">ready</span> <span style="color:${t.yellow}">waiting</span> <span style="color:${t.red}">failed</span></span></span>
+      <b>${esc(name)}</b><small>${esc(about)}</small></button>`;
+  };
+  const rank = (k, v) => k === "dvsynq" ? 0 : k === "system" ? 1 : v[4] ? 2 : 3;
+  const m = modal("◐ Themes", `<div class="row" id="th-kind"><div class="seg">${[["", "All"], ["dark", "Dark"], ["light", "Light"]].map(([k, n]) => `<button data-k="${k}" class="${k ? "" : "on"}">${n}</button>`).join("")}</div><span class="grow"></span>
+    <label for="th-term">Terminal colours</label><select id="th-term">${Object.entries(TERM_SCHEMES).map(([k, n]) => `<option value="${k}">${esc(n)}</option>`).join("")}</select></div>
+    <div id="th-list">${Object.entries(APP_THEMES).sort(([a, x], [b, y]) => rank(a, x) - rank(b, y)).map(card).join("")}</div>`, [["Close", "primary", () => true]], { wide: true, cls: "th-win" });
+  const mark = () => { const now = S.settings.theme || "dvsynq"; $$(".thc", m.el).forEach(b => { b.classList.toggle("sel", b.dataset.v === now); b.setAttribute("aria-pressed", b.dataset.v === now); }); $("#th-term", m.el).value = S.settings.term_theme || "auto"; };
+  $$(".thc", m.el).forEach(b => b.onclick = async () => { await setTheme(b.dataset.v); mark(); });
+  $("#th-term", m.el).onchange = async e => { await setTheme(S.settings.theme, e.target.value); mark(); };
+  $$("#th-kind [data-k]", m.el).forEach(b => b.onclick = () => { $$("#th-kind [data-k]", m.el).forEach(x => x.classList.toggle("on", x === b)); $$(".thc", m.el).forEach(c => { c.hidden = !!b.dataset.k && c.dataset.kind !== b.dataset.k; }); });
+  mark(); setTimeout(() => { const s = $(".thc.sel", m.el); s?.focus(); s?.scrollIntoView({ block: "nearest" }); }, 0);
 }
 function swatches(sel, kind) {
   const src = kind === "app" ? Object.entries(APP_THEMES).map(([k, v]) => [k, v[0], v[3]])
@@ -172,7 +215,7 @@ function ensureTab(info) {
   if (!t) {
     const wrap = document.createElement("div");
     wrap.className = "tw"; wrap.dataset.id = info.id;
-    wrap.innerHTML = `<div class="th"><span class="dot"></span><span class="tt"></span><span class="grow"></span><button class="icon small" data-a="max" title="Focus">&#9634;</button></div><div class="hud" aria-hidden="true"></div><div class="tx"></div>`;
+    wrap.innerHTML = `<div class="th"><span class="dot"></span><span class="tt"></span><span class="thx"></span><span class="grow"></span><button class="icon small" data-a="max" title="Focus">&#9634;</button></div><div class="hud" aria-hidden="true"></div><div class="tx"></div>`;
     $("#terms").append(wrap);
     const st = S.settings;
     const term = new Terminal({
@@ -203,7 +246,7 @@ function ensureTab(info) {
         sendRoute(S.mirror, d);
       } else { if (!ops.typed(t, d)) return; wsSend({ t: "in", tab: info.id, connection: t.info.connection_id, d }); }
     });
-    ops.links(t);
+    ops.links(t); ops.reports(t);
     let selT = 0;
     term.onSelectionChange(() => { const cs = (t.info.view || {}).copy_on_select; if ((cs ? cs === "on" : S.settings.copy_on_select) && term.hasSelection()) { clearTimeout(selT); selT = setTimeout(() => term.hasSelection() && clipWrite(term.getSelection()), 120); } });
     term.attachCustomKeyEventHandler(e => keyHandler(e, t));
@@ -259,10 +302,6 @@ function ringBell(t) {
   }
   t.wrap.classList.add("bell"); setTimeout(() => t.wrap.classList.remove("bell"), 220);
 }
-function applyCmdbar() {
-  document.documentElement.classList.toggle("cmdbar-off", S.settings.show_cmdbar === false);
-  requestAnimationFrame(() => S.tabs.forEach(fitTab));
-}
 function fitTab(t) {
   if (!t.wrap.offsetParent) return;
   const v = (t.info && t.info.view) || {};
@@ -304,7 +343,14 @@ function markActivity(id) {            // background tab got new output: a small
   updateTabCount();
   if (visible) revealCurrent();
 }
-function activate(id) {
+/** The terminal takes the focus a moment later, but never from a field somebody types in by then: the rest of the text would land at the prompt. */
+function typingElsewhere(before, auto) {
+  const f = document.activeElement;
+  if (!f?.matches("input,textarea,select") || f.closest(".xterm")) return false;
+  return f !== before || f.id === "qc-target" || (auto && f.id === "agent-input" && !!f.value);
+}
+function activate(id, auto = false) {
+  const before = document.activeElement;
   if (id !== S.active) {
     routeEpoch++;
     if (S.multiexec) setMultiExec(false);
@@ -322,7 +368,7 @@ function activate(id) {
   $("#terms").style.setProperty("--atc", t.info.color || "var(--acc)");
   $$("#sess-tree .item.current").forEach(x => x.classList.remove("current"));
   if (t.info.session_id) { const it = $(`#sess-tree .item[data-sid="${t.info.session_id}"]`); if (it) it.classList.add("current"); }
-  setTimeout(() => { if (S.active === id && !$("#modal-root .overlay")) { fitTab(t); t.term.focus(); } }, 0);
+  setTimeout(() => { if (S.active === id && !$("#modal-root .overlay")) { fitTab(t); if (!typingElsewhere(before, auto)) t.term.focus(); } }, 0);
   if (panelVisible("sftp") && t.info.supports_sftp && S.sftp.tab !== id) { S.sftp.tab = id; S.sftp.path = "."; renderSftp(); }
 }
 function renderTabbar() {
@@ -340,11 +386,12 @@ function renderTabbar() {
     el.dataset.tid = id;
     if (i.color) el.style.setProperty("--tc", i.color); else el.style.removeProperty("--tc");
     el.title = `${i.title} · ${i.protocol} ${i.username ? i.username + "@" : ""}${i.host || ""}  [${i.status}${i.reason ? ": " + i.reason : ""}]`;
+    el.onmouseenter = () => { const o = infoOf(t), more = [o.who?.[0], t.factTip, t.done && !t.run && o.cmd ? `Last command: ${cut(t.done.cmd, 60)}: ${o.cmd[0]}` : "", o.via?.[0], o.up?.[0]].filter(Boolean).join("\n"); const s = `${i.title} · ${i.protocol} ${i.username ? i.username + "@" : ""}${i.host || ""}  [${i.status}]${more ? "\n" + more : ""}`; if (el._title) el._title = s; else el.title = s; };
     const n = bar.childElementCount + 1;
     const current = id === S.active;
     const state = i.status === "connected" ? "" : (i.status || "opening").replaceAll("_", " ");
     el.innerHTML = `${i.color ? `<span class="cbar"></span>` : ""}<span class="tn" title="${n <= 9 ? 'Alt+' + n : 'Tab ' + n}">${n}</span><input type="checkbox" aria-label="Select ${esc(i.title)} for multiple targets" title="Select for Multi-tab / MultiExec" ${t.sel ? "checked" : ""}>
-      <span class="dot ${i.status}"></span><button class="t-title" aria-current="${current}" aria-label="${esc(i.title)} · ${esc(i.status)}">${esc(i.title)}</button>
+      <span class="dot ${i.status}"></span><span class="t-two"><button class="t-title" aria-current="${current}" aria-label="${esc(i.title)} · ${esc(i.status)}">${esc(i.title)}</button><span class="t-facts"></span></span>
       ${current ? '<b class="current-tag">Current</b>' : '<b class="unread-tag">New</b>'}
       <b class="ai-mark" title="${aiOn() ? "AI is on. Brain can work in this tab, after you approve each command" : "AI is off. Nothing from this tab goes to an AI"}">${aiOn() ? "AI" : "NO AI"}</b>
       ${i.prod ? '<b class="prod-tag" title="Production system. DVSynq asks before a red command is sent here. Right-click the tab to change it.">PROD</b>' : ""}${waiting.has(id) ? '<b class="asked-tag" title="Brain asks to use this tab. See the card in the chat.">Brain asks</b>' : ""}${state ? `<b class="tab-state">${esc(state)}</b>` : ""}${i.recording ? '<span class="rec">●REC</span>' : ""}<button class="x" title="Close" aria-label="Close ${esc(i.title)}">✕</button>`;
@@ -352,7 +399,7 @@ function renderTabbar() {
     el.oncontextmenu = e => { e.preventDefault(); tabMenu(e, t); };
     el.ondblclick = () => renameTab(t);
     el.onauxclick = e => { if (e.button === 1) closeTab(id); };
-    bar.append(el);
+    bar.append(el); paintTab(t, el);
     if (focused?.dataset.tid === id) el.querySelector(part).focus({preventScroll:true});
   }
   bar.scrollLeft = scroll;
@@ -498,17 +545,11 @@ function parseQuick(str, proto) {
   if (proto === "serial") { const [p, b] = str.split("@"); s.serial_port = p || "COM1"; s.baud = +b || 115200; s.name = `${s.serial_port}@${s.baud}`; return s; }
   m = str.match(/^(?:([^@\s]+)@)?(\[[^\]]+\]|[^:\s]+)(?::(\d+))?$/);
   if (!m) throw new Error("Use user@host:port");
+  if (m[3] && !(+m[3] >= 1 && +m[3] <= 65535)) throw new Error(`${m[3]} is not a port. Use 1 to 65535.`);
   s.username = m[1] || S.settings.default_username || ""; s.host = m[2].replace(/[\[\]]/g, ""); s.port = +m[3] || { ssh: 22, telnet: 23, raw: 23 }[proto];
   s.name = (s.username ? s.username + "@" : "") + s.host + (m[3] ? ":" + m[3] : "");
   return s;
 }
-$("#qc").onsubmit = guard(async e => {
-  e.preventDefault();
-  const v = $("#qc-target").value; if (!v.trim() && $("#qc-proto").value !== "local") return;
-  let s = parseQuick(v, $("#qc-proto").value);
-  if ($("#qc-save").checked) s = await post("/api/sessions", s);
-  openSession(s); $("#qc-target").value = "";
-});
 function askPassword(m) {
   const t = S.tabs.get(m.tab);
   modal(`Password for ${esc(m.session || t?.info.title || "")}`, `
@@ -967,6 +1008,8 @@ function tabMenu(e, t) {
     ["Reconnect", () => tabAction(t.id, "reconnect")],
     ["Rename…", () => renameTab(t)],
     ["Colour…", () => colourPicker(t)],
+    ["Kubernetes context…", () => menu(e, kubeMenu(t), false)],
+    ["Shown on the tabs…", () => menu(e, tabFactMenu(), false)],
     [(i.prod ? "☑ " : "☐ ") + "Production system", () => tabAction(t.id, "production", { value: i.prod ? "off" : "on" })],
     "-",
     [i.recording ? "■ Stop macro recording" : "● Record macro", () => i.recording ? tabAction(t.id, "record_stop", { name: prompt("Macro name", "macro-" + Date.now() % 100000) || "" }) : tabAction(t.id, "record_start")],
@@ -1004,7 +1047,7 @@ function termMenu(e, t) {
   menu(e, [
     ["Copy", () => clipWrite(sel)], ["Paste", () => pasteInto(t)],
     ["Explain selection with AI", () => explainSelection(), "ai"],
-    ["Command deck…", () => deck()], ["Last output as table or tree…", () => outputView()],
+    ["Commands…", () => deck()], ["Last output as table or tree…", () => outputView()],
     ["Find…", () => findBox(t)], ["Replace in copy…", () => SearchUI.open(true,t)], ["Select all", () => t.term.selectAll()], ["Clear scrollback", () => t.term.clear()],
     ["Send Ctrl+C", () => wsSend({ t: "in", tab: t.id, connection: t.info.connection_id, d: "\x03" })],
     "-",
@@ -1067,7 +1110,7 @@ function globalShortcut(e) {
   const map = {
     " ": findTerminal, p: palette, t: () => reopenTab(), n: () => editSession({}), w: () => S.active && closeTab(S.active),
     d: () => S.active && tabAction(S.active, "duplicate"), f: () => S.active && findBox(S.tabs.get(S.active)),
-    m: () => setMultiExec(!S.multiexec), a: () => togglePanel("agent"), s: () => exportTerminals(), g: () => setView(S.view === "grid" ? "tabs" : "grid"),
+    m: () => mirrorKeys(), a: () => togglePanel("agent"), s: () => exportTerminals(), g: () => setView(S.view === "grid" ? "tabs" : "grid"),
     e: explainSelection, z: toggleFocus, ")": resetLayout, "0": resetLayout, b: () => setMultiTab(!S.multiTab),
   };
   const f = map[k] || globalShortcutsExtra[k];
@@ -1091,9 +1134,10 @@ function setMultiExec(on) {
     const r = captureRoute(ids);
     if (!r || !reviewRoute(r, "Mirror every keystroke, including pasted text") || !routeValid(r)) return;
     S.mirror = r;
-  } else S.mirror = null;
+  } else { S.mirror = null; if (S.multiexec && S.barForMirror) setMultiTab(false); }          // the bar came only for this
   S.multiexec = !!on;
   $("#btn-multiexec").classList.toggle("on", !!on);
+  document.body.classList.toggle("mirroring", !!on); renderMultibar();
   renderStatus();
 }
 $("#btn-multiexec").onclick = () => setMultiExec(!S.multiexec);
@@ -1102,7 +1146,7 @@ $$("#viewbtns .icon").forEach(b => b.onclick = () => setView(b.dataset.view));
 // ------------------------------------------------------------------ command bar & button bar
 // A draft can outlive a focus change, reconnect or an asynchronous AI response.
 function draftDestination() {
-  const mode = S.multiTab ? "selected" : $("#cmd-target").value;
+  const mode = S.multiTab ? "selected" : L.minimal ? "active" : $("#cmd-target").value;
   return JSON.stringify(targets(mode).map(id => [id, S.tabs.get(id).info.connection_id]));
 }
 $("#cmd-input").addEventListener("input", e => {
@@ -1287,7 +1331,7 @@ function editTunnel(t) {
 async function diagnoseTunnel(id, failed = "") {
   const plan = await post(`/api/tunnels/${id}/diagnose`, { plan: true }).catch(() => ({}));
   const server = !!plan.tab && confirm(`Check the SSH server too?\n\nThis read-only command will be typed into the tab "${plan.title}", where you can see it:\n\n${plan.command}\n\nCancel checks this PC only.`);
-  const m = modal("🩺 DVSynq Insight — Tunnel Doctor", `<p><span class="spinner"></span> Running checks…</p>`, [], { wide: true });
+  const m = modal("🩺 Diagnose — Tunnel Doctor", `<p><span class="spinner"></span> Running checks…</p>`, [], { wide: true });
   try {
     const d = await post(`/api/tunnels/${id}/diagnose`, { server });
     S.diag[id] = d;
@@ -1330,7 +1374,7 @@ $("#btn-view").onclick = e => viewMenu(e);
 $("#btn-focus").onclick = () => toggleFocus();
 $("#btn-resetview").onclick = () => resetLayout();
 
-// ---- SFTP / SCP (DVSynq Transfer)
+// ---- SFTP / SCP (File transfer)
 const via = sep => { const v = ($("#sftp-via") || {}).value || "auto"; return v === "auto" ? "" : `${sep}via=${v}`; };
 let sftpAsk = 0;                                       // a slow answer from one server must never show up under another tab
 async function renderSftp() {
@@ -1406,7 +1450,7 @@ async function kbStats() {
   try { const st = await api("/api/kb/stats"); $("#kb-stats").textContent = `${st.documents} docs · ${st.chunks} passages`; $("#kb-stats").title = "KB folder: " + st.folder; } catch (e) { }
 }
 function kbHl(text, q) {
-  const words = q.toLowerCase().split(/[^\p{L}\p{N}_.\-/]+/u).filter(w => w.length > 2).map(w => w.replace(/(ing|ed|es|s)$/, "")).filter(Boolean);
+  const words = q.toLowerCase().split(/[^\p{L}\p{N}_.\-/]+/u).filter(w => w.length > 2).map(w => w.length > 4 ? w.replace(/(?:ies|ing|ed|es|s|e|y)$/, "").replace(/([bdgmnprt])\1$/, "$1") : w).filter(Boolean);
   let h = esc(text);
   if (words.length) h = h.replace(new RegExp(`(${words.map(w => w.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|")})[\\w.-]*`, "gi"), "<mark>$&</mark>");
   return h;
@@ -1418,7 +1462,7 @@ async function kbSearch() {
   const q = $("#kb-q").value.trim(), box = $("#kb-results");
   kbStats();
   if (!q) {
-    const docs = (await api("/api/state")).kb;
+    const docs = await api("/api/kb/docs");
     if (seq !== kbSeq) return;  // a newer search finished first
     box.innerHTML = docs.map(d => `<div class="kbhit" data-doc="${esc(d.doc)}"><b>${KB_ICON[d.ext] || "📄"} ${esc(d.title)}</b> <span class="src ${d.source}">${d.source}</span>${d.ocr ? ` <span class="src ocr" title="text recognised locally (OCR)">OCR</span>` : ""} <span class="muted small">${d.sections} passages</span>${d.error ? `<div class="err-text small">⚠ ${esc(d.error)}</div>` : ""}</div>`).join("");
     return;
@@ -1432,9 +1476,8 @@ async function kbSearch() {
   $("#kb-ask").onclick = () => askAgent(`Answer from my local knowledge base (kb_search; cite passages as [doc:line]): ${q}`);
 }
 let kbT; $("#kb-q").oninput = () => { clearTimeout(kbT); kbT = setTimeout(kbSearch, 250); };
-$("#kb-results").addEventListener("click", guard(async e => {
-  const h = e.target.closest(".kbhit"); if (!h) return;
-  const doc = h.dataset.doc, line = +h.dataset.line || 0;
+$("#kb-results").addEventListener("click", guard(async e => { const h = e.target.closest(".kbhit"); if (h) await openKbDoc(h.dataset.doc, +h.dataset.line || 0); }));
+async function openKbDoc(doc, line = 0) {
   const d = await api(`/api/kb/doc?doc=${encodeURIComponent(doc)}`);
   const del = !doc.startsWith("builtin:"), bin = [".pdf", ".docx", ".xlsx", ".pptx", ...KB_IMG].includes(d.ext);
   const img = KB_IMG.includes(d.ext) && d.ext !== ".tif" && d.ext !== ".tiff" ? `<img class="kbimg" src="/api/kb/doc?doc=${encodeURIComponent(doc)}&raw=1" alt="${esc(d.name)}"><div class="muted small">Text recognised locally (OCR):</div>` : "";
@@ -1442,9 +1485,25 @@ $("#kb-results").addEventListener("click", guard(async e => {
     : `<pre class="kbdoc">${d.content.split(/\r\n|\r|\n/).map((l, i) => `<span id="kbl-${i + 1}" class="${line && i + 1 >= line && i + 1 < line + 6 ? "hl" : ""}"><i>${i + 1}</i>${esc(l) || " "}</span>`).join("")}</pre>`);
   const btns = [];
   if (bin) btns.push(["Open original " + d.ext, "", () => { window.open(`/api/kb/doc?doc=${encodeURIComponent(doc)}&raw=1`); }]);
+  if (del) btns.push(["Check as MOP", "", () => { mopCheck(doc); return true; }]);
   if (del) btns.push(["Delete", "danger", async () => { if (confirm("Delete this document?")) { await post("/api/kb", { action: "delete", doc }); kbSearch(); return true; } }]);
-  modal(`${KB_ICON[d.ext] || "📄"} ${esc(d.name)} <span class="muted small">${esc(doc)}</span>`, body, btns, { wide: true, onopen: ov => { const el = line && $("#kbl-" + line, ov); el && el.scrollIntoView({ block: "center" }); } });
-}));
+  modal(`${KB_ICON[d.ext] || "📄"} ${esc(d.name)} <span class="muted small">${esc(doc)}</span>`, body, btns, { wide: true, onopen: ov => { const el = line && ($("#kbl-" + line, ov) || kbPlace(ov, d.content, line)); el && el.scrollIntoView({ block: "center" }); } });
+}
+/** The place of a line in a Markdown page that is shown formatted: the smallest element with its text. */
+function kbPlace(ov, text, line) {
+  const box = $(".msg.ai", ov), plain = x => x.replace(/^[\s>#|*+-]+|^\d+\.\s+/g, "").replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/[*`|#\s]+/g, "");
+  if (!box) return null;
+  const lines = text.split(/\r\n|\r|\n/), all = [...box.querySelectorAll("h1,h2,h3,li,tr,pre,code,b,div")].map(e => [e, plain(e.textContent)]);
+  for (let i = line - 1; i < Math.min(lines.length, line + 5); i++) {
+    const want = plain(lines[i] || ""); if (want.length < 3) continue;
+    const hit = all.filter(([, t]) => t.includes(want)).sort((a, b) => a[1].length - b[1].length)[0]?.[0];
+    if (hit) { hit.classList.add("kb-here"); return hit; }
+    const walk = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);                    // a line of a paragraph
+    for (let n; (n = walk.nextNode());) if (plain(n.data).length > 2 && (plain(n.data).includes(want) || want.startsWith(plain(n.data)))) { const m = document.createElement("mark"); m.className = "kb-here"; n.replaceWith(m); m.append(n); return m; }
+  }
+  return null;
+}
+document.addEventListener("click", guard(async e => { const c = e.target.closest?.("a.cite"); if (!c) return; e.preventDefault(); await openKbDoc(c.dataset.doc, +c.dataset.line || 0); }));
 $("#kb-add").onclick = () => modal("Add knowledge-base article", `<div class="form"><label>Title</label><input id="kb-t"><label>Markdown</label><textarea id="kb-c" rows="14"></textarea></div>`,
   [["Save", "primary", async () => { await post("/api/kb", { title: $("#kb-t").value, content: $("#kb-c").value }); kbSearch(); return true; }]], { wide: true });
 $("#kb-upload").onchange = guard(async e => {
@@ -1467,22 +1526,25 @@ async function renderDocs() {
   const docs = await api("/api/documents");
   const groups = {};
   docs.forEach(d => (groups[d.name.replace(/\.[^.]+$/, "")] ||= []).push(d));
+  const best = files => ["md", "txt", "html", "pdf"].map(x => files.find(f => f.name.endsWith("." + x))).find(Boolean)?.name;
   $("#docs-list").innerHTML = Object.entries(groups).map(([base, files]) => `<div class="card"><div class="title">${base.startsWith("CS-") ? "🗒" : "📋"} ${esc(base)}</div><div class="small muted">${new Date(files[0].modified * 1000).toLocaleString()}</div>
     <div class="acts">${files.filter(f => !f.name.endsWith(".json")).map(f => `<button class="btn" data-open="${esc(f.name)}">${esc(f.name.split(".").pop().toUpperCase())}</button>`).join("")}
-    <button class="btn" data-dl="${esc(base)}">⬇ all</button><button class="btn" data-ddel="${esc(base)}">🗑</button></div></div>`).join("") || `<p class="muted">No documents yet. ${aiOn() ? "Ask the agent for a MOP, or click +." : "Click + to write a MOP."}</p>`;
+    ${base.startsWith("CS-") || !best(files) ? "" : `<button class="btn" data-check="${esc(best(files))}" title="Look for missing sections, unsafe commands and blanks">✔ Check</button>`}<button class="btn" data-dl="${esc(base)}">⬇ all</button><button class="btn" data-ddel="${esc(base)}">🗑</button></div></div>`).join("") || `<p class="muted">No documents yet. ${aiOn() ? "Ask the agent for a MOP, or click +." : "Click + to write a MOP."}</p>`;
   S.docGroups = groups;
 }
 $("#docs-list").addEventListener("click", guard(async e => {
   const o = e.target.dataset.open, dl = e.target.dataset.dl, del = e.target.dataset.ddel;
+  if (e.target.dataset.check) mopCheck("document:" + e.target.dataset.check);
   if (o) window.open(`/api/documents/${encodeURIComponent(o)}?inline=${/\.(html|pdf|txt|md)$/.test(o) ? 1 : ""}`);
   if (dl) S.docGroups[dl].forEach((f, i) => setTimeout(() => window.open(`/api/documents/${encodeURIComponent(f.name)}`), i * 300));
   if (del && confirm("Delete all formats of this document?")) { for (const f of S.docGroups[del]) await api(`/api/documents/${encodeURIComponent(f.name)}`, { method: "DELETE" }); renderDocs(); }
 }));
 $("#docs-new").onclick = () => newMop();
 $("#docs-new-cs") && ($("#docs-new-cs").onclick = () => newCheatsheet());
+$("#docs-check").onclick = () => mopCheck();
 $("#docs-folder").onclick = () => launch("explorer", "documents");
 function newCheatsheet() {
-  modal("New cheat sheet", `<div class="form">
+  family("mop", "cheat", modal("📋 Cheat sheet", `<div class="form">
     <label>Title</label><input id="cs-title" placeholder="Kubernetes quick reference">
     <label>Environment</label><input id="cs-env" placeholder="Production, context prod-cluster">
     <label>For</label><input id="cs-aud" placeholder="On-call engineers">
@@ -1506,10 +1568,10 @@ function newCheatsheet() {
       const r = await post("/api/cheatsheet", { cheatsheet, formats: $$(".cs-fmt:checked").map(x => x.value), memory: $("#cs-mem").checked });
       toast("Created " + r.files.join(", ") + (r.memory ? ". Saved to Memory: " + r.memory.path : ""), "ok");
       if (r.memory_error) toast("Not saved to Memory: " + r.memory_error, "warn"); showPanel("docs"); return true;
-    }]], { wide: true });
+    }]], { wide: true }));
 }
 function newMop() {
-  modal("New MOP / command list", `<div class="form">
+  family("mop", "new", modal("📋 New MOP", `<div class="form">
     <label>Title</label><input id="m-title" placeholder="Restart the web pods">
     <label>Environment</label><input id="m-env" placeholder="Production, context prod-cluster, namespace shop">
     <label>Purpose</label><textarea id="m-purpose" rows="2"></textarea>
@@ -1529,7 +1591,7 @@ function newMop() {
       const r = await post("/api/mop", { mop, formats: $$(".m-fmt:checked").map(x => x.value), memory: $("#m-mem").checked });
       toast("Created " + r.files.join(", ") + (r.memory ? ". Saved to Memory: " + r.memory.path : ""), "ok");
       if (r.memory_error) toast("Not saved to Memory: " + r.memory_error, "warn"); showPanel("docs"); return true;
-    }]], { wide: true });
+    }]], { wide: true }));
 }
 
 // ------------------------------------------------------------------ AI agent (Claude-style)
@@ -1547,6 +1609,9 @@ function md(src) {
   s = s.replace(/^### (.*)$/gm, "<h3>$1</h3>").replace(/^## (.*)$/gm, "<h2>$1</h2>").replace(/^# (.*)$/gm, "<h1>$1</h1>")
     .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/`([^`\n]+)`/g, "<code>$1</code>")
     .replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" target="_blank">$1</a>')
+    .replace(/\[((?:user|builtin):(?:[^\]\n]|\[OCR\])*)\]/g, (all, x) => {                                // a source: [user:MOP/web.md:12]
+      const one = p => { const m = /^((?:user|builtin):.+?)(?::(\d+)(?:\s*[-–]\s*\d+)?)?((?: \((?:page|slide|sheet) [^)]*\))?(?: \[OCR\])?)$/.exec(p.trim()); return m && `<a href="#" class="cite" data-doc="${m[1]}" data-line="${m[2] || 0}" title="Open this place in the document">${p.trim()}</a>`; };
+      const parts = x.split(/[;,]\s*(?=(?:user|builtin):)/).map(one); return parts.every(Boolean) ? `[${parts.join("; ")}]` : all; })
     .replace(/^(?:[-*] .*(?:\n|$))+/gm, m => `<ul>${m.trim().split("\n").map(l => `<li>${l.slice(2)}</li>`).join("")}</ul>`)
     .replace(/^(?:\d+\. .*(?:\n|$))+/gm, m => `<ol>${m.trim().split("\n").map(l => `<li>${l.replace(/^\d+\.\s/, "")}</li>`).join("")}</ol>`)
     .replace(/\n{2,}/g, "<p></p>").replace(/\n/g, "<br>");
@@ -1984,12 +2049,12 @@ function agentEvent(m) {
 
 // ------------------------------------------------------------------ UI actions from server/agent
 function uiAction(m) {
-  if (m.action === "focus_tab" && m.tab) activate(m.tab);
+  if (m.action === "focus_tab" && m.tab) activate(m.tab, true);
   if (m.action === "select_tabs") { const ids = new Set(m.value || []); for (const [id, t] of S.tabs) t.sel = ids.has(id); if (m.mode === "off") setMultiTab(false); else if (m.mode) { setMultiTab(true); setMultiMode(m.mode); } renderTabbar(); renderMultibar(); sendUI(); }
   if (m.action === "multirun" && m.data) showMultirun(m.data);
   if (m.action === "set_view") setView(m.value || "tabs");
   if (m.action === "open_sftp" && m.tab) { S.sftp.tab = m.tab; S.sftp.path = "."; showPanel("sftp"); }
-  if (m.action === "sftp_ready" && m.tab && dockEmpty(findPanel("sftp").dock || L.last.sftp || "right") && findPanel("sftp").where === "closed") { S.sftp.tab = m.tab; S.sftp.path = "."; showPanel("sftp"); }
+  if (m.action === "sftp_ready" && m.tab && dockEmpty(findPanel("sftp").dock || L.last.sftp || "right") && !panelVisible("sftp")) { S.sftp.tab = m.tab; S.sftp.path = "."; showPanel("sftp"); }
   if (m.action === "reset_layout") resetLayout();
   if (m.action === "show_panel" && PANELS[m.value]) showPanel(m.value);
   if (m.action === "hide_panel" && PANELS[m.value]) hidePanel(m.value);
@@ -2005,8 +2070,8 @@ $("#side-tools").addEventListener("click", e => { const t = e.target.closest("[d
 function tool(name) {
   ({
     import: importDlg, export: exportDlg,
-    identities: identitiesDlg, network: networkDlg, jwt: jwtDlg, scripts: scriptsDlg, logs: logsDlg, layouts: layoutsDlg, mop: newMop, cheatsheet: newCheatsheet,
-    datadir: () => launch("explorer", "data"), help: () => helpCenter(), about: aboutDlg, insight: insightDlg,
+    identities: identitiesDlg, network: networkDlg, jwt: jwtDlg, scripts: scriptsDlg, logs: logsDlg, layouts: layoutsDlg, mop: newMop, mopcheck: () => mopCheck(), cheatsheet: newCheatsheet,
+    datadir: () => launch("explorer", "data"), help: () => helpCenter(), about: aboutDlg, insight: () => diagnoseDlg(),
   })[name]();
 }
 async function openKb(doc) { const d = await api(`/api/kb/doc?doc=${encodeURIComponent(doc)}`); modal("User guide", `<div class="msg ai">${md(d.content)}</div>`, [], { wide: true }); }
@@ -2137,7 +2202,7 @@ function networkDlg() {
     ["Run", "primary", async () => { $("#n-out").textContent = "Running…"; const r = await api("/api/net", { throws: false, body: { tool: $("#n-t").value, host: $("#n-h").value, port: +$("#n-p").value, ports: $("#n-ps").value } }).catch(e => ({ error: e.message })); $("#n-out").textContent = r.error ? "⚠ " + r.error : typeof r.result === "string" ? r.result : JSON.stringify(r.result, null, 2); return false; }]]);
 }
 function jwtDlg() {
-  modal("🔒 JWT decoder (offline)", `<textarea id="j-t" rows="5" style="width:100%" placeholder="Paste token (eyJ...) or 'Bearer eyJ...'"></textarea><div id="j-out"></div>`,
+  family("text", "jwt", modal("Tт Text tools · JWT decoder", `<textarea id="j-t" rows="5" style="width:100%" placeholder="Paste token (eyJ...) or 'Bearer eyJ...'"></textarea><div id="j-out"></div>`,
     [["Decode", "primary", async () => {
       const d = await post("/api/jwt", { token: $("#j-t").value });
       $("#j-out").innerHTML = `<table class="grid" style="margin-top:8px"><tr><th>Subject</th><td>${esc(d.subject)}</td></tr><tr><th>Status</th><td class="${d.status.startsWith("EXPIRED") ? "fail-t" : "ok-t"}">${esc(d.status)}</td></tr>
@@ -2145,20 +2210,20 @@ function jwtDlg() {
         <tr><th>Times</th><td>${esc(Object.entries(d.times).map(([k, v]) => k + ": " + v).join("  ·  "))}</td></tr><tr><th>Scopes</th><td>${esc(d.scopes)}</td></tr><tr><th>Roles</th><td>${esc(d.roles.join(", "))}</td></tr><tr><th>Groups</th><td>${esc(d.groups.join(", "))}</td></tr></table>
         <p class="muted small">${esc(d.note)}</p><pre class="out">${esc(JSON.stringify({ header: d.header, payload: d.payload }, null, 2))}</pre>`;
       return false;
-    }]], { wide: true });
+    }]], { wide: true }));
 }
 let scriptOutEl = null;
 function scriptOut(t) { if (scriptOutEl && document.body.contains(scriptOutEl)) { scriptOutEl.textContent += t; scriptOutEl.scrollTop = 1e9; } }
 async function scriptsDlg() {
   const list = await api("/api/scripts");
-  const m = modal("📜 Scripts (Python, SecureCRT-style dt API)", `<div style="display:grid;grid-template-columns:200px 1fr;gap:10px">
+  const m = family("commands", "scripts", modal("⌨ Commands · Scripts", `<div style="display:grid;grid-template-columns:200px 1fr;gap:10px">
     <div><div id="sc-list">${list.map(s => `<div class="kbhit" data-n="${esc(s.name)}">${esc(s.name)}</div>`).join("")}</div><button class="btn" id="sc-new">+ New</button></div>
     <div><input id="sc-name" style="width:100%" placeholder="name.py"><textarea id="sc-code" rows="16" style="width:100%" spellcheck="false" placeholder="tab = dt.open('my-session')\nr = dt.run(tab, 'uptime')\ndt.log(r['stdout'])"></textarea>
     <pre class="out" id="sc-out" style="height:140px">Output appears here.</pre></div></div>`,
     [["✦ AI: write script", "", async () => { askAgent(`Write a DVSynq Python script (dt API) that does: ${prompt("Describe what the script should do") || ""}. Save it with scripts action=write, show it to me, and do not run it until I approve.`); return true; }, "ai"],
     ["Delete", "danger", async () => { await post("/api/scripts", { action: "delete", name: $("#sc-name").value }); return true; }],
     ["Save", "", async () => { await post("/api/scripts", { name: $("#sc-name").value, code: $("#sc-code").value }); toast("Saved", "ok"); return false; }],
-    ["Save & Run", "primary", async () => { await post("/api/scripts", { name: $("#sc-name").value, code: $("#sc-code").value }); $("#sc-out").textContent = ""; await post("/api/scripts", { action: "run", name: $("#sc-name").value }); return false; }]], { wide: true });
+    ["Save & Run", "primary", async () => { await post("/api/scripts", { name: $("#sc-name").value, code: $("#sc-code").value }); $("#sc-out").textContent = ""; await post("/api/scripts", { action: "run", name: $("#sc-name").value }); return false; }]], { wide: true }));
   scriptOutEl = $("#sc-out", m.el);
   $("#sc-list", m.el).onclick = guard(async e => { const n = e.target.dataset.n; if (!n) return; const d = await api(`/api/scripts?name=${encodeURIComponent(n)}`); $("#sc-name").value = d.name; $("#sc-code").value = d.code; });
   $("#sc-new", m.el).onclick = () => { $("#sc-name").value = "new_script.py"; $("#sc-code").value = ""; };
@@ -2192,7 +2257,7 @@ for (const id of ["#btn-export", "#btn-sess-export", "#hero-export"]) { const b 
 if ($("#hero-new")) $("#hero-new").onclick = () => editSession({});
 Object.assign(globalShortcutsExtra, { i: () => importDlg(), x: () => exportDlg(),
   o: () => S.active && tabSettings(S.tabs.get(S.active)), u: () => S.active && checkTunnels(S.tabs.get(S.active)) });
-$("#btn-theme").onclick = e => themeMenu(e);
+$("#btn-theme").onclick = () => themeDlg();
 function settingsDlg() {
   const st = S.settings, ai = st.ai;
   const provs = Object.keys(S.settings.ai.providers || S.state.providers);
@@ -2201,10 +2266,13 @@ function settingsDlg() {
   <div class="mtab active" data-mt="g"><div class="form">
     <label>App theme</label><div>${swatches(st.theme || "midnight", "app")}<input type="hidden" id="s-theme" value="${esc(st.theme || "midnight")}"></div>
     <label>Terminal colours</label><div>${swatches(st.term_theme || "auto", "term")}<input type="hidden" id="s-termtheme" value="${esc(st.term_theme || "auto")}"></div>
-    <label></label><label class="chk"><input type="checkbox" id="s-future" ${st.futuristic !== false ? "checked" : ""}> futuristic look: live header with speed and time online, glow and frame around the terminal</label>
+    <label></label><label class="chk"><input type="checkbox" id="s-future" ${st.futuristic !== false ? "checked" : ""}> futuristic look: glow and frame around the terminal, in the themes that have it</label>
+    <label></label><label class="chk"><input type="checkbox" id="s-info" ${infoOn() ? "checked" : ""}> info line above the terminal: user, folder, Kubernetes, last command, errors, tunnels (right-click it to choose)</label>
     <label>Tab colours</label><select id="s-tabcolors"><option value="distinct">Every tab its own colour (default)</option><option value="folder">One colour per site folder (tabs of one folder alike)</option><option value="off">Off</option></select>
     <label>Backup &amp; restore</label><div><button class="btn" type="button" id="s-export">⤒ Export configuration</button> <button class="btn" type="button" id="s-import">⤓ Import / restore</button> <span class="muted small">sessions, vault, tunnels, snippets, macros, layouts, settings (Ctrl+Shift+X / I)</span></div>
     <label>Window layout</label><div><button class="btn" type="button" id="s-resetview">⟲ Reset view to default</button> <span class="muted small">panels, docks, sizes and floating windows (Ctrl+Shift+0)</span></div>
+    <label></label><label class="chk"><input type="checkbox" id="s-minimal" ${st.start_minimal !== false ? "checked" : ""}> always start in the slim view</label>
+    <label></label><label class="chk"><input type="checkbox" id="s-treehosts" ${st.tree_hosts ? "checked" : ""}> always show host/IP in the session tree</label>
     <label>Default protocol</label><select id="s-proto"><option>ssh</option><option>telnet</option><option>serial</option><option>local</option></select>
     <label>Default username</label><input id="s-user" value="${esc(st.default_username)}">
     <label>Keepalive (s)</label><input id="s-ka" type="number" value="${st.keepalive_seconds}">
@@ -2233,7 +2301,7 @@ function settingsDlg() {
     <div id="hl-rows">${hl}</div><button class="btn" id="hl-add">+ Rule</button></div>
   <div class="mtab" data-mt="ai">
     <label class="chk ai-switch"><input type="checkbox" id="a-on" ${ai.enabled !== false ? "checked" : ""}> <b>AI features</b></label>
-    <p class="small muted">Applies at once. When off, DVSynq shows no AI and sends nothing to an AI provider. Terminals, Transfer, Tunnels, Kube, Pulse and all other tools work as before. Your AI settings, keys and chats are kept.</p>
+    <p class="small muted">Applies at once. When off, DVSynq shows no AI and sends nothing to an AI provider. Terminals, Transfer, Tunnels, Kubernetes, Health and all other tools work as before. Your AI settings, keys and chats are kept.</p>
     <div class="form" id="a-form" ${ai.enabled === false ? "hidden" : ""}>
     <label for="a-prov">Provider</label><select id="a-prov">${provs.map(p => `<option value="${esc(p)}" ${p === ai.provider ? "selected" : ""}>${esc(providerLabel(p))}</option>`).join("")}</select>
     <label>Custom &amp; local</label><div style="display:flex;gap:6px;flex-wrap:wrap">
@@ -2497,7 +2565,7 @@ function settingsDlg() {
     const v = id => $("#" + id).value, c = id => $("#" + id).checked;
     const rules = $$("#hl-rows .hl-row").map(r => ({ pattern: $(".p", r).value, color: $(".c", r).value, ignore_case: $(".i", r).checked, enabled: $(".e", r).checked })).filter(r => r.pattern);
     const body = {
-      futuristic: c("s-future"), prod_guard: c("s-prodguard"), theme: v("s-theme"), term_theme: v("s-termtheme"), tab_colors: v("s-tabcolors"), default_protocol: v("s-proto"), default_username: v("s-user"), keepalive_seconds: +v("s-ka"), restore_last_layout: c("s-restore"),
+      futuristic: c("s-future"), info_line: c("s-info"), start_minimal: c("s-minimal"), tree_hosts: c("s-treehosts"), prod_guard: c("s-prodguard"), theme: v("s-theme"), term_theme: v("s-termtheme"), tab_colors: v("s-tabcolors"), default_protocol: v("s-proto"), default_username: v("s-user"), keepalive_seconds: +v("s-ka"), restore_last_layout: c("s-restore"),
       sftp_auto_open: c("s-sftp"), show_latency: c("s-latency"), confirm_close_tab: c("s-confirm"), log_all_sessions: c("s-logall"), log_timestamps: c("s-logts"), mop_to_memory: c("s-mopmem"), cheatsheet_to_memory: c("s-csmem"), putty_path: v("s-putty"), winscp_path: v("s-winscp"),
       font_family: v("s-font"), font_size: +v("s-fs"), scrollback: Math.max(1000, Math.min(+v("s-sb") || 100000, 1000000)), cursor_blink: c("s-blink"), copy_on_select: c("s-cos"), right_click_paste: c("s-rcp"),
       highlight_enabled: c("s-hl"), highlight_rules: rules,
@@ -2513,92 +2581,14 @@ function hlRow(r) {
   return `<div class="hl-row"><input class="p" value="${esc(r.pattern)}" spellcheck="false" placeholder="regex"><input class="c" value="${esc(r.color)}"><label class="chk"><input type="checkbox" class="i" ${r.ignore_case ? "checked" : ""}>Aa</label><label class="chk"><input type="checkbox" class="e" ${r.enabled ? "checked" : ""}>on</label><button class="icon" data-rm>✕</button></div>`;
 }
 
-// ------------------------------------------------------------------ command palette
-$("#btn-palette").onclick = palette;
-function palette() {
-  const items = [
-    ...S.state.sessions.sessions.map(s => ({ label: "Connect: " + (s.folder ? s.folder + "/" : "") + s.name, k: s.host, fn: () => openSession(s.id) })),
-    ...S.order.map(id => ({ label: "Go to tab: " + S.tabs.get(id).info.title, k: "tab", fn: () => activate(id) })),
-    ...S.state.snippets.map(s => ({ label: "Snippet: " + s.name, k: s.folder, fn: () => runSnippet(s, "active") })),
-    ...(S.state.layouts || []).map(n => ({ label: "Load layout: " + n, k: "layout", fn: () => post("/api/layouts", { action: "load", name: n }) })),
-    ...Object.entries(APP_THEMES).map(([k, v]) => ({ label: "Theme: " + v[0], k: "theme", fn: () => setTheme(k) })),
-    { label: "View: reset view to the default layout", k: "view Ctrl+Shift+0", fn: resetLayout },
-    { label: "Safe diagnosis · Incident investigation", k: "Insight RCA", fn: safeDiagnosis },
-    { label: "Help", k: "F1", fn: () => helpCenter() },
-    { label: "Command builder", fn: () => helpCenter("build") },
-    { label: "Keyboard shortcuts", k: "Ctrl+/", fn: () => helpCenter("keys") },
-    { label: "Find…", k: "Ctrl+F", fn: () => SearchUI.open(false, S.tabs.get(S.active)) },
-    { label: "Replace in copy…", k: "Ctrl+H", fn: () => SearchUI.open(true, S.tabs.get(S.active)) },
-    { label: "Switch terminal…", k: "tabs Ctrl+Shift+Space", fn: findTerminal },
-    { label: "Screenshot of this terminal", k: "screenshot Ctrl+Shift+J", fn: () => shoot("tab") },
-    { label: "Screenshots of all tabs", k: "screenshot", fn: () => shoot("all") },
-    { label: "Screenshot of the DVSynq window", k: "screenshot", fn: () => shoot("window") },
-    { label: "Export terminal output…", k: "export output log all tabs", fn: () => exportTerminals() },
-    { label: "Print…", k: "action", fn: () => printCurrent() }, { label: "Command deck", k: "action", fn: () => deck() }, { label: "Last output as table or tree", k: "action", fn: () => outputView() }, { label: "Futuristic look on / off", k: "view", fn: () => setFuture(S.settings.futuristic === false) }, { label: "Full screen", k: "view", fn: () => fullScreen() }, { label: "Reopen closed tab", k: "action", fn: () => reopenTab() },
-    { label: "Export chats…", k: "export chats commands summaries", fn: () => exportChats() },
-    { label: "Find in all tabs…", k: "search Ctrl+Shift+H", fn: () => globalShortcutsExtra.h() },
-    { label: "Filter lines (grep output)…", k: "tool Ctrl+Shift+L", fn: () => filterDlg() },
-    { label: "Compare tabs (diff)…", k: "tool Ctrl+Shift+K", fn: () => compareDlg() },
-    { label: "Text workbench (sort, dedupe, JSON, Base64, JWT, epoch, extract)…", k: "tool Ctrl+Shift+Y", fn: () => textWorkbench() },
-    { label: "Regex tester…", k: "tool", fn: () => regexDlg() },
-    { label: "Mark all matches", k: "search", fn: () => markAll() }, { label: "Clear marks", k: "search", fn: () => clearMarks() },
-    { label: "Toggle bookmark", k: "Ctrl+F2", fn: () => toggleBookmark() }, { label: "List bookmarks", k: "bookmarks", fn: () => listBookmarks() },
-    { label: "Save tab output to file", k: "output", fn: () => saveOutput() }, { label: "Copy tab output", k: "output", fn: () => copyOutput() },
-    { label: "AI: diagnose the active tab", ai: true, k: "ai", fn: () => diagnoseTab() }, { label: "AI: analyse latest search results", ai: true, k: "ai", fn: () => askAboutResults() },
-    { label: "View: show/hide hot-button toolbar", k: "view", fn: () => toggleBar("hotbar") },
-    { label: "View: focus terminals (hide all panels)", k: "view Ctrl+Shift+Z", fn: toggleFocus },
-    ...["left", "right", "bottom"].map(d => ({ label: `View: show/hide ${d} dock`, k: "view", fn: () => toggleDock(d) })),
-    ...panelList().flatMap(([p, v]) => [
-      { label: `View: show ${v.title}`, k: "panel", fn: () => showPanel(p) },
-      ...["left", "right", "bottom", "float"].map(w => ({ label: `View: ${w === "float" ? "float" : "dock"} ${v.title}${w === "float" ? " as window" : " " + w}`, k: "panel", fn: () => movePanel(p, w) }))]),
-    ...Object.entries(TERM_SCHEMES).map(([k, v]) => ({ label: "Terminal colours: " + v, k: "theme", fn: () => setTheme(S.settings.theme, k) })),
-    ...[["New session", () => editSession({})], ["Settings", settingsDlg], ["Import sessions / restore configuration", importDlg], ["Export configuration (backup)  Ctrl+Shift+X", exportDlg], ["Credential vault", identitiesDlg], ["Network tools", networkDlg], ["JWT decoder", jwtDlg],
-      ["Scripts", scriptsDlg], ["Session logs", logsDlg], ["New MOP", newMop], ["New cheat sheet", newCheatsheet], ["New tunnel", () => editTunnel({})], ["Toggle MultiExec", () => setMultiExec(!S.multiexec)],
-      ["View: tabs", () => setView("tabs")], ["View: grid", () => setView("grid")], ["View: split vertical", () => setView("split-v")], ["View: split horizontal", () => setView("split-h")],
-      ["AI agent", () => showPanel("agent"), "ai"], ["SFTP", () => showPanel("sftp")], ["Knowledge base", () => showPanel("kb")], ["Documents", () => showPanel("docs")], ["Help", () => helpCenter()],
-      ["Explain selection with AI", explainSelection, "ai"], ["Save layout", layoutsDlg]].map(([l, f, ai]) => ({ label: l, k: "action", fn: f, ai: !!ai })),
-    { label: aiOn() ? "Turn off AI features" : "Turn on AI features", k: "view", fn: () => setAi(!aiOn()) },
-  ];
-  if (!aiOn()) items.splice(0, items.length, ...items.filter(i => !i.ai));
-  const palKey = i => { const own = (i.k || "").match(/(?:Ctrl|Alt|Shift)\+\S+|\bF\d+$/), key = own ? own[0] : ["action", "view", "panel", "screenshot", "search", "output", "ai", "tool", "bookmarks"].some(x => (i.k || "").startsWith(x)) || /export/.test(i.k || "") ? directKey(i.label) : "";
-    return esc((i.k || "").replace(own ? own[0] : "", "").trim()) + (key ? ` <kbd>${esc(key)}</kbd>` : ""); };
-  const m = modal("", `<input id="pal-q" placeholder="Type a session, tab, snippet, or action…${aiOn() ? "  (prefix ? to ask AI)" : ""}"><div class="pl" id="pal-l"></div>`, [], { cls: "palette" });
-  $(".mh", m.el).remove();
-  let sel = 0, cur = [];
-  const draw = () => {
-    const q = $("#pal-q").value.toLowerCase().trim();
-    if (q.startsWith("?") && aiOn()) { cur = [{ label: "Ask AI: " + q.slice(1), k: "AI", fn: () => askAgent(q.slice(1)) }]; }
-    else {
-      const w = q.split(/\s+/).filter(Boolean);
-      const score = i => { const L = i.label.toLowerCase().replace(/[:–-]/g, " ").replace(/\s+/g, " ");
-        let sc = 0; if (L.includes(q)) sc += 100; if (L.startsWith(q)) sc += 50;
-        w.forEach(x => { if (new RegExp("\\b" + x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).test(L)) sc += 10; });
-        let pos = 0, ordered = true; for (const x of w) { const p = L.indexOf(x, pos); if (p < 0) { ordered = false; break; } pos = p + x.length; }
-        return sc + (ordered ? 20 : 0) - L.length / 100; };
-      cur = !w.length ? items.slice(0, 60) : items.filter(i => w.every(x => (i.label + " " + i.k).toLowerCase().includes(x)))
-        .map(i => [score(i), i]).sort((a, b) => b[0] - a[0]).map(x => x[1]).slice(0, 60);
-    }
-    sel = Math.min(sel, cur.length - 1);
-    $("#pal-l").innerHTML = cur.map((i, n) => `<div class="pi ${n === sel ? "sel" : ""}" data-i="${n}">${esc(i.label)}<span class="k">${palKey(i)}</span></div>`).join("");
-  };
-  $("#pal-q").oninput = () => { sel = 0; draw(); };
-  $("#pal-q").onkeydown = e => {
-    if (e.key === "ArrowDown") { sel = Math.min(cur.length - 1, sel + 1); draw(); e.preventDefault(); }
-    if (e.key === "ArrowUp") { sel = Math.max(0, sel - 1); draw(); e.preventDefault(); }
-    if (e.key === "Enter" && cur[sel]) { m.close(); cur[sel].fn(); }
-  };
-  $("#pal-l").onclick = e => { const i = e.target.closest("[data-i]"); if (i) { m.close(); cur[+i.dataset.i].fn(); } };
-  draw(); $("#pal-q").focus();
-  setTimeout(() => $("#pal-q") && $("#pal-q").focus(), 0);   // opened from inside xterm: take focus after xterm's keydown
-  setTimeout(() => $("#pal-q") && $("#pal-q").focus(), 60);
-}
-
 // ------------------------------------------------------------------ boot
 window.addEventListener("resize", () => S.tabs.forEach(fitTab));
 setInterval(renderStatus, 5000);
 
 try { $("#agent-input").value = localStorage.getItem("dvsynq_draft") || ""; } catch (e) { /* private mode */ }
 (async function boot() {
+  // the scripts after this one may still be on their way (slow disk, virus scanner). Without them the start would stop halfway and the window stay empty
+  if (document.readyState === "loading") await new Promise(r => document.addEventListener("DOMContentLoaded", r, { once: true }));
   try {
     S.state = await api("/api/state");
   } catch (e) { document.body.innerHTML = `<p style="padding:30px">Cannot reach the DVSynq engine: ${esc(e.message)}</p>`; return; }
@@ -2608,7 +2598,7 @@ try { $("#agent-input").value = localStorage.getItem("dvsynq_draft") || ""; } ca
   window.DVSYNQ_UI = (S.state && S.state.ui_default) || "minimal";
   await initLayout();
   applySettings(); renderSessions(); renderSnippets(); renderButtonBar(); renderMacros(); renderTunnels(); setView("tabs");
-  addMsg("ai", md(`Hi! I'm **DVSynq Brain**. Think. Connect. Command. I turn plain English into literal CLI, and my **DVSynq Agents** run commands, trace logs, fix tunnels, manage sessions, SFTP, scripts and write MOPs - and read anything you attach (📎, drag & drop, or paste a screenshot with Ctrl+V).\nMode: **${S.settings.ai.mode}** — all AI shell commands need your approval. I work on your **current tab** and ask before I use another one. You can keep typing while I work: queue the next message, or send it now to change course.`));
+  addMsg("ai", md(`Hi! I'm **DVSynq Brain**. Ask me about what is on your screen, attach a log or a picture (📎), or tell me what you want to do.\n**Every command waits for your approval** and runs in a terminal you can see. I work on your **current tab** and ask before I use another one. Mode: **${S.settings.ai.mode}**.`));
   composerState(); connectWS();
   if (S.state.has_last_layout && S.settings.restore_last_layout && !S.state.tabs.length) {
     $("#restore-box").innerHTML = `<button class="btn primary" id="restore-last">Restore last workspace</button>`;

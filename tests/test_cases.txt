@@ -6,13 +6,13 @@
 ui|Start DVSynq|Start DVSynq with an empty data folder;Look at the title and the status bar
 dvsynq|Brand: home screen|Start with no sessions;Read the start page and its three buttons
 dvsynq|Brand: subtle toolbar|Look at the toolbar and the status bar;Search the window for the developer's name
-dvsynq|Brand: About dialog|Choose Help > About;Read the module table and open the link
-dvsynq|Brand: ecosystem rows|In About, click every module row;Check that its panel opens with its name
+dvsynq|Brand: About dialog|Choose Help > About;Read version and data folder;Open the link
+dvsynq|Brand: plain names|Read the name of every panel
 dvsynq|Brand: theme|Look at the default colours of the window and the terminal
 dvsynq|Migration: DheerTerm data|Put a data folder of the old product in place;Start DVSynq for the first time
 dvsynq|Configuration dvsynq.yaml|Change settings;Open dvsynq.yaml and the database file on disk
-dvsynq|Minimal look|Start in the minimal look;Choose View > Quick-access toolbar;Press Ctrl+F1
-ui|Theme menu: Windows light|Choose View > Theme > Windows light
+dvsynq|Slim view|Start in the slim view;Press Ctrl+F1;Hide the toolbar again
+ui|Theme menu: Windows light|Open View > Theme;Click Windows light
 ui|Settings: theme swatches|Open Settings > General;Click several app and terminal colour swatches;Save
 ui|Theme gallery: dvsynq|Choose the theme;Look at window, panels, dialogs and terminal
 ui|Theme gallery: windows-light|Choose the theme;Look at window, panels and terminal
@@ -26,6 +26,16 @@ ui|Theme gallery: dracula|Choose the theme;Look at window, panels and terminal
 ui|Theme gallery: nord|Choose the theme;Look at window, panels and terminal
 ui|Theme gallery: high-contrast|Choose the theme;Look at window, panels and terminal
 ui|Theme gallery: matrix|Choose the theme;Look at window, panels and terminal
+ui|Theme gallery: graphite|Choose the theme;Look at window, panels and terminal
+ui|Theme gallery: paper|Choose the theme;Look at window, panels and terminal
+ui|Theme gallery: arctic|Choose the theme;Look at window, panels and terminal
+ui|Theme gallery: deep-sea|Choose the theme;Look at window, panels and terminal
+ui|Theme gallery: pine|Choose the theme;Look at window, panels and terminal
+ui|Theme gallery: ember|Choose the theme;Look at window, panels and terminal
+ui|Theme gallery: aurora|Choose the theme;Look at window, panels and terminal
+ui|Theme gallery: ink|Choose the theme;Look at window, panels and terminal
+ui|Theme gallery: blueprint|Choose the theme;Look at window, panels and terminal
+ui|Theme gallery: clear-sight|Choose the theme;Look at window, panels and terminal
 ui|System theme follows|Choose System;Switch the operating system between light and dark
 ui|Windows High Contrast|Switch on High Contrast in the operating system
 ui|Workspace: resize docks|Drag the splitters of the left, right and bottom docks
@@ -44,7 +54,7 @@ complete|Menu AI|Put an error in the terminal;Choose each entry of the AI menu
 complete|Menu Window|Open two tabs;Choose each entry of the Window menu;Print;Switch full screen on and off
 complete|Menu Help|Choose each entry of the Help menu
 complete|Menus with the keyboard|Press Alt+F, the arrow keys and Enter;Press Alt with E, V, S, T, A, W, H;Press Escape
-complete|Check: no menu entry|Read all menu entries from the running app;Compare them with the entries used above
+complete|Check: no action|Read the list of all actions from the running app;Compare it with the actions used above, from a menu or from the box
 ui|Command palette (Ctrl|Press Ctrl+Shift+P;Type part of a name;Press Enter
 complete|Command palette: every entry|Run every entry of the command palette;Type a theme name;Open a session;Type ? and a question
 features_130|Searchable keyboard guide|Press Ctrl+/;Type in the filter
@@ -55,7 +65,7 @@ complete|The window loses|Cut the link between the window and DVSynq while typin
 
 [Keys on every button and option]
 keys|Menus: an underlined|Open each menu with Alt and its letter;Type the underlined letter of every entry;Check that exactly this entry runs
-keys|Right-click menus|Open nine right-click and button menus;Type the letter of every entry
+keys|Right-click menus|Open eight right-click and button menus;Type the letter of every entry
 keys|Menus and key tips never|Type letters with a menu or the keys open;Look at the terminal;Press Alt twice, Alt+Tab and another shortcut;Switch on Pass Ctrl and Alt keys to shell
 keys|Alt: a key on every|Show all toolbars;Tap Alt;Type the key of each button;Check that exactly this button is pressed;Repeat for each panel
 keys|Alt in dialogs|Open 14 dialogs;Tap Alt;Type the key of each option
@@ -66,7 +76,9 @@ keys|File lists with the keys|Select with the arrow keys;Copy with Ctrl+C and Ct
 keys|Dialogs with the standard|Press Ctrl+Tab, Tab, Enter and Esc in dialogs;Check where the focus goes
 keys|F5, F6, F10, F11|Press each key at the prompt and in a full-screen program;Scroll with the keyboard;Check that F5 never reloads the window
 keys|Print, save as|Press Ctrl+P with and without a selection;Press Ctrl+Shift+S;Close a tab and press Ctrl+Shift+T
-keys|Keys are readable|Choose each of the 12 themes;Measure the contrast of the keys
+keys|Keys are readable|Choose each of the 22 themes;Measure the contrast of the keys
+keys|Every shortcut does what|Press 179 key combinations with the focus in a terminal, in the slim view and with all toolbars;Compare what happens with the list recorded from version 1.1.56
+keys|Alt+A and Alt+W|Press Alt+A and Alt+W in the slim view;Look at the entries;Turn AI off and press them again
 
 [Screenshots and exports in every type]
 export|Screenshots: 5 kinds|Take this terminal, earlier output, all tabs, checked tabs and the window;Save each as PNG and PDF, copy it, attach it;Open each file and read its text
@@ -77,7 +89,7 @@ export|Configuration: all parts|Export everything and each part alone;Export wit
 export|Documents and texts|Create a procedure in 6 types and a cheat sheet in 4;Save a text in each encoding
 
 [Sessions and settings]
-dvsynq|DVSynq Connect: sessions|Expand a folder;Double-click a session
+dvsynq|Sessions: sessions|Expand a folder;Double-click a session
 ui|New session editor|Press Ctrl+N;Fill in host, user, password, logon action, startup command, logging;Save
 complete|Session settings: all 25|Press Ctrl+N;Open each of the 25 pages and fill in every field;Save;Open the session again and compare;Save again without typing the passwords
 complete|Session options work|Create a session with fixed size, compression, terminal type, environment variables, Control-H, own font, colours and log;Connect;Ask the server for each value
@@ -86,7 +98,7 @@ complete|Close on exit|Set each "Close window on exit" choice;Type exit 0 and ex
 ui|Credential vault identity|Create an identity;Use it in two sessions
 ui|Connect using the vault identity|Open a session that uses the identity
 complete|Credential vault: add|Choose File > Credential vault;Add an identity;Sign in with it;Delete it
-dvsynq|DVSynq Vault +|Open the vault and the Brain panel;Look at the names and icons
+dvsynq|Vault and Brain|Open the vault and the Brain panel;Look at the names and icons
 complete|Folder menu|Right-click a folder;Use New subfolder, New session here, Rename, Connect all, Connect all in grid, Delete with and without sessions
 complete|Session menu, hover|Right-click a session;Use every entry;Point at a session;Drag it to another folder;Type in the filter
 ui|Session context menu: delete|Right-click a session;Choose Delete;Confirm
@@ -170,7 +182,7 @@ dvsynq|Multi-tab mode keyboard|Press Ctrl+Shift+B twice
 complete|Collect, Pulse and history|Collect one command from two tabs;Press every button of the results, of Pulse and of the history
 
 [Automation]
-dvsynq|DVSynq Flow|Open the Flow panel;Use a snippet, a macro, MultiExec and a script
+dvsynq|Snippets, macros|Open the Flow panel;Use a snippet, a macro, MultiExec and a script
 ui|Button bar snippet|Pin a snippet;Click its button
 ui|Command builder|Run a snippet with placeholders;Choose the values
 ui|Snippet stops|Start a multi-line snippet;Change the tab while it runs
@@ -182,16 +194,16 @@ complete|Scripts window|Create a script;Save, run, open and delete it;Let Brain 
 [Files]
 ui|SFTP browser|Open the transfer panel;List, upload and download a file
 ui|SFTP remote editor|Edit a remote file;Rename it;Delete it
-dvsynq|DVSynq Transfer: SFTP|Upload and download a file;Compare checksums
-dvsynq|DVSynq Transfer: SCP mode|Choose SCP;List, upload, download, make a folder, move, edit, delete
-dvsynq|DVSynq Transfer: host without|Connect to a server without SFTP;Choose Use SCP for this tab
-dvsynq|DVSynq Transfer: WinSCP-style|Open the wide view with both panes;Walk through folders
-dvsynq|DVSynq Transfer: drag a local|Drag a local folder to the remote pane
-dvsynq|DVSynq Transfer: drag a remote|Drag a remote file and a folder to the local pane
-dvsynq|DVSynq Transfer: multi-select|Select several files;Upload;Confirm overwriting;Download with Ctrl+C and Ctrl+V
-dvsynq|DVSynq Transfer: double-click|Double-click folders;Make a folder;Drop files from Explorer;Drag files out
-dvsynq|DVSynq Transfer: folder download|Drag a folder from the server without SFTP
-dvsynq|DVSynq Transfer with DVSynq Brain|Ask Brain to copy files;Approve
+dvsynq|File transfer: SFTP|Upload and download a file;Compare checksums
+dvsynq|File transfer: SCP mode|Choose SCP;List, upload, download, make a folder, move, edit, delete
+dvsynq|File transfer: host without|Connect to a server without SFTP;Choose Use SCP for this tab
+dvsynq|File transfer: WinSCP-style|Open the wide view with both panes;Walk through folders
+dvsynq|File transfer: drag a local|Drag a local folder to the remote pane
+dvsynq|File transfer: drag a remote|Drag a remote file and a folder to the local pane
+dvsynq|File transfer: multi-select|Select several files;Upload;Confirm overwriting;Download with Ctrl+C and Ctrl+V
+dvsynq|File transfer: double-click|Double-click folders;Make a folder;Drop files from Explorer;Drag files out
+dvsynq|File transfer: folder download|Drag a folder from the server without SFTP
+dvsynq|File transfer with DVSynq Brain|Ask Brain to copy files;Approve
 complete|Transfer panel: Up|Type a path;Go up;Drop a file on the list;Save a remote file with Ctrl+S
 
 [Tunnels and proxies]
@@ -224,11 +236,11 @@ tunnel_matrix|Closing tabs|Close the tabs;Check the ports here and on the server
 complete|Open session: forwards list|Open the forwards of a connected session;Choose Check tunnels now;Delete a saved tunnel in the panel;Export the sessions as JSON and as an OpenSSH config
 
 [Kubernetes and monitoring]
-dvsynq|DVSynq Kube: health|Open the Kube panel;Type a namespace;Choose Health and Pods
-dvsynq|DVSynq Kube: previous|Type a pod name;Choose Previous logs
-dvsynq|DVSynq Kube: changing|Choose Rollout restart;Look at the terminal;Try a namespace with a hidden command
-dvsynq|DVSynq Pulse: host|Open Pulse;Choose Probe now;Compare with /proc and df on the host
-dvsynq|DVSynq Pulse: thresholds|Give values over the limits;Look at the colours
+dvsynq|Kubernetes: health|Open the Kube panel;Type a namespace;Choose Health and Pods
+dvsynq|Kubernetes: previous|Type a pod name;Choose Previous logs
+dvsynq|Kubernetes: changing|Choose Rollout restart;Look at the terminal;Try a namespace with a hidden command
+dvsynq|Health: host|Open Pulse;Choose Probe now;Compare with /proc and df on the host
+dvsynq|Health: thresholds|Give values over the limits;Look at the colours
 
 [Tools and documents]
 ui|Network tools: port|Scan a range of ports
@@ -241,7 +253,7 @@ ui|MOP generator|Choose New MOP;Fill it in;Create txt, pdf, html and md;Open the
 complete|Documents: new MOP|Create a MOP and a cheat sheet with an IPv6 address in a command;Open, delete, open the folder
 npp_ocr|MOP .txt|Export a MOP as text;Check encoding and line ends
 dvsynq|Brand on MOP|Create a MOP as txt, html and sh;Read header and footer
-dvsynq|DVSynq Insight|Open Insight;Choose a workflow
+dvsynq|Diagnose|Open Diagnose;Check only the text;Choose a place to look
 features_130|Safe diagnosis|Choose AI > Safe diagnosis;Review the masked evidence;Read the report
 
 [Knowledge base and history]
@@ -249,9 +261,10 @@ rag|Knowledge base panel|Open the Memory panel
 rag|Upload real runbooks|Upload runbooks in six formats and a scanned PDF
 rag|Golden question set|Ask ten questions with known answers;Count the right first and top-three results
 rag|Citations|Click a citation;Open the original file
+rag|Documents: corner|Upload Word, Excel, Hindi, a private key, a damaged PDF and a web page;Search and open a hit;Look at what Brain would get;Save two articles with the same title
 rag|Live folder sync|Put a file in the knowledge folder;Change it;Delete it
 rag|Security: traversal|Upload files with bad names and types;Ask for a path outside the folder
-rag|Agent RAG answer|Ask Brain a question that a runbook answers
+rag|Agent RAG answer|Ask Brain a question that a runbook answers;Click the source in the answer
 rag|Agent RAG from|Ask about a compressed PDF with another AI protocol
 rag|Agent RAG: question|Ask something that no document covers
 rag|Learned fixes|Save a fix;Search for it
@@ -271,7 +284,7 @@ npp_ocr|Upload images|Upload photos, screenshots and scans in many formats
 npp_ocr|Image search|Search text that is only in pictures;Open the viewer
 npp_ocr|Restart: OCR results|Restart;Search for text in pictures;Check that no picture is read again
 npp_ocr|AI: screenshot|Attach a screenshot for a model without vision;Ask about a whiteboard photo
-dvsynq|DVSynq Memory: command history|Send commands from several places;Open Memory > History
+dvsynq|Memory: command history|Send commands from several places;Open Memory > History
 complete|Memory panel: write|Write an article;Upload an unreadable file;Re-index;Open the article;Delete it
 
 [AI assistant: chat]
@@ -310,13 +323,19 @@ realdata|Memory search over|Add 3,000 real pages;Ask 200 real questions;Look for
 realdata|Session log after|Print megabytes of logs;Look for every line in the session log on disk
 realdata|Tables: real outputs|Open 341 real outputs of 27 programs as a table;Compare rows and cells with the reference;Run df, free, ps, ls and mount on the server
 realdata|Errors, prompts and names|Look for errors in 32,000 real log lines;Compare with the experts' labels;Look for false prompts, files and images
+realdata|Info line: errors|Print 300 lines of each of the 16 real logs;Compare the number of errors in the info line with the lines of the log
 realdata|Command builder: ask in|Ask the builder with the descriptions of real help pages;Look for the right program
 
 [Futuristic look]
 future|Futuristic look: every value|Compare state, time online, size, graph and status bar with the connection;Wait and check that nothing is sent to the server
 future|Futuristic look: no line|Resize the window to three sizes;Look at the first and last line;Select text at a corner;Open split view
 future|Futuristic look: large output|Print 3 MB with and without the look;Compare the time
-future|Futuristic look: on, off|Switch in the View menu, Settings and the command palette;Reload;Try four themes and high contrast
+future|Futuristic look: on, off|Switch the look and the info line in the View menu, Settings and the box;Reload;Try four themes and high contrast
+future|Info line: prompts of many|Read user, host, folder, branch and root from 15 kinds of prompts
+future|Info line: place, command|Change the folder;Print errors;Run a long command;Turn on exit codes in the shell;Become root on another host;Compare each value with the line
+future|Info line: a click|Click errors, place, command and name;Check that nothing is sent;Right-click and hide an item;Start and stop a log
+future|Info line: narrow|Use four window widths and split view;Look for facts that are cut off;Point at a tab
+future|Themes: ten new ones|Open View > Theme;Filter by light;Click each new theme;Choose other terminal colours;Measure the contrast of every text
 future|Futuristic look: connection|Close and reopen a connection;Turn on 'reduce motion'
 
 [Help window]
@@ -327,6 +346,13 @@ help|Help: every button|Press every button in the tabs;Copy a command and fill o
 help|Help: command builder|Choose a task and fill in options;Compare the command, its colour and its explanation;Try spaces, quotes, ~ and * in values;Type a command at the prompt, then press Enter;Copy it and save it as a snippet
 help|Help: without AI|Turn AI off and look for the Brain tab;Open Help in a small window and a light theme
 
+[MOP validator]
+mopcheck|Check a MOP: from Memory|Choose a bad and a good procedure from Memory;Check all at once;Open one from the list
+mopcheck|Check a MOP: details|Show only what must be fixed;Click a line number;Open the list of commands;Copy a correction;Copy and save the report
+mopcheck|Check a MOP: attached|Attach a Word file, a Markdown file and an old .doc;Drop a file;Paste text
+mopcheck|Check a MOP: reference|Compare with an approved procedure;Use the buttons in Documents and Memory
+mopcheck|Check a MOP: Brain|Ask Brain for a review;Turn AI off;Make the window small;Count what was sent to the terminals
+
 [DevOps tools]
 devops|Command deck|Print a list of pods;Open the deck, search a command and fill it in;Count the bytes sent to the server;Try spaces, quotes and line breaks in a value
 devops|Ctrl + click|Ctrl + click a pod, unit, address, file and image;Choose a command from the menu;Click a path that covers two lines
@@ -335,6 +361,7 @@ devops|Question before a red|Mark a session as production;Run red commands: type
 devops|Time of a command|Run a command of two seconds;Run kubectl with a context;Let a long command end in another tab
 devops|Jump between|Print several outputs with an error;Press the keys;Try them in a full-screen program
 devops|DevOps features: quiet|Wait and check that nothing is sent;Print 60,000 lines and read the screen
+devops|Large output|Print 300,000 numbered lines and check that none is missing;Print a log with errors without end and press Ctrl+C;Print a large output while the window is minimized
 
 [AI features off and on]
 aiswitch|Turn AI features off|Let Brain ask for approval;Choose AI > Turn off AI features;Answer No, then Yes
@@ -393,3 +420,32 @@ dvsynq|CLI: dvsynq kube|Run dvsynq kube
 dvsynq|CLI: dvsynq ask|Run dvsynq ask and dvsynq ai
 dvsynq|CLI: dvsynq history|Run dvsynq history and dvsynq config
 dvsynq|CLI: every other option|Run each command with each of its other options;Attach a file to a question;Stop dvsynq monitor --watch with Ctrl+C;Export and import with right, wrong and no passphrase
+
+[Slim window]
+slim|The default window has few controls|Start a new installation;Count the buttons and fields;Open two sessions and count again
+slim|Start on a slow PC|Let one script after the other arrive late;Check that the window starts each time
+slim|The box finds hosts, commands and actions|Press Ctrl+Shift+P and Ctrl+T in a terminal;Search 14 things by name or by purpose;Press Escape;Click elsewhere
+slim|The box connects|Type addresses in six forms;Press Enter;Type an unknown name;Choose a tab that is open
+slim|Nothing chosen in the box runs by itself|Choose a saved command and a library command;Read the prompt;Ask Brain with ?;Open a terminal while typing in the box or the chat
+slim|Short menus|Open every menu with the keyboard;Count the entries;Look for entries that appear twice
+slim|One window for one job|Open every page of Commands, Text tools and MOPs;Leave a page with unsaved text;Use My commands
+slim|Diagnose: one window|Choose every place to look;Read the question for Brain;Check only the text;Turn AI off
+slim|Multi-tab: type, collect or mirror|Send to two hosts;Mirror typing;Stop it;Turn Multi-tab off
+slim|Bars come back when wanted|Show command bar and format bar;Toolbar on and off;Load a layout of version 1.1
+slim|Small and large windows|Open the box at 1024 x 640 and 1920 x 1080
+complete|Actions that are only in the box|Type the name of each action that is in no menu;Press it;Look at the result
+slim|Corner cases of the box|Switch from the toolbar to the slim view with All tabs, Telnet and save chosen;Choose saved commands with several lines;Type wrong addresses, signs and very long text;Close a tab while the list is open;Press keys while the window loads
+slim|Every name of version 1.1.56|Type each old menu and palette name;Compare the first results with the feature
+realuse|Prompts of all Oh My Zsh|Start zsh with each of the 143 themes in a real repository;Compare user, host, folder and branch with the truth;Type a command and compare what DVSynq read
+realuse|Exit codes of real|Turn on exit codes with the line of the library;Run 26 commands;Compare each code with bash
+realuse|Screens of real programs|Run vim, less, nano, git, ls and Midnight Commander;Run the same in tmux;Compare every line of the screen
+realuse|A real documentation tree|Upload 1,860 files with their folders;Download them again;Compare every checksum
+realuse|Compare: real changes|Compare two versions of 222 real files;Count added and removed lines with git
+realuse|Knowledge: the real Kubernetes|Read 1,792 real pages;Search for the titles of 300 of them;Add one more document
+realuse|MOP validator: real runbooks|Check 119 real runbooks;Look for their commands in the result
+tabs|Context on the tab: from|Run get-contexts, use-context, set-context, kubens and own functions;Try a switch that fails, options of one command and text from a file
+tabs|Context on the tab: reported|Run the line from the command library in three tabs;Switch with an alias that prints nothing and with another KUBECONFIG;Switch in one of two tabs that share a file
+tabs|Context on the tab: other|Wait and check that nothing runs;Try zsh, kube-ps1, long names and names that cannot be names;Use the right-click menu;Close the connection
+tabs|Live tabs: running|Run a command in a tab in the background;Let commands fail and print errors;Change the prompt to root on another host
+tabs|Clean look|Click the switch at the top;Run and fail a command;Reload the window;Click the switch again
+tabs|Live tabs: readable|Measure the contrast of every fact in all themes

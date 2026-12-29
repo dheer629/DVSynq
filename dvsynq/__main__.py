@@ -102,14 +102,27 @@ def _stage(msg: str) -> None:
         pass
 
 
-def _window_watchdog(core, url: str, wait: float = 40) -> None:
-    """If no window has connected after `wait` s (WebView2 missing/blocked/hung), say so and offer the Edge app window."""
+def _window_watchdog(core, url: str, wait: float = 40, win=None) -> None:
+    """WebView2 sometimes opens its window and does not load the page: then the page is loaded again.
+    If no window has connected after `wait` s (WebView2 missing/blocked/hung), say so and offer the Edge app window."""
+    def load():
+        try:
+            win.load_url(url)
+        except Exception as e:                    # noqa: BLE001
+            _stage(f"loading again failed: {e!r}")
+
     def run():
-        t0 = time.time()
+        t0 = last = time.time()
         while time.time() - t0 < wait:            # note how long the page took - the start-up log shows where time goes
             if core.clients:
                 _stage(f"page loaded and connected after {time.time() - T_START:.1f}s from launch")
                 return
+            now, asked = time.time(), getattr(core, "page_asked", 0)
+            # never asked for the page: again after 8 s. Asked, but not connected: a slow PC gets 20 s
+            if win is not None and now - max(last, asked) > (20 if asked > last else 8):
+                last = now
+                _stage(f"the window {'has not finished' if asked else 'has not asked for'} the page after {now - t0:.0f}s - loading it again")
+                threading.Thread(target=load, daemon=True, name="load-again").start()     # it waits for the window, which may hang
             time.sleep(0.25)
         if core.clients:
             _stage(f"window connected (watchdog ok after {wait:.0f}s)")
@@ -272,7 +285,7 @@ def main(argv=None) -> int:
     if not a.browser:
         try:
             import webview  # pywebview
-            win = webview.create_window(f"DVSynq AI {__version__} - Think. Connect. Command.", url, width=1500, height=920,
+            win = webview.create_window(f"DVSynq AI {__version__} - Think. Connect. Command.", "about:blank" if os.environ.get("DVSYNQ_TEST_BLANK") else url, width=1500, height=920,
                                         min_size=(900, 560), text_select=True, confirm_close=True)
 
             def _focus():
@@ -297,7 +310,7 @@ def main(argv=None) -> int:
                 return (r if isinstance(r, str) else r[0]) if r else ""
             core.on_pick = _pick
             _stage(f"opening WebView2 window (pywebview {getattr(webview, '__version__', '?')})")
-            _window_watchdog(core, url, float(os.environ.get("DVSYNQ_WINDOW_WAIT") or 40))
+            _window_watchdog(core, url, float(os.environ.get("DVSYNQ_WINDOW_WAIT") or 40), win)
             webview.start(private_mode=False, storage_path=os.path.join(core.store.root, "webview"))
             _stage("window closed - exiting")
             stop()

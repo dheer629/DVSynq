@@ -1,6 +1,7 @@
 """DVSynq AI 1.0: brand, migration, dvsynq.yaml, dvsynq.db history, Kube command builder, Pulse parser, SCP, CLI."""
 import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -16,12 +17,9 @@ from dvsynq.history import History  # noqa: E402
 
 
 def test_brand_identity():
-    assert APP_NAME == "DVSynq AI" and __version__ == "1.1.52"
+    assert APP_NAME == "DVSynq AI" and __version__ == "1.5.2"
     assert brand.TAGLINE == "Think. Connect. Command." and brand.DEVELOPER == "Dheeraj Vishwakarma"
     assert brand.LINKEDIN == "https://www.linkedin.com/in/dheeraj-vishwakarma-61350918"
-    names = [m[2] for m in brand.MODULES]
-    assert names == ["DVSynq", "DVSynq Brain", "DVSynq Connect", "DVSynq Transfer", "DVSynq Kube", "DVSynq Flow", "DVSynq Pulse",
-                     "DVSynq Insight", "DVSynq Vault", "DVSynq Memory", "DVSynq Agents"]
     assert brand.COLOURS == {"midnight_black": "#07090D", "electric_cyan": "#00E5FF", "neon_violet": "#A855F7"}
     info = brand.info(__version__)
     assert info["exe"] == "DVSynq.exe" and info["cli"] == "dvsynq" and info["config"] == "dvsynq.yaml" and info["database"] == "dvsynq.db"
@@ -91,7 +89,7 @@ def test_kube_commands_literal_and_safe():
     assert all(c.startswith(("kubectl --context kind-dvsynq", "helm", "flux")) for c in cmds.values())
     s = kube.summarize({"nodes": "NAME STATUS\nn1 Ready\nn2 NotReady", "not_running_pods": "crashy 0/1 CrashLoopBackOff",
                         "high_restarts": "(none)", "warning_events": "LAST SEEN TYPE\n1m Warning BackOff"})
-    assert s == {"nodes": 2, "nodes_not_ready": 1, "not_running": 1, "high_restarts": 0, "warnings": 1}
+    assert s == {"nodes": 2, "nodes_not_ready": 1, "not_running": 1, "high_restarts": 0, "warnings": 1, "volumes": 0, "helm": 0, "flux": 0, "unread": {}}
 
 
 def test_pulse_parse_and_grade():
@@ -132,7 +130,7 @@ def test_static_ui_brand():
         assert s in html, s
     assert "Dheeraj" not in html and "linkedin" not in html.lower()          # name + LinkedIn live in About only
     mods = (ROOT / "dvsynq" / "static" / "modules.js").read_text(encoding="utf-8")
-    assert "Connect on LinkedIn" in mods and "brandAbout" in mods
+    assert "LinkedIn" in mods and "brandAbout" in mods
     svg = (ROOT / "dvsynq" / "static" / "logo.svg").read_text(encoding="utf-8")
     assert all(c in svg for c in ("#FFFFFF", "#FF8A00", "#1E88FF", "#000000", "#22C55E"))   # white, orange, blue, black, green
 
@@ -211,6 +209,19 @@ def test_every_terminal_scheme_is_readable():
             if n in ("black", "white", "brightBlack", "brightWhite"):
                 continue
             assert cr(c, v["bg"]) >= 3.0, f"{k}.{n} {c} on {v['bg']} = {cr(c, v['bg']):.2f}"
+    # the ten themes of 1.3 promise more: text 7:1, every colour 4.5:1, dim grey 3:1, also in the window
+    css = (ROOT / "dvsynq" / "static" / "app.css").read_text(encoding="utf-8")
+    new = "graphite paper arctic deep-sea pine ember aurora ink blueprint clear-sight".split()
+    for k in new:
+        v = t[k]
+        assert cr(v["fg"], v["bg"]) >= 7, k
+        for n, c in zip(names[1:], v["ansi"][1:]):
+            assert cr(c, v["bg"]) >= (3 if n == "brightBlack" else 4.5), f"{k}.{n} {cr(c, v['bg']):.2f}"
+        w = dict(re.findall(r"--(\w+):(#\w{6})", re.search(r"body\.theme-" + k + r"\{([^}]*)\}", css).group(1)))
+        assert w["term"] == v["bg"]
+        for b in ("bg", "bg2", "bg3", "term"):
+            assert cr(w["fg"], w[b]) >= 7 and all(cr(w[c], w[b]) >= 4.5 for c in ("mut", "acc", "ok", "warn", "err")), f"{k} on --{b}"
+        assert cr(w["pri"], w["acc"]) >= 4.5, k
 
 
 def test_transfer_local_side(tmp_path):
@@ -313,3 +324,12 @@ def test_superputty_user_at_host_is_split(tmp_path):
     assert (s["host"], s["username"]) == ("192.0.2.62", "netops")
     s = st.upsert_session({"name": "Localhost-tunnelled", "host": "netops@localhost", "port": 3333, "username": "other"})
     assert (s["host"], s["username"]) == ("localhost", "other")
+
+
+def test_every_command_of_the_console_reaches_the_program():
+    """DVSynq.exe opens the window for a word that is not in COMMANDS, so a command that is missing there never runs."""
+    import re
+    from pathlib import Path
+    from dvsynq import cli
+    src = Path(cli.__file__).read_text("utf-8")
+    assert set(re.findall(r'sub\.add_parser\("([\w-]+)"', src)) <= set(cli.COMMANDS)

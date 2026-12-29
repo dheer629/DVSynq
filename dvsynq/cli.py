@@ -2,18 +2,22 @@
 
   dvsynq                                   open the DVSynq window
   dvsynq connect web-01                      open a session tab (in the running window, or start one)
-  dvsynq sessions [--json]                 list saved sessions (DVSynq Connect)
-  dvsynq kube web-01 [-n NS] [--context C]   Kubernetes health sweep over SSH (DVSynq Kube)
-  dvsynq monitor [web-01 ...] [--watch 30]   load / memory / disk / latency of hosts (DVSynq Pulse)
-  dvsynq sftp web-01 ls [PATH]               DVSynq Transfer: ls | get REMOTE [LOCAL] | put LOCAL [REMOTE]  (--scp forces SCP)
+  dvsynq sessions [--json]                 list saved sessions
+  dvsynq kube web-01 [-n NS] [--context C]   Kubernetes health sweep over SSH
+  dvsynq monitor [web-01 ...] [--watch 30]   load / memory / disk / latency of hosts
+  dvsynq sftp web-01 ls [PATH]               File transfer: ls | get REMOTE [LOCAL] | put LOCAL [REMOTE]  (--scp forces SCP)
   dvsynq ai [--session web-01]               interactive DVSynq Brain chat in this console
   dvsynq ask "Why are my pods restarting?" [--session web-01 ...] [--attach FILE] [--mode readonly|ask|auto]
-  dvsynq history [QUERY] [--source agent]  DVSynq Memory command history (dvsynq.db)
+  dvsynq history [QUERY] [--source agent]  command history (dvsynq.db)
+  dvsynq kube web-01 blocker -n NS          what holds Flux and Helm up, and why
+  dvsynq cert example.net[:443] [--via S]  certificate: expiry, name, chain; exit code 1 when something is wrong
+  dvsynq check-yaml FILE... [--old FILE]    check YAML before a commit; runs nothing, exit code 1 when something must be fixed
+  dvsynq check-mop FILE [--reference FILE]  check a procedure; runs nothing, exit code 1 when something must be fixed
   dvsynq config [--path]                   show dvsynq.yaml (settings) location / contents
   dvsynq version
 
 Session names match the session name or Folder/Name, case-insensitively. Saved passwords, keys and
-DVSynq Vault identities are used; otherwise you are asked for the password (never echoed, never stored)."""
+Vault identities are used; otherwise you are asked for the password (never echoed, never stored)."""
 from __future__ import annotations
 
 import argparse
@@ -28,7 +32,7 @@ from pathlib import Path
 from . import APP_NAME, __version__, brand
 from .config import AI_OFF
 
-COMMANDS = ("connect", "sessions", "kube", "monitor", "sftp", "scp", "ai", "ask", "history", "config", "login", "version", "help")
+COMMANDS = ("connect", "sessions", "kube", "monitor", "sftp", "scp", "ai", "ask", "history", "config", "login", "check-mop", "check-yaml", "cert", "version", "help")
 C = {"cyan": "\x1b[96m", "violet": "\x1b[95m", "dim": "\x1b[2m", "red": "\x1b[91m", "yellow": "\x1b[93m", "green": "\x1b[92m",
      "bold": "\x1b[1m", "off": "\x1b[0m"}
 
@@ -191,7 +195,7 @@ def cmd_sessions(a) -> int:
         out(json.dumps([{k: s.get(k) for k in ("id", "name", "folder", "protocol", "host", "port", "username")} for s in rows], indent=2))
         return 0
     banner()
-    out(c("bold", f"DVSynq Connect · {len(rows)} session(s)"))
+    out(c("bold", f"Sessions · {len(rows)} session(s)"))
     cur = None
     for s in rows:
         if s.get("folder") != cur:
@@ -238,6 +242,10 @@ def cmd_kube(a) -> int:
     try:
         tab = h.run(h.open(a.session))
         banner()
+        if a.action == "blocker":
+            return show_blocker(h.run(h.core.kube(tab, "blocker", a.namespace, a.context))["result"])
+        if a.action == "certs":
+            return show_secrets(h.run(h.core.kube(tab, "certs", a.namespace, a.context))["result"])
         if a.action and a.action != "health":
             r = h.run(h.core.kube(tab, a.action, a.namespace, a.context, a.pod, "", None, a.tail))
             if r.get("note"):
@@ -247,15 +255,118 @@ def cmd_kube(a) -> int:
             return 0 if r.get("exit_code") in (0, 1) else int(r.get("exit_code") or 1)
         r = h.run(h.core.kube(tab, "health", a.namespace, a.context))
         s = r["summary"]
-        lvl = "red" if (s["not_running"] or s["nodes_not_ready"]) else ("yellow" if (s["high_restarts"] or s["warnings"]) else "green")
-        out(c("bold", f"DVSynq Kube · {tab.title}") + "  " + c(lvl, f"nodes {s['nodes']} (NotReady {s['nodes_not_ready']}) · not running {s['not_running']} "
-                                                              f"· restarts>3 {s['high_restarts']} · warnings {s['warnings']}"))
+        lvl = "red" if (s["not_running"] or s["nodes_not_ready"] or s["flux"] or s["helm"]) else ("yellow" if (s["high_restarts"] or s["warnings"] or s["volumes"] or s["unread"]) else "green")
+        out(c("bold", f"Kubernetes · {tab.title}") + "  " + c(lvl, ("nodes not checked" if "nodes" in s["unread"] else f"nodes {s['nodes']} (NotReady {s['nodes_not_ready']})") + f" · not ready {s['not_running']} "
+                                                              f"· restarts>3 {s['high_restarts']} · warnings {s['warnings']} · Helm {s['helm']} · Flux {s['flux']}"))
+        for k, why in s["unread"].items():
+            out(c("yellow", f"NOT CHECKED: {r['labels'][k]}: {why}"))
         for k, v in r["sections"].items():
-            out(c("cyan", f"\n## {k.replace('_', ' ')}") + c("dim", f"   $ {r['commands'][k]}"))
+            out(c("cyan", f"\n## {r['labels'][k]}") + c("dim", f"   $ {r['commands'][k][:200]}"))
             out(v)
-        return 1 if lvl == "red" else 0
+        return 1 if lvl == "red" else 3 if s["unread"] else 0
     finally:
         h.close()
+
+
+def show_blocker(r: dict) -> int:
+    for b in r["blockers"]:
+        out(c("red" if b["state"] == "failed" else "yellow", f"{b['kind']} {b['ns']}/{b['name']}") + f"  {b['state']}" + (f" for {b['age']}" if b["age"] else "") + (f", holds up {len(b['holds'])}: " + ", ".join(x["name"] for x in b["holds"][:12]) if b["holds"] else ""))
+        for t in [b["cause"], *b["notes"]]:
+            out("  " + t)
+        if b["message"]:
+            out(c("dim", "  " + b["message"].replace("\n", "\n  ")[:900]))
+        for x in b["steps"]:
+            out("  $ " + x)
+        out("")
+    for x in r["helm"]:
+        out(c("red", f"Helm release {x['ns']}/{x['name']}") + f"  {x['status']}, revision {x['revision']}")
+    for x in r["pods"][:40]:
+        out(c("yellow", "pod  ") + x)
+    for k, why in r["unread"].items():
+        out(c("yellow", f"NOT CHECKED: {k}: {why}"))
+    if not (r["blockers"] or r["helm"]):
+        out(c("green", f"Nothing holds up Flux or Helm. {r['ready']} of {r['total']} objects are ready.") if r["total"] or not r["unread"] else "No answer about Flux or Helm.")
+    return 1 if r["blockers"] or r["helm"] else 3 if any("not installed in this cluster" not in w for w in r["unread"].values()) else 0
+
+
+def show_secrets(r: dict) -> int:
+    for x in r["missing"]:
+        out(c("red", f"{x['kind']} {x['name']}") + f" uses the secret {x['secret']} for {x['host']}, but it has no certificate or does not exist")
+    for x in r["certs"]:
+        out(c({"error": "red", "warn": "yellow", "ok": "green"}[x["level"]], f"{x['life'] or 'not readable':<26}") + f"{x['secret']} {x['key']}  {x['subject']}  {x['until'][:10]}")
+        for f in x["findings"]:
+            if f["text"].lower() != x["life"]:
+                out("    " + f["text"])
+    for k, why in r["unread"].items():
+        out(c("yellow", f"NOT CHECKED: {k}: {why}"))
+    if not r["certs"] and not r["unread"]:
+        out("No certificates in the secrets of this namespace.")
+    return 1 if r["missing"] or any(x["level"] == "error" for x in r["certs"]) else 3 if r["unread"] else 0
+
+
+def cmd_cert(a) -> int:
+    from . import certs
+    try:
+        host, port = certs.address(a.address)
+        name = certs.address(a.name)[0] if a.name else ""
+        where = "this PC"
+        if a.via:
+            h = Headless(a.data_dir)
+            try:
+                tab = h.run(h.open(a.via))
+                where, cmd = tab.title, certs.host_command(host, port, name)
+                out(c("dim", "$ " + cmd))
+                pem, trust = certs.from_host(h.run(h.core.tabs.exec(tab, cmd, 30))["stdout"])
+            finally:
+                h.close()
+        else:
+            pem, trust = certs.fetch(host, port, name)
+        r = certs.inspect(pem, name or host, trust, None, where)
+    except ValueError as e:
+        print(f"dvsynq: {e}", file=sys.stderr)
+        return 2
+    if a.json:
+        out(json.dumps(r, indent=1, ensure_ascii=False))
+    else:
+        out(c("bold", f"{host}:{port}") + c("dim", f"  seen from {where}"))
+        for f in r["findings"]:
+            out(c({"error": "red", "warn": "yellow"}[f["level"]], "  " + f["text"]) + (c("dim", f"  → {f['fix']}") if f["fix"] else ""))
+        for i, x in enumerate(r["chain"]):
+            out(f"  {i + 1}. {x['subject']}  {x['life']} ({x['until'][:10]})  signed by {x['issuer']}")
+        if not r["findings"]:
+            out(c("green", "  No problem found."))
+    return 1 if r["level"] == "error" else 0
+
+
+def cmd_check_yaml(a) -> int:
+    from . import yamlcheck
+    failed, files, old = False, [], []
+    for paths, to in ((a.files, files), (a.old, old)):
+        for f in paths or []:
+            p = Path(f)
+            for q in sorted(x for x in p.rglob("*") if x.suffix.lower() in (".yaml", ".yml") and x.is_file()) if p.is_dir() else [p]:
+                try:
+                    to.append((str(q), q.read_text(encoding="utf-8-sig")))
+                except (OSError, UnicodeDecodeError) as e:
+                    failed = True
+                    print(f"dvsynq: {q}: {e}", file=sys.stderr)
+    res = yamlcheck.check_all(files, old)
+    if a.json:
+        out(json.dumps([{k: v for k, v in r.items() if k != "text"} for r in res], indent=1, ensure_ascii=False))
+    else:
+        for r in res:
+            if r.get("error"):
+                failed = True
+                out(c("red", r["name"]) + f": {r['error']}")
+            elif r["findings"] or r["changes"] or len(res) == 1:
+                out(c({"error": "red", "warn": "yellow", "ok": "green"}[r["verdict"]], r["name"]) + {"error": "  do not commit yet", "warn": "  look at the remarks", "ok": "  no problem found"}[r["verdict"]])
+                for f in r["findings"]:
+                    out("  " + c({"error": "red", "warn": "yellow", "info": "dim"}[f["level"]], f"{f['level']:<6}") + (f"line {f['line']}: " if f["line"] else "") + f["title"] + (f". {f['note']}" if f["note"] else "") + (c("dim", f"  → {f['fix']}") if f["fix"] else ""))
+                for x in (r["changes"] or [])[:60]:
+                    out(c("dim", f"  change {x['object']} {x['path']}: {x['old'] or '(new)'} → {x['new'] or '(gone)'}"))
+        out(c("dim", yamlcheck.LIMIT))
+    bad = any(r.get("verdict") == "error" or a.strict and r.get("verdict") == "warn" for r in res)
+    return 2 if failed else 1 if bad else 0
 
 
 def cmd_monitor(a) -> int:
@@ -277,7 +388,7 @@ def cmd_monitor(a) -> int:
             h.run(h.core.tabs.measure_latency())
             d = h.run(h.core.pulse(True))
             banner()
-            out(c("bold", f"DVSynq Pulse · {time.strftime('%H:%M:%S')} · overall {d['overall'].upper()}"))
+            out(c("bold", f"Health · {time.strftime('%H:%M:%S')} · overall {d['overall'].upper()}"))
             out(f"  {'host':<24} {'state':<6} {'lat ms':>7} {'load/cpu':>9} {'mem%':>6} {'disk%':>6} {'uptime':>9}  issues")
             for r in d["hosts"]:
                 col = {"ok": "green", "warn": "yellow", "crit": "red"}.get(r.get("level", "ok"), "dim")
@@ -335,7 +446,7 @@ def cmd_sftp(a) -> int:
             else:
                 d = h.run(in_thread(scpmod.listdir, sh, p))
                 rp, ents = d["path"], d["entries"]
-            out(c("bold", f"DVSynq Transfer · {tab.title}:{rp}") + c("dim", f"  ({via})"))
+            out(c("bold", f"File transfer · {tab.title}:{rp}") + c("dim", f"  ({via})"))
             for e in ents:
                 out(f"  {e['mode']:<11} {e['size']:>12}  {time.strftime('%Y-%m-%d %H:%M', time.localtime(e['mtime']))}  "
                     f"{c('cyan', e['name'] + '/') if e['dir'] else e['name']}")
@@ -640,6 +751,38 @@ def cmd_config(a) -> int:
     return 0
 
 
+def cmd_check_mop(a) -> int:
+    from . import mopcheck
+    from .kb import extract_text
+    ref = (Path(a.reference).name, extract_text(Path(a.reference))) if a.reference else None
+    res, failed = [], False
+    for f in a.files:
+        try:
+            res.append(mopcheck.check(extract_text(Path(f)), Path(f).name, ref))
+        except Exception as e:
+            failed = True
+            print(f"dvsynq: {f}: {e}", file=sys.stderr)
+    if a.report:
+        Path(a.report).write_text(mopcheck.to_md(res), encoding="utf-8")
+    if a.json:
+        out(json.dumps([{k: v for k, v in r.items() if k != "text"} for r in res], indent=1, ensure_ascii=False))
+    else:
+        for r in res:
+            out(c("bold", r["title"]) + c("dim", f"  {r['name']}"))
+            out(c({"error": "red", "warn": "yellow", "ok": "green"}[r["verdict"]], mopcheck.summary(r)))
+            for x in r["findings"]:
+                out("  " + c({"error": "red", "warn": "yellow", "info": "dim"}[x["level"]], f"{mopcheck.LEVEL_NAMES[x['level']]:<13}") + f" {x['title']}")
+                for p in x["places"][:8]:
+                    if t := " · ".join(z for z in (f"line {p['line']}" if p["line"] else "", p["quote"][:110], p["note"]) if z):
+                        out(c("dim", f"                 {t}"))
+                if len(x["places"]) > 8:
+                    out(c("dim", f"                 and {len(x['places']) - 8} more"))
+            out("")
+        out(c("dim", mopcheck.LIMIT))
+    bad = any(r["verdict"] == "error" or a.strict and r["verdict"] == "warn" for r in res)
+    return 2 if failed else 1 if bad else 0
+
+
 # ====================================================================== entry
 def parser() -> argparse.ArgumentParser:
     ap = argparse.ArgumentParser(prog="dvsynq", description=f"{brand.PRODUCT} {__version__} - {brand.TAGLINE}",
@@ -653,17 +796,17 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--json", action="store_true")
     p = sub.add_parser("kube", help="Kubernetes health sweep / kubectl view over SSH")
     p.add_argument("session")
-    p.add_argument("action", nargs="?", default="health", help="health | nodes | pods | notrunning | restarts | events | top | deploy | svc | pvc | logs | previous | describe | contexts")
+    p.add_argument("action", nargs="?", default="health", help="health | blocker | certs | nodes | pods | notrunning | restarts | events | top | deploy | svc | pvc | logs | previous | describe | contexts")
     p.add_argument("-n", "--namespace", default="")
     p.add_argument("--context", default="")
     p.add_argument("--pod", default="")
     p.add_argument("--tail", type=int, default=300)
-    p = sub.add_parser("monitor", help="DVSynq Pulse: host health")
+    p = sub.add_parser("monitor", help="Health: host health")
     p.add_argument("sessions", nargs="*")
     p.add_argument("--watch", type=int, default=0, help="refresh every N seconds")
     p.add_argument("--max", type=int, default=10, help="with no sessions named: monitor the first N SSH sessions")
     for name in ("sftp", "scp"):
-        p = sub.add_parser(name, help="DVSynq Transfer: ls | get | put" + (" (SCP)" if name == "scp" else ""))
+        p = sub.add_parser(name, help="File transfer: ls | get | put" + (" (SCP)" if name == "scp" else ""))
         p.add_argument("session")
         p.add_argument("op", choices=["ls", "get", "put"])
         p.add_argument("args", nargs="*")
@@ -683,7 +826,23 @@ def parser() -> argparse.ArgumentParser:
     p.add_argument("--logout", action="store_true", help="forget the saved sign-in")
     p.add_argument("--status", action="store_true", help="show whether you are signed in")
     p.add_argument("--no-browser", action="store_true", help="print the sign-in link only")
-    p = sub.add_parser("history", help="DVSynq Memory command history")
+    p = sub.add_parser("cert", help="certificate of an address: expiry, name, chain; exit code 1 when something is wrong")
+    p.add_argument("address", help="example.net, example.net:8443 or a web address")
+    p.add_argument("--name", default="", help="ask for this host name (SNI), for example behind an ingress address")
+    p.add_argument("--via", metavar="SESSION", default="", help="look from this host instead of this PC (needs openssl there)")
+    p.add_argument("--json", action="store_true")
+    p = sub.add_parser("check-yaml", help="check YAML before a commit, without running anything; exit code 1 when something must be fixed")
+    p.add_argument("files", nargs="+", metavar="FILE", help="YAML files or folders")
+    p.add_argument("--old", metavar="FILE", action="append", default=[], help="the version before: shows changes that Kubernetes refuses")
+    p.add_argument("--strict", action="store_true", help="exit code 1 also for points to look at")
+    p.add_argument("--json", action="store_true")
+    p = sub.add_parser("check-mop", help="check a procedure (MOP, runbook) without running anything; exit code 1 when something must be fixed")
+    p.add_argument("files", nargs="+", metavar="FILE", help="Markdown, text, Word, PDF, HTML or a script")
+    p.add_argument("--reference", metavar="FILE", default="", help="a template or approved procedure to compare with")
+    p.add_argument("--report", metavar="FILE", default="", help="also write the report as Markdown")
+    p.add_argument("--strict", action="store_true", help="exit code 1 also for points to check")
+    p.add_argument("--json", action="store_true")
+    p = sub.add_parser("history", help="Command history")
     p.add_argument("query", nargs="*")
     p.add_argument("--source", default="")
     p.add_argument("--limit", type=int, default=50)
@@ -710,7 +869,7 @@ def run(argv: list[str]) -> int:
         os.environ["DVSYNQ_HOME"] = a.data_dir
     fn = {"connect": cmd_connect, "sessions": cmd_sessions, "kube": cmd_kube, "monitor": cmd_monitor, "sftp": cmd_sftp,
           "scp": cmd_sftp, "ai": cmd_ai, "ask": cmd_ask, "history": cmd_history, "config": cmd_config,
-          "login": cmd_login}.get(a.cmd_name)
+          "login": cmd_login, "check-mop": cmd_check_mop, "check-yaml": cmd_check_yaml, "cert": cmd_cert}.get(a.cmd_name)
     if a.cmd_name in ("version",):
         out(f"{APP_NAME} {__version__}")
         return 0

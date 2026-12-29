@@ -2,21 +2,25 @@
 
 Everything here works without AI. DVSynq reads what is on the screen and types commands at your prompt. **You press Enter.** Nothing runs on your servers by itself.
 
-## Command deck
+## Command library
 
-Press **Ctrl+Shift+Q** for more than 160 commands: pods, logs, workloads, cluster, services, Helm, GitOps, containers, Linux, network, certificates, Git, Terraform and data.
+Press **Ctrl+Shift+Q** for the **Commands** window. It has four pages: **Library**, **Build a command**, **My commands** and **Scripts**. The library has more than 160 commands: pods, logs, workloads, cluster, services, Helm, GitOps, containers, Linux, network, certificates, Git, Terraform and data. The [box at the top](getting-started.md#the-box-at-the-top) finds them too.
 
 1. Type a few words, such as `log restart` or `certificate`.
 2. Check the fields. DVSynq offers the pods, namespaces, addresses, files and services it finds in the terminal.
 3. Read the finished command and its colour, then press Enter to type it at the prompt.
 
-![The command deck with a command filled in from the pods on the screen](images/command-deck.webp)
+![The command library with a command filled in from the pods on the screen](images/command-deck.webp)
 
 **Copy** and **Save as snippet** are there too. Values with spaces or special characters are quoted, so the shell reads them as text. If the terminal is busy or there is already text at the prompt, the command is copied instead.
 
+**My commands** lists what you saved, and your macros.
+
+![My commands, with the colour of each one](images/my-commands.webp)
+
 ## Command builder
 
-You know what you want, but not the options? Choose **Tools → Command builder**. It is a tab of the [Help window](getting-started.md#help).
+You know what you want, but not the options? Choose **Build a command** in the Commands window. It is also a tab of the [Help window](getting-started.md#help).
 
 **1. Say what you want to do.** Choose a task, or type it in your own words, such as `logs of a pod` or `find big files`, and press Enter.
 
@@ -47,6 +51,8 @@ Press **Ctrl+Shift+9**, or right-click with Shift and choose **Last output as ta
 
 ![Pods as a table, sorted by restarts](images/output-table.webp)
 
+![Deployments and services from one command, with a button for each table](images/output-two-tables.webp)
+
 ![JSON as a tree, with the paths that contain a word](images/output-json.webp)
 
 ## Production guard
@@ -64,11 +70,11 @@ The guard recognises commands by their text. It does not see into scripts, alias
 
 | | |
 |---|---|
-| **Time** | The header shows how long the last command took. If a command took more than 15 seconds and you are in another tab or program, a message tells you that it is finished. |
-| **Kubernetes** | The header shows the context and namespace of your last `kubectl`, `helm` or `flux` command, as you typed them. DVSynq does not ask the cluster. |
+| **Time** | The [info line](personalize.md#info-line) shows the running command and how long the last one took, its exit code if the shell reports it, and the errors in its output. If a command took more than 15 seconds and you are in another tab or program, a message tells you that it is finished. |
+| **Kubernetes** | Each tab and the info line show the current [context and namespace](personalize.md#kubernetes-context-and-namespace). DVSynq does not ask the cluster. |
 | **Ctrl+Alt+↑**, **Ctrl+Alt+↓** | Previous, next command in the output |
 | **Ctrl+Alt+PgUp**, **Ctrl+Alt+PgDn** | Previous, next error |
 
-![The header with the context, the namespace and the time of the last command](images/futuristic.webp)
+![The info line with the place, the context, the last command and its errors](images/futuristic.webp)
 
 These need a usual prompt that ends in `$`, `#`, `%`, `>` or `❯`.

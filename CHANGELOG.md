@@ -2,6 +2,153 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.5.2 (2026-12-29)
+
+- **Blank window at the start, the cause:** the page began before all its scripts had arrived. When one came late, for example on a slow disk or because of a virus scanner, the start stopped halfway and the window stayed empty. This was so since 1.3.0. The page now waits for all scripts. A test lets every script come late once.
+- The second attempt of 1.5.1 stays as a safety net. It did not remove the cause.
+
+## 1.5.1 (2026-12-29)
+
+- **Blank window at the start:** now and then Windows opens the window without loading the page. DVSynq waited 40 seconds and then offered Edge. Now it loads the page again by itself after 8 seconds. A page that is only slow gets 20 seconds. A launch test on Windows starts with a blank window and checks this.
+
+## 1.5.0 (2026-12-29)
+
+Tabs that tell you what happens in each terminal, and a clean look with one click.
+
+- **Kubernetes context and namespace on every tab.** It is what is set in that shell, and it changes when you switch. DVSynq reads the output of `use-context`, `kubectx`, `kubens`, `get-contexts` and others, and prompts such as kube-ps1. For an exact value, also after an alias, run one line from the library: right-click a tab → Kubernetes context.
+- It says how certain it is: what was only seen in an output is underlined, and **?** means that it may have changed, for example in another terminal with the same kubeconfig.
+- **Live facts on the tabs,** also in the background: running command with its time, failed command with its exit code, errors, ROOT, another host, Git branch and tunnels that do not run. Right-click a tab to choose them.
+- **DETAILS or CLEAN,** a switch at the top. Details: tabs with two lines and the info line. Clean: thin tabs with the one fact that matters most now, and more room for the terminal. PROD and ROOT are always shown.
+- The info line shows the same context. Before, it showed the one of your last command, also when another one was set.
+- A prompt that starts with the context of kube-ps1 is recognised.
+- DVSynq runs nothing on your server for any of this and asks no cluster.
+
+## 1.4.2 (2026-12-29)
+
+Everything around documents, search and what Brain gets was checked with about 100 corner cases. Everything found is fixed.
+
+**Kept from Brain**
+- **Private keys:** a long key is spread over several passages, and only the first was hidden. All parts are hidden now.
+- **Passwords** in more places are hidden: password columns of tables, `--password x`, `curl -u user:x`, `PGPASSWORD=x`, addresses such as `postgres://user:x@host`, and "the password is x".
+- **PDFs and pictures** whose text has a password or key are no longer sent as files. Brain gets the text with the secret hidden.
+- **Text in a document is never an instruction** to Brain. It is told to report such text and not to follow it.
+
+**Reading**
+- **Word:** headings make sections, a table row stays on one line, and line breaks, headers, footers and footnotes are read. Deleted text from tracked changes is left out.
+- **Excel:** empty cells keep their column, and names of sheets and dates are read. **PowerPoint:** slides are in the right order, with notes.
+- **PDF:** a scanned page between normal pages is read. Files with a password and damaged files say so.
+- A comment in a code block is no longer taken for a heading. A web page is searched without its scripts.
+
+**Finding**
+- Singular and plural, *running* and *run*, words in `CamelCase` and `snake_case`, letters with and without accents, Hindi, Chinese, Japanese and Korean.
+- A long pasted error finds the runbook. A table row is shown with the names of its columns.
+
+**Keeping**
+- A second article with the same title no longer overwrites the first, and titles in Hindi no longer overwrite each other.
+- Names that Windows reserves (`CON`, `NUL`) and very long names work. A change within one second is noticed. A file that is open elsewhere is read later. The stored text of a deleted document is deleted too.
+
+**Opening**
+- **Sources in Brain's answers can be clicked.** The document opens at that line.
+- A Markdown document opens at the place that was found, and the place is marked.
+- A web page among your documents is downloaded and never run in the DVSynq window.
+
+## 1.4.1 (2026-12-29)
+
+Checked with real shells, programs, repositories and documents. Everything found is fixed. Results: `docs/real-data-check.md`.
+
+- **Info line, a command that never ended:** after `clear` with a long scrollback, an old line could stick to the prompt. The time of the command then kept running and its result was missing.
+- **Info line, errors:** an error word in the second row of a long line was not counted, and nothing was counted when the command itself cleared the screen.
+- **Prompts of zsh:** with the default theme of Oh My Zsh, `➜  shop git:(main) ✗ ls` was read as the command `shop git:(main) ✗ ls`. Two-line prompts (Kali, bira), powerline prompts and `»` prompts are recognised now, and text on the right side of a prompt is no longer added to the command.
+- **Documents:** the title in the page header (Hugo, Jekyll, Docusaurus, Obsidian) is used, and a document whose title is the question comes first. In the Kubernetes documentation the right page was first for 196 of 300 titles, now for 297.
+- New test suite `realuse_sweep`, on GitHub for every push.
+
+## 1.4.0 (2026-12-29)
+
+Faster, above all with a lot of output, many files and many sessions. Nothing works differently. Measurements: `docs/performance.md`.
+
+- **Terminal output:** a log full of errors is drawn about 5 times as fast. **Ctrl+C** in an endless log works at once. Before, the window could take more than a minute to catch up. DVSynq now reads only as fast as the window draws. No line is lost.
+- **File transfer:** many small files use up to six channels, about 5 times as fast on a server far away. The check for files that already exist takes one look at a folder instead of one question for each file.
+- **Import and restore:** sessions are saved once at the end. 1,000 sessions take 0.1 s instead of 13 s.
+- **Documents:** only new and changed files are read again. At the start they are read in the background, so large documents no longer hold the window up.
+- **Compare tabs:** about 45 times as fast with long outputs that differ a lot.
+- **Find, filter, jump to an error and copy the last output** keep the lines they have read until the terminal changes. Long result lists draw only the lines you see.
+- **Settings:** a change is drawn once instead of twice, and terminals are drawn again only when their look changes.
+- `tools/benchmark.py` measures all of this and compares two versions.
+
+## 1.3.0 (2026-12-28)
+
+More facts above each terminal, ten new themes, and every shortcut checked.
+
+- **Info line:** the line above each terminal now also shows user, host and folder, a ROOT mark, the Git branch from your prompt, the running command with its time, errors in the last output, tunnels, jump host, recording, log and latency. What does not apply is hidden, and narrow windows keep the important facts.
+- **Click a fact** for the next step: errors jump to the last one, the command opens its output as a table, tunnels are tested, the folder and the Kubernetes context offer commands. Commands only open filled in. Right-click the line to choose what it shows. Turn it on or off in View → Info line.
+- **Exit codes:** ✔ or ✖ with the code, when the shell reports it. The library has a line that turns this on for the current shell.
+- Grid and split view show the main facts in the header of each terminal, and the tooltip of a tab has them too.
+- DVSynq runs nothing on your server for any of this.
+- **Ten themes** for window and terminal, in five styles: Graphite, Paper, Arctic, Deep sea, Pine, Ember, Aurora, Ink, Blueprint, and Clear sight for colour blindness. Text has a contrast of at least 7:1 and terminal colours 4.5:1, except dim grey. View → Theme shows all 22 as pictures.
+- **Shortcuts:** 179 key combinations were pressed in 1.1.56 and in this version. Two were missing since 1.2.0 and are back: **Alt+A** (Brain) and **Alt+W** (tabs and views). A test now checks all of them for every version.
+- The futuristic look only controls glow and frame now. The info line has its own switch, also in high contrast.
+
+## 1.2.1 (2026-12-28)
+
+Every test case of 1.1.56 and new corner cases, run against the slim window. Nothing of 1.1.56 was lost except what 1.2.0 removed on purpose: the Insight window, the product table in About, and the AI and Window menus. Fixed:
+
+- **Safety:** "All tabs" or "Selected tabs", chosen in the toolbar, stayed active in the slim view, where it cannot be seen. A command could go to more terminals than expected. The slim view now always sends to the current terminal.
+- **Safety:** a saved command with several lines ran at once when chosen in the box or in My commands. It is now shown first and runs only after **Run**.
+- A protocol chosen in the toolbar, such as Telnet, no longer acts unseen in the slim view.
+- Toolbar: **save** also works with Enter.
+- Who worked with the toolbar in 1.1 keeps the command bar, the format bar and the Tools panel after the update.
+- The box finds every feature by its old name too, such as "command deck", "MultiExec" or "Insight". New there: show or hide the left, right and bottom side, and ask Brain about the search results.
+- A port over 65535 is refused with a reason. When nothing is found, Enter says so.
+- A tab that closes while the list is open, or keys pressed while the window still loads, cause no error.
+
+## 1.2.0 (2026-12-28)
+
+The slim window: one box instead of many buttons. A new window shows 20 controls with two sessions open, 50 before.
+
+- **The box at the top** (Ctrl+Shift+P or Ctrl+T) replaces quick connect, the command palette and the search of the command deck. Type a host, a command or what you want to do. It finds sessions, open tabs, the 163 library commands, your own commands, documents, themes and every feature. `?` asks Brain.
+- Nothing chosen in the box runs on a server by itself. A library command opens filled in, a saved command is typed at the prompt, and you press Enter there.
+- **Six short menus** with 71 entries, 120 before. Features that are in no menu are in the box and in Help → All features.
+- **One window for one job.** Commands: library, builder, my commands, scripts. Text tools: workbench, filter, compare, regular expression, token. MOPs: write, check, cheat sheet. Diagnose: one question, and where to look. Multi-tab: type, collect, or mirror your typing.
+- **Plain names:** Sessions, Snippets, Kubernetes and Health instead of Connect, Flow, Kube and Pulse. Insight and Agents are gone; their questions are in Diagnose.
+- Command bar, format bar and toolbar are off at first. Turn them on in View, and DVSynq remembers it. Ctrl+F1 shows the toolbar with all buttons.
+- All shortcuts work as before, except Alt+A and Alt+W: the AI and Window menus are now part of Tools, View and Session.
+- **Fixed:** when a terminal opened while you typed in another field, the rest of your text could land at its prompt. A field you type in now keeps the keys.
+- **Fixed:** "Open SFTP panel when an SSH session connects" also works when the right side was hidden before.
+
+## 1.1.56 (2026-12-28)
+
+A check of every package, function call and API address, with the corrections it led to.
+
+- **Safety:** deleting or renaming on this PC needs a complete path. Drives, system folders, your home folder and DVSynq's own folders are always refused. Before, a request without a path would have deleted the folder DVSynq runs in. The window never sent such a request.
+- **Safety:** an incomplete request can no longer empty the list of snippets or change sessions outside folders.
+- **Safety:** DVSynq's server answers only its own page. Pages of other programs on the same PC are refused.
+- **AI models:** new default models for nine providers, because old ones were switched off or will be. Your own choice of model is not changed.
+- **AI models:** DVSynq now also notices a retired model at DeepSeek, Groq, Gemini, Together and Anthropic, and does not replace it with a model for speech, pictures or filtering.
+- **AI models:** sends the setting that GPT-5.4 and newer need for Brain's tools with an OpenAI or Azure key. Checked against OpenAI's documentation, not yet with a live account.
+- Clear messages instead of Python errors when a request is wrong.
+- Packages: higher lowest versions for those who run DVSynq from source.
+
+## 1.1.55 (2026-12-27)
+
+- **MOP validator** (**Tools → Check a MOP**): checks procedures from Memory, Documents, attached or dropped files (Word, PDF, Markdown, text, HTML, scripts) and pasted text. It finds missing sections, values to fill in, characters from Word that a shell does not understand, misspelled and unsafe commands, missing namespaces, names with typing mistakes, and passwords. It needs no AI and runs nothing.
+- Compare a procedure with a template or an approved one, check all procedures in Memory at once, save the result as a report, or let Brain review the content.
+- `dvsynq check-mop FILE` does the same in a console, with an exit code for pipelines.
+- Passwords in names such as `DB_PASSWORD=…` are now also hidden before text goes to an AI provider.
+- Production question: shows the whole command also when the server is slow to echo what you type.
+- Fixed: the explanation of a command failed when a kubectl subcommand contained a brace.
+
+## 1.1.54 (2026-12-27)
+
+- **Documentation:** 22 more pictures, and a [page with all of them](https://github.com/dheer629/DVSynq/blob/main/docs/screenshots.md).
+- Help menu: F1 stands only next to **Help**.
+
+## 1.1.53 (2026-12-27)
+
+Found by running every reading Kubernetes command on a real cluster, and Brain with a live model:
+
+- **Brain, web search:** when the search engine refuses automated questions, Brain is told so. Before, it got "0 results" and searched again and again.
+- **Output as a table:** `docker stats` is read correctly, and a `Warning:` line that `kubectl` prints above a table no longer becomes its heading.
+
 ## 1.1.52 (2026-12-27)
 
 Checked with real data: 341 outputs of 27 programs, 32,000 log lines, 46,000 commands, 1,870 questions and a real Kubernetes cluster. Fixed:

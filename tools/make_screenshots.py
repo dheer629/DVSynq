@@ -9,6 +9,7 @@ and AI answers are scripted. Give names to retake only those pictures.
 from __future__ import annotations
 
 import asyncio
+import base64
 import io
 import json
 import os
@@ -16,6 +17,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 os.environ["DVSYNQ_UI"] = "minimal"
@@ -79,6 +81,19 @@ T
 2026-12-24T08:14:03Z INFO  connecting to payments-db:5432
 2026-12-24T08:14:08Z ERROR payments-db:5432 connection refused (attempt 5 of 5)
 2026-12-24T08:14:08Z FATAL cannot start without the payments database, exiting with code 1
+T
+  ;;
+  *"get deploy,svc"*) cat <<'T'
+NAME                         READY   UP-TO-DATE   AVAILABLE   AGE
+deployment.apps/checkout     0/1     1            0           14m
+deployment.apps/orders-api   2/2     2            2           90d
+deployment.apps/web          2/2     2            2           90d
+
+NAME                 TYPE        CLUSTER-IP    EXTERNAL-IP   PORT(S)    AGE
+service/checkout     ClusterIP   10.96.12.40   <none>        8080/TCP   90d
+service/orders-api   ClusterIP   10.96.12.41   <none>        8080/TCP   90d
+service/redis        ClusterIP   10.96.12.42   <none>        6379/TCP   90d
+service/web          NodePort    10.96.12.43   <none>        80:30080/TCP   90d
 T
   ;;
   *"get deploy"*) cat <<'T'
@@ -453,7 +468,27 @@ async def run(only: set[str]) -> int:
             await pg.set_viewport_size(SIZE)
         await part("screenshots", shots)
 
+        async def tab_facts():
+            await home()
+            await js("""(() => { const T = [...S.tabs.values()], w = (u, h, d, g) => ({ user: u, host: h, dir: d, git: g || '', root: u === 'root', far: false });
+              paintTab = (o => (t, el) => { const f = t.demo; if (f) { t.kset = f.kset; t.kube = null; t.where = f.where; t.run = f.run; t.done = f.done; } return o(t, el); })(paintTab);
+              const now = Date.now(), k = (c, n) => ({ ctx: c, ns: n, how: 'shell', at: now, old: false });
+              const D = [{ kset: k('london-k8s', 'shop'), where: w('lon-ops', 'lon-web-01', '~') }, { kset: k('oslo-k8s', 'shop'), where: w('osl-ops', 'osl-web-01', '~'), run: { cmd: 'helm upgrade checkout ./chart', from: performance.now() - 72000, key: '$' } }, { kset: k('dublin-k8s', 'payments'), where: w('dub-ops', 'dub-web-01', '~'), done: { cmd: 'flux reconcile helmrelease ledger', ms: 4100, code: 1, errs: 1 } }];
+              T.forEach((t, i) => { t.demo = D[i % 3]; if (t.demo.run) t.demo.run.key = promptKey(splitPrompt(cursorLine(t).text)?.head || ''); paintTab(t); }); })()""")
+            await nap(0.6)
+            for n, on in (("tabs-details", False), ("tabs-clean", True)):
+                await js(f"setClean({str(on).lower()})")
+                await nap(1.3)
+                box = await js("(() => { const a = document.querySelector('#tabbar').getBoundingClientRect(), z = document.querySelector('.tw.active').getBoundingClientRect(); return { x: 0, y: 0, width: innerWidth, height: Math.min(innerHeight, z.top + 150) }; })()")
+                if not only or n in only:
+                    Image.open(io.BytesIO(await pg.screenshot(clip=box))).convert("RGB").save(OUT / f"{n}.webp", quality=90, method=6)
+                    done.append(n)
+            await js("setClean(false)")
+            await js("[...S.tabs.values()].forEach(t => { t.demo = null; t.run = t.done = t.kset = null; paintTab(t); })")
+        await part("tab facts", tab_facts)
+
         async def multi():
+            await pg.mouse.move(900, 400)                    # no session card over the picture
             await js("setMultiTab(true); S.order.forEach(i => S.tabs.get(i).sel = true); renderTabbar(); renderMultibar(); setMultiMode('collect')")
             await pg.fill("#cmd-input", "cat app.conf")
             await pg.press("#cmd-input", "Enter")
@@ -760,6 +795,48 @@ async def run(only: set[str]) -> int:
             await save("mop", ".modal")
             await pg.click(".modal .btn.primary")
             await nap(1.5)
+            core.kb.add_file("Restart payments.md", """# Restart payments in London
+
+Version 3, 2026-11-20
+
+## Purpose
+Free the connections of the payments service.
+
+## Environment
+London production
+
+## Service impact
+Payments wait for up to two minutes.
+
+## Pre-checks
+```bash
+kubectl --context london-k8s -n shop get pods
+```
+
+## Procedure
+### Step 1: Save the settings
+```bash
+kubectl --context london-k8s -n shop get configmap payments -o yaml > payments.yaml
+```
+### Step 2: Restart
+```bash
+kubectl --context london-k8s –n shop rollout restart deploy/payments
+kubectl --context london-k8s -n shpo delete pod <old-pod>
+```
+Expected output: deployment.apps/payments restarted
+
+## Verification
+Check that payments work.
+""".encode(), "MOP")
+            await js("document.querySelectorAll('.overlay').forEach(o => o.querySelector('[data-close]').click()); mopCheck('user:MOP/Restart payments.md')")
+            await pg.wait_for_selector(".mc-verdict")
+            await nap(0.6)
+            await save("mop-check", ".modal")
+            await pg.select_option("#mc-doc", "*")
+            await pg.wait_for_selector(".mc-list")
+            await nap(0.6)
+            await save("mop-check-all", ".modal")
+            core.kb.delete("user:MOP/Restart payments.md")
             await js("document.querySelectorAll('.overlay').forEach(o => o.querySelector('[data-close]').click()); newCheatsheet()")
             await nap()
             for k, v in {"title": "Shop on Kubernetes", "env": "London production, context london-k8s", "aud": "On-call engineers", "intro": "Everyday read-only checks.",
@@ -784,6 +861,12 @@ async def run(only: set[str]) -> int:
             await pg.press("#kb-q", "Enter")
             await nap(1)
             await save("memory-search")
+            await pg.click("#kb-results .kbhit >> nth=0")
+            await pg.wait_for_selector(".overlay .kbdoc, .overlay .kb-here")
+            await nap(0.5)
+            await save("memory-source")
+            await pg.keyboard.press("Escape")
+            await nap(0.4)
             await pg.click("#mem-tabs [data-mt=hist]")
             await nap(0.8)
             await save("command-history", "#rp-kb", 0, 408)
@@ -803,11 +886,12 @@ async def run(only: set[str]) -> int:
 
         # ------------------------------------------------------------ look
         async def look():
-            await js("palette()")
+            await js("Omni.open()")
             await nap()
-            await pg.keyboard.type("theme", delay=20)
-            await nap()
-            await save("command-palette")
+            await pg.keyboard.type("pod logs", delay=20)
+            await nap(0.8)
+            await save("box")
+            await pg.keyboard.press("Escape")
             await pg.keyboard.press("Escape")
             await js("settingsDlg()")
             await nap(0.5)
@@ -815,7 +899,8 @@ async def run(only: set[str]) -> int:
             await js("document.querySelectorAll('.overlay').forEach(o => o.querySelector('[data-close]').click())")
             await type_in(lon, "kubectl -n shop get pods", "tail -n 6 orders.log")
             await js("setUiMode('full')")
-            await nap(0.6)
+            await pg.mouse.move(900, 600)
+            await nap(0.9)
             await save("toolbar")
             await js("setUiMode('minimal')")
             await nap(0.4)
@@ -823,6 +908,159 @@ async def run(only: set[str]) -> int:
             await nap(0.8)
             await save("theme-light")
         await part("look", look)
+
+        # ------------------------------------------------------------ everything else that has a window of its own
+        shut = "document.querySelectorAll('#modal-root .overlay').forEach(o => o.querySelector('[data-close]')?.click() ?? o.remove()); document.querySelector('#ctxmenu').classList.add('hidden')"
+
+        def sheet(name, pics, cols, gap=18, back=(9, 12, 18)):
+            """Several pictures on one sheet, in rows."""
+            rows = [pics[i:i + cols] for i in range(0, len(pics), cols)]
+            w = max(sum(p.width for p in r) + gap * (len(r) + 1) for r in rows)
+            h = sum(max(p.height for p in r) + gap for r in rows) + gap
+            im, y = Image.new("RGB", (w, h), back), gap
+            for r in rows:
+                x = gap
+                for p in r:
+                    im.paste(p, (x, y))
+                    x += p.width + gap
+                y += max(p.height for p in r) + gap
+            if not only or name in only:
+                im.save(OUT / f"{name}.webp", quality=88, method=6)
+                done.append(name)
+
+        async def grab(box):
+            return Image.open(io.BytesIO(await pg.screenshot(clip=box))).convert("RGB")
+
+        async def help_tabs():
+            await js("setTheme('dvsynq'); setUiMode('minimal')")
+            await nap(0.8)
+            await pg.mouse.move(5, 5)
+            for tab, name in (("start", "help-start"), ("cmds", "help-commands"), ("tricks", "help-tips"), ("marks", "help-marks"), ("brain", "help-brain"), ("cli", "help-command-line"), ("fix", "help-troubleshooting"), ("guide", "help-guide")):
+                await js(f"helpCenter('{tab}')")
+                await nap(1.0)
+                await js("document.activeElement.blur()")
+                await save(name, ".modal")
+                await js(shut)
+        await part("help tabs", help_tabs)
+
+        async def menus():
+            pics = []
+            await pg.set_viewport_size({"width": SIZE["width"], "height": 1000})
+            await nap(0.6)
+            for m in ("file", "edit", "view", "session", "tools", "help"):
+                await js(f"openMenu('{m}')")
+                await nap(0.3)
+                r = await pg.locator("#ctxmenu").bounding_box()
+                pics.append(await grab({"x": r["x"], "y": max(0, r["y"] - 32), "width": r["width"], "height": min(1000 - max(0, r["y"] - 32), r["height"] + 32)}))
+                await js(shut)
+            sheet("menus", pics, 3)
+            await pg.set_viewport_size(SIZE)
+            await nap(0.6)
+            await js("document.querySelectorAll('#sess-tree .folder.collapsed > .row').forEach(r => r.click())")
+            await nap()
+            await pg.locator("#sess-tree .item").filter(has_text="lon-web-01").click(button="right")
+            await nap()
+            r = await pg.locator("#ctxmenu").bounding_box()
+            await save_box("session-menu", {"x": 0, "y": 0, "width": 900, "height": SIZE["height"] - 30})
+            await js(shut)
+
+        async def save_box(name, box):
+            im = await grab(box)
+            if not only or name in only:
+                im.save(OUT / f"{name}.webp", quality=88, method=6)
+                done.append(name)
+        await part("menus", menus)
+
+        async def settings_pages():
+            for tab, name in (("t", "settings-terminal"), ("h", "settings-highlighting")):
+                await js("settingsDlg()")
+                await js(f"document.querySelector('.modal .mtabs [data-mt={tab}]').click()")
+                await nap(0.5)
+                await save(name, ".modal")
+                await js(shut)
+        await part("settings", settings_pages)
+
+        async def tools():
+            await js("networkDlg()")
+            await pg.fill("#n-h", "lon-web-01.example.net")
+            await pg.fill("#n-p", "2222")
+            await pg.click(".modal .btn.primary")
+            await nap(1.2)
+            await save("network-tools", ".modal")
+            await js(shut)
+            b64 = lambda o: base64.urlsafe_b64encode(json.dumps(o).encode()).decode().rstrip("=")
+            now = int(time.time())
+            await js("jwtDlg()")
+            await pg.fill("#j-t", b64({"alg": "RS256", "typ": "JWT", "kid": "demo-key"}) + "." + b64({"iss": "https://login.example.net/shop", "sub": "anna", "aud": "orders-api", "azp": "shop-web", "iat": now - 600, "exp": now + 3000, "scope": "openid orders.read",
+                          "realm_access": {"roles": ["operator"]}, "groups": ["/shop/london"]}) + ".c2lnbmF0dXJl")
+            await pg.click(".modal .btn.primary")
+            await nap(0.8)
+            await save("jwt-decoder", ".modal")
+            await js(shut)
+            await js("scriptsDlg()")
+            await nap(0.6)
+            await pg.fill("#sc-name", "uptime_of_the_web_servers.py")
+            await pg.fill("#sc-code", "for name in ('lon-web-01', 'osl-web-01', 'dub-web-01'):\n    tab = next(t for t in dt.tabs() if t['title'] == name)['id']\n    result = dt.run(tab, 'uptime -p')\n    dt.log(name, result['stdout'].strip())\n")
+            await pg.locator(".modal .btn.primary").click()
+            await nap(6)
+            await save("scripts", ".modal")
+            await js(shut)
+            await js(f"editTunnel({{ name: 'kube-api-london', type: 'L', listen_host: '127.0.0.1', listen_port: 6443, dest_host: '10.0.10.11', dest_port: 6443, session: S.tabs.get('{lon}').info.session_id }})")
+            await nap()
+            await save("new-tunnel", ".modal")
+            await js(shut)
+            await js("post('/api/layouts', { action: 'save', name: 'Web servers, all sites' }).then(() => post('/api/layouts', { action: 'save', name: 'London incident' })).then(async () => { S.state.layouts = (await api('/api/state')).layouts; layoutsDlg(); })")
+            await nap(1.0)
+            await save("layouts", ".modal")
+            await js(shut)
+            await js(f"tabAction('{lon}', 'log_start')")
+            await type_in(lon, "uptime")
+            await nap(0.8)
+            await js("logsDlg()")
+            await nap(0.6)
+            await save("session-logs", ".modal")
+            await js(shut)
+            await js(f"tabAction('{lon}', 'log_stop')")
+            await js("diagnoseDlg()")
+            await pg.fill("#dg-q", "The checkout pods restart every few minutes since the upgrade")
+            await nap(0.5)
+            await save("diagnose", ".modal")
+            await js(shut)
+            await js("myCommands()")
+            await nap(0.8)
+            await save("my-commands", ".modal")
+        await part("tools", tools)
+
+        async def views2():
+            await type_in(lon, "kubectl -n shop get deploy,svc")
+            await nap(0.6)
+            await js("outputView()")
+            await nap()
+            await save("output-two-tables", ".modal")
+            await js(shut)
+            await type_in(osl, "cat app.conf", "ls releases/4.12.0")
+            await type_in(lon, "cat app.conf", "tail -n 6 orders.log")
+            await js("setView('split-v')")
+            await nap(0.8)
+            await save("split-view")
+            await js("setView('tabs')")
+            await js(f"activate('{lon}')")
+            await type_in(lon, "kubectl -n shop get pods", "tail -n 6 orders.log")
+            pics = []
+            for th in ("dvsynq", "windows-light", "windows-dark", "light", "midnight", "solarized-light", "solarized-dark", "dracula", "nord", "high-contrast", "matrix", "system",
+                       "graphite", "paper", "arctic", "deep-sea", "pine", "ember", "aurora", "ink", "blueprint", "clear-sight"):
+                await js(f"setTheme('{th}', 'auto')")
+                await nap(0.9)
+                await js("document.querySelectorAll('.toast').forEach(t => t.remove())")
+                im = await grab({"x": 0, "y": 0, "width": 1100, "height": 420})
+                pics.append(im.resize((im.width // 2, im.height // 2), Image.LANCZOS))
+            sheet("themes", pics, 3)
+            await js("setTheme('dvsynq', 'auto').then(() => themeDlg())")
+            await nap(0.8)
+            await save("theme-gallery", ".modal")
+            await js(shut)
+            await js("setTheme('dvsynq', 'auto')")
+        await part("views and themes", views2)
         await b.close()
     stop()
     print(f"SCREENSHOTS: {len(done)} saved, {len(failed)} failed, page errors: {len(errors)}")

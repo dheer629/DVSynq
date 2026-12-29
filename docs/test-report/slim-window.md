@@ -1,0 +1,625 @@
+# Slim window
+
+[Test report](README.md) · 27 test cases
+
+## TC-372 The default window has few controls
+
+**✅ Passed** · 2.4 s
+
+**Steps**
+
+1. Start a new installation
+2. Count the buttons and fields
+3. Open two sessions and count again
+
+**Checked results**
+
+- ✅ a new installation starts with at most 25 controls
+- ✅ six menus
+- ✅ two sessions open
+- ✅ with two sessions open at most 25 controls
+- ✅ format bar, command bar, toolbar and check boxes are hidden
+- ✅ the AI switch and the AI mark of each tab are there
+
+![TC-372: The default window has few controls](images/tc-372.webp)
+
+## TC-373 Start on a slow PC
+
+**✅ Passed** · 28.7 s
+
+**Steps**
+
+1. Let one script after the other arrive late
+2. Check that the window starts each time
+
+**Checked results**
+
+- ✅ each of the 30 scripts may come late, the window still starts
+
+![TC-373: Start on a slow PC](images/tc-373.webp)
+
+## TC-374 The box finds hosts, commands and actions
+
+**✅ Passed** · 5.0 s
+
+**Steps**
+
+1. Press Ctrl+Shift+P and Ctrl+T in a terminal
+2. Search 14 things by name or by purpose
+3. Press Escape
+4. Click elsewhere
+
+**Checked results**
+
+- ✅ Control+Shift+P opens the box from a terminal
+- ✅ Escape closes the list and returns to the terminal
+- ✅ Control+t opens the box from a terminal
+- ✅ Escape closes the list and returns to the terminal
+- ✅ 'oslo' finds Open tab: OSLO
+- ✅ 'pod logs' finds Pod logs
+- ✅ 'restart deploy' finds Command: Restart a deployment
+- ✅ 'screenshot' finds Action: Screenshot of this terminal
+- ✅ 'sftp' finds Action: File transfer
+- ✅ 'multiexec' finds Action: Mirror my typing
+- ✅ 'runbook' finds Action: New MOP
+- ✅ 'dark light' finds Action: Theme
+- ✅ 'base64' finds Action: Text tools
+- ✅ 'import' finds Action: Import
+- ✅ 'check a port' finds Command: Is a port open
+- ✅ 'nord' finds Theme: Nord
+- ✅ 'why' finds Action: Diagnose
+- ✅ 'bold' finds Action: Format bar
+- ✅ no result is said plainly
+- ✅ a click elsewhere closes the list
+
+![TC-374: The box finds hosts, commands and actions](images/tc-374.webp)
+
+## TC-375 The box connects
+
+**✅ Passed** · 3.3 s
+
+**Steps**
+
+1. Type addresses in six forms
+2. Press Enter
+3. Type an unknown name
+4. Choose a tab that is open
+
+**Checked results**
+
+- ✅ an address: connect first, then connect and save
+- ✅ Enter opens a connection
+- ✅ it goes to the right address
+- ✅ 'web.example.net' is an address
+- ✅ '192.0.2.7' is an address
+- ✅ 'telnet://192.0.2.7:23' is an address
+- ✅ 'ssh -p 2200 ops@192.0.2.7' is an address
+- ✅ '[2001:db8::5]:22' is an address
+- ✅ an unknown word offers a connection last
+- ✅ Enter on an open tab goes to it, no second connection
+- ✅ half an address opens nothing
+
+![TC-375: The box connects](images/tc-375.webp)
+
+## TC-376 Nothing chosen in the box runs by itself
+
+**✅ Passed** · 3.7 s
+
+**Steps**
+
+1. Choose a saved command and a library command
+2. Read the prompt
+3. Ask Brain with ?
+4. Open a terminal while typing in the box or the chat
+
+**Checked results**
+
+- ✅ a saved command is the first result
+- ✅ it stands at the prompt and has not run
+- ✅ a command of the library opens filled in, nothing is typed
+- ✅ with its colour
+- ✅ colours in the list: red for a command that deletes
+- ✅ Brain is asked only with ?
+- ✅ '?' asks Brain
+- ✅ a terminal that opens never takes the keys from a field somebody types in
+
+![TC-376: Nothing chosen in the box runs by itself](images/tc-376.webp)
+
+## TC-377 Short menus
+
+**✅ Passed** · 1.4 s
+
+**Steps**
+
+1. Open every menu with the keyboard
+2. Count the entries
+3. Look for entries that appear twice
+
+**Checked results**
+
+- ✅ Alt+F opens a menu that fits on the screen
+- ✅ Alt+E opens a menu that fits on the screen
+- ✅ Alt+V opens a menu that fits on the screen
+- ✅ Alt+S opens a menu that fits on the screen
+- ✅ Alt+T opens a menu that fits on the screen
+- ✅ Alt+H opens a menu that fits on the screen
+- ✅ all menus together have at most 72 entries (120 before)
+- ✅ no entry is in two menus
+- ✅ every action has a name and an explanation
+
+![TC-377: Short menus](images/tc-377.webp)
+
+## TC-378 One window for one job
+
+**✅ Passed** · 5.2 s
+
+**Steps**
+
+1. Open every page of Commands, Text tools and MOPs
+2. Leave a page with unsaved text
+3. Use My commands
+
+**Checked results**
+
+- ✅ commands: page build opens, one window at a time
+- ✅ commands: page mine opens, one window at a time
+- ✅ commands: page scripts opens, one window at a time
+- ✅ commands: page library opens, one window at a time
+- ✅ text: page filter opens, one window at a time
+- ✅ text: page compare opens, one window at a time
+- ✅ text: page regex opens, one window at a time
+- ✅ text: page jwt opens, one window at a time
+- ✅ text: page bench opens, one window at a time
+- ✅ mop: page check opens, one window at a time
+- ✅ mop: page cheat opens, one window at a time
+- ✅ mop: page new opens, one window at a time
+- ✅ typed text is not lost without a question
+- ✅ My commands: search
+- ✅ My commands types at the prompt, without Enter
+
+![TC-378: One window for one job](images/tc-378.webp)
+
+## TC-379 Diagnose: one window
+
+**✅ Passed** · 2.5 s
+
+**Steps**
+
+1. Choose every place to look
+2. Read the question for Brain
+3. Check only the text
+4. Turn AI off
+
+**Checked results**
+
+- ✅ places to look
+- ✅ screen: one question to Brain with the problem
+- ✅ host: one question to Brain with the problem
+- ✅ cluster: one question to Brain with the problem
+- ✅ hosts: one question to Brain with the problem
+- ✅ tunnels: one question to Brain with the problem
+- ✅ certs: one question to Brain with the problem
+- ✅ a trace needs an ID
+- ✅ trace: one question to Brain with the problem
+- ✅ 'Check only the text' opens the window that runs nothing
+- ✅ with AI off, Diagnose is the local check
+- ✅ with AI off, the box has no AI entries
+
+![TC-379: Diagnose: one window](images/tc-379.webp)
+
+## TC-380 Multi-tab: type, collect or mirror
+
+**✅ Passed** · 0.8 s
+
+**Steps**
+
+1. Send to two hosts
+2. Mirror typing
+3. Stop it
+4. Turn Multi-tab off
+
+**Checked results**
+
+- ✅ Multi-tab shows the command bar and the check boxes
+- ✅ Type: the command runs on both
+- ✅ Mirror my typing asks and turns on
+- ✅ keys go to both terminals
+- ✅ a large stop button is shown
+- ✅ it stops
+- ✅ Multi-tab off: the bar is gone again
+
+![TC-380: Multi-tab: type, collect or mirror](images/tc-380.webp)
+
+## TC-381 Bars come back when wanted, old layouts are taken over
+
+**✅ Passed** · 2.2 s
+
+**Steps**
+
+1. Show command bar and format bar
+2. Toolbar on and off
+3. Load a layout of version 1.1
+
+**Checked results**
+
+- ✅ View shows #cmdbar
+- ✅ View shows #typebar
+- ✅ Ctrl+F1: the toolbar with all buttons
+- ✅ back in the slim view, the chosen bars are still there
+- ✅ Find in all tabs shows only the search field
+- ✅ it finds text in both terminals
+- ✅ Esc closes it
+- ✅ a layout of version 1.1 becomes slim once and keeps its sizes
+- ✅ a bar turned on later stays on
+
+![TC-381: Bars come back when wanted, old layouts are taken over](images/tc-381.webp)
+
+## TC-382 Small and large windows
+
+**✅ Passed** · 1.7 s
+
+**Steps**
+
+1. Open the box at 1024 x 640 and 1920 x 1080
+
+**Checked results**
+
+- ✅ 1024x640: the list is inside the window
+- ✅ 1920x1080: the list is inside the window
+
+![TC-382: Small and large windows](images/tc-382.webp)
+
+## TC-383 Actions that are only in the box
+
+**✅ Passed** · 2.8 s
+
+**Steps**
+
+1. Type the name of each action that is in no menu
+2. Press it
+3. Look at the result
+
+**Checked results**
+
+- ✅ New folder
+- ✅ Page view
+- ✅ Export chats
+- ✅ Mark all matches
+- ✅ Clear marks
+- ✅ Ask Brain about the search results
+- ✅ Local shell opens a tab or says why not
+
+![TC-383: Actions that are only in the box](images/tc-383.webp)
+
+## TC-384 Corner cases of the box and the slim view
+
+**✅ Passed** · 12.1 s
+
+**Steps**
+
+1. Switch from the toolbar to the slim view with All tabs, Telnet and save chosen
+2. Choose saved commands with several lines
+3. Type wrong addresses, signs and very long text
+4. Close a tab while the list is open
+5. Press keys while the window loads
+
+**Checked results**
+
+- ✅ 'All tabs' chosen in the toolbar does not act unseen in the slim view
+- ✅ nor does a protocol: a name finds the session, not a Telnet connection
+- ✅ toolbar: 'save' and Enter keep the session
+- ✅ and the tick is gone in the slim view
+- ✅ a saved command with several lines is shown first and runs nothing
+- ✅ Cancel runs nothing
+- ✅ Run runs both lines, in this terminal only
+- ✅ a command with a field asks for it
+- ✅ 'user@host:99999' is refused with a reason
+- ✅ 'user@host:0' is refused with a reason
+- ✅ 'ssh -J jump host' is refused with a reason
+- ✅ 'ssh://' is refused with a reason
+- ✅ 'ssh -Z host' is refused with a reason
+- ✅ 'ops@' is refused with a reason
+- ✅ signs, HTML, other scripts and 5,000 letters do no harm
+- ✅ a tab that closes while the list is open: the current terminal stays
+- ✅ the box does not open behind a dialog
+- ✅ fast keys: nothing reaches the shell
+- ✅ 3,000 sessions are searched in less than 0.2 s
+- ✅ who worked with the toolbar in 1.1 keeps bars and Tools panel
+- ✅ keys pressed while the window still loads cause no error
+
+![TC-384: Corner cases of the box and the slim view](images/tc-384.webp)
+
+## TC-385 Every name of version 1.1.56 finds its feature
+
+**✅ Passed** · 0.4 s
+
+**Steps**
+
+1. Type each old menu and palette name
+2. Compare the first results with the feature
+
+**Checked results**
+
+- ✅ 122 names of version 1.1.56 find their feature
+
+![TC-385: Every name of version 1.1.56 finds its feature](images/tc-385.webp)
+
+## TC-386 Prompts of all Oh My Zsh themes in a real repository
+
+**✅ Passed** · 197.5 s
+
+**Steps**
+
+1. Start zsh with each of the 143 themes in a real repository
+2. Compare user, host, folder and branch with the truth
+3. Type a command and compare what DVSynq read
+
+**Checked results**
+
+- ✅ 143 real zsh themes: the prompt is found in 93, user in 16, folder in 29, branch in 33
+- ✅ the typed command is read right in all 93, never mixed with the prompt or text on its right
+- ✅ never a wrong user, host, folder, branch or ROOT
+
+![TC-386: Prompts of all Oh My Zsh themes in a real repository](images/tc-386.webp)
+
+## TC-387 Exit codes of real commands
+
+**✅ Passed** · 15.5 s
+
+**Steps**
+
+1. Turn on exit codes with the line of the library
+2. Run 26 commands
+3. Compare each code with bash
+
+**Checked results**
+
+- ✅ 26 real commands: the same exit code as bash itself reports
+
+![TC-387: Exit codes of real commands](images/tc-387.webp)
+
+## TC-388 Screens of real programs, compared with tmux
+
+**✅ Passed** · 36.9 s
+
+**Steps**
+
+1. Run vim, less, nano, git, ls and Midnight Commander
+2. Run the same in tmux
+3. Compare every line of the screen
+
+**Checked results**
+
+- ✅ vim: the 49 lines are the same as in tmux
+- ✅ vim, two windows: the 49 lines are the same as in tmux
+- ✅ less: the 49 lines are the same as in tmux
+- ✅ nano: the 49 lines are the same as in tmux
+- ✅ git log as a graph: the 49 lines are the same as in tmux
+- ✅ git show with colours: the 49 lines are the same as in tmux
+- ✅ ls in colour: the 49 lines are the same as in tmux
+- ✅ Midnight Commander: the 49 lines are the same as in tmux
+
+![TC-388: Screens of real programs, compared with tmux](images/tc-388.webp)
+
+## TC-389 A real documentation tree with many small files, both ways
+
+**✅ Passed** · 10.1 s
+
+**Steps**
+
+1. Upload 1,860 files with their folders
+2. Download them again
+3. Compare every checksum
+
+**Checked results**
+
+- ✅ upload of a real tree with 1860 files in 4 s: every checksum is right
+- ✅ download of the same tree: every checksum is right
+- ✅ the terminal and its connection still work
+
+![TC-389: A real documentation tree with many small files, both ways](images/tc-389.webp)
+
+## TC-390 Compare: real changes, against git
+
+**✅ Passed** · 2.0 s
+
+**Steps**
+
+1. Compare two versions of 222 real files
+2. Count added and removed lines with git
+
+**Checked results**
+
+- ✅ 222 real changes (6187 lines): as many lines added and removed as git diff --minimal finds
+
+![TC-390: Compare: real changes, against git](images/tc-390.webp)
+
+## TC-391 Knowledge: the real Kubernetes documentation
+
+**✅ Passed** · 15.5 s
+
+**Steps**
+
+1. Read 1,792 real pages
+2. Search for the titles of 300 of them
+3. Add one more document
+
+**Checked results**
+
+- ✅ 1792 real pages are read in 4.8 s
+- ✅ one more document: found after 0.3 s
+- ✅ search for the title of 300 pages: the page itself is among the first three for 300, first for 298
+- ✅ the slowest search takes 0.17 s
+
+![TC-391: Knowledge: the real Kubernetes documentation](images/tc-391.webp)
+
+## TC-392 MOP validator: real runbooks
+
+**✅ Passed** · 0.3 s
+
+**Steps**
+
+1. Check 119 real runbooks
+2. Look for their commands in the result
+
+**Checked results**
+
+- ✅ 119 real runbooks are checked without an error in 0.2 s
+- ✅ 45 kubectl, curl and systemctl lines in their code blocks: every one is seen as a command
+
+![TC-392: MOP validator: real runbooks](images/tc-392.webp)
+
+## TC-393 Context on the tab: from the output of commands
+
+**✅ Passed** · 9.0 s
+
+**Steps**
+
+1. Run get-contexts, use-context, set-context, kubens and own functions
+2. Try a switch that fails, options of one command and text from a file
+
+**Checked results**
+
+- ✅ nothing is shown before it is known
+- ✅ get-contexts: the line with the star
+- ✅ use-context: the new context at once, the namespace is not guessed
+- ✅ set-context --current: the namespace too
+- ✅ it says that it was seen in the output of a command
+- ✅ the info line says the same
+- ✅ a switch that failed changes nothing
+- ✅ --context and -n of one command do not change what is set
+- ✅ ... the tooltip has them
+- ✅ a change to another context changes nothing here
+- ✅ text from a file that looks like it is not believed
+- ✅ an own function that prints the answer of kubectl is understood
+- ✅ kubens
+- ✅ a switch without an answer: the old value gets a question mark
+- ✅ other tabs show nothing they do not know
+
+![TC-393: Context on the tab: from the output of commands](images/tc-393.webp)
+
+## TC-394 Context on the tab: reported by the shell
+
+**✅ Passed** · 11.3 s
+
+**Steps**
+
+1. Run the line from the command library in three tabs
+2. Switch with an alias that prints nothing and with another KUBECONFIG
+3. Switch in one of two tabs that share a file
+
+**Checked results**
+
+- ✅ the line from the library is typed, not run
+- ✅ then the shell reports the truth, also after a silent switch
+- ✅ every tab has its own
+- ✅ it is marked as certain
+- ✅ an alias that prints nothing: found at the next prompt
+- ✅ another KUBECONFIG
+- ✅ ... and back
+- ✅ a tab with the same file shows the same
+- ✅ a switch in this tab
+- ✅ the other tab with the same user and host gets a question mark: it may have changed there too
+- ✅ ... and is right again after Enter
+- ✅ the text is inside its tab
+
+![TC-394: Context on the tab: reported by the shell](images/tc-394.webp)
+
+## TC-395 Context on the tab: other shells, prompts and odd cases
+
+**✅ Passed** · 15.5 s
+
+**Steps**
+
+1. Wait and check that nothing runs
+2. Try zsh, kube-ps1, long names and names that cannot be names
+3. Use the right-click menu
+4. Close the connection
+
+**Checked results**
+
+- ✅ nothing is sent and kubectl is not called while you do nothing
+- ✅ exit codes and the context work together
+- ✅ no context set: nothing is shown
+- ✅ ... and it comes back
+- ✅ a prompt that shows the context (kube-ps1)
+- ✅ a context with colons in its name
+- ✅ names that cannot be names are ignored
+- ✅ ... and nothing of them is in the page
+- ✅ zsh, for another user and host: its own value
+- ✅ ... and back: the value of the first shell
+- ✅ right-click → Shown on the tabs turns it off
+- ✅ ... and on
+- ✅ right-click: copy, switch and set, all through the library
+- ✅ a closed connection shows nothing
+
+![TC-395: Context on the tab: other shells, prompts and odd cases](images/tc-395.webp)
+
+## TC-396 Live tabs: running, failed, root and another host
+
+**✅ Passed** · 12.4 s
+
+**Steps**
+
+1. Run a command in a tab in the background
+2. Let commands fail and print errors
+3. Change the prompt to root on another host
+
+**Checked results**
+
+- ✅ a running command and its time, also in a tab in the background
+- ✅ ... and the time goes on
+- ✅ it goes when the command has ended
+- ✅ a failed command with its exit code
+- ✅ ... the tooltip explains it
+- ✅ errors in the output of a command that ended well
+- ✅ the next good command clears it
+- ✅ root, another host and the Git branch, from the prompt
+- ✅ ... and not the context of the first user and host
+- ✅ nothing else to say: the folder
+- ✅ all tabs have the same height
+
+![TC-396: Live tabs: running, failed, root and another host](images/tc-396.webp)
+
+## TC-397 Clean look: thin tabs with the one fact that matters
+
+**✅ Passed** · 12.3 s
+
+**Steps**
+
+1. Click the switch at the top
+2. Run and fail a command
+3. Reload the window
+4. Click the switch again
+
+**Checked results**
+
+- ✅ one click at the top: thin tabs, no info line
+- ✅ the terminal gets the room
+- ✅ the switch says CLEAN
+- ✅ one fact on a tab: the context
+- ✅ a running command takes its place
+- ✅ then a failure
+- ✅ then what remains: the other host
+- ✅ root is always shown beside it
+- ✅ the tooltip has all of them
+- ✅ the mark of a production system stays
+- ✅ it is kept after a restart of the window
+- ✅ one click brings everything back
+- ✅ it is in the box at the top too
+
+![TC-397: Clean look: thin tabs with the one fact that matters](images/tc-397.webp)
+
+## TC-398 Live tabs: readable in every theme
+
+**✅ Passed** · 4.1 s
+
+**Steps**
+
+1. Measure the contrast of every fact in all themes
+
+**Checked results**
+
+- ✅ the text can be read in every theme
+
+![TC-398: Live tabs: readable in every theme](images/tc-398.webp)

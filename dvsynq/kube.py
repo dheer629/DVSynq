@@ -1,4 +1,4 @@
-"""DVSynq Kube - Kubernetes cluster management over any connected SSH/local tab.
+"""Kubernetes cluster management over any connected SSH/local tab.
 
 Builds literal kubectl commands (real context / namespace / pod names, no shell variables) so every command
 shown in the panel, the history and MOPs can be copied and run as-is. Read actions run on the tab's exec
@@ -7,6 +7,8 @@ user to review and press Enter - DVSynq never runs them silently."""
 from __future__ import annotations
 
 import re
+
+from . import gitops
 
 NAME_RX = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._:@/+-]{0,252}$")
 
@@ -67,7 +69,7 @@ def command(action: str, namespace: str = "", context: str = "", pod: str = "", 
         "contexts": "kubectl config get-contexts",
         "nodes": f"{k} get nodes -o wide",
         "pods": f"{k} get pods {sel} -o wide",
-        "notrunning": f"{k} get pods {sel} -o wide --no-headers | grep -vE 'Running|Completed'",
+        "notrunning": health_commands(ns, context)["not_running_pods"].replace(" | head -60", ""),
         "restarts": f"{k} get pods {sel} --no-headers | awk '{restart_col}+0>0' | sort -k{4 if ns else 5} -n -r | head -40",
         "events": f"{k} get events {sel} --field-selector type=Warning --sort-by=.lastTimestamp | tail -40",
         "top": f"{k} top pods {sel} --no-headers | sort -k{3 if ns else 4} -h -r | head -30",
@@ -84,29 +86,55 @@ def command(action: str, namespace: str = "", context: str = "", pod: str = "", 
 
 
 def health_commands(namespace: str = "", context: str = "") -> dict[str, str]:
-    """Sentinel-style sweep, shared by the Kube panel, the AI agent (k8s_health) and `dvsynq kube`."""
+    """The health sweep, shared by the Kube panel, the AI agent (k8s_health) and `dvsynq kube`. No error is thrown away:
+    what could not be read must not look like "nothing wrong"."""
     k = base(context)
     ns = _name(namespace, "namespace")
     sel = f"-n {ns}" if ns else "-A"
-    helm_ns = f"-n {ns}" if ns else "-A"
+    ready, status, restarts = ("$2", "$3", "$4") if ns else ("$3", "$4", "$5")
+    flux = gitops.commands(k, ns)
     return {
         "nodes": f"{k} get nodes -o wide",
-        "not_running_pods": f"{k} get pods {sel} -o wide --no-headers | grep -vE 'Running|Completed' | head -60",
-        "high_restarts": f"{k} get pods {sel} --no-headers | awk '$(NF-1)+0>3 || $4+0>3' | head -40",
+        "not_running_pods": f"{k} get pods {sel} -o wide --no-headers | awk '{{split({ready}, r, \"/\")}} {status} != \"Completed\" && ({status} != \"Running\" || r[1] != r[2])' | head -60",
+        "high_restarts": f"{k} get pods {sel} --no-headers | awk '{restarts}+0 > 3' | head -40",
         "warning_events": f"{k} get events {sel} --field-selector type=Warning --sort-by=.lastTimestamp | tail -40",
-        "top_pods": f"{k} top pods {sel} --no-headers 2>/dev/null | sort -k3 -h -r | head -20",
-        "pvc_not_bound": f"{k} get pvc {sel} --no-headers 2>/dev/null | grep -v Bound | head -20",
-        "helm_failed": f"helm list {helm_ns} --failed --pending 2>/dev/null",
-        "flux_not_ready": "flux get all -A --status-selector ready=false 2>/dev/null | head -40",
+        "top_pods": f"{k} top pods {sel} --no-headers | sort -k{3 if ns else 4} -h -r | head -20",
+        "pvc_not_bound": f"{k} get pvc {sel} --no-headers | grep -v ' Bound ' | head -20",
+        "helm_failed": flux["helm"],
+        "flux_kustomizations": flux["kustomizations"],
+        "flux_helmreleases": flux["helmreleases"],
     }
 
 
-def summarize(sections: dict[str, str]) -> dict:
-    """Counts for the panel / CLI headline."""
-    def rows(key):
-        t = (sections.get(key) or "").strip()
-        return [] if t in ("", "(none)") or t.startswith("No resources") else [x for x in t.splitlines() if x.strip()]
-    nodes = [x for x in rows("nodes") if not x.startswith("NAME")]
-    return {"nodes": len(nodes), "nodes_not_ready": sum(1 for x in nodes if " NotReady" in x),
-            "not_running": len(rows("not_running_pods")), "high_restarts": len(rows("high_restarts")),
-            "warnings": len([x for x in rows("warning_events") if not x.startswith(("NAMESPACE", "LAST SEEN"))])}
+LABELS = {"nodes": "Nodes", "not_running_pods": "Pods not running or not ready", "high_restarts": "Pods with more than 3 restarts", "warning_events": "Warning events", "top_pods": "Pods with the most memory",
+          "pvc_not_bound": "Volumes not bound", "helm_failed": "Helm releases failed or stuck", "flux_kustomizations": "Flux Kustomizations not ready", "flux_helmreleases": "Flux HelmReleases not ready"}
+OPTIONAL = {"top_pods", "helm_failed", "flux_kustomizations", "flux_helmreleases"}       # "not installed" is an answer for these
+
+
+def tidy(key: str, text: str) -> str:
+    """The output of one part as it is shown."""
+    if key.startswith("flux_") and re.search(r'^F "', text or "", re.M):
+        return gitops.table(text) or "(none)"
+    return (text or "").strip() or "(none)"
+
+
+def rows_of(key: str, text: str) -> list[str]:
+    t = (text or "").strip()
+    if t in ("", "(none)") or t.startswith("No resources"):
+        return []
+    skip = ("NAME", "NAMESPACE", "LAST SEEN", "No resources", "Error", "error", "E0", "E1", "Unable to", "WARNING", "bash:", "-bash:")
+    return [x for x in t.splitlines() if x.strip() and not x.startswith(skip) and not re.match(r"^\w\d{4} \d\d:", x)]
+
+
+def summarize(sections: dict[str, str], failed: dict[str, str] | None = None) -> dict:
+    """Counts for the headline. failed: part -> why it could not be read. Only parts that were read count as fine."""
+    unread = {}
+    for k, v in sections.items():
+        why = (failed or {}).get(k) or gitops.not_read(v)
+        if why and not (k in OPTIONAL and "not installed in this cluster" in why) and not (k == "top_pods" and "metrics" in why):
+            unread[k] = why
+    n = {k: 0 if (failed or {}).get(k) or gitops.not_read(v) else len(rows_of(k, tidy(k, v))) for k, v in sections.items()}
+    nodes = rows_of("nodes", sections.get("nodes", ""))
+    return {"nodes": len(nodes), "nodes_not_ready": sum(1 for x in nodes if re.search(r"\sNotReady|\sUnknown\s", x)),
+            "not_running": n.get("not_running_pods", 0), "high_restarts": n.get("high_restarts", 0), "warnings": n.get("warning_events", 0),
+            "volumes": n.get("pvc_not_bound", 0), "helm": n.get("helm_failed", 0), "flux": n.get("flux_kustomizations", 0) + n.get("flux_helmreleases", 0), "unread": unread}

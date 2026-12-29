@@ -43,7 +43,7 @@ def normalize(cs: dict) -> dict:
         "title": cs.get("title") or "Cheat sheet",
         "id": cs.get("id") or "CS-" + time.strftime("%Y%m%d-%H%M"),
         "date": cs.get("date") or time.strftime("%Y-%m-%d %H:%M"),
-        "author": cs.get("author") or "DVSynq Agents",
+        "author": cs.get("author") or "DVSynq AI",
         "environment": cs.get("environment") or "",
         "audience": cs.get("audience") or "",
         "intro": cs.get("intro") or cs.get("purpose") or "",

@@ -1,4 +1,4 @@
-"""DVSynq Transfer - SCP protocol over an SSH exec channel (for hosts without the SFTP subsystem).
+"""File transfer - SCP protocol over an SSH exec channel (for hosts without the SFTP subsystem).
 
 Implements the classic rcp/scp sink/source protocol (`scp -t` / `scp -f`) that OpenSSH's scp binary speaks,
 plus a directory listing via `ls`, so Transfer keeps working where `Subsystem sftp` is disabled."""

@@ -7,6 +7,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import os
 import shutil
 import sys
 import tempfile
@@ -17,6 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 for d in (ROOT / "tests", Path(__file__).resolve().parent, ROOT):
     sys.path.insert(0, str(d))
 
+os.environ.setdefault("DVSYNQ_UI", "minimal")                # the view of a new installation
 from ui_sweep import PW, Sweep, evidence_shots  # noqa: E402
 from dvsynq import __version__  # noqa: E402
 from dvsynq.__main__ import _free_port, start_server  # noqa: E402
@@ -176,7 +178,7 @@ async def run(out: Path):
             allm = await js("Object.entries(MENUS).flatMap(([k, f]) => f().filter(x => x !== '-').map(x => plainLabel(x[0].split('   ')[0])).slice(0, k === 'window' ? 10 : 99))")
             S(r, "and none is missing", not [x for x in allm if x and x != "Help" and x not in have and x not in ("LONDON", "OSLO")], [x for x in allm if x not in have])
             keys = await js("Object.fromEntries(shortcutGroups()['Editing and view'].concat(shortcutGroups()['Files and tabs']))")
-            S(r, "the keys in the list are the keys in the menus", keys.get("Ctrl+Shift+Q", "").startswith("Command deck") and "Ctrl+Shift+G" in keys and "Ctrl+Shift+M" in keys)
+            S(r, "the keys in the list are the keys in the menus", keys.get("Ctrl+Shift+Q", "").startswith("Commands") and "Ctrl+Shift+G" in keys and "Ctrl+Shift+M" in keys)
         await W.step("Help: all features are explained", s_menus)
 
         async def s_buttons(r):
@@ -227,7 +229,7 @@ async def run(out: Path):
             await js("helpCenter('menus')")
             await pg.locator(".help-win .mtab.active tr").filter(has_text="Regex tester").locator("text=Open").click()
             await pg.wait_for_timeout(400)
-            S(r, "Open starts the feature", "egex" in await pg.inner_text(".overlay .mh"))
+            S(r, "Open starts the feature", await pg.locator("#rx-p").count() == 1)
             await W.close_modal()
         await W.step("Help: every button", s_buttons)
 

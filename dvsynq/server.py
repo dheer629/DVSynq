@@ -18,7 +18,7 @@ from pathlib import Path
 import aiohttp
 from aiohttp import WSMsgType, web
 
-from . import __version__, brand, cheatsheet as cheatmod, importers, transfer as xfer, kube as kubemod, mop as mopmod, nettools, pulse as pulsemod, scp as scpmod
+from . import __version__, brand, cheatsheet as cheatmod, certs as certmod, gitops, importers, transfer as xfer, kube as kubemod, mop as mopmod, mopcheck, nettools, pulse as pulsemod, scp as scpmod, yamlcheck
 from .ai.agent import Agent
 from .ai import browser_auth as authn
 from .ai.privacy import Masker, decode_jwt
@@ -27,6 +27,7 @@ from .config import AI_OFF, IS_WINDOWS, PROVIDERS, Store, hide_proxy_password, k
 from .history import History
 from .kb import KnowledgeBase
 from .scripting import ScriptRunner
+from .outbox import Outbox
 from .terminal_mgr import BRAIN, TabManager, VisibleShell
 from .transports import list_serial_ports
 from .tunnel_doctor import TabServer, apply_fix, diagnose, server_script
@@ -48,6 +49,7 @@ class App:
         policy.own_patterns = lambda: (list(self.store.settings["ai"].get("extra_dangerous_patterns") or []),
                                        list(self.store.settings["ai"].get("extra_safe_prefixes") or []))
         self.clients: set[web.WebSocketResponse] = set()
+        self.outboxes: dict[web.WebSocketResponse, Outbox] = {}
         self.ui_state: dict = {}
         self.last_tunnel_diag: dict = {}
         self.loop: asyncio.AbstractEventLoop | None = None
@@ -57,9 +59,10 @@ class App:
     async def startup(self, _app=None) -> None:
         self.loop = asyncio.get_running_loop()
         self.tabs = TabManager(self.store, self.loop, self.emit)
+        self.tabs.behind = self.behind
         self.tunnels = TunnelManager(self.store)
         self.scripts = ScriptRunner(self)
-        self.kb = KnowledgeBase(self.store.root)
+        self.kb = KnowledgeBase(self.store.root, later=not self.cli)       # large documents never hold the window up
         self.attachments = AttachmentStore(self.store.root)
         self.oauth: dict = {}
         self.pending_login = {}
@@ -118,20 +121,23 @@ class App:
     def emit(self, ev: dict) -> None:
         if not self.clients:
             return
-        data = json.dumps(ev, default=str)
+        out = ev.get("t") == "out"
+        data = None if out else json.dumps(ev, default=str)
         for ws in list(self.clients):
-            if not ws.closed:
-                asyncio.ensure_future(self._send(ws, data))
+            if ws.closed:
+                continue
+            box = self.outboxes.get(ws) or self.outboxes.setdefault(ws, Outbox(ws))
+            if out:
+                box.out(ev["tab"], ev["d"])
+            else:
+                box.put(data)
 
-    @staticmethod
-    async def _send(ws, data):
-        try:
-            await ws.send_str(data)
-        except Exception:
-            pass
+    def behind(self, tab_id: str) -> int:
+        """Characters of a terminal that the slowest window has not drawn yet."""
+        return max((b.waiting.get(tab_id, 0) for b in self.outboxes.values() if b.flow and not b.ws.closed), default=0)
 
     def remember(self, command: str, source: str, tab=None, exit_code=None, seconds=None) -> None:
-        """DVSynq Memory: record a command in dvsynq.db (and tell open windows)."""
+        """Memory: record a command in dvsynq.db (and tell open windows)."""
         try:
             sess = tab.title if tab is not None else ""
             host = (tab.session.get("host") or "") if tab is not None else ""
@@ -141,9 +147,29 @@ class App:
         except Exception:
             pass
 
+    async def kube_read(self, tab, cmds: dict[str, str], check) -> tuple[dict, dict]:
+        """Several reading commands, one after the other in the terminal. -> output, and why a part could not be read."""
+        out, failed = {}, {}
+        for key, c in cmds.items():
+            check()
+            t0 = time.time()
+            r = await self.tabs.exec(tab, c, 90)
+            text = (r.get("stdout") or "").strip() or (r.get("stderr") or "").strip()
+            out[key] = text
+            self.remember(c, "kube", tab, r.get("exit_code"), round(time.time() - t0, 2))
+            if why := gitops.not_read(text, r.get("exit_code"), bool(r.get("timed_out"))):
+                failed[key] = why
+            if r.get("timed_out") or "not signed in" in why or "context does not exist" in why or "namespace does not exist" in why or "cannot be reached" in why:
+                # the next command would be typed into a question for a user name, or fail in the same way
+                for k in cmds:
+                    if k not in out:
+                        out[k], failed[k] = "", why or "no answer in time"
+                break
+        return out, failed
+
     async def kube(self, tab, action: str, namespace: str = "", context: str = "", pod: str = "", deploy: str = "",
                    replicas=None, tail: int = 300) -> dict:
-        """DVSynq Kube. Read actions run in the tab's terminal, where the user sees them; write actions are typed (no Enter) for review."""
+        """Kubernetes. Read actions run in the tab's terminal, where the user sees them; write actions are typed (no Enter) for review."""
         # Pin the entire sweep, including follow-up reads after an await.
         route = {tab.id: tab.connection_id}
 
@@ -153,13 +179,23 @@ class App:
         check_target()
         if action == "health":
             cmds = kubemod.health_commands(namespace, context)
-            out, t0 = {}, time.time()
-            for key, c in cmds.items():
-                check_target()
-                r = await self.tabs.exec(tab, c, 90)
-                out[key] = r.get("stdout", "").strip() or r.get("stderr", "").strip()[:500] or "(none)"
-            self.remember(cmds["not_running_pods"], "kube", tab, 0, round(time.time() - t0, 2))
-            return {"action": action, "sections": out, "commands": cmds, "summary": kubemod.summarize(out)}
+            out, failed = await self.kube_read(tab, cmds, check_target)
+            shown = {k: kubemod.tidy(k, v) for k, v in out.items()}
+            return {"action": action, "sections": shown, "commands": cmds, "labels": kubemod.LABELS, "failed": failed, "summary": kubemod.summarize(out, failed)}
+        if action == "blocker":
+            k = kubemod.base(context)
+            cmds = {**gitops.commands(k, kubemod._name(namespace, "namespace")), "pods": kubemod.health_commands(namespace, context)["not_running_pods"]}
+            out, failed = await self.kube_read(tab, cmds, check_target)
+            res = gitops.analyse(out, k, failed)
+            res["pods"] = kubemod.rows_of("pods", out.get("pods", "")) if "pods" not in failed else []
+            return {"action": action, "commands": cmds, "result": res}
+        if action == "certs":
+            if not namespace:
+                raise ValueError("Enter a namespace. Secrets are read one namespace at a time.")
+            cmds = certmod.kube_commands(kubemod.base(context), kubemod._name(namespace, "namespace"))
+            out, failed = await self.kube_read(tab, cmds, check_target)
+            res = certmod.parse_secrets(out.get("secrets", ""), "\n".join(out.get(k, "") for k in ("ingresses", "proxies")))
+            return {"action": action, "commands": cmds, "result": {**res, "unread": {k: v for k, v in failed.items() if "not installed in this cluster" not in v}}}
         cmd = kubemod.command(action, namespace, context, pod, deploy, replicas, tail)
         if action in kubemod.WRITE_ACTIONS:
             self.tabs.write(tab, cmd)          # typed, NOT executed: the user reviews and presses Enter
@@ -264,7 +300,7 @@ class App:
             None, lambda: diagnose(spec, self.store, client=client, running_tunnel=self.tunnels.active.get(spec.get("id", ""))))
 
     async def pulse(self, probe: bool = True) -> dict:
-        """DVSynq Pulse: health of every open tab and every tunnel. Runs only when the user asks for it."""
+        """Health: health of every open tab and every tunnel. Runs only when the user asks for it."""
         async def one(tab):
             info = tab.info()
             row = {"id": tab.id, "title": tab.title, "host": tab.session.get("host") or "", "protocol": info.get("protocol"),
@@ -337,21 +373,22 @@ class App:
         added = 0
         jumps = []
         new_sessions = []
-        for it in items:
-            if (it.get("folder", ""), it.get("name")) in existing:
-                continue
-            jump = it.pop("jump_session", "")
-            s = self.store.upsert_session(it)
-            new_sessions.append(s)
-            if jump:
-                jumps.append((s, jump))
-            added += 1
-        for s, j in jumps:
-            js = self.store.find_session(j) or next((x for x in self.store.sessions if x["host"] == j), None)
-            if js:
-                s["jump_session"] = js["id"]
-                self.store.upsert_session(s)
-        linked = self._link_putty_sessions()
+        with self.store.together():
+            for it in items:
+                if (it.get("folder", ""), it.get("name")) in existing:
+                    continue
+                jump = it.pop("jump_session", "")
+                s = self.store.upsert_session(it)
+                new_sessions.append(s)
+                if jump:
+                    jumps.append((s, jump))
+                added += 1
+            for s, j in jumps:
+                js = self.store.find_session(j) or next((x for x in self.store.sessions if x["host"] == j), None)
+                if js:
+                    s["jump_session"] = js["id"]
+                    self.store.upsert_session(s)
+            linked = self._link_putty_sessions()
         self.broadcast_sessions()
         new_ids = {s["id"] for s in new_sessions}
         detail = [{"name": s["name"], "folder": s["folder"], "protocol": s["protocol"], "host": s["host"], "port": s["port"],
@@ -465,6 +502,71 @@ class App:
                 res["memory_error"] = f"{type(e).__name__}: {e}"
         return res
 
+    # ---- MOP validator (mopcheck.py): offline, runs no command
+    def mop_sources(self) -> dict:
+        """Procedures that can be checked: the user's documents in Memory, and the files in Documents."""
+        docs = [{"id": d["doc"], "name": d["doc"].split(":", 1)[1], "title": d["title"], "error": d.get("error", ""), "mop": self._is_mop(d["doc"])} for d in self.kb.list_docs() if d["source"] != "builtin"]
+        files = [f for f in self.documents() if Path(f["name"]).suffix.lower() in (".txt", ".md", ".html", ".pdf", ".sh", ".ps1") and not f["name"].startswith("CS-")]
+        return {"memory": sorted(docs, key=lambda d: (not d["mop"], d["name"].lower())), "documents": files}
+
+    @staticmethod
+    def _is_mop(doc: str) -> bool:
+        n = doc.split(":", 1)[-1].lower()
+        return n.startswith("mop/") or bool(re.search(r"(?<![a-z])(mop|sop|runbook|procedure|method.of.procedure|playbook|upgrade|rollback|maintenance)", n)) and not n.startswith("cheatsheets/")
+
+    def mop_text(self, src: str) -> tuple[str, str]:
+        """(name, text) for user:FILE (Memory), document:FILE (Documents) or attachment:ID."""
+        kind, _, rest = (src or "").partition(":")
+        if kind == "document":
+            from .kb import extract_text
+            p = self.store.root / "documents" / Path(rest).name
+            if not p.is_file():
+                raise FileNotFoundError(f"{rest} is not in Documents")
+            return p.name, extract_text(p)
+        if kind == "attachment":
+            m = self.attachments.get(rest)
+            return m["name"], self.attachments.text(m["id"]).removeprefix("OCR text (local):\n")
+        return rest, self.kb.read(src)
+
+    def mop_file(self, name: str, data: bytes) -> str:
+        """Text of a file that is only checked, not kept."""
+        import tempfile
+        from .kb import SKIP_EXT, extract_text
+        ext = Path(name).suffix.lower()
+        if ext in (".doc", ".xls", ".ppt", ".rtf", ".odt"):
+            raise ValueError(f"{ext} files cannot be read. Save it as .docx or PDF and try again.")
+        if ext in SKIP_EXT:
+            raise ValueError(f"{ext} is not a document. Use Markdown, text, Word, Excel, PowerPoint, PDF, HTML, a script or a picture.")
+        if len(data) > 60 * 1024 * 1024:
+            raise ValueError("The file is larger than 60 MB.")
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / ("file" + (ext if re.fullmatch(r"\.\w{1,8}", ext) else ".txt"))
+            p.write_bytes(data)
+            return extract_text(p)
+
+    def _known_names(self, skip: str = "") -> dict:
+        """Names that other procedures and the saved sessions use, to find typing mistakes."""
+        out: dict[str, set] = {"namespace": set(), "context": set(), "host": set()}
+        for c in list(self.kb.chunks):
+            if c["source"] != "builtin" and c["doc"] != skip:
+                for k, v in mopcheck.names_in(c["text"]).items():
+                    out[k].update(v)
+        for s in self.store.sessions:
+            out["host"].update(str(x).lower() for x in (s.get("name"), s.get("host")) if x and re.fullmatch(r"[\w-]+([.-][\w-]+)+", str(x)))
+        return {k: sorted(v) for k, v in out.items()}
+
+    def check_mop(self, name: str, text: str, src: str = "", reference: str = "") -> dict:
+        ref = self.mop_text(reference) if reference else None
+        r = mopcheck.check(text, name, ref, self._known_names(src))
+        r["source"], r["summary"] = src, mopcheck.summary(r)
+        r["related"] = []
+        if words := re.sub(r"[^\w -]+", " ", r["title"]).strip():
+            for h in self.kb.search(words[:200], k=8):
+                if h["source"] != "builtin" and h["doc"] != src and not any(x["doc"] == h["doc"] for x in r["related"]) and h["doc"].split(":", 1)[-1] != name:
+                    r["related"].append({"doc": h["doc"], "title": h["title"], "line": h["line"]})
+        r["related"] = r["related"][:4]
+        return r
+
     def create_cheatsheet(self, cheatsheet: dict, formats=None, memory: bool | None = None) -> dict:
         """User cheat sheet: files in Documents + an article in the RAG folder kb/Cheatsheets (worker thread)."""
         fm = [f for f in (formats or ["md", "html", "pdf"]) if f in cheatmod.FORMATS]
@@ -525,7 +627,7 @@ footer{{text-align:center;opacity:.6;font-size:11px;padding:16px}}</style></head
             "snippets": self.store.snippets, "layouts": [k for k in self.store.layouts if k != "__last__"],
             "has_last_layout": "__last__" in self.store.layouts and bool(self.store.layouts["__last__"]["tabs"]),
             "macros": [{"name": k, "steps": len(v["steps"])} for k, v in self.store.macros.items()],
-            "scripts": self.scripts.list(), "kb": self.kb.list_docs(), "documents": self.documents(),
+            "scripts": self.scripts.list(), "documents": self.documents(),
             "serial_ports": list_serial_ports(), "providers": PROVIDERS, "data_dir": str(self.store.root),
             "is_windows": IS_WINDOWS, "brand": brand.info(__version__), "history": self.history.stats(),
             "config_error": self.store.config_error,
@@ -599,8 +701,27 @@ def build_app(core: App) -> web.Application:
             return await handler(request)
         except web.HTTPException:
             raise
+        except KeyError as e:                            # KeyError('path'): a field of the request; a longer text: a message of ours
+            m = str(e.args[0]) if e.args else ""
+            return web.json_response({"error": m if " " in m else f"'{m}' is missing in the request, or there is no such item"}, status=400)
+        except ValueError as e:
+            return web.json_response({"error": str(e) or "wrong value"}, status=400)
         except Exception as e:
             return web.json_response({"error": f"{type(e).__name__}: {e}"}, status=400)
+
+    @web.middleware
+    async def same_page(request, handler):
+        """The cookie of 127.0.0.1 is shared by all ports, so a page of another local program could use this server with it.
+        Only DVSynq's own page may: the browser says in these headers which page is asking. Other programs, such as the
+        dvsynq command, send none and need the token."""
+        host = (request.host or "").rsplit(":", 1)[0].strip("[]").lower()
+        if host not in ("127.0.0.1", "localhost", "::1"):
+            return web.Response(status=403, text="DVSynq: wrong address.")
+        origin, site = request.headers.get("Origin"), request.headers.get("Sec-Fetch-Site", "")
+        own = f"http://{request.host}".lower()
+        if (origin is not None and origin.lower() != own) or (request.path.startswith(("/api/", "/ws")) and site in ("cross-site", "same-site") and request.headers.get("Sec-Fetch-Mode") != "navigate"):
+            return web.Response(status=403, text="DVSynq: this request comes from another page.")
+        return await handler(request)
 
     AI_PATHS = ("/api/ai/", "/api/agent/", "/api/attachments", "/oauth/", "/auth/callback")
 
@@ -610,21 +731,26 @@ def build_app(core: App) -> web.Application:
             return web.json_response({"error": AI_OFF, "ai_off": True}, status=403)
         return await handler(request)
 
-    app = web.Application(middlewares=[errors, auth, ai_switch], client_max_size=1024 ** 3)
+    app = web.Application(middlewares=[errors, same_page, auth, ai_switch], client_max_size=1024 ** 3)
     r = app.router
     J = web.json_response
 
-    async def body(req):
+    async def body(req) -> dict:
         try:
-            return await req.json()
+            b = await req.json()
         except Exception:
             return {}
+        if b is not None and not isinstance(b, dict):
+            raise ValueError("The request must be a JSON object")
+        return b or {}
 
     async def index(req):
-        return web.FileResponse(STATIC / "index.html", headers={"Cache-Control": "no-store"})
+        core.page_asked = time.time()
+        return web.FileResponse(STATIC / "index.html", headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff",
+                                                                    "Content-Security-Policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"})
 
     async def state(req):
-        return J(core.state())
+        return J({**core.state(), "kb": await io(core.kb.list_docs) if core.kb.ready else []})
 
     async def settings(req):
         b = await body(req)
@@ -651,6 +777,8 @@ def build_app(core: App) -> web.Application:
     async def folders(req):
         b = await body(req)
         a = b.get("action")
+        if not str(b.get("path") or "").strip("/ ") and a != "move":            # "" is the top of the tree: every session without a folder
+            return J({"error": "No folder given. Nothing was changed."}, status=400)
         if a == "create":
             core.store.ensure_folder(b["path"])
         elif a == "rename":
@@ -923,6 +1051,8 @@ def build_app(core: App) -> web.Application:
 
     async def tab_scrollback(req):
         t = core.tabs.get(req.match_info["tid"])
+        if t is None:
+            raise ValueError("This tab is closed")
         txt = "\r\n".join(t.tail_lines(0))
         fn = re.sub(r"[^A-Za-z0-9._-]+", "_", t.title) + time.strftime("_%Y%m%d_%H%M%S.txt")
         return web.Response(text=txt, headers={"Content-Disposition": f"attachment; filename={fn}"})
@@ -932,7 +1062,7 @@ def build_app(core: App) -> web.Application:
         return await asyncio.get_running_loop().run_in_executor(None, fn, *a)
 
     def transfer_mode(req):
-        """DVSynq Transfer: (tab, sftp-or-None). via=scp forces SCP; via=auto falls back to SCP when the
+        """File transfer: (tab, sftp-or-None). via=scp forces SCP; via=auto falls back to SCP when the
         server has no SFTP subsystem."""
         t = core.tabs.get(req.match_info["tid"])
         if not t or not t.transport or t.status != "connected" or getattr(t.transport, "protocol", "") != "ssh":
@@ -1202,7 +1332,9 @@ def build_app(core: App) -> web.Application:
     # ---- misc collections
     async def snippets_post(req):
         b = await body(req)
-        core.store.snippets = b.get("snippets", [])
+        if not isinstance(b.get("snippets"), list) or not all(isinstance(x, dict) for x in b["snippets"]):
+            return J({"error": "The list of snippets is missing. Nothing was changed."}, status=400)
+        core.store.snippets = b["snippets"]
         core.store.save_snippets()
         core.emit({"t": "snippets"})
         return J({"ok": True})
@@ -1244,16 +1376,17 @@ def build_app(core: App) -> web.Application:
         return J({"error": "bad action"})
 
     async def kb_search(req):
-        return J(await io(core.kb.search, req.query.get("q", ""), int(req.query.get("k", 10)), req.query.get("source", "")))
+        return J(await io(core.kb.search, req.query.get("q", ""), int(k) if (k := req.query.get("k", "10")).isdigit() else 10, req.query.get("source", "")))
 
     async def kb_doc(req):
-        doc = req.query["doc"]
+        doc = req.query.get("doc", "")
         try:
             p = core.kb._path(doc)
         except (ValueError, FileNotFoundError) as e:
             return J({"error": str(e)}, status=404)
         if req.query.get("raw"):
-            return web.FileResponse(p, headers={"Content-Disposition": f'inline; filename="{p.name}"'})
+            show = p.suffix.lower() in (".pdf", ".png", ".jpg", ".jpeg", ".gif", ".bmp", ".webp")         # a page of somebody else must not run here
+            return web.FileResponse(p, headers={"Content-Disposition": f'{"inline" if show else "attachment"}; filename="{p.name}"', "X-Content-Type-Options": "nosniff"})
         return J({"doc": doc, "content": await io(core.kb.read, doc), "ext": p.suffix.lower(), "name": p.name})
 
     async def kb_stats(req):
@@ -1291,26 +1424,35 @@ def build_app(core: App) -> web.Application:
             pass
         return J({"path": str(p), **meta})
 
+    async def kb_docs(req):
+        return J(await io(core.kb.list_docs))
+
     async def kb_post(req):
         if req.content_type.startswith("multipart/"):
             form = await req.post()
             folder = form.get("folder") or ""
-            res = []
-            for f in form.getall("file"):
-                try:
-                    res.append(await io(core.kb.add_file, f.filename, f.file.read(), folder))
-                except ValueError as e:
-                    res.append({"doc": f.filename, "chunks": 0, "error": str(e)})
+            def store() -> list[dict]:                 # all files first, then read them once
+                out, taken = [], set()
+                for f in form.getall("file", []):
+                    try:
+                        out.append(core.kb.add_file(f.filename, f.file.read(), folder, taken))
+                    except (ValueError, OSError) as e:
+                        out.append({"doc": getattr(f, "filename", ""), "chunks": 0, "error": str(e) if isinstance(e, ValueError) else f"cannot be saved: {e.strerror or e}"})
+                core.kb.reindex()
+                return [r if "error" in r else core.kb.file_result(r["doc"], r["replaced"]) for r in out]
+            res = await io(store)
+            if not res:
+                return J({"error": "choose a file"}, status=400)
             core.emit({"t": "kb"})
             return J({"files": res, "doc": res[0]["doc"] if res else ""})
         b = await body(req)
         if b.get("action") == "delete":
-            core.kb.delete(b["doc"])
+            await io(core.kb.delete, b["doc"])
             core.emit({"t": "kb"})
             return J({"ok": True})
         if b.get("action") == "reindex":
-            return J({"chunks": await io(core.kb.reindex)})
-        doc = core.kb.add(b["title"], b["content"])
+            return J({"chunks": await io(core.kb.reindex, True)})
+        doc = await io(core.kb.add, b.get("title"), b.get("content"))
         core.emit({"t": "kb"})
         return J({"doc": doc})
 
@@ -1320,7 +1462,8 @@ def build_app(core: App) -> web.Application:
             return J(core.documents())
         p = core.store.root / "documents" / Path(name).name
         disp = "inline" if p.suffix in (".html", ".pdf", ".txt", ".md") and req.query.get("inline") else "attachment"
-        return web.FileResponse(p, headers={"Content-Disposition": f'{disp}; filename="{p.name}"'})
+        return web.FileResponse(p, headers={"Content-Disposition": f'{disp}; filename="{p.name}"', "X-Content-Type-Options": "nosniff",
+                                            "Content-Security-Policy": "sandbox allow-scripts allow-modals allow-popups"})       # its text can come from an AI: it cannot reach the program
 
     async def documents_delete(req):
         (core.store.root / "documents" / Path(req.match_info["name"]).name).unlink(missing_ok=True)
@@ -1332,6 +1475,102 @@ def build_app(core: App) -> web.Application:
         res = await io(core.create_mop, b["mop"], b.get("formats"), b.get("memory"))
         core.mop_created(res)
         return J(res)
+
+    async def mop_check_get(req):
+        return J(await io(core.mop_sources))
+
+    async def mop_check_post(req):
+        """Check procedures: {sources: ["user:MOP/x.md", "document:y.pdf"]}, {text, name} or uploaded files; reference: a source."""
+        from urllib.parse import unquote
+        todo, ref = [], ""
+        if req.content_type.startswith("multipart/"):
+            form = await req.post()
+            ref = form.get("reference") or ""
+            todo = [(Path(unquote(f.filename or "file")).name, f.file.read(), "") for f in form.getall("file", [])]
+        else:
+            b = await body(req)
+            ref = b.get("reference") or ""
+            todo = [("", None, str(x)) for x in b.get("sources") or []]
+            if b.get("text"):
+                todo.append((str(b.get("name") or "Pasted text"), str(b["text"]), ""))
+        if not todo:
+            return J({"error": "Choose a document, attach a file or paste the text first."}, status=400)
+
+        def one(name, data, src):
+            try:
+                if src:
+                    name, data = core.mop_text(src)
+                elif isinstance(data, bytes):
+                    data = core.mop_file(name, data)
+                return core.check_mop(name, data, src, ref if ref != src else "")
+            except Exception as e:                       # one unreadable file does not stop the others
+                return {"name": name or src.split(":", 1)[-1], "source": src, "error": str(e) or type(e).__name__}
+        return J({"results": [await io(one, *x) for x in todo[:200]], "limit": mopcheck.LIMIT})
+
+    async def cert_post(req):
+        """The certificate of an address: {address, name, tab}. With tab, openssl runs on that host, in its terminal."""
+        b = await body(req)
+        host, port = certmod.address(str(b.get("address") or ""))
+        name = certmod.address(str(b["name"]))[0] if (b.get("name") or "").strip() else ""
+        where, cmd = "this PC", ""
+        if b.get("tab"):
+            t = core.tabs.tabs.get(b["tab"])
+            if t is None or t.status != "connected" or b.get("connection") and b["connection"] != t.connection_id:
+                raise ValueError("This terminal is not connected any more")
+            cmd, where = certmod.host_command(host, port, name), t.title
+            r = await core.tabs.exec(t, cmd, 30)
+            core.remember(cmd, "kube", t, r.get("exit_code"), r.get("seconds"))
+            pem, trust = certmod.from_host(r.get("stdout") or "")
+        else:
+            pem, trust = await io(certmod.fetch, host, port, name)
+        shown = name or host
+        return J({**await io(certmod.inspect, pem, shown, trust, None, where), "address": f"{host}:{port}", "where": where, "command": cmd})
+
+    async def yaml_check_post(req):
+        """Check YAML: {text, name, old} or uploaded files (file, old)."""
+        from urllib.parse import unquote
+        bad = []
+
+        def read(f):
+            n, data = Path(unquote(f.filename or "file.yaml")).name, f.file.read(yamlcheck.MAX + 1)
+            if len(data) > yamlcheck.MAX:
+                raise ValueError(f"{n} is larger than 8 MB")
+            if b"\0" in data[:4000] and not data[:2] in (b"\xff\xfe", b"\xfe\xff"):
+                raise ValueError(f"{n} is no text file")
+            return n, data.decode("utf-16" if data[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig", "replace")
+        if req.content_type.startswith("multipart/"):
+            form = await req.post()
+            files, old = [], []
+            for key, to in (("file", files), ("old", old)):
+                for f in form.getall(key, [])[:500]:
+                    try:
+                        to.append(("Pasted text" if key == "file" else "Version before", f) if isinstance(f, str) else read(f))
+                    except ValueError as e:
+                        bad.append({"name": Path(unquote(f.filename or "file")).name, "error": str(e)})
+        else:
+            b = await body(req)
+            files = [(str(b.get("name") or "Pasted text"), str(b["text"]))] if b.get("text") else []
+            old = [("Version before", str(b["old"]))] if b.get("old") else []
+        if not files and not bad:
+            return J({"error": "Attach a YAML file or paste the text first."}, status=400)
+        return J({"results": await io(yamlcheck.check_all, files, old) + bad, "limit": yamlcheck.LIMIT})
+
+    async def yaml_report_post(req):
+        b = await body(req)
+        md = yamlcheck.to_md(b.get("results") or [])
+        if not b.get("save"):
+            return J({"text": md})
+        from . import save_out
+        return J({"files": await io(save_out.save, [("YAML_check", "md", save_out.encode(md))])})
+
+    async def mop_report_post(req):
+        """The report of a check as Markdown, for the clipboard or a file in Downloads."""
+        b = await body(req)
+        md = mopcheck.to_md([r for r in b.get("results") or [] if not r.get("error")])
+        if not b.get("save"):
+            return J({"text": md})
+        from . import save_out
+        return J({"files": await io(save_out.save, [("MOP_check", "md", save_out.encode(md))])})
 
     async def cheatsheet_post(req):
         """Write a user cheat sheet to Documents and, unless turned off, file it in the RAG folder (kb/Cheatsheets)."""
@@ -1476,7 +1715,7 @@ def build_app(core: App) -> web.Application:
         else:
             b = await body(req)
             if b.get("text") is not None:
-                metas.append(await io(lambda: core.attachments.add(b.get("name") or "note.txt", b["text"].encode("utf-8"), b.get("source", "paste"))))
+                metas.append(await io(lambda: core.attachments.add(b.get("name") or "note.txt", str(b["text"]).encode("utf-8"), b.get("source", "paste"))))
             elif b.get("tab"):
                 t = core.tabs.get(b["tab"])
                 txt = "\n".join(t.tail_lines(int(b.get("lines", 0) or 0)))
@@ -1773,13 +2012,14 @@ def build_app(core: App) -> web.Application:
         return J({"ok": True})
 
     async def ws_handler(req):
-        ws = web.WebSocketResponse(heartbeat=25, max_msg_size=64 * 1024 * 1024)
+        ws = web.WebSocketResponse(heartbeat=25, max_msg_size=64 * 1024 * 1024, compress=False)     # stays on this PC: nothing to gain
         await ws.prepare(req)
         core.clients.add(ws)
-        # replay terminal buffers
+        box = core.outboxes[ws] = Outbox(ws)
+        # replay terminal buffers, in one step: output that arrives meanwhile comes after it, once
         for tid in core.tabs.order:
             t = core.tabs.tabs[tid]
-            await ws.send_str(json.dumps({"t": "replay", "tab": t.info(), "d": "".join(t.replay)}))
+            box.put(json.dumps({"t": "replay", "tab": t.info(), "d": "".join(t.replay)}))
         try:
             async for msg in ws:
                 if msg.type != WSMsgType.TEXT:
@@ -1787,6 +2027,10 @@ def build_app(core: App) -> web.Application:
                 try:
                     m = json.loads(msg.data)
                 except json.JSONDecodeError:
+                    continue
+                if m.get("t") == "ack":
+                    box.ack(str(m.get("tab")), int(m.get("n") or 0))
+                    core.tabs.flow(str(m.get("tab")))
                     continue
                 try:
                     await handle_ws(m)
@@ -1796,9 +2040,12 @@ def build_app(core: App) -> web.Application:
                     await ws.send_json({"t": "input_rejected", "msg": str(exc)})
         finally:
             core.clients.discard(ws)
+            core.outboxes.pop(ws, None)
+            for tid in list(core.tabs.tabs):
+                core.tabs.flow(tid)
         return ws
 
-    # ---- DVSynq Kube / Pulse / Memory history / brand
+    # ---- Kubernetes / Health / command history / brand
     async def kube_post(req):
         b = await body(req)
         tid = req.match_info["tid"]
@@ -1814,7 +2061,7 @@ def build_app(core: App) -> web.Application:
         return J(await core.multirun(b.get("tabs") or [], b.get("command", ""), float(b.get("timeout") or 120),
                                      "multirun", bool(b.get("confirmed"))))
 
-    # ---- DVSynq Transfer: local filesystem + WinSCP-style local <-> remote transfers
+    # ---- File transfer: local filesystem + WinSCP-style local <-> remote transfers
     async def local_list(req):
         return J(await io(xfer.list_local, req.query.get("path", "")))
 
@@ -1834,7 +2081,7 @@ def build_app(core: App) -> web.Application:
                 dest = await part.text()
                 continue
             if part.name == "file":
-                target = Path(dest) / Path(part.filename).name
+                target = xfer.full_path(dest) / Path(part.filename).name
                 if target.exists():
                     return J({"error": f"'{target.name}' already exists in {dest}", "exists": True}, status=409)
                 with open(target, "wb") as fh:
@@ -2002,11 +2249,18 @@ def build_app(core: App) -> web.Application:
     r.add_get("/api/kb/search", kb_search)
     r.add_get("/api/kb/doc", kb_doc)
     r.add_get("/api/kb/stats", kb_stats)
+    r.add_get("/api/kb/docs", kb_docs)
     r.add_post("/api/kb", kb_post)
     r.add_get("/api/documents", documents_get)
     r.add_get("/api/documents/{name}", documents_get)
     r.add_delete("/api/documents/{name}", documents_delete)
     r.add_post("/api/mop", mop_post)
+    r.add_get("/api/mop/check", mop_check_get)
+    r.add_post("/api/mop/check", mop_check_post)
+    r.add_post("/api/mop/report", mop_report_post)
+    r.add_post("/api/cert", cert_post)
+    r.add_post("/api/yaml/check", yaml_check_post)
+    r.add_post("/api/yaml/report", yaml_report_post)
     r.add_post("/api/keys", keys_post)
     r.add_post("/api/cheatsheet", cheatsheet_post)
     r.add_post("/api/net", net)

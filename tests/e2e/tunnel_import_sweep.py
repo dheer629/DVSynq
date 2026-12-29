@@ -15,7 +15,7 @@ import asyncio
 import http.server
 import json
 import os
-os.environ.setdefault("DVSYNQ_UI", "full")   # sweeps drive the full toolbar (sudo may drop the CI env); minimal look has its own steps
+os.environ.setdefault("DVSYNQ_UI", "minimal")   # the view of a new installation
 import shutil
 import socket
 import struct

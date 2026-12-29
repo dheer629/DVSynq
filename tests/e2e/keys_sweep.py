@@ -106,7 +106,7 @@ async def run(out: Path):
         async def s_menus(r):
             S(r, "the menu names show their letter", await js("[...document.querySelectorAll('#menubar [data-menu]')].every(b => b.querySelector('u'))"))
             direct = {}
-            for name, k in (("file", "f"), ("edit", "e"), ("view", "v"), ("session", "s"), ("tools", "t"), ("ai", "a"), ("window", "w"), ("help", "h")):
+            for name, k in (("file", "f"), ("edit", "e"), ("view", "v"), ("session", "s"), ("tools", "t"), ("help", "h")):
                 await term()
 
                 async def opener(k=k):
@@ -127,7 +127,7 @@ async def run(out: Path):
             ev = "{clientX: 500, clientY: 200, shiftKey: true, stopPropagation() {}, preventDefault() {}}"
             await js("showPanel('sessions'); S.expanded.add('Shop'); renderSessions(); showPanel('agent')")
             for name, call in (("Session in the tree", f"sessionMenu({ev}, S.state.sessions.sessions[0])"), ("Folder", f"folderMenu({ev}, 'Shop')"), ("Tab", f"tabMenu({ev}, S.tabs.get(S.active))"),
-                               ("Terminal", f"termMenu({ev}, S.tabs.get(S.active))"), ("Panel", f"panelMenu({ev}, 'agent')"), ("View button", f"viewMenu({ev})"), ("Theme", f"themeMenu({ev})"),
+                               ("Terminal", f"termMenu({ev}, S.tabs.get(S.active))"), ("Panel", f"panelMenu({ev}, 'agent')"), ("View button", f"viewMenu({ev})"),
                                ("Screenshots", f"shotMenu({ev})"), ("Chat export", "document.querySelector('#agent-export').click()")):
                 await letters(r, name, lambda call=call: ctxmenu(call))
             await ctxmenu(f"tabMenu({ev}, S.tabs.get(S.active))")
@@ -151,7 +151,7 @@ async def run(out: Path):
             await key("ArrowDown")
             S(r, "from the last entry to the first", await js("[...document.querySelectorAll('#ctxmenu > div')].findIndex(x => x.classList.contains('hl'))") == 0)
             await key("ArrowRight")
-            S(r, "→ opens the next menu", await js("openMenuName") == "ai")
+            S(r, "→ opens the next menu", await js("openMenuName") == "help")
             for c in "zq9":
                 await key(c, 20)
             await key("Escape")
@@ -250,7 +250,7 @@ async def run(out: Path):
             n = await js("sel => { window.__h = [...document.querySelectorAll(sel)].filter(e => KeyTips.codeOf(e) || e.closest('#menubar')); return window.__h.length; }", sel)
             bad, seen = [], 0
             for i in range(n):
-                box = await js(f"(() => {{ const r = window.__h[{i}].getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }})()")
+                box = await js(f"(() => {{ window.__h[{i}].scrollIntoView({{ block: 'nearest', inline: 'nearest' }}); const r = window.__h[{i}].getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }})()")
                 await pg.mouse.move(*box)
                 await pg.wait_for_timeout(90 if i else 550)
                 tip = await js("(() => { const t = document.querySelector('#tip'); return t.hidden ? null : {text: t.querySelector('.tip-t').textContent, keys: [...t.querySelectorAll('kbd')].map(k => k.textContent)}; })()")
@@ -313,9 +313,9 @@ async def run(out: Path):
             await js("SHOTS.length = 0")
             await W.close_modal()
             await key("Control+Shift+p", 300)
-            await pg.fill("#pal-q", "reconnect")
-            await pg.fill("#pal-q", "screenshot")
-            k = await js("[...document.querySelectorAll('.palette .pi kbd')].map(k => k.textContent)")
+            await pg.fill("#qc-target", "reconnect")
+            await pg.fill("#qc-target", "screenshot")
+            k = await js("[...document.querySelectorAll('#pal-l .pi kbd')].map(k => k.textContent)")
             S(r, "the command palette shows the keys", {"Ctrl+Shift+J", "Ctrl+Shift+F10", "Ctrl+Shift+F11"} <= set(k), k)
             await pic("a_palette")
             await key("Escape")
@@ -628,7 +628,7 @@ async def run(out: Path):
                 await key("Escape")
                 if min(c) < 3:
                     low.append((th, [round(x, 1) for x in c]))
-            S(r, "keys and the marked entry are readable in all 12 themes", not low, low)
+            S(r, "keys and the marked entry are readable in all 22 themes", not low, low)
             await js("setTheme('windows-light')")
             await pg.wait_for_timeout(300)
             await key("Alt+f", 150)
@@ -636,6 +636,36 @@ async def run(out: Path):
             await key("Escape")
             await js("setTheme('dvsynq')")
         await W.step("Keys are readable in every theme", s_themes)
+
+        async def s_all(r):
+            import shortcut_check
+            for (mode, name), (n, diff) in zip((("minimal", "slim view"), ("full", "all toolbars")), await asyncio.gather(*(shortcut_check.check(b, m, PW) for m in ("minimal", "full")))):
+                S(r, f"{name}: {n} of 179 key combinations do something, each as recorded", n > 130 and not diff, diff)
+        await W.step("Every shortcut does what it did before", s_all)
+
+        async def s_hidden_menus(r):
+            await js("setUiMode('minimal')")
+            await pg.click(".tw.active .xterm")
+            for k, want in (("a", "Explain"), ("w", "Next tab")):
+                await key(f"Alt+{k}", 200)
+                txt = await pg.inner_text("#ctxmenu")
+                S(r, f"Alt+{k.upper()} opens its menu although it has no button", await js("window.__open()") and want in txt, txt[:200])
+                await pic(f"a_alt_{k}")
+                await key("Escape")
+            await key("Alt+w", 200)
+            S(r, "Alt+W also lists the open tabs", (lambda txt: all(t.title in txt for t in core.tabs.tabs.values()))(await pg.inner_text("#ctxmenu")))
+            await key("Escape")
+            sent = [t.bytes_out for t in core.tabs.tabs.values()]
+            await js("post('/api/settings', { ai: { enabled: false } }).then(s => { S.settings = s; applySettings(); })")
+            await pg.wait_for_timeout(300)
+            await key("Alt+a", 200)
+            S(r, "with AI off there is no Brain menu", not await js("window.__open()"))
+            await key("Alt+w", 200)
+            S(r, "... and the other one still works", await js("window.__open()"))
+            await key("Escape")
+            await js("post('/api/settings', { ai: { enabled: true } }).then(s => { S.settings = s; applySettings(); })")
+            S(r, "the menus write nothing in the terminal", sum(t.bytes_out for t in core.tabs.tabs.values()) - sum(sent) <= 8)
+        await W.step("Alt+A and Alt+W open their menus", s_hidden_menus)
         await b.close()
     stop()
     for s in W.steps:

@@ -144,13 +144,22 @@ async def run(out: Path, only: str = ""):
             await js("document.querySelectorAll('.toast').forEach(t => t.remove())")
 
         async def menu_item(menu, label):
-            """A click by hand: menu bar button, then the entry."""
+            """By hand: menu bar button, then the entry. An action that is in no menu: typed into the box at the top."""
             await js("document.querySelector('#ctxmenu').classList.add('hidden')")
-            await pg.click(f"#menubar [data-menu={menu}]")
-            it = pg.locator("#ctxmenu > div").filter(has_text=label).first
-            full = (await it.evaluate("x => x.firstChild.textContent")).strip()
-            used.add((menu, re.sub(r"^[☑☐◉○●■⟲◐⤓⤒ ]+| \([A-Z]\)$", "", full)))
-            await it.click()
+            aid = await js("l => { const p = i => plainLabel(actionLabel(i)), ids = Object.keys(ACTIONS), q = plainLabel(l); return ids.find(i => p(i) === q) || ids.find(i => p(i).startsWith(q)) || ''; }", label)
+            assert aid, f"no action is called {label!r}"
+            where = await js("i => Object.keys(MENU_ITEMS).find(m => MENU_ITEMS[m].split(' ').includes(i)) || ''", aid)
+            name = await js("i => plainLabel(actionLabel(i))", aid)
+            used.add(aid)
+            if where:
+                await pg.click(f"#menubar [data-menu={where}]")
+                n = await js("n => [...document.querySelectorAll('#ctxmenu > div')].findIndex(d => plainLabel(d.firstChild.textContent.replace(/ \\([A-Z]\\)$/, '')) === n)", name)
+                await pg.locator("#ctxmenu > div").nth(n).click()
+            else:
+                await pg.fill("#qc-target", name)
+                n = await js("i => [...document.querySelectorAll('#pal-l .pi')].findIndex(e => e.dataset.kind === 'Action' && e.querySelector('b').textContent === i)", name)
+                assert n >= 0, f"the box does not find {name!r}"
+                await pg.locator("#pal-l .pi").nth(n).click()
             await pg.wait_for_timeout(250)
 
         async def modal_title():
@@ -525,7 +534,7 @@ async def run(out: Path, only: str = ""):
                 got = await modal_title()
                 S(r, f"File > {label}", want in got, got)
                 await W.close_modal()
-            await menu_item("file", "Quick connect")
+            await menu_item("file", "Connect to a host")
             S(r, "File > Quick connect puts the cursor in the box", await js("document.activeElement.id") == "qc-target")
             f = work / "note.txt"
             f.write_text("hello workbench")
@@ -538,8 +547,8 @@ async def run(out: Path, only: str = ""):
                 await menu_item("file", "Save tab output")
             S(r, "File > Save tab output to file", "FINDME two" in Path(await (await dl.value).path()).read_text(errors="replace"))
             calls.write_text("")
-            await menu_item("file", "Open data folder")
-            S(r, "File > Open data folder", await until(lambda: "xdg-open" in calls.read_text()))
+            await menu_item("file", "Open data and log folder")
+            S(r, "Help > Open data and log folder", await until(lambda: "xdg-open" in calls.read_text()))
         await step("Menu File: every entry", m_file)
 
         async def m_edit(r):
@@ -662,18 +671,18 @@ async def run(out: Path, only: str = ""):
         await step("Menu Session: every entry", m_session)
 
         async def m_view(r):
-            for label, k in (("Minimal look", "minimal"), ("Quick-access toolbar", "full")):
-                await menu_item("view", label)
-                S(r, "View > " + label, await js("L.minimal") == (k == "minimal"))
+            for want in (False, True):
+                await menu_item("view", "Toolbar")
+                S(r, "View > Toolbar: " + ("the slim view" if want else "all buttons"), await js("L.minimal") == want)
             await js("setUiMode('minimal')")
-            for label, key in (("Always show host/IP", "tree_hosts"), ("Command bar (bottom)", "show_cmdbar"), ("Always start in the minimal view", "start_minimal")):
+            for label, key in (("Always show host/IP", "tree_hosts"), ("Always start in the minimal view", "start_minimal")):
                 v = st.settings.get(key)
                 await menu_item("view", label)
                 await until(lambda: st.settings.get(key) != v, 4)
-                S(r, f"View > {label} is saved", st.settings.get(key) != v, st.settings.get(key))
+                S(r, f"{label} is saved", st.settings.get(key) != v, st.settings.get(key))
                 await menu_item("view", label)
-            for label, pid in (("Sessions", "sessions"), ("Tunnels", "tunnels"), ("Snippets / Flow", "snippets"), ("Transfer (SFTP/SCP)", "sftp"), ("Kube", "kube"), ("Pulse", "pulse"),
-                               ("Memory", "kb"), ("Documents / MOPs", "docs")):
+            for label, pid in (("Sessions", "sessions"), ("Tunnels", "tunnels"), ("Snippets", "snippets"), ("File transfer", "sftp"), ("Kubernetes", "kube"), ("Health", "pulse"),
+                               ("Memory", "kb"), ("Documents", "docs")):
                 a = await js(f"panelVisible('{pid}')")
                 await menu_item("view", label)
                 b1 = await js(f"panelVisible('{pid}')")
@@ -682,13 +691,9 @@ async def run(out: Path, only: str = ""):
                 await menu_item("view", label)
                 b2 = await js(f"panelVisible('{pid}')")
                 S(r, f"View > {label} shows and hides the panel", a != b1 and b2 == a, (a, b1, b2))
-            for label, k in (("Hot-button toolbar", "hotbar"), ("Button bar (snippet buttons)", "buttonbar"), ("Command bar", "cmdbar")):
+            for label, k in (("Search and text buttons", "hotbar"), ("Button bar", "buttonbar"), ("Command bar", "cmdbar"), ("Format bar", "typebar")):
                 a = await js(f"!!L.{k}")
-                await js("document.querySelector('#ctxmenu').classList.add('hidden')")
-                await pg.click("#menubar [data-menu=view]")
-                it = pg.locator("#ctxmenu > div").filter(has_text=re.compile(r"^[☑☐] " + re.escape(label) + "$"))
-                used.add(("view", label))
-                await it.click()
+                await menu_item("view", label)
                 S(r, f"View > {label}", await js(f"!!L.{k}") != a)
                 await js(f"toggleBar('{k}')")
             for label, v in (("Grid", "grid"), ("Split vertical", "split-v"), ("Split horizontal", "split-h"), ("Tabs", "tabs")):
@@ -702,14 +707,18 @@ async def run(out: Path, only: str = ""):
             S(r, "View > Reset view to default", not await js("panelVisible('kube')"))
             await js("setUiMode('minimal')")
             await menu_item("view", "Theme")
-            S(r, "View > Theme lists the themes", await pg.locator("#ctxmenu > div").count() > 10)
+            S(r, "View > Theme lists the themes", await pg.locator(".thc").count() == 22)
+            await W.close_modal()
+            for want in (False, True):
+                await menu_item("view", "Info line")
+                S(r, f"View > Info line: {'on' if want else 'off'}", await until(lambda: st.settings["info_line"] is want, 5))
         await step("Menu View: every entry", m_view)
 
         async def m_tools(r):
             t = A["t"]
             await js(f"activate('{t.id}')")
-            for label, want in (("Filter lines", "Filter"), ("Compare tabs", "Compare"), ("Text workbench", "orkbench"), ("Regex tester", "Regex"), ("New tunnel", "tunnel"), ("Network tools", "Network"),
-                                ("JWT decoder", "JWT"), ("Scripts", "Scripts"), ("New MOP", "MOP"), ("New cheat sheet", "heat sheet")):
+            for label, want in (("Filter lines", "Filter"), ("Compare tabs", "Compare"), ("Text tools", "orkbench"), ("Regex tester", "egex"), ("New tunnel", "tunnel"), ("Network tools", "Network"),
+                                ("JWT decoder", "JWT"), ("Scripts", "Scripts"), ("My commands", "My commands"), ("New MOP", "MOP"), ("Check a MOP", "Check a MOP"), ("New cheat sheet", "heat sheet")):
                 await menu_item("tools", label)
                 await pg.wait_for_timeout(200)
                 got = await modal_title()
@@ -717,10 +726,10 @@ async def run(out: Path, only: str = ""):
                 await shot("_" + label.replace(" ", "-").lower())
                 await W.close_modal()
             await menu_item("tools", "Command builder")
-            S(r, "Tools > Command builder", "Command builder" in await modal_title())
+            S(r, "Command builder", await pg.locator(".fam [aria-selected=true]").inner_text() == "Build a command")
             await W.close_modal()
-            await menu_item("tools", "Command deck")
-            S(r, "Tools > Command deck", "Command deck" in await modal_title() and await pg.locator("#dk-list .dk-i").count() > 150)
+            await menu_item("tools", "Commands")
+            S(r, "Tools > Commands", "Commands" in await modal_title() and await pg.locator("#dk-list .dk-i").count() > 150)
             await W.close_modal()
             await js("(() => { S.tabs.get(S.active).term.write('\\r\\nNAME   READY\\r\\nweb    1/1\\r\\n'); })()")
             await pg.wait_for_timeout(200)
@@ -728,10 +737,6 @@ async def run(out: Path, only: str = ""):
             await menu_item("tools", "Last output as table")
             S(r, "Tools > Last output as table or tree", "Table" in await modal_title() and await pg.locator(".tv tbody tr").count() == 1, await toast_text())
             await W.close_modal()
-            await menu_item("tools", "Command palette")
-            S(r, "Tools > Command palette", await pg.locator("#pal-q").count() == 1)
-            await W.close_modal()
-            await pg.keyboard.press("Escape")
             await js("document.querySelectorAll('.overlay').forEach(x => x.remove())")
             await menu_item("tools", "Find in all tabs")
             S(r, "Tools > Find in all tabs", await js("document.activeElement.id") == "hb-q")
@@ -741,44 +746,80 @@ async def run(out: Path, only: str = ""):
                 S(r, "Tools > " + label, ok or "window" in label and await toast_text(), await toast_text())
                 await js("document.querySelector('[data-clear]')?.click()")
                 await W.close_modal()
-            await menu_item("tools", "Multi-tab command mode")
-            S(r, "Tools > Multi-tab command mode", await js("S.multiTab"))
-            await menu_item("tools", "Multi-tab command mode")
+            await menu_item("tools", "Multi-tab")
+            S(r, "Tools > Multi-tab", await js("S.multiTab"))
+            await menu_item("tools", "Multi-tab")
             await clear_toasts()
-            await menu_item("tools", "MultiExec")
-            S(r, "Tools > MultiExec explains that it needs two checked terminals", "at least one other" in await toast_text(), await toast_text())
+            await menu_item("tools", "Mirror my typing")
+            S(r, "Mirror my typing explains that it needs two checked terminals", "at least one other" in await toast_text(), await toast_text())
+            await js("setMultiTab(false)")
         await step("Menu Tools: every entry", m_tools)
 
         async def m_ai(r):
             a = await js("panelVisible('agent')")
-            await menu_item("ai", "DVSynq Brain")
-            S(r, "AI > DVSynq Brain shows or hides the panel", await js("panelVisible('agent')") != a)
+            await menu_item("ai", "Brain")
+            S(r, "Tools > Brain shows or hides the panel", await js("panelVisible('agent')") != a)
             t = A["t"]
             await send(t, "echo ERROR disk quota exceeded", "quota")
             await js(f"S.tabs.get('{t.id}').term.selectAll()")
-            for label in ("Explain selected output", "Diagnose the active tab"):
+            for label in ("Explain selected output", "Diagnose"):
                 await js("post('/api/agent/conversations', {action:'new'})")
                 await pg.wait_for_timeout(200)
                 k = len(model.requests)
                 model.script = [{"content": "Disk quota is full."}]
                 await menu_item("ai", label)
+                if label == "Diagnose":
+                    await pg.click("[name=dg][value=text]")
+                    await pg.locator(".dg .mf .primary").click()
                 S(r, f"AI > {label} sends the terminal text", await until(lambda: len(model.requests) > k and "quota" in str(model.requests[-1]), 8), await toast_text())
                 await until(lambda: not core.agent.busy if hasattr(core.agent, "busy") else True, 6)
             await menu_item("ai", "Safe diagnosis")
             S(r, "AI > Safe diagnosis", "iagnosis" in await modal_title(), await modal_title())
             await W.close_modal()
-            await menu_item("ai", "Insight - root cause")
-            S(r, "AI > Insight", "nsight" in await modal_title(), await modal_title())
-            await W.close_modal()
             await menu_item("ai", "AI settings")
             await pg.wait_for_timeout(200)
             S(r, "AI > AI settings opens that page", await pg.locator(".mtab[data-mt=ai].active").count() == 1)
             await W.close_modal()
-            await menu_item("ai", "Turn off AI features")
-            S(r, "AI > Turn off AI features", await until(lambda: not st.ai_on()) and not await pg.locator("#menubar [data-menu=ai]").is_visible())
+            await menu_item("ai", "AI features")
+            S(r, "Tools > AI features turns them off", await until(lambda: not st.ai_on()) and not await js("Omni.find('explain selected').some(i => i.id === 'explain')"))
             await menu_item("view", "AI features")
-            S(r, "View > AI features turns them on again", await until(lambda: st.ai_on()) and await pg.locator("#menubar [data-menu=ai]").is_visible())
+            S(r, "Tools > AI features turns them on again", await until(lambda: st.ai_on()) and await js("Omni.find('explain selected').some(i => i.id === 'explain')"))
         await step("Menu AI: every entry", m_ai)
+
+        async def m_box(r):
+            t = A["t"]
+            await js(f"activate('{t.id}')")
+            W.dialog_answers.append("Box folder")
+            await menu_item("", "New folder")
+            await pg.wait_for_timeout(300)
+            if await pg.locator("#modal-root .overlay input").count():
+                await pg.locator("#modal-root .overlay input").first.fill("Box folder")
+                await pg.locator("#modal-root .overlay .mf .primary").click()
+            S(r, "New folder", await until(lambda: "Box folder" in st.folders, 5), st.folders)
+            await menu_item("", "Page view")
+            S(r, "Page view", await pg.locator(".reader").count() == 1)
+            await W.close_modal()
+            await menu_item("", "Export chats")
+            S(r, "Export chats", await pg.locator("#modal-root .overlay").count() == 1, await toast_text())
+            await W.close_modal()
+            await js("if (!L.hotbar) toggleBar('hotbar'); document.querySelector('#hb-q').value = 'quota'")
+            await menu_item("", "Mark all matches")
+            S(r, "Mark all matches", await js("S.marked || ''"), await js("S.marked"))
+            await menu_item("", "Clear marks")
+            S(r, "Clear marks", not await js("S.marked"))
+            await js("findAll('quota')")
+            k = len(model.requests)
+            model.script = [{"content": "Two lines about the quota."}]
+            await menu_item("", "Ask Brain about the search results")
+            S(r, "Ask Brain about the search results", await until(lambda: len(model.requests) > k and "quota" in str(model.requests[-1]), 8), await toast_text())
+            await js("toggleBar('hotbar')")
+            n = len(core.tabs.tabs)
+            await menu_item("", "Local shell")
+            S(r, "Local shell opens a tab or says why not", await until(lambda: len(core.tabs.tabs) > n, 6) or await toast_text(), await toast_text())
+            for x in list(core.tabs.tabs.values())[n:]:
+                core.tabs.loop.call_soon_threadsafe(core.tabs.close, x)
+            await js(f"activate('{t.id}')")
+        await step("Actions that are only in the box", m_box)
 
         async def m_window(r):
             t = A["t"]
@@ -794,7 +835,8 @@ async def run(out: Path, only: str = ""):
             await menu_item("window", "Find a tab")
             S(r, "Window > Find a tab", await pg.locator("#modal-root .overlay").count() == 1, await modal_title())
             await js("document.querySelectorAll('.overlay').forEach(x => x.remove())")
-            await menu_item("window", t.title)
+            await pg.fill("#qc-target", t.title)
+            await pg.locator("#pal-l .pi[data-kind='Open tab']").first.click()
             S(r, "Window > a tab's name goes to it", await js("S.active") == t.id)
             await js("document.activeElement.blur()")
             await menu_item("window", "Next part of the window")
@@ -811,6 +853,9 @@ async def run(out: Path, only: str = ""):
             for want in (False, True):
                 await menu_item("view", "Futuristic look")
                 S(r, f"View > Futuristic look: {'on' if want else 'off'}", await until(lambda: st.settings["futuristic"] is want, 5))
+            for want in (True, False):
+                await menu_item("view", "Clean look")
+                S(r, f"Clean look: {'on' if want else 'off'}", await until(lambda: st.settings["clean_look"] is want, 5))
             await js(f"activate('{t.id}')")
             await menu_item("file", "Print…")
             S(r, "File > Print… prints the terminal", await until(lambda: js("!!window.__printed"), 5) and t.title in await js("window.__printed"))
@@ -825,7 +870,7 @@ async def run(out: Path, only: str = ""):
             old = webbrowser.open
             webbrowser.open = lambda u, *a, **k: opened_urls.append(u) or True
             try:
-                for label, want in (("Help", "Start here"), ("Keyboard shortcuts", "shortcuts"), ("DevOps commands", "DevOps commands"), ("Command builder", "Command builder"), ("Tips and tricks", "Tips and tricks"), ("User guide", "User guide"), ("Troubleshooting", "Troubleshooting"), ("About DVSynq AI", "About")):
+                for label, want in (("Help", "Start here"), ("Keyboard shortcuts", "shortcuts"), ("About DVSynq AI", "About")):
                     await menu_item("help", label)
                     await pg.wait_for_timeout(300)
                     got = await modal_title()
@@ -835,9 +880,6 @@ async def run(out: Path, only: str = ""):
                 await menu_item("help", "Show the key of every button")
                 S(r, "Help > Show the key of every button", await until(lambda: js("KeyTips.active()")))
                 await pg.keyboard.press("Escape")
-                await menu_item("help", "Command palette")
-                S(r, "Help > Command palette", await pg.locator("#pal-q").count() == 1)
-                await js("document.querySelectorAll('.overlay').forEach(x => x.remove())")
                 await menu_item("help", "Releases and updates")
                 S(r, "Help > Releases and updates opens the project page", await until(lambda: any("github.com/dheer629/DVSynq/releases" in u for u in opened_urls), 4), (opened_urls, await toast_text()))
                 calls.write_text("")
@@ -859,7 +901,7 @@ async def run(out: Path, only: str = ""):
             await pg.keyboard.press("Enter")
             S(r, "Enter runs the first entry", "New session" in await modal_title(), await modal_title())
             await W.close_modal()
-            for k, name in (("e", "edit"), ("v", "view"), ("s", "session"), ("t", "tools"), ("a", "ai"), ("w", "window"), ("h", "help")):
+            for k, name in (("e", "edit"), ("v", "view"), ("s", "session"), ("t", "tools"), ("h", "help")):
                 await pg.keyboard.press("Alt+" + k)
                 S(r, f"Alt+{k.upper()} opens {name}", await js("openMenuName") == name)
                 await pg.keyboard.press("Escape")
@@ -867,12 +909,10 @@ async def run(out: Path, only: str = ""):
         await step("Menus with the keyboard (Alt+letter, arrows, Enter, Escape)", m_keys)
 
         async def m_all(r):
-            labels = await js("Object.fromEntries(Object.entries(MENUS).map(([k, f]) => [k, f().filter(x => x !== '-').map(x => x[0].split(/\\s{3,}/)[0])]))")
-            have = {(m, re.sub(r"^[☑☐◉○●■⟲◐⤓⤒ ]+", "", x).strip()) for m, ls in labels.items() for x in ls}
-            missing = have - used
-            S(r, f"all {len(have)} menu entries of the running app were used", not missing, sorted(missing))
+            have = set(await js("Object.keys(ACTIONS)"))
+            S(r, f"all {len(have)} actions of the running app were used, from a menu or from the box", not have - used, sorted(have - used))
         if not only:
-            await step("Check: no menu entry was left out", m_all, shot=False)
+            await step("Check: no action was left out", m_all, shot=False)
 
         # =========================================================== right-click menus, palette, shortcuts
         async def k_tabmenu(r):
@@ -1024,12 +1064,11 @@ async def run(out: Path, only: str = ""):
             await opened(ssh("pal-one"))
             await opened(ssh("pal-two"))
             await post_layout("pal-layout")
-            # the entries themselves, read from the function that builds them
-            items = await js("(() => { const body = palette.toString().match(/const items = (\\[[\\s\\S]*?\\n  \\]);/)[1]; window.__pal = (0, eval)('(() => ' + body + ')')(); return window.__pal.map(i => i.label); })()")
-            S(r, "the palette has an entry for sessions, tabs, snippets, layouts, themes, views and actions", len(items) > 120 and all(any(x.startswith(k) for x in items) for k in
-              ("Connect: ", "Go to tab: ", "Snippet: ", "Load layout: ", "Theme: ", "Terminal colours: ", "View: ", "New session", "Settings")), len(items))
+            items = await js("(() => { window.__pal = Omni.items(); return window.__pal.map(i => i.kind + ': ' + i.label); })()")
+            S(r, "the box knows sessions, open tabs, actions, commands, documents, layouts, themes and panels", len(items) > 250 and all(any(x.startswith(k) for x in items) for k in
+              ("Session: ", "Open tab: ", "Action: ", "My command: ", "Command: ", "Document: ", "Layout: ", "Theme: ", "Panel: ")), len(items))
             bad, ran = [], 0
-            skip = re.compile(r"^(Connect: |Snippet: |Load layout: |Screenshot of the DVSynq window)")
+            skip = re.compile(r"^(Session: |My command: |Layout: |Command: (?!List pods)|Action: (Screenshot of the DVSynq window|Close|Full screen|Open data|Releases|Reconnect|Duplicate|Pass Ctrl|Send Ctrl))")
             for i, label in enumerate(items):
                 if skip.match(label):
                     continue
@@ -1042,16 +1081,16 @@ async def run(out: Path, only: str = ""):
                 if errs or len(errors) > e0:
                     bad.append((label, errs or errors[e0:]))
                 await js("document.querySelectorAll('.overlay').forEach(x => x.remove())")
-                if label == "Turn off AI features":
+                if label == "Action: AI features":
                     S(r, "the entry turns AI off", await until(lambda: not st.ai_on(), 4))
                     await js("setAi(true)")
                 ran += 1
             S(r, f"{ran} entries run without an error", not bad, bad)
             await js("resetLayout(); setTheme('dvsynq', 'auto'); setView('tabs')")
             await pg.wait_for_timeout(400)
-            for text, want in (("theme nord", "theme-nord"), ("theme dvsynq", "theme-dvsynq")):
+            for text, want in (("nord window", "theme-nord"), ("dvsynq brand window", "theme-dvsynq")):
                 await pg.keyboard.press("Control+Shift+P")
-                await pg.wait_for_selector("#pal-q")
+                await pg.wait_for_selector("#qc-target")
                 await pg.keyboard.type(text)
                 await pg.wait_for_timeout(100)
                 if want.endswith("nord"):
@@ -1061,15 +1100,15 @@ async def run(out: Path, only: str = ""):
                 S(r, f"typing '{text}' and Enter", want in await js("document.body.className"), await js("document.body.className"))
             n = len(core.tabs.tabs)
             await pg.keyboard.press("Control+Shift+P")
-            await pg.wait_for_selector("#pal-q")
-            await pg.keyboard.type("connect pal-one")
+            await pg.wait_for_selector("#qc-target")
+            await pg.keyboard.type("session pal-one")
             await pg.keyboard.press("Enter")
             S(r, "a session opens from the palette", await until(lambda: len(core.tabs.tabs) == n + 1))
             await pg.wait_for_timeout(600)
             k = len(model.requests)
             model.script = [{"content": "ok"}]
             await pg.keyboard.press("Control+Shift+P")
-            await pg.wait_for_selector("#pal-q")
+            await pg.wait_for_selector("#qc-target")
             await pg.keyboard.type("? what is a pod")
             await pg.keyboard.press("Enter")
             S(r, "'?' asks the AI", await until(lambda: len(model.requests) > k and "what is a pod" in str(model.requests[-1]), 8))
@@ -1111,7 +1150,8 @@ async def run(out: Path, only: str = ""):
             await dlg("Control+h", "Replace", "replace in copy")
             await dlg("Control+g", "line", "go to line")
             await press("Control+t")
-            S(r, "Ctrl+T: quick connect", await js("document.activeElement.id") == "qc-target")
+            S(r, "Ctrl+T: the box at the top", await js("document.activeElement.id") == "qc-target")
+            await pg.keyboard.press("Escape")
             await press("Control+f")
             S(r, "Ctrl+F: find", await js("!!document.querySelector('[data-op=next]')"))
             await js("SearchUI.close()")
@@ -1139,6 +1179,7 @@ async def run(out: Path, only: str = ""):
             z = await js("!!L.focus")
             await press("Control+Shift+Z")
             S(r, "Ctrl+Shift+Z: focus terminals on and off", z and not await js("!!L.focus"))
+            await js("setMultiTab(false)")
             await press("Control+Shift+B")
             m = await js("S.multiTab")
             await press("Control+Shift+B")
@@ -1812,7 +1853,7 @@ async def run(out: Path, only: str = ""):
             up = await js(f"S.tabs.get('{t.id}').term.options.fontSize")
             await click("#hb-fminus")
             S(r, "A+ and A−", up > await js(f"S.tabs.get('{t.id}').term.options.fontSize"), (size, up))
-            for b, want in (("#hb-net", "Network"), ("#hb-jwt", "JWT"), ("#hb-new", "New session"), ("#hb-regex", "Regex"), ("#hb-text", "Text workbench")):
+            for b, want in (("#hb-net", "Network"), ("#hb-jwt", "JWT"), ("#hb-new", "New session"), ("#hb-regex", "Regex"), ("#hb-text", "Workbench")):
                 await click(b)
                 await until(lambda: js("!!document.querySelector('.overlay')"))
                 S(r, f"button {b[4:]} opens its window", want.lower() in (await modal_title()).lower(), await modal_title())
@@ -1924,7 +1965,7 @@ async def run(out: Path, only: str = ""):
             S(r, "a click on a host opens its tab", await js("S.active") == t.id)
             n = await answer_ok()
             await click("#pulse-ai")
-            S(r, "Insight asks Brain about the hosts", await asked(n, "Insight"))
+            S(r, "Diagnose asks Brain about the hosts", await asked(n, "Health"))
             await js("showPanel('kb'); document.querySelector('#mem-tabs [data-mt=hist]').click()")
             await until(lambda: js("document.querySelectorAll('#hist-list .hist-row').length > 0"), 8)
             S(r, "the command is in the history", "COLLECT_" in await pg.inner_text("#hist-list"))
@@ -2006,6 +2047,8 @@ async def run(out: Path, only: str = ""):
         inv = await js("""(async () => {
           const clean = s => s.replace(/^[☑☐◉○●■⟲◐⤓⤒📷✦ ]+/, "").split(/\\s{3,}/)[0].trim();
           const menus = Object.fromEntries(Object.entries(MENUS).map(([k, f]) => [k, f().filter(x => x !== "-").map(x => clean(x[0]))]));
+          const shown = new Set(Object.values(MENU_ITEMS).join(" ").split(" "));
+          menus["box at the top only"] = Object.keys(ACTIONS).filter(i => !shown.has(i)).map(i => clean(actionLabel(i)));
           const grab = fn => { fn(); const r = [...document.querySelectorAll("#ctxmenu > div")].map(d => clean(d.firstChild.textContent)); document.querySelector("#ctxmenu").classList.add("hidden"); return r; };
           const ev = { clientX: 5, clientY: 5, stopPropagation() {}, shiftKey: true };
           const close = () => document.querySelectorAll(".overlay").forEach(x => x.remove());

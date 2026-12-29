@@ -1,8 +1,8 @@
 # Real public data
 
-[Test report](README.md) · 11 test cases
+[Test report](README.md) · 12 test cases
 
-## TC-270 A slow folder never replaces a newer one
+## TC-283 A slow folder never replaces a newer one
 
 **✅ Passed** · 3.1 s
 
@@ -16,11 +16,11 @@
 - ✅ this PC: the folder opened last stays
 - ✅ server: the folder opened last stays, and actions go to it
 
-![TC-270: A slow folder never replaces a newer one](images/tc-270.webp)
+![TC-283: A slow folder never replaces a newer one](images/tc-283.webp)
 
-## TC-271 Transfer real logs and pages both ways, compare checksums
+## TC-284 Transfer real logs and pages both ways, compare checksums
 
-**✅ Passed** · 7.1 s
+**✅ Passed** · 7.2 s
 
 **Steps**
 
@@ -33,11 +33,11 @@
 - ✅ upload of 416 real files and a folder: every checksum is right (4 s)
 - ✅ download of the same files: every checksum is right
 
-![TC-271: Transfer real logs and pages both ways, compare checksums](images/tc-271.webp)
+![TC-284: Transfer real logs and pages both ways, compare checksums](images/tc-284.webp)
 
-## TC-272 Show 16 real logs in the terminal, compare every line
+## TC-285 Show 16 real logs in the terminal, compare every line
 
-**✅ Passed** · 4.6 s
+**✅ Passed** · 3.6 s
 
 **Steps**
 
@@ -63,11 +63,11 @@
 - ✅ Windows: 2000 lines shown, none lost or changed
 - ✅ Zookeeper: 2000 lines shown, none lost or changed
 
-![TC-272: Show 16 real logs in the terminal, compare every line](images/tc-272.webp)
+![TC-285: Show 16 real logs in the terminal, compare every line](images/tc-285.webp)
 
-## TC-273 Filter lines on real logs, compare with grep
+## TC-286 Filter lines on real logs, compare with grep
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.3 s
 
 **Steps**
 
@@ -80,9 +80,9 @@
 - ✅ Filter lines 'No route to host' in Hadoop: the same number as grep (6)
 - ✅ Filter lines 'WARN\|ERROR' in Zookeeper: the same number as grep (1331)
 
-![TC-273: Filter lines on real logs, compare with grep](images/tc-273.webp)
+![TC-286: Filter lines on real logs, compare with grep](images/tc-286.webp)
 
-## TC-274 Log analysis of real logs, compare with the experts' labels
+## TC-287 Log analysis of real logs, compare with the experts' labels
 
 **✅ Passed** · 0.6 s
 
@@ -108,11 +108,11 @@
 - ✅ a merged trace is in the order of the calendar
 - ✅ remove duplicates gives what awk gives
 
-![TC-274: Log analysis of real logs, compare with the experts' labels](images/tc-274.webp)
+![TC-287: Log analysis of real logs, compare with the experts' labels](images/tc-287.webp)
 
-## TC-275 Safe diagnosis on real incidents
+## TC-288 Safe diagnosis on real incidents
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -126,11 +126,11 @@
 - ✅ Thunderbird: Safe diagnosis finds 'Connection refused'
 - ✅ Apache: Safe diagnosis finds 'Access denied'
 
-![TC-275: Safe diagnosis on real incidents](images/tc-275.webp)
+![TC-288: Safe diagnosis on real incidents](images/tc-288.webp)
 
-## TC-276 Memory search over 3,000 real pages
+## TC-289 Memory search over 3,000 real pages
 
-**✅ Passed** · 3.0 s
+**✅ Passed** · 3.3 s
 
 **Steps**
 
@@ -141,12 +141,12 @@
 **Checked results**
 
 - ✅ 3,000 real pages are indexed in a few seconds
-- ✅ the right page for 200 real questions: first 200, in the first five 200
+- ✅ the right page for 200 real questions: first 199, in the first five 200
 - ✅ the Memory panel shows results
 
-![TC-276: Memory search over 3,000 real pages](images/tc-276.webp)
+![TC-289: Memory search over 3,000 real pages](images/tc-289.webp)
 
-## TC-277 Session log after megabytes of real output
+## TC-290 Session log after megabytes of real output
 
 **✅ Passed** · 0.2 s
 
@@ -159,11 +159,11 @@
 
 - ✅ the session log on disk has the lines of every log
 
-![TC-277: Session log after megabytes of real output](images/tc-277.webp)
+![TC-290: Session log after megabytes of real output](images/tc-290.webp)
 
-## TC-278 Tables: real outputs of 27 programs, compare every cell
+## TC-291 Tables: real outputs of 27 programs, compare every cell
 
-**✅ Passed** · 10.3 s
+**✅ Passed** · 10.7 s
 
 **Steps**
 
@@ -183,9 +183,9 @@
 - ✅ live on the server: ls -l /etc
 - ✅ live on the server: mount
 
-![TC-278: Tables: real outputs of 27 programs, compare every cell](images/tc-278.webp)
+![TC-291: Tables: real outputs of 27 programs, compare every cell](images/tc-291.webp)
 
-## TC-279 Errors, prompts and names in 32,000 real log lines
+## TC-292 Errors, prompts and names in 32,000 real log lines
 
 **✅ Passed** · 0.8 s
 
@@ -201,9 +201,24 @@
 - ✅ none of 32,000 log lines is taken for a prompt
 - ✅ no address is offered as a file, nothing in these logs as an image
 
-![TC-279: Errors, prompts and names in 32,000 real log lines](images/tc-279.webp)
+![TC-292: Errors, prompts and names in 32,000 real log lines](images/tc-292.webp)
 
-## TC-280 Command builder: ask in the words of real help pages
+## TC-293 Info line: errors in the output of real logs
+
+**✅ Passed** · 5.9 s
+
+**Steps**
+
+1. Print 300 lines of each of the 16 real logs
+2. Compare the number of errors in the info line with the lines of the log
+
+**Checked results**
+
+- ✅ 300 lines of each of the 16 logs: the info line counts the same lines as the log itself has (611 in all)
+
+![TC-293: Info line: errors in the output of real logs](images/tc-293.webp)
+
+## TC-294 Command builder: ask in the words of real help pages
 
 **✅ Passed** · 0.5 s
 
@@ -217,4 +232,4 @@
 - ✅ 1,870 real descriptions: the builder offers something for 1,750
 - ✅ for 994 the right program is among the first four (many ask for things the builder has no task for)
 
-![TC-280: Command builder: ask in the words of real help pages](images/tc-280.webp)
+![TC-294: Command builder: ask in the words of real help pages](images/tc-294.webp)

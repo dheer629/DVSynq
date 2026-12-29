@@ -43,8 +43,8 @@ def test_direct_shortcuts_are_written_the_same_everywhere():
     src = {f.name: f.read_text("utf-8") for f in STATIC.glob("*.js")}
     table = dict(re.findall(r'"([^"]+)": "((?:Ctrl|Shift|Alt)\+[^"]+|F\d+)"', src["keys.js"]))
     assert len(table) > 40
-    shown = re.findall(r'"([^"]+?)   ((?:Ctrl|Shift|Alt)\+[^"]+|F\d+)"', src["menubar.js"])
-    assert len(shown) > 30
+    shown = re.findall(r'^  \w+: \["[^"]+", "([^"]+)".*?\bk: "((?:Ctrl|Shift|Alt)\+[^"]+|F\d+)"', src["menubar.js"], re.M)
+    assert len(shown) > 20
     for label, key in shown:
         plain = re.sub(r"^[^\w]+|…$", "", label)
         assert table.get(plain, key) == key, (label, key, table[plain])

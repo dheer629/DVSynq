@@ -1,8 +1,8 @@
-# Test report: DVSynq 1.1.52
+# Test report: DVSynq 1.5.2
 
-**345 of 346 test cases passed**, 0 failed, 1 skipped. 2087 single results were checked.
+**397 of 398 test cases passed**, 0 failed, 1 skipped. 2443 single results were checked.
 
-Run on 2026-12-27 12:11 on Linux, after commit `e969635`. Unit tests: 1 failed, 623 passed, 4 skipped.
+Run on 2026-12-29 19:21 on Linux, after commit `c091a7a`. Unit tests: 803 passed, 4 skipped.
 
 - [Feature list](features.md): every menu entry, setting, shortcut, AI tool and command
 - [test-cases.csv](test-cases.csv): all test cases with steps and results, for Excel or a test management tool
@@ -11,8 +11,8 @@ Run on 2026-12-27 12:11 on Linux, after commit `e969635`. Unit tests: 1 failed, 
 
 | Area | Test cases | Results checked | Passed | Failed | Skipped |
 |---|---|---|---|---|---|
-| [Start, look and window](start-look-and-window.md) | 49 | 353 | 49 | 0 | 0 |
-| [Keys on every button and option](keys-on-every-button-and-option.md) | 13 | 191 | 13 | 0 | 0 |
+| [Start, look and window](start-look-and-window.md) | 59 | 384 | 59 | 0 | 0 |
+| [Keys on every button and option](keys-on-every-button-and-option.md) | 15 | 190 | 15 | 0 | 0 |
 | [Screenshots and exports in every type](screenshots-and-exports-in-every-type.md) | 6 | 47 | 6 | 0 | 0 |
 | [Sessions and settings](sessions-and-settings.md) | 30 | 139 | 30 | 0 | 0 |
 | [Connections](connections.md) | 14 | 48 | 14 | 0 | 0 |
@@ -23,17 +23,19 @@ Run on 2026-12-27 12:11 on Linux, after commit `e969635`. Unit tests: 1 failed, 
 | [Tunnels and proxies](tunnels-and-proxies.md) | 27 | 96 | 26 | 0 | 1 |
 | [Kubernetes and monitoring](kubernetes-and-monitoring.md) | 5 | 25 | 5 | 0 | 0 |
 | [Tools and documents](tools-and-documents.md) | 12 | 64 | 12 | 0 | 0 |
-| [Knowledge base and history](knowledge-base-and-history.md) | 28 | 124 | 28 | 0 | 0 |
+| [Knowledge base and history](knowledge-base-and-history.md) | 29 | 136 | 29 | 0 | 0 |
 | [AI assistant: chat](ai-assistant-chat.md) | 23 | 86 | 23 | 0 | 0 |
-| [Real public data](real-public-data.md) | 11 | 58 | 11 | 0 | 0 |
-| [Futuristic look](futuristic-look.md) | 5 | 25 | 5 | 0 | 0 |
+| [Real public data](real-public-data.md) | 12 | 59 | 12 | 0 | 0 |
+| [Futuristic look](futuristic-look.md) | 10 | 84 | 10 | 0 | 0 |
 | [Help window](help-window.md) | 6 | 76 | 6 | 0 | 0 |
-| [DevOps tools](devops-tools.md) | 7 | 60 | 7 | 0 | 0 |
-| [AI features off and on](ai-features-off-and-on.md) | 5 | 102 | 5 | 0 | 0 |
+| [MOP validator](mop-validator.md) | 5 | 29 | 5 | 0 | 0 |
+| [DevOps tools](devops-tools.md) | 8 | 69 | 8 | 0 | 0 |
+| [AI features off and on](ai-features-off-and-on.md) | 5 | 100 | 5 | 0 | 0 |
 | [AI assistant: safety](ai-assistant-safety.md) | 10 | 64 | 10 | 0 | 0 |
-| [AI assistant: every tool](ai-assistant-every-tool.md) | 19 | 131 | 19 | 0 | 0 |
+| [AI assistant: every tool](ai-assistant-every-tool.md) | 19 | 132 | 19 | 0 | 0 |
 | [AI providers](ai-providers.md) | 6 | 51 | 6 | 0 | 0 |
 | [Command line](command-line.md) | 8 | 48 | 8 | 0 | 0 |
+| [Slim window](slim-window.md) | 27 | 217 | 27 | 0 | 0 |
 
 ## How complete the tests are
 
@@ -41,9 +43,9 @@ Measured while the tests ran, not estimated:
 
 | Part | Reached by the end-to-end tests |
 |---|---|
-| Tools of the AI assistant | 76 of 76 (100%) |
-| API addresses | 86 of 96 (89%) |
-| Functions of the interface | 2152 of 2402 (89%) |
+| Tools of the AI assistant | 77 of 77 (100%) |
+| API addresses | 90 of 100 (90%) |
+| Functions of the interface | 2474 of 2704 (91%) |
 
 The rest is mostly error handling, rare cases and shortcuts to functions that a test reached another way. The addresses not reached are browser sign-ins with real provider accounts, the Windows file window, and a few that only scripts use. Unit tests cover the sign-ins against a local server.
 

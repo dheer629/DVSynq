@@ -23,7 +23,7 @@ const SearchUI = (() => {
   }
   function allTabs() {
     close(false);
-    if (!L.hotbar) toggleBar("hotbar");
+    if (!L.hotbar) { L.findOnly = L.minimal; toggleBar("hotbar"); }       // slim view: only the search field, Esc closes it
     const q = $("#hb-q"), sel = S.tabs.get(S.active)?.term.getSelection();
     if (sel && !sel.includes("\n")) q.value = sel.trim();
     else if (!q.value) q.value = query;
@@ -245,7 +245,7 @@ document.addEventListener("keydown", e => {
   if (ctrl && (key==="tab" || key==="pageup" || key==="pagedown"))
     return handle(()=>cycleTab(key==="pageup" || (key==="tab" && shift)?-1:1));
   if (ctrl && !shift && key==="n") return handle(()=>editSession({}));
-  if (ctrl && !shift && key==="t") return handle(()=>{ $("#qc-target").focus(); $("#qc-target").select(); });
+  if (ctrl && !shift && key==="t") return handle(()=>Omni.open());
   if (ctrl && !shift && key==="o") return handle(()=>$("#tw-file",textWorkbench("").el).click());
   if (ctrl && !shift && (key==="w" || key==="f4") && tab) return handle(()=>closeTab(tab.id));
   if (ctrl && !shift && key===",") return handle(()=>settingsDlg());
@@ -270,7 +270,8 @@ function shortcutGroups() {
   return {
     "Keys for every button and option": [
       ["Alt / F10","Show a key on every button, also in dialogs. Type it to press the button"],
-      ["Alt+F / E / V / S / T / A / W / H","Open a menu. Then type the underlined letter"],
+      ["Alt+F / E / V / S / T / H","Open a menu. Then type the underlined letter"],
+      ["Alt+W","Menu of tabs and views"],
       ["↑ / ↓ / Enter / Esc","Move in a menu / choose / close"],
       ["Shift+F10 / Menu key","Right-click menu of the terminal, session or panel"],
       ["F6 / Shift+F6","Next / previous part of the window"],
@@ -283,12 +284,12 @@ function shortcutGroups() {
       ["Ctrl+Shift+H","Search all terminal tabs"],
       ["F4 / Shift+F4","Next / previous result"],
       ["Ctrl+G","Go to line"],["Ctrl+F2 / F2 / Shift+F2","Toggle / next / previous bookmark"],
-      ["Ctrl+Shift+L","Filter lines of the output"],["Ctrl+Shift+K","Compare two tabs"],["Ctrl+Shift+Y","Text workbench"],
+      ["Ctrl+Shift+L","Filter lines of the output"],["Ctrl+Shift+K","Compare two tabs"],["Ctrl+Shift+Y","Text tools"],
       ["Ctrl+Shift+J","Screenshot of this terminal"],
       ["Ctrl+Shift+F10 / F11","Screenshots of all tabs / of the DVSynq window"]
     ],
     "Files and tabs": [
-      ["Ctrl+N / Ctrl+T","New session / quick connect"],
+      ["Ctrl+N / Ctrl+T","New session / the box at the top"],
       ["Ctrl+O / Ctrl+S","Open text / save output or editor file"],
       ["Ctrl+Shift+S / Ctrl+P","Save output as (choose type and place) / print"],
       ["Ctrl+Shift+T","Reopen the closed tab"],
@@ -298,12 +299,13 @@ function shortcutGroups() {
       ["Ctrl+PgUp / Ctrl+PgDn","Previous / next tab"],
       ["Ctrl+1 … 8 / Ctrl+9","Tab 1–8 / last tab"],
       ["Alt+1 … 9","Tab by its number"],["Ctrl+Shift+D","Duplicate the tab"],["Ctrl+Shift+G","All terminals in a grid, on and off"],
-      ["Ctrl+Shift+B","Multi-tab mode: one command for several hosts"],["Ctrl+Shift+M","MultiExec: type in several terminals at once"],["Ctrl+Shift+Z","Only terminals, on and off"],["Ctrl+Shift+0","Put all panels back in their place"],
-      ["Ctrl+Shift+1 … 8","Sessions, Tunnels, Snippets, Kube, Pulse, Memory, Documents, Transfer"],
+      ["Ctrl+Shift+B","Multi-tab: one command for several hosts"],["Ctrl+Shift+M","Mirror typing to the checked terminals"],["Ctrl+Shift+Z","Only terminals, on and off"],["Ctrl+Shift+0","Put all panels back in their place"],
+      ["Ctrl+Shift+1 … 8","Sessions, Tunnels, Snippets, Kubernetes, Health, Memory, Documents, Transfer"],
       ["Ctrl+Shift+R","Reconnect"],["Ctrl+Shift+O / U","Change settings / check tunnels"],
       ["Ctrl+Shift+I / X","Import / export configuration"],["Ctrl+Shift+F9","Start / stop macro recording"]
     ],
     ...(aiOn() ? {"Brain (AI)": [
+      ["Alt+A","Menu of Brain"],
       ["Ctrl+Shift+A","Open or close Brain"],["Ctrl+Shift+E","Explain the selected text"],["Enter / Ctrl+Enter","Main / second button: Send, Queue or Send now"],["Shift+Enter","New line"],
       ["Alt+Y / Alt+N","Approve / reject a command"],["↑ in an empty box","Edit your last message"],["Esc in an empty box","Stop the task"]
     ]} : {}),
@@ -316,8 +318,8 @@ function shortcutGroups() {
       ["Ctrl+X / Ctrl+Z / Ctrl+Y","Cut / undo / redo in text fields"],
       ["Ctrl+Insert / Shift+Insert","Copy selection / paste in terminal"],
       ["Ctrl++ / Ctrl+− / Ctrl+0","Zoom in / out / restore font size"],
-      ["Ctrl + mouse wheel","Text size"],["Ctrl+Shift+Q","Command deck: DevOps commands filled in from the screen"],["Ctrl+Shift+9","Last output as a table or tree"],["Ctrl + click","On a pod, IP, service, file …: commands for it"],
-      ["Ctrl+Alt+↑ / ↓","Previous / next command in the output"],["Ctrl+Alt+PgUp / PgDn","Previous / next error"],["Ctrl+Shift+P / Ctrl+,","Command palette / settings"],["F11","Full screen"],["Ctrl+Shift+Home / End","Start / end of the terminal output"],
+      ["Ctrl + mouse wheel","Text size"],["Ctrl+Shift+Q","Commands: DevOps commands filled in from the screen"],["Ctrl+Shift+9","Last output as a table or tree"],["Ctrl + click","On a pod, IP, service, file …: commands for it"],
+      ["Ctrl+Alt+↑ / ↓","Previous / next command in the output"],["Ctrl+Alt+PgUp / PgDn","Previous / next error"],["Ctrl+Shift+P / Ctrl+,","The box at the top: host, command or action / settings"],["F11","Full screen"],["Ctrl+Shift+Home / End","Start / end of the terminal output"],
       ["F1 / Ctrl+/","Help / this list"],["Ctrl+F1","Show or hide the toolbar"]
     ]
   };

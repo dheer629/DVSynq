@@ -3,53 +3,33 @@
    troubleshooting from the built-in knowledge base. So the window cannot fall behind the program. */
 "use strict";
 
-// what every menu entry does. tests/e2e/help_sweep.py fails when a menu entry has no line here
-const HELP_WHAT = {
-  "New session": "Save the address, user and settings of a host", "Quick connect": "Type user@host and press Enter, nothing is saved", "Import sessions / restore configuration": "From PuTTY, SuperPuTTY, MobaXterm, SecureCRT, OpenSSH or a DVSynq file",
-  "Export configuration (backup)": "Everything in one file. Passwords only with a passphrase", "Credential vault": "One user name with password or key for many sessions", "Session layouts": "Save a set of open tabs and open it again", "Session logs": "Recordings of terminal sessions",
-  "Open text file": "Open any text file in the text workbench", "Save tab output to file": "The output of this tab as a text file", "Export output of terminals": "One or all tabs, in one or separate files, or to the clipboard", "Print": "The selection, or the output of this tab",
-  "Open data folder": "Settings, sessions, logs and documents on this PC", "Settings": "Themes, terminal, highlighting, AI", "Copy": "Copy the selection", "Paste": "Asks first when the text has several lines", "Select all": "The whole output of this tab", "Find in this tab": "With case, whole words and regular expressions",
-  "Replace in copy": "Search and replace in an editable copy, the terminal stays as it is", "Find next": "Next match", "Find previous": "Previous match", "Go to line": "Jump to a line of the output", "Pass Ctrl and Alt keys to shell": "For nano, emacs, tmux and other programs that need Ctrl and Alt keys",
-  "Find in all tabs": "Search every open terminal at once", "Toggle bookmark": "Mark a line and come back to it", "List bookmarks": "All marked lines", "Copy all output": "Everything in the scrollback of this tab", "Clear scrollback": "Remove earlier output from this tab", "Send Ctrl+C": "Interrupt the running program",
-  "Change Settings": "All settings of the current session, as in PuTTY", "Tunnels / port forwarding": "Local, remote and SOCKS forwards of this session", "Check tunnels": "Test the proxy and every forward of this session", "Duplicate session": "Open the same host in another tab", "Reconnect": "Connect again in the same tab",
-  "Rename tab": "Another name for this tab", "Tab colour": "Another colour for this tab", "Save as session": "Keep a quick connection", "Open file transfer for this session": "Copy files with SFTP or SCP", "Record macro": "Record what you type and replay it later", "Stop macro recording": "End the recording and name it", "Start logging": "Write this session to a file", "Stop logging": "End the log file", "Close tab": "End this session",
-  "Tabs": "One terminal at a time", "Grid": "All terminals next to each other", "Split vertical": "Two terminals side by side", "Split horizontal": "Two terminals above each other", "Find a tab": "Type part of a name or host", "Reopen closed tab": "Open the tab you closed last", "Next part of the window": "Move between menu, panels and terminal with the keyboard", "Next tab": "The tab to the right", "Previous tab": "The tab to the left", "Close all tabs": "Asks first",
-  "Minimal look (SuperPuTTY style)": "Only menus, sessions and terminals", "Quick-access toolbar (all buttons)": "A button for every tool", "Always show host/IP in the session tree": "Otherwise only when you point at a session", "Command bar (bottom)": "Send a command to one, some or all tabs", "Command bar": "Send a command to one, some or all tabs", "Always start in the minimal view": "Ignore the last arrangement at the start",
-  "Sessions": "The tree of your saved sessions", "Tunnels": "Start, stop and repair port forwards", "Snippets / Flow": "Saved commands, macros and scripts", "Transfer (SFTP/SCP)": "Copy, edit and rename files on the server", "Kube": "Pods, logs, events and health of a cluster", "Pulse (monitoring)": "Load, memory and disk of your hosts", "Memory (knowledge base, history)": "Search your documents and earlier commands", "Documents / MOPs": "Procedures, cheat sheets and reports",
-  "Hot-button toolbar": "Search, bookmarks and text tools above the terminal", "Button bar (snippet buttons)": "Your starred snippets as buttons", "Focus terminals": "Hide everything except the terminals", "Full screen": "The window without title bar and taskbar", "Reset view to default": "Put all panels back in their place", "Theme": "12 themes, light and dark", "AI features": "Turn all AI off or on", "Futuristic look": "Live header, glowing frame and cursor",
-  "Command deck": "160 DevOps commands, filled in from the screen", "Last output as table or tree": "Sort, filter and copy output. JSON as a tree", "Filter lines (grep output)": "Only the lines that match, with ready-made filters", "Compare tabs (diff)": "Differences between two terminals", "Screenshot of this terminal": "Also with earlier output", "Screenshots of all tabs": "One picture per terminal", "Screenshot of the DVSynq window": "The window with its panels",
-  "Text workbench": "Sort, clean, format, encode and extract text", "Regex tester": "Try a regular expression and get the grep command", "Multi-tab command mode": "Run one command on several hosts and compare the results", "MultiExec (mirror keystrokes)": "Type in several terminals at the same time", "New tunnel": "A port forward that does not belong to a session", "Network tools": "Ping, port check, port scan, DNS, who uses a port", "JWT decoder": "Claims and expiry of a token", "Scripts": "Python scripts that control your sessions",
-  "New MOP": "Write a procedure with steps, checks and rollback", "New cheat sheet": "A short list of commands to print or keep", "Safe diagnosis · Evidence only": "Masks the output and shows you every line before anything is sent", "Command palette": "Find any action, session or theme by name",
-  "DVSynq Brain (AI assistant)": "Ask about what is on your screen", "Explain selected output": "Select text first", "Diagnose the active tab": "Find the cause of an error on the screen", "Insight - root cause analysis": "Ready-made investigations", "AI settings (provider, key, sign in)": "Choose the AI and test it", "Turn off AI features": "Hides all AI and sends nothing",
-  "Help": "This window", "Show the key of every button": "A yellow key on every button and field", "Keyboard shortcuts": "Every key in one list", "Command builder": "Choose a task and options, and get the finished command", "DevOps commands": "The library of the command deck, to read and copy", "Tips and tricks": "Faster ways to do everyday things", "User guide": "The whole guide, offline", "Troubleshooting": "Symptoms and what to do",
-  "Releases and updates on GitHub": "Download a newer version", "Open data and log folder": "Settings, sessions, logs and documents on this PC", "About DVSynq AI": "Version and licences",
-};
 const inShell = t => `<code>${esc(t)}</code>`;
 // one line of help: [what, text (html), button, action, "ai"]
 const HELP_START = {
   "First steps": [
-    ["Connect to a host", "Type <code>user@host</code> in the box at the top and press Enter. <code>local://</code> opens a shell on this PC.", "Quick connect", () => { $("#qc-target").focus(); $("#qc-target").select(); }],
+    ["Connect to a host", "Type <code>user@host</code> in the box at the top and press Enter. <code>local://</code> opens a shell on this PC.", "Try it", () => { setTimeout(() => Omni.open(), 0); }],
     ["Save a host", "Give it a name and a folder. A double-click on it connects.", "New session", () => editSession({})],
     ["Bring your sessions", "From PuTTY, SuperPuTTY, MobaXterm, SecureCRT or OpenSSH, with keys, tunnels and folders.", "Import", () => importDlg()],
-    ["Get the right command", "The command deck has more than 160 DevOps commands. It fills in the pods, addresses and files it finds on your screen.", "Command deck", () => deck()],
+    ["Get the right command", "The library has more than 160 DevOps commands. It fills in the pods, addresses and files it finds on your screen.", "Commands", () => deck()],
     ["Build a command", "Choose a task, tick options and watch the command appear, with its colour and an explanation.", "Command builder", () => helpCenter("build")],
-    ["Find any action", "Type a few letters of what you want to do.", "Command palette", () => palette()],
+    ["Find anything", "The box at the top finds hosts, commands, documents and every feature. Type what you want to do.", "Try it", () => { setTimeout(() => Omni.open(), 0); }],
     ["Work without the mouse", "Tap <kbd>Alt</kbd>: every button and field shows a key. Type it to press the button.", "Show keys", () => setTimeout(() => KeyTips.show(), 0)],
     ["Ask about your screen", "Brain reads the terminal and proposes commands. Nothing runs before you approve it.", "Open Brain", () => showPanel("agent"), "ai"],
     ["Make a backup", "One file with all sessions and settings, for another PC too.", "Export", () => exportDlg()],
   ],
   "The window": [
-    ["Menu bar", "Every feature. <kbd>Alt</kbd> and the underlined letter opens a menu."],
+    ["The box at the top", "A host, a command or what you want to do. It opens things; it never runs a command on a host by itself."],
+    ["Menus", "The everyday features. <kbd>Alt</kbd> and the underlined letter opens a menu."],
     ["AI ON / AI OFF", "Next to the logo. Turns all AI on or off, for every tab."],
-    ["Left panels", "Sessions, tunnels, snippets and tools."],
+    ["Left panels", "Sessions, tunnels and snippets."],
     ["Tabs", "One per terminal. Right-click for the menu."],
     ["Header of a terminal", "State, session, Kubernetes context, time of the last command, output and time online."],
-    ["Command bar", "At the bottom. Sends a command to the current, the checked or all tabs."],
-    ["Right panels", "Transfer, Kube, Pulse, Memory, Documents and Brain. Open them from <b>View</b>."],
+    ["Command bar", "Off at first. <b>View → Command bar</b>, or Multi-tab, shows it at the bottom."],
+    ["Right panels", "Transfer, Kubernetes, Health, Memory, Documents and Brain. Open them from <b>View</b>."],
   ],
   "Rules DVSynq follows": [
     ["No hidden commands", "Every command runs in a terminal you can see. There is no background command channel."],
-    ["You press Enter", "The command deck and Ctrl + click only type at your prompt."],
+    ["You press Enter", "The Commands window and Ctrl + click only type at your prompt."],
     ["Your data stays here", "Sessions, history and documents are on this PC. Passwords and keys are encrypted for your Windows account.", "Open data folder", () => tool("datadir")],
   ],
 };
@@ -61,7 +41,7 @@ const HELP_TRICKS = {
     ["Open what you closed", "<kbd>Ctrl+Shift+T</kbd> brings back the tab you closed last."],
     ["Go to one of many tabs", "<kbd>Ctrl+Shift+Space</kbd>, then part of a name or host.", "Try it", () => findTerminal()],
     ["Use tmux, nano or emacs", "Turn on <b>Edit → Pass Ctrl and Alt keys to shell</b>. Full-screen programs keep their F1 and Alt keys in any case."],
-    ["Read long output", "<b>Page view</b> above the terminal shows it as a page with a reading font."],
+    ["Read long output", "<b>Page view</b> shows it as a page with a reading font.", "Page view", () => runAction("pageView")],
     ["Only terminals", "<kbd>Ctrl+Shift+Z</kbd> hides everything else. The same keys bring it back.", "Try it", () => toggleFocus()],
     ["Lost a panel?", "<kbd>Ctrl+Shift+0</kbd> puts all panels back in their place.", "Reset view", () => resetLayout()],
   ],
@@ -79,21 +59,21 @@ const HELP_TRICKS = {
   "Several hosts": [
     ["One command, all results side by side", "<kbd>Ctrl+Shift+B</kbd>, choose the tabs and <b>Collect</b>. Lines that differ are highlighted.", "Try it", () => setMultiTab(true)],
     ["Choose a whole site", "<b>Site folder</b> in the multi-tab bar checks every open tab of a folder."],
-    ["Type everywhere at once", "Check the tabs and press <kbd>Ctrl+Shift+M</kbd>. Turn it off before you type a password."],
+    ["Type everywhere at once", "<b>Mirror my typing</b> in the Multi-tab bar, or <kbd>Ctrl+Shift+M</kbd>. Turn it off before you type a password."],
     ["Open a set of hosts", "<b>File → Session layouts</b> saves the open tabs and opens them again.", "Layouts", () => layoutsDlg()],
   ],
   "Snippets, macros and scripts": [
     ["Ask for a value", "<code>{{pod}}</code> in a snippet asks for text, <code>{{context:dev|test|prod}}</code> offers a choice."],
-    ["A command as a button", "★ on a snippet puts it on the button bar."],
+    ["A command as a button", "★ on a snippet puts it on the button bar (<b>View → Toolbar</b>)."],
     ["Send to several tabs", "<kbd>Shift</kbd> + click a snippet sends it to the checked tabs."],
-    ["Save a command from the deck", "Fill it in and choose <b>Save as snippet</b>.", "Command deck", () => deck()],
+    ["Save a command from the library", "Fill it in and choose <b>Save as snippet</b>.", "Commands", () => deck()],
     ["Repeat your typing", "<kbd>Ctrl+Shift+F9</kbd> starts and stops the recording of a macro."],
   ],
   "Search and text": [
     ["Search every tab", "<kbd>Ctrl+Shift+H</kbd>, then <kbd>F4</kbd> for the next result."],
     ["Mark a place", "<kbd>Ctrl+F2</kbd> sets a bookmark, <kbd>F2</kbd> goes to the next one."],
-    ["Pull out all addresses", "The text workbench extracts IP addresses, URLs, pod names and error lines.", "Text workbench", () => textWorkbench()],
-    ["Count repeated lines", "Text workbench: <b>count duplicates</b> works like <code>sort | uniq -c</code>."],
+    ["Pull out all addresses", "The workbench extracts IP addresses, URLs, pod names and error lines.", "Text tools", () => textWorkbench()],
+    ["Count repeated lines", "Workbench: <b>count duplicates</b> works like <code>sort | uniq -c</code>."],
     ["Read a token", "The JWT decoder shows claims and expiry. It works offline.", "JWT decoder", () => jwtDlg()],
   ],
   "Files and tunnels": [
@@ -108,6 +88,7 @@ const HELP_TRICKS = {
     ["Pictures for a ticket", "<kbd>Ctrl+Shift+J</kbd> takes this terminal. <b>Hide IP addresses and user@host</b> covers them, and you can black out more."],
     ["Output of all tabs", "<kbd>Ctrl+Shift+S</kbd>: one file or one per tab, or straight to the clipboard."],
     ["Write a procedure", "<b>Tools → New MOP</b>. It is also kept in Memory, where you can search it.", "New MOP", () => newMop()],
+    ["Check a procedure before the change", "Choose it from Memory, or drop a Word, PDF or text file. No AI is needed and nothing is run.", "Check a MOP", () => mopCheck()],
     ["Find an old command", "<b>Memory → Command history</b> has what you sent from DVSynq, with host and result.", "Open Memory", () => showPanel("kb")],
   ],
 };
@@ -142,13 +123,13 @@ const HELP_BRAIN = {
 };
 const cli = (c, t, ai) => [inShell(c), t, "Copy", () => { clipWrite(c); toast("Copied", "ok", "", 1000); return false; }, ai];
 const HELP_CLI = {
-  "Quick connect: what you can type": [["user@host", "SSH"], ["user@host:2222", "SSH on another port"], ["ssh -p 2222 -i key.pem user@host", "The options -p, -l and -i work"], ["telnet://host:23", "Telnet, not encrypted"], ["raw://host:7000", "A raw TCP connection"], ["serial://COM3@115200", "A serial port"], ["local://", "A shell on this PC"]].map(x => cli(...x)),
+  "In the box at the top: what you can type": [["user@host", "SSH"], ["pod logs", "A command from the library, filled in from your screen"], ["screenshot", "Any feature, by name or by what it does"], ["user@host:2222", "SSH on another port"], ["ssh -p 2222 -i key.pem user@host", "The options -p, -l and -i work"], ["telnet://host:23", "Telnet, not encrypted"], ["raw://host:7000", "A raw TCP connection"], ["serial://COM3@115200", "A serial port"], ["local://", "A shell on this PC"]].map(x => cli(...x)),
   "In a Windows console": [["dvsynq", "Opens the window"], ["dvsynq connect web-01", "Opens a session in the window"], ["dvsynq sessions", "Lists saved sessions. --json for scripts"], ["dvsynq kube web-01 -n shop", "Health of a cluster"], ["dvsynq kube web-01 logs -n shop --pod web-0", "One check: nodes, pods, notrunning, restarts, events, top, deploy, svc, pvc, logs, previous, describe, contexts"],
-    ["dvsynq monitor web-01 web-02 --watch 30", "Load, memory and disk, every 30 seconds"], ["dvsynq sftp web-01 ls /var/log", "Files of a folder on the server"], ["dvsynq sftp web-01 get /var/log/messages C:\\Temp\\messages", "Download"], ["dvsynq sftp web-01 put C:\\Temp\\fix.yaml /home/ops/fix.yaml", "Upload. dvsynq scp uses SCP"], ["dvsynq history kubectl --unique", "Search the command history"],
+    ["dvsynq monitor web-01 web-02 --watch 30", "Load, memory and disk, every 30 seconds"], ["dvsynq sftp web-01 ls /var/log", "Files of a folder on the server"], ["dvsynq sftp web-01 get /var/log/messages C:\\Temp\\messages", "Download"], ["dvsynq sftp web-01 put C:\\Temp\\fix.yaml /home/ops/fix.yaml", "Upload. dvsynq scp uses SCP"], ["dvsynq check-mop upgrade.docx", "Check a procedure. --reference FILE compares it, exit code 1 when something must be fixed"], ["dvsynq history kubectl --unique", "Search the command history"],
     ["dvsynq config --export D:\\backup\\dvsynq.json", "Backup without passwords. --passphrase adds them, encrypted"], ["dvsynq config --import D:\\backup\\dvsynq.json", "Restore. --replace makes it identical to the file"], ["dvsynq --help", "Everything else"]].map(x => cli(...x)),
   "Brain in the console": [["dvsynq ai --session web-01", "A conversation. /exit ends it", "ai"], ["dvsynq ask \"Why are my pods restarting?\" --session web-01", "One question", "ai"], ["dvsynq ask \"Find the root cause\" --attach C:\\Temp\\app.log", "A question about a file", "ai"]].map(x => cli(...x)),
   "Start options": [["DVSynq.exe --open web-01", "Opens a session"], ["DVSynq.exe --browser", "Uses an Edge or Chrome window"], ["DVSynq.exe --data-dir D:\\DVSynqData", "Uses another data folder"], ["DVSynq.exe --smoke", "Checks the installation and exits"], ["DVSynq.exe --selftest", "Runs a longer self test"], ["DVSynq.exe --version", "Shows the version"]].map(x => cli(...x)),
-  "In a Python script (Tools → Scripts)": [["dt.open(\"web-01\")", "Opens a saved session and returns its tab"], ["dt.run(tab, \"uptime\")", "Runs a command and returns its result"], ["dt.sendline(tab, text)", "Types a line into the terminal"], ["dt.wait_for(tab, r\"\\$ $\", 20)", "Waits for output, here up to 20 seconds"], ["dt.screen(tab, 50)", "Reads the last lines of the screen"], ["dt.broadcast(text)", "Types into several terminals"], ["dt.log(...)", "Writes to the output of the script"]].map(x => cli(...x)),
+  "In a Python script (Commands → Scripts)": [["dt.open(\"web-01\")", "Opens a saved session and returns its tab"], ["dt.run(tab, \"uptime\")", "Runs a command and returns its result"], ["dt.sendline(tab, text)", "Types a line into the terminal"], ["dt.wait_for(tab, r\"\\$ $\", 20)", "Waits for output, here up to 20 seconds"], ["dt.screen(tab, 50)", "Reads the last lines of the screen"], ["dt.broadcast(text)", "Types into several terminals"], ["dt.log(...)", "Writes to the output of the script"]].map(x => cli(...x)),
 };
 const HELP_TABS = [["start", "Start here"], ["keys", "Keyboard shortcuts"], ["cmds", "DevOps commands"], ["build", "Command builder"], ["tricks", "Tips and tricks"], ["menus", "All features"], ["marks", "Colours and marks"], ["brain", "Brain (AI)", "ai"], ["cli", "Command line"], ["fix", "Troubleshooting"], ["guide", "User guide"]];
 const HELP_DOCS = { fix: ["02_troubleshooting.md", "03_tunnels.md"], guide: ["01_user_guide.md", "06_workspace_and_tools.md", "04_ai_agent.md"] };
@@ -163,19 +144,13 @@ function joinLines(s) {
     return out;
   }, []).join("\n");
 }
-function menuHelp() {                                       // every entry of every menu, as it is now
-  const ai = aiOn(), out = {};
-  for (const [name, make] of Object.entries(MENUS)) {
-    if (name === "ai" && !ai) continue;
-    const rows = [];
-    for (const it of make()) {
-      if (it === "-" || (it[2] === "ai" && !ai)) continue;
-      if (name === "window" && rows.at(-1)?.[5] === "Close all tabs") break;      // the open tabs follow
-      const [, lab, own] = it[0].match(/^(\s*.*?)(?:\s{3,}(\S.*))?$/), label = plainLabel(lab);
-      if (label === "Help" && name === "help") continue;
-      rows.push([esc(label), esc(HELP_WHAT[label] || ""), "Open", it[1], "", label, own || directKey(lab)]);
-    }
-    out[$(`#menubar [data-menu=${name}]`).textContent.trim()] = rows;
+function menuHelp() {                                       // every action, from the one list in menubar.js
+  const out = {}, inMenu = {};
+  for (const [name, ids] of Object.entries(MENU_ITEMS)) for (const id of ids.split(" ")) inMenu[id] = name[0].toUpperCase() + name.slice(1);
+  for (const [id, a] of Object.entries(ACTIONS)) {
+    if (id === "help" || !actionOn(id)) continue;
+    const label = plainLabel(actionLabel(id));
+    (out[a[0]] ||= []).push([esc(label), esc(a[2]) + (inMenu[id] ? ` <span class="muted small">· ${inMenu[id]} menu</span>` : ""), "Open", () => runAction(id), "", label, a[4]?.k || directKey(actionLabel(id))]);
   }
   return out;
 }
@@ -199,7 +174,7 @@ function helpCenter(tab = "start", q = "") {
   const areas = {}; DECK.forEach(d => (areas[d.area] ||= []).push(d));
   const eg = Object.fromEntries(Object.entries(DECK_FIELDS).map(([k, v]) => [k, v[1] || (["ctx", "ns"].includes(k) ? "" : "x")]));
   fill("cmds", Object.entries(areas).map(([a, list]) => `<section><h3>${esc(a)}</h3><table class="grid">${list.map(d => `<tr><td><span class="hp-r" data-c="${esc(deckFill(d.cmd, eg))}"></span>${esc(d.title)}</td><td><code>${esc(deckFill(d.cmd, {}))}</code></td><td class="hp-b"><button type="button" class="btn small" data-act="${acts.push(() => deck({ title: d.title })) - 1}">Fill in</button><button type="button" class="btn small" data-act="${acts.push(() => { clipWrite(deckFill(d.cmd, {})); toast("Copied", "ok", "", 1000); return false; }) - 1}">Copy</button></td></tr>`).join("")}</table></section>`).join(""),
-    `<p><b>Fill in</b> opens the command deck, takes names from your screen and types the command at your prompt. You press Enter.</p>`);
+    `<p><b>Fill in</b> opens the command library, takes names from your screen and types the command at your prompt. You press Enter.</p>`);
   builderPane(pane("build"), m.close);
   fill("tricks", table(HELP_TRICKS)); fill("menus", table(menuHelp())); fill("marks", table(HELP_MARKS)); fill("brain", table(HELP_BRAIN)); fill("cli", table(HELP_CLI));
   risksOf($$(".hp-r", el).map(x => x.dataset.c)).then(rs => $$(".hp-r", el).forEach((x, i) => { const k = riskOf(rs[i]); x.textContent = { safe: "🟢", check: "🟠", danger: "🔴" }[k]; x.title = RISK[k].join(": "); })).catch(() => { /* engine restarting: no colours */ });

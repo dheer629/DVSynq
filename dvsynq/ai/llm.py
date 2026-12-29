@@ -190,6 +190,9 @@ class LLMClient:
             body["tools"] = [{"type": "function", "function": {"name": t["name"], "description": t["description"],
                                                                "parameters": t["parameters"]}} for t in tools]
             body["tool_choice"] = "auto"
+            v = re.match(r"gpt-(\d+)(?:\.(\d+))?", self.model, re.I)
+            if self.provider in ("openai", "azure") and v and (int(v.group(1)), int(v.group(2) or 0)) >= (5, 4):
+                body["reasoning_effort"] = "none"        # from GPT-5.4 on, OpenAI accepts tools in Chat Completions only like this
         return body
 
     async def _openai_stream(self, messages, tools, max_tokens, on_delta, stop) -> dict:
@@ -401,13 +404,23 @@ class LLMClient:
 
 
 # ---------------------------------------------------------------------- model retirement / auto selection
-MODEL_GONE = re.compile(r"no longer available|no provider serves this model|not a valid model|model[_ ]not[_ ]found|"
-                        r"does not exist|unknown model|invalid model|has been deprecated|model .* (?:was|is) removed", re.I)
+MODEL_GONE = re.compile(r"no longer available|no provider serves this model|not a valid model|model[_ ]not[_ ](?:found|exist)|"
+                        r"does not exist|unknown model|invalid model|has been deprecated|model .* (?:was|is) removed|"
+                        r"decommission|model .*no longer supported|models?/[\w.:-]+ is not found|supported api model names are|"       # Groq, Gemini, DeepSeek
+                        r"access non-serverless model|not_found_error.{0,40}model:|model: claude-[\w.-]+", re.I | re.S)                  # Together, Anthropic
 # preferred families for an ops agent: fast, cheap, reliable tool calling (first match wins, newest first inside a tier)
-MODEL_TIERS = [r"^google/gemini-[\d.]+-flash(?!-lite)", r"^openai/gpt-[\d.]+-mini", r"^anthropic/claude-[\w.-]*(haiku|sonnet)",
-               r"^google/gemini-[\d.]+-pro", r"^openai/gpt-[\d.]+", r"^deepseek/deepseek-(chat|v\d)", r"^qwen/qwen[\d.]*-",
-               r"^mistralai/", r"^meta-llama/llama", r"."]
+MODEL_TIERS = [r"(^|/)gemini-[\d.]+-flash(?!-lite)", r"(^|/)gpt-[\d.]+-(mini|luna)", r"(^|/)claude-[\w.-]*(haiku|sonnet)",
+               r"(^|/)gpt-oss-120b", r"(^|/)deepseek-(flash|v[\w.]*flash)", r"(^|/)gemini-[\d.]+-pro", r"(^|/)gpt-[\d.]+", r"(^|/)deepseek-(chat|v\d)",
+               r"(^|/)(minimax|glm|qwen)[\w.]*-", r"(^|/)(mistral|ministral|devstral)", r"(^|/)llama", r"(^|/)grok-\d", r"."]
 UNSTABLE = re.compile(r"preview|-exp|experimental|beta|alpha|:free|:extended|-thinking|online|search|audio|image|realtime|embed", re.I)
+# listed by a provider, but not made for a conversation with tools
+NOT_CHAT = re.compile(r"(?:^|[/_.:-])(?:whisper|tts|embed\w*|\w*moderation|\w*guard|safeguard|dall-e|dalle|\w*image\w*|imagen|veo|sora|lyria|audio|realtime|transcri\w+|orpheus|"
+                      r"rerank\w*|\w*ocr|live|robotics|translate|speech|diarize|computer-use|deep-research|instruct-fp8|base|vision-exp|aqa)(?:[/_.:-]|$)", re.I)
+
+
+def _version(mid: str) -> tuple:
+    m = re.search(r"(?:^|[-a-z])(\d+(?:[.p]\d+)?)(?![\d]*b\b)", mid.rsplit("/", 1)[-1], re.I)
+    return tuple(-int(x) for x in re.split(r"[.p]", m.group(1))) if m and len(m.group(1)) < 5 else (0,)
 
 
 def model_gone(err: str) -> bool:
@@ -418,15 +431,15 @@ def rank_models(models: list[dict], current: str = "", need_vision: bool = False
     """Live tool-capable models, best replacement first: same family as `current` (e.g. gemini ... flash), plain chat ids
     (no ':batch' / ':nitro' / ':free' ... routing variants - ':batch' cannot serve chat/completions), stable releases,
     preferred family tier, newest, cheapest."""
-    cand = [m for m in models if m.get("tools") and m.get("id") != current and (provider != "openrouter" or ":" not in m.get("id", ""))
+    cand = [m for m in models if m.get("tools") and m.get("id") != current and not NOT_CHAT.search(m.get("id", "")) and (provider != "openrouter" or ":" not in m.get("id", ""))
             and (m.get("vision") or not need_vision)]
     fam = [t for t in re.split(r"[/\-:.\d]+", (current.split("/", 1)[-1] if current and current != "auto" else "")) if len(t) > 2]
 
     def rank(m):
         mid = m["id"]
-        if provider == "openai" and mid.startswith(("gpt-4.1", "gpt-4o", "gpt-5")):
-            return (0, UNSTABLE.search(mid) is not None, -1, 0, len(mid))
         tier = next(i for i, rx in enumerate(MODEL_TIERS) if re.search(rx, mid))
+        if provider != "openrouter":                    # these lists have no price and often no date: the small, quick family first, then the newest version
+            return (UNSTABLE.search(mid) is not None, tier, _version(mid), -(m.get("created") or 0), len(mid))
         return (-sum(1 for t in fam if t in mid), UNSTABLE.search(mid) is not None, tier, -(m.get("created") or 0), m.get("price") or 0)
     return [m["id"] for m in sorted(cand, key=rank)]
 

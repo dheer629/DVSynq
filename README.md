@@ -19,7 +19,7 @@
 
 DVSynq AI is a terminal for people who run servers. It imports your PuTTY and SuperPuTTY sessions, opens them with their tunnels, and adds the tools you usually need a second program for. The built-in assistant, **Brain**, can investigate a problem in your terminal. It shows every command first and waits for your approval.
 
-You can use everything except Brain without an AI account. The **AI ON** button next to the logo [turns all AI off](docs/brain.md#turn-ai-off).
+The window shows sessions, terminals and one box. Everything else appears when you need it. You can use everything except Brain without an AI account. The **AI ON** button next to the logo [turns all AI off](docs/brain.md#turn-ai-off).
 
 ## What you can do
 
@@ -32,7 +32,13 @@ You can use everything except Brain without an AI account. The **AI ON** button 
 | **[Check clusters and hosts](docs/kubernetes-and-monitoring.md)** | Kubernetes health sweep, logs and events. CPU, memory and disk of every open host. |
 | **[Work faster on the command line](docs/devops-tools.md)** | 160 DevOps commands, filled in from what is on the screen, and a command builder. Ctrl+click a pod, address or file for the right command. Any output as a table or JSON tree. A question before a dangerous command on production. |
 | **[Ask Brain](docs/brain.md)** | Investigate, explain and document. Works with 16 providers, your company's AI gateway or a model on your own PC. |
-| **[Keep what you learn](docs/knowledge-and-documents.md)** | Search your runbooks locally, and turn work into procedures and cheat sheets. |
+| **[Keep what you learn](docs/knowledge-and-documents.md)** | Search your runbooks locally, and turn work into procedures and cheat sheets. [Check a procedure](docs/knowledge-and-documents.md#check-a-procedure-before-the-change) for missing rollback, blanks and unsafe commands before the change. |
+
+## One box instead of many buttons
+
+![The box at the top with commands, actions and documents for "pod logs"](docs/images/box.webp)
+
+Type a host, a command or what you want to do. The box finds your sessions, open tabs, 160 DevOps commands, your own commands, your documents and every feature. It opens things. It never runs a command on a server by itself.
 
 ## You approve every command
 
@@ -50,10 +56,10 @@ You can use everything except Brain without an AI account. The **AI ON** button 
 2. Compare the file with `SHA256SUMS.txt` from the same release:
 
    ```powershell
-   Get-FileHash .\DVSynq-Setup-1.1.52.exe -Algorithm SHA256
+   Get-FileHash .\DVSynq-Setup-1.5.2.exe -Algorithm SHA256
    ```
 
-3. Start DVSynq, press **Ctrl+T**, type `user@host` and press Enter.
+3. Start DVSynq, type `user@host` in the box at the top and press Enter.
 
 The builds are not code-signed, so Windows may show a SmartScreen warning. [Getting started](docs/getting-started.md) covers installation, upgrades and the first session.
 
@@ -63,16 +69,16 @@ The builds are not code-signed, so Windows may show a SmartScreen warning. [Gett
 |---|---|
 | ![The same file on three hosts, differences highlighted](docs/images/multi-run.webp) | ![Local and remote folders with an upload in the queue](docs/images/transfer.webp) |
 | One command on three hosts, differences highlighted | Two-pane file transfer |
-| ![The command deck, filled in from the pods on the screen](docs/images/command-deck.webp) | ![Commands for a failing pod after Ctrl and click](docs/images/ctrl-click.webp) |
-| Command deck, filled in from the screen | Ctrl+click a pod for its commands |
+| ![The command library, filled in from the pods on the screen](docs/images/command-deck.webp) | ![Commands for a failing pod after Ctrl and click](docs/images/ctrl-click.webp) |
+| 160 commands, filled in from the screen | Ctrl+click a pod for its commands |
 | ![Kubernetes health sweep next to the terminal](docs/images/kube-health.webp) | ![The same workspace in the light theme](docs/images/theme-light.webp) |
-| Kubernetes health sweep | Light theme, one of 12 |
+| Kubernetes health sweep | Light theme, one of 22 |
 
-Screenshots show the current version with an invented demo company. Cluster data and AI answers are samples.
+[All screenshots on one page](docs/screenshots.md). They show the current version with an invented demo company. Cluster data and AI answers are samples.
 
 ## Tested
 
-The [test report](docs/test-report/README.md) lists every feature and each of the 346 test cases, with steps, checked results and pictures. [Check with real data](docs/real-data-check.md) has the results with real outputs, logs and commands.
+The [test report](docs/test-report/README.md) lists every feature and each of the 398 test cases, with steps, checked results and pictures. [Check with real data](docs/real-data-check.md) has the results with real outputs, logs and commands. [Performance](docs/performance.md) has the measurements.
 
 ## Command line
 

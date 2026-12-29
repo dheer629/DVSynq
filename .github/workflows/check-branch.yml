@@ -1,0 +1,25 @@
+name: check-branch
+on:
+  push:
+    branches: [check-real-data]
+permissions:
+  contents: read
+jobs:
+  kube:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q openssh-server netcat-openbsd putty-tools socat xvfb
+          python -m pip install -q -r requirements-dev.txt playwright
+          python -m playwright install --with-deps chromium
+      - run: sudo bash tests/e2e/setup_sshd.sh
+      - run: sudo bash tests/e2e/setup_kind.sh
+      - run: sudo env "PATH=$PATH" python tests/e2e/kube_fixture.py setup
+      - run: sudo env "PATH=$PATH" python tests/e2e/checks_sweep.py --out out/checks
+      - if: always()
+        run: kubectl version; helm version; sudo env KUBECONFIG=/tmp/dvck/config kubectl --context london-k8s get helmreleases,kustomizations,secrets,pods -n shop

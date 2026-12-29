@@ -2,9 +2,9 @@
 
 [Test report](README.md) · 6 test cases
 
-## TC-063 Screenshots: 5 kinds x PNG, PDF, clipboard, chat
+## TC-075 Screenshots: 5 kinds x PNG, PDF, clipboard, chat
 
-**✅ Passed** · 118.0 s
+**✅ Passed** · 116.7 s
 
 **Steps**
 
@@ -35,11 +35,11 @@
 - ✅ window: the picture is really on the clipboard
 - ✅ window: attached to the chat, not sent
 
-![TC-063: gallery](images/tc-063-gallery.webp)
+![TC-075: gallery](images/tc-075-gallery.webp)
 
-## TC-064 Screenshot options: name, hidden addresses, light and dark
+## TC-076 Screenshot options: name, hidden addresses, light and dark
 
-**✅ Passed** · 27.4 s
+**✅ Passed** · 27.6 s
 
 **Steps**
 
@@ -55,9 +55,9 @@
 - ✅ theme windows-light: the picture has its colours and is readable
 - ✅ theme dvsynq: the picture has its colours and is readable
 
-![TC-064: Screenshot options: name, hidden addresses, light and dark](images/tc-064.webp)
+![TC-076: Screenshot options: name, hidden addresses, light and dark](images/tc-076.webp)
 
-## TC-065 Terminal output: 48 combinations and every place
+## TC-077 Terminal output: 48 combinations and every place
 
 **✅ Passed** · 10.2 s
 
@@ -79,11 +79,11 @@
 - ✅ a wrong place is explained: not written
 - ✅ a wrong place is explained: does not exist
 
-![TC-065: dialog](images/tc-065-dialog.webp)
+![TC-077: dialog](images/tc-077-dialog.webp)
 
-## TC-066 Chats: 4 choices x 5 types, 5 sections, ZIP, clipboard
+## TC-078 Chats: 4 choices x 5 types, 5 sections, ZIP, clipboard
 
-**✅ Passed** · 10.1 s
+**✅ Passed** · 10.6 s
 
 **Steps**
 
@@ -99,9 +99,9 @@
 - ✅ ZIP with one file per chat, 5 types
 - ✅ copied to the clipboard
 
-![TC-066: dialog](images/tc-066-dialog.webp)
+![TC-078: dialog](images/tc-078-dialog.webp)
 
-## TC-067 Configuration: all parts, each part, passphrase, JSON, OpenSSH
+## TC-079 Configuration: all parts, each part, passphrase, JSON, OpenSSH
 
 **✅ Passed** · 3.3 s
 
@@ -120,9 +120,9 @@
 - ✅ sessions only, JSON
 - ✅ OpenSSH config: ssh itself reads host, user, forward and proxy
 
-![TC-067: Configuration: all parts, each part, passphrase, JSON, OpenSSH](images/tc-067.webp)
+![TC-079: Configuration: all parts, each part, passphrase, JSON, OpenSSH](images/tc-079.webp)
 
-## TC-068 Documents and texts: MOP, cheat sheet, encodings
+## TC-080 Documents and texts: MOP, cheat sheet, encodings
 
 **✅ Passed** · 2.0 s
 
@@ -137,4 +137,4 @@
 - ✅ cheat sheet in 4 types, commands unchanged
 - ✅ text workbench: 4 encodings and line ends, byte for byte
 
-![TC-068: mop types](images/tc-068-mop-types.webp)
+![TC-080: mop types](images/tc-080-mop-types.webp)

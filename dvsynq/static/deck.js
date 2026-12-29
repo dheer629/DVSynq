@@ -58,6 +58,8 @@ Cluster | Resource kinds of the cluster | kubectl{ctx} api-resources
 Cluster | Explain a field | kubectl{ctx} explain {field}
 Cluster | What may I do here | kubectl{ctx}{ns} auth can-i --list
 Cluster | Switch the context | kubectl config use-context {context}
+Cluster | Show the current Kubernetes context on the tab, exactly (bash) | PROMPT_COMMAND="\${PROMPT_COMMAND:+\${PROMPT_COMMAND%;}; }"'printf "\\033]7337;%s;%s\\007" "$(kubectl config view --minify -o jsonpath="{.current-context};{.contexts[0].context.namespace}" 2>/dev/null)" "$KUBECONFIG"'
+Cluster | Show the current Kubernetes context on the tab, exactly (zsh) | dvsynq_kube() { printf '\\033]7337;%s;%s\\007' "$(kubectl config view --minify -o jsonpath='{.current-context};{.contexts[0].context.namespace}' 2>/dev/null)" "$KUBECONFIG"; }; precmd_functions+=(dvsynq_kube)
 Cluster | Set the default namespace | kubectl config set-context --current --namespace={namespace}
 Cluster | Take no new pods on a node | kubectl{ctx} cordon {node}
 Cluster | Allow new pods again | kubectl{ctx} uncordon {node}
@@ -121,6 +123,7 @@ Linux | Last restarts of the host | last -x reboot | head
 Linux | Version of the system | cat /etc/os-release
 Linux | CPU, disk and swap every 2 seconds, 5 times | vmstat 2 5
 Linux | Restart a service | sudo systemctl restart {unit}
+Linux | Show exit codes in the info line, in this shell | PROMPT_COMMAND='printf "\\033]133;D;%s\\007" "$?"'"\${PROMPT_COMMAND:+; $PROMPT_COMMAND}"
 Linux | Reload the service definitions | sudo systemctl daemon-reload
 Network | Listening ports and their programs | sudo ss -ltnp
 Network | Connections to a port | ss -tnp state established '( dport = :{port} or sport = :{port} )'

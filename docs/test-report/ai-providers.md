@@ -2,7 +2,7 @@
 
 [Test report](README.md) · 6 test cases
 
-## TC-333 Provider matrix: 16 providers, Test connection + auth headers
+## TC-358 Provider matrix: 16 providers, Test connection + auth headers
 
 **✅ Passed** · 0.9 s
 
@@ -32,9 +32,9 @@
 - ✅ custom: Test connection OK, correct protocol + auth header
 - ✅ all 16 providers listed in Settings
 
-![TC-333: Provider matrix: 16 providers, Test connection + auth headers](images/tc-333.webp)
+![TC-358: Provider matrix: 16 providers, Test connection + auth headers](images/tc-358.webp)
 
-## TC-334 Settings: AI providers + OpenRouter sign-in
+## TC-359 Settings: AI providers + OpenRouter sign-in
 
 **✅ Passed** · 0.4 s
 
@@ -49,9 +49,9 @@
 - ✅ 16 AI providers listed
 - ✅ Sign in with OpenRouter button present
 
-![TC-334: Settings: AI providers + OpenRouter sign-in](images/tc-334.webp)
+![TC-359: Settings: AI providers + OpenRouter sign-in](images/tc-359.webp)
 
-## TC-335 AI settings: provider list and browser sign-in
+## TC-360 AI settings: provider list and browser sign-in
 
 **✅ Passed** · 1.1 s
 
@@ -65,11 +65,11 @@
 - ✅ provider list has 16 providers
 - ✅ OpenRouter offers browser sign-in
 
-![TC-335: AI settings: provider list and browser sign-in](images/tc-335.webp)
+![TC-360: AI settings: provider list and browser sign-in](images/tc-360.webp)
 
-## TC-336 Custom AI APIs and locally running AI (find, test, use)
+## TC-361 Custom AI APIs and locally running AI (find, test, use)
 
-**✅ Passed** · 5.0 s
+**✅ Passed** · 5.1 s
 
 **Steps**
 
@@ -95,9 +95,9 @@
 - ✅ run finished
 - ✅ Brain answered through the gateway
 
-![TC-336: Custom AI APIs and locally running AI (find, test, use)](images/tc-336.webp)
+![TC-361: Custom AI APIs and locally running AI (find, test, use)](images/tc-361.webp)
 
-## TC-337 Custom AI API with company browser sign-in (SSO)
+## TC-362 Custom AI API with company browser sign-in (SSO)
 
 **✅ Passed** · 4.0 s
 
@@ -117,11 +117,11 @@
 - ✅ Brain answered with the signed-in token as Bearer
 - ✅ tokens kept out of the settings file
 
-![TC-337: Custom AI API with company browser sign-in (SSO)](images/tc-337.webp)
+![TC-362: Custom AI API with company browser sign-in (SSO)](images/tc-362.webp)
 
-## TC-338 AI settings: own API, model list, clear key
+## TC-363 AI settings: own API, model list, clear key
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -143,4 +143,4 @@
 - ✅ Browse models lists the server's models
 - ✅ the search box and Enter take the model
 
-![TC-338: AI settings: own API, model list, clear key](images/tc-338.webp)
+![TC-363: AI settings: own API, model list, clear key](images/tc-363.webp)

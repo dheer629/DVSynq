@@ -7,6 +7,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -18,6 +19,7 @@ ROOT = Path(__file__).resolve().parents[2]
 for d in (ROOT / "tests", Path(__file__).resolve().parent, ROOT):
     sys.path.insert(0, str(d))
 
+os.environ.setdefault("DVSYNQ_UI", "minimal")                # the view of a new installation
 from ui_sweep import PW, Sweep, evidence_shots  # noqa: E402
 from dvsynq import __version__  # noqa: E402
 from dvsynq.__main__ import _free_port, start_server  # noqa: E402
@@ -287,6 +289,8 @@ kube-system   coredns-66bc5c9577-8fpzv    1/1     Running            0          
             await pg.keyboard.type("rm -f ~/fast_x\n", delay=0)
             await pg.wait_for_timeout(500)
             S(r, "also when Enter comes before the server has echoed the text", len(dialogs) == 1, dialogs)
+            half = await js(f"(() => {{ const c = window.confirm; let m = ''; window.confirm = x => {{ m = x; return false; }}; try {{ prodQuestion(S.tabs.get('{A.id}'), ['touch ~/a; rm -f ~', 'touch ~/a; rm -f ~/guard_a']); }} finally {{ window.confirm = c; }} return m; }})()")
+            S(r, "... and the whole command is shown, not the part on the screen", "rm -f ~/guard_a" in half, half)
             await pg.keyboard.press("Control+c")
             await pg.wait_for_timeout(300)
             dialogs.clear()
@@ -299,6 +303,7 @@ kube-system   coredns-66bc5c9577-8fpzv    1/1     Running            0          
             S(r, "also for pasted lines", any(x.startswith("PRODUCTION") and "pasted_x" in x for x in asked), asked)
             await pg.keyboard.press("Control+c")
             await js("window.confirm = m => { window.__n.push(m); return false; }; window.__n = []")
+            await js("L.cmdbar || toggleBar('cmdbar')")
             await pg.fill("#cmd-input", "sudo systemctl stop nginx")
             await pg.press("#cmd-input", "Enter")
             await pg.wait_for_timeout(500)
@@ -387,6 +392,34 @@ kube-system   coredns-66bc5c9577-8fpzv    1/1     Running            0          
             ms = await js("(() => { const t = S.tabs.get(S.active), a = performance.now(); harvest(t); tokensAt(t, t.term.buffer.active.baseY); return performance.now() - a; })()")
             S(r, f"60,000 lines in {time.time() - t0:.1f} s, and reading the screen takes {ms:.0f} ms", ms < 600, ms)
         await W.step("DevOps features: quiet and quick", s_quiet)
+
+        async def s_flood(r):
+            await clear()
+            await pg.keyboard.type("seq 1 300000; echo ALL''DONE\n")
+            end = "(m => { const b = S.tabs.get(S.active).term.buffer.active; for (let y = b.length - 1; y >= Math.max(0, b.length - 60); y--) if (b.getLine(y)?.translateToString(true) === m) return y; return 0; })"
+            S(r, "300,000 lines arrive", await until(lambda: js(end + "('ALLDONE')"), 60))
+            v = await js("(() => { const l = logicalLines(S.tabs.get(S.active)).map(x => x.text).filter(x => /^[0-9]+$/.test(x)).map(Number); return [l.length, l[0], l.at(-1), l.every((n, i) => !i || n === l[i - 1] + 1)]; })()")
+            S(r, "no line is missing, twice or out of order", v[0] > 15000 and v[2] == 300000 and v[3], v)
+            S(r, "the engine keeps the same lines", [x for x in list(A.lines)[-9000:] if x.isdigit()][-8000:] == [str(n) for n in range(292001, 300001)], list(A.lines)[-3:])
+            bad = "2026-12-24 08:14:38 ERROR checkout failed: connection refused by 192.0.2.7 (Running 0/1 CrashLoopBackOff)"
+            await clear()
+            await pg.keyboard.type(f"yes '{bad}'\n")
+            await pg.wait_for_timeout(4000)
+            t0 = time.perf_counter()
+            await pg.keyboard.press("Control+c")
+            ok = await until(lambda: js("!!splitPrompt(cursorLine(S.tabs.get(S.active)).text)"), 30)
+            took = time.perf_counter() - t0
+            S(r, f"Ctrl+C stops an endless log within 5 s ({took:.1f} s)", ok and took < 5, took)
+            S(r, "the reader goes on afterwards", A.gate.is_set() and core.behind(A.id) < 80_000, core.behind(A.id))
+            await clear()
+            await pg.keyboard.type("echo still''here\n")
+            S(r, "and the terminal answers", await until(lambda: js(end + "('stillhere')"), 5))
+            await js("Object.defineProperty(document, 'hidden', { value: true, configurable: true })")
+            await pg.keyboard.type("seq 1 200000 > /dev/null; seq 1 200000 | tail -c 3000000; echo HID''DEN\n")
+            S(r, "a minimized window does not hold the server up", await until(lambda: any(x == "HIDDEN" for x in list(A.lines)[-5:]), 15))
+            await js("delete document.hidden")
+            S(r, "... and shows everything afterwards", await until(lambda: js(end + "('HIDDEN')"), 40))
+        await W.step("Large output: complete, and Ctrl+C works at once", s_flood)
         await b.close()
     stop()
     res = {"title": f"DVSynq {__version__}: DevOps features", "steps": W.steps, "page_errors": errors,

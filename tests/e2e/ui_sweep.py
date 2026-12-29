@@ -33,8 +33,8 @@ from dvsynq.__main__ import _free_port, start_server  # noqa: E402
 
 PW = "E2e-Passw0rd!"
 THEME_SHOTS = ["dvsynq", "windows-light", "system", "windows-dark", "light", "midnight", "solarized-light", "solarized-dark",
-               "dracula", "nord", "high-contrast", "matrix"]
-LIGHT_THEMES = {"windows-light": "#ffffff", "light": "#fafafa", "solarized-light": "#fdf6e3"}
+               "dracula", "nord", "high-contrast", "matrix", "graphite", "paper", "arctic", "deep-sea", "pine", "ember", "aurora", "ink", "blueprint", "clear-sight"]
+LIGHT_THEMES = {"windows-light": "#ffffff", "light": "#fafafa", "solarized-light": "#fdf6e3", "paper": "#fbf8f1", "arctic": "#ffffff", "ink": "#ffffff"}
 ANSI_DEMO = ("printf '\\033[31mred \\033[32mgreen \\033[33myellow \\033[34mblue \\033[35mmagenta \\033[36mcyan "
              "\\033[91mbright-red \\033[92mbright-green \\033[93mbright-yellow \\033[94mbright-blue \\033[0m\\n'; "
              "printf 'ERROR pod shop-files-7d9f5 CrashLoopBackOff\\nWARN retrying in 30s\\nOK 10.20.30.40:443 healthy Running\\n'; ls --color=always / | head -8\r")
@@ -118,8 +118,8 @@ class Sweep:
         return bool(ok)
 
     # ---------------------------------------------------------------- helpers
-    async def js(self, code):
-        return await self.pg.evaluate(code)
+    async def js(self, code, *arg):
+        return await self.pg.evaluate(code, *arg)
 
     async def active(self):
         return await self.js("S.active")
@@ -193,10 +193,11 @@ async def run(out: Path):
 
         async def s_theme_default(r):
             await pg.click("#btn-theme")
-            await pg.click("#ctxmenu >> text=Windows light – white, system colours")
+            await pg.click(".thc[data-v=windows-light]")
             await pg.wait_for_timeout(400)
             cls = await W.js("document.body.className")
             S(r, "Windows light theme applied (white, system colours)", "theme-windows-light" in cls and "is-light" in cls, cls)
+            await W.close_modal()
             bg = await W.js("getComputedStyle(document.querySelector('#dock-left')).backgroundColor")
             S(r, "panels are white (Canvas system colour)", bg in ("rgb(255, 255, 255)",), bg)
         await W.step("Theme menu: Windows light (white background, system colours)", s_theme_default)

@@ -7,43 +7,119 @@ Drag a panel's tab to the left, right or bottom edge, onto another panel, or int
 | To | Press |
 |---|---|
 | Hide everything except terminals | **Ctrl+Shift+Z** |
-| Show the toolbar | **Ctrl+F1** |
+| Show or hide the toolbar | **Ctrl+F1** |
 | Restore the default arrangement | **Ctrl+Shift+0** |
 
 Three resets are easy to confuse: **Ctrl+0** resets the text size, **Reset** in the format bar resets fonts and colours, and **Ctrl+Shift+0** resets the panels. None of them clears a terminal.
+
+![Two saved layouts](images/layouts.webp)
 
 **Layouts** saves a set of open tabs under a name and opens it again. It reconnects the sessions but does not restore running programs or earlier output.
 
 ## Themes
 
-Choose one of 12 themes in **Settings → General**. **System** follows the light or dark mode of Windows. The terminal colours follow the theme, or you can choose them separately.
+Open **View → Theme** and click a picture. The window changes at once. **System** follows the light or dark mode of Windows. The terminal colours follow the theme, or you can choose them separately in the same window.
 
-![Themes and terminal colours in Settings](images/settings-general.webp)
+![The theme window with all 22 themes](images/theme-gallery.webp)
+
+Ten themes also change the shapes of tabs, buttons and the info line:
+
+| Style | Themes |
+|---|---|
+| **Flat**, surfaces without lines | Graphite (neutral grey), Pine (quiet green) |
+| **Lines**, like a printed page | Paper (warm white), Ink (black on white), Clear sight (safe for colour blindness) |
+| **Round** | Arctic (cool white), Deep sea (navy and teal) |
+| **Blocks** | Ember (warm dark, amber), Blueprint (blue on a grid) |
+| **Glow** | Aurora (violet and green) |
+
+![All 22 themes](images/themes.webp)
 
 ![The workspace in the Windows light theme](images/theme-light.webp)
 
-If Windows uses a high-contrast mode, DVSynq follows it.
+If Windows uses a high-contrast mode, DVSynq follows it. You can also set the theme in **Settings → General**.
+
+![Themes and terminal colours in Settings](images/settings-general.webp)
+
+## Details or clean look
+
+The switch beside **AI ON** at the top changes between two looks. So does `clean look` in the [box at the top](getting-started.md#the-box-at-the-top).
+
+| | **DETAILS** | **CLEAN** |
+|---|---|---|
+| Tabs | Two lines with all facts | One thin line with the one fact that matters most now |
+| Info line and frame | Shown | Hidden, so the terminal gets the room |
+| **PROD**, **ROOT**, state of the connection | Shown | Shown |
+
+![Details: two lines on each tab, with the Kubernetes context, a running command and a failed one](images/tabs-details.webp)
+
+![Clean: thin tabs with one fact each](images/tabs-clean.webp)
+
+### Facts on the tabs
+
+The facts change while you work, also on tabs in the background. In the clean look the first one that applies is shown.
+
+| Fact | Meaning |
+|---|---|
+| **ROOT** | You are root there |
+| **✖ 1 helm upgrade** | The last command failed, with its exit code |
+| **▶ helm upgrade 1 m 12 s** | A command runs for more than 3 seconds |
+| **⇄ 1/2** | One of two port forwards does not run |
+| **3 errors** | Lines with an error in the last output |
+| **⎈ london-k8s / shop** | Kubernetes context and namespace |
+| **↪ web-gw-1** | You went further, to another host |
+| **⑂ main** | Git branch, if your prompt shows it |
+| **⏱ 2 m 5 s** | The last command took more than 15 seconds |
+
+Point at a tab for all of them in words. **Right-click a tab → Shown on the tabs** chooses the facts. Exit codes need a shell that reports them, see [below](#info-line).
+
+### Kubernetes context and namespace
+
+The tab shows what is **set** in that shell: what `kubectl` uses without `--context` and `-n`. Options of a single command do not change it. DVSynq never asks a cluster and never types anything for it. It knows it from:
+
+1. **Your shell**, if you turn that on. This is exact, also after an alias, a script or another `KUBECONFIG`. **Right-click a tab → Kubernetes context → Show the current Kubernetes context on the tab, exactly**, then press Enter. The line runs `kubectl config view` before each prompt. That reads your kubeconfig file, does not contact the cluster, and takes a moment (about 0.05 to 0.1 seconds). It lasts until you close that shell. Add the line to `~/.bashrc` or `~/.zshrc` to keep it.
+2. **The output of commands**: `use-context`, `set-context --current`, `get-contexts`, `current-context`, `kubectx`, `kubens`, `oc project`. An alias that prints nothing is not noticed.
+3. **Your prompt**, if it shows the context, as kube-ps1 and starship do.
+
+| You see | Meaning |
+|---|---|
+| ⎈ london-k8s / shop | Certain: from your shell or your prompt |
+| *⎈ london-k8s / shop*, underlined | Last seen in an output, or used by your last command |
+| ⎈ london-k8s / shop **?** | It may have changed since, for example by a switch in another terminal with the same kubeconfig |
+| ⎈ london-k8s / **?** | The namespace is not known |
+
+> Look at the context in the command itself before you change something in production. In `tmux` and `screen` the report of the shell does not reach DVSynq.
+
+## Info line
+
+The line above each terminal tells you where you are and what happened. Items that do not apply are hidden.
+
+![The info line: ONLINE, the session, user, host and folder, the Kubernetes context, the last command, errors, a graph of the output, its speed, the time online and the size](images/futuristic.webp)
+
+| Item | Meaning | Click |
+|---|---|---|
+| **ONLINE**, **LINKING**, **SIGN IN**, **OFFLINE**, **FAILED** | State of the connection | |
+| **PRODUCTION**, **ROOT** | A [production system](devops-tools.md#production-guard), or you are root here | |
+| Session | Its name | Settings of this terminal |
+| `user@host:folder` | From your prompt. **↪** means that you went further, to another host | Folder commands, file transfer |
+| **⑂** | Git branch, if your prompt shows it | Git commands |
+| **⎈** | Kubernetes [context and namespace](#kubernetes-context-and-namespace) | Kubernetes commands and panel |
+| **▶**, **⏱**, **✔**, **✖ 2** | Running command with its time; time of the last one; success; exit code | Its output as a table |
+| **2 errors** | Lines with an error in the last output | Go to the last one |
+| **⇄ 2/3** | Two of three port forwards run | Test the tunnels |
+| **via** | Jump host or proxy | |
+| **● REC**, **▤ LOG** | A macro is recorded, a log is written | Stop it |
+| Graph, **↓**, **UP**, 142×43 | Output of the last 40 seconds, its speed, time since you signed in, columns and lines | |
+
+- **Right-click** the line to choose its items. Turn it off in **View → Info line**.
+- In the grid and split views the main facts are in the header of each terminal. The tooltip of a tab has them too.
+- A click never runs a command. Commands open filled in, and you decide.
+- DVSynq reads the prompt, your typed commands and the output in its own window. It runs nothing on your server for the line. An unusual prompt shows less.
+
+**Exit codes** need a shell that reports them. For bash, open **Tools → Commands**, search for `exit codes` and run the line. It lasts until you close that shell. Add it to `~/.bashrc` to keep it. Shells that send the codes of iTerm2 or VS Code work without it.
 
 ## Futuristic look
 
-Every terminal has a thin live header, glowing corners and a glowing cursor in the colours of the theme.
-
-![A terminal with the live header: ONLINE, the session, the Kubernetes context, the time of the last command, a graph of the output, its speed, the time online and the size](images/futuristic.webp)
-
-| Part of the header | Meaning |
-|---|---|
-| **ONLINE**, **LINKING**, **SIGN IN**, **OFFLINE**, **FAILED** | State of the connection |
-| Graph | Output of the last 40 seconds |
-| **↓** | Output per second |
-| **UP** | Time since you signed in |
-| **PRODUCTION** | The session is a [production system](devops-tools.md#production-guard) |
-| **⎈** | Kubernetes context and namespace of your last `kubectl`, `helm` or `flux` command |
-| **⏱** | Time of the last command |
-| 142×43 | Columns and lines of the terminal |
-
-DVSynq counts these values in its own window. It runs nothing on your server for them.
-
-Turn the look off or on in **View → Futuristic look** or in **Settings → General**. High contrast always uses the plain look. If Windows is set to show no animations, nothing moves.
+Some themes, such as DVSynq and Aurora, add glowing corners, a faint grid and a glowing cursor. Turn this off or on in **View → Futuristic look** or in **Settings → General**. High contrast always uses the plain look. If Windows is set to show no animations, nothing moves.
 
 ## Tab colours
 
@@ -53,8 +129,8 @@ Every tab gets its own colour. **Settings → General → Tab colours** can use 
 
 DVSynq colours errors red, warnings yellow and success green. Change the rules in **Settings → Highlighting**.
 
-## Command palette
+![Highlighting rules in Settings](images/settings-highlighting.webp)
 
-**Ctrl+Shift+P** finds any action, session, snippet or theme by name.
+## Command bar, format bar, toolbar
 
-![The command palette listing themes](images/command-palette.webp)
+They are off at first. Turn them on in **View**. DVSynq remembers your choice. To start every time with the slim window, keep **Always start in the slim view** on in **Settings → General**. The toolbar is then hidden at each start, and the bars you chose stay.

@@ -1,6 +1,6 @@
 # Files and settings
 
-Your data is in `%APPDATA%\DVSynq`. **File → Open data folder** opens it. To use another folder, set the environment variable `DVSYNQ_HOME` or start `DVSynq.exe --data-dir D:\DVSynqData`.
+Your data is in `%APPDATA%\DVSynq`. **Help → Open data and log folder** opens it. To use another folder, set the environment variable `DVSYNQ_HOME` or start `DVSynq.exe --data-dir D:\DVSynqData`.
 
 | File or folder | Contents |
 |---|---|

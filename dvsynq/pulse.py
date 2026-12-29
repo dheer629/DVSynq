@@ -1,4 +1,4 @@
-"""DVSynq Pulse - infrastructure monitoring for every open session.
+"""Health - infrastructure monitoring for every open session.
 
 One read-only probe per host, typed into its terminal, only when the user presses Probe now:
 load vs CPU count, memory, root/var disk, uptime, failed systemd units. Plus link latency, tunnel state

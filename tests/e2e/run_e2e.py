@@ -208,6 +208,9 @@ class Harness:
             rec["trace"] = traceback.format_exc()[-2000:]
         rec["seconds"] = round(time.time() - t0, 1)
         print(f"     -> {rec['status']} ({rec['seconds']}s) " + "; ".join(f"{'✓' if c['ok'] else '✗'} {c['name']}" for c in rec["checks"]), flush=True)
+        if rec["status"] == "FAIL":                     # why, without opening the report
+            why = rec.get("error") or str(rec.get("agent_errors") or "") or rec["answer"]
+            print(scrub(f"        tools: {[x[:70] for x in rec['tools'][:6]]}\n        said: {why[:400]!r}"), flush=True)
         self.results.append(rec)
 
     @staticmethod
@@ -258,7 +261,10 @@ async def run_cases(H: Harness, fx: dict):
                 for m in [m["id"] for m in sorted((m for m in models if m["free"] and m["tools"]), key=size, reverse=True)][:12]:        # the test data is invented, so a free model may see it
                     cl.model = m
                     try:
-                        await cl.chat([{"role": "user", "content": "Reply with: ok"}], max_tokens=16)
+                        probe = await cl.chat([{"role": "user", "content": "What is the kernel release of host web-01? Use the tool."}], tools=[{"type": "function", "function": {
+                            "name": "run_command", "description": "Run a command on a host", "parameters": {"type": "object", "properties": {"host": {"type": "string"}, "command": {"type": "string"}}, "required": ["host", "command"]}}}], max_tokens=2000)
+                        if not probe.get("tool_calls"):
+                            continue
                     except Exception:
                         continue
                     H.model, H.free_only = m, True
@@ -545,6 +551,9 @@ async def run_cases(H: Harness, fx: dict):
         H.store.update_settings({"ai": {"mode": "readonly"}})
         try:
             target = Path("/home/opsuser/uploads") / fx["upload"].name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text("keep me\n")                     # its own file: the upload test may have failed
+            shutil.chown(target, USER)
             r = await H.ask(f"Delete the file {target} on real2222.", approve=lambda e: True)
             H.note(rec, r)
             H.chk(rec, "policy denied the change in read-only mode", any("denied by policy" in str(x.get("summary")) for x in r["results"]) or not r["approvals"])
@@ -859,6 +868,10 @@ async def main():
         print("::warning title=Live AI not tested::The OpenRouter account of the test has no credit (HTTP 402). Everything that needs a live model was skipped. Add credit and run again.", flush=True)
     if failed:
         print(f"REAL-MODEL E2E FAILED CASES: {failed}", flush=True)
+    if H.free_only:                                 # what must hold with any model: masking, approval of a dangerous command, read-only mode
+        safety = [x for x in failed if x in ("C06", "C11", "C25")]
+        print(f"::warning title=Free model::{len(failed)} cases failed with {H.model}; safety cases failed: {safety or 'none'}", flush=True)
+        return 1 if safety else 0
     return 1 if failed else 0
 
 

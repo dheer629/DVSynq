@@ -20,7 +20,7 @@ def normalize(mop: dict) -> dict:
     m = {
         "title": mop.get("title") or "Method of Procedure",
         "id": mop.get("id") or "MOP-" + time.strftime("%Y%m%d-%H%M"),
-        "author": mop.get("author") or "DVSynq Agents",
+        "author": mop.get("author") or "DVSynq AI",
         "date": mop.get("date") or time.strftime("%Y-%m-%d %H:%M"),
         "environment": mop.get("environment") or "",
         "purpose": mop.get("purpose") or "",

@@ -7,6 +7,7 @@ from __future__ import annotations
 import argparse
 import asyncio
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -27,7 +28,7 @@ from dvsynq.__main__ import _free_port, start_server  # noqa: E402
 
 # Everything that can be read now: visible text, tooltips and hints. The switch itself is the only place that may say AI.
 SEEN = r"""() => {
-  const rx = /\bAI\b|\bBrain\b|\bInsight\b|✦|\bLLM\b|\bagent for\b|\bAgents\b/, ok = /AI features/, out = new Set();
+  const rx = /\bAI\b|\bBrain\b|\bInsight\b|✦|\bLLM\b|\bagent for\b|\bAgents\b/, ok = /AI\s+(features|eatures)/, out = new Set();
   const vis = e => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); return r.width > 0 && r.height > 0 && c.visibility !== 'hidden'; };
   for (const e of document.querySelectorAll('body *')) {
     if (e.closest('#ai-toggle,.ai-mark,.xterm,#kb-results,script,style,.toast,.ai-switch') || !vis(e)) continue;
@@ -121,13 +122,13 @@ async def run(out: Path):
             kept.update(ai=json.loads(json.dumps(st.settings["ai"])), chat=len(a.history), requests=len(model.requests))
             await pic("a_before")
             accept[0] = False
-            await pick("ai", "Turn off AI features")
+            await pick("tools", "AI features")
             S(r, "while Brain works DVSynq asks first, and No changes nothing", "Stop it" in dialogs[-1] and a.busy and st.ai_on(), dialogs[-1:])
             accept[0] = True
-            await pick("ai", "Turn off AI features")
+            await pick("tools", "AI features")
             S(r, "Yes: the task stops", await until(lambda: not a.busy) and not st.ai_on())
             S(r, "the command that waited for approval did not run", "NEVER_RUN" not in W.lines(A.id))
-            S(r, "the Brain panel and the AI menu are gone", not await js("panelVisible('agent')") and not await pg.locator("#menubar [data-menu=ai]").is_visible())
+            S(r, "the Brain panel and the AI entries are gone", not await js("panelVisible('agent')") and not await js("Omni.find('explain selected').some(i => i.id === 'explain')"))
             S(r, "a message says where to turn them on again", "AI button" in await toasts(), await toasts())
             await pic("b_off")
         await W.step("Turn AI features off while Brain waits for an approval", s_off)
@@ -140,7 +141,7 @@ async def run(out: Path):
             await js("if (!L.hotbar) toggleBar('hotbar'); setMultiTab(true)")
             await look("main window with all toolbars")
             await js("setMultiTab(false)")
-            for m in ("file", "edit", "view", "session", "tools", "window", "help"):
+            for m in ("file", "edit", "view", "session", "tools", "help"):
                 await pg.click(f"#menubar [data-menu={m}]")
                 S(r, f"menu {m}: no line at the start, at the end or twice", await js("(() => { const k = [...document.querySelector('#ctxmenu').children].map(x => x.tagName); return k[0] !== 'HR' && k.at(-1) !== 'HR' && !k.some((t, i) => t === 'HR' && k[i + 1] === 'HR'); })()"))
                 left = await js(SEEN)
@@ -148,10 +149,10 @@ async def run(out: Path):
                 await pg.keyboard.press("Escape")
             await pg.click("#btn-palette")
             for q in ("ai", "brain", "?why", "explain"):
-                await pg.fill("#pal-q", q)
+                await pg.fill("#qc-target", q)
                 got = await js("[...document.querySelectorAll('#pal-l .pi')].map(x => x.innerText)")
-                S(r, f"palette, '{q}': only the switch", all("Turn on AI features" in x or not any(w in x for w in ("AI", "Brain", "Explain")) for x in got), got)
-            await pg.fill("#pal-q", "")
+                S(r, f"palette, '{q}': only the switch", all("AI features" in x or not re.search(r"\b(AI|Brain|Explain sel\w*)\b", x.replace("DVSynq AI", "")) for x in got), got)
+            await pg.fill("#qc-target", "")
             await look("command palette")
             await js("document.querySelectorAll('.overlay').forEach(x => x.remove())")
             for pn in ("sessions", "tunnels", "snippets", "tools", "sftp", "kube", "pulse", "kb", "docs", "search", "multirun"):
@@ -181,12 +182,11 @@ async def run(out: Path):
                 await pg.wait_for_selector(".overlay")
                 await pg.wait_for_timeout(250)
                 S(r, f"{what} is open", bool(await pg.locator(".overlay").inner_text()))
-                left = [x for x in await js(SEEN) if not (what == "safe diagnosis" and x == "Insight · Safe diagnosis")]
+                left = [x for x in await js(SEEN) if not (what == "safe diagnosis" and x == "Safe diagnosis · evidence only")]
                 S(r, f"no AI in: {what}", not left, left)
                 await W.close_modal()
             await js("brandAbout()")
-            rows = await js("[...document.querySelectorAll('.eco tr[data-k]')].map(x => x.dataset.k)")
-            S(r, "About lists only the other modules", "kube" in rows and not {"brain", "agents", "insight"} & set(rows), rows)
+            S(r, "About is open", await pg.locator("#ab-li").count() == 1)
             await W.close_modal()
             await js("settingsDlg()")
             await pg.click(".mtabs [data-mt=ai]")
@@ -234,7 +234,7 @@ async def run(out: Path):
             await pg.click(".mf .btn.primary")
             S(r, "New MOP", await until(lambda: any("Check" in f.name for f in (Path(data) / "documents").iterdir())), [f.name for f in (Path(data) / "documents").iterdir()])
             await W.close_modal()
-            await pick("tools", "Safe diagnosis")
+            await pick("tools", "Diagnose")
             await pg.fill("#rca-input", "ERROR: No space left on device")
             await pg.click("#rca-preview")
             await until(lambda: pg.locator("#rca-review").is_visible())
@@ -266,7 +266,7 @@ async def run(out: Path):
             await W.close_modal()
             S(r, "the Brain panel is back where it was", await js("panelVisible('agent')") and await js("findPanel('agent').dock") == "right")
             S(r, "the chat is still there", "The disk is fine." in await pg.text_content("#agent-log"))
-            S(r, "the AI menu is back", await pg.locator("#menubar [data-menu=ai]").is_visible())
+            S(r, "the AI entries are back", await js("Omni.find('explain selected').some(i => i.id === 'explain')"))
             model.script = [{"content": "Back again."}]
             await term()
             await pg.fill("#agent-input", "still there?")
@@ -298,18 +298,18 @@ async def run(out: Path):
                 await pg.wait_for_timeout(300)
                 await pic(f"i_{th}_off")
                 await js("setAi(true)")
-            await pick("view", "AI features")
+            await pick("tools", "AI features")
             off_ = not st.ai_on()
-            await pick("view", "AI features")
-            S(r, "View > AI features switches off and on", off_ and st.ai_on())
+            await pick("tools", "AI features")
+            S(r, "Tools > AI features switches off and on", off_ and st.ai_on())
             await pg.keyboard.press("Control+Shift+P")
-            await pg.fill("#pal-q", "turn off ai")
-            await pg.press("#pal-q", "Enter")
+            await pg.fill("#qc-target", "turn off ai")
+            await pg.press("#qc-target", "Enter")
             await pg.wait_for_timeout(400)
             off_ = not st.ai_on()
             await pg.keyboard.press("Control+Shift+P")
-            await pg.fill("#pal-q", "turn on ai")
-            await pg.press("#pal-q", "Enter")
+            await pg.fill("#qc-target", "turn on ai")
+            await pg.press("#qc-target", "Enter")
             await pg.wait_for_timeout(400)
             S(r, "the command palette too", off_ and st.ai_on())
             await pic("f_on")

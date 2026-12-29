@@ -2,7 +2,7 @@
 
 [Test report](README.md) · 10 test cases
 
-## TC-304 Reject with a note
+## TC-329 Reject with a note
 
 **✅ Passed** · 0.7 s
 
@@ -15,9 +15,9 @@
 - ✅ the note reaches the AI and the command did not run
 - ✅ the note is shown in the chat
 
-![TC-304: Reject with a note](images/tc-304.webp)
+![TC-329: Reject with a note](images/tc-329.webp)
 
-## TC-305 Approve read-only commands for this task
+## TC-330 Approve read-only commands for this task
 
 **✅ Passed** · 0.9 s
 
@@ -33,11 +33,11 @@
 - ✅ a change still asks, without that option
 - ✅ Alt+N rejects
 
-![TC-305: Approve read-only commands for this task](images/tc-305.webp)
+![TC-330: Approve read-only commands for this task](images/tc-330.webp)
 
-## TC-306 Every command explained; copy it, save it, save the chat
+## TC-331 Every command explained; copy it, save it, save the chat
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -59,9 +59,9 @@
 - ✅ Save whole chat to Downloads (Markdown)
 - ✅ Save all commands + summaries
 
-![TC-306: Every command explained; copy it, save it, save the chat](images/tc-306.webp)
+![TC-331: Every command explained; copy it, save it, save the chat](images/tc-331.webp)
 
-## TC-307 Brain opens sessions only after approval, several with one card
+## TC-332 Brain opens sessions only after approval, several with one card
 
 **✅ Passed** · 2.1 s
 
@@ -81,9 +81,9 @@
 - ✅ already open: the card says so
 - ✅ rejected: no new tab
 
-![TC-307: Brain opens sessions only after approval, several with one card](images/tc-307.webp)
+![TC-332: Brain opens sessions only after approval, several with one card](images/tc-332.webp)
 
-## TC-308 Stay on the current tab, ask before another one
+## TC-333 Stay on the current tab, ask before another one
 
 **✅ Passed** · 2.6 s
 
@@ -106,11 +106,11 @@
 - ✅ reading another tab's screen asks too
 - ✅ after Allow it is read
 
-![TC-308: Stay on the current tab, ask before another one](images/tc-308.webp)
+![TC-333: Stay on the current tab, ask before another one](images/tc-333.webp)
 
-## TC-309 Colour code: safe, check first, not safe
+## TC-334 Colour code: safe, check first, not safe
 
-**✅ Passed** · 4.3 s
+**✅ Passed** · 4.4 s
 
 **Steps**
 
@@ -131,9 +131,9 @@
 - ✅ approval card for 'rm -rf /srv/x' is danger
 - ✅ approval card for 'touch /tmp/x' is check
 
-![TC-309: Colour code: safe, check first, not safe](images/tc-309.webp)
+![TC-334: Colour code: safe, check first, not safe](images/tc-334.webp)
 
-## TC-310 AI commands are shown in the target terminal and run only after approval (auto and ask)
+## TC-335 AI commands are shown in the target terminal and run only after approval (auto and ask)
 
 **✅ Passed** · 2.6 s
 
@@ -154,9 +154,9 @@
 - ✅ ask: after approval it runs in the visible terminal
 - ✅ ask: it ran once, only in ALPHA
 
-![TC-310: AI commands are shown in the target terminal and run only after approval (auto and ask)](images/tc-310.webp)
+![TC-335: AI commands are shown in the target terminal and run only after approval (auto and ask)](images/tc-335.webp)
 
-## TC-311 Approval modes: readonly / ask (reject + approve) / auto / dangerous
+## TC-336 Approval modes: readonly / ask (reject + approve) / auto / dangerous
 
 **✅ Passed** · 5.6 s
 
@@ -175,9 +175,9 @@
 - ✅ auto: approved command ran
 - ✅ auto: dangerous command (rm -rf) STILL needs approval + impact warning
 
-![TC-311: Approval modes: readonly / ask (reject + approve) / auto / dangerous](images/tc-311.webp)
+![TC-336: Approval modes: readonly / ask (reject + approve) / auto / dangerous](images/tc-336.webp)
 
-## TC-312 Privacy masking on / off
+## TC-337 Privacy masking on / off
 
 **✅ Passed** · 2.2 s
 
@@ -191,9 +191,9 @@
 - ✅ privacy ON: IMSI never leaves the PC (pseudonymised)
 - ✅ privacy OFF: sent as typed
 
-![TC-312: Privacy masking on / off](images/tc-312.webp)
+![TC-337: Privacy masking on / off](images/tc-337.webp)
 
-## TC-313 Access: start token, no secrets in the window's data, no path escape
+## TC-338 Access: start token, no secrets in the window's data, no path escape
 
 **✅ Passed** · 0.0 s
 
