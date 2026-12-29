@@ -30,7 +30,7 @@ ul{{margin:4px 0 8px;padding-left:20px}} li.ok{{color:#0f7b0f}} li.bad{{color:#c
 footer{{text-align:center;color:#767676;padding:20px;font-size:12px}}</style></head><body>
 <header><h1>{e(d.get("title") or "DVSynq: real-data UI feature sweep")}</h1>
 <div class=meta>The real app ran in Chrome against a real OpenSSH host: 127.0.0.1:2222 has forwarding on and :2223 is hardened with AllowTcpForwarding no. The data was real: log files, configs and SFTP uploads.
-Every step clicks and types like a user, then checks the result against ground truth (the remote files, the app's backend state, real traffic through the tunnels). {e(d['started'])} · {e(d['platform'])} · page JS errors: {len(d['page_errors'])}</div></header>
+Every step clicks and types like a user, then checks the result against ground truth (the remote files, the app's backend state, real traffic through the tunnels). {e(d['started'])} · {e(d.get('platform', ''))} · page JS errors: {len(d['page_errors'])}</div></header>
 <main><div class=kpis><div class=kpi><b class=PASS>{c['PASS']}</b>passed</div><div class=kpi><b class=FAIL>{c['FAIL']}</b>failed</div><div class=kpi><b>{len(d['steps'])}</b>steps</div></div>
 {''.join(rows)}</main><footer>DVSynq · built by Dheeraj</footer></body></html>"""
 (out / "index.html").write_text(page, encoding="utf-8")

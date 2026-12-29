@@ -110,6 +110,8 @@ async def run(out: Path, data: Path):
             (root / "z").write_text(f"export ZSH={HOME}/omz DISABLE_AUTO_UPDATE=true DISABLE_UPDATE_PROMPT=true ZSH_DISABLE_COMPFIX=true ZSH_COMPDUMP=/tmp/.zcd_ops; plugins=(git); unsetopt PROMPT_SP; ZSH_THEME=$TH; source $ZSH/oh-my-zsh.sh; PROMPT_EOL_MARK=''; precmd_functions+=(dv_ready); dv_ready() {{ print -Pn '\\e]2;READY\\a' }}\n")
             ops(f"mkdir -p {HOME}/zd")
             subprocess.run(["sudo", "install", "-o", USER, str(root / "z"), str(HOME / "zd/.zshrc")], check=True)
+            (root / "ze").write_text("skip_global_compinit=1\n")          # else zsh asks about folders that others may write to, as on GitHub's machines
+            subprocess.run(["sudo", "install", "-o", USER, str(root / "ze"), str(HOME / "zd/.zshenv")], check=True)
             await type_(f"cd {HOME}/shop; clear\n")
             shown, wrong, full, mixed, known = {"who": 0, "git": 0, "dir": 0}, [], [], [], 0
             for th in themes:
