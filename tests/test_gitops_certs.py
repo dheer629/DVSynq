@@ -3,6 +3,7 @@ import datetime as dt
 import socket
 import ssl
 import subprocess
+import sys
 import threading
 
 import pytest
@@ -13,6 +14,7 @@ from cryptography.x509.oid import NameOID
 
 from dvsynq import certs, gitops, kube
 
+shell = pytest.mark.skipif(sys.platform == "win32", reason="this part runs on the Linux host, not on Windows")
 NOW = dt.datetime(2026, 12, 2, 5, 0, tzinfo=dt.timezone.utc)
 
 
@@ -98,6 +100,7 @@ def test_every_part_uses_the_same_cluster():
             assert "london-k8s" in c and "2>/dev/null" not in c and (want in c or k == "nodes"), c
 
 
+@shell
 def test_pods_that_are_not_ready():
     rows = "web-0 2/4 Running 0 5d x\nweb-1 4/4 Running 0 5d x\njob-1 0/1 Completed 0 5d x\nbad-1 0/1 CrashLoopBackOff 14 (2m ago) 5d x\nnew-1 0/1 Pending 0 1m x\n"
     for ns in ("shop", ""):
@@ -205,18 +208,24 @@ def test_real_connection(tmp_path):
     p, trust = certs.fetch("127.0.0.1", port, "shop.example.net", 5)
     r = certs.inspect(p, "shop.example.net", trust)
     assert len(r["chain"]) == 2 and trust and "Shop Root is not known" in texts(r), (trust, texts(r))
+    if sys.platform != "win32":
+        seen_from_a_host(port, p)
+    srv.close()
+    with pytest.raises(ValueError, match="Nothing listens|does not answer"):          # Windows waits instead of refusing
+        certs.fetch("127.0.0.1", port, "", 2)
+
+
+def seen_from_a_host(port, p):
     cmd = certs.host_command("127.0.0.1", port, "shop.example.net")
     out = subprocess.run(["bash", "-c", cmd], capture_output=True, text=True, timeout=20).stdout
     p2, trust2 = certs.from_host(out)
     assert p2.replace(b"\n", b"") == p.replace(b"\n", b"") and trust2 and "PRIVATE" not in out
-    srv.close()
-    with pytest.raises(ValueError, match="Nothing listens"):
-        certs.fetch("127.0.0.1", port, "", 2)
-    out = subprocess.run(["bash", "-c", certs.host_command("127.0.0.1", port)], capture_output=True, text=True, timeout=20).stdout
+    out = subprocess.run(["bash", "-c", certs.host_command("127.0.0.1", 9)], capture_output=True, text=True, timeout=20).stdout
     with pytest.raises(ValueError, match="nothing listens"):
         certs.from_host(out)
 
 
+@shell
 def test_secrets_of_a_namespace(tmp_path):
     """The shell part runs for real; kubectl is replaced by its output."""
     import base64
