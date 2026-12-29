@@ -116,7 +116,14 @@ jobs:
             else gh release create "v$VER" --latest --title "DVSynq AI $VER" --notes "$NOTES" --target "$GITHUB_SHA"; fi
           fi
           shopt -s nullglob
-          gh release upload "v$VER" dist/DVSynq-Setup-*.exe dist/DVSynq-Windows-*.zip dist/DVSynq-BuildKit-*.zip dist/DVSynq-runtime-win64-py312.zip dist/DVSynq-User-Guide-* dist/SHA256SUMS.txt --clobber
+          # one file after the other, each up to five times: a slow upload must not leave a release without its installer
+          for f in dist/DVSynq-Setup-*.exe dist/DVSynq-Windows-*.zip dist/DVSynq-User-Guide-* dist/SHA256SUMS.txt dist/DVSynq-BuildKit-*.zip dist/DVSynq-runtime-win64-py312.zip; do
+            for n in 1 2 3 4 5; do
+              if gh release upload "v$VER" "$f" --clobber; then break; fi
+              if [ "$n" = 5 ]; then echo "::error::upload failed: $f"; exit 1; fi
+              sleep $((n * 15))
+            done
+          done
 
   e2e-real:
     # Real end-to-end: real OpenSSH host + real OpenRouter model calls (secret OPENROUTER_API_KEY)
