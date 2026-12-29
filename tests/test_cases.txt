@@ -449,3 +449,9 @@ tabs|Context on the tab: other|Wait and check that nothing runs;Try zsh, kube-ps
 tabs|Live tabs: running|Run a command in a tab in the background;Let commands fail and print errors;Change the prompt to root on another host
 tabs|Clean look|Click the switch at the top;Run and fail a command;Reload the window;Click the switch again
 tabs|Live tabs: readable|Measure the contrast of every fact in all themes
+checks|Health sweep: nothing|Sweep a namespace with a half ready pod and failed Flux objects;Repeat it with an account that may not read nodes;Ask a cluster that does not answer
+checks|Find the blocker|Look for the blocker of three waiting objects;Type one of the next steps;Repeat it with limited rights and in an empty namespace
+checks|Certificates in the secrets|Read the certificates of a namespace;Look for keys and secret values on the screen
+checks|Certificate of an address|Check a chain, a wrong name and an expired one;Look from another host;Try a closed port, another protocol and text that is no address
+checks|Check YAML|Paste broken YAML inside a ConfigMap;Compare a Job with the version before;Attach several files;Run dvsynq check-yaml
+checks|The Kubernetes panel follows|Switch the context in the tab;Write another namespace

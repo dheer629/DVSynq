@@ -4,7 +4,7 @@
 
 ## TC-081 Sessions: sessions by folder, open LONDON over SSH
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -37,7 +37,7 @@
 
 ## TC-083 Session settings: all 25 pages, every field saved and restored
 
-**✅ Passed** · 6.7 s
+**✅ Passed** · 6.4 s
 
 **Steps**
 
@@ -158,7 +158,7 @@
 
 ## TC-086 Close on exit and warn before closing
 
-**✅ Passed** · 6.6 s
+**✅ Passed** · 6.3 s
 
 **Steps**
 
@@ -207,7 +207,7 @@
 
 ## TC-089 Credential vault: add, use, delete
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -244,7 +244,7 @@
 
 ## TC-091 Folder menu: new, rename, connect all, delete with or without sessions
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -265,7 +265,7 @@
 
 ## TC-092 Session menu, hover card, drag to a folder, filter
 
-**✅ Passed** · 24.8 s
+**✅ Passed** · 24.7 s
 
 **Steps**
 
@@ -357,7 +357,7 @@
 
 ## TC-097 Import SuperPuTTY Sessions.XML + PuTTY .reg together (Tools -> Import)
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -448,7 +448,7 @@
 
 ## TC-102 Configuration export: everything to one file, passwords encrypted with a passphrase
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -467,7 +467,7 @@
 
 ## TC-103 Configuration import: preview, wrong passphrase refused, merge restores sessions + passwords + settings, backup first
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -525,7 +525,7 @@
 
 ## TC-106 Layouts: save, load, delete
 
-**✅ Passed** · 2.7 s
+**✅ Passed** · 2.3 s
 
 **Steps**
 
@@ -563,7 +563,7 @@
 
 ## TC-108 Settings: all four pages, every setting saved, reloaded and used
 
-**✅ Passed** · 4.2 s
+**✅ Passed** · 3.9 s
 
 **Steps**
 
@@ -594,7 +594,7 @@
 
 ## TC-109 Settings that act on connecting: SFTP, logging, latency, confirm, default user
 
-**✅ Passed** · 6.7 s
+**✅ Passed** · 10.6 s
 
 **Steps**
 
@@ -614,7 +614,7 @@
 
 ## TC-110 Session window: saved list, connection type, forwards list, proxy test
 
-**✅ Passed** · 3.2 s
+**✅ Passed** · 3.1 s
 
 **Steps**
 

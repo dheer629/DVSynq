@@ -152,6 +152,14 @@ jobs:
           python -c "import xml.etree.ElementTree as ET; cases=ET.parse('platform.xml').findall('.//testcase'); assert len(cases)==4 and all(c.find('skipped') is None for c in cases)"
       - name: Real Kubernetes (kind) with a healthy deployment and a crash-looping pod
         run: sudo bash tests/e2e/setup_kind.sh
+      - name: Health sweep, blocker, certificates and YAML on the real cluster
+        if: always()
+        run: |
+          set +e
+          sudo env "PATH=$PATH" python tests/e2e/kube_fixture.py setup && sudo env "PATH=$PATH" python tests/e2e/checks_sweep.py --out e2e_out/checks
+          rc=$?
+          sudo chown -R "$USER" e2e_out
+          exit $rc
       - name: Every reading Kubernetes command on the real cluster, its output as a table
         if: always()
         run: |

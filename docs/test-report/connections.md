@@ -38,7 +38,7 @@
 
 ## TC-113 Quick connect understands host, port and ssh command forms
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -160,7 +160,7 @@
 
 ## TC-120 X11 forwarding with a real X server
 
-**✅ Passed** · 11.1 s
+**✅ Passed** · 11.0 s
 
 **Steps**
 
@@ -201,7 +201,7 @@
 
 ## TC-122 Automatic reconnect after the server drops the connection
 
-**✅ Passed** · 3.4 s
+**✅ Passed** · 3.2 s
 
 **Steps**
 
@@ -218,7 +218,7 @@
 
 ## TC-123 Duplicate tab + reconnect
 
-**✅ Passed** · 5.3 s
+**✅ Passed** · 5.2 s
 
 **Steps**
 

@@ -4,7 +4,7 @@
 
 ## TC-125 Two real SSH tabs with output
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -37,7 +37,7 @@
 
 ## TC-127 Terminal fits above the command bar (no hidden last line)
 
-**✅ Passed** · 3.3 s
+**✅ Passed** · 3.4 s
 
 **Steps**
 
@@ -102,7 +102,7 @@
 
 ## TC-130 Terminal menu: every entry, right-click paste
 
-**✅ Passed** · 7.2 s
+**✅ Passed** · 7.0 s
 
 **Steps**
 
@@ -128,7 +128,7 @@
 
 ## TC-131 Tab colours: every tab its own colour (tab, terminal frame, status bar) + Alt+number
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -200,7 +200,7 @@
 
 ## TC-135 Terminal typography, page view and local spelling
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -221,7 +221,7 @@
 
 ## TC-136 Format bar: − / + / size box / Ctrl± / Ctrl+wheel / Reset
 
-**✅ Passed** · 2.7 s
+**✅ Passed** · 2.6 s
 
 **Steps**
 
@@ -244,7 +244,7 @@
 
 ## TC-137 Format bar: bold, italic, underline, strike, fonts, spacing, colours, Save default
 
-**✅ Passed** · 6.9 s
+**✅ Passed** · 6.8 s
 
 **Steps**
 
@@ -341,7 +341,7 @@
 
 ## TC-142 Find in all tabs -> Search results panel (Notepad++ style)
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -416,7 +416,7 @@
 
 ## TC-146 Regex tester + save / copy output
 
-**✅ Passed** · 1.3 s
+**✅ Passed** · 1.2 s
 
 **Steps**
 
@@ -436,7 +436,7 @@
 
 ## TC-147 Session logging + log viewer
 
-**✅ Passed** · 0.1 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 
@@ -453,7 +453,7 @@
 
 ## TC-148 Session logs: open, analyze, folder
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -472,7 +472,7 @@
 
 ## TC-149 Screenshot of the current terminal
 
-**✅ Passed** · 4.6 s
+**✅ Passed** · 4.2 s
 
 **Steps**
 
@@ -490,7 +490,7 @@
 
 ## TC-150 Hide addresses, black out a part
 
-**✅ Passed** · 4.1 s
+**✅ Passed** · 3.9 s
 
 **Steps**
 
@@ -508,7 +508,7 @@
 
 ## TC-151 Screenshots of all tabs: PNG, PDF, attach
 
-**✅ Passed** · 7.6 s
+**✅ Passed** · 7.3 s
 
 **Steps**
 
@@ -530,7 +530,7 @@
 
 ## TC-152 Terminal with earlier output, copy
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 

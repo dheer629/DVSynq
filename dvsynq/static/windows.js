@@ -7,6 +7,7 @@ const FAMILIES = {
   commands: [["library", "Library", () => deck()], ["build", "Build a command", () => commandBuilder()], ["mine", "My commands", () => myCommands()], ["scripts", "Scripts", () => scriptsDlg()]],
   text: [["bench", "Workbench", () => textWorkbench()], ["filter", "Filter lines", () => filterDlg()], ["compare", "Compare tabs", () => compareDlg()], ["regex", "Regular expression", () => regexDlg()], ["jwt", "Token (JWT)", () => jwtDlg()]],
   mop: [["new", "Write a MOP", () => newMop()], ["check", "Check a MOP", () => mopCheck()], ["cheat", "Cheat sheet", () => newCheatsheet()]],
+  checks: [["yaml", "YAML", () => yamlCheck()], ["cert", "Certificate", () => certCheck()], ["mop", "MOP", () => mopCheck()]],
 };
 /** Puts the row of pages on top of a window. Returns the window. */
 function family(name, page, m) {

@@ -89,7 +89,7 @@
 
 ## TC-315 Check a MOP: Brain review, without AI, small window
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 

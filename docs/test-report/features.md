@@ -1,4 +1,4 @@
-# Features of DVSynq 1.5.2
+# Features of DVSynq 1.6.0
 
 [Test report](README.md)
 
@@ -12,9 +12,9 @@ This list is read from the running application, so nothing is missing. The tests
 | Edit | Copy, Paste, Select all, Find in this tab…, Find in all tabs…, Go to line…, Toggle bookmark, Clear scrollback, Pass Ctrl and Alt keys to shell |
 | View | Sessions, Tunnels, Snippets, File transfer, Kubernetes, Health, Memory, Documents, Tabs, Grid, Split vertical, Split horizontal, Info line, Command bar, Format bar, Toolbar, Focus terminals, Full screen, Reset view to default, Theme…, Futuristic look |
 | Session | Change Settings…, Tunnels / port forwarding…, Check tunnels, Duplicate session, Reconnect, Save as session…, Open file transfer for this session, Record macro, Start logging, Stop logging, Reopen closed tab, Close tab, Close all tabs |
-| Tools | Commands…, Multi-tab…, Last output as table or tree…, Text tools…, Screenshot of this terminal, Network tools…, New MOP…, Check a MOP…, New cheat sheet…, Brain…, Diagnose…, AI settings…, AI features |
+| Tools | Commands…, Multi-tab…, Last output as table or tree…, Text tools…, Screenshot of this terminal, Network tools…, New MOP…, Check a MOP…, Check YAML or a certificate…, New cheat sheet…, Brain…, Diagnose…, AI settings…, AI features |
 | Help | Help, Keyboard shortcuts, Show the key of every button, Releases and updates on GitHub, Open data and log folder, About DVSynq AI |
-| Box at the top only | Local shell, New folder…, Rename tab…, Tab colour…, Send Ctrl+C, Replace in copy…, Find next, Find previous, List bookmarks, Mark all matches, Clear marks, Save tab output to file, Copy all output, Screenshots of all tabs, Screenshot of the DVSynq window, Page view, Command builder…, My commands…, Scripts…, Open text file…, Filter lines (grep output)…, Compare tabs (diff)…, Regex tester…, JWT decoder…, New tunnel…, Mirror my typing to several terminals, Explain selected output, Safe diagnosis · Evidence only…, Ask Brain about the search results, Export chats…, Button bar, Search and text buttons, Clean look, Always show host/IP in the session tree, Always start in the minimal view, Find a tab…, Next tab, Previous tab, Next part of the window |
+| Box at the top only | Local shell, New folder…, Rename tab…, Tab colour…, Send Ctrl+C, Replace in copy…, Find next, Find previous, List bookmarks, Mark all matches, Clear marks, Save tab output to file, Copy all output, Screenshots of all tabs, Screenshot of the DVSynq window, Page view, Command builder…, My commands…, Scripts…, Open text file…, Filter lines (grep output)…, Compare tabs (diff)…, Regex tester…, JWT decoder…, New tunnel…, Mirror my typing to several terminals, Check a certificate…, Explain selected output, Safe diagnosis · Evidence only…, Ask Brain about the search results, Export chats…, Button bar, Search and text buttons, Clean look, Always show host/IP in the session tree, Always start in the minimal view, Find a tab…, Next tab, Previous tab, Next part of the window |
 
 ## Panels
 
@@ -208,7 +208,7 @@ Tools that reach a host, a file, a network or a program always ask first.
 | import_sessions | Import sessions. |
 | inspect_path | Inspect a path on this PC |
 | jwt_decode | Decode a JWT offline (Keycloak/Entra) |
-| k8s_health | One-shot Kubernetes health sweep (Sentinel-style) |
+| k8s_health | One-shot Kubernetes health sweep |
 | k8s_logs | Kubernetes pod logs by pod or label selector (all containers, timestamps, --previous for crash loops), optional grep and digest. |
 | kb_read | Read a knowledge-base document by doc id (text of PDF/Office docs too). |
 | kb_save | Save a CONFIRMED fix / procedure to the knowledge base as a learned article (markdown |
@@ -271,7 +271,9 @@ Tools that reach a host, a file, a network or a program always ask first.
 |---|---|
 | `dvsynq ai` | Chat with the AI assistant |
 | `dvsynq ask` | One question to the AI assistant |
+| `dvsynq cert` | certificate of an address: expiry, name, chain; exit code 1 when something is wrong |
 | `dvsynq check-mop` | check a procedure (MOP, runbook) without running anything; exit code 1 when something must be fixed |
+| `dvsynq check-yaml` | check YAML before a commit, without running anything; exit code 1 when something must be fixed |
 | `dvsynq config` | show dvsynq.yaml, or export / import the whole configuration |
 | `dvsynq connect` | open a session tab in DVSynq |
 | `dvsynq help` | Help |

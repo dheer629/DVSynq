@@ -269,7 +269,7 @@ async def run(out: Path):
                 if k in "vt":
                     await pic("_" + k)
                 await pg.keyboard.press("Escape")
-            S(r, "all menus together have at most 72 entries (120 before)", total <= 72, total)
+            S(r, "all menus together have at most 73 entries (120 before)", total <= 73, total)
             dup = await js("(() => { const x = Object.values(MENU_ITEMS).join(' ').split(' ').filter(i => i !== '-'); return x.filter((i, n) => x.indexOf(i) !== n); })()")
             S(r, "no entry is in two menus", not dup, dup)
             S(r, "every action has a name and an explanation", await js("Object.values(ACTIONS).every(a => a[1] && a[2] && typeof a[3] === 'function')"))

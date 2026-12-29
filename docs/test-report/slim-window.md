@@ -1,10 +1,10 @@
 # Slim window
 
-[Test report](README.md) · 27 test cases
+[Test report](README.md) · 33 test cases
 
 ## TC-372 The default window has few controls
 
-**✅ Passed** · 2.4 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -25,7 +25,7 @@
 
 ## TC-373 Start on a slow PC
 
-**✅ Passed** · 28.7 s
+**✅ Passed** · 28.9 s
 
 **Steps**
 
@@ -34,13 +34,13 @@
 
 **Checked results**
 
-- ✅ each of the 30 scripts may come late, the window still starts
+- ✅ each of the 31 scripts may come late, the window still starts
 
 ![TC-373: Start on a slow PC](images/tc-373.webp)
 
 ## TC-374 The box finds hosts, commands and actions
 
-**✅ Passed** · 5.0 s
+**✅ Passed** · 5.1 s
 
 **Steps**
 
@@ -76,7 +76,7 @@
 
 ## TC-375 The box connects
 
-**✅ Passed** · 3.3 s
+**✅ Passed** · 3.4 s
 
 **Steps**
 
@@ -143,7 +143,7 @@
 - ✅ Alt+S opens a menu that fits on the screen
 - ✅ Alt+T opens a menu that fits on the screen
 - ✅ Alt+H opens a menu that fits on the screen
-- ✅ all menus together have at most 72 entries (120 before)
+- ✅ all menus together have at most 73 entries (120 before)
 - ✅ no entry is in two menus
 - ✅ every action has a name and an explanation
 
@@ -209,7 +209,7 @@
 
 ## TC-380 Multi-tab: type, collect or mirror
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 0.7 s
 
 **Steps**
 
@@ -271,7 +271,7 @@
 
 ## TC-383 Actions that are only in the box
 
-**✅ Passed** · 2.8 s
+**✅ Passed** · 2.7 s
 
 **Steps**
 
@@ -293,7 +293,7 @@
 
 ## TC-384 Corner cases of the box and the slim view
 
-**✅ Passed** · 12.1 s
+**✅ Passed** · 12.0 s
 
 **Steps**
 
@@ -346,7 +346,7 @@
 
 ## TC-386 Prompts of all Oh My Zsh themes in a real repository
 
-**✅ Passed** · 197.5 s
+**✅ Passed** · 197.3 s
 
 **Steps**
 
@@ -356,8 +356,8 @@
 
 **Checked results**
 
-- ✅ 143 real zsh themes: the prompt is found in 93, user in 16, folder in 29, branch in 33
-- ✅ the typed command is read right in all 93, never mixed with the prompt or text on its right
+- ✅ 143 real zsh themes: the prompt is found in 93, user in 16, folder in 28, branch in 32
+- ✅ the typed command is read right in all 92, never mixed with the prompt or text on its right
 - ✅ never a wrong user, host, folder, branch or ROOT
 
 ![TC-386: Prompts of all Oh My Zsh themes in a real repository](images/tc-386.webp)
@@ -421,7 +421,7 @@
 
 ## TC-390 Compare: real changes, against git
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -436,7 +436,7 @@
 
 ## TC-391 Knowledge: the real Kubernetes documentation
 
-**✅ Passed** · 15.5 s
+**✅ Passed** · 14.7 s
 
 **Steps**
 
@@ -446,16 +446,16 @@
 
 **Checked results**
 
-- ✅ 1792 real pages are read in 4.8 s
+- ✅ 1792 real pages are read in 5.0 s
 - ✅ one more document: found after 0.3 s
 - ✅ search for the title of 300 pages: the page itself is among the first three for 300, first for 298
-- ✅ the slowest search takes 0.17 s
+- ✅ the slowest search takes 0.14 s
 
 ![TC-391: Knowledge: the real Kubernetes documentation](images/tc-391.webp)
 
 ## TC-392 MOP validator: real runbooks
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 
@@ -471,7 +471,7 @@
 
 ## TC-393 Context on the tab: from the output of commands
 
-**✅ Passed** · 9.0 s
+**✅ Passed** · 8.9 s
 
 **Steps**
 
@@ -500,7 +500,7 @@
 
 ## TC-394 Context on the tab: reported by the shell
 
-**✅ Passed** · 11.3 s
+**✅ Passed** · 11.4 s
 
 **Steps**
 
@@ -557,7 +557,7 @@
 
 ## TC-396 Live tabs: running, failed, root and another host
 
-**✅ Passed** · 12.4 s
+**✅ Passed** · 12.3 s
 
 **Steps**
 
@@ -623,3 +623,136 @@
 - ✅ the text can be read in every theme
 
 ![TC-398: Live tabs: readable in every theme](images/tc-398.webp)
+
+## TC-399 Health sweep: nothing looks healthy that was not checked
+
+**✅ Passed** · 1.6 s
+
+**Steps**
+
+1. Sweep a namespace with a half ready pod and failed Flux objects
+2. Repeat it with an account that may not read nodes
+3. Ask a cluster that does not answer
+
+**Checked results**
+
+- ✅ a pod that is running but only half ready is counted
+- ✅ Flux objects that are not ready are counted, in the cluster that was asked for
+- ✅ a program that is missing on the host is 'not checked', not a fault
+- ✅ the ones that are ready are not listed
+- ✅ no pill says 0 for a part that was not read
+- ✅ nodes that the account may not read: 'nodes ?', and why
+- ✅ ... the rest is still checked
+- ✅ a cluster that does not answer is never healthy
+- ✅ ... and the sweep stops instead of trying nine times
+
+![TC-399: Health sweep: nothing looks healthy that was not checked](images/tc-399.webp)
+
+## TC-400 Find the blocker of Flux and Helm
+
+**✅ Passed** · 1.7 s
+
+**Steps**
+
+1. Look for the blocker of three waiting objects
+2. Type one of the next steps
+3. Repeat it with limited rights and in an empty namespace
+
+**Checked results**
+
+- ✅ one object is named: the one at the start
+- ✅ what waits for it
+- ✅ the reason in plain words
+- ✅ since when
+- ✅ what Flux said is there too
+- ✅ the half ready pod is listed
+- ✅ the suspended but ready one is no blocker
+- ✅ next steps with their colour
+- ✅ a step is typed at the prompt and does not run
+- ✅ the same with an account for this namespace only
+- ✅ an empty namespace: no blocker, and no praise
+
+![TC-400: Find the blocker of Flux and Helm](images/tc-400.webp)
+
+## TC-401 Certificates in the secrets of a namespace
+
+**✅ Passed** · 1.4 s
+
+**Steps**
+
+1. Read the certificates of a namespace
+2. Look for keys and secret values on the screen
+
+**Checked results**
+
+- ✅ it asks for a namespace first
+- ✅ the expired certificate
+- ✅ a certificate used for a name that is not in it
+- ✅ a secret that is used and does not exist
+- ✅ no key and no secret value is on the screen
+- ✅ the same with an account for this namespace only
+
+![TC-401: Certificates in the secrets of a namespace](images/tc-401.webp)
+
+## TC-402 Certificate of an address
+
+**✅ Passed** · 1.2 s
+
+**Steps**
+
+1. Check a chain, a wrong name and an expired one
+2. Look from another host
+3. Try a closed port, another protocol and text that is no address
+
+**Checked results**
+
+- ✅ the chain, and the authority that is missing
+- ✅ the wrong name
+- ✅ an expired one, seen from the host
+- ✅ ... with the command in its terminal
+- ✅ nothing listens there
+- ✅ a port that speaks something else
+- ✅ text that is no address is refused
+
+![TC-402: Certificate of an address](images/tc-402.webp)
+
+## TC-403 Check YAML before a commit
+
+**✅ Passed** · 2.9 s
+
+**Steps**
+
+1. Paste broken YAML inside a ConfigMap
+2. Compare a Job with the version before
+3. Attach several files
+4. Run dvsynq check-yaml
+
+**Checked results**
+
+- ✅ broken YAML inside a ConfigMap, with the line of the file
+- ✅ a click shows the line in the file
+- ✅ a change of a Job that Kubernetes refuses
+- ✅ an allowed change: only shown
+- ✅ several files, the bad ones first
+- ✅ the report can be copied
+- ✅ nothing ran in the terminal for it
+- ✅ dvsynq check-yaml: exit code 1
+- ✅ ... and 0 for a good file
+
+![TC-403: Check YAML before a commit](images/tc-403.webp)
+
+## TC-404 The Kubernetes panel follows the tab
+
+**✅ Passed** · 0.1 s
+
+**Steps**
+
+1. Switch the context in the tab
+2. Write another namespace
+
+**Checked results**
+
+- ✅ context and namespace of the tab are filled in
+- ✅ what you wrote yourself stays
+
+![TC-404: The Kubernetes panel follows the tab](images/tc-404.webp)

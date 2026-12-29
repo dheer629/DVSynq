@@ -86,6 +86,8 @@ const ACTIONS = {
   mirror: ["Tools", "Mirror my typing to several terminals", "Every key goes to all checked tabs (MultiExec)", () => mirrorKeys(), { on: () => S.multiexec, k: "Ctrl+Shift+M", w: "multiexec broadcast keystrokes toggle" }],
   newMop: ["Tools", "New MOP…", "Write a procedure with steps, checks and rollback", () => newMop(), { w: "runbook procedure" }],
   checkMop: ["Tools", "Check a MOP…", "Find missing sections, blanks, unsafe commands and passwords in a procedure", () => mopCheck(), { w: "validate runbook procedure" }],
+  checkYaml: ["Tools", "Check YAML or a certificate…", "Before a commit: broken YAML, double keys, changes that Kubernetes refuses. Certificate of an address: expiry, name, chain", () => yamlCheck(), { w: "yml manifest helm flux values gitops lint indentation immutable" }],
+  checkCert: ["Tools", "Check a certificate…", "Expiry, names and chain of an address, from this PC or from a host", () => certCheck(), { w: "tls ssl x509 https expiry expired openssl" }],
   cheatsheet: ["Tools", "New cheat sheet…", "A short list of commands to print or keep", () => newCheatsheet()],
   // ---- AI
   brain: ["Brain (AI)", "Brain…", "Ask about what is on your screen. Every command waits for your approval", () => togglePanel("agent"), { ai: 1, on: () => panelVisible("agent"), k: "Ctrl+Shift+A", w: "ai assistant agent chat dvsynq" }],
@@ -153,7 +155,7 @@ const MENU_ITEMS = {
   edit: "copy paste selectAll - find findAll goLine bookmark - clear shellKeys",
   view: "pSessions pTunnels pSnippets pFiles pKube pHealth pMemory pDocs - vTabs vGrid vSplitV vSplitH - infoLine cmdbar formatBar toolbar - focus fullScreen resetView - theme futuristic",
   session: "tabSettings tabTunnels checkTunnels - duplicate reconnect saveAsSession tabFiles - macro logStart logStop - reopenTab closeTab closeAll",
-  tools: "commands multiTab outputView textTools shotTab network - newMop checkMop cheatsheet - brain diagnose aiSettings aiOn",
+  tools: "commands multiTab outputView textTools shotTab network - newMop checkMop checkYaml cheatsheet - brain diagnose aiSettings aiOn",
   help: "help shortcuts showKeys - updates dataDir - about",
 };
 // No button on the menu bar, but Alt+A and Alt+W open them, as in 1.1

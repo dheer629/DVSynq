@@ -81,7 +81,7 @@
 
 ## TC-308 Help: every button
 
-**✅ Passed** · 18.1 s
+**✅ Passed** · 17.7 s
 
 **Steps**
 
@@ -103,7 +103,7 @@
 
 ## TC-309 Help: command builder
 
-**✅ Passed** · 11.8 s
+**✅ Passed** · 11.5 s
 
 **Steps**
 

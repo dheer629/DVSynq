@@ -104,6 +104,12 @@ web          2/2     2            2           90d
 T
   ;;
   *"get endpoints"*) echo "NAME          ENDPOINTS   AGE"; echo "payments-db   <none>      90d";;
+  *"get kustomizations"*) cat /usr/local/share/dvsynq_demo/kustomizations;;
+  *"get helmreleases"*) cat /usr/local/share/dvsynq_demo/helmreleases;;
+  *"get gitrepositories"*) cat /usr/local/share/dvsynq_demo/sources;;
+  *"get secrets"*) cat /usr/local/share/dvsynq_demo/secrets;;
+  *"get ingresses"*) cat /usr/local/share/dvsynq_demo/ingresses;;
+  *"get httpproxies"*) cat /usr/local/share/dvsynq_demo/httpproxies;;
   *"config get-contexts"*) echo "CURRENT   NAME         CLUSTER      AUTHINFO     NAMESPACE"; echo "*         london-k8s   london-k8s   london-k8s   shop";;
   *"rollout restart"*) echo "deployment.apps/web restarted";;
   *) echo "No resources found";;
@@ -123,6 +129,15 @@ def prepare() -> None:
         with open("/etc/hosts", "a") as f:
             f.write("127.0.0.1 " + " ".join(add) + "\n")
     Path("/usr/local/bin/kubectl").write_text(KUBECTL)
+    import tempfile
+    sys.path[:0] = [str(ROOT / "tests/e2e"), str(ROOT / "tests")]
+    import kube_fixture
+    demo, tmp = Path("/usr/local/share/dvsynq_demo"), Path(tempfile.mkdtemp())
+    demo.mkdir(exist_ok=True)
+    kube_fixture.write_stand_in(tmp)
+    for k, v in json.loads((tmp / "data.json").read_text()).items():
+        (demo / k).write_text(v + "\n")
+        (demo / k).chmod(0o644)
     os.chmod("/usr/local/bin/kubectl", 0o755)
     for s, city in SITES.items():
         u = f"{s}-ops"
@@ -624,11 +639,44 @@ async def run(only: set[str]) -> int:
             await pg.click("[data-ka=health]") if await pg.locator("[data-ka=health]").count() else await pg.locator("#kube-acts button").first.click()
             await nap(4)
             await save("kube-health")
+            for act, name in (("blocker", "kube-blocker"), ("certs", "kube-certificates")):
+                await pg.click(f"[data-ka={act}]")
+                await nap(3)
+                await save(name, "#rp-kube", 0, 640)
             await pg.fill("#kube-pod", "checkout-6f7c9d5b8-q4x2n")
             await pg.click("[data-ka=previous]")
             await nap(2)
             await save("kube-logs", "#rp-kube", 0, 375)
         await part("kube", kube)
+
+        async def yaml_check():
+            from test_yamlcheck import JOB
+            await js("yamlCheck()")
+            old = JOB.replace("notify-setup", "alerts-setup")
+            new = old.replace("      restartPolicy: Never\n", "      restartPolicy: Never\n      nodeSelector: {pool: shop}\n")
+            await pg.fill("#yc-text", new)
+            await pg.fill("#yc-before", old)
+            await pg.click(".yamlcheck .mf .btn.primary")
+            await nap(1)
+            await save("yaml-check", ".modal")
+            await pg.fill("#yc-before", "")
+            await pg.fill("#yc-text", "apiVersion: v1\nkind: ConfigMap\nmetadata:\n  name: web-values\n  namespace: shop\ndata:\n  values.yaml: |\n    web:\n      replicas: 2\n      nodeSelector: {}\n        disk: ssd\n")
+            await pg.click(".yamlcheck .mf .btn.primary")
+            await nap(1)
+            await save("yaml-check-inside", ".modal")
+            await js("document.querySelector('#modal-root [data-close]').click()")
+            from checks_sweep import tls_server
+            Path("/tmp/dvck").mkdir(exist_ok=True)
+            srv, port = tls_server("web-tls")
+            await js("certCheck()")
+            await pg.fill("#ct-a", f"127.0.0.1:{port}")
+            await pg.fill("#ct-n", "berlin.example.net")
+            await pg.press("#ct-n", "Enter")
+            await nap(1.5)
+            await save("certificate-check", ".modal")
+            srv.close()
+            await js("document.querySelector('#modal-root [data-close]').click()")
+        await part("yaml check", yaml_check)
 
         async def pulse():
             await panels("pulse", w=460)

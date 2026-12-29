@@ -18,7 +18,7 @@ from pathlib import Path
 import aiohttp
 from aiohttp import WSMsgType, web
 
-from . import __version__, brand, cheatsheet as cheatmod, importers, transfer as xfer, kube as kubemod, mop as mopmod, mopcheck, nettools, pulse as pulsemod, scp as scpmod
+from . import __version__, brand, cheatsheet as cheatmod, certs as certmod, gitops, importers, transfer as xfer, kube as kubemod, mop as mopmod, mopcheck, nettools, pulse as pulsemod, scp as scpmod, yamlcheck
 from .ai.agent import Agent
 from .ai import browser_auth as authn
 from .ai.privacy import Masker, decode_jwt
@@ -147,6 +147,26 @@ class App:
         except Exception:
             pass
 
+    async def kube_read(self, tab, cmds: dict[str, str], check) -> tuple[dict, dict]:
+        """Several reading commands, one after the other in the terminal. -> output, and why a part could not be read."""
+        out, failed = {}, {}
+        for key, c in cmds.items():
+            check()
+            t0 = time.time()
+            r = await self.tabs.exec(tab, c, 90)
+            text = (r.get("stdout") or "").strip() or (r.get("stderr") or "").strip()
+            out[key] = text
+            self.remember(c, "kube", tab, r.get("exit_code"), round(time.time() - t0, 2))
+            if why := gitops.not_read(text, r.get("exit_code"), bool(r.get("timed_out"))):
+                failed[key] = why
+            if r.get("timed_out") or "not signed in" in why or "context does not exist" in why or "namespace does not exist" in why or "cannot be reached" in why:
+                # the next command would be typed into a question for a user name, or fail in the same way
+                for k in cmds:
+                    if k not in out:
+                        out[k], failed[k] = "", why or "no answer in time"
+                break
+        return out, failed
+
     async def kube(self, tab, action: str, namespace: str = "", context: str = "", pod: str = "", deploy: str = "",
                    replicas=None, tail: int = 300) -> dict:
         """Kubernetes. Read actions run in the tab's terminal, where the user sees them; write actions are typed (no Enter) for review."""
@@ -159,13 +179,23 @@ class App:
         check_target()
         if action == "health":
             cmds = kubemod.health_commands(namespace, context)
-            out, t0 = {}, time.time()
-            for key, c in cmds.items():
-                check_target()
-                r = await self.tabs.exec(tab, c, 90)
-                out[key] = r.get("stdout", "").strip() or r.get("stderr", "").strip()[:500] or "(none)"
-            self.remember(cmds["not_running_pods"], "kube", tab, 0, round(time.time() - t0, 2))
-            return {"action": action, "sections": out, "commands": cmds, "summary": kubemod.summarize(out)}
+            out, failed = await self.kube_read(tab, cmds, check_target)
+            shown = {k: kubemod.tidy(k, v) for k, v in out.items()}
+            return {"action": action, "sections": shown, "commands": cmds, "labels": kubemod.LABELS, "failed": failed, "summary": kubemod.summarize(out, failed)}
+        if action == "blocker":
+            k = kubemod.base(context)
+            cmds = {**gitops.commands(k, kubemod._name(namespace, "namespace")), "pods": kubemod.health_commands(namespace, context)["not_running_pods"]}
+            out, failed = await self.kube_read(tab, cmds, check_target)
+            res = gitops.analyse(out, k, failed)
+            res["pods"] = kubemod.rows_of("pods", out.get("pods", "")) if "pods" not in failed else []
+            return {"action": action, "commands": cmds, "result": res}
+        if action == "certs":
+            if not namespace:
+                raise ValueError("Enter a namespace. Secrets are read one namespace at a time.")
+            cmds = certmod.kube_commands(kubemod.base(context), kubemod._name(namespace, "namespace"))
+            out, failed = await self.kube_read(tab, cmds, check_target)
+            res = certmod.parse_secrets(out.get("secrets", ""), "\n".join(out.get(k, "") for k in ("ingresses", "proxies")))
+            return {"action": action, "commands": cmds, "result": {**res, "unread": {k: v for k, v in failed.items() if "not installed in this cluster" not in v}}}
         cmd = kubemod.command(action, namespace, context, pod, deploy, replicas, tail)
         if action in kubemod.WRITE_ACTIONS:
             self.tabs.write(tab, cmd)          # typed, NOT executed: the user reviews and presses Enter
@@ -1477,6 +1507,62 @@ def build_app(core: App) -> web.Application:
                 return {"name": name or src.split(":", 1)[-1], "source": src, "error": str(e) or type(e).__name__}
         return J({"results": [await io(one, *x) for x in todo[:200]], "limit": mopcheck.LIMIT})
 
+    async def cert_post(req):
+        """The certificate of an address: {address, name, tab}. With tab, openssl runs on that host, in its terminal."""
+        b = await body(req)
+        host, port = certmod.address(str(b.get("address") or ""))
+        name = certmod.address(str(b["name"]))[0] if (b.get("name") or "").strip() else ""
+        where, cmd = "this PC", ""
+        if b.get("tab"):
+            t = core.tabs.tabs.get(b["tab"])
+            if t is None or t.status != "connected" or b.get("connection") and b["connection"] != t.connection_id:
+                raise ValueError("This terminal is not connected any more")
+            cmd, where = certmod.host_command(host, port, name), t.title
+            r = await core.tabs.exec(t, cmd, 30)
+            core.remember(cmd, "kube", t, r.get("exit_code"), r.get("seconds"))
+            pem, trust = certmod.from_host(r.get("stdout") or "")
+        else:
+            pem, trust = await io(certmod.fetch, host, port, name)
+        shown = name or host
+        return J({**await io(certmod.inspect, pem, shown, trust, None, where), "address": f"{host}:{port}", "where": where, "command": cmd})
+
+    async def yaml_check_post(req):
+        """Check YAML: {text, name, old} or uploaded files (file, old)."""
+        from urllib.parse import unquote
+        bad = []
+
+        def read(f):
+            n, data = Path(unquote(f.filename or "file.yaml")).name, f.file.read(yamlcheck.MAX + 1)
+            if len(data) > yamlcheck.MAX:
+                raise ValueError(f"{n} is larger than 8 MB")
+            if b"\0" in data[:4000] and not data[:2] in (b"\xff\xfe", b"\xfe\xff"):
+                raise ValueError(f"{n} is no text file")
+            return n, data.decode("utf-16" if data[:2] in (b"\xff\xfe", b"\xfe\xff") else "utf-8-sig", "replace")
+        if req.content_type.startswith("multipart/"):
+            form = await req.post()
+            files, old = [], []
+            for key, to in (("file", files), ("old", old)):
+                for f in form.getall(key, [])[:500]:
+                    try:
+                        to.append(("Pasted text" if key == "file" else "Version before", f) if isinstance(f, str) else read(f))
+                    except ValueError as e:
+                        bad.append({"name": Path(unquote(f.filename or "file")).name, "error": str(e)})
+        else:
+            b = await body(req)
+            files = [(str(b.get("name") or "Pasted text"), str(b["text"]))] if b.get("text") else []
+            old = [("Version before", str(b["old"]))] if b.get("old") else []
+        if not files and not bad:
+            return J({"error": "Attach a YAML file or paste the text first."}, status=400)
+        return J({"results": await io(yamlcheck.check_all, files, old) + bad, "limit": yamlcheck.LIMIT})
+
+    async def yaml_report_post(req):
+        b = await body(req)
+        md = yamlcheck.to_md(b.get("results") or [])
+        if not b.get("save"):
+            return J({"text": md})
+        from . import save_out
+        return J({"files": await io(save_out.save, [("YAML_check", "md", save_out.encode(md))])})
+
     async def mop_report_post(req):
         """The report of a check as Markdown, for the clipboard or a file in Downloads."""
         b = await body(req)
@@ -2172,6 +2258,9 @@ def build_app(core: App) -> web.Application:
     r.add_get("/api/mop/check", mop_check_get)
     r.add_post("/api/mop/check", mop_check_post)
     r.add_post("/api/mop/report", mop_report_post)
+    r.add_post("/api/cert", cert_post)
+    r.add_post("/api/yaml/check", yaml_check_post)
+    r.add_post("/api/yaml/report", yaml_report_post)
     r.add_post("/api/keys", keys_post)
     r.add_post("/api/cheatsheet", cheatsheet_post)
     r.add_post("/api/net", net)

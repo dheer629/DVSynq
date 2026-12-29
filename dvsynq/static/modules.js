@@ -26,7 +26,7 @@ $("#flow-multiexec").onclick = () => mirrorKeys();
 $("#flow-record").onclick = () => { if (!S.active) return toast("Open a tab first", "warn"); tabAction(S.active, S.tabs.get(S.active).info.recording ? "record_stop" : "record_start"); };
 
 // ------------------------------------------------------------------ Kubernetes
-const KUBE_READ = [["health", "Health sweep"], ["nodes", "Nodes"], ["pods", "Pods"], ["notrunning", "Not running"], ["restarts", "Restarting"],
+const KUBE_READ = [["health", "Health sweep"], ["blocker", "Find the blocker"], ["certs", "Certificates"], ["nodes", "Nodes"], ["pods", "Pods"], ["notrunning", "Not running"], ["restarts", "Restarting"],
   ["events", "Warnings"], ["top", "Top pods"], ["deploy", "Deployments"], ["svc", "Services"], ["pvc", "PVCs"], ["logs", "Logs"],
   ["previous", "Prev. logs"], ["describe", "Describe"], ["contexts", "Contexts"]];
 const KUBE_WRITE = [["rollout_restart", "Rollout restart…"], ["delete_pod", "Delete pod…"], ["scale", "Scale…"]];
@@ -53,8 +53,11 @@ function kubeTab() {
     KS.target = target;
     resetKubeResult();
     $("#kube-ctx-list").textContent = "";
-    $("#kube-ctx").value = $("#kube-ns").value = $("#kube-pod").value = $("#kube-deploy").value = "";
+    $("#kube-ctx").value = $("#kube-ns").value = $("#kube-pod").value = $("#kube-deploy").value = ""; KS.auto = null;
   }
+  // what is set in this terminal, until you write something else
+  const v = t && kubeNow(t), c = $("#kube-ctx"), n = $("#kube-ns");
+  if (v?.set && !v.old && c.value === (KS.auto?.[0] ?? "") && n.value === (KS.auto?.[1] ?? "")) { KS.auto = [v.ctx || "", v.ns || ""]; [c.value, n.value] = KS.auto; }
   $("#kube-tab").textContent = t ? "on " + [t.info.title, t.info.host].filter(Boolean).join(" · ") : "";
   return t;
 }
@@ -67,6 +70,7 @@ $("#kube-acts").addEventListener("click", guard(async e => {
   const route = captureRoute([t.id]);
   if (!route) return;
   body.connection = route.connections[t.id];
+  if (body.action === "certs" && !body.namespace) { $("#kube-ns").focus(); return toast("Enter a namespace. Secrets are read one namespace at a time.", "warn"); }
   const change = KUBE_WRITE.find(([action]) => action === body.action);
   if (change && (!body.context || !body.namespace))
     return toast("Specify both context and namespace before staging a Kubernetes change.", "warn");
@@ -83,7 +87,7 @@ $("#kube-acts").addEventListener("click", guard(async e => {
   const sequence = KS.sequence;
   const out = $("#kube-out");
   out.innerHTML = `<p><span class="spinner"></span> running on ${esc(t.info.title)}…</p>`;
-  const r = await post(`/api/kube/${t.id}`, body);
+  let r; try { r = await post(`/api/kube/${t.id}`, body); } catch (err) { if (sequence === KS.sequence) out.innerHTML = `<p class="fail-t">${esc(err.message)}</p>`; return; }
   if (sequence !== KS.sequence || !routeValid(route) || S.active !== t.id) {
     if (r.typed) toast("A command was staged on the original terminal. Check it before pressing Enter.", "warn");
     return;
@@ -94,15 +98,8 @@ $("#kube-acts").addEventListener("click", guard(async e => {
     out.innerHTML = `<p class="warn-t">Typed into <b>${esc(t.info.title)}</b> — review it and press Enter to run. DVSynq never runs changing kubectl commands silently.</p>`;
     activate(t.id); return;
   }
-  if (r.sections) {
-    const s = r.summary;
-    $("#kube-cmd").textContent = `health sweep: ${Object.keys(r.commands).length} read-only commands`;
-    out.innerHTML = `<div class="kube-sum"><span class="pill ${s.nodes_not_ready ? "crit" : "ok"}">nodes ${s.nodes}${s.nodes_not_ready ? ` · ${s.nodes_not_ready} NotReady` : ""}</span>
-      <span class="pill ${s.not_running ? "crit" : "ok"}">not running ${s.not_running}</span><span class="pill ${s.high_restarts ? "warn" : "ok"}">restarts&gt;3 ${s.high_restarts}</span>
-      <span class="pill ${s.warnings ? "warn" : "ok"}">warning events ${s.warnings}</span></div>`
-      + Object.entries(r.sections).map(([k, v]) => `<h5 title="${esc(r.commands[k])}">${esc(k.replace(/_/g, " "))}</h5><pre>${esc(v)}</pre>`).join("");
-    return;
-  }
+  const special = r.sections ? [`health sweep: ${Object.keys(r.commands).length} read-only commands`, healthHtml] : r.action === "blocker" ? ["What holds Flux and Helm up", blockerHtml] : r.action === "certs" ? [`Certificates in the secrets of ${body.namespace}`, secretsHtml] : null;
+  if (special) { KS.ctxFlag = body.context ? ` --kube-context ${body.context}` : ""; $("#kube-cmd").textContent = special[0]; out.innerHTML = special[1](r); return; }
   $("#kube-cmd").textContent = "$ " + r.command;
   if (body.action === "contexts") $("#kube-ctx-list").innerHTML = (r.stdout || "").split("\n").slice(1).map(l => l.replace(/^\*/, "").trim().split(/\s+/)[0]).filter(Boolean).map(c => `<option value="${esc(c)}">`).join("");
   const text = (r.stdout || "") + (r.stderr ? "\n" + r.stderr : "");
@@ -115,8 +112,8 @@ $("#kube-out").addEventListener("dblclick", () => {
 });
 $("#kube-ai").onclick = () => {
   const l = KS.last; if (!l) return askAgent("Run a Kubernetes health sweep on the active tab and summarise problems in a table.");
-  const text = l.sections ? Object.entries(l.sections).map(([k, v]) => `## ${k}\n${v}`).join("\n") : (l.stdout || "") + "\n" + (l.stderr || "");
-  askAgent(`Kubernetes result from ${l.tab}${l.command ? ` (\`${l.command}\`)` : " (health sweep)"} — explain it, find the root cause of any problem (use k8s_logs/describe if needed) and give literal fix commands:\n\`\`\`\n${text.slice(0, 8000)}\n\`\`\``);
+  const text = l.result ? JSON.stringify(l.result, null, 1) : l.sections ? Object.entries(l.sections).map(([k, v]) => `## ${k}\n${v}`).join("\n") : (l.stdout || "") + "\n" + (l.stderr || "");
+  askAgent(`Kubernetes result from ${l.tab}${l.command ? ` (\`${l.command}\`)` : l.action === "health" ? " (health sweep)" : ` (${l.action})`} — explain it, find the root cause of any problem (use k8s_logs/describe if needed) and give literal fix commands:\n\`\`\`\n${text.slice(0, 8000)}\n\`\`\``);
 };
 
 // ------------------------------------------------------------------ Health

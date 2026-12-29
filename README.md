@@ -29,7 +29,7 @@ The window shows sessions, terminals and one box. Everything else appears when y
 | **[Work in many terminals](docs/terminal.md)** | Tabs, grids and splits. Run one command on several hosts and see the differences side by side. Search all tabs at once. Take screenshots of one or all terminals. |
 | **[Tunnel](docs/tunnels.md)** | Local, remote and SOCKS forwards. Sessions that depend on another session's tunnel open it first. Every forward can be tested. |
 | **[Transfer files](docs/file-transfer.md)** | Two-pane SFTP and SCP with drag and drop, a queue and a remote editor. |
-| **[Check clusters and hosts](docs/kubernetes-and-monitoring.md)** | Kubernetes health sweep, logs and events. CPU, memory and disk of every open host. |
+| **[Check clusters and hosts](docs/kubernetes-and-monitoring.md)** | Health sweep, the blocker that holds Flux or Helm up, certificates, logs and events. CPU, memory and disk of every open host. |
 | **[Work faster on the command line](docs/devops-tools.md)** | 160 DevOps commands, filled in from what is on the screen, and a command builder. Ctrl+click a pod, address or file for the right command. Any output as a table or JSON tree. A question before a dangerous command on production. |
 | **[Ask Brain](docs/brain.md)** | Investigate, explain and document. Works with 16 providers, your company's AI gateway or a model on your own PC. |
 | **[Keep what you learn](docs/knowledge-and-documents.md)** | Search your runbooks locally, and turn work into procedures and cheat sheets. [Check a procedure](docs/knowledge-and-documents.md#check-a-procedure-before-the-change) for missing rollback, blanks and unsafe commands before the change. |
@@ -56,7 +56,7 @@ Type a host, a command or what you want to do. The box finds your sessions, open
 2. Compare the file with `SHA256SUMS.txt` from the same release:
 
    ```powershell
-   Get-FileHash .\DVSynq-Setup-1.5.2.exe -Algorithm SHA256
+   Get-FileHash .\DVSynq-Setup-1.6.0.exe -Algorithm SHA256
    ```
 
 3. Start DVSynq, type `user@host` in the box at the top and press Enter.
@@ -78,7 +78,7 @@ The builds are not code-signed, so Windows may show a SmartScreen warning. [Gett
 
 ## Tested
 
-The [test report](docs/test-report/README.md) lists every feature and each of the 398 test cases, with steps, checked results and pictures. [Check with real data](docs/real-data-check.md) has the results with real outputs, logs and commands. [Performance](docs/performance.md) has the measurements.
+The [test report](docs/test-report/README.md) lists every feature and each of the 404 test cases, with steps, checked results and pictures. [Check with real data](docs/real-data-check.md) has the results with real outputs, logs and commands. [Performance](docs/performance.md) has the measurements.
 
 ## Command line
 

@@ -1,6 +1,6 @@
 # Screenshots
 
-All 90 pictures of DVSynq 1.5.2. They are taken from the running program with an invented company. Cluster data and AI answers are samples.
+All 90 pictures of DVSynq 1.6.0. They are taken from the running program with an invented company. Cluster data and AI answers are samples.
 
 Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Terminal](#terminal) · [Several hosts](#several-hosts) · [DevOps tools](#devops-tools) · [Kubernetes and monitoring](#kubernetes-and-monitoring) · [Tunnels and files](#tunnels-and-files) · [Brain, the AI assistant](#brain-the-ai-assistant) · [Knowledge and documents](#knowledge-and-documents) · [Automation](#automation) · [Settings and look](#settings-and-look) · [Help](#help)
 
@@ -190,6 +190,14 @@ Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Term
 
 ![A production terminal with its red mark](images/production.webp)
 
+**Broken YAML inside a ConfigMap**
+
+![YAML that is broken inside a ConfigMap: the file itself is valid](images/yaml-check-inside.webp)
+
+**A change that Kubernetes refuses**
+
+![A change of a Job that Kubernetes would refuse, found by comparing with the version before](images/yaml-check.webp)
+
 ## Kubernetes and monitoring
 
 **Health sweep with one crashing pod**
@@ -203,6 +211,18 @@ Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Term
 **Health with load, memory, disk and uptime of three hosts**
 
 ![Health with load, memory, disk and uptime of three hosts](images/pulse.webp)
+
+**The blocker: a HelmRelease that failed because of a Job**
+
+![The blocker: a HelmRelease that failed because of a Job, what waits for it, and the next steps](images/kube-blocker.webp)
+
+**Certificates of a namespace**
+
+![Certificates of a namespace: one has expired, one is used for a wrong name, and one is missing](images/kube-certificates.webp)
+
+**Certificate of an address**
+
+![A certificate that is not made for the name that was asked for](images/certificate-check.webp)
 
 ## Tunnels and files
 

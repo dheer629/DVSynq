@@ -17,7 +17,7 @@ from dvsynq.history import History  # noqa: E402
 
 
 def test_brand_identity():
-    assert APP_NAME == "DVSynq AI" and __version__ == "1.5.2"
+    assert APP_NAME == "DVSynq AI" and __version__ == "1.6.0"
     assert brand.TAGLINE == "Think. Connect. Command." and brand.DEVELOPER == "Dheeraj Vishwakarma"
     assert brand.LINKEDIN == "https://www.linkedin.com/in/dheeraj-vishwakarma-61350918"
     assert brand.COLOURS == {"midnight_black": "#07090D", "electric_cyan": "#00E5FF", "neon_violet": "#A855F7"}
@@ -89,7 +89,7 @@ def test_kube_commands_literal_and_safe():
     assert all(c.startswith(("kubectl --context kind-dvsynq", "helm", "flux")) for c in cmds.values())
     s = kube.summarize({"nodes": "NAME STATUS\nn1 Ready\nn2 NotReady", "not_running_pods": "crashy 0/1 CrashLoopBackOff",
                         "high_restarts": "(none)", "warning_events": "LAST SEEN TYPE\n1m Warning BackOff"})
-    assert s == {"nodes": 2, "nodes_not_ready": 1, "not_running": 1, "high_restarts": 0, "warnings": 1}
+    assert s == {"nodes": 2, "nodes_not_ready": 1, "not_running": 1, "high_restarts": 0, "warnings": 1, "volumes": 0, "helm": 0, "flux": 0, "unread": {}}
 
 
 def test_pulse_parse_and_grade():
@@ -324,3 +324,12 @@ def test_superputty_user_at_host_is_split(tmp_path):
     assert (s["host"], s["username"]) == ("192.0.2.62", "netops")
     s = st.upsert_session({"name": "Localhost-tunnelled", "host": "netops@localhost", "port": 3333, "username": "other"})
     assert (s["host"], s["username"]) == ("localhost", "other")
+
+
+def test_every_command_of_the_console_reaches_the_program():
+    """DVSynq.exe opens the window for a word that is not in COMMANDS, so a command that is missing there never runs."""
+    import re
+    from pathlib import Path
+    from dvsynq import cli
+    src = Path(cli.__file__).read_text("utf-8")
+    assert set(re.findall(r'sub\.add_parser\("([\w-]+)"', src)) <= set(cli.COMMANDS)

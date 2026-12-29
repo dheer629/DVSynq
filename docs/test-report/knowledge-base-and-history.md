@@ -19,7 +19,7 @@
 
 ## TC-232 Upload real runbooks in 6 formats + a scanned PDF
 
-**✅ Passed** · 6.4 s
+**✅ Passed** · 5.7 s
 
 **Steps**
 
@@ -40,7 +40,7 @@
 
 ## TC-233 Golden question set: retrieval quality (hit@1 / hit@3)
 
-**✅ Passed** · 7.4 s
+**✅ Passed** · 7.3 s
 
 **Steps**
 
@@ -84,7 +84,7 @@
 
 ## TC-235 Documents: corner cases
 
-**✅ Passed** · 8.1 s
+**✅ Passed** · 8.0 s
 
 **Steps**
 
@@ -245,9 +245,9 @@
 
 ![TC-243: Persistence across restart (extraction cache reused)](images/tc-243.webp)
 
-## TC-244 Scale: 300 runbooks (3.4 MB, 5649 passages)
+## TC-244 Scale: 300 runbooks (3.4 MB, 5650 passages)
 
-**✅ Passed** · 0.96 s
+**✅ Passed** · 0.97 s
 
 **Steps**
 
@@ -260,7 +260,7 @@
 - ✅ median search 2 ms
 - ✅ needle-in-haystack: 20/20 unique markers found at rank 1
 
-![TC-244: Scale: 300 runbooks (3.4 MB, 5649 passages)](images/tc-244.webp)
+![TC-244: Scale: 300 runbooks (3.4 MB, 5650 passages)](images/tc-244.webp)
 
 ## TC-245 Knowledge base search + article
 
@@ -420,7 +420,7 @@
 
 ## TC-254 Upload images and scans: PNG, JPG photo, thin-font photo, GIF, BMP, WEBP, TIFF, tiny, huge, transparent, EXIF, blank, corrupt, scanned PDF
 
-**✅ Passed** · 34.8 s
+**✅ Passed** · 30.9 s
 
 **Steps**
 
@@ -428,7 +428,7 @@
 
 **Checked results**
 
-- ✅ 14 images / scanned docs uploaded and OCR'd in 34.0 s
+- ✅ 14 images / scanned docs uploaded and OCR'd in 30.0 s
 - ✅ terminal_screenshot.png: OCR text found by search (rank 1)
 - ✅ whiteboard_photo.jpg: OCR text found by search (rank 1)
 - ✅ whiteboard_thin_font.jpg: OCR text found by search (rank 1)
@@ -466,7 +466,7 @@
 
 ## TC-256 Restart: OCR results cached (no re-OCR), everything still searchable
 
-**✅ Passed** · 2.39 s
+**✅ Passed** · 2.25 s
 
 **Steps**
 
@@ -476,7 +476,7 @@
 
 **Checked results**
 
-- ✅ re-index after restart 2.39 s (13 images would take ~15 s to OCR again)
+- ✅ re-index after restart 2.25 s (13 images would take ~15 s to OCR again)
 - ✅ image + Notepad++ needles still found
 
 ![TC-256: Restart: OCR results cached (no re-OCR), everything still searchable](images/tc-256.webp)

@@ -1716,7 +1716,7 @@ class Agent:
              "grep": S, "digest": B, "tab": TAB}, ["namespace"], "read", k8s_logs)
 
         async def k8s_health(namespace: str = "", context: str = "", tab: str = ""):
-            from .. import kube as kubemod
+            from .. import gitops, kube as kubemod
             cmds = kubemod.health_commands(namespace, context)
             out, denied = {}, False
             for key, c in cmds.items():
@@ -1730,14 +1730,19 @@ class Agent:
                         raise
                     out[key] = f"(not run: {str(exc)[:200]})"
                     continue
-                out[key] = r.get("stdout", "").strip() or r.get("stderr", "").strip()[:500] or "(none)"
-                denied = denied or "(Forbidden)" in out[key]
+                raw = r.get("stdout", "").strip() or r.get("stderr", "").strip()[:500]
+                why = gitops.not_read(raw, r.get("exit_code"), bool(r.get("timed_out")))
+                out[key] = f"(NOT CHECKED: {why})\n{raw[:300]}" if why else kubemod.tidy(key, raw)
+                denied = denied or "(Forbidden)" in raw
+                if r.get("timed_out") or "not signed in" in why or "context does not exist" in why:
+                    out["stopped"] = why or "no answer in time"
+                    break
             if denied:
                 out["permission_note"] = ("Listing is Forbidden for this user (missing RBAC permission; the login itself works). "
                                           "Run k8s_health again with one namespace the user can read; ask which one if unknown.")
             return out
-        add("k8s_health", "One-shot Kubernetes health sweep (Sentinel-style): non-running pods, restarts, warning events, nodes, "
-            "top pods, unbound PVCs, failed Helm releases, Flux not-ready.", {"namespace": S, "context": S, "tab": TAB}, [], "read", k8s_health)
+        add("k8s_health", "One-shot Kubernetes health sweep: pods not running or not ready, restarts, warning events, nodes, top pods, "
+            "unbound PVCs, failed Helm releases, Flux not ready. A part marked NOT CHECKED is unknown, never healthy: say so.", {"namespace": S, "context": S, "tab": TAB}, [], "read", k8s_health)
 
         async def trace_id(value: str, tabs: list | None = None, paths: str = "/var/log", namespace: str = "", context: str = "", since: str = "2h"):
             targets = [A.tabs.get(x) for x in tabs] if tabs else [self._tab()]

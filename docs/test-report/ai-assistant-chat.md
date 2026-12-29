@@ -46,7 +46,7 @@
 
 ## TC-262 Send now interrupts and redirects
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -54,7 +54,7 @@
 
 **Checked results**
 
-- ✅ Ctrl+Enter: the model is interrupted and answers the new message (0.0s)
+- ✅ Ctrl+Enter: the model is interrupted and answers the new message (0.1s)
 - ✅ Send now on a queued message does the same
 
 ![TC-262: Send now interrupts and redirects](images/tc-262.webp)
@@ -78,7 +78,7 @@
 
 ## TC-264 Edit any message, keep every version
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -112,7 +112,7 @@
 
 ## TC-266 Two windows stay in step
 
-**✅ Passed** · 2.4 s
+**✅ Passed** · 2.3 s
 
 **Steps**
 
@@ -126,7 +126,7 @@
 
 ## TC-267 Conversations: rename, star, search, open; model picker
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -160,7 +160,7 @@
 
 ## TC-269 Two real SSH tabs (ALPHA / BRAVO) with pod output
 
-**✅ Passed** · 4.1 s
+**✅ Passed** · 3.9 s
 
 **Steps**
 
@@ -192,7 +192,7 @@
 
 ## TC-271 Conversation history, export, Stop
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 3.6 s
 
 **Steps**
 
@@ -297,7 +297,7 @@
 
 ## TC-277 Attachments (image + log) and text-only model fallback
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -314,7 +314,7 @@
 
 ## TC-278 AI chat attachments: image, log, PDF, XLSX, ZIP, terminal capture
 
-**✅ Passed** · 4.0 s
+**✅ Passed** · 3.6 s
 
 **Steps**
 
@@ -349,7 +349,7 @@
 
 ## TC-280 Export all chats, chosen sections, ZIP
 
-**✅ Passed** · 2.9 s
+**✅ Passed** · 2.8 s
 
 **Steps**
 
