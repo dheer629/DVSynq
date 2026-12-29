@@ -260,11 +260,18 @@ def analyse(outputs: dict[str, str], kubectl: str = "kubectl", failed: dict[str,
                     "holds": [{"kind": x[0], "ns": x[1], "name": x[2]} for x in h], "notes": notes.get(k, []), **e})
     out.sort(key=lambda r: (-len(r["holds"]), {"failed": 0, "suspended": 1, "unknown": 2, "working": 3}[r["state"]], r["since"] or "~", r["name"]))
     asleep = [{"kind": k[0], "ns": k[1], "name": k[2]} for k, o in by.items() if o["suspended"] and k not in bad]
-    rel = [x for x in (outputs.get("helm") or "").splitlines() if x.strip() and not re.match(r"NAME\s|WARNING|Error|error|bash:|\s*$", x)] if "helm" not in failed else []
+    rel = helm_rows(outputs.get("helm", "")) if "helm" not in failed else []
     known = {o["name"] for o in objs if o["kind"] == "HelmRelease" and (o["kind"], o["ns"], o["name"]) in bad}
     helm = [{"name": f[0], "ns": f[1], "revision": f[2], "status": m[0]} for x in rel if len(f := x.split()) > 4 and (m := re.search(r"\b(failed|pending-\w+)\b", x)) and f[0] not in known]
     flux = bool(objs) or not (failed.get("kustomizations") and failed.get("helmreleases"))
     return {"blockers": out, "waiting": len(covered - set(roots)), "total": len(objs), "ready": len(objs) - len(bad), "suspended": asleep, "helm": helm, "unread": failed, "flux": flux}
+
+
+def helm_rows(text: str) -> list[str]:
+    """The releases of helm list: what is under the heading. Helm also prints warnings, for example about the rights of the kubeconfig file."""
+    lines = (text or "").splitlines()
+    at = next((i for i, x in enumerate(lines) if re.match(r"NAME\s+NAMESPACE\s+REVISION", x)), None)
+    return [] if at is None else [x for x in lines[at + 1:] if len(x.split()) > 4 and not re.match(r"WARNING|level=|time=|coalesce", x)]
 
 
 def table(text: str) -> str:

@@ -115,6 +115,8 @@ def tidy(key: str, text: str) -> str:
     """The output of one part as it is shown."""
     if key.startswith("flux_") and re.search(r'^F "', text or "", re.M):
         return gitops.table(text) or "(none)"
+    if key == "helm_failed" and re.search(r"^NAME\s+NAMESPACE", text or "", re.M):
+        return "\n".join(x for x in text.splitlines() if x.startswith("NAME") or x in gitops.helm_rows(text)) if gitops.helm_rows(text) else "(none)"
     return (text or "").strip() or "(none)"
 
 

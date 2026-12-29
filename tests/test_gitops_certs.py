@@ -86,6 +86,8 @@ def test_odd_text_and_size():
 
 def test_helm_without_flux():
     r = run(helm="NAME  NAMESPACE  REVISION  UPDATED  STATUS  CHART\nweb  shop  7  2026-12-01 10:00:00.1 +0000 UTC  pending-upgrade  web-1.2\n", failed={"kustomizations": "not installed in this cluster", "helmreleases": "not installed in this cluster"})
+    warn = 'level=WARN msg="Kubernetes configuration file is group-readable. This is insecure. Location: /tmp/failed/config"\n'
+    assert run(helm=warn + "NAME  NAMESPACE  REVISION  UPDATED  STATUS  CHART  APP VERSION\n")["helm"] == [] and kube.summarize({"helm_failed": warn + "NAME  NAMESPACE  REVISION\n"})["helm"] == 0
     assert not r["flux"] and r["helm"] == [{"name": "web", "ns": "shop", "revision": "7", "status": "pending-upgrade"}]
 
 
