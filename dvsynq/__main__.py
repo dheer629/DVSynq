@@ -285,6 +285,7 @@ def main(argv=None) -> int:
     if not a.browser:
         try:
             import webview  # pywebview
+            getattr(webview, "settings", {})["ALLOW_FILE_URLS"] = False        # the page never needs files of this PC by address
             win = webview.create_window(f"DVSynq AI {__version__} - Think. Connect. Command.", "about:blank" if os.environ.get("DVSYNQ_TEST_BLANK") else url, width=1500, height=920,
                                         min_size=(900, 560), text_select=True, confirm_close=True)
 

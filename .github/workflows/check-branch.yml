@@ -17,11 +17,31 @@ jobs:
           python -m pip install -r requirements-dev.txt -c requirements.lock
           python -m pip install playwright pywinauto
       - run: pyinstaller --noconfirm DVSynq.spec
+      - name: 5. WebView2 cannot load the page - the watchdog must notice and offer the Edge app window
+        if: always()
+        shell: pwsh
+        run: |
+          # simulate a PC where WebView2 cannot reach the app (dead proxy forced even for 127.0.0.1)
+          # (a policy of the machine: the window sets its own arguments, so the environment variable has no effect)
+          $k = "HKLM:\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments"
+          New-Item $k -Force | Out-Null
+          New-ItemProperty $k -Name "DVSynq.exe" -Value "--proxy-server=http://127.0.0.1:9 --proxy-bypass-list=<-loopback>" -Force | Out-Null
+          $env:DVSYNQ_WINDOW_WAIT = "20"
+          ./tests/windows/gui_launch.ps1 -Exe dist\DVSynq\DVSynq.exe -Label 5-no-webview2 -AllowFallback
+          $code = $LASTEXITCODE
+          Remove-Item $k -Recurse
+          Get-Content "$env:APPDATA\DVSynq\logs\startup.log" -Tail 12
+          Get-Process msedge -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          if ($code) { exit $code }
+          if (-not (Select-String -Path "$env:APPDATA\DVSynq\logs\startup.log" -Pattern "NO WINDOW after" -Quiet)) { Write-Host "the watchdog did not notice that the window stayed blank"; exit 1 }
+      - run: dist\DVSynq\DVSynq.exe --smoke; type "$env:TEMP\dvsynq_selftest.txt"
+        shell: pwsh
       - name: window
+        if: always()
         env:
           PYTHONUTF8: "1"
         run: python tests/windows/gui_e2e.py --exe dist\DVSynq\DVSynq.exe --out gui_check\window
-      - if: failure()
+      - if: false
         shell: pwsh
         run: |
           Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'webview2' } | ForEach-Object { $_.CommandLine } | Select-Object -First 2

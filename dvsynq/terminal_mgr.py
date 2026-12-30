@@ -13,7 +13,6 @@ import collections
 import contextvars
 import datetime as dt
 import itertools
-import sys
 import re
 import threading
 import time
@@ -1057,19 +1056,18 @@ class TabManager:
             start = tab.stream_end
             if tab.transport is not tr or tab.status != "connected":
                 raise TransportError("Connection changed while waiting for terminal")
-            shell = str(tab.session.get("shell") or "").lower()
-            if sys.platform == "win32" and tab.session.get("protocol") == "local":
-                if "cmd.exe" in shell:
-                    line = f"{command}\recho {marker}_%errorlevel%_"
-                else:
-                    line = f'{command}\rWrite-Output "{marker}_$(if ($?) {{0}} else {{1}})_"'
+            family = getattr(tr, "family", "sh")             # a local shell on Windows: cmd, PowerShell, or bash (Git Bash, WSL)
+            if family == "cmd":
+                line = f"{command}\recho {marker}_%errorlevel%_"
+            elif family == "ps":
+                line = f'{command}\rWrite-Output "{marker}_$(if ($?) {{0}} elseif ($LASTEXITCODE) {{$LASTEXITCODE}} else {{1}})_"'
             else:
                 sep = " " if command.rstrip().endswith((";", "&")) else "; "
                 line = f"{command}{sep}echo {marker}_$?_"
             self.write(tab, line + "\r")
             t0 = time.time()
             try:
-                m, a, _ = await self.wait_for(tab, rf"{marker}_(\d+)_", timeout, since=start)
+                m, a, _ = await self.wait_for(tab, rf"{marker}_(-?\d+)_", timeout, since=start)
                 body = tab.text_between(start, a)
                 code = int(m.group(1))
                 to = False

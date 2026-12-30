@@ -792,13 +792,37 @@ def default_local_shell() -> str:
     return os.environ.get("SHELL", "/bin/bash")
 
 
+def shell_argv(shell: str) -> list[str]:
+    """The program and its options. The folder of the program may have spaces, with or without quotes: C:\\Program Files\\Git\\bin\\bash.exe -l"""
+    shell = shell.strip()
+    if shell.startswith('"') and '"' in shell[1:]:
+        prog, rest = shell[1:].split('"', 1)
+    else:
+        words = shell.split(" ")
+        n = next((i for i in range(len(words), 1, -1) if os.path.isfile(" ".join(words[:i])) or IS_WINDOWS and os.path.isfile(" ".join(words[:i]) + ".exe")), 1)
+        prog, rest = " ".join(words[:n]), " ".join(words[n:])
+    if not IS_WINDOWS:
+        import shlex
+        return [prog, *shlex.split(rest)]
+    return [prog, *[a or b for a, b in re.findall(r'"([^"]*)"|(\S+)', rest)]]
+
+
+def shell_family(argv: list[str]) -> str:
+    """Which language the shell speaks: cmd, ps (PowerShell) or sh (bash, zsh, wsl, Git Bash ...)."""
+    name = re.split(r"[\\/]", argv[0].lower())[-1].removesuffix(".exe")
+    return "cmd" if name == "cmd" else "ps" if name in ("powershell", "pwsh", "powershell_ise") else "sh"
+
+
 class LocalTransport(Transport):
     protocol = "local"
     supports_exec = True
+    family = "sh"
 
     def connect(self) -> None:
         guard.check_program(self.session, self.store)
         shell = self.session.get("shell") or default_local_shell()
+        argv = shell_argv(shell)
+        self.family = shell_family(argv)
         env = dict(os.environ)
         env.update(self.session.get("env") or {})
         env["TERM"] = "xterm-256color"
@@ -806,19 +830,19 @@ class LocalTransport(Transport):
         if IS_WINDOWS:
             try:
                 from winpty import PtyProcess  # pywinpty
-                self.proc = PtyProcess.spawn(shell, dimensions=(self.rows, self.cols), env=env)
+                self.proc = PtyProcess.spawn(argv, dimensions=(self.rows, self.cols), env=env)
                 self.mode = "winpty"
                 return
             except Exception:
                 pass
-            self.proc = subprocess.Popen(shell, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
+            self.proc = subprocess.Popen(argv, stdin=subprocess.PIPE, stdout=subprocess.PIPE,
                                          stderr=subprocess.STDOUT, env=env, bufsize=0,
                                          creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
             return
         import pty
         master, slave = pty.openpty()
         self._set_winsize(slave)
-        self.proc = subprocess.Popen([shell, "-l"] if shell.endswith(("bash", "zsh")) else [shell],
+        self.proc = subprocess.Popen(argv + ["-l"] if shell.endswith(("bash", "zsh")) else argv,
                                      stdin=slave, stdout=slave, stderr=slave, env=env,
                                      start_new_session=True, close_fds=True)
         os.close(slave)
@@ -844,11 +868,12 @@ class LocalTransport(Transport):
                     break
                 self.on_data(data)
         elif self.mode == "winpty":
-            while self.proc.isalive():
+            while True:                                  # until the terminal is closed, not until the program ends: its last lines may still be on the way
                 try:
                     s = self.proc.read(65536)
-                except EOFError:
+                except (EOFError, OSError):
                     break
+                s = s.replace("0011Ignore", "") if isinstance(s, str) else s      # what pywinpty sends when there was nothing to read
                 if s:
                     self.on_data(s.encode("utf-8", "replace") if isinstance(s, str) else s)
         else:

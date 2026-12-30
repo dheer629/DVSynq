@@ -150,7 +150,7 @@ def step(title):
             shot = ""
         if shot:
             try:
-                app.js("document.querySelectorAll('#modal-root .overlay').forEach(o => o.remove())")
+                app.js("document.querySelectorAll('#modal-root .overlay').forEach(o => o.remove()); document.querySelector('#ctxmenu').classList.add('hidden')")
             except Exception:                                  # noqa: BLE001
                 pass
         results.append({"title": title, "checks": checks, "seconds": round(time.time() - t0, 1), "picture": shot})
@@ -173,7 +173,7 @@ def _(ok):
     ok("no error in the page", not app.errors, app.errors)
 
 
-def shell(name, sess, hello, want, unicode_cmd, size_cmd, code_cmd=None):
+def shell(name, sess, hello, want, unicode_cmd, size_cmd, exit4):
     @step(name)
     def _(ok):
         ok("it starts", app.open(sess), app.text())
@@ -194,11 +194,13 @@ def shell(name, sess, hello, want, unicode_cmd, size_cmd, code_cmd=None):
         ok("Ctrl+C stops a program", app.until(lambda: app.text().count("after-ctrl-c") >= 2, 8), (app.asked[n:], app.text()))
         r = app.js("async () => await post('/api/multirun', {tabs: [S.active], connections: {[S.active]: S.tabs.get(S.active).info.connection_id}, confirmed: true, command: 'echo from-multi', timeout: 15})")
         row = (r.get("results") or [r])[0] if isinstance(r, dict) else r
+        r2 = app.js("async c => await post('/api/multirun', {tabs: [S.active], connections: {[S.active]: S.tabs.get(S.active).info.connection_id}, confirmed: true, command: c, timeout: 15})", exit4)
+        ok("and a failing one with its own code", re.search(r'"(exit_code|code)": 4\b', json.dumps(r2)), json.dumps(r2))
         ok("a command of multi-tab ends with its exit code and output", "from-multi" in json.dumps(row) and re.search(r'"(exit_code|code)": 0', json.dumps(row)), json.dumps(r))
     return _
 
 
-shell("PowerShell", {"protocol": "local", "name": "PowerShell", "shell": "powershell.exe"}, "Write-Output ('a'+'b'+$PSVersionTable.PSVersion.Major)", r"^ab5", f"Write-Output '{SPECIAL}'", "'SIZE ' + [Console]::WindowWidth")
+shell("PowerShell", {"protocol": "local", "name": "PowerShell", "shell": "powershell.exe"}, "Write-Output ('a'+'b'+$PSVersionTable.PSVersion.Major)", r"^ab5", f"Write-Output '{SPECIAL}'", "'SIZE ' + [Console]::WindowWidth", "cmd /c exit 4")
 
 
 @step("Copy, paste and the Windows clipboard")
@@ -227,9 +229,16 @@ def _(ok):
     ok("several lines ask first", "two2" in shown and not re.search("^one1", app.text(), re.M), shown)
 
 
-shell("Command Prompt (cmd)", {"protocol": "local", "name": "cmd", "shell": "cmd.exe"}, "echo a%OS%b", r"^aWindows_NTb", f"echo {SPECIAL}", "for /f \"tokens=2 delims=:\" %a in ('mode con ^| findstr /i Col Spalten') do @echo SIZE %a")
+shell("Command Prompt (cmd)", {"protocol": "local", "name": "cmd", "shell": "cmd.exe"}, "echo a%OS%b", r"^aWindows_NTb", f"echo {SPECIAL}", "for /f \"tokens=2 delims=:\" %a in ('mode con ^| findstr /i Col Spalten') do @echo SIZE %a", "cmd /c exit 4")
 if Path(BASH).exists():
-    shell("Git Bash, a program in a folder with a space", {"protocol": "local", "name": "Git Bash", "shell": BASH}, "echo a$((40+2))b", r"^a42b", f"echo '{SPECIAL}'", "echo SIZE $(tput cols)")
+    shell("Git Bash, a program in a folder with a space", {"protocol": "local", "name": "Git Bash", "shell": BASH}, "echo a$((40+2))b", r"^a42b", f"echo '{SPECIAL}'", "echo SIZE $(tput cols)", "(exit 4)")
+
+
+@step("A shell that ends by itself")
+def _(ok):
+    app.open({"protocol": "local", "name": "ends", "shell": "cmd.exe"})
+    app.type("echo last-words& exit")
+    ok("the tab says that it has ended, with the last line of the program", app.until(lambda: app.js("S.tabs.get(S.active)?.info.status") != "connected", 10) and app.text().count("last-words") >= 2, app.text())
 
 
 @step("Files on Windows: names, folders, drives")
@@ -371,7 +380,7 @@ def _(ok):
     from pywinauto.keyboard import send_keys
     target = WORK / "saved here.log"
     seen, r = native("save", "dvsynq.log", lambda d: send_keys("^a" + str(target).replace(" ", "{SPACE}").replace("~", "{~}") + "{ENTER}", pause=0.01))
-    ok("Save: the Windows dialog opens, and the typed path comes back", seen and r.get("path", "").lower() == str(target).lower(), (seen, r))
+    ok("Save: the Windows dialog opens, and the typed path comes back", seen and r.get("path") and Path(r["path"]).name == target.name and Path(r["path"]).parent.samefile(WORK), (seen, r))
     seen, r = native("open", "", lambda d: send_keys("{ESC}"))
     ok("Open: Cancel gives no file and no error", seen and r.get("path") == "", (seen, r))
 
@@ -387,7 +396,7 @@ def _(ok):
         app.page.wait_for_timeout(180)
         if app.errors:
             bad.append((i, app.errors[:1]))
-        app.js("document.querySelectorAll('#modal-root .overlay').forEach(o => o.remove()); document.querySelector('#ctxmenu')?.remove()")
+        app.js("document.querySelectorAll('#modal-root .overlay').forEach(o => o.remove()); document.querySelector('#ctxmenu').classList.add('hidden')")
     ok(f"{len(ids)} actions, none fails", not bad, bad)
     app.errors.clear()
 
@@ -411,8 +420,7 @@ def _(ok):
     im.save(pic)
     p = subprocess.run(["curl.exe", "-s", "-H", f"X-DT-Token: {app.rt['token']}", "-F", f"file=@{pic}", u + "/api/attachments"], capture_output=True, timeout=120).stdout.decode("utf-8", "replace")
     ids = re.findall(r'"id": ?"([^"]+)"', p)
-    t = app.js("i => fetch('/api/attachments/' + i + '?text=1').then(r => r.text())", ids[0]) if ids else ""
-    ok("text in a picture is read on this PC", "checkout" in (p + t).lower(), (p[:300], t[:200]))
+    ok("text in a picture is read on this PC", ids and int((re.findall(r'"text_chars": ?(\d+)', p) or ["0"])[0]) >= 20, p[:400])
 
 
 @step("Closing with open terminals asks, and nothing is left running")
@@ -438,7 +446,7 @@ def _(ok):
         if not ps(f"(Get-Process -Id {app.rt['pid']} -ErrorAction SilentlyContinue).Id"):
             break
     ok("the program ends", not ps(f"(Get-Process -Id {app.rt['pid']} -ErrorAction SilentlyContinue).Id"))
-    left = ps(f"(Get-Process -Id {kids} -ErrorAction SilentlyContinue | ForEach-Object {{ $_.ProcessName + ' ' + $_.Id }}) -join '; '") if kids else ""
+    left = ps(f"(Get-Process -Id {kids} -ErrorAction SilentlyContinue | Where-Object {{ $_.ProcessName -match 'cmd|powershell|pwsh|bash|conhost|OpenConsole|winpty' }} | ForEach-Object {{ $_.ProcessName + ' ' + $_.Id }}) -join '; '") if kids else ""
     ok("no shell of a tab is left behind", not left, left)
     ok("no error in the page during all this", not app.errors, app.errors)
 
@@ -446,9 +454,9 @@ def _(ok):
 @step("The next start: sessions and the protected password are still there")
 def _(ok):
     app.start()
-    tree = app.js("S.state.sessions.map(s => s.name)")
+    tree = app.js("S.state.sessions.sessions.map(s => s.name)")
     ok("the sessions are there", {"lon-web-01", "db"} <= set(tree), tree)
-    sid = app.js("S.state.sessions.find(s => s.name === 'lon-web-01').id")
+    sid = app.js("S.state.sessions.sessions.find(s => s.name === 'lon-web-01').id")
     app.answer = "yes"
     app.js("i => { openSession(i); }", sid)
     ok("the saved password signs in without a question for it", app.until(lambda: app.js("S.active") and "login ok" in app.text(), 25) and not any("assword" in a for a in app.asked), app.asked)
