@@ -72,10 +72,13 @@ class App:
 
     def dialog(self, d):
         self.asked.append(d.message)
-        if self.answer is None:
-            d.dismiss()
-        else:
-            d.accept(self.answer if d.type == "prompt" else None)
+        try:
+            if self.answer is None:
+                d.dismiss()
+            else:
+                d.accept(self.answer if d.type == "prompt" else None)
+        except Exception:                                      # noqa: BLE001 - the page went on without it
+            pass
 
     def js(self, code, arg=None):
         return self.page.evaluate(code, arg)
@@ -153,6 +156,15 @@ def step(title):
                 app.js("document.querySelectorAll('#modal-root .overlay').forEach(o => o.remove()); document.querySelector('#ctxmenu').classList.add('hidden')")
             except Exception:                                  # noqa: BLE001
                 pass
+        if shot and not all(c["ok"] for c in checks):          # the log is the only thing that is always at hand
+            from io import BytesIO
+
+            from PIL import Image
+            b = BytesIO()
+            im = Image.open(OUT / shot).convert("RGB")
+            im.thumbnail((900, 900))
+            im.save(b, "JPEG", quality=45)
+            print(f"PICTURE {len(results) + 1} {base64.b64encode(b.getvalue()).decode()}", flush=True)
         results.append({"title": title, "checks": checks, "seconds": round(time.time() - t0, 1), "picture": shot})
         return fn
     return deco
@@ -215,7 +227,7 @@ def _(ok):
     app.page.mouse.move(pos["x"] + pos["w"] * 11.2, pos["y"], steps=8)
     app.page.mouse.up()
     app.page.wait_for_timeout(900)
-    ok("selecting with the mouse copies to Windows, as in PuTTY", ps("Get-Clipboard -Raw") == "COPY-ME-123", ps("Get-Clipboard -Raw"))
+    ok("selecting with the mouse copies to Windows, as in PuTTY", ps("Get-Clipboard -Raw") == "COPY-ME-123", (pos, app.js("S.tabs.get(S.active).term.getSelection()"), app.js("api('/api/clipboard')"), ps("Get-Clipboard -Raw"), app.text()[-300:].strip()))
     ps(f"Set-Clipboard -Value \"Write-Output 'pasted {SPECIAL}'\"")
     app.page.mouse.click(pos["x"] + 300, pos["y"], button="right")
     app.page.wait_for_timeout(900)
@@ -229,7 +241,7 @@ def _(ok):
     ok("several lines ask first", "two2" in shown and not re.search("^one1", app.text(), re.M), shown)
 
 
-shell("Command Prompt (cmd)", {"protocol": "local", "name": "cmd", "shell": "cmd.exe"}, "echo a%OS%b", r"^aWindows_NTb", f"echo {SPECIAL}", "for /f \"tokens=2 delims=:\" %a in ('mode con ^| findstr /i Col Spalten') do @echo SIZE %a", "cmd /c exit 4")
+shell("Command Prompt (cmd)", {"protocol": "local", "name": "cmd", "shell": "cmd.exe"}, "echo a%OS%b", r"^aWindows_NTb", f"echo {SPECIAL}", "for /f \"tokens=2 delims=:\" %a in ('mode con ^| findstr /i Columns') do @echo SIZE %a", "cmd /c exit 4")
 if Path(BASH).exists():
     shell("Git Bash, a program in a folder with a space", {"protocol": "local", "name": "Git Bash", "shell": BASH}, "echo a$((40+2))b", r"^a42b", f"echo '{SPECIAL}'", "echo SIZE $(tput cols)", "(exit 4)")
 
@@ -263,14 +275,14 @@ def _(ok):
     ok("the SSH session answers", app.until(lambda: app.text().count("over-ssh") >= 2, 8), app.text())
     dest = WORK / "down load"
     dest.mkdir()
-    r = app.js("d => post('/api/transfer', d)", {"tab": app.js("S.active"), "direction": "download", "items": [str(src)], "dest": str(dest), "via": "auto"})
+    r = app.js("d => post('/api/transfer', d)", {"tab": app.js("S.active"), "direction": "download", "items": [src.as_posix()], "dest": str(dest), "via": "auto"})
     got = dest / "server"
     ok("a folder is downloaded with all names", all((got / n).exists() and (got / n).read_text(encoding="utf-8") == "content of " + n for n in names), (r, os.listdir(dest)))
     deep_there = Path("\\\\?\\" + str(got / p.relative_to(src) / "deep.txt"))
     ok("also when the Windows path is longer than 260 characters", os.path.exists(deep_there), (len(str(deep_there)), r))
     up = WORK / "up"
     up.mkdir()
-    r = app.js("d => post('/api/transfer', d)", {"tab": app.js("S.active"), "direction": "upload", "items": [str(got / n) for n in names], "dest": str(up), "via": "auto"})
+    r = app.js("d => post('/api/transfer', d)", {"tab": app.js("S.active"), "direction": "upload", "items": [str(got / n) for n in names], "dest": up.as_posix(), "via": "auto"})
     ok("and uploaded again", all((up / n).exists() for n in names), (r, os.listdir(up)))
     d = app.js("api('/api/local/list?path=drives')")
     ok("the panel lists the drives of the PC", any(str(x.get("name", "")).upper().startswith("C:") or str(x.get("path", "")).upper().startswith("C:") for x in d["entries"]), d)

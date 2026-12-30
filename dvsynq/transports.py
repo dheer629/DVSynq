@@ -918,13 +918,14 @@ class LocalTransport(Transport):
 
 def run_local(command: str, timeout: float = 60, max_bytes: int = 4_000_000,
               stdin: bytes | None = None) -> tuple[int | None, bytes, bytes, bool]:
+    given = {"stdin": subprocess.DEVNULL} if stdin is None else {"input": stdin}       # never the input of DVSynq: a window has none, and Windows then refuses to start the program
     try:
         if IS_WINDOWS:
             args = ["powershell.exe", "-NoProfile", "-NonInteractive", "-Command", command]
-            p = subprocess.run(args, input=stdin, capture_output=True, timeout=timeout,
+            p = subprocess.run(args, **given, capture_output=True, timeout=timeout,
                                creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
         else:
-            p = subprocess.run(["/bin/sh", "-c", command], input=stdin, capture_output=True, timeout=timeout)
+            p = subprocess.run(["/bin/sh", "-c", command], **given, capture_output=True, timeout=timeout)
         return p.returncode, p.stdout[:max_bytes], p.stderr[:max_bytes], False
     except subprocess.TimeoutExpired as e:
         return None, (e.stdout or b"")[:max_bytes], (e.stderr or b"")[:max_bytes], True

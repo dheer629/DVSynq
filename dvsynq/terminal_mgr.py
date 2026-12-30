@@ -1058,9 +1058,10 @@ class TabManager:
                 raise TransportError("Connection changed while waiting for terminal")
             family = getattr(tr, "family", "sh")             # a local shell on Windows: cmd, PowerShell, or bash (Git Bash, WSL)
             if family == "cmd":
-                line = f"{command}\recho {marker}_%errorlevel%_"
+                typed = f"(call )&{command}"                 # (call ) sets the code to 0: echo and others keep the one of the command before
+                line = f"{typed}\recho {marker}_%errorlevel%_"
             elif family == "ps":
-                line = f'{command}\rWrite-Output "{marker}_$(if ($?) {{0}} elseif ($LASTEXITCODE) {{$LASTEXITCODE}} else {{1}})_"'
+                line = f'{command}; Write-Output "{marker}_$(if ($?) {{0}} elseif ($LASTEXITCODE) {{$LASTEXITCODE}} else {{1}})_"'
             else:
                 sep = " " if command.rstrip().endswith((";", "&")) else "; "
                 line = f"{command}{sep}echo {marker}_$?_"
@@ -1074,6 +1075,9 @@ class TabManager:
             except asyncio.TimeoutError:
                 body = tab.text_between(start, tab.stream_end)
                 code, to = None, True
+            if family == "cmd":                              # the marker is typed as a line of its own: what is between the two typed lines is the output
+                line, k = typed, body.rfind("echo " + marker)
+                body = body[:body.rfind("\n", 0, k) + 1] if k >= 0 else body
             lines = body.replace("\r\n", "\n").replace("\r", "").split("\n")
             if "\n" not in command.strip() and (echo := _typed_echo(body, line)):
                 lines = body[echo:].replace("\r\n", "\n").replace("\r", "").split("\n")
