@@ -49,7 +49,8 @@ class App:
         for f in DATA.glob("runtime.json"):
             f.unlink()
         self.proc = subprocess.Popen([EXE, "--gui", "--data-dir", str(DATA)], env=env, cwd=str(Path(EXE).parent))
-        for _ in range(240):
+        why = "no runtime.json"
+        for _ in range(80):
             time.sleep(0.5)
             if (DATA / "runtime.json").exists():
                 try:
@@ -58,10 +59,11 @@ class App:
                     self.page = next(p for c in self.browser.contexts for p in c.pages if "127.0.0.1" in p.url)
                     self.page.wait_for_selector("#sess-tree", timeout=20000)
                     break
-                except Exception:                              # noqa: BLE001 - the window is still loading
+                except Exception as e:                         # noqa: BLE001 - the window is still loading
+                    why = repr(e)[:600]
                     continue
         else:
-            raise RuntimeError("the window did not load")
+            raise RuntimeError(f"the window did not load: {why}")
         self.errors, self.asked, self.answer = [], [], None
         self.page.on("pageerror", lambda e: self.errors.append(str(e)))
         self.page.on("console", lambda m: self.errors.append(m.text) if m.type == "error" and "Content Security" in m.text else None)

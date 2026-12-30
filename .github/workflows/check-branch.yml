@@ -21,6 +21,13 @@ jobs:
         env:
           PYTHONUTF8: "1"
         run: python tests/windows/gui_e2e.py --exe dist\DVSynq\DVSynq.exe --out gui_check\window
+      - if: failure()
+        shell: pwsh
+        run: |
+          Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'webview2' } | ForEach-Object { $_.CommandLine } | Select-Object -First 2
+          netstat -ano | Select-String 9333
+          curl.exe -s -v http://127.0.0.1:9333/json/list
+          exit 0
       - if: always()
         shell: pwsh
         run: Get-Content "$env:APPDATA\DVSynq\logs\startup.log" -Tail 40 -ErrorAction SilentlyContinue
