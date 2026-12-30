@@ -81,7 +81,7 @@
 
 ## TC-160 Multi-tab mode - Type: one command typed into 3 selected terminals (grid view, colour-framed)
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.2 s
 
 **Steps**
 
@@ -123,7 +123,7 @@
 
 ## TC-162 Multi-tab mode: dangerous commands ask first; select by site folder, All, Invert
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -133,7 +133,8 @@
 **Checked results**
 
 - ✅ dangerous multi-tab command needs confirmation, with impact
-- ✅ Cancel: nothing ran on any tab
+- ✅ it asks for the number of terminals
+- ✅ Enter alone: nothing ran on any tab
 - ✅ site folder 'SITES' selects every open tab of that folder
 - ✅ Invert selects the other connected tabs
 
@@ -159,7 +160,7 @@
 
 ## TC-164 Multi-tab mode keyboard toggle (Ctrl+Shift+B)
 
-**✅ Passed** · 0.6 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -174,7 +175,7 @@
 
 ## TC-165 Collect, Pulse and history: every button
 
-**✅ Passed** · 3.0 s
+**✅ Passed** · 3.1 s
 
 **Steps**
 

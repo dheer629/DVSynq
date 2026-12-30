@@ -81,7 +81,7 @@
 
 ## TC-308 Help: every button
 
-**✅ Passed** · 17.7 s
+**✅ Passed** · 17.6 s
 
 **Steps**
 
@@ -103,7 +103,7 @@
 
 ## TC-309 Help: command builder
 
-**✅ Passed** · 11.5 s
+**✅ Passed** · 12.1 s
 
 **Steps**
 
@@ -139,8 +139,8 @@
 - ✅ What does it do? explains every step, without AI
 - ✅ it warns when a command can never finish
 - ✅ All tasks shows all tasks again, not the last search
-- ✅ a task that deletes is red and starts as a test only
-- ✅ one click makes it real
+- ✅ a task that deletes starts as a test only, which is not red
+- ✅ one click makes it real, and red
 - ✅ text is quoted, but ~ and * in a path still work
 - ✅ Copy
 - ✅ Save as snippet adds one

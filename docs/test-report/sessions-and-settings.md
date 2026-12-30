@@ -37,7 +37,7 @@
 
 ## TC-083 Session settings: all 25 pages, every field saved and restored
 
-**✅ Passed** · 6.4 s
+**✅ Passed** · 6.3 s
 
 **Steps**
 
@@ -113,7 +113,7 @@
 
 ## TC-084 Session options work on a live server (size, environment, compression, keys, look, log)
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.3 s
 
 **Steps**
 
@@ -137,7 +137,7 @@
 
 ## TC-085 Character set, server title, line ends, plain paste
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -244,7 +244,7 @@
 
 ## TC-091 Folder menu: new, rename, connect all, delete with or without sessions
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 3.9 s
 
 **Steps**
 
@@ -340,7 +340,7 @@
 
 ## TC-096 Import from MobaXterm, SecureCRT and OpenSSH
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 
@@ -448,7 +448,7 @@
 
 ## TC-102 Configuration export: everything to one file, passwords encrypted with a passphrase
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 
@@ -544,7 +544,7 @@
 
 ## TC-107 Restart: the last workspace can be restored
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.3 s
 
 **Steps**
 
@@ -563,7 +563,7 @@
 
 ## TC-108 Settings: all four pages, every setting saved, reloaded and used
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 3.8 s
 
 **Steps**
 
@@ -578,7 +578,7 @@
 - ✅ the test knows every setting
 - ✅ highlight rules: add one, remove one
 - ✅ the AI switch works at once, off and on
-- ✅ 43 settings are the same after saving and opening again
+- ✅ 44 settings are the same after saving and opening again
 - ✅ they are in the file on disk
 - ✅ the new highlight rule colours the terminal (magenta)
 - ✅ font size is used at once
@@ -614,7 +614,7 @@
 
 ## TC-110 Session window: saved list, connection type, forwards list, proxy test
 
-**✅ Passed** · 3.1 s
+**✅ Passed** · 3.0 s
 
 **Steps**
 

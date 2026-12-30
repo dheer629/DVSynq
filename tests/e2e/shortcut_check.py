@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import re
 import tempfile
 from pathlib import Path
 
@@ -30,7 +31,7 @@ async def check(browser, mode: str, password: str) -> tuple[int, list]:
     pg = await ctx.new_page()
     js, downloads, asked, got = pg.evaluate, [], [], {}
     pg.on("download", lambda d: downloads.append(1))
-    pg.on("dialog", lambda d: (asked.append(d.message[:40]), asyncio.ensure_future(d.dismiss())))
+    pg.on("dialog", lambda d: (asked.append(re.sub(r"^Paste \d+", "Paste N", d.message)[:40]), asyncio.ensure_future(d.dismiss())))
     await pg.add_init_script("window.print = () => { top.__p = (top.__p || 0) + 1 }; window.open = () => null")
     await pg.goto(link)
     await pg.wait_for_timeout(1200)
@@ -43,7 +44,7 @@ async def check(browser, mode: str, password: str) -> tuple[int, list]:
             await pg.wait_for_timeout(500)
     await fresh()
     await pg.wait_for_timeout(800)
-    core.tabs.loop.call_soon_threadsafe(core.tabs.write, list(core.tabs.tabs.values())[1], "clear; seq 1 90; echo error one; ls /\r")
+    core.tabs.loop.call_soon_threadsafe(core.tabs.write, list(core.tabs.tabs.values())[1], "clear; seq 1 90; echo error one; printf 'NAME   SIZE   STATE\\nweb-1  10     up\\nweb-2  20     up\\ndb-1   30     down\\n'\r")
     await pg.wait_for_timeout(900)
 
     async def press(k):

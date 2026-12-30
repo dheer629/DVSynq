@@ -37,7 +37,7 @@
 
 ## TC-127 Terminal fits above the command bar (no hidden last line)
 
-**✅ Passed** · 3.4 s
+**✅ Passed** · 3.3 s
 
 **Steps**
 
@@ -73,7 +73,7 @@
 
 ## TC-129 Tab menu: every entry
 
-**✅ Passed** · 10.3 s
+**✅ Passed** · 10.0 s
 
 **Steps**
 
@@ -128,7 +128,7 @@
 
 ## TC-131 Tab colours: every tab its own colour (tab, terminal frame, status bar) + Alt+number
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -164,7 +164,7 @@
 
 ## TC-133 Views: grid, split vertical, split horizontal
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -293,7 +293,7 @@
 
 ## TC-139 Windows search shortcuts in a terminal and scratch copy
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -362,7 +362,7 @@
 
 ## TC-143 Mark all + bookmarks (Ctrl+F2 / F2)
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -472,7 +472,7 @@
 
 ## TC-149 Screenshot of the current terminal
 
-**✅ Passed** · 4.2 s
+**✅ Passed** · 4.1 s
 
 **Steps**
 
@@ -508,7 +508,7 @@
 
 ## TC-151 Screenshots of all tabs: PNG, PDF, attach
 
-**✅ Passed** · 7.3 s
+**✅ Passed** · 7.1 s
 
 **Steps**
 
@@ -530,7 +530,7 @@
 
 ## TC-152 Terminal with earlier output, copy
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 
@@ -587,7 +587,7 @@
 
 ## TC-155 Filter, compare, text and colour windows: every button
 
-**✅ Passed** · 6.0 s
+**✅ Passed** · 5.8 s
 
 **Steps**
 

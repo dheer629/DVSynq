@@ -13,7 +13,7 @@ DVSynq runs on 64-bit Windows. Download one of these from the [latest release](h
 Compare the hash of your download with its line in `SHA256SUMS.txt` before you open it:
 
 ```powershell
-Get-FileHash .\DVSynq-Setup-1.6.0.exe -Algorithm SHA256
+Get-FileHash .\DVSynq-Setup-1.7.1.exe -Algorithm SHA256
 ```
 
 The builds are not code-signed, so Windows may show a SmartScreen warning.
@@ -47,6 +47,7 @@ To bring your existing sessions, choose **Import sessions** on the start screen.
 | Left panels | **Sessions**, **Tunnels** and **Snippets** |
 | Tabs | One per terminal, each with its own colour and [live facts](personalize.md#facts-on-the-tabs): Kubernetes context, running command, failures |
 | **DETAILS** / **CLEAN** | [All facts](personalize.md#details-or-clean-look), or thin tabs and only the terminal |
+| **SAFE** / **NORMAL** | [Questions before expensive mistakes](devops-tools.md#safe-or-normal), or a terminal without them |
 
 Everything else is hidden until you need it. **View** opens **File transfer**, **Kubernetes**, **Health**, **Memory** and **Documents**. **Tools → Brain** opens the assistant.
 

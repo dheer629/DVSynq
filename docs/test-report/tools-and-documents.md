@@ -4,7 +4,7 @@
 
 ## TC-219 Network tools: port scan with banners
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -19,7 +19,7 @@
 
 ## TC-220 Network tools: all six, and no command injection
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -79,7 +79,7 @@
 
 ## TC-223 Text workbench: every tool with a known result
 
-**✅ Passed** · 3.3 s
+**✅ Passed** · 3.2 s
 
 **Steps**
 
@@ -147,7 +147,7 @@
 
 ## TC-226 Documents: new MOP and cheat sheet, open, folder, delete
 
-**✅ Passed** · 6.7 s
+**✅ Passed** · 6.5 s
 
 **Steps**
 
@@ -201,7 +201,7 @@
 
 ## TC-229 Diagnose: the question goes to Brain
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 

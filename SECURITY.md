@@ -25,6 +25,7 @@ DVSynq listens only on `127.0.0.1`, and its window needs a random token for each
 | A web page or another program on your PC talks to DVSynq | A random token for each start. Requests of other pages and under other names are refused. |
 | Hostile text from a server, a file or the AI becomes code in the window | The window runs only the script files of DVSynq. Text stays text. |
 | A hostile file that you attach and open | It opens without scripts and without access to DVSynq. |
+| A server sends file names that lead out of your download folder | Names are changed to plain ones, and no file is lost. |
 | Somebody pretends to be your server | [Server keys](docs/sessions.md#the-key-of-a-server). A changed key stops the connection before the password is sent. |
 | A session list or configuration of somebody else | Programs in it need your yes. Protections are not weakened, and saved passwords do not go to a new address. |
 | A copied command that is not what it looks like | Hidden characters are taken out. Several lines are shown before they are pasted. |
@@ -51,7 +52,7 @@ To send nothing at all, click **AI ON** next to the logo, so that it says **AI O
 - Brain cannot change its own approval, masking or provider settings.
 - The rules reduce mistakes. They do not replace reading the command.
 
-Commands *you* send from the command bar, snippets, MultiExec and scripts run with your rights. DVSynq asks before a red command goes to several terminals or to a [production system](docs/devops-tools.md#production-guard). That question goes by the text of the command: it cannot see into scripts, aliases or full-screen programs. Turning it off, or marking a session as not production, removes it.
+Commands *you* send from the command bar, snippets, MultiExec and scripts run with your rights. DVSynq asks before a red command goes to several terminals or to a [production system](docs/devops-tools.md#production-guard). That question goes by the text of the command: it cannot see into scripts, aliases or full-screen programs. The switch **NORMAL** at the top, or marking a session as not production, removes it.
 
 ## How a release is built
 

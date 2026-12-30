@@ -14,7 +14,7 @@
 
 - ✅ dvsynq sessions lists all three PROD sessions by folder
 - ✅ --json is machine-readable
-- ✅ dvsynq version -> DVSynq AI 1.6.0
+- ✅ dvsynq version -> DVSynq AI 1.7.1
 - ✅ help lists connect, sessions, kube, monitor, sftp, ai, ask
 
 ![TC-364: CLI: dvsynq sessions / version / help](images/tc-364.webp)
@@ -46,7 +46,7 @@
 **Checked results**
 
 - ✅ Pulse table for both hosts
-- ✅ memory % / disk % columns match the host (~11.2% / 58%)
+- ✅ memory % / disk % columns match the host (~10.3% / 62%)
 
 ![TC-366: CLI: dvsynq monitor (Health in the console)](images/tc-366.webp)
 
@@ -121,7 +121,7 @@
 
 ## TC-371 CLI: every other option of every command
 
-**✅ Passed** · 24.1 s
+**✅ Passed** · 23.8 s
 
 **Steps**
 

@@ -78,7 +78,7 @@
 
 ## TC-264 Edit any message, keep every version
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -126,7 +126,7 @@
 
 ## TC-267 Conversations: rename, star, search, open; model picker
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -160,7 +160,7 @@
 
 ## TC-269 Two real SSH tabs (ALPHA / BRAVO) with pod output
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -246,7 +246,7 @@
 
 ## TC-274 AI helper ✦🔎 Analyse search results (Anthropic)
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -314,7 +314,7 @@
 
 ## TC-278 AI chat attachments: image, log, PDF, XLSX, ZIP, terminal capture
 
-**✅ Passed** · 3.6 s
+**✅ Passed** · 3.4 s
 
 **Steps**
 

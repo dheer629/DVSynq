@@ -1,8 +1,8 @@
-# Test report: DVSynq 1.6.0
+# Test report: DVSynq 1.7.1
 
-**402 of 404 test cases passed**, 1 failed, 1 skipped. 2487 single results were checked.
+**412 of 413 test cases passed**, 0 failed, 1 skipped. 2548 single results were checked.
 
-Run on 2026-12-29 23:51 on Linux, after commit `0c65cfa`. Unit tests: 882 passed, 4 skipped.
+Run on 2026-12-30 12:18 on Linux, after commit `7adc053`. Unit tests: 1148 passed, 4 skipped.
 
 - [Feature list](features.md): every menu entry, setting, shortcut, AI tool and command
 - [test-cases.csv](test-cases.csv): all test cases with steps and results, for Excel or a test management tool
@@ -11,13 +11,13 @@ Run on 2026-12-29 23:51 on Linux, after commit `0c65cfa`. Unit tests: 882 passed
 
 | Area | Test cases | Results checked | Passed | Failed | Skipped |
 |---|---|---|---|---|---|
-| [Start, look and window](start-look-and-window.md) | 59 | 384 | 58 | 1 | 0 |
+| [Start, look and window](start-look-and-window.md) | 59 | 388 | 59 | 0 | 0 |
 | [Keys on every button and option](keys-on-every-button-and-option.md) | 15 | 190 | 15 | 0 | 0 |
 | [Screenshots and exports in every type](screenshots-and-exports-in-every-type.md) | 6 | 47 | 6 | 0 | 0 |
 | [Sessions and settings](sessions-and-settings.md) | 30 | 139 | 30 | 0 | 0 |
 | [Connections](connections.md) | 14 | 48 | 14 | 0 | 0 |
 | [Terminal](terminal.md) | 31 | 167 | 31 | 0 | 0 |
-| [Several terminals at once](several-terminals-at-once.md) | 10 | 52 | 10 | 0 | 0 |
+| [Several terminals at once](several-terminals-at-once.md) | 10 | 53 | 10 | 0 | 0 |
 | [Automation](automation.md) | 8 | 30 | 8 | 0 | 0 |
 | [Files](files.md) | 13 | 50 | 13 | 0 | 0 |
 | [Tunnels and proxies](tunnels-and-proxies.md) | 27 | 96 | 26 | 0 | 1 |
@@ -32,10 +32,10 @@ Run on 2026-12-29 23:51 on Linux, after commit `0c65cfa`. Unit tests: 882 passed
 | [DevOps tools](devops-tools.md) | 8 | 69 | 8 | 0 | 0 |
 | [AI features off and on](ai-features-off-and-on.md) | 5 | 100 | 5 | 0 | 0 |
 | [AI assistant: safety](ai-assistant-safety.md) | 10 | 64 | 10 | 0 | 0 |
-| [AI assistant: every tool](ai-assistant-every-tool.md) | 19 | 132 | 19 | 0 | 0 |
+| [AI assistant: every tool](ai-assistant-every-tool.md) | 19 | 133 | 19 | 0 | 0 |
 | [AI providers](ai-providers.md) | 6 | 51 | 6 | 0 | 0 |
 | [Command line](command-line.md) | 8 | 48 | 8 | 0 | 0 |
-| [Slim window](slim-window.md) | 33 | 261 | 33 | 0 | 0 |
+| [Slim window](slim-window.md) | 42 | 316 | 42 | 0 | 0 |
 
 ## How complete the tests are
 
@@ -45,7 +45,7 @@ Measured while the tests ran, not estimated:
 |---|---|
 | Tools of the AI assistant | 77 of 77 (100%) |
 | API addresses | 93 of 103 (90%) |
-| Functions of the interface | 2505 of 2745 (91%) |
+| Functions of the interface | 2530 of 2767 (91%) |
 
 The rest is mostly error handling, rare cases and shortcuts to functions that a test reached another way. The addresses not reached are browser sign-ins with real provider accounts, the Windows file window, and a few that only scripts use. Unit tests cover the sign-ins against a local server.
 

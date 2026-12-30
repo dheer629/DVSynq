@@ -1144,12 +1144,12 @@ def build_app(core: App) -> web.Application:
             with open(tmp, "wb") as fh:
                 name, size = await io(scpmod.get, VisibleShell(core.tabs, t), path, fh.write)
             core.remember(f"scp download {path}", "transfer", t, 0, round(time.time() - t0, 2))
-            resp = web.FileResponse(tmp, headers={"Content-Disposition": f'attachment; filename="{name}"',
+            resp = web.FileResponse(tmp, headers={"Content-Disposition": f'attachment; filename="{guard.local_name(name, windows=True)}"',
                                                   "Content-Type": "application/octet-stream", "X-DVSynq-Via": "scp"})
             asyncio.get_running_loop().call_later(120, lambda: tmp.unlink(missing_ok=True))
             return resp
         size = (await io(sf.stat, path)).st_size
-        resp = web.StreamResponse(headers={"Content-Disposition": f'attachment; filename="{os.path.basename(path)}"',
+        resp = web.StreamResponse(headers={"Content-Disposition": f'attachment; filename="{guard.local_name(path.rsplit("/", 1)[-1], windows=True)}"',
                                            "Content-Length": str(size), "Content-Type": "application/octet-stream",
                                            "X-DVSynq-Via": "sftp"})
         await resp.prepare(req)

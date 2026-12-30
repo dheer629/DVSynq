@@ -225,12 +225,12 @@ html.clean .t-facts{max-width:260px}
 html.clean .tab :is(.tn,.ai-mark){display:none}
 html.clean #session-strip:not([hidden]){padding-block:2px}
 html.clean .tab .x{height:20px}
-body.theme-solarized-light :is(.tab:not(.active),#look-toggle){color:#3f575f}
-#look-toggle{display:inline-flex;align-items:center;gap:7px;flex:none;height:26px;padding:0 10px 0 5px;margin:0 6px 0 0;border-radius:13px;border:1.5px solid var(--bd);background:var(--bg3);color:var(--fg);font:800 11px var(--font);letter-spacing:.05em;cursor:pointer;white-space:nowrap}
-#look-toggle i{position:relative;width:26px;height:16px;border-radius:8px;background:color-mix(in srgb,var(--fg) 35%,transparent)}
-#look-toggle i::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--fg);transition:left .15s}
-#look-toggle[aria-checked=true]{border-color:var(--acc)}#look-toggle[aria-checked=true] i{background:var(--acc)}#look-toggle[aria-checked=true] i::after{left:12px;background:var(--bg)}
-#look-toggle:hover{border-color:var(--acc)}#look-toggle:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+body.theme-solarized-light :is(.tab:not(.active),#look-toggle,#safe-toggle){color:#3f575f}
+:is(#look-toggle,#safe-toggle){display:inline-flex;align-items:center;gap:7px;flex:none;height:26px;padding:0 10px 0 5px;margin:0 6px 0 0;border-radius:13px;border:1.5px solid var(--bd);background:var(--bg3);color:var(--fg);font:800 11px var(--font);letter-spacing:.05em;cursor:pointer;white-space:nowrap}
+:is(#look-toggle,#safe-toggle) i{position:relative;width:26px;height:16px;border-radius:8px;background:color-mix(in srgb,var(--fg) 35%,transparent)}
+:is(#look-toggle,#safe-toggle) i::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--fg);transition:left .15s}
+:is(#look-toggle,#safe-toggle)[aria-checked=true]{border-color:var(--acc)}:is(#look-toggle,#safe-toggle)[aria-checked=true] i{background:var(--acc)}:is(#look-toggle,#safe-toggle)[aria-checked=true] i::after{left:12px;background:var(--bg)}
+:is(#look-toggle,#safe-toggle):hover{border-color:var(--acc)}:is(#look-toggle,#safe-toggle):focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .tab .t-title,.tw .tt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tab .x{min-width:24px;height:24px;border-radius:4px}
 .tab .x:hover{background:#9f102b;color:white}
@@ -631,7 +631,7 @@ body.multitab #cmd-input{border-color:var(--acc2)}
 #menubar button{background:none;border:0;color:var(--fg);font:inherit;font-size:13px;padding:6px 10px;border-radius:4px;cursor:pointer}
 #menubar button:hover,#menubar button:focus-visible{background:var(--bg3,rgba(127,127,127,.18));outline:none}
 html.ui-minimal #menubar{display:flex}
-html.ui-minimal #toolbar>*:not(#brand):not(#ai-toggle):not(#look-toggle):not(#menubar):not(#qc):not(#btn-quickbar){display:none!important}
+html.ui-minimal #toolbar>*:not(#brand):not(#ai-toggle):not(#look-toggle):not(#safe-toggle):not(#menubar):not(#qc):not(#btn-quickbar){display:none!important}
 html.ui-minimal #toolbar{height:38px;gap:10px}
 html.ui-minimal #qc{max-width:none;flex:1 1 auto}
 html.ui-minimal #qc-target{max-width:520px}
@@ -1005,6 +1005,8 @@ button.mc-n{cursor:pointer}button.mc-n.on{outline:2px solid currentColor;outline
 
 /* ---------- the slim window (1.2.0): one box, six menus, terminals ---------- */
 html.ui-minimal #btn-quickbar,html.ui-minimal #qc-proto,html.ui-minimal #qc .chk,html.ui-minimal #qc .btn,html.ui-minimal #btn-new-folder,html.ui-minimal #btn-sess-import,html.ui-minimal #btn-sess-export{display:none!important}
+@media (max-width:1150px){html.ui-minimal #toolbar #qc{min-width:150px}}
+#safe-toggle[aria-checked=false]{border-color:var(--warn)}
 html.ui-minimal #qc{justify-content:center}
 html.ui-minimal #toolbar #qc #qc-target{max-width:760px;width:100%;text-overflow:ellipsis}
 html.ui-minimal body:not(.multitab):not(.mirroring):not(.has-sel) .tab>input[type=checkbox]{display:none}

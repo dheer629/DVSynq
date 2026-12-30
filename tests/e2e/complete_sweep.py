@@ -860,6 +860,9 @@ async def run(out: Path, only: str = ""):
             for want in (True, False):
                 await menu_item("view", "Clean look")
                 S(r, f"Clean look: {'on' if want else 'off'}", await until(lambda: st.settings["clean_look"] is want, 5))
+            for want in (False, True):
+                await menu_item("view", "Safety questions")
+                S(r, f"Safety questions: {'on' if want else 'off'}", await until(lambda: st.settings["prod_guard"] is want, 5))
             await js(f"activate('{t.id}')")
             await menu_item("file", "Print…")
             S(r, "File > Print… prints the terminal", await until(lambda: js("!!window.__printed"), 5) and t.title in await js("window.__printed"))
@@ -1243,7 +1246,7 @@ async def run(out: Path, only: str = ""):
             ids = set(await js("[...document.querySelectorAll('.modal [id^=s-], .modal [id^=a-]')].filter(e => ['INPUT','SELECT','TEXTAREA'].includes(e.tagName)).map(e => e.id)"))
             text = {"s-user": "opsuser", "s-ka": "17", "s-putty": "C:\\Tools\\putty.exe", "s-winscp": "C:\\Tools\\WinSCP.exe", "s-font": "DejaVu Sans Mono", "s-fs": "16", "s-sb": "7000",
                     "a-model": "m", "a-url": url, "a-temp": "0.5", "a-maxtok": "900", "a-steps": "31", "a-maxout": "12000", "a-proxy": "", "a-ca": "", "a-to": "120", "a-dang": "nuke-it", "a-safe": "mytool status"}
-            sel = {"s-tabcolors": "folder", "s-proto": "telnet", "a-mode": "auto"}
+            sel = {"s-hostkeys": "ask", "s-tabcolors": "folder", "s-proto": "telnet", "a-mode": "auto"}
             boxes = [x for x in ids if await js(f"document.querySelector('#{x}').type") == "checkbox" and x not in ("a-free", "a-tools", "a-on")]
             other = {"s-theme", "s-termtheme", "a-prov", "a-key", "a-client", "a-project", "a-secret", "a-tenant", "a-account", "a-client-file", "a-mq", "a-free", "a-tools", "a-on"}
             S(r, "the test knows every setting", ids <= set(text) | set(sel) | set(boxes) | other, ids - set(text) - set(sel) - set(boxes) - other)

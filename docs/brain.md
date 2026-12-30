@@ -204,6 +204,7 @@ Each cause in the answer refers to line numbers, so you can check it. Masking ca
 Brain reads terminals, files and web pages for your task. Hostile text in them could tell it to send something away. So it needs your approval for:
 
 - a web address that you did not name and no search found, and every address in your network
+- a path on another computer, such as `\\server\share`: Windows signs in there with your account
 - a file that can hold passwords or keys, such as those in `.ssh`, `.kube` and `.aws`, `.env`, `.key` or `.pem`
 
 Brain is also told to treat what it reads as data, not as orders.

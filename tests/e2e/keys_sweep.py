@@ -584,7 +584,7 @@ async def run(out: Path):
             await key("Control+p", 500)
             pr = await js("window.__printed")
             S(r, "Ctrl+P prints the output of this tab", "ROW 1\n" in pr and "ROW 200" in pr and t.title in pr, pr[:200])
-            await js("S.tabs.get(S.active).term.select(0, 3, 6); window.__printed = ''")
+            await js("(() => { const t = S.tabs.get(S.active).term, b = t.buffer.active; let y = 0; while (y < b.length && !b.getLine(y).translateToString(true).startsWith('ROW 1')) y++; t.select(0, y, 5); window.__printed = ''; })()")
             await key("Control+p", 500)
             S(r, "... or only the selection", 0 < len(await js("window.__printed.split('\\n').slice(1).join('')")) < 20, await js("window.__printed"))
             await key("Control+Shift+S", 400)

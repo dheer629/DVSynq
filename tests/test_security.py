@@ -360,6 +360,31 @@ def test_entity_bomb_is_refused():
         detect_and_import("Sessions.XML", bomb.encode())
 
 
+@pytest.mark.parametrize("name,here", [("..\\..\\Startup\\x.bat", ".._.._Startup_x.bat"), ("C:\\x.exe", "C__x.exe"), ("a:stream", "a_stream"), ("CON", "_CON"), ("nul.txt", "_nul.txt"), ("..", "_"), ("x. .", "x"),
+                                       ("app.log", "app.log"), ("..\n", ".._"), ("", "_"), ("Müller.txt", "Müller.txt")])
+def test_a_server_cannot_choose_the_folder_on_windows(name, here):
+    n = guard.local_name(name, windows=True)
+    assert n == here and "\\" not in n and ":" not in n
+
+
+def test_both_files_are_kept():
+    a = guard.local_name("a:b.log", [], True)
+    assert guard.local_name("A?b.log", [a], True) == "A_b (2).log" and guard.local_name("x", ["X"], False) == "x"
+
+
+def test_folder_download_stays_inside(tmp_path, monkeypatch):
+    from dvsynq import transfer
+    monkeypatch.setattr("dvsynq.config.IS_WINDOWS", True)
+    tree = {"/srv/data": [{"name": "..\\..\\evil.bat", "dir": False}, {"name": "C:\\Windows", "dir": True}, {"name": "ok.log", "dir": False}], "/srv/data/C:\\Windows": [{"name": "../x", "dir": False}]}
+    remote = types.SimpleNamespace(is_dir=lambda p: p in tree, listdir=lambda p: tree[p])
+    jobs = transfer.plan("download", remote, ["/srv/data"], str(tmp_path))
+    assert len(jobs) == 5
+    for src, dst, _ in jobs:
+        rel = os.path.relpath(dst, tmp_path)
+        assert not rel.startswith("..") and "\\" not in rel.replace(os.sep, "/") and ":" not in rel, dst
+    assert any(src.endswith("evil.bat") and src.startswith("/srv/data/..") for src, _, _ in jobs)            # the real name is still asked for
+
+
 # ------------------------------------------------------------ the AI
 @pytest.mark.parametrize("host,inner", [("127.0.0.1", 1), ("localhost", 1), ("169.254.169.254", 1), ("10.1.2.3", 1), ("[::1]", 1), ("::ffff:10.0.0.1", 1), ("2130706433", 1), ("0x7f.1", 1), ("vault", 1),
                                         ("git.corp", 1), ("api.shop.svc", 1), ("example.com", 0), ("8.8.8.8", 0), ("kubernetes.io", 0), ("", 1)])
@@ -371,6 +396,11 @@ def test_inner_addresses(host, inner):
                                          ("/var/log/messages", 0), ("C:\\Users\\x\\Downloads\\report.pdf", 0), ("notes/keyboard.txt", 0), ("values.yaml", 0)])
 def test_secret_files(path, secret):
     assert guard.secret_file(path) == bool(secret)
+
+
+@pytest.mark.parametrize("path,net", [("\\\\evil\\share\\x", 1), ("//evil/share", 1), ("\\\\?\\UNC\\evil\\s", 1), ("file://evil/s", 1), (" \"\\\\evil\\s\"", 1), ("\\\\?\\C:\\x", 0), ("C:\\x", 0), ("/var/log", 0), ("notes.txt", 0), ("", 0)])
+def test_paths_on_other_computers(path, net):
+    assert guard.network_path(path) == bool(net)
 
 
 def test_a_link_does_not_hide_a_secret_file(tmp_path):
@@ -392,7 +422,22 @@ def test_what_leaves_needs_a_yes():
     assert "network" in ask("fetch_url", url="http://169.254.169.254/latest/meta-data")
     assert "long" in ask("fetch_url", url="https://kubernetes.io/?q=" + "a" * 400)
     assert ask("read_local_file", path="~/.ssh/id_rsa") and not ask("read_local_file", path="/var/log/messages")
+    assert "another computer" in ask("read_local_file", path="\\\\evil\\s\\x") and ask("find_files", pattern="*", folder="//evil/s")
     assert PROD_CONTEXT.search("kubectl --context london-prod get po") and not PROD_CONTEXT.search("kubectl --context product-lab get po")
+
+
+def test_the_ai_cannot_turn_the_questions_off(store):
+    async def go():
+        core = App(store)
+        await core.startup()
+        tool = core.agent.tools["settings"].fn
+        bad = await tool({"prod_guard": False, "host_keys": "show", "putty_path": "x.exe"})
+        ok = await tool({"font_size": 15, "prod_guard": False})
+        await core.shutdown()
+        return bad, ok
+    bad, ok = asyncio.new_event_loop().run_until_complete(go())
+    assert "Only the user" in bad["error"] and ok.get("ok") and store.settings["font_size"] == 15
+    assert store.settings["prod_guard"] is True and not store.settings["putty_path"]
 
 
 def test_a_page_cannot_lead_inside(monkeypatch):

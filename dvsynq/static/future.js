@@ -22,7 +22,7 @@ const infoShown = k => !(S.settings?.info_hide || []).includes(k);
 
 function applyFuture() {
   const root = document.documentElement, was = root.className;
-  root.classList.toggle("future", futureOn()); root.classList.toggle("info-line", infoOn()); root.classList.toggle("clean", cleanOn()); drawLookToggle();
+  root.classList.toggle("future", futureOn()); root.classList.toggle("info-line", infoOn()); root.classList.toggle("clean", cleanOn()); drawLookToggle(); drawSafeToggle();
   if (root.className !== was) requestAnimationFrame(() => S.tabs.forEach(fitTab));
   for (const t of S.tabs.values()) { if (t.hud) t.hud.sig = ""; hudState(t); }
 }

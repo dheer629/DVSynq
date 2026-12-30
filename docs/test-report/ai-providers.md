@@ -99,7 +99,7 @@
 
 ## TC-362 Custom AI API with company browser sign-in (SSO)
 
-**✅ Passed** · 4.0 s
+**✅ Passed** · 3.9 s
 
 **Steps**
 
@@ -121,7 +121,7 @@
 
 ## TC-363 AI settings: own API, model list, clear key
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 

@@ -585,7 +585,7 @@ function renderSessions() {
     return h;
   };
   const countIn = n => n.items.length + Object.values(n.children).reduce((a, c) => a + countIn(c), 0);
-  box.innerHTML = build(root, 0) || `<p class="muted">No sessions yet.</p><p><button class="btn primary" data-do="import">⤓ Import sessions / restore configuration</button></p><p class="muted small">From a DVSynq export, PuTTY, SuperPuTTY, MobaXterm, SecureCRT or ssh config - or use + for a new session.</p>`;
+  box.innerHTML = build(root, 0) || `<p class="muted">No sessions yet.</p><p><button class="btn primary" data-go="import">⤓ Import sessions / restore configuration</button></p><p class="muted small">From a DVSynq export, PuTTY, SuperPuTTY, MobaXterm, SecureCRT or ssh config - or use + for a new session.</p>`;
 }
 $("#sess-filter").oninput = renderSessions;
 $("#sess-tree").addEventListener("click", e => {
@@ -740,7 +740,7 @@ function editSession(s, opt = {}) {
     <label>Columns</label><input id="f-cols" type="number" min="0" value="${d.cols || 0}" title="0 = fit the pane (recommended)">
     <label>Rows</label><input id="f-rows" type="number" min="0" value="${d.rows || 0}" title="0 = fit the pane">
     <label></label><span class="small">0 × 0 = the terminal fits the tab (like PuTTY "change the number of rows and columns").</span>
-    <label>Lines of scrollback</label><div class="row"><input id="f-sb" type="number" min="0" max="1000000" style="width:140px" value="${d.scrollback || st.scrollback}"><button type="button" data-do="max" data-of="f-sb">Max</button><span class="small">global: ${st.scrollback.toLocaleString()}</span></div>
+    <label>Lines of scrollback</label><div class="row"><input id="f-sb" type="number" min="0" max="1000000" style="width:140px" value="${d.scrollback || st.scrollback}"><button type="button" data-go="max" data-of="f-sb">Max</button><span class="small">global: ${st.scrollback.toLocaleString()}</span></div>
     <label>Window title</label><input id="f-wt" value="${esc(d.window_title || "")}" placeholder="(session name)">`)}
   ${pane("appearance", `<h4>Font and cursor</h4>
     <label>Font</label><input id="f-font" value="${esc(d.font_family || "")}" placeholder="global: ${esc(st.font_family)}" list="dl-fonts"><datalist id="dl-fonts">${["Cascadia Mono", "Consolas", "Courier New", "Lucida Console", "JetBrains Mono", "DejaVu Sans Mono"].map(f => `<option value="${f}">`).join("")}</datalist>
@@ -1069,7 +1069,7 @@ function pasteText(text) {
 }
 function allowPaste(t, text) {
   if (!t || t.id !== S.active || S.tabs.get(t.id) !== t) return false;
-  if (!S.multiexec && !/[\r\n]/.test(text)) return true;
+  if (!S.multiexec && (!safeOn() || !/[\r\n]/.test(text))) return true;
   const route = S.multiexec ? S.mirror : captureRoute([t.id]);
   return routeValid(route) && (!S.multiexec || mirrorValid()) &&
     reviewRoute(route, pasteText(text)) &&
@@ -2127,10 +2127,10 @@ const CFG_SECTIONS = [["sessions", "Sessions and folders"], ["identities", "Cred
   ["snippets", "Snippets and pinned hot buttons"], ["macros", "Recorded macros"], ["layouts", "Saved layouts"], ["settings", "Settings (theme, fonts, AI, …)"]];
 // "Import key…" next to any key-file box: upload a .ppk / OpenSSH / .pem key into the DVSynq data folder, fill the path.
 document.addEventListener("click", e => {                       // buttons inside generated HTML
-  const b = e.target.closest("[data-do]"); if (!b) return;
-  if (b.dataset.do === "import") importDlg();
-  else if (b.dataset.do === "max") document.getElementById(b.dataset.of).value = 1000000;
-  else if (b.dataset.do === "log") window.open(`/api/logs/${encodeURIComponent(b.dataset.of)}?inline=1`);
+  const b = e.target.closest("[data-go]"); if (!b) return;
+  if (b.dataset.go === "import") importDlg();
+  else if (b.dataset.go === "max") document.getElementById(b.dataset.of).value = 1000000;
+  else if (b.dataset.go === "log") window.open(`/api/logs/${encodeURIComponent(b.dataset.of)}?inline=1`);
 });
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-keyimport]"); if (!b) return;
@@ -2250,7 +2250,7 @@ async function scriptsDlg() {
 async function logsDlg() {
   const files = await api("/api/logs");
   modal("🗎 Session logs", files.length ? `<table class="grid"><tr><th>File</th><th>Size</th><th></th></tr>${files.map(f => `<tr><td>${esc(f.name)}</td><td>${(f.size / 1024).toFixed(1)} KB</td><td>
-    <button class="btn" data-do="log" data-of="${esc(f.name)}">Open</button>
+    <button class="btn" data-go="log" data-of="${esc(f.name)}">Open</button>
     <button class="btn ai-only" data-ai="${esc(f.name)}">✦ Analyze</button></td></tr>`).join("")}</table>` : `<p class="muted">No logs. Enable logging in a tab menu or session settings.</p>`,
     [["Open folder", "", async () => { launch("explorer", "logs"); return false; }]], {
       wide: true, onopen: ov => ov.addEventListener("click", e => { if (e.target.dataset.ai) askAgent(`Read DVSynq session log ${e.target.dataset.ai} with session_logs and summarise errors, commands run and outcomes.`); })
@@ -2298,7 +2298,7 @@ function settingsDlg() {
     <label></label><label class="chk"><input type="checkbox" id="s-restore" ${st.restore_last_layout ? "checked" : ""}> restore last layout at startup</label>
     <label></label><label class="chk"><input type="checkbox" id="s-sftp" ${st.sftp_auto_open ? "checked" : ""}> open SFTP panel when an SSH session connects (MobaXterm) - off = plain terminal, like PuTTY</label>
     <label></label><label class="chk"><input type="checkbox" id="s-latency" ${st.show_latency ? "checked" : ""}> show live latency on tabs (sends an SSH keepalive every 20 s)</label>
-    <label></label><label class="chk"><input type="checkbox" id="s-prodguard" ${st.prod_guard !== false ? "checked" : ""}> ask before a red command is sent to a production system or to several terminals</label>
+    <label></label><label class="chk"><input type="checkbox" id="s-prodguard" ${st.prod_guard !== false ? "checked" : ""}> safety questions: before red commands on production or on several terminals, before several lines are pasted, before a new production server is trusted (the switch SAFE / NORMAL at the top)</label>
     <label>New servers</label><select id="s-hostkeys">${[["prod", "Ask before trusting a new production system, show the key of others"], ["ask", "Ask before trusting any new server (PuTTY)"], ["show", "Trust new servers and show their key"]].map(([v, l]) => `<option value="${v}" ${(st.host_keys || "prod") === v ? "selected" : ""}>${l}</option>`).join("")}</select>
     <label></label><label class="chk"><input type="checkbox" id="s-confirm" ${st.confirm_close_tab ? "checked" : ""}> confirm before closing connected tabs</label>
     <label></label><label class="chk"><input type="checkbox" id="s-logall" ${st.log_all_sessions ? "checked" : ""}> log all sessions</label>
@@ -2311,7 +2311,7 @@ function settingsDlg() {
   <div class="mtab" data-mt="t"><div class="form">
     <label>Font family</label><input id="s-font" value="${esc(st.font_family)}">
     <label>Font size</label><input id="s-fs" type="number" value="${st.font_size}">
-    <label>Scrollback lines</label><div class="row"><input id="s-sb" type="number" min="1000" max="1000000" value="${st.scrollback}" style="width:140px"><button type="button" data-do="max" data-of="s-sb">Max</button></div>
+    <label>Scrollback lines</label><div class="row"><input id="s-sb" type="number" min="1000" max="1000000" value="${st.scrollback}" style="width:140px"><button type="button" data-go="max" data-of="s-sb">Max</button></div>
     <label></label><label class="chk"><input type="checkbox" id="s-blink" ${st.cursor_blink ? "checked" : ""}> blinking cursor</label>
     <label></label><label class="chk"><input type="checkbox" id="s-cos" ${st.copy_on_select ? "checked" : ""}> copy on select (PuTTY)</label>
     <label></label><label class="chk"><input type="checkbox" id="s-rcp" ${st.right_click_paste ? "checked" : ""}> right-click pastes (Shift+right-click for menu)</label>

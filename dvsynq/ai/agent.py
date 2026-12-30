@@ -1224,8 +1224,10 @@ class Agent:
                 return f"You did not name this address, and no search found it: {host}. Everything in the address is sent there. Look for data of yours in it."
             if len(url) > 300 and url.lower() not in said:
                 return f"This address is long ({len(url)} characters). Everything in it is sent to {host}. Look for data of yours in it."
-        if name in ("read_local_file", "inspect_path", "view_image", "validate_mop"):
-            path = str(a.get("path") or a.get("file") or "")
+        if name in ("read_local_file", "inspect_path", "view_image", "validate_mop", "find_files", "write_local_file", "save_attachment", "import_sessions"):
+            path = str(a.get("path") or a.get("file") or a.get("folder") or "")
+            if guard.network_path(path) or guard.network_path(str(a.get("pattern") or "")):       # before anything looks at it: a look is enough
+                return "This path is on another computer. Windows signs in there with your account, only to look at it."
             if path and guard.secret_file(path):
                 return "This file can hold passwords or keys. What the AI reads is sent to the AI service."
         return ""
@@ -2088,12 +2090,17 @@ class Agent:
             if "ai" in patch and isinstance(patch["ai"], dict):
                 # the agent may not widen its own permissions, switch masking off or point itself at another provider
                 patch["ai"] = {k: v for k, v in patch["ai"].items() if k in ("stream", "temperature", "max_steps", "full_output", "max_output_chars")}
+            kept = [k for k in ("prod_guard", "host_keys", "putty_path", "winscp_path") if k in patch]
+            for k in kept:                                    # the user's own protections and programs: only the user changes them
+                patch.pop(k)
+            if kept and not patch:
+                return {"error": "Only the user can change this, with the switch SAFE / NORMAL at the top or in Settings."}
             r = A.store.update_settings(patch)
             A.tabs.reload_highlighter()
             A.emit({"t": "settings", "settings": r})
             return {"ok": True}
         add("settings", "Read settings (no patch) or update them (patch: theme, font_size, scrollback, highlight_rules[{pattern,color,ignore_case,enabled}], "
-            "log_all_sessions, log_timestamps, keepalive_seconds, sftp_auto_open...). Cannot change AI permissions, masking, provider or keys.",
+            "log_all_sessions, log_timestamps, keepalive_seconds, sftp_auto_open...). Cannot change AI permissions, masking, provider, keys or the safety questions.",
             {"patch": {"type": "object"}}, [], "write", settings, risk=lambda a: "safe" if not a.get("patch") else "normal")
 
         async def launch_external(target: str, session: str = ""):

@@ -1,29 +1,59 @@
 name: check-branch
-on:
+'on':
   push:
-    branches: [check-real-data]
+    branches:
+    - check-real-data
 permissions:
   contents: read
 jobs:
-  windows:
-    runs-on: windows-latest
+  export:
+    runs-on: ubuntu-latest
+    env:
+      DVSYNQ_UI: full
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
-        with:
-          python-version: "3.12"
-      - run: |
-          python -m pip install -q --upgrade pip
-          python -m pip install -q -r requirements-dev.txt -c requirements.lock
-      - run: pyinstaller --noconfirm DVSynq.spec
-      - name: launch
-        shell: pwsh
-        run: ./tests/windows/gui_launch.ps1 -Exe dist\DVSynq\DVSynq.exe -Label 1-fresh
-      - name: blank first
-        shell: pwsh
-        run: |
-          $env:DVSYNQ_TEST_BLANK = "1"
-          ./tests/windows/gui_launch.ps1 -Exe dist\DVSynq\DVSynq.exe -Label 5b-blank
-      - name: tests
-        if: always()
-        run: python -m pytest -q -rs tests
+    - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+    - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+      with:
+        python-version: '3.12'
+    - name: Install
+      run: 'sudo apt-get update -q
+
+        sudo apt-get install -y -q openssh-server netcat-openbsd putty-tools socat
+        inetutils-telnetd xvfb x11-utils xauth poppler-utils zsh vim nano less mc
+        tmux
+
+        python -m pip install -r requirements-dev.txt playwright reportlab python-docx
+        openpyxl python-pptx
+
+        python -m playwright install --with-deps chromium
+
+        '
+    - name: Real OpenSSH hosts (2222 forwarding on, 2223 forwarding off, 2224 no SFTP
+        subsystem) + 4 site accounts
+      run: sudo bash tests/e2e/setup_sshd.sh
+    - name: Exercise Linux-only cases and forwarding with a real SSH agent endpoint
+      run: 'set -euo pipefail
+
+        python -m pytest -q -rs tests/test_all.py -k "agent_forwarding_never_hangs
+        or tunnel_doctor_port_in_use_and_fix or tunnel_doctor_dest_unreachable or
+        http_api_and_ws" --junitxml=platform.xml
+
+        python -c "import xml.etree.ElementTree as ET; cases=ET.parse(''platform.xml'').findall(''.//testcase'');
+        assert len(cases)==4 and all(c.find(''skipped'') is None for c in cases)"
+
+        '
+    - name: Every kind of screenshot and export, each file read back
+      if: always()
+      run: 'set +e
+
+        sudo -E env "PATH=$PATH" python tests/e2e/export_sweep.py --out e2e_out/export
+
+        rc=$?
+
+        sudo chown -R "$USER" e2e_out
+
+        python tests/e2e/make_ui_report.py e2e_out/export
+
+        exit $rc
+
+        '

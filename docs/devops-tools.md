@@ -97,9 +97,24 @@ DVSynq asks before a red command runs on a production system. This covers typing
 - A context with a word such as `prod` counts as production on every tab.
 - A rehearsal with `--dry-run` does not ask.
 - A session is production when its name, folder or host contains a word such as `prod`, `prd` or `live`. Right-click a tab and choose **Production system** to set it yourself.
-- Turn the questions off in **Settings → General**.
+- To turn the questions off, see [Safe or normal](#safe-or-normal).
 
 The guard recognises commands by their text. It does not see into scripts, aliases, full-screen programs or prompts it does not know. It is a second look, not a protection: use the rights on your servers for that.
+
+### Safe or normal
+
+The switch **SAFE** / **NORMAL** at the top turns all these questions off and on again. DVSynq starts with **SAFE** and remembers your choice.
+
+![The switch at the top: SAFE, and NORMAL with an amber frame](images/safe-switch.webp)
+
+| | **SAFE** | **NORMAL** |
+|---|---|---|
+| Red command on production | Asks | Runs |
+| Red command for several terminals | Asks for their number | Lists the terminals, as for any command |
+| Several pasted lines | Shows them first | Pastes at once, as PuTTY does |
+| New production server | Asks before it trusts the key | Shows the key |
+
+These stay in both modes: a server whose key has changed, programs from an imported file, hidden characters in pasted text, and the approval of everything Brain does. Brain and imported files cannot use the switch.
 
 ## Time, context and jumping
 

@@ -108,7 +108,7 @@
 - ✅ ... and the whole command is shown, not the part on the screen
 - ✅ also for pasted lines
 - ✅ also from the command bar
-- ✅ the check takes 2 ms
+- ✅ the check takes 3 ms
 - ✅ the question can be turned off in Settings
 - ✅ the mark can be removed
 
@@ -135,7 +135,7 @@
 
 ## TC-321 Jump between commands and errors
 
-**✅ Passed** · 5.2 s
+**✅ Passed** · 5.1 s
 
 **Steps**
 
@@ -155,7 +155,7 @@
 
 ## TC-322 DevOps features: quiet and quick
 
-**✅ Passed** · 4.6 s
+**✅ Passed** · 4.7 s
 
 **Steps**
 
@@ -165,7 +165,7 @@
 **Checked results**
 
 - ✅ nothing is sent to the server by itself
-- ✅ 60,000 lines in 0.3 s, and reading the screen takes 40 ms
+- ✅ 60,000 lines in 0.5 s, and reading the screen takes 70 ms
 
 ![TC-322: DevOps features: quiet and quick](images/tc-322.webp)
 
@@ -184,7 +184,7 @@
 - ✅ 300,000 lines arrive
 - ✅ no line is missing, twice or out of order
 - ✅ the engine keeps the same lines
-- ✅ Ctrl+C stops an endless log within 5 s (0.4 s)
+- ✅ Ctrl+C stops an endless log within 5 s (0.6 s)
 - ✅ the reader goes on afterwards
 - ✅ and the terminal answers
 - ✅ a minimized window does not hold the server up

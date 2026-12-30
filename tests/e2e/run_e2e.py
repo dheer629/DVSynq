@@ -36,7 +36,7 @@ sys.path.insert(0, str(ROOT))
 import contextlib  # noqa: E402
 
 with contextlib.suppress(ImportError):                 # the parts without a browser need no playwright
-    import page_wait  # noqa: E402,F401
+    __import__("page_wait")
 from dvsynq import config  # noqa: E402
 from dvsynq import mop as mopmod  # noqa: E402
 from dvsynq import nettools  # noqa: E402

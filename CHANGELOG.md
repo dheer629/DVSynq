@@ -2,16 +2,23 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.7.1 (2026-12-30)
+
+- **A switch at the top: SAFE or NORMAL.** NORMAL turns the safety questions off. Commands run and several lines are pasted at once, as in PuTTY. DVSynq remembers your choice and starts with SAFE.
+- In both modes a changed server key still stops the connection, and Brain still needs your approval for every command.
+- **Fixed:** Brain could change some protections through its settings tool, such as the production guard and the paths of PuTTY and WinSCP. Now only you can.
+
 ## 1.7.0 (2026-12-30)
 
 A security check of the whole program, and fewer ways to make an expensive mistake.
 
-**Please update.** Up to 1.6.0 a web page or SVG picture that you attached to the chat and then opened in the browser could control DVSynq. Opened files now have no access.
+**Please update.** Up to 1.6.0 a web page or SVG picture that you attached to the chat and opened in the browser could control DVSynq, and a server could save a file outside your download folder. Both are fixed.
 
 **Security**
 
 - The window runs only the script files of DVSynq. HTML from a server, a file or the AI cannot become code.
 - **Server keys:** a new key is shown, and a production system asks before it is trusted. A changed key shows the old and the new one, and `replace` accepts it. Two tabs that connected at the same moment could lose one of the keys; fixed.
+- **Downloads:** the name of a file on a server could lead out of the folder you had chosen on Windows, for example `..\..\Startup\x.bat`. Such names are now changed to plain ones.
 - **Files of others:** a program named in an imported session needs your yes. An imported configuration cannot turn protections off, replace the programs that DVSynq starts, or lead a saved password or key to another address. The import lists what was left out.
 - **Brain** asks before it opens a web address that you did not name, an address in your network, or a file that can hold keys. A web page cannot lead it into your network.
 - Hidden characters are taken out of pasted text.

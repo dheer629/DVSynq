@@ -19,7 +19,7 @@
 
 ## TC-232 Upload real runbooks in 6 formats + a scanned PDF
 
-**✅ Passed** · 5.7 s
+**✅ Passed** · 5.4 s
 
 **Steps**
 
@@ -40,7 +40,7 @@
 
 ## TC-233 Golden question set: retrieval quality (hit@1 / hit@3)
 
-**✅ Passed** · 7.3 s
+**✅ Passed** · 7.4 s
 
 **Steps**
 
@@ -209,7 +209,7 @@
 
 ## TC-242 User cheat sheets are filed in the RAG folder automatically
 
-**✅ Passed** · 4.5 s
+**✅ Passed** · 4.4 s
 
 **Steps**
 
@@ -247,7 +247,7 @@
 
 ## TC-244 Scale: 300 runbooks (3.4 MB, 5650 passages)
 
-**✅ Passed** · 0.97 s
+**✅ Passed** · 0.95 s
 
 **Steps**
 
@@ -310,7 +310,7 @@
 
 ## TC-248 Every Notepad++ encoding: UTF-8, UTF-8-BOM, ANSI, UCS-2 LE/BE BOM, UTF-16 without BOM
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -371,7 +371,7 @@
 
 ## TC-251 Content corner cases: Hindi/emoji, tabs, 5 MB single line
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 
@@ -381,7 +381,7 @@
 
 - ✅ Hindi + emoji text searchable
 - ✅ tab-separated file indexed
-- ✅ 5 MB single-line minified JSON: needle found in 3 ms, cited as line 1
+- ✅ 5 MB single-line minified JSON: needle found in 4 ms, cited as line 1
 
 ![TC-251: Content corner cases: Hindi/emoji, tabs, 5 MB single line](images/tc-251.webp)
 
@@ -420,7 +420,7 @@
 
 ## TC-254 Upload images and scans: PNG, JPG photo, thin-font photo, GIF, BMP, WEBP, TIFF, tiny, huge, transparent, EXIF, blank, corrupt, scanned PDF
 
-**✅ Passed** · 30.9 s
+**✅ Passed** · 29.8 s
 
 **Steps**
 
@@ -428,7 +428,7 @@
 
 **Checked results**
 
-- ✅ 14 images / scanned docs uploaded and OCR'd in 30.0 s
+- ✅ 14 images / scanned docs uploaded and OCR'd in 28.9 s
 - ✅ terminal_screenshot.png: OCR text found by search (rank 1)
 - ✅ whiteboard_photo.jpg: OCR text found by search (rank 1)
 - ✅ whiteboard_thin_font.jpg: OCR text found by search (rank 1)
@@ -483,7 +483,7 @@
 
 ## TC-257 AI: screenshot to a text-only model (OCR), RAG answer from a whiteboard photo
 
-**✅ Passed** · 6.1 s
+**✅ Passed** · 6.0 s
 
 **Steps**
 
@@ -520,7 +520,7 @@
 
 ## TC-259 Memory panel: write an article, re-index, open, delete
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 

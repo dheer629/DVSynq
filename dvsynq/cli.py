@@ -467,10 +467,11 @@ def cmd_sftp(a) -> int:
         if a.op == "get":
             if not a.args:
                 raise SystemExit("usage: dvsynq sftp SESSION get REMOTE [LOCAL]")
+            from .guard import local_name
             remote = a.args[0]
-            local = Path(a.args[1]) if len(a.args) > 1 else Path(os.path.basename(remote))
+            local = Path(a.args[1]) if len(a.args) > 1 else Path(local_name(remote.rsplit("/", 1)[-1]))
             if local.is_dir():
-                local = local / os.path.basename(remote)
+                local = local / local_name(remote.rsplit("/", 1)[-1])
             if sf:
                 sf.get(remote, str(local))
                 n = local.stat().st_size

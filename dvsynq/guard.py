@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import ipaddress
+import os
 import re
 import socket
 import threading
@@ -155,8 +156,13 @@ SECRET_FILE = re.compile(
     r"|\.(pem|key|ppk|pfx|p12|jks|keystore|kdbx?|ovpn|rdg|tfstate)$", re.I)
 
 
+def network_path(path: str) -> bool:
+    r"""\\\\server\\share, also written with / or as \\\\?\\UNC\\: Windows proves your account to that server as soon as the path is touched."""
+    p = os.path.expandvars(str(path or "")).strip().strip("\"'").replace("/", "\\")
+    return p.startswith("\\\\") and not re.match(r"\\\\[?.]\\[a-z]:", p, re.I) or p.lower().startswith("file:")
+
+
 def secret_file(path: str) -> bool:
-    import os
     p = os.path.expandvars(os.path.expanduser(str(path or "")))
     try:
         real = str(Path(p).resolve())                    # a link or ..\ must not hide the target
@@ -173,3 +179,27 @@ def xml(data: str | bytes):
     if b"<!ENTITY" in probe.replace(b"\0", b""):
         raise ValueError("this XML file defines its own entities, which can hide or multiply text. It was not opened")
     return ET.fromstring(data)
+
+
+# ---------------------------------------------------------------- names of files that a server sends
+_DEVICE = re.compile(r"^(con|prn|aux|nul|com[0-9¹²³]|lpt[0-9¹²³]|conin\$|conout\$)(\.|$)", re.I)
+
+
+def local_name(name: str, taken=(), windows: bool | None = None) -> str:
+    """A name for one file or folder on this PC. On Linux a file may be called ..\\..\\Startup\\x.bat or C:\\x: here that would be another folder."""
+    from .config import IS_WINDOWS
+    windows = IS_WINDOWS if windows is None else windows
+    n = re.sub(r"[/\0]", "_", str(name))
+    if windows:
+        n = re.sub(r'[\\:*?"<>|\x00-\x1f]', "_", n).rstrip(". ") or "_"
+        if _DEVICE.match(n):
+            n = "_" + n
+    if n in ("", ".", ".."):
+        n = "_"
+    same = {t.lower() for t in taken} if windows else set(taken)
+    out, i = n, 1
+    while (out.lower() if windows else out) in same:                # two names of the server, one name here: keep both files
+        stem, dot, ext = n.rpartition(".")
+        i += 1
+        out = f"{stem} ({i}).{ext}" if dot and stem else f"{n} ({i})"
+    return out

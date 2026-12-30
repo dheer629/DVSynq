@@ -91,7 +91,11 @@ class _NewKeyPolicy:
     def missing_host_key(self, client, hostname, key):  # paramiko API
         def said(text):
             self.said = text
-        guard.unknown_key(self.store.root / "known_hosts", hostname, key, self.store.settings.get("host_keys", "prod"), self.prod, said)
+        st = self.store.settings
+        mode = st.get("host_keys", "prod")
+        if mode == "prod" and st.get("prod_guard") is False:      # the switch at the top says NORMAL
+            mode = "show"
+        guard.unknown_key(self.store.root / "known_hosts", hostname, key, mode, self.prod, said)
 
 
 def _ssh_client(store: Store, prod: bool = False):
