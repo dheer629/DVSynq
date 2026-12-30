@@ -91,23 +91,12 @@ $("#mt-folder").onchange = e => {
   renderTabbar(); renderMultibar(); sendUI();
 };
 
-async function confirmDanger(cmd, targets) {
-  const c = await post("/api/classify", { command: cmd });
-  if (c.risk !== "dangerous") return true;
-  return new Promise(res => {
-    modal("⚠ Dangerous command on several tabs", `<p>You are about to run on <b>${targets.length}</b> tab(s):</p>
-      <pre class="out" data-risk>${esc(cmd)}</pre><ul>${(c.impact || []).map(x => `<li class="fail-t">${esc(x)}</li>`).join("")}</ul>
-      <p>${targets.map(id => `<span class="mt-chip on" style="--tc:${esc(S.tabs.get(id).info.color || "var(--mut)")}">${esc(S.tabs.get(id).info.title)}</span>`).join(" ")}</p>`,
-      [["Cancel", "", async () => { res(false); return true; }], ["Run on all of them", "danger", async () => { res(true); return true; }]],
-      { onclose: () => res(false) });
-  });
-}
 const multiSend = guard(async cmd => {
   const r0 = captureRoute(selectedTabs());
   if (!r0) return;
   const {ids, connections} = r0, mode = S.multiMode, enter = $("#cmd-enter").checked;
-  if (!(await confirmDanger(cmd, ids)) || !routeValid(r0) || !S.multiTab || mode !== S.multiMode ||
-      selectedTabs().join() !== ids.join() || !reviewRoute(r0, "Send " + mode + " command"))
+  if (!routeValid(r0) || !S.multiTab || mode !== S.multiMode ||
+      selectedTabs().join() !== ids.join() || !reviewSend(r0, "Send " + mode + " command", cmd))
     return toast("Cancelled. Verify the selected terminals.", "warn");
   if ($("#cmd-input").value !== cmd) return toast("Draft changed. Review before sending.", "warn");
   $("#cmd-input").value = "";

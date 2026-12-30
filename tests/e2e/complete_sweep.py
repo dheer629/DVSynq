@@ -853,6 +853,10 @@ async def run(out: Path, only: str = ""):
             for want in (False, True):
                 await menu_item("view", "Futuristic look")
                 S(r, f"View > Futuristic look: {'on' if want else 'off'}", await until(lambda: st.settings["futuristic"] is want, 5))
+            for entry, field in (("Check YAML or a certificate", "#yc-text"), ("Check a certificate…", "#ct-a")):
+                await menu_item("tools", entry)
+                S(r, f"Tools > {entry}", await until(lambda: pg.locator(field).is_visible(), 5))
+                await W.close_modal()
             for want in (True, False):
                 await menu_item("view", "Clean look")
                 S(r, f"Clean look: {'on' if want else 'off'}", await until(lambda: st.settings["clean_look"] is want, 5))

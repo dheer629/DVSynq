@@ -23,6 +23,10 @@ Dangerous commands ask for confirmation with their impact. Start with # to let D
 Open with View → Kubernetes or Ctrl+Shift+4. Fill context (optional) and namespace (empty = all), then: Health sweep, Nodes, Pods,
 Not running, Restarting, Warnings, Top pods, Deployments, Services, PVCs, Logs / Prev. logs / Describe (pod name; double-click
 a pod in the output to pick it). Commands run in the active tab's terminal and are shown literally.
+- Health sweep: nodes, pods not running or not fully ready, restarts, events, memory, volumes, Helm, Flux. "Not checked" with ? means no permission, not installed or no answer. It never means healthy.
+- Find the blocker: names the Flux or Helm object at the start of a chain, why it failed, what waits for it and the next commands. CLI: `dvsynq kube web-01 blocker -n <namespace>`.
+- Certificates: certificates in the secrets of one namespace, expired first, wrong names, missing secrets. No key is shown. CLI: `dvsynq kube web-01 certs -n <namespace>`.
+- Certificate of an address: Tools → Check YAML or a certificate → Certificate. CLI: `dvsynq cert example.net:443 --via web-01`.
 Rollout restart / Delete pod / Scale are only typed into the terminal - review and press Enter yourself.
 CLI: `dvsynq kube web-01 -n <namespace>` and `dvsynq kube web-01 previous -n <namespace> --pod <pod>`.
 
@@ -95,7 +99,7 @@ File → Import sessions:
 - Right-click a tab: Duplicate, Reconnect, Rename, Color, Start/stop logging, Record macro, Save scrollback, Save as session, Close.
 - Ctrl+Tab / Ctrl+Shift+Tab switch tabs, Ctrl+W closes, Ctrl+Shift+D duplicates, Ctrl+F searches the scrollback.
 - Tick the checkbox on tabs to put them in the broadcast group.
-- Copy on select and right-click paste work like PuTTY (configurable).
+- Copy on select and right-click paste work like PuTTY (configurable). Several lines are shown before they are pasted, red commands first; hidden characters are taken out.
 
 ## Mirror your typing (MultiExec) and command bar
 - Press Ctrl+Shift+B and select the terminals. Choose Mirror my typing, or press Ctrl+Shift+M, and confirm the list. It mirrors typing only to that group. Changing selection, leaving the group, losing a connection or reloading stops mirroring. Disable it before typing credentials.
@@ -141,6 +145,8 @@ RDP and VNC sessions launch mstsc / vncviewer. Configure PuTTY and WinSCP paths 
 Tools → Text tools → Token (JWT): paste a token (Keycloak / Entra / OIDC). Shows header, claims, expiry, roles, groups. Signature is not verified (offline).
 
 ## Documents and MOPs
+**Tools → Check YAML or a certificate** checks YAML before a commit: broken YAML (also inside a ConfigMap), double keys, numbers that must be text, selectors, and with the version before also changes that Kubernetes refuses (field is immutable). It runs nothing. CLI: `dvsynq check-yaml FILE --old OLD`.
+
 **Tools → Check a MOP** validates a procedure from Memory, Documents, an attached file (Word, PDF, Markdown, text, HTML, script) or pasted text: missing rollback or verification, blanks, typographic characters, unsafe or misspelled commands, passwords. It needs no AI and runs nothing. Compare it with a template, save a report, or let Brain review the content. In a console: `dvsynq check-mop FILE`.
 
 Documents panel lists MOPs and reports. Formats: `.txt` (Notepad++ friendly, CRLF), `.pdf`, `.html` (print / open in Word), `.md`, `.sh`, `.ps1`. Ask the agent "make a MOP of what we just did".

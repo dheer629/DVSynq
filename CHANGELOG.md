@@ -2,6 +2,48 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.7.0 (2026-12-30)
+
+A security check of the whole program, and fewer ways to make an expensive mistake.
+
+**Please update.** Up to 1.6.0 a web page or SVG picture that you attached to the chat and then opened in the browser could control DVSynq. Opened files now have no access.
+
+**Security**
+
+- The window runs only the script files of DVSynq. HTML from a server, a file or the AI cannot become code.
+- **Server keys:** a new key is shown, and a production system asks before it is trusted. A changed key shows the old and the new one, and `replace` accepts it. Two tabs that connected at the same moment could lose one of the keys; fixed.
+- **Files of others:** a program named in an imported session needs your yes. An imported configuration cannot turn protections off, replace the programs that DVSynq starts, or lead a saved password or key to another address. The import lists what was left out.
+- **Brain** asks before it opens a web address that you did not name, an address in your network, or a file that can hold keys. A web page cannot lead it into your network.
+- Hidden characters are taken out of pasted text.
+- The build uses exact versions of all packages. They are checked every week for known weaknesses.
+
+**Fewer mistakes**
+
+- **Production guard:** type `yes`, or the name of the system when a command cannot be undone. Enter alone never runs anything. The question names the Kubernetes context and namespace. A production context counts on every tab.
+- A red command for several terminals asks once, for their number.
+- Several pasted lines are shown first, with the red commands on top.
+- About 30 more kinds of destructive commands are red, for example emptied files, `patronictl remove`, `curl -X DELETE`, `restic forget`, and ways to hide a command. `--dry-run` is no longer red.
+
+## 1.6.0 (2026-12-29)
+
+Four checks for clusters and changes. They only read, need no AI, and show every command.
+
+- **Find the blocker** (View → Kubernetes): names the Flux or Helm object at the start of a chain, why it failed in plain words, since when, what waits for it, and the next steps. Steps are typed at your prompt, never run.
+- **Certificates:** of all secrets in a namespace, with expired ones first, wrong names and missing secrets. And of any address, from this PC or from a host: expiry, name, chain and trust.
+- **Check YAML before a commit:** broken YAML, also inside a ConfigMap, double keys, numbers that must be text, selectors that do not fit. With the version before it finds changes that Kubernetes refuses. Tried on 3,060 public files.
+- **On the command line:** `dvsynq kube HOST blocker`, `dvsynq kube HOST certs`, `dvsynq cert ADDRESS`, `dvsynq check-yaml FILE`.
+- The Kubernetes panel fills in the context and namespace of the tab.
+
+**Fixed in the health sweep**
+
+- Helm and Flux were checked in the default cluster of the host, not in the context you had entered.
+- Flux was always checked in all namespaces, and errors were thrown away. Without that permission it looked as if nothing was wrong. What could not be read is now listed as not checked.
+- Pods that run but are not fully ready, such as `2/4 Running`, were missing.
+
+**Fixed on the command line**
+
+- `dvsynq check-mop` did not work in the installed program.
+
 ## 1.5.2 (2026-12-29)
 
 - **Blank window at the start, the cause:** the page began before all its scripts had arrived. When one came late, for example on a slow disk or because of a virus scanner, the start stopped halfway and the window stayed empty. This was so since 1.3.0. The page now waits for all scripts. A test lets every script come late once.

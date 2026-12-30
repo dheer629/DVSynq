@@ -7,8 +7,9 @@
 - Encrypted key: you are asked for the passphrase.
 - Account locked / expired password: log in once with PuTTY to change it.
 
-## SSH: HOST KEY MISMATCH
-The server key differs from the one stored in `%APPDATA%\DVSynq\known_hosts`. Possible man-in-the-middle, or the server was rebuilt. Verify the fingerprint with the server owner, then remove the line for that host from known_hosts.
+## SSH: HOST KEY MISMATCH, the key of the server has changed
+The server shows another key than the one saved in `%APPDATA%\DVSynq\known_hosts`. Either the server was rebuilt, or somebody sits between you and it. DVSynq stops before the password is sent and shows the old and the new key. Verify the new key with the server owner. Only if the change is expected: connect again and type `replace`.
+A new server shows its key in the terminal; a production system asks first (type `yes`). Settings -> General -> New servers: ask for every server, or never.
 
 ## SSH: connection timed out / refused
 - Timeout: firewall, VPN not connected, wrong IP. Tools → Network tools → TCP check host:22.

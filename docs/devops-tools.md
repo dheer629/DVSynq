@@ -55,14 +55,49 @@ Press **Ctrl+Shift+9**, or right-click with Shift and choose **Last output as ta
 
 ![JSON as a tree, with the paths that contain a word](images/output-json.webp)
 
+## Check YAML before a commit
+
+**Tools → Check YAML or a certificate** reads YAML before it goes to Git or to a cluster. It runs nothing and asks no cluster.
+
+1. Paste the text, attach files or drop them on the window.
+2. If you change something that already runs, add the **version before**.
+3. Click a line number to see the line in the file.
+
+![YAML that is broken inside a ConfigMap: the file itself is valid](images/yaml-check-inside.webp)
+
+| DVSynq finds | Examples |
+|---|---|
+| Broken YAML, explained | Tabs, `{}` with lines under it, open quotes, wrong indentation, merge conflicts |
+| Broken YAML inside a text block | `values.yaml: \|` in a ConfigMap. Git and Flux accept the file, and Helm fails later |
+| Valid YAML that is wrong | A key that is there twice, `replicas` outside `spec`, numbers where Kubernetes wants text, a selector that does not fit the pods, a request above the limit |
+| Changes that Kubernetes refuses | The pod template of a Job, the selector of a Deployment, most fields of a StatefulSet, a smaller volume |
+| Flux | A missing `interval`, a HelmRelease that waits for itself, also in a circle through several files |
+| Other risks | API versions that no longer exist, a Secret in plain text |
+
+![A change of a Job that Kubernetes would refuse, found by comparing with the version before](images/yaml-check.webp)
+
+Values of passwords and secrets are covered. In a pipeline, use `dvsynq check-yaml FILE --old OLD_FILE`.
+
+> A file without remarks can still fail. DVSynq does not know your cluster, charts or policies, and it cannot read Helm templates before they are rendered. For the last word use `kubectl apply --dry-run=server`.
+
 ## Production guard
 
-A production tab has a red **PROD** mark and a red frame. Before a red command runs there, DVSynq asks. This covers typing, pasted lines, the shell history, the command bar and snippets.
+DVSynq asks before a red command runs on a production system. This covers typing, pasted lines, the shell history, the command bar and snippets.
 
 ![A production terminal with its red mark](images/production.webp)
 
+| Command | To run it, type |
+|---|---|
+| Red, for example `systemctl restart nginx` | `yes` |
+| Cannot be undone: a namespace, storage, a database, a disk, a folder tree | the name of the system |
+| Red, for several terminals, production or not | the number of terminals |
+
+- **Enter alone always means no.** Pressing it once too often cannot run anything.
+- For `kubectl`, `helm`, `flux` and `oc` the question names the context and namespace. It says so when they are not known, or when the command leaves the namespace out.
+- A context with a word such as `prod` counts as production on every tab.
+- A rehearsal with `--dry-run` does not ask.
 - A session is production when its name, folder or host contains a word such as `prod`, `prd` or `live`. Right-click a tab and choose **Production system** to set it yourself.
-- Turn the question off in **Settings → General**.
+- Turn the questions off in **Settings → General**.
 
 The guard recognises commands by their text. It does not see into scripts, aliases, full-screen programs or prompts it does not know. It is a second look, not a protection: use the rights on your servers for that.
 

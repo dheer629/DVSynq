@@ -60,7 +60,7 @@ async def main(out, sessions, slow, menus=True):
 
     async with async_playwright() as p:
         b = await p.chromium.launch(args=["--no-sandbox"])
-        pg = await b.new_page(viewport={"width": 1500, "height": 900})
+        pg = await b.new_page(viewport={"width": 1500, "height": 900}, bypass_csp=True)
         errs = []
         pg.on("pageerror", lambda e: errs.append(str(e)))
         pg.on("dialog", lambda d: asyncio.ensure_future(d.dismiss()))

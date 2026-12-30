@@ -15,7 +15,8 @@
 |---|---|
 | Authentication failed | Check the user name first. For cloud servers, see [the user of each image](sessions.md#keys-and-cloud-servers). |
 | "Server accepts only keys" | Set a key in **Change Settings → SSH → Auth** |
-| The host key changed | Stop. Ask the owner of the server whether it was rebuilt. Then remove its line from `known_hosts`. |
+| The host key changed | Stop. Ask the owner of the server whether it was rebuilt. If so, connect again and type `replace`. See [The key of a server](sessions.md#the-key-of-a-server). |
+| "The program from the imported file was not started" | Connect again, read the program, and type `yes` if you want it |
 | Timeout | Check VPN, firewall and address with **Tools → Network tools** |
 | The proxy is not reachable | See [Sessions that depend on a gateway](tunnels.md#sessions-that-depend-on-a-gateway) |
 | The connection drops when idle | Set a keepalive in **Change Settings → Connection** |

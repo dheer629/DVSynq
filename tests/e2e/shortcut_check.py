@@ -25,7 +25,7 @@ async def check(browser, mode: str, password: str) -> tuple[int, list]:
     if mode == "full":
         want.update(ONLY_FULL)
     core, link, _, stop = await asyncio.get_running_loop().run_in_executor(None, start_server, _free_port(), tempfile.mkdtemp(prefix="dt_short_"))
-    ctx = await browser.new_context(viewport={"width": 1600, "height": 900})
+    ctx = await browser.new_context(viewport={"width": 1600, "height": 900}, bypass_csp=True)
     await ctx.grant_permissions(["clipboard-read", "clipboard-write"])
     pg = await ctx.new_page()
     js, downloads, asked, got = pg.evaluate, [], [], {}

@@ -5,10 +5,10 @@ from __future__ import annotations
 import io
 import re
 import urllib.parse
-import xml.etree.ElementTree as ET
 import zipfile
 from pathlib import Path
 
+from . import guard
 from .config import IS_WINDOWS
 
 
@@ -207,7 +207,7 @@ def parse_putty_args(args: str) -> dict:
 # ------------------------------------------------------------------ SuperPuTTY
 def import_superputty_xml(text: str) -> list[dict]:
     out = []
-    root = ET.fromstring(text)
+    root = guard.xml(text)
     for el in root.iter("SessionData"):
         a = el.attrib
         sid = a.get("SessionId", a.get("SessionName", ""))

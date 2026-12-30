@@ -1,8 +1,8 @@
-# Test report: DVSynq 1.5.2
+# Test report: DVSynq 1.6.0
 
-**397 of 398 test cases passed**, 0 failed, 1 skipped. 2443 single results were checked.
+**402 of 404 test cases passed**, 1 failed, 1 skipped. 2487 single results were checked.
 
-Run on 2026-12-29 19:21 on Linux, after commit `c091a7a`. Unit tests: 803 passed, 4 skipped.
+Run on 2026-12-29 23:51 on Linux, after commit `0c65cfa`. Unit tests: 882 passed, 4 skipped.
 
 - [Feature list](features.md): every menu entry, setting, shortcut, AI tool and command
 - [test-cases.csv](test-cases.csv): all test cases with steps and results, for Excel or a test management tool
@@ -11,7 +11,7 @@ Run on 2026-12-29 19:21 on Linux, after commit `c091a7a`. Unit tests: 803 passed
 
 | Area | Test cases | Results checked | Passed | Failed | Skipped |
 |---|---|---|---|---|---|
-| [Start, look and window](start-look-and-window.md) | 59 | 384 | 59 | 0 | 0 |
+| [Start, look and window](start-look-and-window.md) | 59 | 384 | 58 | 1 | 0 |
 | [Keys on every button and option](keys-on-every-button-and-option.md) | 15 | 190 | 15 | 0 | 0 |
 | [Screenshots and exports in every type](screenshots-and-exports-in-every-type.md) | 6 | 47 | 6 | 0 | 0 |
 | [Sessions and settings](sessions-and-settings.md) | 30 | 139 | 30 | 0 | 0 |
@@ -35,7 +35,7 @@ Run on 2026-12-29 19:21 on Linux, after commit `c091a7a`. Unit tests: 803 passed
 | [AI assistant: every tool](ai-assistant-every-tool.md) | 19 | 132 | 19 | 0 | 0 |
 | [AI providers](ai-providers.md) | 6 | 51 | 6 | 0 | 0 |
 | [Command line](command-line.md) | 8 | 48 | 8 | 0 | 0 |
-| [Slim window](slim-window.md) | 27 | 217 | 27 | 0 | 0 |
+| [Slim window](slim-window.md) | 33 | 261 | 33 | 0 | 0 |
 
 ## How complete the tests are
 
@@ -44,8 +44,8 @@ Measured while the tests ran, not estimated:
 | Part | Reached by the end-to-end tests |
 |---|---|
 | Tools of the AI assistant | 77 of 77 (100%) |
-| API addresses | 90 of 100 (90%) |
-| Functions of the interface | 2474 of 2704 (91%) |
+| API addresses | 93 of 103 (90%) |
+| Functions of the interface | 2505 of 2745 (91%) |
 
 The rest is mostly error handling, rare cases and shortcuts to functions that a test reached another way. The addresses not reached are browser sign-ins with real provider accounts, the Windows file window, and a few that only scripts use. Unit tests cover the sign-ins against a local server.
 

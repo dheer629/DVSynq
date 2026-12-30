@@ -13,7 +13,7 @@ DVSynq runs on 64-bit Windows. Download one of these from the [latest release](h
 Compare the hash of your download with its line in `SHA256SUMS.txt` before you open it:
 
 ```powershell
-Get-FileHash .\DVSynq-Setup-1.5.2.exe -Algorithm SHA256
+Get-FileHash .\DVSynq-Setup-1.6.0.exe -Algorithm SHA256
 ```
 
 The builds are not code-signed, so Windows may show a SmartScreen warning.
@@ -34,7 +34,7 @@ Save your work, close DVSynq and run the new Setup. Sessions, credentials and se
 
 To bring your existing sessions, choose **Import sessions** on the start screen. See [Import](sessions.md#import-from-another-program).
 
-> **Host keys:** DVSynq remembers the key of a server the first time you connect. If it later says that the key changed, stop and check with the owner of the server.
+> **Server keys:** DVSynq shows the key of a new server and remembers it. If it later says that the key has changed, stop and check with the owner of the server. See [The key of a server](sessions.md#the-key-of-a-server).
 
 ## The window
 

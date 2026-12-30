@@ -56,7 +56,7 @@
 
 ## TC-222 Text workbench (Notepad++ TextFX-style tools)
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -79,7 +79,7 @@
 
 ## TC-223 Text workbench: every tool with a known result
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 3.3 s
 
 **Steps**
 
@@ -99,7 +99,7 @@
 
 ## TC-224 Text workbench: open Notepad++ files (encoding + EOL detection), save as UTF-8-BOM / CRLF
 
-**✅ Passed** · 4.6 s
+**✅ Passed** · 4.5 s
 
 **Steps**
 
@@ -220,7 +220,7 @@
 
 ## TC-230 Safe diagnosis: local review, masking, signals and report
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 

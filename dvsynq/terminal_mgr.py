@@ -22,6 +22,7 @@ from typing import Any, Callable
 
 from .config import Store, production
 from .outbox import HIGH, LOW
+from .guard import Question
 from .transports import TRANSPORTS, NeedPassword, Transport, TransportError
 
 ANSI_RE = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)|\x1b[PX^_][^\x1b]*\x1b\\|\x1b[()][0-9A-Za-z]|\x1b[=>78DEHMNOZc]")
@@ -152,6 +153,7 @@ class Tab:
         self.prompt_fut = None        # PuTTY-style inline prompt ("login as:", "password:") waiting for keystrokes
         self.prompt_buf = ""
         self.prompt_echo = True
+        self.question: Question | None = None    # what the tab asks before it connects (guard.py)
         self.conn_gen = 0
         self.tunnel_errors = []
         self.preauth = None           # (open SSH connection, user) waiting for the password
@@ -737,6 +739,21 @@ class TabManager:
             tab.session = dict(tab.session, username=user.strip())
         for attempt in range(4):
             res = await self._connect_once(tab, password)
+            for _ in range(8):                                  # server keys along the way (jump hosts), a program from an imported file
+                if res != "question":
+                    break
+                q = tab.question
+                self._status(tab, "need_answer", q.refused)
+                ans = await self.ask_inline(tab, "\x1b[1;33m" + q.text.replace("\n", "\r\n") + "\x1b[0m")
+                if gen != tab.conn_gen or tab.id not in self.tabs:
+                    return
+                if (ans or "").strip().lower() != q.yes:
+                    self._status(tab, "error", q.refused)
+                    tab.ingest(f"\x1b[1;31m[DVSynq] not connected: {q.refused}. Nothing was sent.\x1b[0m\r\n".encode())
+                    return
+                await self.loop.run_in_executor(None, q.do)
+                self._status(tab, "connecting")
+                res = await self._connect_once(tab, password)
             if res not in ("need_password", "denied") or tab.user_closed or tab.id not in self.tabs:
                 return
             if attempt == 3:
@@ -787,6 +804,12 @@ class TabManager:
                 await loop.run_in_executor(None, tr.close)      # never keep a connection that has no tab
                 return "closed"
             tab.preauth = None
+        except Question as e:
+            if gone():
+                return "closed"
+            tab.question = e
+            self.emit({"t": "need_password", "tab": tab.id, "reason": e.refused, "session": tab.session.get("name"), "inline": True})
+            return "question"
         except NeedPassword as e:
             if gone():
                 if getattr(e, "client", None) is not None:
@@ -815,6 +838,9 @@ class TabManager:
             return "error"
         tab.connected_at = time.time()
         tab.reconnects = 0
+        said = getattr(getattr(getattr(tr, "client", None), "_policy", None), "said", "")
+        if said:
+            tab.ingest(f"\x1b[2m[DVSynq] {said}\x1b[0m\r\n".encode())
         if (tab.session.get("log_session") or self.store.settings.get("log_all_sessions")) and not tab.log_fh:
             self.start_log(tab)
         tr.start_reader()

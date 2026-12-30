@@ -228,10 +228,10 @@ function ensureTab(info) {
     // Browser paste (Ctrl+V, Shift+Insert) must have the same guard as clipboard actions.
     wrap.addEventListener("paste", e => {
       const text = e.clipboardData?.getData("text/plain");
-      if (text == null || !allowPaste(t, text)) {
-        e.preventDefault();
-        e.stopImmediatePropagation();
-      }
+      if (text == null) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      const clean = cleanPaste(text);
+      if (clean && allowPaste(t, clean)) term.paste(clean);
     }, true);
     term.open($(".tx", wrap));
     t = { id: info.id, info, term, fit, search, wrap, cols: 0, rows: 0 };
@@ -585,7 +585,7 @@ function renderSessions() {
     return h;
   };
   const countIn = n => n.items.length + Object.values(n.children).reduce((a, c) => a + countIn(c), 0);
-  box.innerHTML = build(root, 0) || `<p class="muted">No sessions yet.</p><p><button class="btn primary" onclick="importDlg()">⤓ Import sessions / restore configuration</button></p><p class="muted small">From a DVSynq export, PuTTY, SuperPuTTY, MobaXterm, SecureCRT or ssh config - or use + for a new session.</p>`;
+  box.innerHTML = build(root, 0) || `<p class="muted">No sessions yet.</p><p><button class="btn primary" data-do="import">⤓ Import sessions / restore configuration</button></p><p class="muted small">From a DVSynq export, PuTTY, SuperPuTTY, MobaXterm, SecureCRT or ssh config - or use + for a new session.</p>`;
 }
 $("#sess-filter").oninput = renderSessions;
 $("#sess-tree").addEventListener("click", e => {
@@ -740,7 +740,7 @@ function editSession(s, opt = {}) {
     <label>Columns</label><input id="f-cols" type="number" min="0" value="${d.cols || 0}" title="0 = fit the pane (recommended)">
     <label>Rows</label><input id="f-rows" type="number" min="0" value="${d.rows || 0}" title="0 = fit the pane">
     <label></label><span class="small">0 × 0 = the terminal fits the tab (like PuTTY "change the number of rows and columns").</span>
-    <label>Lines of scrollback</label><div class="row"><input id="f-sb" type="number" min="0" max="1000000" style="width:140px" value="${d.scrollback || st.scrollback}"><button type="button" onclick="document.getElementById('f-sb').value=1000000">Max</button><span class="small">global: ${st.scrollback.toLocaleString()}</span></div>
+    <label>Lines of scrollback</label><div class="row"><input id="f-sb" type="number" min="0" max="1000000" style="width:140px" value="${d.scrollback || st.scrollback}"><button type="button" data-do="max" data-of="f-sb">Max</button><span class="small">global: ${st.scrollback.toLocaleString()}</span></div>
     <label>Window title</label><input id="f-wt" value="${esc(d.window_title || "")}" placeholder="(session name)">`)}
   ${pane("appearance", `<h4>Font and cursor</h4>
     <label>Font</label><input id="f-font" value="${esc(d.font_family || "")}" placeholder="global: ${esc(st.font_family)}" list="dl-fonts"><datalist id="dl-fonts">${["Cascadia Mono", "Consolas", "Courier New", "Lucida Console", "JetBrains Mono", "DejaVu Sans Mono"].map(f => `<option value="${f}">`).join("")}</datalist>
@@ -1054,19 +1054,32 @@ function termMenu(e, t) {
     ["Change Settings…", () => tabSettings(t)],
   ]);
 }
+/** A page can put more on the clipboard than it shows. Escape codes could end the "this is pasted text" mode of the shell and press Enter. */
+const PASTE_TRICKS = /\x1b\[20[01]~|[\x00-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\u00ad\u200b\u200e\u200f\u2028-\u202e\u2060-\u2069\ufeff]/g;
+function cleanPaste(text) {
+  const out = text.replace(PASTE_TRICKS, ""), n = text.length - out.length;
+  if (n) toast(`${n} hidden character${n > 1 ? "s were" : " was"} removed from the pasted text`, "warn", "", 5000);
+  return out;
+}
+function pasteText(text) {
+  const lines = text.replace(/\r\n?/g, "\n").replace(/\n$/, "").split("\n"), full = lines.filter(l => l.trim()), risk = riskNow(full);
+  const red = full.filter((_, i) => risk[i] === "dangerous"), row = l => l.length > 110 ? l.slice(0, 107) + "…" : l;
+  return `Paste ${lines.length} line${lines.length > 1 ? "s" : ""}. Each line break can run a command at once.\n${red.length ? `\n${red.length} NOT SAFE:\n${red.slice(0, 5).map(l => "!! " + row(l)).join("\n")}\n` : ""}\n${
+    lines.slice(0, 10).map(row).join("\n")}${lines.length > 10 ? `\n… ${lines.length - 10} more` : ""}\n\nInto`;
+}
 function allowPaste(t, text) {
   if (!t || t.id !== S.active || S.tabs.get(t.id) !== t) return false;
   if (!S.multiexec && !/[\r\n]/.test(text)) return true;
   const route = S.multiexec ? S.mirror : captureRoute([t.id]);
   return routeValid(route) && (!S.multiexec || mirrorValid()) &&
-    reviewRoute(route, "Paste clipboard contents. Line breaks can execute commands immediately.") &&
+    reviewRoute(route, pasteText(text)) &&
     routeValid(route);
 }
 async function pasteInto(t) {
   try {
     const connection = t.info.connection_id, mirror = S.mirror, epoch = routeEpoch;
     if (S.active !== t.id) return toast("Activate the destination before pasting.", "warn");
-    const txt = await clipRead();
+    const txt = cleanPaste(await clipRead());
     if (epoch !== routeEpoch || S.active !== t.id || S.tabs.get(t.id)?.info.connection_id !== connection || S.mirror !== mirror)
       return toast("Destination changed. Paste cancelled.", "warn");
     if (allowPaste(t, txt)) { t.term.paste(txt); t.term.focus(); }        // from a menu too: the next key goes to the terminal
@@ -1186,7 +1199,7 @@ function targets(mode) {
 }
 function sendText(text, mode = "active", hist = "") {
   const r = captureRoute(mode === "selected" ? selectedTabs() : targets(mode));
-  if (!r || (mode !== "active" && !reviewRoute(r, "Send command"))) return false;
+  if (!r || (mode !== "active" && !reviewSend(r, "Send command", text))) return false;
   return sendRoute(r, text, hist);
 }
 function nl2cmd(q) {
@@ -1251,7 +1264,7 @@ function runSnippet(sn, mode) {
   if (!route) return;
   const send = async cmd => {
     if (!routeValid(route)) return toast("The original connection changed. Snippet cancelled.", "warn");
-    if (mode !== "active" && !reviewRoute(route, "Send snippet")) return;
+    if (!reviewSend(route, "Send snippet", cmd)) return;
     for (const line of cmd.split(/\r?\n/)) {
       if (!sendRoute(route, line + "\r", "flow")) return;
       await new Promise(resolve => setTimeout(resolve, 150));
@@ -1608,7 +1621,7 @@ function md(src) {
   });
   s = s.replace(/^### (.*)$/gm, "<h3>$1</h3>").replace(/^## (.*)$/gm, "<h2>$1</h2>").replace(/^# (.*)$/gm, "<h1>$1</h1>")
     .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>").replace(/`([^`\n]+)`/g, "<code>$1</code>")
-    .replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" target="_blank">$1</a>')
+    .replace(/\[([^\]]+)\]\((https?:[^)]+)\)/g, '<a href="$2" title="$2" target="_blank" rel="noopener noreferrer">$1</a>')
     .replace(/\[((?:user|builtin):(?:[^\]\n]|\[OCR\])*)\]/g, (all, x) => {                                // a source: [user:MOP/web.md:12]
       const one = p => { const m = /^((?:user|builtin):.+?)(?::(\d+)(?:\s*[-–]\s*\d+)?)?((?: \((?:page|slide|sheet) [^)]*\))?(?: \[OCR\])?)$/.exec(p.trim()); return m && `<a href="#" class="cite" data-doc="${m[1]}" data-line="${m[2] || 0}" title="Open this place in the document">${p.trim()}</a>`; };
       const parts = x.split(/[;,]\s*(?=(?:user|builtin):)/).map(one); return parts.every(Boolean) ? `[${parts.join("; ")}]` : all; })
@@ -2113,6 +2126,12 @@ function importDlg() {
 const CFG_SECTIONS = [["sessions", "Sessions and folders"], ["identities", "Credential vault (users, keys)"], ["tunnels", "Tunnels"],
   ["snippets", "Snippets and pinned hot buttons"], ["macros", "Recorded macros"], ["layouts", "Saved layouts"], ["settings", "Settings (theme, fonts, AI, …)"]];
 // "Import key…" next to any key-file box: upload a .ppk / OpenSSH / .pem key into the DVSynq data folder, fill the path.
+document.addEventListener("click", e => {                       // buttons inside generated HTML
+  const b = e.target.closest("[data-do]"); if (!b) return;
+  if (b.dataset.do === "import") importDlg();
+  else if (b.dataset.do === "max") document.getElementById(b.dataset.of).value = 1000000;
+  else if (b.dataset.do === "log") window.open(`/api/logs/${encodeURIComponent(b.dataset.of)}?inline=1`);
+});
 document.addEventListener("click", e => {
   const b = e.target.closest("[data-keyimport]"); if (!b) return;
   const target = document.getElementById(b.dataset.keyimport);
@@ -2181,7 +2200,7 @@ async function importConfigFile(file, ov) {
   res.hidden = false;
   if (r.error) { res.textContent = "✖ " + r.error; return; }
   res.innerHTML = `✔ Imported (${esc(r.mode)}): ${r.sessions_added} sessions added, ${r.sessions_updated} updated, ${r.folders} folders, ${r.identities} identities, ${r.tunnels} tunnels, ${r.snippets} snippets, ${r.macros} macros, ${r.layouts} layouts${r.settings ? ", settings" : ""}${r.passwords ? `, ${r.passwords} passwords/keys` : ""}.
-    <br><span class="small muted">Previous configuration saved to ${esc(r.backup)}</span>`;
+    ${(r.left_out || []).length ? `<br><b>Not taken over from the file, for your safety:</b><ul>${r.left_out.map(x => `<li>${esc(x)}</li>`).join("")}</ul>Set these yourself if you want them.` : ""}<br><span class="small muted">Previous configuration saved to ${esc(r.backup)}</span>`;
   toast("Configuration imported", "ok");
   S.state = await api("/api/state");
 }
@@ -2231,7 +2250,7 @@ async function scriptsDlg() {
 async function logsDlg() {
   const files = await api("/api/logs");
   modal("🗎 Session logs", files.length ? `<table class="grid"><tr><th>File</th><th>Size</th><th></th></tr>${files.map(f => `<tr><td>${esc(f.name)}</td><td>${(f.size / 1024).toFixed(1)} KB</td><td>
-    <button class="btn" onclick="window.open('/api/logs/${encodeURIComponent(f.name)}?inline=1')">Open</button>
+    <button class="btn" data-do="log" data-of="${esc(f.name)}">Open</button>
     <button class="btn ai-only" data-ai="${esc(f.name)}">✦ Analyze</button></td></tr>`).join("")}</table>` : `<p class="muted">No logs. Enable logging in a tab menu or session settings.</p>`,
     [["Open folder", "", async () => { launch("explorer", "logs"); return false; }]], {
       wide: true, onopen: ov => ov.addEventListener("click", e => { if (e.target.dataset.ai) askAgent(`Read DVSynq session log ${e.target.dataset.ai} with session_logs and summarise errors, commands run and outcomes.`); })
@@ -2279,7 +2298,8 @@ function settingsDlg() {
     <label></label><label class="chk"><input type="checkbox" id="s-restore" ${st.restore_last_layout ? "checked" : ""}> restore last layout at startup</label>
     <label></label><label class="chk"><input type="checkbox" id="s-sftp" ${st.sftp_auto_open ? "checked" : ""}> open SFTP panel when an SSH session connects (MobaXterm) - off = plain terminal, like PuTTY</label>
     <label></label><label class="chk"><input type="checkbox" id="s-latency" ${st.show_latency ? "checked" : ""}> show live latency on tabs (sends an SSH keepalive every 20 s)</label>
-    <label></label><label class="chk"><input type="checkbox" id="s-prodguard" ${st.prod_guard !== false ? "checked" : ""}> ask before a red command is sent to a production system</label>
+    <label></label><label class="chk"><input type="checkbox" id="s-prodguard" ${st.prod_guard !== false ? "checked" : ""}> ask before a red command is sent to a production system or to several terminals</label>
+    <label>New servers</label><select id="s-hostkeys">${[["prod", "Ask before trusting a new production system, show the key of others"], ["ask", "Ask before trusting any new server (PuTTY)"], ["show", "Trust new servers and show their key"]].map(([v, l]) => `<option value="${v}" ${(st.host_keys || "prod") === v ? "selected" : ""}>${l}</option>`).join("")}</select>
     <label></label><label class="chk"><input type="checkbox" id="s-confirm" ${st.confirm_close_tab ? "checked" : ""}> confirm before closing connected tabs</label>
     <label></label><label class="chk"><input type="checkbox" id="s-logall" ${st.log_all_sessions ? "checked" : ""}> log all sessions</label>
     <label></label><label class="chk"><input type="checkbox" id="s-logts" ${st.log_timestamps ? "checked" : ""}> timestamp every log line</label>
@@ -2291,7 +2311,7 @@ function settingsDlg() {
   <div class="mtab" data-mt="t"><div class="form">
     <label>Font family</label><input id="s-font" value="${esc(st.font_family)}">
     <label>Font size</label><input id="s-fs" type="number" value="${st.font_size}">
-    <label>Scrollback lines</label><div class="row"><input id="s-sb" type="number" min="1000" max="1000000" value="${st.scrollback}" style="width:140px"><button type="button" onclick="document.getElementById('s-sb').value=1000000">Max</button></div>
+    <label>Scrollback lines</label><div class="row"><input id="s-sb" type="number" min="1000" max="1000000" value="${st.scrollback}" style="width:140px"><button type="button" data-do="max" data-of="s-sb">Max</button></div>
     <label></label><label class="chk"><input type="checkbox" id="s-blink" ${st.cursor_blink ? "checked" : ""}> blinking cursor</label>
     <label></label><label class="chk"><input type="checkbox" id="s-cos" ${st.copy_on_select ? "checked" : ""}> copy on select (PuTTY)</label>
     <label></label><label class="chk"><input type="checkbox" id="s-rcp" ${st.right_click_paste ? "checked" : ""}> right-click pastes (Shift+right-click for menu)</label>
@@ -2565,7 +2585,7 @@ function settingsDlg() {
     const v = id => $("#" + id).value, c = id => $("#" + id).checked;
     const rules = $$("#hl-rows .hl-row").map(r => ({ pattern: $(".p", r).value, color: $(".c", r).value, ignore_case: $(".i", r).checked, enabled: $(".e", r).checked })).filter(r => r.pattern);
     const body = {
-      futuristic: c("s-future"), info_line: c("s-info"), start_minimal: c("s-minimal"), tree_hosts: c("s-treehosts"), prod_guard: c("s-prodguard"), theme: v("s-theme"), term_theme: v("s-termtheme"), tab_colors: v("s-tabcolors"), default_protocol: v("s-proto"), default_username: v("s-user"), keepalive_seconds: +v("s-ka"), restore_last_layout: c("s-restore"),
+      futuristic: c("s-future"), info_line: c("s-info"), start_minimal: c("s-minimal"), tree_hosts: c("s-treehosts"), prod_guard: c("s-prodguard"), host_keys: v("s-hostkeys"), theme: v("s-theme"), term_theme: v("s-termtheme"), tab_colors: v("s-tabcolors"), default_protocol: v("s-proto"), default_username: v("s-user"), keepalive_seconds: +v("s-ka"), restore_last_layout: c("s-restore"),
       sftp_auto_open: c("s-sftp"), show_latency: c("s-latency"), confirm_close_tab: c("s-confirm"), log_all_sessions: c("s-logall"), log_timestamps: c("s-logts"), mop_to_memory: c("s-mopmem"), cheatsheet_to_memory: c("s-csmem"), putty_path: v("s-putty"), winscp_path: v("s-winscp"),
       font_family: v("s-font"), font_size: +v("s-fs"), scrollback: Math.max(1000, Math.min(+v("s-sb") || 100000, 1000000)), cursor_blink: c("s-blink"), copy_on_select: c("s-cos"), right_click_paste: c("s-rcp"),
       highlight_enabled: c("s-hl"), highlight_rules: rules,

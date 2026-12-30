@@ -33,12 +33,18 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 
+import contextlib  # noqa: E402
+
+with contextlib.suppress(ImportError):                 # the parts without a browser need no playwright
+    import page_wait  # noqa: E402,F401
+from dvsynq import config  # noqa: E402
 from dvsynq import mop as mopmod  # noqa: E402
 from dvsynq import nettools  # noqa: E402
 from dvsynq.ai import llm as llmmod  # noqa: E402
 from dvsynq.config import Store  # noqa: E402
 from dvsynq.server import App  # noqa: E402
 
+config.DEFAULT_SETTINGS["host_keys"] = "show"       # the question about new server keys is tested in security_sweep.py
 HOST, USER, PW = "127.0.0.1", "opsuser", "E2e-Passw0rd!"
 KEY = os.environ.get("OPENROUTER_API_KEY", "")
 FONT = next((f for f in ("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf", "C:/Windows/Fonts/consola.ttf") if os.path.exists(f)), None)

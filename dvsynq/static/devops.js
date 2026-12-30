@@ -386,18 +386,51 @@ window.addEventListener("keydown", e => {
 // ---- what happens in a terminal: production, time of a command, Kubernetes context
 const took = ms => ms < 95 ? "<0.1 s" : ms < 9950 ? (ms / 1000).toFixed(1) + " s" : ms < 60000 ? Math.round(ms / 1000) + " s" : `${Math.floor(ms / 60000)} m ${Math.round(ms / 1000) % 60} s`;
 /** The colour of a command, at once. The engine is on this PC and answers in a few milliseconds; the key must not go out before the answer. */
+const lossSeen = new Map(), impactSeen = new Map();             // what a command destroys for good; what it does
 function riskNow(cmds) {
-  const ask = cmds.filter(c => !riskSeen.has(c));
-  if (ask.length) try { const x = new XMLHttpRequest(); x.open("POST", "/api/classify", false); x.setRequestHeader("Content-Type", "application/json"); x.send(JSON.stringify({ commands: ask })); JSON.parse(x.responseText).risks.forEach((r, i) => riskSeen.set(ask[i], r)); } catch (e) { return cmds.map(() => "unknown"); }
+  const ask = cmds.filter(c => !riskSeen.has(c) || !lossSeen.has(c));
+  if (ask.length) try { const x = new XMLHttpRequest(); x.open("POST", "/api/classify", false); x.setRequestHeader("Content-Type", "application/json"); x.send(JSON.stringify({ commands: ask })); const r = JSON.parse(x.responseText); r.risks.forEach((v, i) => { riskSeen.set(ask[i], v); lossSeen.set(ask[i], r.losses[i]); impactSeen.set(ask[i], r.impacts[i]); }); } catch (e) { return cmds.map(() => "unknown"); }
   return cmds.map(c => riskSeen.get(c));
 }
-function prodQuestion(t, cmds) {
-  if (!t.info.prod || S.settings.prod_guard === false) return true;
+const PROD_WORD = /(?<![a-z])(prod|production|prd|live)(?![a-z])/i, KUBE_CMD = /\b(kubectl|oc|helm|flux|k)\s/;
+/** The red commands in what is about to be sent, as they are run (whole, without what hides text). */
+function redOf(cmds, all = false) {
   const list = [...new Set(cmds.flatMap(c => [c.trim(), ...c.split("\n").map(x => x.trim())]).filter(Boolean))], rs = riskNow(list), red = list.filter((_, i) => rs[i] === "dangerous" || rs[i] === "unknown");
-  if (!red.length) return true;
   const whole = red.filter(c => !red.some(x => x !== c && x.startsWith(c)));                      // the screen may still lack the end of what was typed
-  const show = whole.reduce((a, b) => a.length <= b.length ? a : b).replace(/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/g, " ").slice(0, 600);
-  return confirm(`PRODUCTION: ${t.info.title}\n\nThis command is NOT SAFE:\n\n${show}\n\nIt can delete, stop or restart something. Run it?`);
+  return whole.length ? { show: all ? whole.slice(0, 6).map(c => noTricks(c).slice(0, 200)).join("\n") + (whole.length > 6 ? `\n… and ${whole.length - 6} more` : "") : noTricks(whole.reduce((a, b) => a.length <= b.length ? a : b)).slice(0, 600), loss: whole.map(c => lossSeen.get(c)).find(Boolean) || "", impact: whole.map(c => impactSeen.get(c)).find(Boolean) || "It can delete, stop or restart something." } : null;
+}
+const noTricks = s => s.replace(/[\x00-\x08\x0a-\x1f\x7f-\x9f\u00ad\u200b\u200e\u200f\u2028-\u202e\u2060-\u2069\ufeff]/g, " ");
+/** Where a kubectl, helm or flux command goes: the options of the command count, then what is known of this shell. */
+function kubeTarget(t, cmd) {
+  if (!KUBE_CMD.test(cmd)) return null;
+  const opt = re => re.exec(cmd)?.[1]?.replace(/["']/g, "") || "", now = typeof kubeNow === "function" ? kubeNow(t) : null;
+  const ctx = opt(/\s--(?:kube-)?context[=\s]+(\S+)/) || now?.ctx || "", all = /\s(-A|--all-namespaces)\b/.test(cmd);
+  const own = opt(/\s(?:-n|--namespace)[=\s]*(\S+)/), ns = all ? "ALL NAMESPACES" : own || now?.ns || "";
+  return { ctx, prod: PROD_WORD.test(ctx), text: `Context: ${ctx || "NOT KNOWN"}${now?.old && !/context/.test(cmd) ? " (may have changed)" : ""}\nNamespace: ${ns || "NOT KNOWN"}${ns && !own && !all ? " (not in the command, the current one is used)" : ""}\n` };
+}
+/** A word must be typed: Enter, pressed once too often, never answers yes. */
+const typed = (text, word) => (prompt(text) || "").trim().toLowerCase() === word.trim().toLowerCase();
+function prodQuestion(t, cmds, all = false) {
+  if (S.settings.prod_guard === false) return true;
+  const k = kubeTarget(t, cmds.join("\n"));
+  if (!t.info.prod && !k?.prod) return true;
+  const red = redOf(cmds, all); if (!red) return true;
+  const name = noTricks(t.info.prod ? t.info.title : k.ctx), word = red.loss ? name : "yes";
+  return typed(`PRODUCTION: ${name}\n${k ? k.text : ""}\nThis command is NOT SAFE:\n\n${red.show}\n\n${red.loss ? `It destroys ${red.loss}. This cannot be undone.` : red.impact}\n\nTo run it, type ${red.loss ? "the name of the system: " + name : "yes"}`, word);
+}
+/** One red command for several terminals: name them all, once, and ask for their number. */
+function manyQuestion(ts, cmds, all = false) {
+  if (S.settings.prod_guard === false) return true;
+  const red = redOf(cmds, all); if (!red) return true;
+  const row = t => { const k = kubeTarget(t, red.show); return `${t.info.prod || k?.prod ? "PRODUCTION  " : ""}${noTricks(t.info.title)}${k ? `  (${k.ctx || "context not known"})` : ""}`; };
+  return typed(`This command is NOT SAFE and goes to ${ts.length} terminals:\n\n${red.show}\n\n${ts.slice(0, 15).map(row).join("\n")}${ts.length > 15 ? `\n… and ${ts.length - 15} more` : ""}\n\n${red.loss ? `It destroys ${red.loss}. This cannot be undone.` : red.impact}\n\nTo run it on all of them, type their number: ${ts.length}`, String(ts.length));
+}
+/** One question for all that is sent now, before the first line goes out: half of a snippet must not run. */
+function reviewSend(r, action, text) {
+  const ts = r.ids.map(id => S.tabs.get(id)), lines = text.split(/\r?\n/).filter(l => l.trim()), guardOn = S.settings.prod_guard !== false;
+  const ok = ts.length === 1 ? prodQuestion(ts[0], lines, true) : guardOn && redOf(lines) ? manyQuestion(ts, lines, true) : reviewRoute(r, action);
+  if (ok) r.asked = true;
+  return ok;
 }
 const ops = {
   /** Every key typed into a terminal goes through here first. false = do not send it. */
@@ -423,10 +456,13 @@ const ops = {
   /** Commands from the command bar, snippets and buttons. */
   sent(r, d) {
     if (!/[\r\n]/.test(d)) return true;
+    const live = r.ids.map(id => S.tabs.get(id)).filter(t => t && t.term.buffer.active.type !== "alternate"), many = live.length > 1;
+    const open = t => d.trim() ? "" : splitPrompt(cursorLine(t).text)?.cmd || t.input || "";
+    if (many && !r.asked && !manyQuestion(live, [...new Set(live.map(t => open(t) + d.replace(/\r/g, "\n")))])) return false;
     for (const id of r.ids) {
       const t = S.tabs.get(id); if (!t || t.term.buffer.active.type === "alternate") continue;
       const p = splitPrompt(cursorLine(t).text), before = d.trim() ? "" : p?.cmd || t.input || "";
-      if (!prodQuestion(t, [before + d.replace(/\r/g, "\n")])) return false;
+      if (!many && !r.asked && !prodQuestion(t, [before + d.replace(/\r/g, "\n")])) return false;
       const cmd = (before + d).trim(); t.input = ""; if (p && cmd) this.began(t, cmd, p.head);
     }
     return true;

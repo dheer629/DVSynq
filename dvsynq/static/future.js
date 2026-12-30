@@ -8,7 +8,7 @@ const cleanOn = () => !!S.settings?.clean_look;
 const infoWanted = () => S.settings?.info_line ?? S.settings?.futuristic !== false;
 const infoOn = () => infoWanted() && !cleanOn();
 const futureOn = () => !cleanOn() && S.settings?.futuristic !== false && resolvedAppTheme() !== "high-contrast" && [undefined, "glow"].includes(APP_THEMES[resolvedAppTheme()][4]) && !forcedMQ?.matches;
-const HUD_WORD = { connected: "ONLINE", running: "ONLINE", connecting: "LINKING", need_password: "SIGN IN", error: "FAILED", closed: "OFFLINE" };
+const HUD_WORD = { connected: "ONLINE", running: "ONLINE", connecting: "LINKING", need_password: "SIGN IN", need_answer: "YOUR ANSWER", error: "FAILED", closed: "OFFLINE" };
 const HUD_N = 40;                                          // seconds in the graph
 // what the line can show: key -> [name in the menu, explanation]
 const INFO = {

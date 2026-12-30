@@ -27,7 +27,7 @@
 
 ## TC-340 Tools: open, connect, duplicate, reconnect, close tabs
 
-**✅ Passed** · 4.4 s
+**✅ Passed** · 4.3 s
 
 **Steps**
 
@@ -77,7 +77,7 @@
 
 ## TC-342 Tools: commands, keys, reading, waiting, comparing
 
-**✅ Passed** · 5.9 s
+**✅ Passed** · 6.0 s
 
 **Steps**
 
@@ -104,7 +104,7 @@
 
 ## TC-343 Tools: text operations and token decoder
 
-**✅ Passed** · 2.8 s
+**✅ Passed** · 2.7 s
 
 **Steps**
 
@@ -143,7 +143,7 @@
 
 ## TC-345 Tools: Kubernetes health and pod logs
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 4.1 s
 
 **Steps**
 
@@ -159,7 +159,7 @@
 
 ## TC-346 Tools: network checks, tunnels, Tunnel Doctor and fix
 
-**✅ Passed** · 4.1 s
+**✅ Passed** · 3.9 s
 
 **Steps**
 
@@ -186,7 +186,7 @@
 
 ## TC-347 Tools: files on the server (SFTP) and copies both ways
 
-**✅ Passed** · 5.2 s
+**✅ Passed** · 5.0 s
 
 **Steps**
 
@@ -210,7 +210,7 @@
 
 ## TC-348 Tools: files on this PC
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -229,7 +229,7 @@
 
 ## TC-349 Tools: attachments, pictures, screen
 
-**✅ Passed** · 4.0 s
+**✅ Passed** · 3.8 s
 
 **Steps**
 
@@ -251,7 +251,7 @@
 
 ## TC-350 Tools: snippets, macros, scripts, layouts, settings, programs
 
-**✅ Passed** · 6.0 s
+**✅ Passed** · 5.8 s
 
 **Steps**
 
@@ -278,7 +278,7 @@
 
 ## TC-351 Tools: knowledge base, documents, history
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -302,7 +302,7 @@
 
 ## TC-352 Tools: read a web page, web search
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -368,7 +368,7 @@
 
 ## TC-356 AI helper: apply the Tunnel Doctor fix after approval
 
-**✅ Passed** · 7.5 s
+**✅ Passed** · 7.4 s
 
 **Steps**
 

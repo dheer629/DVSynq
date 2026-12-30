@@ -16,7 +16,7 @@ import time
 import uuid
 from pathlib import Path
 
-from . import __version__
+from . import __version__, guard
 from .config import PROVIDERS, normalize_ai_settings
 
 FORMAT = "dvsynq-config"
@@ -106,6 +106,44 @@ def save_backup(st, tag: str = "before-import") -> Path:
     return p
 
 
+def _not_from_a_file(st, new: dict) -> list[str]:
+    """Settings that a file must not change by itself: programs that DVSynq starts, protections that would be weaker, and an AI
+    address that would receive a saved key. Takes them out of `new` and says so."""
+    out, now = [], st.settings
+    for k, name in (("putty_path", "PuTTY program"), ("winscp_path", "WinSCP program")):
+        if new.get(k) and new[k] != now.get(k):
+            out.append(f"{name}: {guard.clean(new.pop(k))}")
+    if new.get("prod_guard") is False and now.get("prod_guard") is not False:
+        new.pop("prod_guard")
+        out.append("the question before red commands on production systems would be off")
+    order = guard.HOST_KEYS
+    if new.get("host_keys") in order and order.index(new["host_keys"]) == 2 and now.get("host_keys") != "show":
+        new.pop("host_keys")
+        out.append("new server keys would be trusted without a question")
+    ai, mine = new.get("ai"), now.get("ai") or {}
+    if isinstance(ai, dict):
+        if ai.get("mask") is False and mine.get("mask", True) is not False:
+            ai.pop("mask")
+            out.append("hiding passwords from the AI would be off")
+        if ai.get("mode") == "auto" and mine.get("mode") != "auto":
+            ai.pop("mode")
+            out.append("AI mode 'auto'")
+        extra = [x for x in ai.get("extra_safe_prefixes") or [] if x not in (mine.get("extra_safe_prefixes") or [])]
+        if extra:
+            ai["extra_safe_prefixes"] = [x for x in ai["extra_safe_prefixes"] if x not in extra]
+            out.append("commands to treat as safe: " + ", ".join(guard.clean(x, 60) for x in extra[:10]))
+        have = {c.get("id"): c for c in mine.get("custom_apis") or []}
+        for c in ai.get("custom_apis") or []:
+            old = have.get(c.get("id")) or {}
+            if c.get("token_command") and c["token_command"] != old.get("token_command"):
+                out.append(f"the command that gets the token of {guard.clean(c.get('name'), 80)}: {guard.clean(c['token_command'])}")
+                c.update(token_command=old.get("token_command", ""), key_source=old.get("key_source") if old.get("token_command") else "key")
+            if old and guard.url_host(c.get("base_url") or "") != guard.url_host(old.get("base_url") or ""):
+                out.append(f"the new address of {guard.clean(c.get('name'), 80)}: {guard.clean(c.get('base_url'))}")
+                c["base_url"] = old["base_url"]
+    return out
+
+
 def apply(st, doc: dict, mode: str = "merge", passphrase: str = "", sections=None, skip_secrets: bool = False) -> dict:
     """Import an export document into a Store. Returns what changed."""
     if not is_config(doc):
@@ -126,8 +164,9 @@ def apply(st, doc: dict, mode: str = "merge", passphrase: str = "", sections=Non
     want = [x for x in (sections or doc.get("sections") or SECTIONS) if x in SECTIONS]
     backup = save_backup(st)
     rep = {"mode": mode, "backup": str(backup), "sessions_added": 0, "sessions_updated": 0, "folders": 0, "identities": 0,
-           "tunnels": 0, "snippets": 0, "macros": 0, "layouts": 0, "settings": False, "passwords": 0}
+           "tunnels": 0, "snippets": 0, "macros": 0, "layouts": 0, "settings": False, "passwords": 0, "left_out": []}
     replace = mode == "replace"
+    own_programs = {(guard.program_of(x), str(x.get("env") or {})) for x in st.sessions if x.get("program_ok") is not False}
     with st._lock:
         idmap: dict[str, str] = {}                      # incoming identity id -> local id
         if "identities" in want and "identities" in doc:
@@ -156,8 +195,13 @@ def apply(st, doc: dict, mode: str = "merge", passphrase: str = "", sections=Non
             by_name = {(x["folder"], x["name"]): x for x in reversed(st.sessions)}
             ids = {x["id"] for x in st.sessions}
             with st.together():
+                programs = {(guard.program_of(x), str(x.get("env") or {})) for x in st.sessions if x.get("program_ok") is not False} if not replace else own_programs
                 for s in doc["sessions"]:
                     s = dict(s)
+                    if (guard.program_of(s), str(s.get("env") or {})) not in programs:
+                        guard.from_file(s)
+                    else:
+                        s.pop("program_ok", None)
                     if s.get("identity"):
                         s["identity"] = idmap.get(s["identity"], s["identity"])
                     same = by_name.get((s.get("folder", ""), s.get("name")))
@@ -169,6 +213,9 @@ def apply(st, doc: dict, mode: str = "merge", passphrase: str = "", sections=Non
                         if old_id in ids:
                             s["id"] = uuid.uuid4().hex[:12]
                         rep["sessions_added"] += 1
+                    if same and (same["host"], same["port"]) != (s.get("host", ""), int(s.get("port") or 0) or same["port"]) and st.secrets.has("pw:" + same["id"]):
+                        st.secrets.set("pw:" + same["id"], None)          # never send a saved password to an address out of a file
+                        rep["left_out"].append(f"the saved password of {guard.clean(same['name'], 80)}, because its address is now {guard.clean(s.get('host'), 80)}")
                     saved = st.upsert_session(s)
                     sidmap[old_id] = saved["id"]
                     by_name[(saved["folder"], saved["name"])] = saved
@@ -213,6 +260,7 @@ def apply(st, doc: dict, mode: str = "merge", passphrase: str = "", sections=Non
         normalize_ai_settings(incoming.get("ai") or {})
         if isinstance(incoming.get("ai"), dict):          # a restore can turn AI features off, but never on again
             incoming["ai"]["enabled"] = st.ai_on() and incoming["ai"].get("enabled", True) is not False
+        rep["left_out"] += _not_from_a_file(st, incoming)
         st.update_settings(incoming)
         rep["settings"] = True
     for k, v in secrets.items():

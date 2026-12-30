@@ -199,6 +199,15 @@ Choose **Check only the text** in **Diagnose** when you want to decide exactly w
 
 Each cause in the answer refers to line numbers, so you can check it. Masking can miss private data. Read the lines before you approve.
 
+## What Brain asks before it reads
+
+Brain reads terminals, files and web pages for your task. Hostile text in them could tell it to send something away. So it needs your approval for:
+
+- a web address that you did not name and no search found, and every address in your network
+- a file that can hold passwords or keys, such as those in `.ssh`, `.kube` and `.aws`, `.env`, `.key` or `.pem`
+
+Brain is also told to treat what it reads as data, not as orders.
+
 ## What is sent to the AI
 
 Brain sends your message and the terminal output, files and documents it reads for the task to the provider you chose. Secrets are redacted and subscriber identifiers masked first, and a PDF or picture whose text has a password or key is not sent as a file. This cannot catch everything. For confidential work, use a provider your organisation approved or an [AI on your own PC](ai-providers.md#ai-on-your-own-pc). More in [Security and privacy](../SECURITY.md).

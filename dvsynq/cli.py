@@ -150,6 +150,19 @@ class Headless:
         if not quiet:
             out(c("dim", f"connecting to {s['name']} ({s.get('username') or ''}@{s['host']}:{s['port']}) ..."))
         tab = await self.core.open_session(s["id"])
+        for _ in range(10):
+            if tab.status != "need_answer":
+                break
+            q = tab.question
+            if not sys.stdin or not sys.stdin.isatty():
+                raise SystemExit(f"dvsynq: {s['name']}: {q.refused}. Connect once in the window, or run this command in a terminal, and answer the question.\n{q.text}")
+            ans = await self.loop.run_in_executor(None, input, q.text)
+            if tab.prompt_fut and not tab.prompt_fut.done():
+                tab.prompt_fut.set_result(ans)
+            t0 = time.time()
+            await asyncio.sleep(0.2)
+            while (tab.status == "connecting" or (tab.status == "need_answer" and tab.question is q)) and time.time() - t0 < 30:
+                await asyncio.sleep(0.1)
         for _ in range(2):
             if tab.status == "need_password":
                 if not sys.stdin or not sys.stdin.isatty():

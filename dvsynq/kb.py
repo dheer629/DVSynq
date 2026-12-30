@@ -242,7 +242,7 @@ class KnowledgeBase:
     def _cache_key(p: Path) -> str:
         from . import ocr
         st = p.stat()
-        return hashlib.sha1(f"{p}|{st.st_size}|{st.st_mtime}|{ocr.VERSION}|{READER}".encode()).hexdigest()[:16]
+        return hashlib.sha1(f"{p}|{st.st_size}|{st.st_mtime}|{ocr.VERSION}|{READER}".encode(), usedforsecurity=False).hexdigest()[:16]
 
     def _tidy_cache(self) -> None:
         """The text of a document that was deleted or changed does not stay behind."""
@@ -689,7 +689,7 @@ class KnowledgeBase:
         return self._file_article("Cheatsheets", c["title"], c["environment"], csmod.to_md(c))
 
     def _file_article(self, folder: str, title: str, environment: str, markdown: str) -> dict:
-        key = hashlib.sha1(f"{title}\n{environment}".encode()).hexdigest()[:12]
+        key = hashlib.sha1(f"{title}\n{environment}".encode(), usedforsecurity=False).hexdigest()[:12]
         text = markdown.replace("\r\n", "\n").rstrip() + "\n"
         d = self.user_dir / folder
         d.mkdir(parents=True, exist_ok=True)
@@ -700,12 +700,12 @@ class KnowledgeBase:
             if not p.exists():
                 break
             body, _, mark = p.read_text(encoding="utf-8", errors="replace").replace("\r\n", "\n").rpartition("<!-- dvsynq-mop ")
-            if mark.split(" -->")[0] == f"{key} {hashlib.sha1(body.encode()).hexdigest()}":
+            if mark.split(" -->")[0] == f"{key} {hashlib.sha1(body.encode(), usedforsecurity=False).hexdigest()}":
                 replaced = True                          # same document, untouched since DVSynq wrote it
                 break
             n += 1
         text += "\n"
-        mark = f"<!-- dvsynq-mop {key} {hashlib.sha1(text.encode()).hexdigest()} -->\n"
+        mark = f"<!-- dvsynq-mop {key} {hashlib.sha1(text.encode(), usedforsecurity=False).hexdigest()} -->\n"
         p.write_bytes((text + mark).encode("utf-8"))
         self.reindex()
         doc = self._doc_id("user", p)

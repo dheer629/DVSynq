@@ -221,7 +221,7 @@ def _key(c) -> str:
     except Exception:                                      # noqa: BLE001
         return "unknown key"
     n = type(k).__name__
-    return f"RSA {k.key_size}" if "RSA" in n else f"EC {k.key_size}" if "Elliptic" in n else n.strip("_").replace("PublicKey", "")
+    return f"RSA {k.key_size}" if "RSA" in n else f"EC {k.key_size}" if "Elliptic" in n or n.startswith("EC") else n.strip("_").replace("PublicKey", "")
 
 
 # ------------------------------------------------------------------ the secrets of a namespace
@@ -258,12 +258,13 @@ def parse_secrets(text: str, uses: str = "") -> dict:
         start = _date(e[1]) if (e := re.search(r"notBefore=([^~]+)", f)) else None
         cn = _cn(re.search(r"subject=\s*([^~]*)", f))
         row = {"secret": name, "key": key, "ca": ca, "subject": cn, "issuer": _cn(re.search(r"issuer=\s*([^~]*)", f)), "until": end.isoformat() if end else "", "names": re.findall(r"(?:DNS|IP Address):([^,~\s]+)", f),
-               "uses": use.get(name, []) if not ca else [], "findings": [], "level": "ok", "life": "", "serial": s[1] if (s := re.search(r"serial=(\w+)", f)) else ""}
+               "uses": use.get(name, []) if not ca else [], "findings": [], "level": "ok", "life": "", "age": "warn", "serial": s[1] if (s := re.search(r"serial=(\w+)", f)) else ""}
         if not end:
             old = re.search(r"[Uu]nknown option|unknown option -ext|usage:", f)
             row["findings"].append({"level": "warn", "text": "openssl on this host is too old for this check (1.1.1 is needed)" if old else "This is no certificate, or it cannot be read"})
         else:
             lv, row["life"] = life(end, now)
+            row["age"] = lv
             if lv != "ok":
                 row["findings"].append({"level": lv, "text": row["life"][:1].upper() + row["life"][1:]})
             if start and start > now:
