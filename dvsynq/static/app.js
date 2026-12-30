@@ -116,6 +116,7 @@ const THEMES = {
   aurora: P("#0f0d1f", "#ebe8fa", "#7cf5c4", "#43357a", ["#211d3b", "#ff7fa3", "#7cf5a4", "#ffd479", "#80a8ff", "#c49bff", "#6fe6ee", "#dcd8f0", "#7c75a3", "#ff9dba", "#a5fbc2", "#ffe3a3", "#a9c4ff", "#d9bfff", "#9cf1f6", "#ffffff"]),
   ink: P("#ffffff", "#111111", "#111111", "#d4d4d4", ["#111111", "#b3201f", "#17692c", "#7d5200", "#1d4f91", "#70367c", "#1b666b", "#595959", "#737373", "#c93a34", "#237d3b", "#8c5f00", "#2f66b0", "#864794", "#26777d", "#111111"]),
   blueprint: P("#0d2649", "#eaf3ff", "#ffffff", "#33639f", ["#1a3b6b", "#ffa39a", "#8ff0b5", "#ffe07a", "#93c8ff", "#dcb8ff", "#85e8f2", "#dbe8f9", "#7f9cc4", "#ffbdb6", "#b2f7cd", "#ffeba6", "#b7daff", "#e9d1ff", "#aef1f7", "#ffffff"]),
+  linen: P("#fcfbf9", "#24211d", "#5141ad", "#dcd8f6", ["#24211d", "#a62f3c", "#2c6a33", "#7d5500", "#28549c", "#6c3f9e", "#17665a", "#5d574e", "#7b7469", "#b63c49", "#34743b", "#875e00", "#2f60b3", "#7a4bb0", "#1c7063", "#24211d"]),
   "clear-sight": P("#12161b", "#eef2f5", "#f0e442", "#2d4d68", ["#242b33", "#ff9440", "#56b4e9", "#f0e442", "#8c9eff", "#e6a5cf", "#5fd6c0", "#dde3e9", "#7d8994", "#ffb27a", "#8accf2", "#f7ef86", "#b0bcff", "#f2c6e2", "#93e5d5", "#ffffff"]),
 };
 THEMES.light = THEMES["one-half-light"];
@@ -134,6 +135,7 @@ const APP_THEMES = {
   "high-contrast": ["High contrast", false, "high-contrast", ["#000000", "#000000", "#1aebff", "#ffffff"]],
   "matrix": ["Matrix", false, "matrix", ["#051205", "#020a02", "#22c55e", "#b7f7b7"]],
   "graphite": ["Graphite \u2013 neutral grey, quiet and flat", false, "graphite", ["#1b1c1f", "#141517", "#8ab4f8", "#e8e9eb"], "flat"],
+  "linen": ["Linen \u2013 light with warm sides, soft violet and quiet headings", true, "linen", ["#fcfbf9", "#f1ebe6", "#5141ad", "#24211d"], "soft"],
   "paper": ["Paper \u2013 warm white, for long reading", true, "paper", ["#fbf8f1", "#f4f0e7", "#94411f", "#2b2721"], "line"],
   "arctic": ["Arctic \u2013 cool white with soft round shapes", true, "arctic", ["#ffffff", "#eef3f8", "#0b63c4", "#17222e"], "pill"],
   "deep-sea": ["Deep sea \u2013 navy with teal, round", false, "deep-sea", ["#0b2331", "#071a26", "#2dd4bf", "#e1f0f5"], "pill"],
@@ -146,7 +148,7 @@ const APP_THEMES = {
 };
 const TERM_SCHEMES = { auto: "Match app theme", dvsynq: "DVSynq brand", white: "White (system colours)", "one-half-light": "One Half Light", campbell: "Campbell (Windows Terminal)",
   putty: "PuTTY classic", midnight: "Midnight", "solarized-light": "Solarized light", "solarized-dark": "Solarized dark", dracula: "Dracula", nord: "Nord", "high-contrast": "High contrast", matrix: "Matrix",
-  graphite: "Graphite", paper: "Paper", arctic: "Arctic", "deep-sea": "Deep sea", pine: "Pine", ember: "Ember", aurora: "Aurora", ink: "Ink", blueprint: "Blueprint", "clear-sight": "Clear sight" };
+  graphite: "Graphite", linen: "Linen", paper: "Paper", arctic: "Arctic", "deep-sea": "Deep sea", pine: "Pine", ember: "Ember", aurora: "Aurora", ink: "Ink", blueprint: "Blueprint", "clear-sight": "Clear sight" };
 const darkMQ = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null;
 const forcedMQ = window.matchMedia ? matchMedia("(forced-colors: active)") : null;
 forcedMQ && forcedMQ.addEventListener && forcedMQ.addEventListener("change", () => S.settings && applySettings());
@@ -369,7 +371,7 @@ function activate(id, auto = false) {
   document.title = `${t.info.title} – DVSynq AI`;              // the Windows taskbar shows which session you are in
   $("#terms").style.setProperty("--atc", t.info.color || "var(--acc)");
   $$("#sess-tree .item.current").forEach(x => x.classList.remove("current"));
-  if (t.info.session_id) { const it = $(`#sess-tree .item[data-sid="${t.info.session_id}"]`); if (it) it.classList.add("current"); }
+  if (t.info.session_id) $$(`#sess-tree .item[data-sid="${t.info.session_id}"]`).forEach(x => x.classList.add("current"));     // twice when it is pinned
   setTimeout(() => { if (S.active === id && !$("#modal-root .overlay")) { fitTab(t); if (!typingElsewhere(before, auto)) t.term.focus(); } }, 0);
   if (panelVisible("sftp") && t.info.supports_sftp && S.sftp.tab !== id) { S.sftp.tab = id; S.sftp.path = "."; renderSftp(); }
 }
@@ -573,21 +575,22 @@ function renderSessions() {
   folders.forEach(f => node(f));
   sessions.filter(s => !q || JSON.stringify([s.name, s.host, s.folder, s.username]).toLowerCase().includes(q))
     .forEach(s => node(s.folder).items.push(s));
+  const row = (s, top) => `<div class="item${live.has(s.id) ? " live" : ""}${cur && cur === s.id ? " current" : ""}" draggable="true" data-sid="${s.id}"${top ? ' data-top="1"' : ""}>${sessionIcon(s)}<span class="nm">${esc(s.name)}</span>
+        ${s.pinned ? `<span class="pinned" title="Pinned">${icon("pin")}</span>` : ""}${s.protocol === "ssh" ? "" : `<span class="proto ${s.protocol}">${s.protocol.toUpperCase()}</span>`}<span class="meta">${esc(s.protocol === "serial" ? s.serial_port : s.protocol === "local" ? (s.shell || "") : s.host || "")}</span></div>`;
   const build = (n, depth) => {
     let h = "";
     for (const [name, c] of Object.entries(n.children).sort((a, b) => a[0].localeCompare(b[0]))) {
       const inner = build(c, depth + 1);
       if (q && !inner) continue;
       const col = !S.expanded.has(c.path) && !q;          // folders start collapsed, like SuperPuTTY
-      h += `<div class="folder${col ? " collapsed" : ""}" data-folder="${esc(c.path)}"><div class="row" draggable="false">${col ? "▸" : "▾"} 📁 <b>${esc(name)}</b> <span class="muted small">${countIn(c)}</span></div><div class="children">${inner}</div></div>`;
+      h += `<div class="folder${col ? " collapsed" : ""}" data-folder="${esc(c.path)}"><div class="row" draggable="false">${icon("chevron")}${folderIcon(c.path)}<b>${esc(name)}</b><span class="muted small">${countIn(c)}</span></div><div class="children">${inner}</div></div>`;
     }
-    for (const s of n.items.sort((a, b) => a.name.localeCompare(b.name)))
-      h += `<div class="item${live.has(s.id) ? " live" : ""}${cur && cur === s.id ? " current" : ""}" draggable="true" data-sid="${s.id}"><span class="proto ${s.protocol}">${s.protocol.toUpperCase()}</span>
-        ${s.color ? `<span class="dot" style="background:${esc(s.color)}"></span>` : ""}<span class="nm">${esc(s.name)}</span><span class="meta">${esc(s.protocol === "serial" ? s.serial_port : s.protocol === "local" ? (s.shell || "") : s.host || "")}</span></div>`;
+    for (const s of n.items.sort((a, b) => a.name.localeCompare(b.name))) h += row(s);
     return h;
   };
   const countIn = n => n.items.length + Object.values(n.children).reduce((a, c) => a + countIn(c), 0);
-  box.innerHTML = build(root, 0) || `<p class="muted">No sessions yet.</p><p><button class="btn primary" data-go="import">⤓ Import sessions / restore configuration</button></p><p class="muted small">From a DVSynq export, PuTTY, SuperPuTTY, MobaXterm, SecureCRT or ssh config - or use + for a new session.</p>`;
+  const pins = q ? [] : sessions.filter(s => s.pinned).sort((a, b) => a.name.localeCompare(b.name));
+  box.innerHTML = (pins.length ? `<div class="tree-h">Pinned</div>${pins.map(s => row(s, true)).join("")}<div class="tree-h">Sessions</div>` : "") + build(root, 0) || `<p class="muted">No sessions yet.</p><p><button class="btn primary" data-go="import">⤓ Import sessions / restore configuration</button></p><p class="muted small">From a DVSynq export, PuTTY, SuperPuTTY, MobaXterm, SecureCRT or ssh config - or use + for a new session.</p>`;
 }
 $("#sess-filter").oninput = renderSessions;
 $("#sess-tree").addEventListener("click", e => {
@@ -620,7 +623,8 @@ function sessionMenu(e, s) {
     ["Change Settings…   Alt+Enter", () => editSession(s)],
     ["Rename…   F2", () => Tree.rename($(`#sess-tree .item[data-sid="${s.id}"]`))],
     ["Tunnels…", () => editSession(s, { cat: "tunnels" })],
-    ["Duplicate", guard(async () => { const c = { ...s, id: "", name: s.name + " (copy)" }; await post("/api/sessions", c); })],
+    ["Icon…", () => sessionIconDlg(s)], [s.pinned ? "Unpin" : "Pin to the top", () => pinSession(s)],
+    ["Duplicate", guard(async () => { const c = { ...s, id: "", pinned: false, name: s.name + " (copy)" }; await post("/api/sessions", c); })],
     ["Move to folder…", guard(async () => { const f = prompt("Folder (a/b, empty = root)", s.folder); if (f !== null) await post("/api/folders", { action: "move", session: s.id, new_path: f }); })],
     "-",
     ["Open in PuTTY", () => launch("putty", s.id)], ["Open in WinSCP", () => launch("winscp", s.id)],
@@ -637,6 +641,7 @@ function folderMenu(e, f) {
     [`▶ Connect all in grid`, () => { setView("grid"); inside.forEach(s => openSession(s.id)); }],
     ["New session here", () => editSession({ folder: f })],
     ["New subfolder", () => newFolder(f + "/")],
+    ["Icon…", () => folderIconDlg(f)],
     ["Rename…", guard(async () => { const n = prompt("New folder path", f); if (n) await post("/api/folders", { action: "rename", path: f, new_path: n }); })],
     ["Delete folder (keep sessions)", guard(async () => post("/api/folders", { action: "delete", path: f }))],
     ["Delete folder AND sessions", guard(async () => { if (confirm(`Delete ${inside.length} sessions?`)) await post("/api/folders", { action: "delete", path: f, delete_sessions: true }); })],
@@ -1421,7 +1426,7 @@ async function renderSftp() {
     const sz = n => n > 1073741824 ? (n / 1073741824).toFixed(1) + "G" : n > 1048576 ? (n / 1048576).toFixed(1) + "M" : n > 1024 ? (n / 1024).toFixed(0) + "K" : n;
     S.sftp.entries = d.entries; S.sftp.via = d.via || "";
     if (typeof xfRemoteRendered === "function") xfRemoteRendered(t, d);
-    box.innerHTML = `<table class="ftable">${d.entries.map(f => `<tr data-n="${esc(f.name)}" data-d="${f.dir ? 1 : 0}" draggable="true" class="${S.xsel && S.xsel.remote.has(f.name) ? "sel" : ""}"><td class="n">${f.dir ? "📁" : f.link ? "🔗" : "📄"} ${esc(f.name)}</td><td>${f.dir ? "" : sz(f.size)}</td><td class="muted">${new Date(f.mtime * 1000).toLocaleString()}</td><td class="muted">${f.mode}</td>
+    box.innerHTML = `<table class="ftable">${d.entries.map(f => `<tr data-n="${esc(f.name)}" data-d="${f.dir ? 1 : 0}" draggable="true" class="${S.xsel && S.xsel.remote.has(f.name) ? "sel" : ""}"><td class="n">${f.dir ? icon("folder") : f.link ? "🔗" : icon("file")} ${esc(f.name)}</td><td>${f.dir ? "" : sz(f.size)}</td><td class="muted">${new Date(f.mtime * 1000).toLocaleString()}</td><td class="muted">${f.mode}</td>
       <td class="acts">${f.dir ? "" : `<button data-fa="dl" title="Download">⬇</button><button data-fa="edit" title="Edit">✎</button><button data-fa="tail" title="Tail -f in terminal">⤓</button><button class="ai-only" data-fa="ai" title="Analyze with AI">✦</button>`}<button data-fa="ren" title="Rename (F2)">✏</button><button data-fa="chmod" title="chmod">🔒</button><button data-fa="del" title="Delete (Del)">🗑</button></td></tr>`).join("")}</table>`;
   } catch (e) { if (ask !== sftpAsk) return; box.innerHTML = `<p class="fail-t" style="padding:10px">${esc(e.message)}</p>`; }
 }

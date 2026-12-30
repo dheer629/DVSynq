@@ -37,7 +37,7 @@
 
 ## TC-083 Session settings: all 25 pages, every field saved and restored
 
-**✅ Passed** · 6.7 s
+**✅ Passed** · 7.1 s
 
 **Steps**
 
@@ -113,7 +113,7 @@
 
 ## TC-084 Session options work on a live server (size, environment, compression, keys, look, log)
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.5 s
 
 **Steps**
 
@@ -158,7 +158,7 @@
 
 ## TC-086 Close on exit and warn before closing
 
-**✅ Passed** · 6.5 s
+**✅ Passed** · 6.7 s
 
 **Steps**
 
@@ -244,7 +244,7 @@
 
 ## TC-091 Folder menu: new, rename, connect all, delete with or without sessions
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -265,7 +265,7 @@
 
 ## TC-092 Session menu, hover card, drag to a folder, filter
 
-**✅ Passed** · 24.4 s
+**✅ Passed** · 24.9 s
 
 **Steps**
 
@@ -357,7 +357,7 @@
 
 ## TC-097 Import SuperPuTTY Sessions.XML + PuTTY .reg together (Tools -> Import)
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -467,7 +467,7 @@
 
 ## TC-103 Configuration import: preview, wrong passphrase refused, merge restores sessions + passwords + settings, backup first
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -525,7 +525,7 @@
 
 ## TC-106 Layouts: save, load, delete
 
-**✅ Passed** · 2.7 s
+**✅ Passed** · 2.5 s
 
 **Steps**
 
@@ -563,7 +563,7 @@
 
 ## TC-108 Settings: all four pages, every setting saved, reloaded and used
 
-**✅ Passed** · 4.5 s
+**✅ Passed** · 4.1 s
 
 **Steps**
 
@@ -594,7 +594,7 @@
 
 ## TC-109 Settings that act on connecting: SFTP, logging, latency, confirm, default user
 
-**✅ Passed** · 5.3 s
+**✅ Passed** · 23.7 s
 
 **Steps**
 
@@ -614,7 +614,7 @@
 
 ## TC-110 Session window: saved list, connection type, forwards list, proxy test
 
-**✅ Passed** · 3.2 s
+**✅ Passed** · 3.1 s
 
 **Steps**
 

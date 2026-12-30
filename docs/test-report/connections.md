@@ -4,7 +4,7 @@
 
 ## TC-111 Connect (double-click) + logon actions + startup commands
 
-**✅ Passed** · 1.3 s
+**✅ Passed** · 1.2 s
 
 **Steps**
 
@@ -21,7 +21,7 @@
 
 ## TC-112 Quick connect user@host:port with password prompt
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -38,7 +38,7 @@
 
 ## TC-113 Quick connect understands host, port and ssh command forms
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -54,7 +54,7 @@
 
 ## TC-114 Telnet to a real telnet server
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -90,7 +90,7 @@
 
 ## TC-116 Serial line (real pseudo-terminal pair)
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -107,7 +107,7 @@
 
 ## TC-117 Local shell
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -160,7 +160,7 @@
 
 ## TC-120 X11 forwarding with a real X server
 
-**✅ Passed** · 11.0 s
+**✅ Passed** · 11.1 s
 
 **Steps**
 
@@ -177,7 +177,7 @@
 
 ## TC-121 PuTTY .ppk keys and an EC2 .pem on a key-only server (EC2 style)
 
-**✅ Passed** · 7.4 s
+**✅ Passed** · 7.2 s
 
 **Steps**
 
@@ -234,7 +234,7 @@
 
 ## TC-124 Commands stay pinned to the connection they were sent to
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 

@@ -126,7 +126,7 @@ async def run(out: Path):
                 await pg.wait_for_timeout(40)
             ev = "{clientX: 500, clientY: 200, shiftKey: true, stopPropagation() {}, preventDefault() {}}"
             await js("showPanel('sessions'); S.expanded.add('Shop'); renderSessions(); showPanel('agent')")
-            for name, call in (("Session in the tree", f"sessionMenu({ev}, S.state.sessions.sessions[0])"), ("Folder", f"folderMenu({ev}, 'Shop')"), ("Tab", f"tabMenu({ev}, S.tabs.get(S.active))"),
+            for name, call in (("Session in the tree", f"sessionMenu({ev}, S.state.sessions.sessions[0] || {{ id: 'x', name: 'x', protocol: 'ssh' }})"), ("Folder", f"folderMenu({ev}, 'Shop')"), ("Tab", f"tabMenu({ev}, S.tabs.get(S.active))"),
                                ("Terminal", f"termMenu({ev}, S.tabs.get(S.active))"), ("Panel", f"panelMenu({ev}, 'agent')"), ("View button", f"viewMenu({ev})"),
                                ("Screenshots", f"shotMenu({ev})"), ("Chat export", "document.querySelector('#agent-export').click()")):
                 await letters(r, name, lambda call=call: ctxmenu(call))
@@ -628,7 +628,7 @@ async def run(out: Path):
                 await key("Escape")
                 if min(c) < 3:
                     low.append((th, [round(x, 1) for x in c]))
-            S(r, "keys and the marked entry are readable in all 22 themes", not low, low)
+            S(r, "keys and the marked entry are readable in all 23 themes", not low, low)
             await js("setTheme('windows-light')")
             await pg.wait_for_timeout(300)
             await key("Alt+f", 150)

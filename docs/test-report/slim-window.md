@@ -1,6 +1,6 @@
 # Slim window
 
-[Test report](README.md) · 60 test cases
+[Test report](README.md) · 64 test cases
 
 ## TC-372 The default window has few controls
 
@@ -25,7 +25,7 @@
 
 ## TC-373 Start on a slow PC
 
-**✅ Passed** · 30.4 s
+**✅ Passed** · 32.0 s
 
 **Steps**
 
@@ -34,13 +34,13 @@
 
 **Checked results**
 
-- ✅ each of the 32 scripts may come late, the window still starts
+- ✅ each of the 33 scripts may come late, the window still starts
 
 ![TC-373: Start on a slow PC](images/tc-373.webp)
 
 ## TC-374 The box finds hosts, commands and actions
 
-**✅ Passed** · 5.0 s
+**✅ Passed** · 5.5 s
 
 **Steps**
 
@@ -76,7 +76,7 @@
 
 ## TC-375 The box connects
 
-**✅ Passed** · 3.4 s
+**✅ Passed** · 3.5 s
 
 **Steps**
 
@@ -346,7 +346,7 @@
 
 ## TC-386 Prompts of all Oh My Zsh themes in a real repository
 
-**✅ Passed** · 199.7 s
+**✅ Passed** · 197.3 s
 
 **Steps**
 
@@ -356,15 +356,15 @@
 
 **Checked results**
 
-- ✅ 143 real zsh themes: the prompt is found in 93, user in 16, folder in 28, branch in 32
-- ✅ the typed command is read right in all 93, never mixed with the prompt or text on its right
+- ✅ 143 real zsh themes: the prompt is found in 93, user in 16, folder in 29, branch in 32
+- ✅ the typed command is read right in all 92, never mixed with the prompt or text on its right
 - ✅ never a wrong user, host, folder, branch or ROOT
 
 ![TC-386: Prompts of all Oh My Zsh themes in a real repository](images/tc-386.webp)
 
 ## TC-387 Exit codes of real commands
 
-**✅ Passed** · 15.8 s
+**✅ Passed** · 15.5 s
 
 **Steps**
 
@@ -380,7 +380,7 @@
 
 ## TC-388 Screens of real programs, compared with tmux
 
-**✅ Passed** · 36.7 s
+**✅ Passed** · 36.2 s
 
 **Steps**
 
@@ -403,7 +403,7 @@
 
 ## TC-389 A real documentation tree with many small files, both ways
 
-**✅ Passed** · 10.4 s
+**✅ Passed** · 9.9 s
 
 **Steps**
 
@@ -413,7 +413,7 @@
 
 **Checked results**
 
-- ✅ upload of a real tree with 1860 files in 4 s: every checksum is right
+- ✅ upload of a real tree with 1860 files in 3 s: every checksum is right
 - ✅ download of the same tree: every checksum is right
 - ✅ the terminal and its connection still work
 
@@ -436,7 +436,7 @@
 
 ## TC-391 Knowledge: the real Kubernetes documentation
 
-**✅ Passed** · 14.6 s
+**✅ Passed** · 14.2 s
 
 **Steps**
 
@@ -446,10 +446,10 @@
 
 **Checked results**
 
-- ✅ 1792 real pages are read in 4.9 s
+- ✅ 1792 real pages are read in 4.7 s
 - ✅ one more document: found after 0.3 s
 - ✅ search for the title of 300 pages: the page itself is among the first three for 300, first for 298
-- ✅ the slowest search takes 0.16 s
+- ✅ the slowest search takes 0.14 s
 
 ![TC-391: Knowledge: the real Kubernetes documentation](images/tc-391.webp)
 
@@ -471,7 +471,7 @@
 
 ## TC-393 Context on the tab: from the output of commands
 
-**✅ Passed** · 9.0 s
+**✅ Passed** · 8.9 s
 
 **Steps**
 
@@ -500,7 +500,7 @@
 
 ## TC-394 Context on the tab: reported by the shell
 
-**✅ Passed** · 11.4 s
+**✅ Passed** · 11.3 s
 
 **Steps**
 
@@ -527,7 +527,7 @@
 
 ## TC-395 Context on the tab: other shells, prompts and odd cases
 
-**✅ Passed** · 15.3 s
+**✅ Passed** · 15.4 s
 
 **Steps**
 
@@ -557,7 +557,7 @@
 
 ## TC-396 Live tabs: running, failed, root and another host
 
-**✅ Passed** · 12.4 s
+**✅ Passed** · 12.2 s
 
 **Steps**
 
@@ -583,7 +583,7 @@
 
 ## TC-397 Clean look: thin tabs with the one fact that matters
 
-**✅ Passed** · 12.4 s
+**✅ Passed** · 12.2 s
 
 **Steps**
 
@@ -626,7 +626,7 @@
 
 ## TC-399 Health sweep: nothing looks healthy that was not checked
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -650,7 +650,7 @@
 
 ## TC-400 Find the blocker of Flux and Helm
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -718,7 +718,7 @@
 
 ## TC-403 Check YAML before a commit
 
-**✅ Passed** · 2.9 s
+**✅ Passed** · 2.8 s
 
 **Steps**
 
@@ -759,7 +759,7 @@
 
 ## TC-405 A hostile file that you attach and open
 
-**✅ Passed** · 2.7 s
+**✅ Passed** · 2.5 s
 
 **Steps**
 
@@ -778,7 +778,7 @@
 
 ## TC-406 A page of another program in the same browser
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -796,7 +796,7 @@
 
 ## TC-407 Text of a server never becomes code
 
-**✅ Passed** · 6.3 s
+**✅ Passed** · 5.7 s
 
 **Steps**
 
@@ -816,7 +816,7 @@
 
 ## TC-408 A new server key and a changed one
 
-**✅ Passed** · 5.2 s
+**✅ Passed** · 4.9 s
 
 **Steps**
 
@@ -878,7 +878,7 @@
 
 ## TC-411 Red commands on production
 
-**✅ Passed** · 9.5 s
+**✅ Passed** · 9.1 s
 
 **Steps**
 
@@ -900,7 +900,7 @@
 
 ## TC-412 A red command for several terminals
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -918,7 +918,7 @@
 
 ## TC-413 The switch SAFE / NORMAL
 
-**✅ Passed** · 8.1 s
+**✅ Passed** · 7.7 s
 
 **Steps**
 
@@ -947,7 +947,7 @@
 
 ## TC-414 Every option of every window has a help text
 
-**✅ Passed** · 31.5 s
+**✅ Passed** · 31.4 s
 
 **Steps**
 
@@ -956,7 +956,7 @@
 
 **Checked results**
 
-- ✅ 2285 controls in 44 windows, all with help
+- ✅ 2286 controls in 44 windows, all with help
 - ✅ the second step of the command builder too
 
 ![TC-414: Every option of every window has a help text](images/tc-414.webp)
@@ -981,7 +981,7 @@
 
 ## TC-416 How the help appears
 
-**✅ Passed** · 6.2 s
+**✅ Passed** · 6.1 s
 
 **Steps**
 
@@ -1004,7 +1004,7 @@
 
 ## TC-417 Settings: turn it off and on
 
-**✅ Passed** · 5.8 s
+**✅ Passed** · 5.7 s
 
 **Steps**
 
@@ -1033,7 +1033,7 @@
 **Checked results**
 
 - ✅ no text for an option that is gone
-- ✅ 583 texts, all short enough to read at a glance
+- ✅ 586 texts, all short enough to read at a glance
 - ✅ written alike: no final full stop in a single sentence, no double spaces
 - ✅ with AI off no help text speaks of Brain
 
@@ -1041,7 +1041,7 @@
 
 ## TC-419 Safety colours against the words of the authors
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -1061,7 +1061,7 @@
 
 ## TC-420 Real commands typed on a production system
 
-**✅ Passed** · 44.1 s
+**✅ Passed** · 40.8 s
 
 **Steps**
 
@@ -1080,7 +1080,7 @@
 
 ## TC-421 Files with hostile names
 
-**✅ Passed** · 4.4 s
+**✅ Passed** · 4.2 s
 
 **Steps**
 
@@ -1104,7 +1104,7 @@
 
 ## TC-422 Hostile names, titles and pasted text
 
-**✅ Passed** · 5.5 s
+**✅ Passed** · 5.4 s
 
 **Steps**
 
@@ -1124,7 +1124,7 @@
 
 ## TC-423 Real scripts pasted into the terminal
 
-**✅ Passed** · 14.3 s
+**✅ Passed** · 14.2 s
 
 **Steps**
 
@@ -1169,7 +1169,7 @@
 
 ## TC-425 Server keys, compared with ssh-keygen
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -1186,7 +1186,7 @@
 
 ## TC-426 Editing a file on a server changes only what you change
 
-**✅ Passed** · 2.5 s
+**✅ Passed** · 2.4 s
 
 **Steps**
 
@@ -1229,7 +1229,7 @@
 
 ## TC-428 Files dropped from Explorer
 
-**✅ Passed** · 3.2 s
+**✅ Passed** · 3.1 s
 
 **Steps**
 
@@ -1269,7 +1269,7 @@
 
 ## TC-430 A file whose name is a command
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -1285,7 +1285,7 @@
 
 ## TC-431 Every action of the menus, with and without a terminal
 
-**✅ Passed** · 25.1 s
+**✅ Passed** · 24.8 s
 
 **Steps**
 
@@ -1298,3 +1298,78 @@
 - ✅ 104 actions without a terminal: none fails
 
 ![TC-431: Every action of the menus, with and without a terminal](images/tc-431.webp)
+
+## TC-432 Every session shows the icon of its kind
+
+**✅ Passed** · 0.1 s
+
+**Steps**
+
+1. Add 13 sessions of different kinds and folders
+2. Compare the icon of each with the expected one
+3. Load a session with a wrong icon and colour
+
+**Checked results**
+
+- ✅ 13 sessions: each has the icon of its name or protocol
+- ✅ folders too: Production has its own icon, Racks the folder
+- ✅ all drawings are different and none is empty
+- ✅ a strange icon or colour in a file is harmless
+
+![TC-432: Every session shows the icon of its kind](images/tc-432.webp)
+
+## TC-433 Choose an icon
+
+**✅ Passed** · 0.4 s
+
+**Steps**
+
+1. Right-click a session, Icon, choose one
+2. The same for a folder
+3. Rename the folder above
+4. Choose Automatic
+
+**Checked results**
+
+- ✅ the chosen icon is saved and shown
+- ✅ a folder too
+- ✅ renaming the folder above keeps it
+- ✅ Automatic brings the found one back
+
+![TC-433: Choose an icon](images/tc-433.webp)
+
+## TC-434 Pin sessions to the top
+
+**✅ Passed** · 0.4 s
+
+**Steps**
+
+1. Pin two sessions
+2. Go through the tree with the arrow keys
+3. Filter
+4. Unpin one
+
+**Checked results**
+
+- ✅ two pinned sessions are at the top, in order
+- ✅ they stay in their folder, and the current one is marked in both places
+- ✅ the arrow keys go through the pinned ones and on into the folders
+- ✅ while you filter, each session is there once
+- ✅ Unpin removes it from the top
+
+![TC-434: Pin sessions to the top](images/tc-434.webp)
+
+## TC-435 The icons in every theme
+
+**✅ Passed** · 3.6 s
+
+**Steps**
+
+1. Choose each of the 23 themes
+2. Measure the contrast of the eight icon colours
+
+**Checked results**
+
+- ✅ every icon colour can be seen in every theme (3:1 or more)
+
+![TC-435: The icons in every theme](images/tc-435.webp)

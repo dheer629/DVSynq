@@ -16,7 +16,7 @@ const Tree = (() => {
   const box = $("#sess-tree"); box.tabIndex = 0; box.setAttribute("role", "tree"); box.setAttribute("aria-label", "Sessions");
   let cur = "", typed = "", typedAt = 0;
   const rows = () => $$(".folder>.row,.item", box).filter(r => r.offsetParent);
-  const keyOf = r => r.matches(".item") ? "s:" + r.dataset.sid : "f:" + r.parentElement.dataset.folder;
+  const keyOf = r => r.matches(".item") ? (r.dataset.top ? "p:" : "s:") + r.dataset.sid : "f:" + r.parentElement.dataset.folder;
   const find = () => rows().find(r => keyOf(r) === cur);
   function mark(r, scroll = true) {
     cur = r ? keyOf(r) : "";

@@ -86,6 +86,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "show_latency": False,
     "start_minimal": True,            # every start: menus + quick connect + sessions + terminals only
     "settings_rev": 3,
+    "folder_icons": {},       # folder path -> icon
     "tree_hosts": False,      # session tree shows host/IP on hover only (View -> Always show host/IP)
     "hover_help": True,       # boxes that explain a control when the mouse rests on it
     "prod_guard": True,       # the switch SAFE / NORMAL: questions before red commands, pastes of several lines, new production servers
@@ -279,6 +280,8 @@ SESSION_FIELDS: dict[str, Any] = {
     "keepalive": 30,
     "log_session": False,
     "color": "",
+    "icon": "",            # a name of static/icons.js; "" = chosen from the protocol and the name
+    "pinned": False,       # also at the top of the tree
     "notes": "",
     "env": {},
     # PuTTY-style per-session window / terminal settings ("" / 0 = use the global setting)
@@ -923,6 +926,10 @@ class Store:
                 s["folder"] = mv(s["folder"])
             self.ensure_folder(new, save=False)
             self.save_sessions()
+            icons = self.settings.get("folder_icons") or {}
+            if any(k == old or k.startswith(old + "/") for k in icons):
+                self.settings["folder_icons"] = {mv(k): v for k, v in icons.items()}
+                self.save_settings()
 
     def delete_folder(self, path: str, delete_sessions: bool = False) -> None:
         with self._lock:

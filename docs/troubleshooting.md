@@ -28,7 +28,7 @@
 
 | Symptom | What to do |
 |---|---|
-| PowerShell, cmd or Git Bash closes at once | Update to 1.9.0 or later |
+| PowerShell, cmd or Git Bash closes at once | Update to 1.10.0 or later |
 | Strange characters | Set the encoding of the session. Older devices may need `latin-1`. |
 | Ctrl keys do not reach vim or nano | Turn on **Edit → Pass Ctrl and Alt keys to shell** |
 | A panel disappeared | Open it from **View**, or press **Ctrl+Shift+0** |
@@ -42,7 +42,7 @@
 | Symptom | What to do |
 |---|---|
 | SFTP is not available | Choose **Auto** or **SCP** in Transfer |
-| The file panel waits for ever | Update to 1.9.0 or later |
+| The file panel waits for ever | Update to 1.10.0 or later |
 | Permission denied | Your account may not write there. Copy to a folder you own first. |
 | A tunnel does not start | Choose **Diagnose** in the Tunnels panel. See [Repair a tunnel](tunnels.md#repair-a-tunnel). |
 | Kubernetes says "Forbidden" | Your account lacks the permission. See [Missing permissions](kubernetes-and-monitoring.md#missing-permissions). |

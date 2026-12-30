@@ -2,7 +2,17 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
-## 1.9.0 (2026-12-30)
+## 1.10.0 (2026-12-31)
+
+**Icons, pins and a warm light theme.** The first download with the corrections of 1.9.0.
+
+- **Line icons in two tones** for sessions, folders, panels and files. DVSynq finds the fitting one from the protocol and the name: a database, a cluster, a gateway, a web server, mail, monitoring, storage, a build server and more. They have their own colours for light and dark, and are readable in every theme.
+- **Choose an icon yourself:** right-click a session or a folder → **Icon…**, 28 to choose from. **Automatic** goes back. A session with a tab colour shows its icon in that colour.
+- **Pin sessions:** right-click → **Pin to the top**. Pinned sessions stand above the tree and stay in their folder too.
+- **New theme Linen:** View → Theme. Warm light sides, a white work area, soft violet for what is selected, more room between the rows, and open folders as quiet headings. It has its own terminal colours. Your current theme stays until you choose it.
+- The tree shows SERIAL, TELNET, LOCAL, RDP and VNC as a label. SSH, the normal case, has none any more.
+
+## 1.9.0 (2026-12-30, published with 1.10.0)
 
 Every function was tested again, this time also in the real window on Windows, and with code coverage to find what no test had ever run. This found serious mistakes in all earlier versions. **Please update.**
 

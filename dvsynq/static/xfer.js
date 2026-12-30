@@ -27,7 +27,7 @@ async function renderLocal(path) {
       + (d.drives && d.drives.length > 1 ? (d.drives || []).map(x => `<option value="${esc(x)}">💽 ${esc(x)}</option>`).join("") : "");
     S.xsel.local = new Set([...S.xsel.local].filter(n => d.entries.some(e => e.name === n)));
     box.innerHTML = `<table class="ftable">${d.entries.map(f => `<tr data-n="${esc(f.name)}" data-d="${f.dir ? 1 : 0}" draggable="true" class="${S.xsel.local.has(f.name) ? "sel" : ""}">
-      <td class="n">${f.drive ? "💽" : f.dir ? "📁" : "📄"} ${esc(f.name)}</td><td>${f.dir ? "" : xfSize(f.size)}</td><td class="muted">${f.mtime ? new Date(f.mtime * 1000).toLocaleString() : ""}</td>
+      <td class="n">${icon(f.drive ? "drive" : f.dir ? "folder" : "file")} ${esc(f.name)}</td><td>${f.dir ? "" : xfSize(f.size)}</td><td class="muted">${f.mtime ? new Date(f.mtime * 1000).toLocaleString() : ""}</td>
       <td class="acts">${f.drive ? "" : `<button data-la="ren" title="Rename (F2)">✏</button><button data-la="del" title="Delete (Del)">🗑</button>`}</td></tr>`).join("")}</table>`;
     xfStatus();
   } catch (e) { if (ask !== localAsk) return; localWant = null; box.innerHTML = `<p class="fail-t" style="padding:10px">${esc(e.message)}</p>`; }

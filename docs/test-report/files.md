@@ -21,7 +21,7 @@
 
 ## TC-175 SFTP remote editor, rename, delete
 
-**✅ Passed** · 2.8 s
+**✅ Passed** · 2.7 s
 
 **Steps**
 
@@ -56,7 +56,7 @@
 
 ## TC-177 File transfer: SCP mode - list, upload, download, mkdir, move, edit, delete
 
-**✅ Passed** · 2.8 s
+**✅ Passed** · 2.7 s
 
 **Steps**
 

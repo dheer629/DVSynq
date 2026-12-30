@@ -3,3 +3,7 @@ pytest>=9.0.3
 pyinstaller>=6.10
 pyflakes
 pypdf
+# files that the tests write and DVSynq reads
+python-docx
+openpyxl
+python-pptx

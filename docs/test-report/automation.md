@@ -24,7 +24,7 @@
 
 ## TC-167 Button bar snippet
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 
@@ -54,7 +54,7 @@
 
 ## TC-169 Snippet stops on focus change without retargeting
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 0.7 s
 
 **Steps**
 
@@ -96,7 +96,7 @@
 
 ## TC-171 Macro record + replay
 
-**✅ Passed** · 4.1 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 

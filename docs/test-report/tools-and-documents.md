@@ -4,7 +4,7 @@
 
 ## TC-219 Network tools: port scan with banners
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 
@@ -19,7 +19,7 @@
 
 ## TC-220 Network tools: all six, and no command injection
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -56,7 +56,7 @@
 
 ## TC-222 Text workbench (Notepad++ TextFX-style tools)
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -147,7 +147,7 @@
 
 ## TC-226 Documents: new MOP and cheat sheet, open, folder, delete
 
-**✅ Passed** · 6.6 s
+**✅ Passed** · 6.5 s
 
 **Steps**
 
@@ -166,7 +166,7 @@
 
 ## TC-227 MOP .txt export opens cleanly in Notepad++ (UTF-8-BOM, CR LF)
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -220,7 +220,7 @@
 
 ## TC-230 Safe diagnosis: local review, masking, signals and report
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 

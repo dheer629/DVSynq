@@ -101,9 +101,10 @@ def test_file_operations_and_their_messages(app):
     (d / "dir" / "x").write_text("x")
     code, r = op("rmdir", d / "dir")
     assert code == 400 and "rmdir" in r["error"]
-    assert op("chmod", b, "640")[0] == 200 and b.stat().st_mode & 0o777 == 0o640
+    want = 0o666 if os.name == "nt" else 0o640          # Windows keeps only "read only"
+    assert op("chmod", b, "640")[0] == 200 and b.stat().st_mode & 0o777 == want
     code, r = op("chmod", b, "rwx")
-    assert code >= 400 and b.stat().st_mode & 0o777 == 0o640 and "error" in r
+    assert code >= 400 and b.stat().st_mode & 0o777 == want and "error" in r
     code, r = op("format-disk", b)
     assert code >= 400 and "error" in r
     code, r = op("delete", d / "is-not-there")

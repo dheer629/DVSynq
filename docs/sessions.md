@@ -39,8 +39,12 @@ Each server has a key that proves which server it is. DVSynq saves it on the fir
 - Folders start closed. Type in **Filter sessions** to open every folder with a match.
 - Point at a session to see its address. After a moment a card shows the user, proxy, tunnels and notes.
 - A green bar marks sessions that are open.
+- The icon shows what it is: a database, a cluster, a gateway, a web server. DVSynq finds it from the protocol and the name. **Right-click → Icon…** chooses another one, for folders too. **Automatic** goes back.
+- **Right-click → Pin to the top** shows a session above the tree as well. **Unpin** removes it there.
 - Right-click a session to connect, edit, duplicate, move or delete it, open it in PuTTY or WinSCP, or copy it as an `ssh` command.
 ![The right-click menu of a session](images/session-menu.webp)
+
+![Choose the icon of a session](images/icon-picker.webp)
 
 - **Settings → General → Always show host/IP in the session tree** keeps the addresses visible.
 

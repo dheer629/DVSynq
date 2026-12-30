@@ -4,18 +4,18 @@
 "use strict";
 
 const PANELS = {
-  sessions: { title: "Sessions", full: "Sessions — saved hosts in folders", icon: "🖧", home: "left" },
-  tunnels: { title: "Tunnels", full: "Tunnels — SSH port forwards", icon: "⇄", home: "left" },
-  snippets: { title: "Snippets", full: "Snippets — saved commands, macros, scripts", icon: "⚡", home: "left" },
-  tools: { title: "Tools", full: "Tools — vault, network, tokens, logs, MOPs", icon: "🧰", home: "left" },
-  agent: { title: "Brain", full: "Brain — AI assistant. Every command waits for your approval", icon: "✦", home: "right" },
-  sftp: { title: "Transfer", full: "File transfer — SFTP and SCP", icon: "🗂", home: "right" },
-  kube: { title: "Kubernetes", full: "Kubernetes — pods, logs, events, health", icon: "☸", home: "right" },
-  pulse: { title: "Health", full: "Health — load, memory and disk of your hosts", icon: "💓", home: "right" },
-  kb: { title: "Memory", full: "Memory — your documents and command history", icon: "📖", home: "right" },
-  docs: { title: "Documents", full: "Documents — procedures, cheat sheets, reports", icon: "📋", home: "right" },
-  search: { title: "Search results", full: "Search results — find in all tabs", icon: "🔎", home: "bottom" },
-  multirun: { title: "Results", full: "Results — one command on several hosts, side by side", icon: "⧉", home: "bottom" },
+  sessions: { title: "Sessions", full: "Sessions — saved hosts in folders", icon: "🖧", svg: "server", home: "left" },
+  tunnels: { title: "Tunnels", full: "Tunnels — SSH port forwards", icon: "⇄", svg: "flow", home: "left" },
+  snippets: { title: "Snippets", full: "Snippets — saved commands, macros, scripts", icon: "⚡", svg: "bolt", home: "left" },
+  tools: { title: "Tools", full: "Tools — vault, network, tokens, logs, MOPs", icon: "🧰", svg: "box", home: "left" },
+  agent: { title: "Brain", full: "Brain — AI assistant. Every command waits for your approval", icon: "✦", svg: "spark", home: "right" },
+  sftp: { title: "Transfer", full: "File transfer — SFTP and SCP", icon: "🗂", svg: "folder", home: "right" },
+  kube: { title: "Kubernetes", full: "Kubernetes — pods, logs, events, health", icon: "☸", svg: "cluster", home: "right" },
+  pulse: { title: "Health", full: "Health — load, memory and disk of your hosts", icon: "💓", svg: "pulse", home: "right" },
+  kb: { title: "Memory", full: "Memory — your documents and command history", icon: "📖", svg: "book", home: "right" },
+  docs: { title: "Documents", full: "Documents — procedures, cheat sheets, reports", icon: "📋", svg: "sheet", home: "right" },
+  search: { title: "Search results", full: "Search results — find in all tabs", icon: "🔎", svg: "look", home: "bottom" },
+  multirun: { title: "Results", full: "Results — one command on several hosts, side by side", icon: "⧉", svg: "panes", home: "bottom" },
 };
 const PANEL_EL = { sessions: "side-sessions", tunnels: "side-tunnels", snippets: "side-snippets", tools: "side-tools",
   agent: "rp-agent", sftp: "rp-sftp", kube: "rp-kube", pulse: "rp-pulse", kb: "rp-kb", docs: "rp-docs", search: "sr-panel", multirun: "rp-multirun" };
@@ -219,7 +219,7 @@ function renderLayout() {
       const ge = document.createElement("div");
       ge.className = "dgroup"; ge.dataset.gid = g.id; ge.style.flex = `${g.w} 1 0`;
       ge.innerHTML = `<div class="dtabs">${g.panels.map(p => `<button class="dtab ${p === g.active ? "active" : ""}" data-pid="${p}" data-side="${p}" title="${PANELS[p].full || PANELS[p].title} - drag to move, right-click for options">
-          <span class="di">${PANELS[p].icon}</span><span class="dl">${PANELS[p].title}</span><span class="dx" title="Close panel">✕</span></button>`).join("")}
+          <span class="di">${icon(PANELS[p].svg)}</span><span class="dl">${PANELS[p].title}</span><span class="dx" title="Close panel">✕</span></button>`).join("")}
         <span class="dgrow"></span><button class="icon dmenu" title="Panel options: dock left / right / bottom, float, split, close">⋮</button></div><div class="dbody"></div>`;
       el.append(ge);
       const pe = panelEl(g.active);
@@ -234,7 +234,7 @@ function renderLayout() {
     const w = document.createElement("div");
     w.className = "fwin"; w.dataset.pid = pid;
     Object.assign(w.style, { left: f.x + "px", top: f.y + "px", width: f.w + "px", height: f.h + "px", zIndex: f.z || 60 });
-    w.innerHTML = `<div class="fhead" title="Drag to move; drop on a dock edge to dock it"><span class="di">${PANELS[pid].icon}</span> <b>${PANELS[pid].title}</b><span class="dgrow"></span>
+    w.innerHTML = `<div class="fhead" title="Drag to move; drop on a dock edge to dock it"><span class="di">${icon(PANELS[pid].svg)}</span> <b>${PANELS[pid].title}</b><span class="dgrow"></span>
       <button class="icon" data-fdock="left" title="Dock left">⇤</button><button class="icon" data-fdock="bottom" title="Dock bottom">⤓</button>
       <button class="icon" data-fdock="right" title="Dock right">⇥</button><button class="icon" data-fclose title="Close">✕</button></div><div class="dbody"></div><div class="fres" title="Resize"></div>`;
     fl.append(w);

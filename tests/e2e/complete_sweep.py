@@ -707,7 +707,7 @@ async def run(out: Path, only: str = ""):
             S(r, "View > Reset view to default", not await js("panelVisible('kube')"))
             await js("setUiMode('minimal')")
             await menu_item("view", "Theme")
-            S(r, "View > Theme lists the themes", await pg.locator(".thc").count() == 22)
+            S(r, "View > Theme lists the themes", await pg.locator(".thc").count() == 23)
             await W.close_modal()
             for want in (False, True):
                 await menu_item("view", "Info line")

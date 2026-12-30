@@ -1,6 +1,6 @@
 # Screenshots
 
-All 90 pictures of DVSynq 1.9.0. They are taken from the running program with an invented company. Cluster data and AI answers are samples.
+All 92 pictures of DVSynq 1.10.0. They are taken from the running program with an invented company. Cluster data and AI answers are samples.
 
 Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Terminal](#terminal) · [Several hosts](#several-hosts) · [DevOps tools](#devops-tools) · [Kubernetes and monitoring](#kubernetes-and-monitoring) · [Tunnels and files](#tunnels-and-files) · [Brain, the AI assistant](#brain-the-ai-assistant) · [Knowledge and documents](#knowledge-and-documents) · [Automation](#automation) · [Settings and look](#settings-and-look) · [Help](#help)
 
@@ -382,13 +382,21 @@ Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Term
 
 ![Two saved layouts](images/layouts.webp)
 
-**The theme window with all 22 themes**
+**The Linen theme with icons and pinned sessions**
 
-![The theme window with all 22 themes](images/theme-gallery.webp)
+![The Linen theme with icons and pinned sessions](images/linen.webp)
 
-**All 22 themes**
+**Choose the icon of a session**
 
-![All 22 themes](images/themes.webp)
+![Choose the icon of a session](images/icon-picker.webp)
+
+**The theme window with all 23 themes**
+
+![The theme window with all 23 themes](images/theme-gallery.webp)
+
+**All 23 themes**
+
+![All 23 themes](images/themes.webp)
 
 **The workspace in the Windows light theme**
 

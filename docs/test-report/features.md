@@ -1,4 +1,4 @@
-# Features of DVSynq 1.9.0
+# Features of DVSynq 1.10.0
 
 [Test report](README.md)
 
@@ -76,8 +76,8 @@ This list is read from the running application, so nothing is missing. The tests
 
 | Menu | Entries |
 |---|---|
-| Session | ▶ Connect, Connect ×N (multi), Change Settings…, Rename…, Tunnels…, Duplicate, Move to folder…, Open in PuTTY, Open in WinSCP, Copy as ssh command, Ask AI about this host, Delete |
-| Folder | ▶ Connect all (3), ▶ Connect all in grid, New session here, New subfolder, Rename…, Delete folder (keep sessions), Delete folder AND sessions |
+| Session | ▶ Connect, Connect ×N (multi), Change Settings…, Rename…, Tunnels…, Icon…, Pin to the top, Duplicate, Move to folder…, Open in PuTTY, Open in WinSCP, Copy as ssh command, Ask AI about this host, Delete |
+| Folder | ▶ Connect all (3), ▶ Connect all in grid, New session here, New subfolder, Icon…, Rename…, Delete folder (keep sessions), Delete folder AND sessions |
 
 ## Keyboard shortcuts
 
@@ -171,8 +171,8 @@ This list is read from the running application, so nothing is missing. The tests
 
 | Kind | Choices |
 |---|---|
-| Window | DVSynq (brand default) – midnight black, cyan, violet, System (follow Windows light/dark), Windows light – white, system colours, Windows dark, GitHub light, Midnight, Solarized light, Solarized dark, Dracula, Nord, High contrast, Matrix, Graphite – neutral grey, quiet and flat, Paper – warm white, for long reading, Arctic – cool white with soft round shapes, Deep sea – navy with teal, round, Pine – quiet green, easy on the eyes, Ember – warm dark with amber blocks, Aurora – violet and green with a glow, Ink – black on white, colour only for a status, Blueprint – engineering blue on a grid, Clear sight – safe for colour blindness |
-| Terminal | Match app theme, DVSynq brand, White (system colours), One Half Light, Campbell (Windows Terminal), PuTTY classic, Midnight, Solarized light, Solarized dark, Dracula, Nord, High contrast, Matrix, Graphite, Paper, Arctic, Deep sea, Pine, Ember, Aurora, Ink, Blueprint, Clear sight |
+| Window | DVSynq (brand default) – midnight black, cyan, violet, System (follow Windows light/dark), Windows light – white, system colours, Windows dark, GitHub light, Midnight, Solarized light, Solarized dark, Dracula, Nord, High contrast, Matrix, Graphite – neutral grey, quiet and flat, Linen – light with warm sides, soft violet and quiet headings, Paper – warm white, for long reading, Arctic – cool white with soft round shapes, Deep sea – navy with teal, round, Pine – quiet green, easy on the eyes, Ember – warm dark with amber blocks, Aurora – violet and green with a glow, Ink – black on white, colour only for a status, Blueprint – engineering blue on a grid, Clear sight – safe for colour blindness |
+| Terminal | Match app theme, DVSynq brand, White (system colours), One Half Light, Campbell (Windows Terminal), PuTTY classic, Midnight, Solarized light, Solarized dark, Dracula, Nord, High contrast, Matrix, Graphite, Linen, Paper, Arctic, Deep sea, Pine, Ember, Aurora, Ink, Blueprint, Clear sight |
 
 ## AI providers
 

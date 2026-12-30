@@ -46,7 +46,7 @@
 
 ## TC-262 Send now interrupts and redirects
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -78,7 +78,7 @@
 
 ## TC-264 Edit any message, keep every version
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -160,7 +160,7 @@
 
 ## TC-269 Two real SSH tabs (ALPHA / BRAVO) with pod output
 
-**✅ Passed** · 4.3 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -192,7 +192,7 @@
 
 ## TC-271 Conversation history, export, Stop
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 3.6 s
 
 **Steps**
 
@@ -246,7 +246,7 @@
 
 ## TC-274 AI helper ✦🔎 Analyse search results (Anthropic)
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -297,7 +297,7 @@
 
 ## TC-277 Attachments (image + log) and text-only model fallback
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 

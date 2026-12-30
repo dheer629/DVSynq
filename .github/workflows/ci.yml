@@ -312,6 +312,14 @@ jobs:
           rc=$?
           sudo chown -R "$USER" e2e_out
           exit $rc
+      - name: Icons, pins and the Linen theme
+        if: always()
+        run: |
+          set +e
+          sudo -E env "PATH=$PATH" python tests/e2e/icons_sweep.py --out e2e_out/icons
+          rc=$?
+          sudo chown -R "$USER" e2e_out
+          exit $rc
       - name: Screenshots and chat export
         if: always()
         run: |

@@ -106,5 +106,7 @@ Off at first. All of this is also in the menus or in the box at the top.
 - Kubernetes context on a tab: what is set in that shell. Seen in the output of use-context, get-contexts, kubectx, kubens; exact when the shell reports it: right-click a tab -> Kubernetes context -> Show the current Kubernetes context on the tab, exactly. A ? means that it may have changed.
 - Info line above each terminal (View -> Info line): state, session, user@host:folder and Git branch from the prompt, ROOT, Kubernetes context and namespace of the last kubectl/helm/flux, running command with its time, last command with time and exit code, errors in the last output, tunnels, jump host, recording, log, latency, graph, speed, time online, size. Click an item for the next step, right-click to choose items. It runs nothing on the server.
 - Exit codes in the info line need a shell that reports them (OSC 133): Commands -> search "exit codes" -> run the line in bash.
-- Themes: View -> Theme shows 22 as pictures. With their own style: Graphite, Pine (flat), Paper, Ink, Clear sight for colour blindness (lines), Arctic, Deep sea (round), Ember, Blueprint (blocks), Aurora (glow).
+- Themes: View -> Theme shows 23 as pictures. Linen is light with warm sides, soft violet and quiet headings. With their own style: Graphite, Pine (flat), Paper, Ink, Clear sight for colour blindness (lines), Arctic, Deep sea (round), Ember, Blueprint (blocks), Aurora (glow).
 - Alt+A opens the Brain menu, Alt+W the menu of tabs and views.
+- Icons: every session and folder has an icon, found from the protocol and the name. Right-click -> Icon... chooses another, Automatic goes back.
+- Pins: right-click a session -> Pin to the top shows it above the tree as well. Unpin removes it there.
