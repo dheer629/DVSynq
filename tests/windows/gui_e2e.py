@@ -45,7 +45,7 @@ def ps(cmd: str, timeout=60) -> str:
 
 class App:
     def start(self):
-        env = dict(os.environ, DVSYNQ_HOME=str(DATA), WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS=f"--remote-debugging-port={CDP}")
+        env = dict(os.environ, DVSYNQ_HOME=str(DATA))
         for f in DATA.glob("runtime.json"):
             f.unlink()
         self.proc = subprocess.Popen([EXE, "--gui", "--data-dir", str(DATA)], env=env, cwd=str(Path(EXE).parent))
@@ -118,6 +118,16 @@ class App:
         return next(w for w in Desktop(backend="win32").windows() if "DVSynq AI" in w.window_text() and w.is_visible())
 
 
+def policy(on: bool):
+    """Lets this test into the WebView2 of DVSynq.exe. Needs an administrator (a test machine), the program itself has no such door."""
+    key = r"SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments"
+    with winreg.CreateKey(winreg.HKEY_LOCAL_MACHINE, key) as k:
+        if on:
+            winreg.SetValueEx(k, "DVSynq.exe", 0, winreg.REG_SZ, f"--remote-debugging-port={CDP}")
+        else:
+            winreg.DeleteValue(k, "DVSynq.exe")
+
+
 app = App()
 
 
@@ -151,6 +161,7 @@ def step(title):
 BASH = r"C:\Program Files\Git\bin\bash.exe"
 SPECIAL = "Grüße 東京 ✓ €"
 pw = sync_playwright().start()
+policy(True)
 srv = TestSSHServer(user="ops", pw="s3cret Ä€")
 app.start()
 
@@ -444,6 +455,7 @@ def _(ok):
     subprocess.run(["taskkill", "/F", "/T", "/PID", str(app.rt["pid"])], capture_output=True)
 
 
+policy(False)
 bad = [(r["title"], c) for r in results for c in r["checks"] if not c["ok"]]
 (OUT / "results.json").write_text(json.dumps(results, indent=1, ensure_ascii=False), encoding="utf-8")
 n = sum(len(r["checks"]) for r in results)
