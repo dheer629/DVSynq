@@ -464,3 +464,8 @@ security|A paste that|Paste text with hidden characters and an early end mark;Pa
 security|Red commands on production|Answer with Enter, yes and the name of the system;Use kubectl without context, with a context and with --dry-run
 security|A red command for several|Send it to two terminals;Answer with Enter, yes and 2
 security|The switch SAFE|Click the switch at the top;Run a red command on production and paste two lines;Connect to a new server and to one with a changed key;Reload the window;Click the switch again
+hover|Every option of every window|Open each of the 44 windows with all its pages;Look for a control without help
+hover|Bars, panels|Open every panel, menu and right-click menu;Look for an entry without help
+hover|How the help appears|Rest the mouse on a field, on the words beside it and on a menu entry;Press Shift+F1 in a field;Type
+hover|Settings: turn it off|Turn hover help off;Rest on a button;Turn it on again
+hover|The texts|Look for texts of options that are gone, long texts and texts about Brain while AI is off

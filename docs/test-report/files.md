@@ -77,7 +77,7 @@
 
 ## TC-178 File transfer: host without SFTP subsystem -> SCP after the user chooses it
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 

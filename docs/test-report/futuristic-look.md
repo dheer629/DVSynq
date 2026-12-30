@@ -4,7 +4,7 @@
 
 ## TC-295 Futuristic look: every value in the header is true
 
-**✅ Passed** · 7.9 s
+**✅ Passed** · 7.7 s
 
 **Steps**
 
@@ -25,7 +25,7 @@
 
 ## TC-296 Futuristic look: no line, click or text is hidden
 
-**✅ Passed** · 3.6 s
+**✅ Passed** · 3.8 s
 
 **Steps**
 
@@ -46,7 +46,7 @@
 
 ## TC-297 Futuristic look: large output is as quick as before
 
-**✅ Passed** · 8.5 s
+**✅ Passed** · 9.3 s
 
 **Steps**
 
@@ -55,13 +55,13 @@
 
 **Checked results**
 
-- ✅ 3 MB of output: 1.18 s with the look, 1.04 s without
+- ✅ 3 MB of output: 1.31 s with the look, 1.09 s without
 
 ![TC-297: Futuristic look: large output is as quick as before](images/tc-297.webp)
 
 ## TC-298 Futuristic look: on, off, themes and high contrast
 
-**✅ Passed** · 7.5 s
+**✅ Passed** · 7.6 s
 
 **Steps**
 
@@ -180,7 +180,7 @@
 
 ## TC-303 Themes: ten new ones and the gallery
 
-**✅ Passed** · 11.8 s
+**✅ Passed** · 12.0 s
 
 **Steps**
 

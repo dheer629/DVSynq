@@ -106,6 +106,7 @@ Press **Ctrl+/** for a searchable list. It is a tab of the [Help window](getting
 | Ctrl+Shift+0 | Reset panels |
 | Ctrl+comma | Settings |
 | F1 | Help |
+| Shift+F1 | Explain the selected button or field |
 
 ## Lists, files and dialogs
 

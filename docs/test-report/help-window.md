@@ -4,7 +4,7 @@
 
 ## TC-305 Help: every tab
 
-**✅ Passed** · 4.4 s
+**✅ Passed** · 4.3 s
 
 **Steps**
 

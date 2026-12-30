@@ -4,7 +4,7 @@
 
 ## TC-260 Type and send while an approval is waiting
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -25,7 +25,7 @@
 
 ## TC-261 Queue messages, edit and remove them
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -61,7 +61,7 @@
 
 ## TC-263 Stop pauses the queue, Resume continues
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -78,7 +78,7 @@
 
 ## TC-264 Edit any message, keep every version
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -97,7 +97,7 @@
 
 ## TC-265 Reload the window in the middle of a task
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -112,7 +112,7 @@
 
 ## TC-266 Two windows stay in step
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.4 s
 
 **Steps**
 
@@ -160,7 +160,7 @@
 
 ## TC-269 Two real SSH tabs (ALPHA / BRAVO) with pod output
 
-**✅ Passed** · 4.0 s
+**✅ Passed** · 4.2 s
 
 **Steps**
 
@@ -192,7 +192,7 @@
 
 ## TC-271 Conversation history, export, Stop
 
-**✅ Passed** · 3.6 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -246,7 +246,7 @@
 
 ## TC-274 AI helper ✦🔎 Analyse search results (Anthropic)
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -297,7 +297,7 @@
 
 ## TC-277 Attachments (image + log) and text-only model fallback
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 3.9 s
 
 **Steps**
 
@@ -314,7 +314,7 @@
 
 ## TC-278 AI chat attachments: image, log, PDF, XLSX, ZIP, terminal capture
 
-**✅ Passed** · 3.4 s
+**✅ Passed** · 3.5 s
 
 **Steps**
 

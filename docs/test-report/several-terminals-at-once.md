@@ -61,7 +61,7 @@
 
 ## TC-159 MultiExec needs a checked, confirmed group and stops when it changes
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -160,7 +160,7 @@
 
 ## TC-164 Multi-tab mode keyboard toggle (Ctrl+Shift+B)
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 
@@ -175,7 +175,7 @@
 
 ## TC-165 Collect, Pulse and history: every button
 
-**✅ Passed** · 3.1 s
+**✅ Passed** · 3.3 s
 
 **Steps**
 

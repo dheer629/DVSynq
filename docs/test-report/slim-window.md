@@ -1,10 +1,10 @@
 # Slim window
 
-[Test report](README.md) · 42 test cases
+[Test report](README.md) · 47 test cases
 
 ## TC-372 The default window has few controls
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -25,7 +25,7 @@
 
 ## TC-373 Start on a slow PC
 
-**✅ Passed** · 28.5 s
+**✅ Passed** · 29.5 s
 
 **Steps**
 
@@ -34,7 +34,7 @@
 
 **Checked results**
 
-- ✅ each of the 31 scripts may come late, the window still starts
+- ✅ each of the 32 scripts may come late, the window still starts
 
 ![TC-373: Start on a slow PC](images/tc-373.webp)
 
@@ -209,7 +209,7 @@
 
 ## TC-380 Multi-tab: type, collect or mirror
 
-**✅ Passed** · 0.6 s
+**✅ Passed** · 0.7 s
 
 **Steps**
 
@@ -232,7 +232,7 @@
 
 ## TC-381 Bars come back when wanted, old layouts are taken over
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -256,7 +256,7 @@
 
 ## TC-382 Small and large windows
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -271,7 +271,7 @@
 
 ## TC-383 Actions that are only in the box
 
-**✅ Passed** · 2.7 s
+**✅ Passed** · 2.8 s
 
 **Steps**
 
@@ -293,7 +293,7 @@
 
 ## TC-384 Corner cases of the box and the slim view
 
-**✅ Passed** · 11.8 s
+**✅ Passed** · 11.9 s
 
 **Steps**
 
@@ -331,7 +331,7 @@
 
 ## TC-385 Every name of version 1.1.56 finds its feature
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -346,7 +346,7 @@
 
 ## TC-386 Prompts of all Oh My Zsh themes in a real repository
 
-**✅ Passed** · 196.2 s
+**✅ Passed** · 196.3 s
 
 **Steps**
 
@@ -356,8 +356,8 @@
 
 **Checked results**
 
-- ✅ 143 real zsh themes: the prompt is found in 93, user in 16, folder in 29, branch in 32
-- ✅ the typed command is read right in all 93, never mixed with the prompt or text on its right
+- ✅ 143 real zsh themes: the prompt is found in 92, user in 16, folder in 28, branch in 32
+- ✅ the typed command is read right in all 92, never mixed with the prompt or text on its right
 - ✅ never a wrong user, host, folder, branch or ROOT
 
 ![TC-386: Prompts of all Oh My Zsh themes in a real repository](images/tc-386.webp)
@@ -380,7 +380,7 @@
 
 ## TC-388 Screens of real programs, compared with tmux
 
-**✅ Passed** · 36.5 s
+**✅ Passed** · 36.7 s
 
 **Steps**
 
@@ -403,7 +403,7 @@
 
 ## TC-389 A real documentation tree with many small files, both ways
 
-**✅ Passed** · 9.8 s
+**✅ Passed** · 9.9 s
 
 **Steps**
 
@@ -421,7 +421,7 @@
 
 ## TC-390 Compare: real changes, against git
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -436,7 +436,7 @@
 
 ## TC-391 Knowledge: the real Kubernetes documentation
 
-**✅ Passed** · 13.7 s
+**✅ Passed** · 14.5 s
 
 **Steps**
 
@@ -446,10 +446,10 @@
 
 **Checked results**
 
-- ✅ 1792 real pages are read in 4.7 s
-- ✅ one more document: found after 0.2 s
+- ✅ 1792 real pages are read in 4.8 s
+- ✅ one more document: found after 0.3 s
 - ✅ search for the title of 300 pages: the page itself is among the first three for 300, first for 298
-- ✅ the slowest search takes 0.09 s
+- ✅ the slowest search takes 0.13 s
 
 ![TC-391: Knowledge: the real Kubernetes documentation](images/tc-391.webp)
 
@@ -527,7 +527,7 @@
 
 ## TC-395 Context on the tab: other shells, prompts and odd cases
 
-**✅ Passed** · 15.4 s
+**✅ Passed** · 15.5 s
 
 **Steps**
 
@@ -583,7 +583,7 @@
 
 ## TC-397 Clean look: thin tabs with the one fact that matters
 
-**✅ Passed** · 12.3 s
+**✅ Passed** · 12.2 s
 
 **Steps**
 
@@ -626,7 +626,7 @@
 
 ## TC-399 Health sweep: nothing looks healthy that was not checked
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -676,7 +676,7 @@
 
 ## TC-401 Certificates in the secrets of a namespace
 
-**✅ Passed** · 1.3 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -816,7 +816,7 @@
 
 ## TC-408 A new server key and a changed one
 
-**✅ Passed** · 4.9 s
+**✅ Passed** · 5.0 s
 
 **Steps**
 
@@ -918,7 +918,7 @@
 
 ## TC-413 The switch SAFE / NORMAL
 
-**✅ Passed** · 7.4 s
+**✅ Passed** · 7.5 s
 
 **Steps**
 
@@ -944,3 +944,97 @@
 - ✅ window 900 wide: the switches cover nothing
 
 ![TC-413: The switch SAFE / NORMAL](images/tc-413.webp)
+
+## TC-414 Every option of every window has a help text
+
+**✅ Passed** · 31.5 s
+
+**Steps**
+
+1. Open each of the 44 windows with all its pages
+2. Look for a control without help
+
+**Checked results**
+
+- ✅ 2285 controls in 44 windows, all with help
+- ✅ the second step of the command builder too
+
+![TC-414: Every option of every window has a help text](images/tc-414.webp)
+
+## TC-415 Bars, panels and menus
+
+**✅ Passed** · 6.3 s
+
+**Steps**
+
+1. Open every panel, menu and right-click menu
+2. Look for an entry without help
+
+**Checked results**
+
+- ✅ full view: every button and field of the bars and panels
+- ✅ minimal view: every button and field of the bars and panels
+- ✅ every entry of the menus
+- ✅ every entry of the right-click menus of sessions, folders, tabs and terminals
+
+![TC-415: Bars, panels and menus](images/tc-415.webp)
+
+## TC-416 How the help appears
+
+**✅ Passed** · 6.2 s
+
+**Steps**
+
+1. Rest the mouse on a field, on the words beside it and on a menu entry
+2. Press Shift+F1 in a field
+3. Type
+
+**Checked results**
+
+- ✅ resting on a field explains it
+- ✅ the box does not cover the field
+- ✅ nor the fields and buttons beside it
+- ✅ resting on the words beside a field explains it too
+- ✅ it goes away with the mouse
+- ✅ Shift+F1 explains the field with the cursor
+- ✅ typing removes the box, and the text arrives
+- ✅ a menu entry says what it does, beside the menu
+
+![TC-416: How the help appears](images/tc-416.webp)
+
+## TC-417 Settings: turn it off and on
+
+**✅ Passed** · 5.8 s
+
+**Steps**
+
+1. Turn hover help off
+2. Rest on a button
+3. Turn it on again
+
+**Checked results**
+
+- ✅ the settings are explained
+- ✅ it can be turned off
+- ✅ ... then no box appears
+- ✅ ... only when you ask with Shift+F1
+- ✅ on again
+
+![TC-417: Settings: turn it off and on](images/tc-417.webp)
+
+## TC-418 The texts
+
+**✅ Passed** · 1.0 s
+
+**Steps**
+
+1. Look for texts of options that are gone, long texts and texts about Brain while AI is off
+
+**Checked results**
+
+- ✅ no text for an option that is gone
+- ✅ 583 texts, all short enough to read at a glance
+- ✅ written alike: no final full stop in a single sentence, no double spaces
+- ✅ with AI off no help text speaks of Brain
+
+![TC-418: The texts](images/tc-418.webp)

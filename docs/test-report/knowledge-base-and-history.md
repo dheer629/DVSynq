@@ -19,7 +19,7 @@
 
 ## TC-232 Upload real runbooks in 6 formats + a scanned PDF
 
-**✅ Passed** · 5.4 s
+**✅ Passed** · 5.8 s
 
 **Steps**
 
@@ -209,7 +209,7 @@
 
 ## TC-242 User cheat sheets are filed in the RAG folder automatically
 
-**✅ Passed** · 4.4 s
+**✅ Passed** · 4.5 s
 
 **Steps**
 
@@ -245,9 +245,9 @@
 
 ![TC-243: Persistence across restart (extraction cache reused)](images/tc-243.webp)
 
-## TC-244 Scale: 300 runbooks (3.4 MB, 5650 passages)
+## TC-244 Scale: 300 runbooks (3.4 MB, 5651 passages)
 
-**✅ Passed** · 0.95 s
+**✅ Passed** · 0.94 s
 
 **Steps**
 
@@ -256,11 +256,11 @@
 
 **Checked results**
 
-- ✅ full index built in 1.0 s
+- ✅ full index built in 0.9 s
 - ✅ median search 2 ms
 - ✅ needle-in-haystack: 20/20 unique markers found at rank 1
 
-![TC-244: Scale: 300 runbooks (3.4 MB, 5650 passages)](images/tc-244.webp)
+![TC-244: Scale: 300 runbooks (3.4 MB, 5651 passages)](images/tc-244.webp)
 
 ## TC-245 Knowledge base search + article
 
@@ -310,7 +310,7 @@
 
 ## TC-248 Every Notepad++ encoding: UTF-8, UTF-8-BOM, ANSI, UCS-2 LE/BE BOM, UTF-16 without BOM
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -371,7 +371,7 @@
 
 ## TC-251 Content corner cases: Hindi/emoji, tabs, 5 MB single line
 
-**✅ Passed** · 0.6 s
+**✅ Passed** · 0.7 s
 
 **Steps**
 
@@ -420,7 +420,7 @@
 
 ## TC-254 Upload images and scans: PNG, JPG photo, thin-font photo, GIF, BMP, WEBP, TIFF, tiny, huge, transparent, EXIF, blank, corrupt, scanned PDF
 
-**✅ Passed** · 29.8 s
+**✅ Passed** · 29.9 s
 
 **Steps**
 
@@ -428,7 +428,7 @@
 
 **Checked results**
 
-- ✅ 14 images / scanned docs uploaded and OCR'd in 28.9 s
+- ✅ 14 images / scanned docs uploaded and OCR'd in 29.1 s
 - ✅ terminal_screenshot.png: OCR text found by search (rank 1)
 - ✅ whiteboard_photo.jpg: OCR text found by search (rank 1)
 - ✅ whiteboard_thin_font.jpg: OCR text found by search (rank 1)
@@ -466,7 +466,7 @@
 
 ## TC-256 Restart: OCR results cached (no re-OCR), everything still searchable
 
-**✅ Passed** · 2.25 s
+**✅ Passed** · 2.07 s
 
 **Steps**
 
@@ -476,14 +476,14 @@
 
 **Checked results**
 
-- ✅ re-index after restart 2.25 s (13 images would take ~15 s to OCR again)
+- ✅ re-index after restart 2.07 s (13 images would take ~15 s to OCR again)
 - ✅ image + Notepad++ needles still found
 
 ![TC-256: Restart: OCR results cached (no re-OCR), everything still searchable](images/tc-256.webp)
 
 ## TC-257 AI: screenshot to a text-only model (OCR), RAG answer from a whiteboard photo
 
-**✅ Passed** · 6.0 s
+**✅ Passed** · 5.8 s
 
 **Steps**
 
@@ -520,7 +520,7 @@
 
 ## TC-259 Memory panel: write an article, re-index, open, delete
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.3 s
 
 **Steps**
 
