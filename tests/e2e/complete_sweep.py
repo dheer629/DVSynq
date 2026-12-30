@@ -1243,7 +1243,7 @@ async def run(out: Path, only: str = ""):
             ids = set(await js("[...document.querySelectorAll('.modal [id^=s-], .modal [id^=a-]')].filter(e => ['INPUT','SELECT','TEXTAREA'].includes(e.tagName)).map(e => e.id)"))
             text = {"s-user": "opsuser", "s-ka": "17", "s-putty": "C:\\Tools\\putty.exe", "s-winscp": "C:\\Tools\\WinSCP.exe", "s-font": "DejaVu Sans Mono", "s-fs": "16", "s-sb": "7000",
                     "a-model": "m", "a-url": url, "a-temp": "0.5", "a-maxtok": "900", "a-steps": "31", "a-maxout": "12000", "a-proxy": "", "a-ca": "", "a-to": "120", "a-dang": "nuke-it", "a-safe": "mytool status"}
-            sel = {"s-tabcolors": "folder", "s-proto": "telnet", "a-mode": "auto"}
+            sel = {"s-hostkeys": "ask", "s-tabcolors": "folder", "s-proto": "telnet", "a-mode": "auto"}
             boxes = [x for x in ids if await js(f"document.querySelector('#{x}').type") == "checkbox" and x not in ("a-free", "a-tools", "a-on")]
             other = {"s-theme", "s-termtheme", "a-prov", "a-key", "a-client", "a-project", "a-secret", "a-tenant", "a-account", "a-client-file", "a-mq", "a-free", "a-tools", "a-on"}
             S(r, "the test knows every setting", ids <= set(text) | set(sel) | set(boxes) | other, ids - set(text) - set(sel) - set(boxes) - other)

@@ -512,6 +512,7 @@ async def run(out: Path):
 
         async def a_web(r):
             x = await tool("fetch_url", url=base + "/notes")
+            S(r, "... after a question: the address is in the own network and was not named by the user", cards and "in your network" in cards[0], cards)
             S(r, "fetch_url reads a page as text", x.get("title") == "Release notes" and "Port 8443" in x.get("text", ""), dump(x)[:200])
             x = await tool("web_search", query="error 7")
             S(r, "web_search reads the result list (recorded page; the search site is not reachable here)", "https://example.net/docs" in dump(x), dump(x)[:200])

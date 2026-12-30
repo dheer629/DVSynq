@@ -4,7 +4,7 @@
 
 ## TC-075 Screenshots: 5 kinds x PNG, PDF, clipboard, chat
 
-**✅ Passed** · 113.9 s
+**✅ Passed** · 110.4 s
 
 **Steps**
 
@@ -39,7 +39,7 @@
 
 ## TC-076 Screenshot options: name, hidden addresses, light and dark
 
-**✅ Passed** · 27.5 s
+**✅ Passed** · 26.2 s
 
 **Steps**
 
@@ -59,7 +59,7 @@
 
 ## TC-077 Terminal output: 48 combinations and every place
 
-**✅ Passed** · 10.1 s
+**✅ Passed** · 9.9 s
 
 **Steps**
 
@@ -83,7 +83,7 @@
 
 ## TC-078 Chats: 4 choices x 5 types, 5 sections, ZIP, clipboard
 
-**✅ Passed** · 10.7 s
+**✅ Passed** · 10.1 s
 
 **Steps**
 
@@ -103,7 +103,7 @@
 
 ## TC-079 Configuration: all parts, each part, passphrase, JSON, OpenSSH
 
-**✅ Passed** · 3.4 s
+**✅ Passed** · 3.3 s
 
 **Steps**
 

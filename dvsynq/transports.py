@@ -12,10 +12,10 @@ import socket
 import subprocess
 import sys
 import threading
-from pathlib import Path
 from typing import Callable
 
-from .config import IS_WINDOWS, Store
+from . import guard
+from .config import IS_WINDOWS, Store, production
 
 DataCb = Callable[[bytes], None]
 CloseCb = Callable[[str], None]
@@ -82,28 +82,25 @@ class Transport:
 
 
 # =========================================================================== SSH
-class _TofuPolicy:
-    """Trust-on-first-use: unknown host keys are added and persisted.
-    A *changed* key is rejected by paramiko itself (BadHostKeyException)."""
+class _NewKeyPolicy:
+    """A server that was never seen: guard.unknown_key trusts and remembers it, or asks the user."""
 
-    def __init__(self, path: Path):
-        self.path = path
+    def __init__(self, store: Store, prod: bool):
+        self.store, self.prod, self.said = store, prod, ""
 
     def missing_host_key(self, client, hostname, key):  # paramiko API
-        client.get_host_keys().add(hostname, key.get_name(), key)
-        try:
-            client.save_host_keys(str(self.path))
-        except Exception:
-            pass
+        def said(text):
+            self.said = text
+        guard.unknown_key(self.store.root / "known_hosts", hostname, key, self.store.settings.get("host_keys", "prod"), self.prod, said)
 
 
-def _ssh_client(store: Store):
+def _ssh_client(store: Store, prod: bool = False):
     import paramiko
     kh = store.root / "known_hosts"
     kh.touch(exist_ok=True)
     c = paramiko.SSHClient()
     c.load_host_keys(str(kh))
-    c.set_missing_host_key_policy(_TofuPolicy(kh))  # type: ignore[arg-type]
+    c.set_missing_host_key_policy(_NewKeyPolicy(store, prod))  # type: ignore[arg-type]
     return c
 
 
@@ -300,10 +297,11 @@ def open_ssh_client(session: dict, store: Store, password: str | None, depth: in
             raise TransportError(f"jump host {js.get('name') or js.get('host')} could not reach "
                                  f"{session['host']}:{session['port'] or 22}: {e}") from None
     elif proxy_applies(session.get("proxy"), session.get("host", "")):
+        guard.check_program(session, store)
         sock = proxy_socket(session["proxy"], session["host"], int(session["port"] or 22), session.get("username") or "")
 
     session = store.resolve_credentials(session)
-    client = _ssh_client(store)
+    client = _ssh_client(store, production(session))
     auth = session.get("auth", "auto")
     pw = password or store.session_password(session["id"]) or session.get("_identity_pw")
     key_file = os.path.expandvars(os.path.expanduser(session.get("key_file") or "")) or None
@@ -336,9 +334,9 @@ def open_ssh_client(session: dict, store: Store, password: str | None, depth: in
     try:
         client.connect(**kw)
     except paramiko.BadHostKeyException as e:
-        raise TransportError(
-            f"HOST KEY MISMATCH for {session['host']} - possible MITM. "
-            f"Remove the old entry from {store.root / 'known_hosts'} if the change is expected. ({e})")
+        port = int(session["port"] or 22)
+        name = session["host"] if port == 22 else f"[{session['host']}]:{port}"
+        raise guard.changed_key(store.root / "known_hosts", name, e.expected_key, e.key) from None
     except paramiko.PasswordRequiredException:
         raise NeedPassword("private key passphrase required")
     except paramiko.AuthenticationException as e:
@@ -795,6 +793,7 @@ class LocalTransport(Transport):
     supports_exec = True
 
     def connect(self) -> None:
+        guard.check_program(self.session, self.store)
         shell = self.session.get("shell") or default_local_shell()
         env = dict(os.environ)
         env.update(self.session.get("env") or {})

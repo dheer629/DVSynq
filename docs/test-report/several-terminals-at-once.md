@@ -102,7 +102,7 @@
 
 ## TC-161 Multi-tab mode - Collect: one command on 3 site tabs, results side by side, differences highlighted
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -123,7 +123,7 @@
 
 ## TC-162 Multi-tab mode: dangerous commands ask first; select by site folder, All, Invert
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -133,7 +133,8 @@
 **Checked results**
 
 - ✅ dangerous multi-tab command needs confirmation, with impact
-- ✅ Cancel: nothing ran on any tab
+- ✅ it asks for the number of terminals
+- ✅ Enter alone: nothing ran on any tab
 - ✅ site folder 'SITES' selects every open tab of that folder
 - ✅ Invert selects the other connected tabs
 

@@ -15,6 +15,7 @@ import threading
 import time
 from pathlib import Path
 
+from . import guard
 from . import scp as scpmod
 
 IS_WINDOWS = sys.platform.startswith("win")
@@ -218,16 +219,21 @@ def plan(direction: str, remote: Remote, items: list[str], dest: str) -> list[tu
     else:
         def walk(rpath: str, lpath: str):
             out.append((rpath, lpath, True))
+            taken: list[str] = []
             for e in sorted(remote.listdir(rpath), key=lambda x: x["name"]):
                 if e["name"] in (".", ".."):
                     continue
-                rp, lp = posixpath.join(rpath, e["name"]), os.path.join(lpath, e["name"])
+                here = guard.local_name(e["name"], taken)
+                taken.append(here)
+                rp, lp = posixpath.join(rpath, e["name"]), os.path.join(lpath, here)
                 if e["dir"]:
                     walk(rp, lp)
                 else:
                     out.append((rp, lp, False))
+        tops: list[str] = []
         for it in items:
-            name = posixpath.basename(it.rstrip("/")) or "root"
+            name = guard.local_name(posixpath.basename(it.rstrip("/")) or "root", tops)
+            tops.append(name)
             lp = os.path.join(dest, name)
             isd = remote.is_dir(it)
             if isd is None:

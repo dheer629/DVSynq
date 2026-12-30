@@ -170,7 +170,7 @@ h4.sub{margin:12px 4px 4px;color:var(--mut);font-size:11px;text-transform:upperc
 .proto{font-size:9.5px;font-weight:700;padding:1px 4px;border-radius:3px;background:var(--bg3);color:var(--mut);font-family:var(--mono)}
 .proto.ssh{color:#58a6ff}.proto.telnet{color:#d29922}.proto.serial{color:#f778ba}.proto.local{color:#3fb950}.proto.rdp,.proto.vnc{color:#a371f7}
 .dot{width:8px;height:8px;border-radius:50%;display:inline-block;background:var(--mut);flex:none}
-.dot.connected,.dot.running{background:var(--ok)}.dot.connecting{background:var(--warn)}.dot.error,.dot.closed,.dot.need_password{background:var(--err)}
+.dot.connected,.dot.running{background:var(--ok)}.dot.connecting{background:var(--warn)}.dot.error,.dot.closed,.dot.need_answer,.dot.need_password{background:var(--err)}
 .tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .tool{background:var(--bg3);border:1px solid var(--bd);border-radius:8px;padding:10px 6px;cursor:pointer;text-align:left}
 .tool:hover{border-color:var(--acc)}

@@ -99,7 +99,7 @@ File → Import sessions:
 - Right-click a tab: Duplicate, Reconnect, Rename, Color, Start/stop logging, Record macro, Save scrollback, Save as session, Close.
 - Ctrl+Tab / Ctrl+Shift+Tab switch tabs, Ctrl+W closes, Ctrl+Shift+D duplicates, Ctrl+F searches the scrollback.
 - Tick the checkbox on tabs to put them in the broadcast group.
-- Copy on select and right-click paste work like PuTTY (configurable).
+- Copy on select and right-click paste work like PuTTY (configurable). Several lines are shown before they are pasted, red commands first; hidden characters are taken out.
 
 ## Mirror your typing (MultiExec) and command bar
 - Press Ctrl+Shift+B and select the terminals. Choose Mirror my typing, or press Ctrl+Shift+M, and confirm the list. It mirrors typing only to that group. Changing selection, leaving the group, losing a connection or reloading stops mirroring. Disable it before typing credentials.

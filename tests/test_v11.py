@@ -108,7 +108,15 @@ def test_agent_multimodal_view_image_and_tools(store, tmp_path):
                 for k, v in c["arguments"].items():
                     c["arguments"][k] = {"__LOG__": log["id"], "__IMG__": img["id"], "__URL__": purl}.get(v, v)
         core.agent.ask("why is the pod failing?", {}, [log["id"], img["id"], pdf["id"]])
-        await asyncio.wait_for(core.agent.task, 30)
+        asked = []
+        for _ in range(300):
+            if core.agent.task.done():
+                break
+            for fut in list(core.agent.approvals.values()):
+                asked.append(1)
+                fut.done() or fut.set_result((True, None))
+            await asyncio.sleep(0.1)
+        assert asked and any(e.get("ev") == "approval" and e["tool"] == "fetch_url" and "network" in e["impact"][0] for e in core.agent.display)      # an address of this PC
         first = mock.requests[0]["messages"][-1]["content"]
         kinds = [p["type"] for p in first]
         assert kinds == ["text", "image_url", "file"], kinds

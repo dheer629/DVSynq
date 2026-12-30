@@ -18,7 +18,7 @@ from pathlib import Path
 import aiohttp
 from aiohttp import WSMsgType, web
 
-from . import __version__, brand, cheatsheet as cheatmod, certs as certmod, gitops, importers, transfer as xfer, kube as kubemod, mop as mopmod, mopcheck, nettools, pulse as pulsemod, scp as scpmod, yamlcheck
+from . import __version__, brand, guard, cheatsheet as cheatmod, certs as certmod, gitops, importers, transfer as xfer, kube as kubemod, mop as mopmod, mopcheck, nettools, pulse as pulsemod, scp as scpmod, yamlcheck
 from .ai.agent import Agent
 from .ai import browser_auth as authn
 from .ai.privacy import Masker, decode_jwt
@@ -378,6 +378,8 @@ class App:
                 if (it.get("folder", ""), it.get("name")) in existing:
                     continue
                 jump = it.pop("jump_session", "")
+                if source not in ("putty_registry", "ssh_config", "securecrt_dir"):    # those are the user's own settings on this PC
+                    guard.from_file(it)
                 s = self.store.upsert_session(it)
                 new_sessions.append(s)
                 if jump:
@@ -471,11 +473,16 @@ class App:
             return str(p)
         if target == "browser":
             url = s["host"] if s else str(session)
-            webbrowser.open(url if "://" in url else "http://" + url)
+            url = url if "://" in url else "http://" + url
+            if not re.match(r"https?://[^\s/]", url, re.I):         # file:, and the links of other programs, can start something on this PC
+                raise ValueError("only http and https addresses can be opened in the browser")
+            webbrowser.open(url)
             return url
         if not s:
             raise ValueError("session required")
         host, port, user = s["host"], s["port"], s.get("username", "")
+        if not re.fullmatch(r"[\w.:%\[\]][\w.:%\[\]-]*", str(host)) or re.search(r"^-|[\s\"/]", str(user)):
+            raise ValueError("the host or user name of this session has characters that another program could take for an option")
         if target == "rdp":
             args = ["mstsc", f"/v:{host}:{port or 3389}"] if IS_WINDOWS else ["xfreerdp", f"/v:{host}:{port or 3389}"]
         elif target == "vnc":
@@ -723,6 +730,30 @@ def build_app(core: App) -> web.Application:
             return web.Response(status=403, text="DVSynq: this request comes from another page.")
         return await handler(request)
 
+    # What a browser may do with an answer. The page runs only its own script files: text of a server, a file or the AI that gets
+    # into it as HTML stays dead. A file of somebody else gets no rights at all, also when it is opened in a window of its own.
+    PAGE_CSP = ("default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; "
+                "connect-src 'self' ws://%s; frame-src 'self' blob:; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'")
+    FILE_CSP = "sandbox; default-src 'none'; style-src 'unsafe-inline'; img-src data:"
+    SHOWN_AS_IS = ("application/pdf", "image/png", "image/jpeg", "image/gif", "image/bmp", "image/webp")     # the viewers of the browser, no scripts
+
+    @web.middleware
+    async def headers(request, handler):
+        try:
+            resp = await handler(request)
+        except web.HTTPException as e:
+            resp = e
+        if isinstance(resp, web.StreamResponse) and not resp.prepared:
+            h = resp.headers
+            h.setdefault("X-Content-Type-Options", "nosniff")
+            h.setdefault("Referrer-Policy", "no-referrer")
+            h.setdefault("Cross-Origin-Resource-Policy", "same-origin")
+            if request.path.startswith("/api/") and "Content-Security-Policy" not in h and resp.content_type not in SHOWN_AS_IS:
+                h["Content-Security-Policy"] = FILE_CSP
+        if isinstance(resp, web.HTTPException):
+            raise resp
+        return resp
+
     AI_PATHS = ("/api/ai/", "/api/agent/", "/api/attachments", "/oauth/", "/auth/callback")
 
     @web.middleware
@@ -731,7 +762,7 @@ def build_app(core: App) -> web.Application:
             return web.json_response({"error": AI_OFF, "ai_off": True}, status=403)
         return await handler(request)
 
-    app = web.Application(middlewares=[errors, same_page, auth, ai_switch], client_max_size=1024 ** 3)
+    app = web.Application(middlewares=[headers, errors, same_page, auth, ai_switch], client_max_size=1024 ** 3)
     r = app.router
     J = web.json_response
 
@@ -744,10 +775,12 @@ def build_app(core: App) -> web.Application:
             raise ValueError("The request must be a JSON object")
         return b or {}
 
+    def request_host(req) -> str:                        # same_page let only the names of this PC through; the port is a number
+        return re.sub(r"[^\w.:\[\]]", "", req.host or "")
+
     async def index(req):
         core.page_asked = time.time()
-        return web.FileResponse(STATIC / "index.html", headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff",
-                                                                    "Content-Security-Policy": "frame-ancestors 'none'; object-src 'none'; base-uri 'self'; form-action 'self'"})
+        return web.FileResponse(STATIC / "index.html", headers={"Cache-Control": "no-store", "Content-Security-Policy": PAGE_CSP % request_host(req)})
 
     async def state(req):
         return J({**core.state(), "kb": await io(core.kb.list_docs) if core.kb.ready else []})
@@ -1111,12 +1144,12 @@ def build_app(core: App) -> web.Application:
             with open(tmp, "wb") as fh:
                 name, size = await io(scpmod.get, VisibleShell(core.tabs, t), path, fh.write)
             core.remember(f"scp download {path}", "transfer", t, 0, round(time.time() - t0, 2))
-            resp = web.FileResponse(tmp, headers={"Content-Disposition": f'attachment; filename="{name}"',
+            resp = web.FileResponse(tmp, headers={"Content-Disposition": f'attachment; filename="{guard.local_name(name, windows=True)}"',
                                                   "Content-Type": "application/octet-stream", "X-DVSynq-Via": "scp"})
             asyncio.get_running_loop().call_later(120, lambda: tmp.unlink(missing_ok=True))
             return resp
         size = (await io(sf.stat, path)).st_size
-        resp = web.StreamResponse(headers={"Content-Disposition": f'attachment; filename="{os.path.basename(path)}"',
+        resp = web.StreamResponse(headers={"Content-Disposition": f'attachment; filename="{guard.local_name(path.rsplit("/", 1)[-1], windows=True)}"',
                                            "Content-Length": str(size), "Content-Type": "application/octet-stream",
                                            "X-DVSynq-Via": "sftp"})
         await resp.prepare(req)
@@ -2100,10 +2133,12 @@ def build_app(core: App) -> web.Application:
         return J(res)          # conflicts come back as data so the UI can ask "overwrite?"
 
     async def classify_post(req):
+        from .ai import policy
         from .ai.policy import classify, impact
         b = await body(req)
         if isinstance(b.get("commands"), list):          # colours for many suggestions at once
-            return J({"risks": [classify(str(x)[:20000]) for x in b["commands"][:500]]})
+            cmds = [str(x)[:20000] for x in b["commands"][:500]]
+            return J({"risks": [classify(x) for x in cmds], "losses": [policy.loss(x) for x in cmds], "impacts": [" ".join(impact(x)[:2]) for x in cmds]})
         c = b.get("command", "")
         out = {"risk": classify(c), "impact": impact(c)}
         if b.get("explain"):                             # read from the command itself, without AI

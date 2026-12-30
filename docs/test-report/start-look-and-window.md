@@ -4,7 +4,7 @@
 
 ## TC-001 Start DVSynq (empty workspace)
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -20,7 +20,7 @@
 
 ## TC-002 Brand: home screen (logo, tagline, Import / Export / New session)
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -39,7 +39,7 @@
 
 ## TC-003 Brand: subtle toolbar + status bar (name and LinkedIn only in About)
 
-**✅ Passed** · 0.1 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 
@@ -48,7 +48,7 @@
 
 **Checked results**
 
-- ✅ status bar: just 'DVSynq AI v1.6.0' (opens About)
+- ✅ status bar: just 'DVSynq AI v1.7.0' (opens About)
 - ✅ toolbar: no name or LinkedIn; Import and Export visible with their words
 - ✅ toolbar module buttons: Brain, Transfer, Kube, Pulse, Memory
 - ✅ every toolbar control fits and nothing overlaps
@@ -69,7 +69,7 @@
 
 **Checked results**
 
-- ✅ About shows v1.6.0
+- ✅ About shows v1.7.0
 - ✅ About shows Data folder
 - ✅ About shows Dheeraj Vishwakarma
 - ✅ and no table of invented product names
@@ -246,7 +246,7 @@
 
 ## TC-014 Theme gallery: system
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 0.7 s
 
 **Steps**
 
@@ -676,7 +676,7 @@
 
 ## TC-038 Workspace: split a dock into resizable panes
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 
@@ -791,7 +791,7 @@
 
 ## TC-044 Menu Edit: every entry
 
-**✅ Passed** · 6.4 s
+**✅ Passed** · 6.3 s
 
 **Steps**
 
@@ -818,7 +818,7 @@
 
 ## TC-045 Menu Session: every entry
 
-**✅ Passed** · 6.2 s
+**✅ Passed** · 6.1 s
 
 **Steps**
 
@@ -846,7 +846,7 @@
 
 ## TC-046 Menu View: every entry
 
-**✅ Passed** · 12.0 s
+**✅ Passed** · 11.8 s
 
 **Steps**
 
@@ -894,7 +894,7 @@
 
 ## TC-047 Menu Tools: every entry
 
-**✅ Passed** · 21.3 s
+**✅ Passed** · 21.0 s
 
 **Steps**
 
@@ -950,7 +950,7 @@
 
 ## TC-048 Menu AI: every entry
 
-**✅ Passed** · 3.5 s
+**✅ Passed** · 3.3 s
 
 **Steps**
 
@@ -971,7 +971,7 @@
 
 ## TC-049 Menu Window: every entry
 
-**✅ Passed** · 6.7 s
+**✅ Passed** · 7.5 s
 
 **Steps**
 
@@ -996,6 +996,8 @@
 - ✅ ... and back
 - ✅ View > Futuristic look: off
 - ✅ View > Futuristic look: on
+- ✅ Tools > Check YAML or a certificate
+- ✅ Tools > Check a certificate…
 - ✅ Clean look: on
 - ✅ Clean look: off
 - ✅ File > Print… prints the terminal
@@ -1005,7 +1007,7 @@
 
 ## TC-050 Menu Help: every entry
 
-**✅ Passed** · 3.2 s
+**✅ Passed** · 3.1 s
 
 **Steps**
 
@@ -1052,7 +1054,7 @@
 
 ## TC-052 Check: no action was left out
 
-**❌ Failed** · 0.0 s
+**✅ Passed** · 0.0 s
 
 **Steps**
 
@@ -1061,7 +1063,7 @@
 
 **Checked results**
 
-- ❌ all 113 actions of the running app were used, from a menu or from the box
+- ✅ all 113 actions of the running app were used, from a menu or from the box
 
 ## TC-053 Command palette (Ctrl+Shift+P)
 
@@ -1082,7 +1084,7 @@
 
 ## TC-054 Command palette: every entry runs
 
-**✅ Passed** · 19.5 s
+**✅ Passed** · 19.0 s
 
 **Steps**
 
@@ -1120,7 +1122,7 @@
 
 ## TC-056 Keyboard shortcuts: every one in the shortcut list
 
-**✅ Passed** · 31.0 s
+**✅ Passed** · 30.4 s
 
 **Steps**
 
@@ -1200,7 +1202,7 @@
 
 ## TC-058 Quick-access toolbar: every button and the search results buttons
 
-**✅ Passed** · 7.1 s
+**✅ Passed** · 7.0 s
 
 **Steps**
 

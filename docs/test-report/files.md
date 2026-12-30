@@ -40,7 +40,7 @@
 
 ## TC-176 File transfer: SFTP upload + download (byte-identical)
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -56,7 +56,7 @@
 
 ## TC-177 File transfer: SCP mode - list, upload, download, mkdir, move, edit, delete
 
-**✅ Passed** · 2.8 s
+**✅ Passed** · 2.7 s
 
 **Steps**
 
@@ -77,7 +77,7 @@
 
 ## TC-178 File transfer: host without SFTP subsystem -> SCP after the user chooses it
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -145,7 +145,7 @@
 
 ## TC-182 File transfer: multi-select, Upload ->, overwrite confirm, Ctrl+C and Ctrl+V
 
-**✅ Passed** · 5.8 s
+**✅ Passed** · 5.7 s
 
 **Steps**
 

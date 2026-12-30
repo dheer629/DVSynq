@@ -20,7 +20,7 @@
 
 ## TC-082 New session editor (password, logon action, startup command, logging)
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -37,7 +37,7 @@
 
 ## TC-083 Session settings: all 25 pages, every field saved and restored
 
-**✅ Passed** · 6.4 s
+**✅ Passed** · 6.3 s
 
 **Steps**
 
@@ -113,7 +113,7 @@
 
 ## TC-084 Session options work on a live server (size, environment, compression, keys, look, log)
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.3 s
 
 **Steps**
 
@@ -207,7 +207,7 @@
 
 ## TC-089 Credential vault: add, use, delete
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -340,7 +340,7 @@
 
 ## TC-096 Import from MobaXterm, SecureCRT and OpenSSH
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 
@@ -544,7 +544,7 @@
 
 ## TC-107 Restart: the last workspace can be restored
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.3 s
 
 **Steps**
 
@@ -563,7 +563,7 @@
 
 ## TC-108 Settings: all four pages, every setting saved, reloaded and used
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -578,7 +578,7 @@
 - ✅ the test knows every setting
 - ✅ highlight rules: add one, remove one
 - ✅ the AI switch works at once, off and on
-- ✅ 43 settings are the same after saving and opening again
+- ✅ 44 settings are the same after saving and opening again
 - ✅ they are in the file on disk
 - ✅ the new highlight rule colours the terminal (magenta)
 - ✅ font size is used at once
@@ -594,7 +594,7 @@
 
 ## TC-109 Settings that act on connecting: SFTP, logging, latency, confirm, default user
 
-**✅ Passed** · 10.6 s
+**✅ Passed** · 13.1 s
 
 **Steps**
 

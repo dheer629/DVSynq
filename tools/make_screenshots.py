@@ -205,7 +205,7 @@ async def run(only: set[str]) -> int:
     data = Path(tempfile.mkdtemp(prefix="dvsynq_shots_"))
     core, link, _, stop = await asyncio.get_running_loop().run_in_executor(None, start_server, _free_port(), str(data))
     st = core.store
-    st.update_settings({"ai": {"provider": "custom", "base_url": url, "model": "demo-model", "stream": False, "mode": "ask"}})
+    st.update_settings({"ai": {"provider": "custom", "base_url": url, "model": "demo-model", "stream": False, "mode": "ask"}, "host_keys": "show"})
     socks, web_l = 1080, 8443
     st.upsert_identity({"name": "Shop operators", "username": "lon-ops", "auth": "password", "notes": "Shared by the London sessions"}, PW)
     st.upsert_identity({"name": "Cloud key", "username": "ec2-user", "auth": "key", "key_file": r"C:\Keys\bastion.ppk"})
@@ -351,6 +351,23 @@ async def run(only: set[str]) -> int:
                 await js("document.querySelectorAll('#modal-root .overlay').forEach(o => o.querySelector('[data-close]')?.click() ?? o.remove())")
                 await nap(0.2)
         await part("dialogs", dialogs)
+
+        async def server_key():
+            import paramiko
+            kh = data / "known_hosts"
+            was, wrong = kh.read_text(), paramiko.RSAKey.generate(2048)
+            kh.write_text(f"[lon-db-01.example.net]:2222 {wrong.get_name()} {wrong.get_base64()}\n")
+            t = await asyncio.wrap_future(asyncio.run_coroutine_threadsafe(core.open_session(st.find_session("lon-db-01")["id"], wait=0), core.tabs.loop))
+            for _ in range(100):
+                if t.status == "need_answer":
+                    break
+                await asyncio.sleep(0.1)
+            await nap(0.8)
+            await save("server-key", ".tw.active", maxh=250)
+            core.tabs.loop.call_soon_threadsafe(core.tabs.close, t)
+            kh.write_text(was)
+            await nap(0.6)
+        await part("server key", server_key)
         async def help_window():
             await js("helpCenter('menus')")
             await nap(1.0)

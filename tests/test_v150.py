@@ -46,9 +46,11 @@ def test_colours(tasks):
     risk = {t["t"]: classify(t["min"]) for t in tasks}
     for n in ("List pods or other resources", "Read the logs of a pod", "See recent events", "List releases", "Find files", "Search text in files", "Read the log of a service", "Look up a name (DNS)"):
         assert risk[n] == "safe", n
-    assert risk["Change the number of pods"] == risk["Roll back a release"] == "dangerous"
+    rollback = next(t["min"] for t in tasks if t["t"] == "Roll back a release")
+    assert risk["Change the number of pods"] == "dangerous" == classify(rollback.replace(" --dry-run", "")), rollback
+    assert "--dry-run" not in rollback or risk["Roll back a release"] == "normal"             # a rehearsal changes nothing
     delete = next(t for t in tasks if t["t"] == "Delete a pod or resource")
-    assert all(classify(c) == "dangerous" for _, c in delete["each"])
+    assert all(classify(c) == ("normal" if "--dry-run" in c else "dangerous") for _, c in delete["each"])
 
 
 # tasks that only read, or only touch the test folder: run each option once with the real program

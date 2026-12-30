@@ -91,10 +91,10 @@ def _keys(ver: int, f: dict, passphrase: bytes) -> tuple[bytes, bytes, bytes]:
     """-> (cipher key, iv, mac key)"""
     enc = f.get("Encryption", "none")
     if ver == 2:
-        mac = hashlib.sha1(b"putty-private-key-file-mac-key" + (passphrase if enc != "none" else b"")).digest()
+        mac = hashlib.sha1(b"putty-private-key-file-mac-key" + (passphrase if enc != "none" else b""), usedforsecurity=False).digest()
         if enc == "none":
             return b"", b"", mac
-        key = (hashlib.sha1(b"\0\0\0\0" + passphrase).digest() + hashlib.sha1(b"\0\0\0\1" + passphrase).digest())[:32]
+        key = (hashlib.sha1(b"\0\0\0\0" + passphrase, usedforsecurity=False).digest() + hashlib.sha1(b"\0\0\0\1" + passphrase, usedforsecurity=False).digest())[:32]
         return key, b"\0" * 16, mac
     if enc == "none":
         return b"", b"", b""

@@ -82,12 +82,22 @@ Values of passwords and secrets are covered. In a pipeline, use `dvsynq check-ya
 
 ## Production guard
 
-A production tab has a red **PROD** mark and a red frame. Before a red command runs there, DVSynq asks. This covers typing, pasted lines, the shell history, the command bar and snippets.
+DVSynq asks before a red command runs on a production system. This covers typing, pasted lines, the shell history, the command bar and snippets.
 
 ![A production terminal with its red mark](images/production.webp)
 
+| Command | To run it, type |
+|---|---|
+| Red, for example `systemctl restart nginx` | `yes` |
+| Cannot be undone: a namespace, storage, a database, a disk, a folder tree | the name of the system |
+| Red, for several terminals, production or not | the number of terminals |
+
+- **Enter alone always means no.** Pressing it once too often cannot run anything.
+- For `kubectl`, `helm`, `flux` and `oc` the question names the context and namespace. It says so when they are not known, or when the command leaves the namespace out.
+- A context with a word such as `prod` counts as production on every tab.
+- A rehearsal with `--dry-run` does not ask.
 - A session is production when its name, folder or host contains a word such as `prod`, `prd` or `live`. Right-click a tab and choose **Production system** to set it yourself.
-- Turn the question off in **Settings → General**.
+- Turn the questions off in **Settings → General**.
 
 The guard recognises commands by their text. It does not see into scripts, aliases, full-screen programs or prompts it does not know. It is a second look, not a protection: use the rights on your servers for that.
 

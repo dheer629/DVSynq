@@ -3,7 +3,7 @@
 #   sudo apt-get install socat inetutils-telnetd xvfb x11-utils xauth zsh vim nano less mc tmux && bash tests/e2e/run_all.sh OUT_FOLDER [suite ...]
 cd "$(dirname "$0")/../.." || exit 1
 OUT=${1:-/tmp/dvsynq_all}; shift
-ALL="slim_sweep dvsynq_sweep ui_sweep complete_sweep brain_tools_sweep ai_helpers_sweep chat_sweep aiswitch_sweep future_sweep devops_sweep help_sweep mopcheck_sweep capture_sweep keys_sweep export_sweep features_130_sweep tunnel_import_sweep tunnel_matrix_sweep rag_sweep npp_ocr_sweep realdata_sweep realuse_sweep tabs_sweep checks_sweep"
+ALL="slim_sweep dvsynq_sweep ui_sweep complete_sweep brain_tools_sweep ai_helpers_sweep chat_sweep aiswitch_sweep future_sweep devops_sweep help_sweep mopcheck_sweep capture_sweep keys_sweep export_sweep features_130_sweep security_sweep tunnel_import_sweep tunnel_matrix_sweep rag_sweep npp_ocr_sweep realdata_sweep realuse_sweep tabs_sweep checks_sweep"
 mkdir -p "$OUT"; rm -f "$OUT/summary.txt"; [ $# = 0 ] && rm -rf "$OUT/trace"
 for s in ${@:-$ALL}; do
   sudo bash tests/e2e/setup_sshd.sh >/dev/null 2>&1

@@ -22,6 +22,8 @@ import uuid
 from pathlib import Path
 from typing import Any
 
+from . import guard
+
 IS_WINDOWS = sys.platform.startswith("win")
 
 
@@ -86,6 +88,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "settings_rev": 3,
     "tree_hosts": False,      # session tree shows host/IP on hover only (View -> Always show host/IP)
     "prod_guard": True,       # ask before a red command is sent to a production system
+    "host_keys": "prod",      # a server never seen before: prod = ask for production systems, ask = always ask, show = trust and show its key
     "info_line": None,        # line of facts above each terminal (View -> Info line); None = as the futuristic look, for settings from before 1.3
     "clean_look": False,      # the switch at the top: thin tabs with one fact, no info line
     "tab_hide": [],           # facts not shown on the tabs (right-click on a tab -> Shown on the tabs)
@@ -245,6 +248,7 @@ FAST_MODEL = {"openrouter": "auto", "openai": "gpt-6-luna", "anthropic": "claude
 SESSION_FIELDS: dict[str, Any] = {
     "id": "",
     "name": "",
+    "program_ok": True,    # False: came from a file and starts a program here; the first connection asks (guard.py)
     "folder": "",          # "Prod/ALPHA" style path, "" = root
     "protocol": "ssh",     # ssh | telnet | raw | serial | local | rdp | vnc
     "host": "",
@@ -338,6 +342,12 @@ DB_NAME = "dvsynq.db"
 def _atomic_write(path: Path, data: Any) -> None:
     tmp = path.with_suffix(path.suffix + ".tmp")
     tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def _atomic_text(path: Path, text: str) -> None:
+    tmp = path.with_name(path.name + f".{uuid.uuid4().hex[:6]}.tmp")
+    tmp.write_text(text, encoding="utf-8")
     os.replace(tmp, path)
 
 
@@ -818,6 +828,8 @@ class Store:
             for i, cur in enumerate(self.sessions):
                 if cur["id"] == s["id"]:
                     keep_proxy_password(s, cur)
+                    if cur.get("program_ok") is False and guard.program_of(cur) == guard.program_of(s):
+                        s["program_ok"] = False              # still the program of the imported file: only a yes in the terminal allows it
                     self.sessions[i] = s
                     break
             else:

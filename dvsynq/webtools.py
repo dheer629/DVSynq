@@ -7,6 +7,9 @@ import urllib.parse
 from html.parser import HTMLParser
 
 import aiohttp
+import aiohttp.abc
+
+from . import guard
 
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126 Safari/537.36 DVSynq/1.0"
 
@@ -55,16 +58,48 @@ def html_to_text(src: str) -> tuple[str, str]:
     return p.title.strip(), txt
 
 
-async def fetch(url: str, max_chars: int = 20000, proxy: str | None = None) -> dict:
+class _Outside(aiohttp.abc.AbstractResolver):
+    """Resolves names, but not to this PC or the company network: a public page must not lead the AI there."""
+
+    def __init__(self):
+        self.real = aiohttp.ThreadedResolver()
+
+    async def resolve(self, host, port=0, family=0):
+        rows = await self.real.resolve(host, port, family)
+        if any(guard.inner_ip(r["host"]) for r in rows):
+            raise ValueError(f"{host} is an address of this PC or the company network")
+        return rows
+
+    async def close(self):
+        await self.real.close()
+
+
+async def fetch(url: str, max_chars: int = 20000, proxy: str | None = None, inner: bool = False) -> dict:
+    """inner: the user has allowed this very address, which may be an internal one."""
     if not re.match(r"^https?://", url):
         url = "https://" + url
-    async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=40), trust_env=True,
+    first = guard.url_host(url)
+    con = aiohttp.TCPConnector() if inner else aiohttp.TCPConnector(resolver=_Outside())
+    async with aiohttp.ClientSession(timeout=aiohttp.ClientTimeout(total=40), trust_env=True, connector=con,
                                      headers={"User-Agent": UA}) as s:
-        async with s.get(url, proxy=proxy, allow_redirects=True) as r:
-            ctype = r.headers.get("Content-Type", "")
-            raw = await r.content.read(5_000_000)
-            body = raw.decode(r.charset or "utf-8", "replace")
-            status, final = r.status, str(r.url)
+        for _ in range(8):
+            host = guard.url_host(url)
+            if guard.inner_host(host) and not (inner and host == first):
+                raise ValueError(f"The page leads to {host}, an address of this PC or the company network. It was not opened")
+            async with s.get(url, proxy=proxy, allow_redirects=False) as r:
+                to = r.headers.get("Location") if r.status in (301, 302, 303, 307, 308) else None
+                if to:
+                    url = urllib.parse.urljoin(url, to)
+                    if not re.match(r"^https?://", url, re.I):
+                        raise ValueError("The page leads to something that is not a web page")
+                    continue
+                ctype = r.headers.get("Content-Type", "")
+                raw = await r.content.read(5_000_000)
+                body = raw.decode(r.charset or "utf-8", "replace")
+                status, final = r.status, str(r.url)
+                break
+        else:
+            raise ValueError("Too many redirections")
     if "html" in ctype or body.lstrip()[:15].lower().startswith(("<!doctype", "<html")):
         title, text = html_to_text(body)
     else:

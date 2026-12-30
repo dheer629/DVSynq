@@ -57,7 +57,7 @@
 
 ## TC-318 Output as a table and as a JSON tree
 
-**✅ Passed** · 10.4 s
+**✅ Passed** · 10.3 s
 
 **Steps**
 
@@ -108,7 +108,7 @@
 - ✅ ... and the whole command is shown, not the part on the screen
 - ✅ also for pasted lines
 - ✅ also from the command bar
-- ✅ the check takes 2 ms
+- ✅ the check takes 3 ms
 - ✅ the question can be turned off in Settings
 - ✅ the mark can be removed
 
@@ -135,7 +135,7 @@
 
 ## TC-321 Jump between commands and errors
 
-**✅ Passed** · 5.2 s
+**✅ Passed** · 5.1 s
 
 **Steps**
 
@@ -165,13 +165,13 @@
 **Checked results**
 
 - ✅ nothing is sent to the server by itself
-- ✅ 60,000 lines in 0.3 s, and reading the screen takes 40 ms
+- ✅ 60,000 lines in 0.4 s, and reading the screen takes 47 ms
 
 ![TC-322: DevOps features: quiet and quick](images/tc-322.webp)
 
 ## TC-323 Large output: complete, and Ctrl+C works at once
 
-**✅ Passed** · 9.0 s
+**✅ Passed** · 8.8 s
 
 **Steps**
 

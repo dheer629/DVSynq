@@ -1,6 +1,6 @@
 # Screenshots
 
-All 90 pictures of DVSynq 1.6.0. They are taken from the running program with an invented company. Cluster data and AI answers are samples.
+All 90 pictures of DVSynq 1.7.0. They are taken from the running program with an invented company. Cluster data and AI answers are samples.
 
 Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Terminal](#terminal) · [Several hosts](#several-hosts) · [DevOps tools](#devops-tools) · [Kubernetes and monitoring](#kubernetes-and-monitoring) · [Tunnels and files](#tunnels-and-files) · [Brain, the AI assistant](#brain-the-ai-assistant) · [Knowledge and documents](#knowledge-and-documents) · [Automation](#automation) · [Settings and look](#settings-and-look) · [Help](#help)
 
@@ -89,6 +89,10 @@ Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Term
 **Switch terminal: type part of a name or host**
 
 ![Switch terminal: type part of a name or host](images/switch-terminal.webp)
+
+**A changed server key**
+
+![A changed server key: the old and the new key, and what to type](images/server-key.webp)
 
 **The menu of a tab, with Production system**
 

@@ -21,6 +21,7 @@ The [test report](test-report/README.md) shows every feature, every test case wi
 | `realuse_sweep` | Real programs and documents: all Oh My Zsh themes, exit codes, screens of vim, less, nano, git and Midnight Commander against tmux, 1,860 files both ways, compare against git, search in the Kubernetes documentation, real runbooks |
 | `tabs_sweep` | Facts on the tabs and the clean look: Kubernetes context from commands, shells and prompts, running and failed commands, root, another host, contrast in every theme. With the real `kubectl` on GitHub |
 | `checks_sweep` | Health sweep, blocker of Flux and Helm, certificates, YAML. On GitHub with a real cluster, Flux objects, an account that may read one namespace only, and the real `kubectl` and `helm` |
+| `security_sweep` | Hostile files, pages, servers and pastes, new and changed server keys, configuration files of others, and the questions before red commands. In a real browser, with real OpenSSH |
 | `cluster_check` | Every reading Kubernetes command of the deck and the builder on a real cluster, and its output as a table. Runs on GitHub |
 | `capture_sweep` | Screenshots, hiding and blacking out, export of chats and terminal output |
 | `keys_sweep` | A key on every menu entry, button and option. Types every one of them |

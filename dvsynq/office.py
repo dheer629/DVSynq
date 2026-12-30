@@ -12,6 +12,8 @@ import re
 import zipfile
 from xml.etree import ElementTree as ET
 
+from . import guard
+
 MAX_XML = 300 * 1024 * 1024          # one part of a document, unpacked
 MAX_TEXT = 40_000_000
 OLE = b"\xd0\xcf\x11\xe0\xa1\xb1\x1a\xe1"
@@ -50,11 +52,11 @@ class _Zip:
         try:
             raw = self.z.read(name)
             try:
-                return ET.fromstring(raw)
+                return guard.xml(raw)
             except ET.ParseError as e:
                 if "unbound prefix" not in str(e):
                     raise
-                return ET.fromstring(re.sub(rb"(</?|\s)\w+:(?=[\w.]+[\s=/>])", rb"\1", raw))       # written by a tool that forgot the namespaces
+                return guard.xml(re.sub(rb"(</?|\s)\w+:(?=[\w.]+[\s=/>])", rb"\1", raw))       # written by a tool that forgot the namespaces
         except (ET.ParseError, zipfile.BadZipFile, OSError, EOFError) as e:
             raise ValueError(f"the Office file is damaged ({posixpath.basename(name)}: {e})") from None
 

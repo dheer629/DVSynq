@@ -1,10 +1,10 @@
 # Slim window
 
-[Test report](README.md) · 33 test cases
+[Test report](README.md) · 41 test cases
 
 ## TC-372 The default window has few controls
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.3 s
 
 **Steps**
 
@@ -25,7 +25,7 @@
 
 ## TC-373 Start on a slow PC
 
-**✅ Passed** · 28.9 s
+**✅ Passed** · 28.6 s
 
 **Steps**
 
@@ -40,7 +40,7 @@
 
 ## TC-374 The box finds hosts, commands and actions
 
-**✅ Passed** · 5.1 s
+**✅ Passed** · 4.9 s
 
 **Steps**
 
@@ -76,7 +76,7 @@
 
 ## TC-375 The box connects
 
-**✅ Passed** · 3.4 s
+**✅ Passed** · 3.3 s
 
 **Steps**
 
@@ -293,7 +293,7 @@
 
 ## TC-384 Corner cases of the box and the slim view
 
-**✅ Passed** · 12.0 s
+**✅ Passed** · 11.8 s
 
 **Steps**
 
@@ -346,7 +346,7 @@
 
 ## TC-386 Prompts of all Oh My Zsh themes in a real repository
 
-**✅ Passed** · 197.3 s
+**✅ Passed** · 195.8 s
 
 **Steps**
 
@@ -357,14 +357,14 @@
 **Checked results**
 
 - ✅ 143 real zsh themes: the prompt is found in 93, user in 16, folder in 28, branch in 32
-- ✅ the typed command is read right in all 92, never mixed with the prompt or text on its right
+- ✅ the typed command is read right in all 93, never mixed with the prompt or text on its right
 - ✅ never a wrong user, host, folder, branch or ROOT
 
 ![TC-386: Prompts of all Oh My Zsh themes in a real repository](images/tc-386.webp)
 
 ## TC-387 Exit codes of real commands
 
-**✅ Passed** · 15.5 s
+**✅ Passed** · 15.4 s
 
 **Steps**
 
@@ -380,7 +380,7 @@
 
 ## TC-388 Screens of real programs, compared with tmux
 
-**✅ Passed** · 36.9 s
+**✅ Passed** · 36.2 s
 
 **Steps**
 
@@ -403,7 +403,7 @@
 
 ## TC-389 A real documentation tree with many small files, both ways
 
-**✅ Passed** · 10.1 s
+**✅ Passed** · 10.0 s
 
 **Steps**
 
@@ -413,7 +413,7 @@
 
 **Checked results**
 
-- ✅ upload of a real tree with 1860 files in 4 s: every checksum is right
+- ✅ upload of a real tree with 1860 files in 3 s: every checksum is right
 - ✅ download of the same tree: every checksum is right
 - ✅ the terminal and its connection still work
 
@@ -421,7 +421,7 @@
 
 ## TC-390 Compare: real changes, against git
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -436,7 +436,7 @@
 
 ## TC-391 Knowledge: the real Kubernetes documentation
 
-**✅ Passed** · 14.7 s
+**✅ Passed** · 11.7 s
 
 **Steps**
 
@@ -446,10 +446,10 @@
 
 **Checked results**
 
-- ✅ 1792 real pages are read in 5.0 s
-- ✅ one more document: found after 0.3 s
+- ✅ 1792 real pages are read in 4.7 s
+- ✅ one more document: found after 0.2 s
 - ✅ search for the title of 300 pages: the page itself is among the first three for 300, first for 298
-- ✅ the slowest search takes 0.14 s
+- ✅ the slowest search takes 0.11 s
 
 ![TC-391: Knowledge: the real Kubernetes documentation](images/tc-391.webp)
 
@@ -471,7 +471,7 @@
 
 ## TC-393 Context on the tab: from the output of commands
 
-**✅ Passed** · 8.9 s
+**✅ Passed** · 8.8 s
 
 **Steps**
 
@@ -500,7 +500,7 @@
 
 ## TC-394 Context on the tab: reported by the shell
 
-**✅ Passed** · 11.4 s
+**✅ Passed** · 11.3 s
 
 **Steps**
 
@@ -527,7 +527,7 @@
 
 ## TC-395 Context on the tab: other shells, prompts and odd cases
 
-**✅ Passed** · 15.5 s
+**✅ Passed** · 15.3 s
 
 **Steps**
 
@@ -612,7 +612,7 @@
 
 ## TC-398 Live tabs: readable in every theme
 
-**✅ Passed** · 4.1 s
+**✅ Passed** · 3.9 s
 
 **Steps**
 
@@ -626,7 +626,7 @@
 
 ## TC-399 Health sweep: nothing looks healthy that was not checked
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -650,7 +650,7 @@
 
 ## TC-400 Find the blocker of Flux and Helm
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -676,7 +676,7 @@
 
 ## TC-401 Certificates in the secrets of a namespace
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.3 s
 
 **Steps**
 
@@ -718,7 +718,7 @@
 
 ## TC-403 Check YAML before a commit
 
-**✅ Passed** · 2.9 s
+**✅ Passed** · 2.8 s
 
 **Steps**
 
@@ -756,3 +756,162 @@
 - ✅ what you wrote yourself stays
 
 ![TC-404: The Kubernetes panel follows the tab](images/tc-404.webp)
+
+## TC-405 A hostile file that you attach and open
+
+**✅ Passed** · 2.5 s
+
+**Steps**
+
+1. Attach a web page, an SVG picture and an XHTML page with scripts
+2. Open each in a window
+3. Look whether it could read DVSynq
+
+**Checked results**
+
+- ✅ report.html: its script cannot read DVSynq
+- ✅ picture.svg: its script cannot read DVSynq
+- ✅ page.xhtml: its script cannot read DVSynq
+- ✅ a page in Memory is only offered as a download
+
+![TC-405: A hostile file that you attach and open](images/tc-405.webp)
+
+## TC-406 A page of another program in the same browser
+
+**✅ Passed** · 1.4 s
+
+**Steps**
+
+1. Open a page of another address in the same browser
+2. Read, change a setting, open the live connection, show DVSynq inside it
+
+**Checked results**
+
+- ✅ it cannot read
+- ✅ it cannot change a setting
+- ✅ it cannot open the live connection
+- ✅ it cannot show DVSynq inside itself
+
+![TC-406: A page of another program in the same browser](images/tc-406.webp)
+
+## TC-407 Text of a server never becomes code
+
+**✅ Passed** · 5.8 s
+
+**Steps**
+
+1. Put HTML with a script into the window
+2. Use a window title and a file name with HTML
+3. Send the escape codes that read and write the clipboard
+
+**Checked results**
+
+- ✅ HTML that gets into the page does not run
+- ✅ text cannot be turned into a program
+- ✅ a window title and a file name of the server stay text
+- ✅ a server can neither write nor read the clipboard
+- ✅ ... and no answer is typed into the shell
+
+![TC-407: Text of a server never becomes code](images/tc-407.webp)
+
+## TC-408 A new server key and a changed one
+
+**✅ Passed** · 4.8 s
+
+**Steps**
+
+1. Connect and answer with Enter, no and yes
+2. Give the server another saved key
+3. Answer yes, then replace
+4. Connect to a production system
+
+**Checked results**
+
+- ✅ the key is shown, nothing is trusted yet
+- ✅ Enter alone: not connected
+- ✅ no: not connected
+- ✅ yes: connected, and the key is saved
+- ✅ a changed key is a warning with the old and the new key
+- ✅ yes is not enough: not connected
+- ✅ replace: connected, other servers keep their key
+- ✅ standard setting: a usual server connects and shows its new key
+- ✅ ... a production system asks
+
+![TC-408: A new server key and a changed one](images/tc-408.webp)
+
+## TC-409 A configuration file of somebody else
+
+**✅ Passed** · 2.0 s
+
+**Steps**
+
+1. Import a file that turns protections off and starts a program
+2. Connect and answer with Enter, then yes
+
+**Checked results**
+
+- ✅ the import says what it did not take over
+- ✅ ... and the protections are as before
+- ✅ a program from the file waits for your answer
+- ✅ Enter alone: it is not started
+- ✅ yes: it starts, and is not asked again
+
+![TC-409: A configuration file of somebody else](images/tc-409.webp)
+
+## TC-410 A paste that is not what it looks like
+
+**✅ Passed** · 1.7 s
+
+**Steps**
+
+1. Paste text with hidden characters and an early end mark
+2. Paste four lines with one red command
+
+**Checked results**
+
+- ✅ hidden characters and the end mark of a paste are taken out
+- ✅ ... and DVSynq says so
+- ✅ several lines: the lines are shown, the red ones first
+- ✅ No: nothing is pasted
+
+![TC-410: A paste that is not what it looks like](images/tc-410.webp)
+
+## TC-411 Red commands on production
+
+**✅ Passed** · 9.1 s
+
+**Steps**
+
+1. Answer with Enter, yes and the name of the system
+2. Use kubectl without context, with a context and with --dry-run
+
+**Checked results**
+
+- ✅ Enter, pressed once too often, is not a yes
+- ✅ yes: it runs
+- ✅ what cannot be undone wants the name of the system, not yes
+- ✅ the name: it runs
+- ✅ kubectl: context and namespace are in the question, also when they are not known
+- ✅ ... known: they are named, and that the command does not say it
+- ✅ a production context asks on a tab that is not production
+- ✅ a rehearsal (--dry-run) does not ask
+
+![TC-411: Red commands on production](images/tc-411.webp)
+
+## TC-412 A red command for several terminals
+
+**✅ Passed** · 3.6 s
+
+**Steps**
+
+1. Send it to two terminals
+2. Answer with Enter, yes and 2
+
+**Checked results**
+
+- ✅ Enter alone: it runs nowhere, after one question
+- ✅ yes: it runs nowhere, after one question
+- ✅ their number: it runs on both, after one question
+- ✅ the terminals are named
+
+![TC-412: A red command for several terminals](images/tc-412.webp)

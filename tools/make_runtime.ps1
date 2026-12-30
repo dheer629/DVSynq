@@ -16,7 +16,7 @@ Remove-Item $tmp -Recurse -Force
 $py = Join-Path (Resolve-Path $Out) "python.exe"
 & $py -m ensurepip --upgrade --default-pip
 & $py -m pip install --no-warn-script-location --upgrade pip
-& $py -m pip install --no-warn-script-location -r requirements-dev.txt
+& $py -m pip install --no-warn-script-location -r requirements-dev.txt -c requirements.lock
 if ($LASTEXITCODE -ne 0) { throw "pip install failed" }
 & $py -c "import sys, aiohttp, paramiko, webview, yaml, PyInstaller; print('runtime ready:', sys.version.split()[0], '| PyInstaller', PyInstaller.__version__)"
 if ($LASTEXITCODE -ne 0) { throw "runtime check failed" }

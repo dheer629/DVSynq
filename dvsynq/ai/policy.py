@@ -50,7 +50,22 @@ DANGEROUS = [
     r"\b(drop|truncate)\s+(table|database|schema|user|role|index|view|owned|tablespace|keyspace|collection)\b", r"\bdelete\s+from\b", r"\bdrop(db|user)\s+\S", r"\bflush(all|db)\b", r"\bdropDatabase\b",
     # programs from the internet, run at once
     r"\b(curl|wget)\b[^;&\n]*\|\s*(sudo\s+(-\S+\s+)*)?(\S*/)?(((ba|z|k|da|a)?sh\b|(python\d?|perl|ruby)\s*(-\s*)?($|[;&|])))", r"\b(ba|z|k|da)?sh\s+(-c\s+[\"']?\$|<)\(\s*(curl|wget)\b",
+    r"\bbase(64|32)\b[^;&\n]*\s(-\w*[dD]\w*|--decode)\b[^;&\n]*\|\s*(sudo\s+)?(\S*/)?((ba|z|k|da)?sh|python\d?|perl|ruby)\b", r"\beval\b[^\n]*\b(curl|wget|base64)\b",
+    # a door to this host for somebody else, and hiding what was done
+    r"/dev/(tcp|udp)/", r"\b(nc|ncat|netcat)\b[^|;&\n]*\s(-\w*[ec]\w*\s+\S*(sh|cmd|powershell)\S*|--(sh-)?exec)", r"\bsocat\b[^\n]*\bexec:", r"\bhistory\s+-c\b|\bunset\s+HISTFILE\b|HISTFILE=/dev/null",
+    r"\bsetenforce\s+0\b", r"\bauditctl\s+-[De]\b",
+    # one line of a script language that deletes
+    r"\b(python\d?(\.\d+)?|perl|ruby|node)\b[^\n]*\s-\w*e?c?\b[^\n]*(rmtree|os\.(remove|unlink|rmdir|system)|subprocess|\bunlink\b|rm_rf|rmSync|child_process)",
+    # emptied or overwritten files, disks
+    r"(^|[;&|]\s*)(sudo\s+)?(:|true)?\s*>\s*(?!/dev/(null|stderr|stdout|tty)\b)/?[\w./~$-]+\s*($|[;&|])", r"\bcp\s+(-\S+\s+)*/dev/(null|zero)\s", r"\s(-out|-o|--output)[\s=]+/dev/(sd|hd|vd|xvd|nvme|mapper)",
+    r"\bmv\s+(-\S+\s+)*/(etc|usr|var|boot|bin|sbin|lib\w*|home|opt|root|data)/?\s", r"\bumount\b[^|;&\n]*\s-\w*[lf]", r"\bswapoff\s+-a\b",
+    # databases, queues, search, backups, secrets
+    r"\bupdate\s+\S+\s+set\b(?!.*\bwhere\b)", r"\bmysqladmin\b[^|;&\n]*\s(drop|shutdown)\b", r"\bpatronictl\b[^|;&\n]*\s(remove|reinit|failover|switchover|restart|pause)\b", r"\bpg_(resetwal|resetxlog|dropcluster)\b",
+    r"\bpg_ctl\b[^|;&\n]*\s(stop|restart|promote)\b", r"\bkafka-(topics|consumer-groups|acls|delete-records|configs)(\.sh)?\b[^|;&\n]*\s--(delete|execute|reset-offsets)\b|\bkafka-delete-records\b",
+    r"\brabbitmqctl\b[^|;&\n]*\s(reset|force_reset|stop\w*|delete_\w+|purge_queue|forget_cluster_node)\b", r"\bcurl\b[^|;&\n]*\s(-X\s*['\"]?|--request[\s=]+['\"]?)DELETE\b",
+    r"\brestic\b[^|;&\n]*\s(forget|prune)\b", r"\bborg\s+(delete|prune)\b", r"\bvault\b[^|;&\n]*\s(seal|revoke|disable)\b", r"\bpodman\s+system\s+reset\b",
     # Windows
+    r"\b(del|erase)\s+(\S+\s+)*/[sqf]\b", r"(^|[;&|]\s*)format\s+[a-z]:", r"(^|[;&|]\s*)diskpart\b", r"\bvssadmin\s+delete\b", r"\bbcdedit\s+/(set|delete)", r"\bcipher\s+/w", r"\bClear-(Disk|Content|EventLog)\b",
     r"\bRemove-Item\b.*-Recurse", r"\bFormat-Volume\b", r"\bStop-Computer\b|\bRestart-Computer\b",
     r"\bdel\s+/[sq]\b", r"\brd\s+/s\b", r"\bnetsh\s+.*\b(delete|reset)\b", r"\breg\s+delete\b",
 ]
@@ -224,6 +239,49 @@ own_patterns = lambda: ([], [])  # noqa: E731
 _SUDO = re.compile(r"\bsudo\s+(?:-[nSEHk]+\s+|-[ug]\s+\S+\s+)*")
 
 
+_ALIAS = re.compile(r"(^|[;&|(]\s*|\bsudo\s+|\bwatch\s+)(k|kc|tf)(?=\s)")
+_DRY = re.compile(r"\s--dry-run(=(client|server)|\b(?!=))")
+
+
+def plain(c: str) -> str:
+    """What the shell runs, without the ways to write a name differently: r""m, \\rm, k for kubectl."""
+    c = re.sub(r"\\\n", " ", c)
+    c = re.sub(r"(?<=\w)(\"\"|'')(?=\w)|(?<![\w\\'\"])\\(?=[a-z])", "", c)
+    return _ALIAS.sub(lambda m: m[1] + {"tf": "terraform"}.get(m[2], "kubectl"), c)
+
+
+# What cannot be brought back: the question on a production system then wants the name of the system, not only a yes.
+LOSS = [(re.compile(p, re.I), what) for p, what in (
+    (r"\b(kubectl|oc)\b[^|;&]*?\sdelete\s+(?:(?:-n|--(?:namespace|context|cluster|kubeconfig|user))\s+\S+\s+|-\S+\s+)*(?:[\w.]+,)*(ns|namespaces?|projects?)(?=[\s/,.]|$)", "a whole namespace with everything in it"),
+    (r"\b(kubectl|oc)\b[^|;&]*?\sdelete\s+(?:(?:-n|--(?:namespace|context|cluster|kubeconfig|user))\s+\S+\s+|-\S+\s+)*(?:[\w.]+,)*(crds?|customresourcedefinitions?)(?=[\s/,.]|$)", "a resource type and every object of it in all namespaces"),
+    (r"\b(kubectl|oc)\b[^|;&]*?\sdelete\s+(?:(?:-n|--(?:namespace|context|cluster|kubeconfig|user))\s+\S+\s+|-\S+\s+)*(?:[\w.]+,)*(pvc?s?|persistentvolume(claim)?s?|statefulsets?|sts)(?=[\s/,.]|$)", "storage, perhaps with its data"),
+    (r"\b(kubectl|oc)\b[^|;&]*?\sdelete\s[^|;&]*\s(--all\b|-A\b|--all-namespaces\b)", "every object of this kind"),
+    (r"\b(terraform|tofu|terragrunt|pulumi)\b[^|;&]*\sdestroy\b|\bflux\s+uninstall\b|\bkubeadm\s+reset\b|\b(rke2|k3s)-uninstall|\b(eksctl|az\s+aks|gcloud)\b[^|;&]*\sdelete\b[^|;&]*cluster|\baz\s+group\s+delete\b", "infrastructure"),
+    (r"\bdrop\s+(database|schema|table|tablespace|keyspace|collection)\b|\bdropdb\b|\btruncate\s+table\b|\bdropDatabase\b|\bflush(all|db)\b|\bdelete\s+from\s+\S+\s*(;|\"|'|$)|\bpg_(dropcluster|resetwal)\b|\bpatronictl\s+remove\b", "data of a database"),
+    (r"\betcdctl\b[^|;&]*\sdel\b|\brabbitmqctl\s+(force_)?reset\b|\bkafka-topics\S*\b[^|;&]*--delete\b", "data of the cluster"),
+    (r"\bmkfs|\bwipefs\b|\bblkdiscard\b|\bdd\s[^\n]*\bof=/dev/|\b(lv|vg|pv)remove\b|\b(zfs|zpool)\s+destroy\b|(^|[;&|]\s*)format\s+[a-z]:|\bClear-Disk\b", "a disk or volume"),
+    (r"\brm\s+(-\S+\s+)*-(\w*[rR]\w*|-recursive)\s(-\S+\s+)*[\"']?(/|~|\$|\*|\.\s*$|\./?\*)", "a folder tree"),
+    (r"\bfind\s+[/~$.][^|;&]*(-delete\b|-exec\s+rm\b)", "all files that find lists"),
+    (r"\baws\s+s3\s+(rb|rm\b[^|;&]*--recursive)|\bgsutil\b[^|;&]*\srm\s+-\w*r|\b(velero|restic|borg)\b[^|;&]*\s(delete|forget|prune)\b", "a storage area or backups"),
+)]
+
+
+def loss(cmd: str) -> str:
+    """What this command destroys for good, or nothing."""
+    c = plain(cmd or "")
+    if _reads_only(c, []) or _dry(c):
+        return ""
+    return next((what for rx, what in LOSS if rx.search(c)), "")
+
+
+def _dry(c: str) -> bool:
+    """A rehearsal: one kubectl, helm or rsync command that only shows what it would do."""
+    m = _mask_quotes(c)
+    if m is None or re.search(r"[;|&\n`<>]|\$\(", m):
+        return False
+    return bool(re.match(r"\s*(sudo\s+)?(kubectl|oc|helm)\s", m) and _DRY.search(m) or re.match(r"\s*(sudo\s+)?rsync\s+(-\w*n\w*\s|.*\s(-\w*n\w*|--dry-run)\s)", m))
+
+
 def classify(cmd: str, extra_danger: list[str] | None = None, extra_safe: list[str] | None = None) -> str:
     c = (cmd or "").strip()
     if not c:
@@ -241,8 +299,9 @@ def classify(cmd: str, extra_danger: list[str] | None = None, extra_safe: list[s
         return "safe"
     if "sudo" in c and _reads_only(_SUDO.sub("", c), []):
         return "normal"
+    c = plain(c)
     if any(rx.search(c) for rx in DANGER_RX):
-        return "dangerous"
+        return "normal" if _dry(c) else "dangerous"
     return "safe" if extra_safe and _reads_only(c, list(extra_safe)) else "normal"
 
 

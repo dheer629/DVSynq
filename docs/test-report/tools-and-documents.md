@@ -4,7 +4,7 @@
 
 ## TC-219 Network tools: port scan with banners
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -147,7 +147,7 @@
 
 ## TC-226 Documents: new MOP and cheat sheet, open, folder, delete
 
-**✅ Passed** · 6.7 s
+**✅ Passed** · 6.5 s
 
 **Steps**
 

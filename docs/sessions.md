@@ -15,6 +15,17 @@ Type an address in the box at the top (**Ctrl+T**) and press Enter. The second l
 
 If the session has no user name, the terminal asks `login as:`, as PuTTY does. A wrong password can be tried again, up to three times. **Ctrl+C** cancels, and Enter on a closed tab reconnects.
 
+### The key of a server
+
+Each server has a key that proves which server it is. DVSynq saves it on the first connection.
+
+![A changed server key: the old and the new key, and what to type](images/server-key.webp)
+
+| | |
+|---|---|
+| **New server** | DVSynq shows its key in the terminal. For a production system it asks first. **Settings → General → New servers** can ask for every server, as PuTTY does. |
+| **The key has changed** | DVSynq stops before your password is sent. Ask the owner of the server. Type `replace` only if the change is expected. |
+
 ## The session tree
 
 ![Session tree with a card showing the address, user, proxy and notes of a session](images/session-tree.webp)
@@ -59,6 +70,8 @@ Choose **File → Import sessions**, or press **Ctrl+Shift+I**.
 | **MobaXterm** | `.mxtsessions` or `MobaXterm.ini` |
 | **SecureCRT** | The Sessions folder, or a ZIP of it |
 | **OpenSSH** | `~/.ssh/config`, including forwards and `ProxyJump` |
+
+A session from a file can start a program on your PC, such as a proxy command. DVSynq shows the program and asks before it starts it for the first time.
 
 You can choose several files at once. Import your PuTTY and SuperPuTTY files together so that they are linked.
 
@@ -106,5 +119,12 @@ On the other PC, choose **File → Import sessions** and select the file under *
 |---|---|
 | **Merge** | Keeps your sessions and updates those with the same folder and name |
 | **Replace** | Makes the configuration identical to the file |
+
+Some things are never taken over from a file. The import lists them, and you can set them yourself:
+
+- the paths of PuTTY and WinSCP, and commands that get a token
+- settings that would weaken a protection, such as the production guard or masking
+- a new address for an AI service that has a saved key
+- your saved password, when the file gives a session another address
 
 Your current configuration is saved to `%APPDATA%\DVSynq\backups` before every import. To undo an import, import that file with **Replace**.

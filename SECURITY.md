@@ -18,6 +18,21 @@ DVSynq has no server of its own and sends no usage data. Sessions, history, docu
 
 DVSynq listens only on `127.0.0.1`, and its window needs a random token for each start.
 
+## What DVSynq defends against
+
+| Attack | What stops it |
+|---|---|
+| A web page or another program on your PC talks to DVSynq | A random token for each start. Requests of other pages and under other names are refused. |
+| Hostile text from a server, a file or the AI becomes code in the window | The window runs only the script files of DVSynq. Text stays text. |
+| A hostile file that you attach and open | It opens without scripts and without access to DVSynq. |
+| A server sends file names that lead out of your download folder | Names are changed to plain ones, and no file is lost. |
+| Somebody pretends to be your server | [Server keys](docs/sessions.md#the-key-of-a-server). A changed key stops the connection before the password is sent. |
+| A session list or configuration of somebody else | Programs in it need your yes. Protections are not weakened, and saved passwords do not go to a new address. |
+| A copied command that is not what it looks like | Hidden characters are taken out. Several lines are shown before they are pasted. |
+| Text in a log or web page gives orders to Brain | Every command, every web address that you did not name, every address in your network and every file that can hold keys needs your approval. |
+
+[security_sweep](docs/testing.md) carries out these attacks before each release.
+
 ## What Brain sends to an AI provider
 
 Your messages, and the terminal output, files and documents Brain reads for your task. Known secrets are redacted and subscriber identifiers are masked first. **Masking cannot catch everything**, and host names, user names and addresses are sent.
@@ -37,10 +52,16 @@ To send nothing at all, click **AI ON** next to the logo, so that it says **AI O
 - Brain cannot change its own approval, masking or provider settings.
 - The rules reduce mistakes. They do not replace reading the command.
 
-Commands *you* send from the command bar, snippets, MultiExec and scripts run with your rights. DVSynq warns about dangerous commands to several hosts, and asks before a red command on a [production system](docs/devops-tools.md#production-guard). That question goes by the text of the command: it cannot see into scripts, aliases or full-screen programs. Turning it off, or marking a session as not production, removes it.
+Commands *you* send from the command bar, snippets, MultiExec and scripts run with your rights. DVSynq asks before a red command goes to several terminals or to a [production system](docs/devops-tools.md#production-guard). That question goes by the text of the command: it cannot see into scripts, aliases or full-screen programs. Turning it off, or marking a session as not production, removes it.
+
+## How a release is built
+
+The program is built on GitHub from the public source, with exact versions of all packages ([requirements.lock](requirements.lock)) and of the build steps. Every Monday, and after every change, the packages are compared with the public lists of known weaknesses.
 
 ## Known limits
 
 - Release builds are not code-signed. Compare the checksum before you install.
-- A host key is trusted on the first connection. Check the fingerprint with the owner for important servers.
+- A new server that is not marked as production is trusted on the first connection, and its key is shown. **Settings → General → New servers** can ask every time.
+- DVSynq runs with your Windows account. A hostile program that already runs under your account can read what you can read.
+- The program contains Pillow 13.0.0. Its known weakness CVE-2026-137940 is in a function that DVSynq does not use. No corrected version existed when this was written.
 - The JWT decoder does not verify signatures.
