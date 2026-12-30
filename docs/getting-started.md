@@ -13,7 +13,7 @@ DVSynq runs on 64-bit Windows. Download one of these from the [latest release](h
 Compare the hash of your download with its line in `SHA256SUMS.txt` before you open it:
 
 ```powershell
-Get-FileHash .\DVSynq-Setup-1.7.1.exe -Algorithm SHA256
+Get-FileHash .\DVSynq-Setup-1.8.0.exe -Algorithm SHA256
 ```
 
 The builds are not code-signed, so Windows may show a SmartScreen warning.
@@ -50,6 +50,16 @@ To bring your existing sessions, choose **Import sessions** on the start screen.
 | **SAFE** / **NORMAL** | [Questions before expensive mistakes](devops-tools.md#safe-or-normal), or a terminal without them |
 
 Everything else is hidden until you need it. **View** opens **File transfer**, **Kubernetes**, **Health**, **Memory** and **Documents**. **Tools → Brain** opens the assistant.
+
+### What does this do?
+
+Rest the mouse on a button, a field, an option or a menu entry. A small box says what it does, often with an example, and shows its keys.
+
+![Resting on a field of the session settings explains it](images/hover-help.webp)
+
+- The words beside a field explain it too.
+- **Shift+F1** explains the field or button that is selected, without the mouse.
+- To turn the boxes off, use **Settings → General → hover help**.
 
 ### The box at the top
 

@@ -13,6 +13,7 @@ const HELP_START = {
     ["Get the right command", "The library has more than 160 DevOps commands. It fills in the pods, addresses and files it finds on your screen.", "Commands", () => deck()],
     ["Build a command", "Choose a task, tick options and watch the command appear, with its colour and an explanation.", "Command builder", () => helpCenter("build")],
     ["Find anything", "The box at the top finds hosts, commands, documents and every feature. Type what you want to do.", "Try it", () => { setTimeout(() => Omni.open(), 0); }],
+    ["What does this do?", "Rest the mouse on any button, field or menu entry. <kbd>Shift+F1</kbd> explains the selected field."],
     ["Work without the mouse", "Tap <kbd>Alt</kbd>: every button and field shows a key. Type it to press the button.", "Show keys", () => setTimeout(() => KeyTips.show(), 0)],
     ["Ask about your screen", "Brain reads the terminal and proposes commands. Nothing runs before you approve it.", "Open Brain", () => showPanel("agent"), "ai"],
     ["Make a backup", "One file with all sessions and settings, for another PC too.", "Export", () => exportDlg()],

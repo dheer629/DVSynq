@@ -368,6 +368,19 @@ async def run(only: set[str]) -> int:
             kh.write_text(was)
             await nap(0.6)
         await part("server key", server_key)
+
+        async def hover_help():
+            await js("editSession({}, { cat: 'tunnels' })")
+            await nap(0.6)
+            await pg.hover("#f-tdst")
+            await nap(0.9)
+            a, t = await pg.locator(".modal").last.bounding_box(), await pg.locator("#tip").bounding_box()
+            x = a["x"] + 150
+            raw = await pg.screenshot(clip={"x": x, "y": a["y"], "width": min(SIZE["width"], max(a["x"] + a["width"], t["x"] + t["width"]) + 12) - x, "height": min(420, a["height"])})
+            if not only or "hover-help" in only:
+                Image.open(io.BytesIO(raw)).convert("RGB").save(OUT / "hover-help.webp", quality=90, method=6)
+            await pg.mouse.move(5, 5)
+        await part("hover help", hover_help)
         async def help_window():
             await js("helpCenter('menus')")
             await nap(1.0)

@@ -1,4 +1,4 @@
-# Features of DVSynq 1.7.1
+# Features of DVSynq 1.8.0
 
 [Test report](README.md)
 
@@ -67,7 +67,7 @@ This list is read from the running application, so nothing is missing. The tests
 
 | Page | Settings |
 |---|---|
-| General | App theme, Terminal colours, futuristic look: glow and frame around the terminal, in the themes that have it, info line above the terminal: user, folder, Kubernetes, last command, errors, tunnels (right-click it to choose), Tab colours, Backup & restore, Window layout, always start in the slim view, always show host/IP in the session tree, Default protocol, Default username, Keepalive (s), restore last layout at startup, open SFTP panel when an SSH session connects (MobaXterm) - off = plain terminal, like PuTTY, show live latency on tabs (sends an SSH keepalive every 20 s), safety questions: before red commands on production or on several terminals, before several lines are pasted, before a new production server is trusted (the switch SAFE / NORMAL at the top), New servers, confirm before closing connected tabs, log all sessions, timestamp every log line, save every new MOP to Memory (local RAG folder), save every new cheat sheet to Memory (local RAG folder), PuTTY path, WinSCP path |
+| General | App theme, Terminal colours, futuristic look: glow and frame around the terminal, in the themes that have it, info line above the terminal: user, folder, Kubernetes, last command, errors, tunnels (right-click it to choose), Tab colours, Backup & restore, Window layout, always start in the slim view, always show host/IP in the session tree, hover help: explain a button or option when the mouse rests on it (Shift+F1 for the selected one), Default protocol, Default username, Keepalive (s), restore last layout at startup, open SFTP panel when an SSH session connects (MobaXterm) - off = plain terminal, like PuTTY, show live latency on tabs (sends an SSH keepalive every 20 s), safety questions: before red commands on production or on several terminals, before several lines are pasted, before a new production server is trusted (the switch SAFE / NORMAL at the top), New servers, confirm before closing connected tabs, log all sessions, timestamp every log line, save every new MOP to Memory (local RAG folder), save every new cheat sheet to Memory (local RAG folder), PuTTY path, WinSCP path |
 | Terminal | Font family, Font size, Scrollback lines, blinking cursor, copy on select (PuTTY), right-click pastes (Shift+right-click for menu) |
 | Highlighting | keyword highlighting enabled, Aa, on, Aa, on, Aa, on, Aa, on |
 | AI agent | AI features, Provider, Custom & local, Browser, API key, Model, free, tools, Mode, stream replies (with Stop), redact secrets before sending to AI, pseudonymize subscriber IDs (IMSI/MSISDN/IMEI), full output to AI (no truncation, more tokens), send attached images / PDFs to the model (vision); text is always extracted locally, Advanced Base URL Temperature Max tokens (0=auto) Max steps Max output chars Proxy CA bundle (PEM) Timeout (s) Extra dangerous regex Extra safe prefixes, Base URL, Temperature, Max tokens (0=auto), Max steps, Max output chars, Proxy, CA bundle (PEM), Timeout (s), Extra dangerous regex, Extra safe prefixes |
@@ -154,6 +154,7 @@ This list is read from the running application, so nothing is missing. The tests
 | `F11` | Full screen |
 | `Ctrl+Shift+Home / End` | Start / end of the terminal output |
 | `F1 / Ctrl+/` | Help / this list |
+| `Shift+F1` | Explain the selected button or field |
 | `Ctrl+F1` | Show or hide the toolbar |
 
 ## Text workbench

@@ -737,8 +737,8 @@ function editSession(s, opt = {}) {
     <label></label><label class="chk"><input type="checkbox" id="f-nobp" ${d.no_bracketed_paste ? "checked" : ""}> disable bracketed paste mode</label>
     <label></label><label class="chk"><input type="checkbox" id="f-rtitle" ${d.remote_title ? "checked" : ""}> let the server set the tab title (xterm title sequence)</label>`)}
   ${pane("window", `<h4>Options controlling the window</h4>
-    <label>Columns</label><input id="f-cols" type="number" min="0" value="${d.cols || 0}" title="0 = fit the pane (recommended)">
-    <label>Rows</label><input id="f-rows" type="number" min="0" value="${d.rows || 0}" title="0 = fit the pane">
+    <label>Columns</label><input id="f-cols" type="number" min="0" value="${d.cols || 0}">
+    <label>Rows</label><input id="f-rows" type="number" min="0" value="${d.rows || 0}">
     <label></label><span class="small">0 × 0 = the terminal fits the tab (like PuTTY "change the number of rows and columns").</span>
     <label>Lines of scrollback</label><div class="row"><input id="f-sb" type="number" min="0" max="1000000" style="width:140px" value="${d.scrollback || st.scrollback}"><button type="button" data-go="max" data-of="f-sb">Max</button><span class="small">global: ${st.scrollback.toLocaleString()}</span></div>
     <label>Window title</label><input id="f-wt" value="${esc(d.window_title || "")}" placeholder="(session name)">`)}
@@ -759,7 +759,7 @@ function editSession(s, opt = {}) {
   ${pane("colours", `<h4>Terminal colours</h4>
     <label>Colour scheme</label>${sel("f-tt", [["", "Use global setting"], ...Object.entries(TERM_SCHEMES).filter(([k]) => k !== "auto")], d.term_theme)}`)}
   ${pane("connection", `<h4>Options controlling the connection</h4>
-    <label>Seconds between keepalives</label><input id="f-ka" type="number" min="0" value="${d.keepalive}" title="0 = off">
+    <label>Seconds between keepalives</label><input id="f-ka" type="number" min="0" value="${d.keepalive}">
     <label></label><label class="chk"><input type="checkbox" id="f-reconnect" ${d.auto_reconnect ? "checked" : ""}> reconnect automatically when the connection drops</label>
     <label></label><label class="chk"><input type="checkbox" id="f-nodelay" ${d.tcp_nodelay !== false ? "checked" : ""}> disable Nagle's algorithm (TCP_NODELAY)</label>`)}
   ${pane("data", `<h4>Data to send to the server</h4>
@@ -963,7 +963,7 @@ function menu(e, items, keys = true) {                 // keys: false when the e
     const key = own || (keys ? directKey(lab) : "");
     s.textContent = lab; d.append(s);
     if (key) { const k = document.createElement("span"); k.className = "mk"; k.textContent = key; d.append(k); d.setAttribute("aria-keyshortcuts", key.replace(/Ctrl/g, "Control")); }
-    d.onclick = () => { m.classList.add("hidden"); it[1](); };
+    d.onclick = () => { Tip.hide(); m.classList.add("hidden"); it[1](); };
     m.append(d);
   }
   underlineKeys($$(":scope > div", m));
@@ -2292,6 +2292,7 @@ function settingsDlg() {
     <label>Window layout</label><div><button class="btn" type="button" id="s-resetview">⟲ Reset view to default</button> <span class="muted small">panels, docks, sizes and floating windows (Ctrl+Shift+0)</span></div>
     <label></label><label class="chk"><input type="checkbox" id="s-minimal" ${st.start_minimal !== false ? "checked" : ""}> always start in the slim view</label>
     <label></label><label class="chk"><input type="checkbox" id="s-treehosts" ${st.tree_hosts ? "checked" : ""}> always show host/IP in the session tree</label>
+    <label></label><label class="chk"><input type="checkbox" id="s-hover" ${st.hover_help !== false ? "checked" : ""}> hover help: explain a button or option when the mouse rests on it (Shift+F1 for the selected one)</label>
     <label>Default protocol</label><select id="s-proto"><option>ssh</option><option>telnet</option><option>serial</option><option>local</option></select>
     <label>Default username</label><input id="s-user" value="${esc(st.default_username)}">
     <label>Keepalive (s)</label><input id="s-ka" type="number" value="${st.keepalive_seconds}">
@@ -2585,7 +2586,7 @@ function settingsDlg() {
     const v = id => $("#" + id).value, c = id => $("#" + id).checked;
     const rules = $$("#hl-rows .hl-row").map(r => ({ pattern: $(".p", r).value, color: $(".c", r).value, ignore_case: $(".i", r).checked, enabled: $(".e", r).checked })).filter(r => r.pattern);
     const body = {
-      futuristic: c("s-future"), info_line: c("s-info"), start_minimal: c("s-minimal"), tree_hosts: c("s-treehosts"), prod_guard: c("s-prodguard"), host_keys: v("s-hostkeys"), theme: v("s-theme"), term_theme: v("s-termtheme"), tab_colors: v("s-tabcolors"), default_protocol: v("s-proto"), default_username: v("s-user"), keepalive_seconds: +v("s-ka"), restore_last_layout: c("s-restore"),
+      futuristic: c("s-future"), info_line: c("s-info"), start_minimal: c("s-minimal"), tree_hosts: c("s-treehosts"), hover_help: c("s-hover"), prod_guard: c("s-prodguard"), host_keys: v("s-hostkeys"), theme: v("s-theme"), term_theme: v("s-termtheme"), tab_colors: v("s-tabcolors"), default_protocol: v("s-proto"), default_username: v("s-user"), keepalive_seconds: +v("s-ka"), restore_last_layout: c("s-restore"),
       sftp_auto_open: c("s-sftp"), show_latency: c("s-latency"), confirm_close_tab: c("s-confirm"), log_all_sessions: c("s-logall"), log_timestamps: c("s-logts"), mop_to_memory: c("s-mopmem"), cheatsheet_to_memory: c("s-csmem"), putty_path: v("s-putty"), winscp_path: v("s-winscp"),
       font_family: v("s-font"), font_size: +v("s-fs"), scrollback: Math.max(1000, Math.min(+v("s-sb") || 100000, 1000000)), cursor_blink: c("s-blink"), copy_on_select: c("s-cos"), right_click_paste: c("s-rcp"),
       highlight_enabled: c("s-hl"), highlight_rules: rules,

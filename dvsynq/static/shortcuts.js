@@ -320,7 +320,7 @@ function shortcutGroups() {
       ["Ctrl++ / Ctrl+− / Ctrl+0","Zoom in / out / restore font size"],
       ["Ctrl + mouse wheel","Text size"],["Ctrl+Shift+Q","Commands: DevOps commands filled in from the screen"],["Ctrl+Shift+9","Last output as a table or tree"],["Ctrl + click","On a pod, IP, service, file …: commands for it"],
       ["Ctrl+Alt+↑ / ↓","Previous / next command in the output"],["Ctrl+Alt+PgUp / PgDn","Previous / next error"],["Ctrl+Shift+P / Ctrl+,","The box at the top: host, command or action / settings"],["F11","Full screen"],["Ctrl+Shift+Home / End","Start / end of the terminal output"],
-      ["F1 / Ctrl+/","Help / this list"],["Ctrl+F1","Show or hide the toolbar"]
+      ["F1 / Ctrl+/","Help / this list"],["Shift+F1","Explain the selected button or field"],["Ctrl+F1","Show or hide the toolbar"]
     ]
   };
 }

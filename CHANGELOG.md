@@ -2,6 +2,12 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.8.0 (2026-12-30)
+
+- **Hover help for everything.** Rest the mouse on a button, field, option or menu entry, and a box says what it does, often with an example. This now covers all settings, all session settings, tunnels, import and export, every tool window and all menus. Before, only the toolbars and panels had it.
+- The words beside a field explain it too. **Shift+F1** explains the selected field without the mouse. **Settings → General → hover help** turns the boxes off.
+- **Corrected:** the session settings said that a keepalive of 0 is off. It uses the value from Settings.
+
 ## 1.7.1 (2026-12-30)
 
 - **A switch at the top: SAFE or NORMAL.** NORMAL turns the safety questions off. Commands run and several lines are pasted at once, as in PuTTY. DVSynq remembers your choice and starts with SAFE.

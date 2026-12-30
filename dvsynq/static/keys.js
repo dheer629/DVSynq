@@ -164,10 +164,10 @@ const Tip = (() => {
   }
   function show() {
     if (!el?.isConnected) return hide();
-    const full = el._title || "", m = full.match(KEYS_RX), about = (m ? full.slice(0, m.index) : full).trim();
+    const full = el._title || hintFor(el), m = full.match(KEYS_RX), about = (m ? full.slice(0, m.index) : full).trim();
     const own = el.matches("select,input,textarea") ? "" : el.textContent.trim().replace(/\s+/g, " ");
-    const menuKey = /^Alt\+\w$/.test(full), direct = menuKey ? full : el.matches("[data-close]") ? "Esc" : m ? m[1].trim() : directKey(own);
-    const code = menuKey || el.closest("#tabbar .tab") ? "" : KeyTips.codeOf(el), text = menuKey ? own + " menu" : el.matches("[data-close]") ? "Close" : about || (own ? (own.length < 60 ? own : "") : KeyTips.nameOf(el).slice(0, 80));
+    const entry = el.parentElement?.id === "ctxmenu", menuKey = /^Alt\+\w$/.test(full), direct = menuKey ? full : el.matches("[data-close]") ? "Esc" : m ? m[1].trim() : entry ? "" : directKey(own);
+    const code = entry || menuKey || el.closest("#tabbar .tab") ? "" : KeyTips.codeOf(el), text = menuKey ? own + " menu" : el.matches("[data-close]") ? "Close" : about || (own ? (own.length < 60 ? own : "") : KeyTips.nameOf(el).slice(0, 80));
     if (!text || (!full && !direct && !code)) return hide();
     const p = document.createElement("div"); p.className = "tip-t"; p.textContent = text; box.replaceChildren(p);
     if (direct || code) {
@@ -180,16 +180,36 @@ const Tip = (() => {
     }
     box.hidden = false;
     const r = el.getBoundingClientRect(), w = box.offsetWidth, h = box.offsetHeight;
+    const at = (x, y) => { box.style.left = Math.max(4, Math.min(innerWidth - w - 4, x)) + "px"; box.style.top = Math.max(4, Math.min(innerHeight - h - 4, y)) + "px"; };
+    const win = el.closest(".modal")?.getBoundingClientRect(), fits = x => x + w + 4 < innerWidth;
+    if (entry) return at(fits(r.right + 8) ? r.right + 8 : r.left - w - 8, r.top);              // beside the menu
+    if (win && el.matches("input,select,textarea")) {                                              // beside the window or the field, so that the next option stays readable
+      if (fits(win.right + 6)) return at(win.right + 6, r.top);
+      const next = document.elementFromPoint(Math.min(innerWidth - 2, r.right + 24), r.top + r.height / 2);
+      if (fits(r.right + 8) && !next?.closest("button,input,select,label") && !el.matches("[type=checkbox],[type=radio]")) return at(r.right + 8, r.top);
+    }
     box.style.left = Math.max(4, Math.min(innerWidth - w - 4, r.left)) + "px";
     box.style.top = (r.bottom + h + 8 < innerHeight ? r.bottom + 6 : Math.max(4, r.top - h - 6)) + "px";
   }
+  const take = () => { if (el.title) { el._title = el.title; el.removeAttribute("title"); } };             // no second, grey tooltip from the browser
+  /** Shift+F1, "What's this?" of Windows: the help of the control that has the focus. */
+  function focused() {
+    const a = document.activeElement; if (!a || a === document.body || a.closest(".xterm")) return false;
+    hide(); el = a; take(); show(); return !box.hidden;
+  }
+  window.addEventListener("keydown", e => {
+    if (e.key !== "F1" || !e.shiftKey || e.ctrlKey || e.altKey || document.activeElement?.closest(".xterm")) return;
+    e.preventDefault(); e.stopImmediatePropagation(); if (!focused()) toast("There is no help for this. Press F1 for the Help window", "ok", "", 2500);
+  }, true);
   document.addEventListener("mouseover", e => {
-    const t = e.target.closest?.("[title],button,select,input,textarea,.btn,.icon,[data-mt]:not(.mtab)");
+    if (S.settings?.hover_help === false) return hide();
+    let t = e.target.closest?.("[title],button,select,input,textarea,summary,.btn,.icon,[data-mt]:not(.mtab),#ctxmenu > div");
+    if (!t || t.matches(".overlay *") && !t.title && !t._title && !hintFor(t)) t = hintTarget(e.target) || t;      // the words beside a field explain it too
     if (t === el || (t && el && t.contains(el) && !t.title)) return;
     hide();
-    if (!t || t.closest(".xterm,#ctxmenu,#keytips") || KeyTips.active()) return;
+    if (!t || t.closest(".xterm,#keytips") || KeyTips.active()) return;
     el = t;
-    if (t.title) { t._title = t.title; t.removeAttribute("title"); }             // no second, grey tooltip from the browser
+    take();
     timer = setTimeout(show, Date.now() - last < 400 ? 60 : 450);
   });
   document.addEventListener("mouseleave", hide);
