@@ -20,7 +20,7 @@
 
 ## TC-082 New session editor (password, logon action, startup command, logging)
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -137,7 +137,7 @@
 
 ## TC-085 Character set, server title, line ends, plain paste
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -207,7 +207,7 @@
 
 ## TC-089 Credential vault: add, use, delete
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -244,7 +244,7 @@
 
 ## TC-091 Folder menu: new, rename, connect all, delete with or without sessions
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 3.9 s
 
 **Steps**
 
@@ -448,7 +448,7 @@
 
 ## TC-102 Configuration export: everything to one file, passwords encrypted with a passphrase
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 
@@ -563,7 +563,7 @@
 
 ## TC-108 Settings: all four pages, every setting saved, reloaded and used
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 3.8 s
 
 **Steps**
 
@@ -594,7 +594,7 @@
 
 ## TC-109 Settings that act on connecting: SFTP, logging, latency, confirm, default user
 
-**✅ Passed** · 13.1 s
+**✅ Passed** · 10.6 s
 
 **Steps**
 
@@ -614,7 +614,7 @@
 
 ## TC-110 Session window: saved list, connection type, forwards list, proxy test
 
-**✅ Passed** · 3.1 s
+**✅ Passed** · 3.0 s
 
 **Steps**
 

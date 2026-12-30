@@ -81,7 +81,7 @@
 
 ## TC-160 Multi-tab mode - Type: one command typed into 3 selected terminals (grid view, colour-framed)
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.2 s
 
 **Steps**
 
@@ -102,7 +102,7 @@
 
 ## TC-161 Multi-tab mode - Collect: one command on 3 site tabs, results side by side, differences highlighted
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -160,7 +160,7 @@
 
 ## TC-164 Multi-tab mode keyboard toggle (Ctrl+Shift+B)
 
-**✅ Passed** · 0.6 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -175,7 +175,7 @@
 
 ## TC-165 Collect, Pulse and history: every button
 
-**✅ Passed** · 3.0 s
+**✅ Passed** · 3.1 s
 
 **Steps**
 

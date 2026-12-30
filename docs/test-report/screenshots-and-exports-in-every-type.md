@@ -4,7 +4,7 @@
 
 ## TC-075 Screenshots: 5 kinds x PNG, PDF, clipboard, chat
 
-**✅ Passed** · 110.4 s
+**✅ Passed** · 109.6 s
 
 **Steps**
 
@@ -39,7 +39,7 @@
 
 ## TC-076 Screenshot options: name, hidden addresses, light and dark
 
-**✅ Passed** · 26.2 s
+**✅ Passed** · 25.7 s
 
 **Steps**
 
@@ -59,7 +59,7 @@
 
 ## TC-077 Terminal output: 48 combinations and every place
 
-**✅ Passed** · 9.9 s
+**✅ Passed** · 10.1 s
 
 **Steps**
 

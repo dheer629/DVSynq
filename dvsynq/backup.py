@@ -115,7 +115,7 @@ def _not_from_a_file(st, new: dict) -> list[str]:
             out.append(f"{name}: {guard.clean(new.pop(k))}")
     if new.get("prod_guard") is False and now.get("prod_guard") is not False:
         new.pop("prod_guard")
-        out.append("the question before red commands on production systems would be off")
+        out.append("the safety questions would be off (the switch SAFE / NORMAL)")
     order = guard.HOST_KEYS
     if new.get("host_keys") in order and order.index(new["host_keys"]) == 2 and now.get("host_keys") != "show":
         new.pop("host_keys")

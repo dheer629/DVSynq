@@ -2090,12 +2090,17 @@ class Agent:
             if "ai" in patch and isinstance(patch["ai"], dict):
                 # the agent may not widen its own permissions, switch masking off or point itself at another provider
                 patch["ai"] = {k: v for k, v in patch["ai"].items() if k in ("stream", "temperature", "max_steps", "full_output", "max_output_chars")}
+            kept = [k for k in ("prod_guard", "host_keys", "putty_path", "winscp_path") if k in patch]
+            for k in kept:                                    # the user's own protections and programs: only the user changes them
+                patch.pop(k)
+            if kept and not patch:
+                return {"error": "Only the user can change this, with the switch SAFE / NORMAL at the top or in Settings."}
             r = A.store.update_settings(patch)
             A.tabs.reload_highlighter()
             A.emit({"t": "settings", "settings": r})
             return {"ok": True}
         add("settings", "Read settings (no patch) or update them (patch: theme, font_size, scrollback, highlight_rules[{pattern,color,ignore_case,enabled}], "
-            "log_all_sessions, log_timestamps, keepalive_seconds, sftp_auto_open...). Cannot change AI permissions, masking, provider or keys.",
+            "log_all_sessions, log_timestamps, keepalive_seconds, sftp_auto_open...). Cannot change AI permissions, masking, provider, keys or the safety questions.",
             {"patch": {"type": "object"}}, [], "write", settings, risk=lambda a: "safe" if not a.get("patch") else "normal")
 
         async def launch_external(target: str, session: str = ""):

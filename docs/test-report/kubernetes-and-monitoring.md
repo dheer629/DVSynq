@@ -40,7 +40,7 @@
 
 ## TC-216 Kubernetes: changing actions are typed for review, never run; injection refused
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 

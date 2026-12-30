@@ -2,6 +2,12 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.7.1 (2026-12-30)
+
+- **A switch at the top: SAFE or NORMAL.** NORMAL turns the safety questions off. Commands run and several lines are pasted at once, as in PuTTY. DVSynq remembers your choice and starts with SAFE.
+- In both modes a changed server key still stops the connection, and Brain still needs your approval for every command.
+- **Fixed:** Brain could change some protections through its settings tool, such as the production guard and the paths of PuTTY and WinSCP. Now only you can.
+
 ## 1.7.0 (2026-12-30)
 
 A security check of the whole program, and fewer ways to make an expensive mistake.

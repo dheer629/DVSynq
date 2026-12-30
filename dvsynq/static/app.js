@@ -1069,7 +1069,7 @@ function pasteText(text) {
 }
 function allowPaste(t, text) {
   if (!t || t.id !== S.active || S.tabs.get(t.id) !== t) return false;
-  if (!S.multiexec && !/[\r\n]/.test(text)) return true;
+  if (!S.multiexec && (!safeOn() || !/[\r\n]/.test(text))) return true;
   const route = S.multiexec ? S.mirror : captureRoute([t.id]);
   return routeValid(route) && (!S.multiexec || mirrorValid()) &&
     reviewRoute(route, pasteText(text)) &&
@@ -2298,7 +2298,7 @@ function settingsDlg() {
     <label></label><label class="chk"><input type="checkbox" id="s-restore" ${st.restore_last_layout ? "checked" : ""}> restore last layout at startup</label>
     <label></label><label class="chk"><input type="checkbox" id="s-sftp" ${st.sftp_auto_open ? "checked" : ""}> open SFTP panel when an SSH session connects (MobaXterm) - off = plain terminal, like PuTTY</label>
     <label></label><label class="chk"><input type="checkbox" id="s-latency" ${st.show_latency ? "checked" : ""}> show live latency on tabs (sends an SSH keepalive every 20 s)</label>
-    <label></label><label class="chk"><input type="checkbox" id="s-prodguard" ${st.prod_guard !== false ? "checked" : ""}> ask before a red command is sent to a production system or to several terminals</label>
+    <label></label><label class="chk"><input type="checkbox" id="s-prodguard" ${st.prod_guard !== false ? "checked" : ""}> safety questions: before red commands on production or on several terminals, before several lines are pasted, before a new production server is trusted (the switch SAFE / NORMAL at the top)</label>
     <label>New servers</label><select id="s-hostkeys">${[["prod", "Ask before trusting a new production system, show the key of others"], ["ask", "Ask before trusting any new server (PuTTY)"], ["show", "Trust new servers and show their key"]].map(([v, l]) => `<option value="${v}" ${(st.host_keys || "prod") === v ? "selected" : ""}>${l}</option>`).join("")}</select>
     <label></label><label class="chk"><input type="checkbox" id="s-confirm" ${st.confirm_close_tab ? "checked" : ""}> confirm before closing connected tabs</label>
     <label></label><label class="chk"><input type="checkbox" id="s-logall" ${st.log_all_sessions ? "checked" : ""}> log all sessions</label>

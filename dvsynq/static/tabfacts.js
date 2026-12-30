@@ -133,6 +133,17 @@ function drawLookToggle() {
   b.title = on ? "Clean look: thin tabs with the one fact that matters.\nClick for details: two lines on each tab and the info line" : "Details: all facts on the tabs and the info line.\nClick for the clean look: thin tabs with the one fact that matters";
 }
 $("#look-toggle").onclick = () => setClean(!cleanOn());
+/** SAFE: questions before red commands, before several lines are pasted and before a new production server is trusted. NORMAL: a terminal without them. */
+const safeOn = () => S.settings?.prod_guard !== false;
+const setSafe = guard(async on => {
+  await setSetting({ prod_guard: on }); drawSafeToggle();
+  toast(on ? "SAFE: DVSynq asks before red commands on production or on several terminals, and before it pastes several lines" : "NORMAL: commands and pasted lines go straight to the terminal, also on production", on ? "ok" : "warn", "", 5000);
+});
+function drawSafeToggle() {
+  const b = $("#safe-toggle"), on = safeOn(); b.setAttribute("aria-checked", on); $("span", b).textContent = on ? "SAFE" : "NORMAL"; delete b._title;
+  b.title = on ? "Safe: DVSynq asks before red commands on production or on several terminals, and before it pastes several lines.\nClick for normal: no questions" : "Normal: commands and pasted lines go straight to the terminal, also on production.\nClick for safe: questions before expensive mistakes";
+}
+$("#safe-toggle").onclick = () => setSafe(!safeOn());
 const tabFactMenu = () => { const h = S.settings.tab_hide || []; return [...Object.entries(TAB_FACTS).map(([k, n]) => [ck(!h.includes(k)) + n, async () => { await setSetting({ tab_hide: h.includes(k) ? h.filter(x => x !== k) : [...h, k] }); paintTabs(); }]), "-", ["Show everything", async () => { await setSetting({ tab_hide: [] }); paintTabs(); }], [ck(cleanOn()) + "Clean look: one line, one fact", () => setClean(!cleanOn())]]; };
 function kubeMenu(t) {
   const v = kubeNow(t) || {}, copy = s => [`Copy  ${cut(s, 40)}`, () => { clipWrite(s); toast("Copied", "ok", "", 1000); }], open = (title, values = {}) => [title, () => { if (t.id !== S.active) activate(t.id); deck({ title, values }); }];

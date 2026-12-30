@@ -30,7 +30,8 @@
 | Ctrl keys do not reach vim or nano | Turn on **Edit → Pass Ctrl and Alt keys to shell** |
 | A panel disappeared | Open it from **View**, or press **Ctrl+Shift+0** |
 | A command is copied instead of typed | The prompt is not free, holds text already, or does not end in `$`, `#`, `%`, `>` or `❯`. Paste the command yourself. |
-| No question before a red command | The session is not marked. Right-click the tab and choose **Production system**. See [what the guard cannot see](devops-tools.md#production-guard). |
+| Too many questions before commands or pastes | Click **SAFE** at the top, so that it says **NORMAL**. See [Safe or normal](devops-tools.md#safe-or-normal). |
+| No question before a red command | The switch at the top says **NORMAL**, or the session is not marked. Right-click the tab and choose **Production system**. See [what the guard cannot see](devops-tools.md#production-guard). |
 | X11 programs show nothing | Start an X server such as VcXsrv, and turn on X11 in the session |
 
 ## Files, tunnels and clusters

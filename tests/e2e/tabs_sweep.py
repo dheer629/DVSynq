@@ -364,7 +364,7 @@ async def run(out: Path):
                 await pg.wait_for_timeout(120)
                 low += await js("""((th) => { const lum = c => { const v = c.map(x => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
                     const cv = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), rgb = s => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = s; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data]; };
-                    return [...document.querySelectorAll('.tab .tf, .tab .tf b, #look-toggle')].map(t => { let e = t, bg; while (e && (bg = rgb(getComputedStyle(e).backgroundColor))[3] < 250) e = e.parentElement; const f = rgb(getComputedStyle(t).color); const a = lum(f), b = lum(bg);
+                    return [...document.querySelectorAll('.tab .tf, .tab .tf b, #look-toggle, #safe-toggle')].map(t => { let e = t, bg; while (e && (bg = rgb(getComputedStyle(e).backgroundColor))[3] < 250) e = e.parentElement; const f = rgb(getComputedStyle(t).color); const a = lum(f), b = lum(bg);
                       return [th, t.className || t.tagName, +((Math.max(a, b) + .05) / (Math.min(a, b) + .05)).toFixed(2)]; }).filter(x => x[2] < 4.5); })""" + f"('{th}')")
             S(r, "the text can be read in every theme", not low, low[:6])
             await js("setTheme('dvsynq', 'auto')")

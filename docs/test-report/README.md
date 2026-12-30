@@ -1,8 +1,8 @@
-# Test report: DVSynq 1.7.0
+# Test report: DVSynq 1.7.1
 
-**411 of 412 test cases passed**, 0 failed, 1 skipped. 2534 single results were checked.
+**412 of 413 test cases passed**, 0 failed, 1 skipped. 2548 single results were checked.
 
-Run on 2026-12-30 10:30 on Linux, after commit `6961200`. Unit tests: 1147 passed, 4 skipped.
+Run on 2026-12-30 12:18 on Linux, after commit `7adc053`. Unit tests: 1148 passed, 4 skipped.
 
 - [Feature list](features.md): every menu entry, setting, shortcut, AI tool and command
 - [test-cases.csv](test-cases.csv): all test cases with steps and results, for Excel or a test management tool
@@ -11,7 +11,7 @@ Run on 2026-12-30 10:30 on Linux, after commit `6961200`. Unit tests: 1147 passe
 
 | Area | Test cases | Results checked | Passed | Failed | Skipped |
 |---|---|---|---|---|---|
-| [Start, look and window](start-look-and-window.md) | 59 | 386 | 59 | 0 | 0 |
+| [Start, look and window](start-look-and-window.md) | 59 | 388 | 59 | 0 | 0 |
 | [Keys on every button and option](keys-on-every-button-and-option.md) | 15 | 190 | 15 | 0 | 0 |
 | [Screenshots and exports in every type](screenshots-and-exports-in-every-type.md) | 6 | 47 | 6 | 0 | 0 |
 | [Sessions and settings](sessions-and-settings.md) | 30 | 139 | 30 | 0 | 0 |
@@ -35,7 +35,7 @@ Run on 2026-12-30 10:30 on Linux, after commit `6961200`. Unit tests: 1147 passe
 | [AI assistant: every tool](ai-assistant-every-tool.md) | 19 | 133 | 19 | 0 | 0 |
 | [AI providers](ai-providers.md) | 6 | 51 | 6 | 0 | 0 |
 | [Command line](command-line.md) | 8 | 48 | 8 | 0 | 0 |
-| [Slim window](slim-window.md) | 41 | 304 | 41 | 0 | 0 |
+| [Slim window](slim-window.md) | 42 | 316 | 42 | 0 | 0 |
 
 ## How complete the tests are
 
@@ -45,7 +45,7 @@ Measured while the tests ran, not estimated:
 |---|---|
 | Tools of the AI assistant | 77 of 77 (100%) |
 | API addresses | 93 of 103 (90%) |
-| Functions of the interface | 2524 of 2761 (91%) |
+| Functions of the interface | 2530 of 2767 (91%) |
 
 The rest is mostly error handling, rare cases and shortcuts to functions that a test reached another way. The addresses not reached are browser sign-ins with real provider accounts, the Windows file window, and a few that only scripts use. Unit tests cover the sign-ins against a local server.
 

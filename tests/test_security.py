@@ -426,6 +426,20 @@ def test_what_leaves_needs_a_yes():
     assert PROD_CONTEXT.search("kubectl --context london-prod get po") and not PROD_CONTEXT.search("kubectl --context product-lab get po")
 
 
+def test_the_ai_cannot_turn_the_questions_off(store):
+    async def go():
+        core = App(store)
+        await core.startup()
+        tool = core.agent.tools["settings"].fn
+        bad = await tool({"prod_guard": False, "host_keys": "show", "putty_path": "x.exe"})
+        ok = await tool({"font_size": 15, "prod_guard": False})
+        await core.shutdown()
+        return bad, ok
+    bad, ok = asyncio.new_event_loop().run_until_complete(go())
+    assert "Only the user" in bad["error"] and ok.get("ok") and store.settings["font_size"] == 15
+    assert store.settings["prod_guard"] is True and not store.settings["putty_path"]
+
+
 def test_a_page_cannot_lead_inside(monkeypatch):
     async def go():
         async def hop(req):

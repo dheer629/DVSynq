@@ -121,6 +121,7 @@ const ACTIONS = {
   resetView: ["View", "⟲ Reset view to default", "Put all panels back in their place", () => resetLayout(), { k: "Ctrl+Shift+0" }],
   theme: ["View", "◐ Theme…", "Light and dark themes for window and terminal", () => themeDlg(), { w: "colours dark light" }],
   cleanLook: ["View", "Clean look", "Thin tabs with the one fact that matters, no info line. The same as the switch at the top", () => setClean(!cleanOn()), { on: () => cleanOn(), w: "minimal simple thin tabs details compact slim" }],
+  safeMode: ["View", "Safety questions", "Ask before red commands on production or on several terminals, and before several lines are pasted. Off: a normal terminal. The same as the switch at the top", () => setSafe(!safeOn()), { on: () => safeOn(), w: "safe normal guard production paste confirm ask disable" }],
   infoLine: ["View", "Info line", "Facts above the terminal: user, folder, Kubernetes, last command, errors, tunnels. Right-click it to choose", () => setInfoLine(!infoOn()), { on: () => infoOn(), w: "header status geek hud exit code" }],
   futuristic: ["View", "Futuristic look", "Frame and glow around the terminal, in the themes that have it", () => setFuture(S.settings.futuristic === false), { on: () => S.settings.futuristic !== false }],
   treeHosts: ["View", "Always show host/IP in the session tree", "Otherwise only when you point at a session", () => setSetting({ tree_hosts: !S.settings.tree_hosts }), { on: () => !!S.settings.tree_hosts }],

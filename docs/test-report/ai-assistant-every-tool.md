@@ -27,7 +27,7 @@
 
 ## TC-340 Tools: open, connect, duplicate, reconnect, close tabs
 
-**✅ Passed** · 4.2 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -143,7 +143,7 @@
 
 ## TC-345 Tools: Kubernetes health and pod logs
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -159,7 +159,7 @@
 
 ## TC-346 Tools: network checks, tunnels, Tunnel Doctor and fix
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 3.6 s
 
 **Steps**
 
@@ -186,7 +186,7 @@
 
 ## TC-347 Tools: files on the server (SFTP) and copies both ways
 
-**✅ Passed** · 4.9 s
+**✅ Passed** · 4.6 s
 
 **Steps**
 
@@ -210,7 +210,7 @@
 
 ## TC-348 Tools: files on this PC
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -229,7 +229,7 @@
 
 ## TC-349 Tools: attachments, pictures, screen
 
-**✅ Passed** · 3.3 s
+**✅ Passed** · 3.5 s
 
 **Steps**
 
@@ -251,7 +251,7 @@
 
 ## TC-350 Tools: snippets, macros, scripts, layouts, settings, programs
 
-**✅ Passed** · 5.7 s
+**✅ Passed** · 5.6 s
 
 **Steps**
 
@@ -349,7 +349,7 @@
 
 ## TC-355 AI helper: Tunnel doctor chip (real sshd probe, port conflict)
 
-**✅ Passed** · 2.9 s
+**✅ Passed** · 3.0 s
 
 **Steps**
 

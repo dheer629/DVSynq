@@ -151,7 +151,7 @@
 
 ## TC-328 On again: chat, settings and panel as before
 
-**✅ Passed** · 9.8 s
+**✅ Passed** · 9.6 s
 
 **Steps**
 

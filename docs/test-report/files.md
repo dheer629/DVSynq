@@ -145,7 +145,7 @@
 
 ## TC-182 File transfer: multi-select, Upload ->, overwrite confirm, Ctrl+C and Ctrl+V
 
-**✅ Passed** · 5.7 s
+**✅ Passed** · 5.8 s
 
 **Steps**
 
@@ -165,7 +165,7 @@
 
 ## TC-183 File transfer: double-click navigation, New folder, drop from Explorer, drag out to Explorer
 
-**✅ Passed** · 6.3 s
+**✅ Passed** · 6.4 s
 
 **Steps**
 
@@ -221,7 +221,7 @@
 
 ## TC-186 Transfer panel: Up, path box, drop files, Ctrl+S in the editor
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 

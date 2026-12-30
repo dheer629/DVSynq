@@ -20,7 +20,7 @@
 
 ## TC-002 Brand: home screen (logo, tagline, Import / Export / New session)
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -39,7 +39,7 @@
 
 ## TC-003 Brand: subtle toolbar + status bar (name and LinkedIn only in About)
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.1 s
 
 **Steps**
 
@@ -48,7 +48,7 @@
 
 **Checked results**
 
-- ✅ status bar: just 'DVSynq AI v1.7.0' (opens About)
+- ✅ status bar: just 'DVSynq AI v1.7.1' (opens About)
 - ✅ toolbar: no name or LinkedIn; Import and Export visible with their words
 - ✅ toolbar module buttons: Brain, Transfer, Kube, Pulse, Memory
 - ✅ every toolbar control fits and nothing overlaps
@@ -69,7 +69,7 @@
 
 **Checked results**
 
-- ✅ About shows v1.7.0
+- ✅ About shows v1.7.1
 - ✅ About shows Data folder
 - ✅ About shows Dheeraj Vishwakarma
 - ✅ and no table of invented product names
@@ -610,7 +610,7 @@
 
 ## TC-034 System theme follows Windows light/dark mode live (white CLI in light mode)
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.3 s
 
 **Steps**
 
@@ -791,7 +791,7 @@
 
 ## TC-044 Menu Edit: every entry
 
-**✅ Passed** · 6.3 s
+**✅ Passed** · 6.5 s
 
 **Steps**
 
@@ -818,7 +818,7 @@
 
 ## TC-045 Menu Session: every entry
 
-**✅ Passed** · 6.1 s
+**✅ Passed** · 6.2 s
 
 **Steps**
 
@@ -894,7 +894,7 @@
 
 ## TC-047 Menu Tools: every entry
 
-**✅ Passed** · 21.0 s
+**✅ Passed** · 21.1 s
 
 **Steps**
 
@@ -950,7 +950,7 @@
 
 ## TC-048 Menu AI: every entry
 
-**✅ Passed** · 3.3 s
+**✅ Passed** · 3.4 s
 
 **Steps**
 
@@ -971,7 +971,7 @@
 
 ## TC-049 Menu Window: every entry
 
-**✅ Passed** · 7.5 s
+**✅ Passed** · 7.9 s
 
 **Steps**
 
@@ -1000,6 +1000,8 @@
 - ✅ Tools > Check a certificate…
 - ✅ Clean look: on
 - ✅ Clean look: off
+- ✅ Safety questions: off
+- ✅ Safety questions: on
 - ✅ File > Print… prints the terminal
 - ✅ Window > Close all tabs asks, then closes
 
@@ -1063,11 +1065,11 @@
 
 **Checked results**
 
-- ✅ all 113 actions of the running app were used, from a menu or from the box
+- ✅ all 114 actions of the running app were used, from a menu or from the box
 
 ## TC-053 Command palette (Ctrl+Shift+P)
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -1084,7 +1086,7 @@
 
 ## TC-054 Command palette: every entry runs
 
-**✅ Passed** · 19.0 s
+**✅ Passed** · 19.8 s
 
 **Steps**
 
@@ -1097,7 +1099,7 @@
 
 - ✅ the box knows sessions, open tabs, actions, commands, documents, layouts, themes and panels
 - ✅ the entry turns AI off
-- ✅ 207 entries run without an error
+- ✅ 208 entries run without an error
 - ✅ typing 'nord window' and Enter
 - ✅ typing 'dvsynq brand window' and Enter
 - ✅ a session opens from the palette
@@ -1122,7 +1124,7 @@
 
 ## TC-056 Keyboard shortcuts: every one in the shortcut list
 
-**✅ Passed** · 30.4 s
+**✅ Passed** · 30.7 s
 
 **Steps**
 
@@ -1202,7 +1204,7 @@
 
 ## TC-058 Quick-access toolbar: every button and the search results buttons
 
-**✅ Passed** · 7.0 s
+**✅ Passed** · 7.3 s
 
 **Steps**
 

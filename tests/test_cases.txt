@@ -463,3 +463,4 @@ security|A configuration file|Import a file that turns protections off and start
 security|A paste that|Paste text with hidden characters and an early end mark;Paste four lines with one red command
 security|Red commands on production|Answer with Enter, yes and the name of the system;Use kubectl without context, with a context and with --dry-run
 security|A red command for several|Send it to two terminals;Answer with Enter, yes and 2
+security|The switch SAFE|Click the switch at the top;Run a red command on production and paste two lines;Connect to a new server and to one with a changed key;Reload the window;Click the switch again

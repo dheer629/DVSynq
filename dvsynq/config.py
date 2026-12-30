@@ -87,7 +87,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "start_minimal": True,            # every start: menus + quick connect + sessions + terminals only
     "settings_rev": 3,
     "tree_hosts": False,      # session tree shows host/IP on hover only (View -> Always show host/IP)
-    "prod_guard": True,       # ask before a red command is sent to a production system
+    "prod_guard": True,       # the switch SAFE / NORMAL: questions before red commands, pastes of several lines, new production servers
     "host_keys": "prod",      # a server never seen before: prod = ask for production systems, ask = always ask, show = trust and show its key
     "info_line": None,        # line of facts above each terminal (View -> Info line); None = as the futuristic look, for settings from before 1.3
     "clean_look": False,      # the switch at the top: thin tabs with one fact, no info line

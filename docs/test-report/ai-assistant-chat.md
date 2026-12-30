@@ -46,7 +46,7 @@
 
 ## TC-262 Send now interrupts and redirects
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -61,7 +61,7 @@
 
 ## TC-263 Stop pauses the queue, Resume continues
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -78,7 +78,7 @@
 
 ## TC-264 Edit any message, keep every version
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -112,7 +112,7 @@
 
 ## TC-266 Two windows stay in step
 
-**✅ Passed** · 2.4 s
+**✅ Passed** · 2.3 s
 
 **Steps**
 
@@ -126,7 +126,7 @@
 
 ## TC-267 Conversations: rename, star, search, open; model picker
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -160,7 +160,7 @@
 
 ## TC-269 Two real SSH tabs (ALPHA / BRAVO) with pod output
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -297,7 +297,7 @@
 
 ## TC-277 Attachments (image + log) and text-only model fallback
 
-**✅ Passed** · 3.4 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -384,7 +384,7 @@
 
 ## TC-282 Chat: drop, paste and remove files, copy, regenerate, MOP, save
 
-**✅ Passed** · 3.0 s
+**✅ Passed** · 3.2 s
 
 **Steps**
 

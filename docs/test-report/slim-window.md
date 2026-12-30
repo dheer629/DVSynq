@@ -1,6 +1,6 @@
 # Slim window
 
-[Test report](README.md) · 41 test cases
+[Test report](README.md) · 42 test cases
 
 ## TC-372 The default window has few controls
 
@@ -25,7 +25,7 @@
 
 ## TC-373 Start on a slow PC
 
-**✅ Passed** · 28.6 s
+**✅ Passed** · 28.5 s
 
 **Steps**
 
@@ -151,7 +151,7 @@
 
 ## TC-378 One window for one job
 
-**✅ Passed** · 5.2 s
+**✅ Passed** · 5.1 s
 
 **Steps**
 
@@ -181,7 +181,7 @@
 
 ## TC-379 Diagnose: one window
 
-**✅ Passed** · 2.5 s
+**✅ Passed** · 2.4 s
 
 **Steps**
 
@@ -209,7 +209,7 @@
 
 ## TC-380 Multi-tab: type, collect or mirror
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 
@@ -232,7 +232,7 @@
 
 ## TC-381 Bars come back when wanted, old layouts are taken over
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -256,7 +256,7 @@
 
 ## TC-382 Small and large windows
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -331,7 +331,7 @@
 
 ## TC-385 Every name of version 1.1.56 finds its feature
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -346,7 +346,7 @@
 
 ## TC-386 Prompts of all Oh My Zsh themes in a real repository
 
-**✅ Passed** · 195.8 s
+**✅ Passed** · 196.2 s
 
 **Steps**
 
@@ -356,7 +356,7 @@
 
 **Checked results**
 
-- ✅ 143 real zsh themes: the prompt is found in 93, user in 16, folder in 28, branch in 32
+- ✅ 143 real zsh themes: the prompt is found in 93, user in 16, folder in 29, branch in 32
 - ✅ the typed command is read right in all 93, never mixed with the prompt or text on its right
 - ✅ never a wrong user, host, folder, branch or ROOT
 
@@ -380,7 +380,7 @@
 
 ## TC-388 Screens of real programs, compared with tmux
 
-**✅ Passed** · 36.2 s
+**✅ Passed** · 36.5 s
 
 **Steps**
 
@@ -403,7 +403,7 @@
 
 ## TC-389 A real documentation tree with many small files, both ways
 
-**✅ Passed** · 10.0 s
+**✅ Passed** · 9.8 s
 
 **Steps**
 
@@ -436,7 +436,7 @@
 
 ## TC-391 Knowledge: the real Kubernetes documentation
 
-**✅ Passed** · 11.7 s
+**✅ Passed** · 13.7 s
 
 **Steps**
 
@@ -449,7 +449,7 @@
 - ✅ 1792 real pages are read in 4.7 s
 - ✅ one more document: found after 0.2 s
 - ✅ search for the title of 300 pages: the page itself is among the first three for 300, first for 298
-- ✅ the slowest search takes 0.11 s
+- ✅ the slowest search takes 0.09 s
 
 ![TC-391: Knowledge: the real Kubernetes documentation](images/tc-391.webp)
 
@@ -471,7 +471,7 @@
 
 ## TC-393 Context on the tab: from the output of commands
 
-**✅ Passed** · 8.8 s
+**✅ Passed** · 8.9 s
 
 **Steps**
 
@@ -527,7 +527,7 @@
 
 ## TC-395 Context on the tab: other shells, prompts and odd cases
 
-**✅ Passed** · 15.3 s
+**✅ Passed** · 15.4 s
 
 **Steps**
 
@@ -612,7 +612,7 @@
 
 ## TC-398 Live tabs: readable in every theme
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -626,7 +626,7 @@
 
 ## TC-399 Health sweep: nothing looks healthy that was not checked
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -696,7 +696,7 @@
 
 ## TC-402 Certificate of an address
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.3 s
 
 **Steps**
 
@@ -796,7 +796,7 @@
 
 ## TC-407 Text of a server never becomes code
 
-**✅ Passed** · 5.8 s
+**✅ Passed** · 5.7 s
 
 **Steps**
 
@@ -816,7 +816,7 @@
 
 ## TC-408 A new server key and a changed one
 
-**✅ Passed** · 4.8 s
+**✅ Passed** · 4.9 s
 
 **Steps**
 
@@ -860,7 +860,7 @@
 
 ## TC-410 A paste that is not what it looks like
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -900,7 +900,7 @@
 
 ## TC-412 A red command for several terminals
 
-**✅ Passed** · 3.6 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -915,3 +915,32 @@
 - ✅ the terminals are named
 
 ![TC-412: A red command for several terminals](images/tc-412.webp)
+
+## TC-413 The switch SAFE / NORMAL
+
+**✅ Passed** · 7.4 s
+
+**Steps**
+
+1. Click the switch at the top
+2. Run a red command on production and paste two lines
+3. Connect to a new server and to one with a changed key
+4. Reload the window
+5. Click the switch again
+
+**Checked results**
+
+- ✅ it says SAFE at first
+- ✅ one click: NORMAL, and it is saved
+- ✅ a red command on production runs without a question
+- ✅ several lines are pasted at once, as in PuTTY
+- ✅ hidden characters are still taken out
+- ✅ a new production server connects and shows its key
+- ✅ a CHANGED key still stops the connection
+- ✅ it stays NORMAL after a restart of the window
+- ✅ SAFE again: it asks
+- ✅ window 1500 wide: the switches cover nothing
+- ✅ window 1000 wide: the switches cover nothing
+- ✅ window 900 wide: the switches cover nothing
+
+![TC-413: The switch SAFE / NORMAL](images/tc-413.webp)
