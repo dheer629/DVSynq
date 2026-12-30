@@ -304,6 +304,14 @@ jobs:
           rc=$?
           sudo chown -R "$USER" e2e_out
           exit $rc
+      - name: Files and tunnels without surprises (editing, renaming, dropping, two remote tunnels, every menu action)
+        if: always()
+        run: |
+          set +e
+          sudo -E env "PATH=$PATH" python tests/e2e/files_sweep.py --out e2e_out/files
+          rc=$?
+          sudo chown -R "$USER" e2e_out
+          exit $rc
       - name: Screenshots and chat export
         if: always()
         run: |
@@ -406,7 +414,7 @@ jobs:
           import json, os
           from pathlib import Path
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
-              for suite in ('security', 'hover', 'realguard', 'ui', 'security', 'complete', 'brain_tools', 'ai', 'chat', 'capture', 'keys', 'export', 'features', 'dvsynq', 'tunnels', 'tunnel_matrix', 'npp_ocr', 'rag'):
+              for suite in ('security', 'hover', 'realguard', 'files', 'ui', 'security', 'complete', 'brain_tools', 'ai', 'chat', 'capture', 'keys', 'export', 'features', 'dvsynq', 'tunnels', 'tunnel_matrix', 'npp_ocr', 'rag'):
                   data = json.loads((Path('e2e_out') / suite / 'ui_results.json').read_text())
                   steps = data['steps']
                   checks = [c for step in steps for c in step['checks']]

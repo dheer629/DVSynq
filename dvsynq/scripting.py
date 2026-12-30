@@ -31,6 +31,7 @@ class ScriptAPI:
         self._run_id = run_id
         self.cancelled = False
         self.lines: list[str] = []
+        self._from: dict[str, int] = {}          # per tab: where wait_for looks from, so that an answer which came quickly is not missed
 
     def _call(self, coro, timeout: float | None = None):
         fut = asyncio.run_coroutine_threadsafe(coro, self._loop)
@@ -91,6 +92,7 @@ class ScriptAPI:
             if result.get("error"):
                 raise RuntimeError(result["error"])
             return
+        self._from[t.id] = t.stream_end
         self._loop.call_soon_threadsafe(self._app.tabs.write, t, text)
 
     def sendline(self, tab: str, text: str) -> None:
@@ -101,7 +103,8 @@ class ScriptAPI:
         t = self._tab(tab)
 
         async def go():
-            m, _, _ = await self._app.tabs.wait_for(t, pattern, timeout)
+            m, _, end = await self._app.tabs.wait_for(t, pattern, timeout, since=self._from.get(t.id))
+            self._from[t.id] = end
             return m.group(0)
         try:
             return self._call(go(), timeout + 5)
@@ -129,7 +132,7 @@ class ScriptAPI:
         end = time.time() + s
         while time.time() < end:
             self._check()
-            time.sleep(min(0.2, end - time.time()))
+            time.sleep(max(0.0, min(0.2, end - time.time())))
 
     def prompt(self, _msg: str) -> str:
         return ""

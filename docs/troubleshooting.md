@@ -14,6 +14,8 @@
 | Symptom | What to do |
 |---|---|
 | Authentication failed | Check the user name first. For cloud servers, see [the user of each image](sessions.md#keys-and-cloud-servers). |
+| The server asks for a code | Type it in the terminal. See [Second factor](sessions.md#second-factor). |
+| "The server also asks for …" | The command line and standalone tunnels cannot answer questions. Open the session in a tab. |
 | "Server accepts only keys" | Set a key in **Change Settings → SSH → Auth** |
 | The host key changed | Stop. Ask the owner of the server whether it was rebuilt. If so, connect again and type `replace`. See [The key of a server](sessions.md#the-key-of-a-server). |
 | "The program from the imported file was not started" | Connect again, read the program, and type `yes` if you want it |
@@ -26,6 +28,7 @@
 
 | Symptom | What to do |
 |---|---|
+| PowerShell, cmd or Git Bash closes at once | Update to 1.9.0 or later |
 | Strange characters | Set the encoding of the session. Older devices may need `latin-1`. |
 | Ctrl keys do not reach vim or nano | Turn on **Edit → Pass Ctrl and Alt keys to shell** |
 | A panel disappeared | Open it from **View**, or press **Ctrl+Shift+0** |
@@ -39,6 +42,7 @@
 | Symptom | What to do |
 |---|---|
 | SFTP is not available | Choose **Auto** or **SCP** in Transfer |
+| The file panel waits for ever | Update to 1.9.0 or later |
 | Permission denied | Your account may not write there. Copy to a folder you own first. |
 | A tunnel does not start | Choose **Diagnose** in the Tunnels panel. See [Repair a tunnel](tunnels.md#repair-a-tunnel). |
 | Kubernetes says "Forbidden" | Your account lacks the permission. See [Missing permissions](kubernetes-and-monitoring.md#missing-permissions). |

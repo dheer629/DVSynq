@@ -17,7 +17,8 @@ async function api(path, opts = {}) {
   const r = await fetch(path, o);
   const ct = r.headers.get("Content-Type") || "";
   const d = ct.includes("json") ? await r.json() : await r.text();
-  if (!r.ok || (d && d.error && opts.throws !== false)) throw new Error((d && d.error) || r.statusText);
+  // throws: false - the caller reads the error itself, also with a status such as 409 "already exists"
+  if (d && d.error ? opts.throws !== false : !r.ok) throw new Error((d && d.error) || r.statusText);
   return d;
 }
 const post = (p, b) => api(p, { body: b ?? {} });
@@ -977,7 +978,7 @@ function modal(title, html, buttons = [], opt = {}) {
   const ov = document.createElement("div"); ov.className = "overlay";
   ov.innerHTML = `<div class="modal ${opt.wide ? "wide" : ""} ${opt.cls || ""}"><div class="mh">${title}<span class="grow"></span><button class="icon" data-close>✕</button></div><div class="mb">${html}</div>${buttons.length ? `<div class="mf"></div>` : ""}</div>`;
   const before = document.activeElement;
-  const close = () => { ov.remove(); opt.onclose && opt.onclose(); if (before?.isConnected && before !== document.body && (!document.activeElement || document.activeElement === document.body)) before.focus({ preventScroll: true }); };      // the focus goes back to where it was
+  const close = () => { if (opt.stay?.()) return; ov.remove(); opt.onclose && opt.onclose(); if (before?.isConnected && before !== document.body && (!document.activeElement || document.activeElement === document.body)) before.focus({ preventScroll: true }); };      // the focus goes back to where it was
   ov.addEventListener("mousedown", e => { if (e.target === ov) close(); });
   $("[data-close]", ov).onclick = close;
   for (const [label, cls, fn, ai] of buttons) {
@@ -1431,7 +1432,10 @@ $("#sftp-list").addEventListener("click", guard(async e => {
   if (!a) { xfSelect("remote", name, e); return; }        // WinSCP: click selects, double-click opens / transfers
   if (a === "dl") window.open(`/api/sftp/${tid}/download?path=${encodeURIComponent(p)}${via('&')}`);
   if (a === "edit") editRemote(tid, p);
-  if (a === "tail") { activate(tid); sendText(`tail -n 200 -f '${p}'\r`); }
+  if (a === "tail") {
+    if (/[\x00-\x1f\x7f]/.test(p)) return toast("The name of this file has control characters. It is not typed into the terminal.", "warn");
+    activate(tid); sendText(`tail -n 200 -f -- ${shellQuote(p)}\r`);              // the name comes from the server: it must stay one word
+  }
   if (a === "ai") askAgent(`Analyze log file ${p} on tab ${tid} with log_digest, then explain the top problems with evidence and fixes.`);
   if (a === "ren") {
     const n = prompt("New name", name); if (!n) return;
@@ -1447,12 +1451,23 @@ $("#sftp-up").onclick = () => { S.sftp.path = S.sftp.path.replace(/\/[^/]*$/, ""
 $("#sftp-refresh").onclick = renderSftp;
 const showSftpPath = pathField("#sftp-path", () => S.sftp.path, v => { S.sftp.path = v; renderSftp(); });
 $("#sftp-mkdir").onclick = guard(async () => { const n = prompt("Folder name"); if (n) { await post(`/api/sftp/${S.sftp.tab}/op${via('?')}`, { action: "mkdir", path: sjoin(n) }); renderSftp(); } });
+// files out of an Explorer drop. A folder comes as a "file" that cannot be read: say so instead of failing
+function droppedFiles(dt) {
+  const dirs = new Set([...dt.items].map(i => i.webkitGetAsEntry?.()).filter(x => x?.isDirectory).map(x => x.name));
+  if (dirs.size) toast(`Folders are not copied this way: ${[...dirs].join(", ")}. Open the folder on the This PC side and use Upload`, "warn");
+  return [...dt.files].filter(f => !dirs.has(f.name));
+}
 async function uploadFiles(files) {
-  if (!S.sftp.tab) return toast("No SFTP tab", "warn");
+  const tab = S.sftp.tab, dir = S.sftp.path;      // fixed now: you may switch to another tab during the upload
+  if (!tab) return toast("No SFTP tab", "warn");
+  if (!files.length) return;
+  const have = new Set(((await api(`/api/sftp/${tab}/list?path=${encodeURIComponent(dir)}${via('&')}`)).entries || []).map(x => x.name)), old = files.filter(f => have.has(f.name));
+  if (old.length && !confirm(`${old.length} file(s) already exist in ${dir} on ${S.tabs.get(tab)?.info.title || "the server"}:\n\n${old.slice(0, 8).map(f => f.name).join("\n")}${old.length > 8 ? "\n…" : ""}\n\nOverwrite them?`))
+    return toast("Upload cancelled - nothing was overwritten", "warn");
   for (const f of files) {
-    const fd = new FormData(); fd.append("path", S.sftp.path); fd.append("file", f, f.name);
+    const fd = new FormData(); fd.append("path", dir); fd.append("file", f, f.name);
     toast(`Uploading ${f.name}…`);
-    await api(`/api/sftp/${S.sftp.tab}/upload${via('?')}`, { body: fd });
+    await api(`/api/sftp/${tab}/upload${via('?')}`, { body: fd });
   }
   toast(`Uploaded ${files.length} file(s)`, "ok"); renderSftp();
 }
@@ -1460,12 +1475,23 @@ $("#sftp-upload").onchange = guard(async e => { await uploadFiles([...e.target.f
 const sl = $("#sftp-list");
 sl.addEventListener("dragover", e => { e.preventDefault(); sl.classList.add("dragover"); });
 sl.addEventListener("dragleave", () => sl.classList.remove("dragover"));
-sl.addEventListener("drop", guard(async e => { e.preventDefault(); sl.classList.remove("dragover"); await uploadFiles([...e.dataTransfer.files]); }));
+sl.addEventListener("drop", guard(async e => { e.preventDefault(); sl.classList.remove("dragover"); await uploadFiles(droppedFiles(e.dataTransfer)); }));
 async function editRemote(tid, p) {
   const d = await api(`/api/sftp/${tid}/read?path=${encodeURIComponent(p)}${via('&')}`);
-  const m = modal(`✎ ${esc(p)}`, `${d.truncated ? '<p class="fail-t">File truncated at 5 MB - saving is disabled.</p>' : ""}<textarea id="ed" style="width:100%;height:60vh" spellcheck="false">${esc(d.content)}</textarea>`,
-    d.truncated ? [] : [["Save (Ctrl+S)", "primary", async () => { await post(`/api/sftp/${tid}/write${via('?')}`, { path: p, content: $("#ed").value }); toast("Saved " + p, "ok"); return false; }]], { wide: true });
-  $("#ed", m.el).onkeydown = e => { if (e.ctrlKey && e.key === "s") { e.preventDefault(); $(".mf .primary", m.el)?.click(); } };
+  const why = d.truncated ? "Only the first 5 MB are shown. Saving is disabled." : d.binary ? "This is not a text file. Saving is disabled, it would destroy the file." : "";
+  const about = [d.encoding === "latin-1" ? "not UTF-8, saved in its own encoding" : "", d.crlf ? "Windows line ends, they stay" : "", d.mixed ? "mixed line ends: saving makes them all the same" : ""].filter(Boolean).join(" · ");
+  let sha = d.sha;
+  const save = async again => {
+    const r = await api(`/api/sftp/${tid}/write${via('?')}`, { body: { path: p, content: ed.value, encoding: d.encoding, crlf: d.crlf, sha: again ? "" : sha }, throws: false });
+    if (r.changed) return confirm(`${r.error}. Overwrite the other change?`) ? save(true) : false;
+    if (r.error) { toast(r.error, "error"); return false; }
+    sha = r.sha; was = ed.value; toast("Saved " + p, "ok"); return false;
+  };
+  const m = modal(`✎ ${esc(p)}`, `${why ? `<p class="fail-t">${why}</p>` : ""}${about && !why ? `<p class="muted small">${about}</p>` : ""}<textarea id="ed" style="width:100%;height:60vh" spellcheck="false"${why ? " readonly" : ""}></textarea>`,
+    why ? [] : [["Save (Ctrl+S)", "primary", () => save()]], { wide: true, stay: () => ed.value !== was && !confirm("Close without saving your changes?") });
+  const ed = $("#ed", m.el);
+  ed.value = d.content; let was = ed.value; ed.setSelectionRange(0, 0);
+  ed.onkeydown = e => { if (e.ctrlKey && e.key === "s") { e.preventDefault(); $(".mf .primary", m.el)?.click(); } };
 }
 
 // ---- KB

@@ -38,7 +38,7 @@ tunnel state. Warn at load 1.0/CPU, 85% memory or disk; critical at 2.0/CPU or 9
 ## File transfer (SFTP and SCP) - WinSCP style
 Two panes: Local (this PC) and Remote (the tab's host). Drag files/folders between them (recursive), drop files from Explorer onto either
 pane, drag remote files out to Explorer. Ctrl/Shift multi-select, Upload -> / <- Download buttons, Ctrl+C then Ctrl+V on the other side, F2 rename, Del delete, F5 refresh, double-click to open a folder or
-transfer a file. Wide view docks Transfer full-width. Existing files are never overwritten without asking.
+transfer a file. Wide view docks Transfer full-width. Existing files are never overwritten without asking, also when files are dropped from Explorer or renamed.
 Protocol selector: Auto (SFTP; asks before it uses SCP when the server has no SFTP subsystem), SFTP, or SCP.
 CLI: `dvsynq sftp web-01 ls|get|put ...`, `dvsynq scp ...` forces SCP.
 
@@ -121,7 +121,7 @@ Tools → Commands → Scripts. Python scripts with the `dt` object:
 Scripts are stored in `%APPDATA%\DVSynq\scripts`.
 
 ## SFTP browser
-Open it with Ctrl+Shift+8, or let it open with every SSH tab (Settings). Navigate, upload (button or drag files in), download, rename, delete, mkdir, chmod, open a file in the built-in editor (Ctrl+S saves back), "Tail in terminal", "Analyze with AI".
+Open it with Ctrl+Shift+8, or let it open with every SSH tab (Settings). Navigate, upload (button or drag files in), download, rename, delete, mkdir, chmod, open a file in the built-in editor (Ctrl+S saves back; encoding and line ends stay, and it asks when somebody else changed the file meanwhile), "Tail in terminal", "Analyze with AI".
 
 ## Tunnels (MobaSSHTunnel)
 Sidebar → Tunnels. Types: Local (-L), Remote (-R), Dynamic SOCKS5 (-D). Start/stop, autostart at launch, Diagnose (Tunnel Doctor). Tunnels can also be attached to a session (start with the tab).

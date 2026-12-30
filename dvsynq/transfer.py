@@ -6,6 +6,7 @@ subsystem. Progress is reported per file; nothing is overwritten unless the call
 from __future__ import annotations
 
 import collections
+import hashlib
 import os
 import posixpath
 import shutil
@@ -22,6 +23,38 @@ IS_WINDOWS = sys.platform.startswith("win")
 
 
 # ====================================================================== local filesystem
+# ---------------------------------------------------------------- the editor for files on a host: what is saved is what was opened, except for your changes
+EDIT_MAX = 5_000_000
+
+
+def sha(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def as_text(data: bytes) -> dict:
+    """The text of a file, and what is needed to write it back byte for byte: encoding, line ends, and a fingerprint to notice changes of others."""
+    cut, data = len(data) > EDIT_MAX, data[:EDIT_MAX]
+    enc = "utf-8"
+    try:
+        text = data.decode(enc)
+    except UnicodeDecodeError as e:
+        enc = "utf-8" if cut and e.start > len(data) - 4 else "latin-1"           # latin-1 keeps every byte
+        text = data.decode(enc, "replace" if enc == "utf-8" else "strict")
+    crlf, lf = text.count("\r\n"), text.count("\n")
+    return {"content": text.replace("\r\n", "\n").replace("\r", "\n"), "truncated": cut, "encoding": enc, "binary": b"\0" in data, "sha": sha(data),
+            "crlf": bool(crlf) and crlf == lf, "mixed": crlf not in (0, lf) or text.count("\r") > crlf}
+
+
+def from_text(text: str, encoding: str, crlf: bool) -> bytes:
+    if encoding not in ("utf-8", "latin-1"):
+        raise ValueError("unknown encoding")
+    text = text.replace("\r\n", "\n")
+    try:
+        return (text.replace("\n", "\r\n") if crlf else text).encode(encoding)
+    except UnicodeEncodeError as e:
+        raise ValueError(f"This file is not UTF-8, and its encoding has no “{text[e.start] if not crlf else e.object[e.start]}”. Remove this character, or save the file under another name as UTF-8") from None
+
+
 def places() -> dict:
     home = Path.home()
     out = {"Home": str(home)}

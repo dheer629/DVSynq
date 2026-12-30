@@ -48,7 +48,7 @@
 
 ## TC-061 Right-click menus: an underlined letter on every entry
 
-**✅ Passed** · 5.1 s
+**✅ Passed** · 5.2 s
 
 **Steps**
 
@@ -114,7 +114,7 @@
 
 ## TC-063 Alt: a key on every button and field
 
-**✅ Passed** · 5.7 s
+**✅ Passed** · 5.8 s
 
 **Steps**
 
@@ -144,7 +144,7 @@
 
 ## TC-064 Alt in dialogs: a key on every option
 
-**✅ Passed** · 9.0 s
+**✅ Passed** · 9.2 s
 
 **Steps**
 
@@ -334,7 +334,7 @@
 
 ## TC-070 F5, F6, F10, F11, Shift+F10, menu key, scrolling
 
-**✅ Passed** · 7.9 s
+**✅ Passed** · 8.0 s
 
 **Steps**
 
@@ -359,7 +359,7 @@
 
 ## TC-071 Print, save as, close and reopen
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -381,7 +381,7 @@
 
 ## TC-072 Keys are readable in every theme
 
-**✅ Passed** · 11.9 s
+**✅ Passed** · 11.8 s
 
 **Steps**
 
@@ -396,7 +396,7 @@
 
 ## TC-073 Every shortcut does what it did before
 
-**✅ Passed** · 101.9 s
+**✅ Passed** · 102.4 s
 
 **Steps**
 

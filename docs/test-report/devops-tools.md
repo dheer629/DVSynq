@@ -4,7 +4,7 @@
 
 ## TC-316 Command deck
 
-**✅ Passed** · 4.8 s
+**✅ Passed** · 4.9 s
 
 **Steps**
 
@@ -57,7 +57,7 @@
 
 ## TC-318 Output as a table and as a JSON tree
 
-**✅ Passed** · 10.3 s
+**✅ Passed** · 10.5 s
 
 **Steps**
 
@@ -108,7 +108,7 @@
 - ✅ ... and the whole command is shown, not the part on the screen
 - ✅ also for pasted lines
 - ✅ also from the command bar
-- ✅ the check takes 3 ms
+- ✅ the check takes 2 ms
 - ✅ the question can be turned off in Settings
 - ✅ the mark can be removed
 
@@ -165,13 +165,13 @@
 **Checked results**
 
 - ✅ nothing is sent to the server by itself
-- ✅ 60,000 lines in 0.4 s, and reading the screen takes 51 ms
+- ✅ 60,000 lines in 0.5 s, and reading the screen takes 66 ms
 
 ![TC-322: DevOps features: quiet and quick](images/tc-322.webp)
 
 ## TC-323 Large output: complete, and Ctrl+C works at once
 
-**✅ Passed** · 8.7 s
+**✅ Passed** · 9.1 s
 
 **Steps**
 
@@ -184,7 +184,7 @@
 - ✅ 300,000 lines arrive
 - ✅ no line is missing, twice or out of order
 - ✅ the engine keeps the same lines
-- ✅ Ctrl+C stops an endless log within 5 s (0.5 s)
+- ✅ Ctrl+C stops an endless log within 5 s (0.6 s)
 - ✅ the reader goes on afterwards
 - ✅ and the terminal answers
 - ✅ a minimized window does not hold the server up

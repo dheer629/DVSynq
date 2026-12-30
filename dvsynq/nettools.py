@@ -97,7 +97,7 @@ def excluded_port_ranges() -> list[tuple[int, int]]:
     _EXCL = []
     if IS_WINDOWS:
         try:
-            out = subprocess.run(["netsh", "int", "ipv4", "show", "excludedportrange", "protocol=tcp"], capture_output=True,
+            out = subprocess.run(["netsh", "int", "ipv4", "show", "excludedportrange", "protocol=tcp"], stdin=subprocess.DEVNULL, capture_output=True,
                                  timeout=10, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)).stdout.decode("utf-8", "replace")
             _EXCL = [(int(a), int(b)) for a, b in re.findall(r"^\s*(\d+)\s+(\d+)", out, re.M)]
         except Exception:
@@ -111,10 +111,10 @@ def listeners() -> dict[int, dict]:
     try:
         if IS_WINDOWS:
             nw = getattr(subprocess, "CREATE_NO_WINDOW", 0)
-            out = subprocess.run(["netstat", "-ano", "-p", "TCP"], capture_output=True, timeout=15, creationflags=nw).stdout.decode("utf-8", "replace")
+            out = subprocess.run(["netstat", "-ano", "-p", "TCP"], stdin=subprocess.DEVNULL, capture_output=True, timeout=15, creationflags=nw).stdout.decode("utf-8", "replace")
             names = {}
             try:
-                tl = subprocess.run(["tasklist", "/FO", "CSV", "/NH"], capture_output=True, timeout=15, creationflags=nw).stdout.decode("utf-8", "replace")
+                tl = subprocess.run(["tasklist", "/FO", "CSV", "/NH"], stdin=subprocess.DEVNULL, capture_output=True, timeout=15, creationflags=nw).stdout.decode("utf-8", "replace")
                 for row in tl.splitlines():
                     f = [x.strip('"') for x in row.split('","')]
                     if len(f) > 1:
@@ -167,7 +167,7 @@ def who_uses_port(port: int) -> list[dict]:
     res = []
     try:
         if IS_WINDOWS:
-            out = subprocess.run(["netstat", "-ano", "-p", "TCP"], capture_output=True, timeout=15,
+            out = subprocess.run(["netstat", "-ano", "-p", "TCP"], stdin=subprocess.DEVNULL, capture_output=True, timeout=15,
                                  creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0)).stdout.decode("utf-8", "replace")
             for line in out.splitlines():
                 parts = line.split()
@@ -175,7 +175,7 @@ def who_uses_port(port: int) -> list[dict]:
                     pid = parts[4]
                     name = ""
                     try:
-                        t = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/FO", "CSV", "/NH"], capture_output=True,
+                        t = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/FO", "CSV", "/NH"], stdin=subprocess.DEVNULL, capture_output=True,
                                            timeout=10, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
                         name = t.stdout.decode("utf-8", "replace").split(",")[0].strip('"')
                     except Exception:
@@ -184,13 +184,13 @@ def who_uses_port(port: int) -> list[dict]:
         else:
             import shutil
             if shutil.which("ss"):
-                out = subprocess.run(["ss", "-ltnpH", f"sport = :{port}"], capture_output=True, timeout=10).stdout.decode()
+                out = subprocess.run(["ss", "-ltnpH", f"sport = :{port}"], stdin=subprocess.DEVNULL, capture_output=True, timeout=10).stdout.decode()
                 for line in out.splitlines():
                     m = re.search(r'users:\(\("([^"]+)",pid=(\d+)', line)
                     res.append({"local": line.split()[3] if len(line.split()) > 3 else line,
                                 "pid": m.group(2) if m else "", "process": m.group(1) if m else ""})
             elif shutil.which("lsof"):
-                out = subprocess.run(["lsof", "-nP", f"-iTCP:{port}", "-sTCP:LISTEN"], capture_output=True, timeout=10).stdout.decode()
+                out = subprocess.run(["lsof", "-nP", f"-iTCP:{port}", "-sTCP:LISTEN"], stdin=subprocess.DEVNULL, capture_output=True, timeout=10).stdout.decode()
                 for line in out.splitlines()[1:]:
                     f = line.split()
                     res.append({"local": f[8] if len(f) > 8 else "", "pid": f[1], "process": f[0]})

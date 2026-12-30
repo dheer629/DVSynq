@@ -110,6 +110,25 @@ def _smoke(tmp: Path):
         return f"port {port}"
     _()
 
+    @check("local shell in a real terminal")
+    def _():
+        from .config import Store
+        from .transports import LocalTransport
+        got, ended = bytearray(), []
+        t = LocalTransport({"protocol": "local", "shell": "cmd.exe" if os.name == "nt" else "/bin/sh"}, Store(tmp / "shell"), got.extend, ended.append)
+        t.connect()
+        t.start_reader()
+        time.sleep(1)
+        t.write(b"set /a 40+2\r" if os.name == "nt" else b"echo $((40+2))\r")
+        end = time.time() + 15
+        while time.time() < end and b"42" not in got and not ended:
+            time.sleep(0.1)
+        alive = not ended
+        t.close()
+        assert t.mode in ("winpty", "pty") and b"42" in got and alive, (t.mode, ended, bytes(got[-200:]))
+        return t.mode
+    _()
+
     @check("local command exec")
     def _():
         from .transports import run_local

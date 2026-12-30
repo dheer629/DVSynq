@@ -15,6 +15,12 @@ Type an address in the box at the top (**Ctrl+T**) and press Enter. The second l
 
 If the session has no user name, the terminal asks `login as:`, as PuTTY does. A wrong password can be tried again, up to three times. **Ctrl+C** cancels, and Enter on a closed tab reconnects.
 
+### Second factor
+
+Some servers ask more than a password, for example a code from your phone. Each question appears in the terminal, as in PuTTY. A saved password answers only the question for the password. A key followed by a code works the same way, and so does a password that has expired and must be changed.
+
+A jump host asks for its own password under its own name.
+
 ### The key of a server
 
 Each server has a key that proves which server it is. DVSynq saves it on the first connection.

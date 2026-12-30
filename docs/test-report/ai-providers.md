@@ -4,7 +4,7 @@
 
 ## TC-358 Provider matrix: 16 providers, Test connection + auth headers
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -53,7 +53,7 @@
 
 ## TC-360 AI settings: provider list and browser sign-in
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.2 s
 
 **Steps**
 
@@ -69,7 +69,7 @@
 
 ## TC-361 Custom AI APIs and locally running AI (find, test, use)
 
-**✅ Passed** · 5.0 s
+**✅ Passed** · 5.1 s
 
 **Steps**
 
@@ -99,7 +99,7 @@
 
 ## TC-362 Custom AI API with company browser sign-in (SSO)
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 

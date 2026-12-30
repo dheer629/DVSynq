@@ -1,6 +1,6 @@
 # Slim window
 
-[Test report](README.md) · 54 test cases
+[Test report](README.md) · 60 test cases
 
 ## TC-372 The default window has few controls
 
@@ -25,7 +25,7 @@
 
 ## TC-373 Start on a slow PC
 
-**✅ Passed** · 29.7 s
+**✅ Passed** · 30.4 s
 
 **Steps**
 
@@ -40,7 +40,7 @@
 
 ## TC-374 The box finds hosts, commands and actions
 
-**✅ Passed** · 4.9 s
+**✅ Passed** · 5.0 s
 
 **Steps**
 
@@ -103,7 +103,7 @@
 
 ## TC-376 Nothing chosen in the box runs by itself
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 3.8 s
 
 **Steps**
 
@@ -232,7 +232,7 @@
 
 ## TC-381 Bars come back when wanted, old layouts are taken over
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -271,7 +271,7 @@
 
 ## TC-383 Actions that are only in the box
 
-**✅ Passed** · 2.7 s
+**✅ Passed** · 2.8 s
 
 **Steps**
 
@@ -293,7 +293,7 @@
 
 ## TC-384 Corner cases of the box and the slim view
 
-**✅ Passed** · 12.0 s
+**✅ Passed** · 12.1 s
 
 **Steps**
 
@@ -346,7 +346,7 @@
 
 ## TC-386 Prompts of all Oh My Zsh themes in a real repository
 
-**✅ Passed** · 196.4 s
+**✅ Passed** · 199.7 s
 
 **Steps**
 
@@ -356,7 +356,7 @@
 
 **Checked results**
 
-- ✅ 143 real zsh themes: the prompt is found in 93, user in 16, folder in 28, branch in 33
+- ✅ 143 real zsh themes: the prompt is found in 93, user in 16, folder in 28, branch in 32
 - ✅ the typed command is read right in all 93, never mixed with the prompt or text on its right
 - ✅ never a wrong user, host, folder, branch or ROOT
 
@@ -364,7 +364,7 @@
 
 ## TC-387 Exit codes of real commands
 
-**✅ Passed** · 15.4 s
+**✅ Passed** · 15.8 s
 
 **Steps**
 
@@ -380,7 +380,7 @@
 
 ## TC-388 Screens of real programs, compared with tmux
 
-**✅ Passed** · 36.5 s
+**✅ Passed** · 36.7 s
 
 **Steps**
 
@@ -403,7 +403,7 @@
 
 ## TC-389 A real documentation tree with many small files, both ways
 
-**✅ Passed** · 9.7 s
+**✅ Passed** · 10.4 s
 
 **Steps**
 
@@ -413,7 +413,7 @@
 
 **Checked results**
 
-- ✅ upload of a real tree with 1860 files in 3 s: every checksum is right
+- ✅ upload of a real tree with 1860 files in 4 s: every checksum is right
 - ✅ download of the same tree: every checksum is right
 - ✅ the terminal and its connection still work
 
@@ -421,7 +421,7 @@
 
 ## TC-390 Compare: real changes, against git
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -436,7 +436,7 @@
 
 ## TC-391 Knowledge: the real Kubernetes documentation
 
-**✅ Passed** · 14.4 s
+**✅ Passed** · 14.6 s
 
 **Steps**
 
@@ -446,10 +446,10 @@
 
 **Checked results**
 
-- ✅ 1792 real pages are read in 4.8 s
+- ✅ 1792 real pages are read in 4.9 s
 - ✅ one more document: found after 0.3 s
 - ✅ search for the title of 300 pages: the page itself is among the first three for 300, first for 298
-- ✅ the slowest search takes 0.10 s
+- ✅ the slowest search takes 0.16 s
 
 ![TC-391: Knowledge: the real Kubernetes documentation](images/tc-391.webp)
 
@@ -471,7 +471,7 @@
 
 ## TC-393 Context on the tab: from the output of commands
 
-**✅ Passed** · 8.9 s
+**✅ Passed** · 9.0 s
 
 **Steps**
 
@@ -500,7 +500,7 @@
 
 ## TC-394 Context on the tab: reported by the shell
 
-**✅ Passed** · 11.3 s
+**✅ Passed** · 11.4 s
 
 **Steps**
 
@@ -527,7 +527,7 @@
 
 ## TC-395 Context on the tab: other shells, prompts and odd cases
 
-**✅ Passed** · 15.5 s
+**✅ Passed** · 15.3 s
 
 **Steps**
 
@@ -557,7 +557,7 @@
 
 ## TC-396 Live tabs: running, failed, root and another host
 
-**✅ Passed** · 12.3 s
+**✅ Passed** · 12.4 s
 
 **Steps**
 
@@ -583,7 +583,7 @@
 
 ## TC-397 Clean look: thin tabs with the one fact that matters
 
-**✅ Passed** · 12.3 s
+**✅ Passed** · 12.4 s
 
 **Steps**
 
@@ -612,7 +612,7 @@
 
 ## TC-398 Live tabs: readable in every theme
 
-**✅ Passed** · 4.0 s
+**✅ Passed** · 4.1 s
 
 **Steps**
 
@@ -626,7 +626,7 @@
 
 ## TC-399 Health sweep: nothing looks healthy that was not checked
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -650,7 +650,7 @@
 
 ## TC-400 Find the blocker of Flux and Helm
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -676,7 +676,7 @@
 
 ## TC-401 Certificates in the secrets of a namespace
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.3 s
 
 **Steps**
 
@@ -696,7 +696,7 @@
 
 ## TC-402 Certificate of an address
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.3 s
 
 **Steps**
 
@@ -718,7 +718,7 @@
 
 ## TC-403 Check YAML before a commit
 
-**✅ Passed** · 2.8 s
+**✅ Passed** · 2.9 s
 
 **Steps**
 
@@ -759,7 +759,7 @@
 
 ## TC-405 A hostile file that you attach and open
 
-**✅ Passed** · 2.5 s
+**✅ Passed** · 2.7 s
 
 **Steps**
 
@@ -778,7 +778,7 @@
 
 ## TC-406 A page of another program in the same browser
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -796,7 +796,7 @@
 
 ## TC-407 Text of a server never becomes code
 
-**✅ Passed** · 5.7 s
+**✅ Passed** · 6.3 s
 
 **Steps**
 
@@ -816,7 +816,7 @@
 
 ## TC-408 A new server key and a changed one
 
-**✅ Passed** · 5.0 s
+**✅ Passed** · 5.2 s
 
 **Steps**
 
@@ -841,7 +841,7 @@
 
 ## TC-409 A configuration file of somebody else
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -878,7 +878,7 @@
 
 ## TC-411 Red commands on production
 
-**✅ Passed** · 9.1 s
+**✅ Passed** · 9.5 s
 
 **Steps**
 
@@ -900,7 +900,7 @@
 
 ## TC-412 A red command for several terminals
 
-**✅ Passed** · 3.6 s
+**✅ Passed** · 3.8 s
 
 **Steps**
 
@@ -918,7 +918,7 @@
 
 ## TC-413 The switch SAFE / NORMAL
 
-**✅ Passed** · 7.6 s
+**✅ Passed** · 8.1 s
 
 **Steps**
 
@@ -947,7 +947,7 @@
 
 ## TC-414 Every option of every window has a help text
 
-**✅ Passed** · 31.4 s
+**✅ Passed** · 31.5 s
 
 **Steps**
 
@@ -981,7 +981,7 @@
 
 ## TC-416 How the help appears
 
-**✅ Passed** · 6.1 s
+**✅ Passed** · 6.2 s
 
 **Steps**
 
@@ -1004,7 +1004,7 @@
 
 ## TC-417 Settings: turn it off and on
 
-**✅ Passed** · 5.7 s
+**✅ Passed** · 5.8 s
 
 **Steps**
 
@@ -1041,7 +1041,7 @@
 
 ## TC-419 Safety colours against the words of the authors
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -1061,7 +1061,7 @@
 
 ## TC-420 Real commands typed on a production system
 
-**✅ Passed** · 40.0 s
+**✅ Passed** · 44.1 s
 
 **Steps**
 
@@ -1080,7 +1080,7 @@
 
 ## TC-421 Files with hostile names
 
-**✅ Passed** · 4.2 s
+**✅ Passed** · 4.4 s
 
 **Steps**
 
@@ -1104,7 +1104,7 @@
 
 ## TC-422 Hostile names, titles and pasted text
 
-**✅ Passed** · 5.3 s
+**✅ Passed** · 5.5 s
 
 **Steps**
 
@@ -1124,7 +1124,7 @@
 
 ## TC-423 Real scripts pasted into the terminal
 
-**✅ Passed** · 14.1 s
+**✅ Passed** · 14.3 s
 
 **Steps**
 
@@ -1169,7 +1169,7 @@
 
 ## TC-425 Server keys, compared with ssh-keygen
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -1183,3 +1183,118 @@
 - ✅ the key shown at the first connection is the one that ssh-keyscan reads
 
 ![TC-425: Server keys, compared with ssh-keygen](images/tc-425.webp)
+
+## TC-426 Editing a file on a server changes only what you change
+
+**✅ Passed** · 2.5 s
+
+**Steps**
+
+1. Open an old file with umlauts and Windows line ends
+2. Change a number and save
+3. Compare every byte on the server
+4. Let somebody else change the file and save again
+5. Close with unsaved text
+6. Open a file with empty first lines and a program
+
+**Checked results**
+
+- ✅ an old file is shown right, and its encoding and line ends are named
+- ✅ after saving only the changed number is different, byte for byte
+- ✅ somebody changed the file meanwhile: DVSynq asks, and No keeps the other change
+- ✅ Yes writes your text
+- ✅ closing with unsaved text asks first
+- ✅ and closes after Yes
+- ✅ empty first lines stay
+- ✅ a program can be looked at, not saved
+
+![TC-426: Editing a file on a server changes only what you change](images/tc-426.webp)
+
+## TC-427 A new name that is taken
+
+**✅ Passed** · 1.6 s
+
+**Steps**
+
+1. Rename a file to a name that is taken
+2. Answer No, then Yes
+
+**Checked results**
+
+- ✅ a new name that is taken: DVSynq asks
+- ✅ No: both files are as before
+- ✅ Yes: the file is replaced
+
+![TC-427: A new name that is taken](images/tc-427.webp)
+
+## TC-428 Files dropped from Explorer
+
+**✅ Passed** · 3.2 s
+
+**Steps**
+
+1. Drop files from this PC on the server side, one name is taken
+2. Answer No, then Yes
+3. Drop five large files and switch to another tab at once
+4. Drop files on the side of this PC
+
+**Checked results**
+
+- ✅ a file of the same name is on the server: DVSynq asks and names it
+- ✅ No: nothing is copied and nothing overwritten
+- ✅ Yes: both are there
+- ✅ you switch to another tab during the upload: every file still goes where you dropped it
+- ✅ on this PC: the existing file stays, and the message counts only what was copied
+
+![TC-428: Files dropped from Explorer](images/tc-428.webp)
+
+## TC-429 Two remote tunnels in one session
+
+**✅ Passed** · 0.3 s
+
+**Steps**
+
+1. Open a session with two remote tunnels to two services
+2. Ask both ports from the server
+3. Run the test of the tunnel doctor
+4. Stop one tunnel
+
+**Checked results**
+
+- ✅ each port of the server reaches its own service
+- ✅ the test of the tunnel doctor on the same connection is answered, and both go on
+- ✅ one is stopped: the other goes on
+
+![TC-429: Two remote tunnels in one session](images/tc-429.webp)
+
+## TC-430 A file whose name is a command
+
+**✅ Passed** · 1.9 s
+
+**Steps**
+
+1. Create a file whose name contains a command
+2. Press tail, change its rights, delete it
+
+**Checked results**
+
+- ✅ tail of a file whose name is a command: the file is shown and the command does not run
+- ✅ its rights change, and it can be deleted
+
+![TC-430: A file whose name is a command](images/tc-430.webp)
+
+## TC-431 Every action of the menus, with and without a terminal
+
+**✅ Passed** · 25.1 s
+
+**Steps**
+
+1. Run every action of the menus with an open terminal
+2. Close all tabs and run every action again
+
+**Checked results**
+
+- ✅ 104 actions with a terminal: none fails
+- ✅ 104 actions without a terminal: none fails
+
+![TC-431: Every action of the menus, with and without a terminal](images/tc-431.webp)

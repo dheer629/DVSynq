@@ -70,11 +70,18 @@ jobs:
         shell: pwsh
         run: |
           # simulate a PC where WebView2 cannot reach the app (dead proxy forced even for 127.0.0.1)
-          $env:WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS = "--proxy-server=http://127.0.0.1:9 --proxy-bypass-list=<-loopback>"
+          # (a policy of the machine: the window sets its own arguments, so the environment variable has no effect)
+          $k = "HKLM:\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments"
+          New-Item $k -Force | Out-Null
+          New-ItemProperty $k -Name "DVSynq.exe" -Value "--proxy-server=http://127.0.0.1:9 --proxy-bypass-list=<-loopback>" -Force | Out-Null
           $env:DVSYNQ_WINDOW_WAIT = "20"
           ./tests/windows/gui_launch.ps1 -Exe dist\DVSynq\DVSynq.exe -Label 5-no-webview2 -AllowFallback
+          $code = $LASTEXITCODE
+          Remove-Item $k -Recurse
           Get-Content "$env:APPDATA\DVSynq\logs\startup.log" -Tail 12
           Get-Process msedge -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          if ($code) { exit $code }
+          if (-not (Select-String -Path "$env:APPDATA\DVSynq\logs\startup.log" -Pattern "NO WINDOW after" -Quiet)) { Write-Host "the watchdog did not notice that the window stayed blank"; exit 1 }
       - name: Installer
         if: always()
         run: |
@@ -99,6 +106,14 @@ jobs:
           $exe = $installed | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
           Write-Host "installed exe: $exe"
           ./tests/windows/gui_launch.ps1 -Exe $exe -Label 6-installed
+      - name: 7. Use the installed window - shells, clipboard, files, registry, dialogs, tunnel, close and start again
+        shell: pwsh
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          python -m pip install playwright==1.63.0 pywinauto==0.6.9
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter DVSynq.exe | Select-Object -First 1 -ExpandProperty FullName
+          python tests/windows/gui_e2e.py --exe $exe --out gui_check\window
       - name: Summarize Windows launch evidence
         if: always()
         shell: pwsh

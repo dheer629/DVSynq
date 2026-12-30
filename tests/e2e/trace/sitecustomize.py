@@ -10,7 +10,18 @@ if OUT:
     os.makedirs(OUT, exist_ok=True)
     seen = {"routes": set(), "tools": set(), "ws": set(), "js": {}}
 
+    cov, lit = None, {}                                 # DVSYNQ_COV=1: also which lines of Python and which characters of the window's code ran
+    if os.environ.get("DVSYNQ_COV"):
+        import coverage
+        cov = coverage.Coverage(data_file=os.path.join(OUT, "py"), data_suffix=True, include=["*/dvsynq/*"])
+        cov.start()
+
     def dump():
+        if cov:
+            cov.save()
+            for f, b in lit.items():
+                with open(os.path.join(OUT, f"{f}.{os.getpid()}.lit"), "wb") as fh:
+                    fh.write(b)
         name = os.path.basename(sys.argv[0] or "py").replace(".py", "") + f"-{os.getpid()}.json"
         if seen["routes"] or seen["tools"] or seen["js"]:
             with open(os.path.join(OUT, name), "w", encoding="utf-8") as fh:
@@ -94,6 +105,17 @@ if OUT:
                 for s in r["result"]:
                     if "/static/" not in s["url"] or "/vendor/" in s["url"]:
                         continue
+                    if cov:
+                        size = max(x["endOffset"] for fn in s["functions"] for x in fn["ranges"])
+                        now = bytearray(size)
+                        for fn in sorted(s["functions"], key=lambda x: (x["ranges"][0]["startOffset"], -x["ranges"][0]["endOffset"])):
+                            for x in fn["ranges"]:
+                                a, e = x["startOffset"], x["endOffset"]
+                                now[a:e] = (b"\1" if x["count"] else b"\0") * (e - a)
+                        n = s["url"].split("/static/")[1].split("?")[0]
+                        size = max(size, len(lit.get(n, b"")))
+                        was, fresh = (int.from_bytes(bytes(b).ljust(size, b"\0"), "big") for b in (lit.get(n, b""), now))
+                        lit[n] = bytearray((was | fresh).to_bytes(size, "big"))
                     f = seen["js"].setdefault(s["url"].split("/static/")[1].split("?")[0], {})
                     for fn in s["functions"]:
                         rg = fn["ranges"][0]

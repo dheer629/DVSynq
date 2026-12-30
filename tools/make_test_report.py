@@ -84,7 +84,7 @@ def pictures(c: dict, res: dict) -> list[tuple[str, str]]:
         return [(str(p), re.sub(rf"^{sid}[a-z]?_", "", p.stem).replace("_", " ").replace("-", " ")) for p in extra]
     if pages:
         return [(str(p), p.stem.split("_")[-1].replace("-", " ")) for p in pages]
-    if c["suite"] in ("slim_sweep", "complete_sweep", "brain_tools_sweep", "chat_sweep", "capture_sweep", "aiswitch_sweep", "future_sweep", "devops_sweep", "help_sweep", "mopcheck_sweep", "realdata_sweep", "realuse_sweep", "realguard_sweep", "tabs_sweep", "checks_sweep", "security_sweep", "hover_sweep") and single:
+    if c["suite"] in ("slim_sweep", "complete_sweep", "brain_tools_sweep", "chat_sweep", "capture_sweep", "aiswitch_sweep", "future_sweep", "devops_sweep", "help_sweep", "mopcheck_sweep", "realdata_sweep", "realuse_sweep", "realguard_sweep", "files_sweep", "tabs_sweep", "checks_sweep", "security_sweep", "hover_sweep") and single:
         return [(str(single[0]), "")]
     return [(str(p), "") for p in main[:1] or single[:1]]
 

@@ -19,7 +19,7 @@
 
 ## TC-220 Network tools: all six, and no command injection
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 2.3 s
 
 **Steps**
 
@@ -56,7 +56,7 @@
 
 ## TC-222 Text workbench (Notepad++ TextFX-style tools)
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -79,7 +79,7 @@
 
 ## TC-223 Text workbench: every tool with a known result
 
-**✅ Passed** · 3.2 s
+**✅ Passed** · 3.9 s
 
 **Steps**
 
@@ -201,7 +201,7 @@
 
 ## TC-229 Diagnose: the question goes to Brain
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -220,7 +220,7 @@
 
 ## TC-230 Safe diagnosis: local review, masking, signals and report
 
-**✅ Passed** · 0.6 s
+**✅ Passed** · 0.7 s
 
 **Steps**
 

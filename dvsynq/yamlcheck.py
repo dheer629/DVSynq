@@ -554,7 +554,7 @@ def check(text: str, name: str = "file.yaml", old: str | None = None, old_name: 
     for k, n in c.cap.items():
         if n > 30:
             c.findings.append({"level": "info", "line": None, "title": f"… and {n - 30} more of the same kind", "note": "", "fix": "", "quote": ""})
-    c.findings.sort(key=lambda f: (LEVELS.index(f["level"]), f["line"] or 0))
+    c.findings.sort(key=lambda f: (LEVELS.index(f["level"]), f["title"].startswith("… and "), f["line"] or 0))
     count = {lv: sum(1 for f in c.findings if f["level"] == lv) for lv in LEVELS}
     return {"name": name, "findings": c.findings, "count": count, "verdict": "error" if count["error"] else "warn" if count["warn"] else "ok", "objects": [d.title for d in c.docs if d.id[0]][:500], "docs": len(c.docs),
             "changes": changes, "text": c.text}

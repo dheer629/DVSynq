@@ -72,7 +72,7 @@
 
 ## TC-314 Check a MOP: reference, Documents and Memory panels
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 

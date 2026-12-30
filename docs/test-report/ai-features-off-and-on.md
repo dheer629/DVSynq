@@ -127,7 +127,7 @@
 
 ## TC-327 Off: everything else works
 
-**✅ Passed** · 2.8 s
+**✅ Passed** · 2.9 s
 
 **Steps**
 
@@ -151,7 +151,7 @@
 
 ## TC-328 On again: chat, settings and panel as before
 
-**✅ Passed** · 9.6 s
+**✅ Passed** · 9.7 s
 
 **Steps**
 

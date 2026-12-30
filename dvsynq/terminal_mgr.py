@@ -13,17 +13,17 @@ import collections
 import contextvars
 import datetime as dt
 import itertools
-import sys
 import re
 import threading
 import time
 import uuid
+from concurrent.futures import TimeoutError as FutureTimeout
 from typing import Any, Callable
 
 from .config import Store, production
 from .outbox import HIGH, LOW
 from .guard import Question
-from .transports import TRANSPORTS, NeedPassword, Transport, TransportError
+from .transports import TRANSPORTS, LoginCancelled, NeedPassword, Transport, TransportError
 
 ANSI_RE = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)|\x1b[PX^_][^\x1b]*\x1b\\|\x1b[()][0-9A-Za-z]|\x1b[=>78DEHMNOZc]")
 # tokenizer for highlight: escape sequences vs text; incomplete escape at tail is held back
@@ -663,6 +663,7 @@ class TabManager:
         """Quick check of everything this tab's connection depends on and provides: the proxy it goes through,
         and each forward - is it listening here, and does the server let it reach its destination."""
         from .transports import _is_loopback, proxy_applies
+        from .nettools import tcp_check
         from .tunnel_doctor import probe_forwarding
         s, out = tab.session, {"connected": tab.status == "connected", "proxy": None, "tunnels": []}
         px = s.get("proxy") or {}
@@ -676,9 +677,10 @@ class TabManager:
         client = getattr(tab.transport, "client", None) if tab.status == "connected" else None
         live = {(str(getattr(t, "type", "")).upper(), int(getattr(t, "listen_port", 0) or 0)): t for t in tab.tunnels}
         errs = {int((e.get("spec") or {}).get("listen_port") or 0): e.get("reason") for e in (tab.tunnel_errors or [])}
+        key_of = lambda t: [str(t.get(k) or "") for k in ("type", "listen_host", "listen_port", "dest_host", "dest_port")]  # noqa: E731
         for spec in s.get("tunnels") or []:
             typ, lp = str(spec.get("type", "L")).upper()[:1], int(spec.get("listen_port") or 0)
-            tn = live.get((typ, lp))
+            tn = live.get((typ, lp)) or next((t for t in tab.tunnels if key_of(getattr(t, "spec", {})) == key_of(spec)), None)       # port 0: the real one is another
             row = {"type": typ, "listen": f"{spec.get('listen_host') or ('127.0.0.1' if typ != 'R' else '')}:{lp}",
                    "dest": "SOCKS (any destination)" if typ == "D" else f"{spec.get('dest_host')}:{spec.get('dest_port')}",
                    "running": bool(tn and getattr(tn, "running", False)), "connections": getattr(tn, "connections", 0) if tn else 0}
@@ -692,7 +694,8 @@ class TabManager:
             elif typ == "D":
                 row.update(ok=True, detail="SOCKS listener running - each connection is opened through the server on demand")
             else:
-                row.update(ok=True, detail="the server is listening and forwarding back to this PC")
+                r = await self.loop.run_in_executor(None, tcp_check, str(spec.get("dest_host") or "127.0.0.1"), int(spec.get("dest_port") or 0), 4)
+                row.update(ok=bool(r["open"]), detail="the server is listening and forwarding back to this PC" if r["open"] else f"the server is listening, but nothing answers on {row['dest']} from this PC")
             out["tunnels"].append(row)
         return out
 
@@ -808,6 +811,29 @@ class TabManager:
         tab.connection_id = uuid.uuid4().hex
         tab.transport = tr
 
+        async def question(text: str, echo: bool):
+            if gone():
+                return None
+            self._status(tab, "need_password", "the server asks")
+            self.emit({"t": "need_password", "tab": tab.id, "reason": text.strip(), "session": tab.session.get("name"), "inline": True})
+            a = await self.ask_inline(tab, text, echo)
+            if a is not None and not gone():
+                self._status(tab, "connecting")
+            return a
+
+        def ask(text: str, echo: bool):                    # in the thread that signs in
+            if not loop.is_running():
+                return None
+            fut = asyncio.run_coroutine_threadsafe(question(text, echo), loop)
+            while True:
+                try:
+                    return fut.result(0.5)
+                except FutureTimeout:
+                    if not loop.is_running():              # DVSynq closes while the server waits for an answer: this thread must end too
+                        return None
+        tr.ask = ask
+        tr.say = lambda text: loop.call_soon_threadsafe(tab.ingest, (text.replace("\n", "\r\n") + "\r\n").encode())
+
         def gone() -> bool:                                # closed or reconnected while this connection was being made
             return tab.id not in self.tabs or tab.transport is not tr
         try:
@@ -834,6 +860,10 @@ class TabManager:
             self._status(tab, "need_password", str(e))
             self.emit({"t": "need_password", "tab": tab.id, "reason": str(e), "session": tab.session.get("name"), "inline": True})
             return "need_password"
+        except LoginCancelled:
+            if not gone():
+                self._status(tab, "closed", "cancelled")
+            return "closed"
         except Exception as e:
             if gone():
                 return "closed"
@@ -1057,25 +1087,28 @@ class TabManager:
             start = tab.stream_end
             if tab.transport is not tr or tab.status != "connected":
                 raise TransportError("Connection changed while waiting for terminal")
-            shell = str(tab.session.get("shell") or "").lower()
-            if sys.platform == "win32" and tab.session.get("protocol") == "local":
-                if "cmd.exe" in shell:
-                    line = f"{command}\recho {marker}_%errorlevel%_"
-                else:
-                    line = f'{command}\rWrite-Output "{marker}_$(if ($?) {{0}} else {{1}})_"'
+            family = getattr(tr, "family", "sh")             # a local shell on Windows: cmd, PowerShell, or bash (Git Bash, WSL)
+            if family == "cmd":
+                typed = f"(call )&{command}"                 # (call ) sets the code to 0: echo and others keep the one of the command before
+                line = f"{typed}\recho {marker}_%errorlevel%_"
+            elif family == "ps":
+                line = f'{command}; Write-Output "{marker}_$(if ($?) {{0}} elseif ($LASTEXITCODE) {{$LASTEXITCODE}} else {{1}})_"'
             else:
                 sep = " " if command.rstrip().endswith((";", "&")) else "; "
                 line = f"{command}{sep}echo {marker}_$?_"
             self.write(tab, line + "\r")
             t0 = time.time()
             try:
-                m, a, _ = await self.wait_for(tab, rf"{marker}_(\d+)_", timeout, since=start)
+                m, a, _ = await self.wait_for(tab, rf"{marker}_(-?\d+)_", timeout, since=start)
                 body = tab.text_between(start, a)
                 code = int(m.group(1))
                 to = False
             except asyncio.TimeoutError:
                 body = tab.text_between(start, tab.stream_end)
                 code, to = None, True
+            if family == "cmd":                              # the marker is typed as a line of its own: what is between the two typed lines is the output
+                line, k = typed, body.rfind("echo " + marker)
+                body = body[:body.rfind("\n", 0, k) + 1] if k >= 0 else body
             lines = body.replace("\r\n", "\n").replace("\r", "").split("\n")
             if "\n" not in command.strip() and (echo := _typed_echo(body, line)):
                 lines = body[echo:].replace("\r\n", "\n").replace("\r", "").split("\n")
