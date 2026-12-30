@@ -117,8 +117,8 @@ async def run(out: Path):
             if len(texts) != len(names):
                 return f"{len(texts)} pictures"
             for n, t in zip(names, texts):
-                if kind == "window":
-                    if not all(x in t for x in ("file", "session", "help", "layouts", "memory", "endlondon", "londonline")):
+                if kind == "window":                         # of the short words File and Edit, side by side, the text recognition sometimes misses one
+                    if not ("file" in t or "edit" in t) or not all(x in t for x in ("session", "help", "layouts", "memory", "endlondon", "londonline")):
                         return t[:300]
                     continue
                 n = n.replace("0", "o")
