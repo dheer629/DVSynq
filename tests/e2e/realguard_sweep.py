@@ -229,7 +229,27 @@ async def run(out: Path, data: Path):
                 taken.append(guard.local_name(n, taken, True))
             bad = [t for t in taken if re.search(r'[\\/:*?"<>|\x00-\x1f]', t) or t[-1] in ". " or getattr(__import__("ntpath"), "isreserved", lambda t: PureWindowsPath(t).is_reserved())(t)]
             S(r, "the names DVSynq makes for Windows are valid there and all different", not bad and len({t.lower() for t in taken}) == len(names), bad[:5])
+            slow = [0.8]
+
+            async def later(route):                  # the first answer of the server comes while the path is being typed
+                if slow:
+                    await asyncio.sleep(slow.pop())
+                await route.continue_()
+            await pg.route("**/api/sftp/*/list*", later)
             await js("showPanel('sftp')")
+            await pg.click("#sftp-path")
+            await pg.keyboard.press("Control+a")
+            await pg.keyboard.type(str(server / "names"), delay=50)
+            await pg.wait_for_timeout(300)
+            S(r, "an answer of the server does not change the path that is being typed", await pg.input_value("#sftp-path") == str(server / "names"), await pg.input_value("#sftp-path"))
+            await pg.keyboard.type("xyz")
+            await js("document.activeElement.blur()")
+            S(r, "leaving the field without Enter shows the real folder again", await pg.input_value("#sftp-path") == str(server.parent), await pg.input_value("#sftp-path"))
+            await pg.click("#sftp-path")
+            await pg.keyboard.type("xyz")
+            await pg.keyboard.press("Escape")
+            S(r, "Esc does the same", await pg.input_value("#sftp-path") == str(server.parent), await pg.input_value("#sftp-path"))
+            await pg.unroute("**/api/sftp/*/list*")
             await pg.fill("#sftp-path", str(server / "names"))
             await pg.press("#sftp-path", "Enter")
             await until(lambda: js("document.querySelectorAll('#sftp-list tr').length > 100"), 10)

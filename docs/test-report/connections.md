@@ -21,7 +21,7 @@
 
 ## TC-112 Quick connect user@host:port with password prompt
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -38,7 +38,7 @@
 
 ## TC-113 Quick connect understands host, port and ssh command forms
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -160,7 +160,7 @@
 
 ## TC-120 X11 forwarding with a real X server
 
-**✅ Passed** · 10.9 s
+**✅ Passed** · 11.0 s
 
 **Steps**
 
@@ -177,7 +177,7 @@
 
 ## TC-121 PuTTY .ppk keys and an EC2 .pem on a key-only server (EC2 style)
 
-**✅ Passed** · 7.1 s
+**✅ Passed** · 7.2 s
 
 **Steps**
 

@@ -25,7 +25,7 @@
 
 ## TC-261 Queue messages, edit and remove them
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -54,7 +54,7 @@
 
 **Checked results**
 
-- ✅ Ctrl+Enter: the model is interrupted and answers the new message (0.0s)
+- ✅ Ctrl+Enter: the model is interrupted and answers the new message (0.1s)
 - ✅ Send now on a queued message does the same
 
 ![TC-262: Send now interrupts and redirects](images/tc-262.webp)
@@ -78,7 +78,7 @@
 
 ## TC-264 Edit any message, keep every version
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -112,7 +112,7 @@
 
 ## TC-266 Two windows stay in step
 
-**✅ Passed** · 2.5 s
+**✅ Passed** · 2.4 s
 
 **Steps**
 
@@ -160,7 +160,7 @@
 
 ## TC-269 Two real SSH tabs (ALPHA / BRAVO) with pod output
 
-**✅ Passed** · 4.1 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -246,7 +246,7 @@
 
 ## TC-274 AI helper ✦🔎 Analyse search results (Anthropic)
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -314,7 +314,7 @@
 
 ## TC-278 AI chat attachments: image, log, PDF, XLSX, ZIP, terminal capture
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 3.4 s
 
 **Steps**
 
@@ -349,7 +349,7 @@
 
 ## TC-280 Export all chats, chosen sections, ZIP
 
-**✅ Passed** · 3.0 s
+**✅ Passed** · 2.8 s
 
 **Steps**
 
@@ -384,7 +384,7 @@
 
 ## TC-282 Chat: drop, paste and remove files, copy, regenerate, MOP, save
 
-**✅ Passed** · 3.2 s
+**✅ Passed** · 3.1 s
 
 **Steps**
 

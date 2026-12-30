@@ -21,7 +21,7 @@ async function renderLocal(path) {
     localWant = null;
     S.local.path = d.path; S.local.parent = d.parent; S.local.entries = d.entries; S.local.sep = d.sep || "\\";
     try { localStorage.setItem("dvs-local-path", d.path); } catch (e) { }
-    $("#lc-path").value = d.path || "This PC";
+    showLocalPath(d.path || "This PC");
     const pl = $("#lc-places");
     pl.innerHTML = `<option value="">Places…</option>` + Object.entries(d.places || {}).map(([k, v]) => `<option value="${esc(v)}">${esc(k)}</option>`).join("")
       + (d.drives && d.drives.length > 1 ? (d.drives || []).map(x => `<option value="${esc(x)}">💽 ${esc(x)}</option>`).join("") : "");
@@ -78,7 +78,7 @@ $("#sftp-list").addEventListener("dblclick", e => {
 });
 $("#lc-up").onclick = () => renderLocal(S.local.parent || "drives");
 $("#lc-refresh").onclick = () => renderLocal();
-$("#lc-path").onkeydown = e => { if (e.key === "Enter") renderLocal(e.target.value); };
+const showLocalPath = pathField("#lc-path", () => S.local.path || "This PC", v => renderLocal(v));
 $("#lc-places").onchange = e => { if (e.target.value) renderLocal(e.target.value); e.target.value = ""; };
 $("#lc-mkdir").onclick = guard(async () => { const n = prompt("New local folder name"); if (n) { await post("/api/local/op", { action: "mkdir", path: ljoin(n) }); renderLocal(); } });
 $("#lc-open").onclick = guard(async () => { await post("/api/local/op", { action: "open", path: S.local.path }); });

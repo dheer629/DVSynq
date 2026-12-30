@@ -1,6 +1,6 @@
 # Check with real data
 
-DVSynq 1.8.1, 30 December 2026. Data that DVSynq had not been written for, compared with an independent answer: the meaning recorded by others, the labels of experts, `grep`, or a second calculation.
+DVSynq 1.8.2, 30 December 2026. Data that DVSynq had not been written for, compared with an independent answer: the meaning recorded by others, the labels of experts, `grep`, or a second calculation.
 
 ## Protections
 
@@ -27,6 +27,8 @@ The rules were improved with the first collection. The second one was not used f
 | Scripts pasted into the terminal | 7 scripts of [Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh), 2,225 lines | The file on the server, byte for byte | **All the same** (ESC characters are taken out on purpose) |
 | Manifests checked | 405 files of the [Kubernetes documentation](https://github.com/kubernetes/website), 458 objects | They are correct examples | **No error reported.** 1.8.0 called one of them broken |
 | Server keys | 3 kinds of keys | `ssh-keygen`, `ssh-keyscan` | **The same fingerprints** |
+
+This check also found that a late answer of the server could change the folder you were typing in the file transfer panel. That is fixed in 1.8.2.
 
 Five manifests that the documentation shortens with `...` were left out. One more is refused by `kubectl` too.
 

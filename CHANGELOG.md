@@ -2,6 +2,10 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.8.2 (2026-12-30)
+
+- **Fixed:** in the file transfer panel, the folder field could change while you typed. When the server's first answer came late, its folder was mixed into your path. The field now keeps what you type. **Esc** shows the current folder again.
+
 ## 1.8.1 (2026-12-30)
 
 Checked with 32,000 real commands, hostile names, real scripts and manifests. What was wrong is corrected.

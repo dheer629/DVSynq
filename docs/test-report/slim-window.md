@@ -4,7 +4,7 @@
 
 ## TC-372 The default window has few controls
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.3 s
 
 **Steps**
 
@@ -25,7 +25,7 @@
 
 ## TC-373 Start on a slow PC
 
-**✅ Passed** · 29.9 s
+**✅ Passed** · 29.7 s
 
 **Steps**
 
@@ -40,7 +40,7 @@
 
 ## TC-374 The box finds hosts, commands and actions
 
-**✅ Passed** · 5.0 s
+**✅ Passed** · 4.9 s
 
 **Steps**
 
@@ -76,7 +76,7 @@
 
 ## TC-375 The box connects
 
-**✅ Passed** · 3.5 s
+**✅ Passed** · 3.4 s
 
 **Steps**
 
@@ -232,7 +232,7 @@
 
 ## TC-381 Bars come back when wanted, old layouts are taken over
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -271,7 +271,7 @@
 
 ## TC-383 Actions that are only in the box
 
-**✅ Passed** · 2.8 s
+**✅ Passed** · 2.7 s
 
 **Steps**
 
@@ -293,7 +293,7 @@
 
 ## TC-384 Corner cases of the box and the slim view
 
-**✅ Passed** · 12.1 s
+**✅ Passed** · 12.0 s
 
 **Steps**
 
@@ -346,7 +346,7 @@
 
 ## TC-386 Prompts of all Oh My Zsh themes in a real repository
 
-**✅ Passed** · 197.2 s
+**✅ Passed** · 196.4 s
 
 **Steps**
 
@@ -356,15 +356,15 @@
 
 **Checked results**
 
-- ✅ 143 real zsh themes: the prompt is found in 92, user in 16, folder in 28, branch in 32
-- ✅ the typed command is read right in all 92, never mixed with the prompt or text on its right
+- ✅ 143 real zsh themes: the prompt is found in 93, user in 16, folder in 28, branch in 33
+- ✅ the typed command is read right in all 93, never mixed with the prompt or text on its right
 - ✅ never a wrong user, host, folder, branch or ROOT
 
 ![TC-386: Prompts of all Oh My Zsh themes in a real repository](images/tc-386.webp)
 
 ## TC-387 Exit codes of real commands
 
-**✅ Passed** · 15.7 s
+**✅ Passed** · 15.4 s
 
 **Steps**
 
@@ -380,7 +380,7 @@
 
 ## TC-388 Screens of real programs, compared with tmux
 
-**✅ Passed** · 36.9 s
+**✅ Passed** · 36.5 s
 
 **Steps**
 
@@ -403,7 +403,7 @@
 
 ## TC-389 A real documentation tree with many small files, both ways
 
-**✅ Passed** · 10.1 s
+**✅ Passed** · 9.7 s
 
 **Steps**
 
@@ -413,7 +413,7 @@
 
 **Checked results**
 
-- ✅ upload of a real tree with 1860 files in 4 s: every checksum is right
+- ✅ upload of a real tree with 1860 files in 3 s: every checksum is right
 - ✅ download of the same tree: every checksum is right
 - ✅ the terminal and its connection still work
 
@@ -421,7 +421,7 @@
 
 ## TC-390 Compare: real changes, against git
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -449,13 +449,13 @@
 - ✅ 1792 real pages are read in 4.8 s
 - ✅ one more document: found after 0.3 s
 - ✅ search for the title of 300 pages: the page itself is among the first three for 300, first for 298
-- ✅ the slowest search takes 0.15 s
+- ✅ the slowest search takes 0.10 s
 
 ![TC-391: Knowledge: the real Kubernetes documentation](images/tc-391.webp)
 
 ## TC-392 MOP validator: real runbooks
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -471,7 +471,7 @@
 
 ## TC-393 Context on the tab: from the output of commands
 
-**✅ Passed** · 9.0 s
+**✅ Passed** · 8.9 s
 
 **Steps**
 
@@ -557,7 +557,7 @@
 
 ## TC-396 Live tabs: running, failed, root and another host
 
-**✅ Passed** · 12.4 s
+**✅ Passed** · 12.3 s
 
 **Steps**
 
@@ -612,7 +612,7 @@
 
 ## TC-398 Live tabs: readable in every theme
 
-**✅ Passed** · 4.1 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -650,7 +650,7 @@
 
 ## TC-400 Find the blocker of Flux and Helm
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -676,7 +676,7 @@
 
 ## TC-401 Certificates in the secrets of a namespace
 
-**✅ Passed** · 1.3 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -696,7 +696,7 @@
 
 ## TC-402 Certificate of an address
 
-**✅ Passed** · 1.3 s
+**✅ Passed** · 1.2 s
 
 **Steps**
 
@@ -718,7 +718,7 @@
 
 ## TC-403 Check YAML before a commit
 
-**✅ Passed** · 2.9 s
+**✅ Passed** · 2.8 s
 
 **Steps**
 
@@ -796,7 +796,7 @@
 
 ## TC-407 Text of a server never becomes code
 
-**✅ Passed** · 5.8 s
+**✅ Passed** · 5.7 s
 
 **Steps**
 
@@ -816,7 +816,7 @@
 
 ## TC-408 A new server key and a changed one
 
-**✅ Passed** · 4.9 s
+**✅ Passed** · 5.0 s
 
 **Steps**
 
@@ -841,7 +841,7 @@
 
 ## TC-409 A configuration file of somebody else
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -918,7 +918,7 @@
 
 ## TC-413 The switch SAFE / NORMAL
 
-**✅ Passed** · 7.7 s
+**✅ Passed** · 7.6 s
 
 **Steps**
 
@@ -947,7 +947,7 @@
 
 ## TC-414 Every option of every window has a help text
 
-**✅ Passed** · 31.6 s
+**✅ Passed** · 31.4 s
 
 **Steps**
 
@@ -963,7 +963,7 @@
 
 ## TC-415 Bars, panels and menus
 
-**✅ Passed** · 6.4 s
+**✅ Passed** · 6.3 s
 
 **Steps**
 
@@ -981,7 +981,7 @@
 
 ## TC-416 How the help appears
 
-**✅ Passed** · 6.2 s
+**✅ Passed** · 6.1 s
 
 **Steps**
 
@@ -1004,7 +1004,7 @@
 
 ## TC-417 Settings: turn it off and on
 
-**✅ Passed** · 5.8 s
+**✅ Passed** · 5.7 s
 
 **Steps**
 
@@ -1041,7 +1041,7 @@
 
 ## TC-419 Safety colours against the words of the authors
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -1061,7 +1061,7 @@
 
 ## TC-420 Real commands typed on a production system
 
-**✅ Passed** · 42.9 s
+**✅ Passed** · 40.0 s
 
 **Steps**
 
@@ -1080,27 +1080,31 @@
 
 ## TC-421 Files with hostile names
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 4.2 s
 
 **Steps**
 
 1. Create 326 files with hostile names on the server
 2. Download the folder
 3. Compare every file
-4. Look at the list in the panel
+4. Type its path while the server answers slowly
+5. Look at the list in the panel
 
 **Checked results**
 
 - ✅ 326 files with hostile names are downloaded, none lost, none mixed up
 - ✅ all of them in the chosen folder
 - ✅ the names DVSynq makes for Windows are valid there and all different
+- ✅ an answer of the server does not change the path that is being typed
+- ✅ leaving the field without Enter shows the real folder again
+- ✅ Esc does the same
 - ✅ the panel lists them and no script in a name runs
 
 ![TC-421: Files with hostile names](images/tc-421.webp)
 
 ## TC-422 Hostile names, titles and pasted text
 
-**✅ Passed** · 5.5 s
+**✅ Passed** · 5.3 s
 
 **Steps**
 
@@ -1120,7 +1124,7 @@
 
 ## TC-423 Real scripts pasted into the terminal
 
-**✅ Passed** · 14.2 s
+**✅ Passed** · 14.1 s
 
 **Steps**
 

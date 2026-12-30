@@ -471,7 +471,7 @@ hover|Settings: turn it off|Turn hover help off;Rest on a button;Turn it on agai
 hover|The texts|Look for texts of options that are gone, long texts and texts about Brain while AI is off
 realguard|Safety colours against|Read 31,358 commands with their descriptions from help pages and 652 from another collection;Compare the colour with what the authors say the command does
 realguard|Real commands typed|Type 40 reading and 80 destructive real commands at a stand-in for a shell on a production tab;Answer with Enter alone;Switch to NORMAL and type them again
-realguard|Files with hostile|Create 326 files with hostile names on the server;Download the folder;Compare every file;Look at the list in the panel
+realguard|Files with hostile|Create 326 files with hostile names on the server;Download the folder;Compare every file;Type its path while the server answers slowly;Look at the list in the panel
 realguard|Hostile names, titles|Save 513 sessions with hostile names;Send 507 hostile window titles;Paste every string
 realguard|Real scripts pasted|Paste seven real scripts with 2,225 lines;Compare each file on the server
 realguard|Manifests of|Check 405 manifests of the Kubernetes documentation;Break one and look for the line

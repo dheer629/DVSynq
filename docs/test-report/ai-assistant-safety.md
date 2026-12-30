@@ -19,7 +19,7 @@
 
 ## TC-330 Approve read-only commands for this task
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -37,7 +37,7 @@
 
 ## TC-331 Every command explained; copy it, save it, save the chat
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -85,7 +85,7 @@
 
 ## TC-333 Stay on the current tab, ask before another one
 
-**✅ Passed** · 2.8 s
+**✅ Passed** · 2.7 s
 
 **Steps**
 

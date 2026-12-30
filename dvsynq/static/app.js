@@ -1391,6 +1391,15 @@ $("#btn-resetview").onclick = () => resetLayout();
 
 // ---- SFTP / SCP (File transfer)
 const via = sep => { const v = ($("#sftp-via") || {}).value || "auto"; return v === "auto" ? "" : `${sep}via=${v}`; };
+// The folder field of a panel. An answer from the server never changes what you are typing; leaving the field without Enter shows the real folder again
+function pathField(sel, now, go) {
+  const f = $(sel); let typing = false;
+  const back = () => { if (typing) { typing = false; f.value = now(); } };
+  f.oninput = () => { typing = true; };
+  f.onblur = back;
+  f.onkeydown = e => { if (e.key === "Enter") { typing = false; go(f.value); } else if (e.key === "Escape") back(); };
+  return v => { if (!typing) f.value = v; };
+}
 let sftpAsk = 0;                                       // a slow answer from one server must never show up under another tab
 async function renderSftp() {
   const box = $("#sftp-list"), ask = ++sftpAsk;
@@ -1407,7 +1416,7 @@ async function renderSftp() {
       $("#use-scp").onclick = guard(async () => { await api(`/api/sftp/${t.id}/list?use_scp=1&path=${encodeURIComponent(S.sftp.path)}`); renderSftp(); });
       return;
     }
-    S.sftp.path = d.path; $("#sftp-path").value = d.path;
+    S.sftp.path = d.path; showSftpPath(d.path);
     const sz = n => n > 1073741824 ? (n / 1073741824).toFixed(1) + "G" : n > 1048576 ? (n / 1048576).toFixed(1) + "M" : n > 1024 ? (n / 1024).toFixed(0) + "K" : n;
     S.sftp.entries = d.entries; S.sftp.via = d.via || "";
     if (typeof xfRemoteRendered === "function") xfRemoteRendered(t, d);
@@ -1436,7 +1445,7 @@ $("#sftp-list").addEventListener("click", guard(async e => {
 }));
 $("#sftp-up").onclick = () => { S.sftp.path = S.sftp.path.replace(/\/[^/]*$/, "") || "/"; renderSftp(); };
 $("#sftp-refresh").onclick = renderSftp;
-$("#sftp-path").onkeydown = e => { if (e.key === "Enter") { S.sftp.path = e.target.value; renderSftp(); } };
+const showSftpPath = pathField("#sftp-path", () => S.sftp.path, v => { S.sftp.path = v; renderSftp(); });
 $("#sftp-mkdir").onclick = guard(async () => { const n = prompt("Folder name"); if (n) { await post(`/api/sftp/${S.sftp.tab}/op${via('?')}`, { action: "mkdir", path: sjoin(n) }); renderSftp(); } });
 async function uploadFiles(files) {
   if (!S.sftp.tab) return toast("No SFTP tab", "warn");
