@@ -143,6 +143,7 @@ class Tab:
         self.decoder = codecs.getincrementaldecoder(session.get("encoding") or "utf-8")("replace")
         self.alt = False
         self.esc_hold = ""
+        self.cut = ""                                  # the start of an escape sequence whose rest has not arrived yet
         self.log_fh = None
         self.log_line_start = True
         self.user_closed = False
@@ -221,6 +222,7 @@ class Tab:
             shown = self._highlight(text, hl)
         self._push_replay(shown)
         self.mgr.emit({"t": "out", "tab": self.id, "d": shown})
+        text = self._whole(text)
         self._model(text)
         self._log(text)
 
@@ -238,6 +240,16 @@ class Tab:
             self.esc_hold, text = text[k:], text[:k]
         parts = ESC_TOKEN.split(text)
         return "".join(p if (i % 2 == 1) else hl.apply(p) for i, p in enumerate(parts))
+
+    def _whole(self, text: str) -> str:
+        """For the plain text (log file, search, Brain): a colour or title that arrives in two pieces must not leave its second half behind as text."""
+        text, self.cut = self.cut + text, ""
+        k = text.rfind("\x1b")
+        if k != -1 and k == len(text) - 1 and (j := text.rfind("\x1b", 0, k)) != -1 and text[j + 1] in "]PX^_" and not ESC_TOKEN.match(text, j):
+            k = j                                          # only half of the end mark of a title has arrived
+        if k != -1 and len(text) - k < 4096 and not ESC_TOKEN.match(text, k):
+            text, self.cut = text[:k], text[k:]
+        return text
 
     def _push_replay(self, s: str) -> None:
         self.replay.append(s)

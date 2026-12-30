@@ -185,3 +185,10 @@ def test_large_file_is_fast():
     t = time.perf_counter()
     r = Y.check("---\n".join(DEPLOY.replace("name: web\n  namespace", f"name: web-{i}\n  namespace") for i in range(400)))
     assert r["docs"] == 400 and time.perf_counter() - t < 20
+
+
+def test_backslash_quote_is_accepted_like_kubectl_does():
+    from dvsynq import yamlcheck
+    t = "apiVersion: v1\nkind: Pod\nmetadata: {name: x}\nspec:\n  containers:\n  - name: a\n    image: nginx:1\n    command: [sh, -c, \"echo \\'a\\'\"]\n"
+    r = yamlcheck.check_all([("a.yaml", t)], [])[0]
+    assert r["count"]["error"] == 0 and any(f["level"] == "warn" and f["line"] == 8 and "standard YAML" in f["note"] for f in r["findings"]), r["findings"]

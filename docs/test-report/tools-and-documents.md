@@ -79,7 +79,7 @@
 
 ## TC-223 Text workbench: every tool with a known result
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 3.2 s
 
 **Steps**
 
@@ -166,7 +166,7 @@
 
 ## TC-227 MOP .txt export opens cleanly in Notepad++ (UTF-8-BOM, CR LF)
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 

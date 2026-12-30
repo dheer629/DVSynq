@@ -5,14 +5,27 @@ on:
 permissions:
   contents: read
 jobs:
-  yaml:
-    runs-on: ubuntu-latest
+  win:
+    runs-on: windows-latest
+    timeout-minutes: 40
     steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
       - run: |
-          git init -q w && cd w && git remote add origin https://github.com/kubernetes/website && git sparse-checkout set content/en/examples && git fetch -q --depth 1 --filter=blob:none origin 4cafef3609ed78780863bed200c785d0ea3e5181 && git checkout -q FETCH_HEAD
-          E=$PWD/content/en/examples; mkdir ../g && cd ../g
-          for f in pods/inject/envars-file-container.yaml validatingadmissionpolicy/failure-policy-ignore.yaml; do
-            mkdir -p k && cp $E/$f k/a.yaml && printf 'resources: [a.yaml]\n' > k/kustomization.yaml
-            echo "RESULT kustomize $f"; kubectl kustomize k 2>&1 | head -12; done
-          printf 'package main\nimport ("fmt";"os";"sigs.k8s.io/yaml")\nfunc main(){ for _,f := range os.Args[1:] { b,_ := os.ReadFile(f); var o map[string]interface{}; fmt.Println("RESULT go", f[len(f)-28:], yaml.Unmarshal(b,&o), o["spec"]) } }\n' > main.go
-          go mod init x && go get sigs.k8s.io/yaml@latest && go run . $E/pods/inject/envars-file-container.yaml $E/validatingadmissionpolicy/failure-policy-ignore.yaml
+          python -m pip install -r requirements-dev.txt -c requirements.lock
+          python -m pip install playwright pywinauto
+      - run: pyinstaller --noconfirm DVSynq.spec
+      - name: window
+        env:
+          PYTHONUTF8: "1"
+        run: python tests/windows/gui_e2e.py --exe dist\DVSynq\DVSynq.exe --out gui_check\window
+      - if: always()
+        shell: pwsh
+        run: Get-Content "$env:APPDATA\DVSynq\logs\startup.log" -Tail 40 -ErrorAction SilentlyContinue
+      - if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: window
+          path: gui_check

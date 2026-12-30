@@ -15,6 +15,7 @@ MAX = 8_000_000
 
 
 class _Loader(yaml.SafeLoader):
+    ESCAPE_REPLACEMENTS = {**yaml.SafeLoader.ESCAPE_REPLACEMENTS, "'": "'"}      # \' inside "...": Kubernetes, Flux and Helm take it, other programs do not
     pass
 
 
@@ -168,6 +169,12 @@ class Checker:
             pos = getattr(e, "position", None)
             self.add("error", text.count("\n", 0, pos) + 1 if isinstance(pos, int) else None, "The YAML is broken", f"A character that is not allowed: {str(e).splitlines()[0][:160]}", "Remove the invisible character")
             return self
+        if "\\'" in text:
+            try:
+                list(yaml.compose_all(text, yaml.SafeLoader))
+            except yaml.MarkedYAMLError as e:
+                if e.problem_mark and "escape character" in str(e.problem):
+                    self.add("warn", e.problem_mark.line + 1, "\\' inside double quotes", "kubectl accepts it, but it is not standard YAML, and other programs refuse the file", "Write ' without the backslash", "escape")
         for d in self.docs:
             self.walk(d.data, "", 0)
             if isinstance(d.data, dict) and ("apiVersion" in d.data or "kind" in d.data):

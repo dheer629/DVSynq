@@ -24,7 +24,7 @@
 
 ## TC-325 Off: no AI in any menu, panel, dialog or tooltip
 
-**✅ Passed** · 10.1 s
+**✅ Passed** · 9.9 s
 
 **Steps**
 
@@ -103,7 +103,7 @@
 
 ## TC-326 Off: no request leaves, whatever is pressed or sent
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -127,7 +127,7 @@
 
 ## TC-327 Off: everything else works
 
-**✅ Passed** · 2.9 s
+**✅ Passed** · 2.8 s
 
 **Steps**
 
@@ -151,7 +151,7 @@
 
 ## TC-328 On again: chat, settings and panel as before
 
-**✅ Passed** · 9.8 s
+**✅ Passed** · 9.6 s
 
 **Steps**
 
