@@ -4,7 +4,7 @@
 
 ## TC-329 Reject with a note
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 0.7 s
 
 **Steps**
 
@@ -19,7 +19,7 @@
 
 ## TC-330 Approve read-only commands for this task
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -63,7 +63,7 @@
 
 ## TC-332 Brain opens sessions only after approval, several with one card
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -85,7 +85,7 @@
 
 ## TC-333 Stay on the current tab, ask before another one
 
-**✅ Passed** · 2.6 s
+**✅ Passed** · 2.8 s
 
 **Steps**
 
@@ -158,7 +158,7 @@
 
 ## TC-336 Approval modes: readonly / ask (reject + approve) / auto / dangerous
 
-**✅ Passed** · 5.7 s
+**✅ Passed** · 5.5 s
 
 **Steps**
 

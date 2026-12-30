@@ -45,7 +45,7 @@ DANGEROUS = [
     rf"\baws\b{_R}\s([a-z]+-)?(delete|terminate|purge|deregister|destroy|stop|reboot|reset|revoke|disable|remove)-\S", rf"\baws\s+{_R}\bs3\s+(rm|rb)\b", rf"\baws\s+{_R}\bs3\s+sync\b{_R}\s--delete\b",
     rf"{_CLOUD}{_R}\s(delete|destroy|purge|terminate|deallocate|remove|rm|rb|stop|restart|reset|undelete-secret)\b",
     # git and databases
-    rf"\bgit\b{_R}\s(reset\s{_R}--hard\b|clean\s{_R}(-\w*f|--force)|branch\s{_R}((?-i:-D)\b|--delete\s+--force)|stash\s+(drop|clear)|checkout\s+(--\s+)?\.(\s|$)|filter-branch\b|reflog\s+expire)",
+    rf"\bgit\b{_R}\s(reset\s{_R}--hard\b|clean\s{_R}(-\w*f|--force)|branch\s{_R}((?-i:-D)\b|--delete\s+--force)|stash\s+(drop|clear)|checkout\s+(--\s+)?\.(\s|$)|filter-branch\b|filter-repo\b|reflog\s+expire|restore\s+(?!\s*(--staged|-S)\s+(?!.*(--worktree|-W)\b))\S|branch\s+(-d|--delete)\b|tag\s+(-d|--delete)\b|worktree\s+(remove|prune)\b|clean\s+(-i|--interactive)\b|notes\s+(remove|prune)\b|update-ref\s+(-d|--delete)\b|symbolic-ref\s+(-d|--delete)\b|replace\s+(-d|--delete)\b|remote\s+(rm|remove)\b|prune\b|obliterate\b|clear(-soft)?\b|undo\b|reset-file\b|delete-\S+)",
     rf"\bgit\b{_R}\spush\b{_R}\s(-\w*f\w*\b|--force|--delete|--mirror|--prune|-d\b|:\S|\+\S)",
     r"\b(drop|truncate)\s+(table|database|schema|user|role|index|view|owned|tablespace|keyspace|collection)\b", r"\bdelete\s+from\b", r"\bdrop(db|user)\s+\S", r"\bflush(all|db)\b", r"\bdropDatabase\b",
     # programs from the internet, run at once
@@ -54,6 +54,12 @@ DANGEROUS = [
     # a door to this host for somebody else, and hiding what was done
     r"/dev/(tcp|udp)/", r"\b(nc|ncat|netcat)\b[^|;&\n]*\s(-\w*[ec]\w*\s+\S*(sh|cmd|powershell)\S*|--(sh-)?exec)", r"\bsocat\b[^\n]*\bexec:", r"\bhistory\s+-c\b|\bunset\s+HISTFILE\b|HISTFILE=/dev/null",
     r"\bsetenforce\s+0\b", r"\bauditctl\s+-[De]\b",
+    # virtual machines, snapshots, kernel and system: found with the 31,358 commands of the tldr pages
+    r"\b(qm|pct)\b[^|;&\n]*\s(destroy|stop|shutdown|reboot|reset|suspend|delsnapshot|rollback|unlink)\b", r"\b(qm|pct|pvenode)\b[^|;&\n]*\s--delete\b", r"\bpvecm\s+delnode\b", r"\b(pvesm|pveam)\s+(free|remove)\b", r"\bpveum\b[^|;&\n]*\sdelete\b",
+    r"\bvagrant\b[^|;&\n]*\s(destroy|halt|suspend|reload|delete|remove|uninstall)\b", r"\bsnapper\b[^|;&\n]*\s(delete|undochange|rollback)\b", r"\bbtrfs\s+dev\w*\s+(remove|delete)\b", r"\bcryptsetup\s+(close|remove|luksclose)\b", r"\blvconvert\b[^|;&\n]*\s(--mirrors|-m)\s*0\b",
+    r"\brmmod\s+(?!--help)\S", r"\bmodprobe\b[^|;&\n]*\s(-r|--remove)\b", r"\bipcrm\s+(?!--help)\S", r"\bipset\b[^|;&\n]*\s(del|destroy|flush)\b", r"\bjournalctl\b[^|;&\n]*\s--vacuum", r"\bsystemctl\b[^|;&\n]*\s(kexec|preset-all|hybrid-sleep|suspend-then-hibernate|soft-reboot|set-default)\b",
+    r"\bkill\s+(?!-(l|L|0|HUP|SIGHUP|1|USR[12]|SIGUSR[12]|CONT|SIGCONT)\b)(?!--(list|table|help|version)\b)(?!-s\s*(0|(SIG)?(HUP|USR[12]|CONT))\b)(?!%)\S", r"\b(gitlab-ctl|gitlab-runner|supervisorctl|pm2|rc-service|launchctl|rabbitmq-service|pve-firewall|apachectl|apache2ctl)\b[^|;&\n]*\s(restart|stop|delete|remove|kill|unload|bootout|unregister|shutdown)\b",
+    r"\bflatpak\s+remote-delete\b", r"\b(pip[\d.]*|pipx|pipenv|npm|pnpm|yarn|gem|cargo|brew|conda|choco|winget|scoop|krew)\s+(uninstall|remove|rm|un)\s", r"\bnpm\s+(prune|unpublish|deprecate|team\s+destroy|token\s+revoke)\b", r"\bpulumi\b[^|;&\n]*\sstate\s+delete\b", r"\bduplicity\s+(remove-\S+|cleanup)", r"\bipfs\s+repo\s+gc\b",
     # one line of a script language that deletes
     r"\b(python\d?(\.\d+)?|perl|ruby|node)\b[^\n]*\s-\w*e?c?\b[^\n]*(rmtree|os\.(remove|unlink|rmdir|system)|subprocess|\bunlink\b|rm_rf|rmSync|child_process)",
     # emptied or overwritten files, disks
@@ -262,6 +268,7 @@ LOSS = [(re.compile(p, re.I), what) for p, what in (
     (r"\bmkfs|\bwipefs\b|\bblkdiscard\b|\bdd\s[^\n]*\bof=/dev/|\b(lv|vg|pv)remove\b|\b(zfs|zpool)\s+destroy\b|(^|[;&|]\s*)format\s+[a-z]:|\bClear-Disk\b", "a disk or volume"),
     (r"\brm\s+(-\S+\s+)*-(\w*[rR]\w*|-recursive)\s(-\S+\s+)*[\"']?(/|~|\$|\*|\.\s*$|\./?\*)", "a folder tree"),
     (r"\bfind\s+[/~$.][^|;&]*(-delete\b|-exec\s+rm\b)", "all files that find lists"),
+    (r"\b(qm|pct)\s+destroy\b|\bvagrant\s+destroy\b|\bvirsh\b[^|;&]*\s(undefine|vol-delete|vol-wipe|pool-delete)\b", "a virtual machine or its disk"),
     (r"\baws\s+s3\s+(rb|rm\b[^|;&]*--recursive)|\bgsutil\b[^|;&]*\srm\s+-\w*r|\b(velero|restic|borg)\b[^|;&]*\s(delete|forget|prune)\b", "a storage area or backups"),
 )]
 
@@ -269,9 +276,28 @@ LOSS = [(re.compile(p, re.I), what) for p, what in (
 def loss(cmd: str) -> str:
     """What this command destroys for good, or nothing."""
     c = plain(cmd or "")
-    if _reads_only(c, []) or _dry(c):
+    if _reads_only(c, []) or _dry(c) or _only_tells(c):
         return ""
     return next((what for rx, what in LOSS if rx.search(c)), "")
+
+
+def _only_tells(c: str) -> bool:
+    """One command that only shows its help, a manual page or a list, whatever it is called: docker rmi --help, tldr mkfs, killall --list."""
+    m = _mask_quotes(c)
+    if m is None or re.search(r"[;|&\n`<>]|\$\(", m):
+        return False
+    w = re.sub(r"^\s*(sudo\s+)?", "", m).split()
+    if not w:
+        return False
+    if w[0] in ("command", "man"):                        # command NAME runs it, man -P runs a pager
+        return w[0] == "man" and not any(x.startswith("-") for x in w[1:]) or w[1:2] in (["-v"], ["-V"])
+    runs = re.fullmatch(r"(ba|z|k|da|fi|c|tc)?sh|env|exec|eval|builtin|xargs|nohup|timeout|time|nice|watch|ssh|su|doas|find|parallel|python[\d.]*|perl|ruby|node|awk", w[0])
+    return w[0] in ("tldr", "info", "whatis", "apropos", "type", "which") or (len(w) > 1 and w[-1] == "--help" and not runs and "-c" not in w) or (w[0] == "aws" and w[-1] == "help") \
+        or (w[0] in ("killall", "passwd", "sgdisk", "wipefs", "pacman", "kubectl", "oc", "systemctl") and bool(_LISTS.match(" ".join(w))))
+
+
+_LISTS = re.compile(r"killall\s+(--list|-l)$|passwd\s+(--status|-S)(\s+[\w.-]+)?$|sgdisk\s+(--list-types|-L)$|wipefs(\s+(--(no-headings|json|parsable|output[= ]\S+)|-[Jip]))*\s+/dev/[\w/-]+$"
+                    r"|pacman\s+-R\w*[ph]\w*(\s|$)|(kubectl|oc)(\s+-\S+(\s+[^-\s]\S*)?)*?\s+(annotate|label)\s[^|]*--list\b|(kubectl|oc)\s+apply\s+view-last-applied\b|systemctl\s+kill\s+(--signal|-s)[= ](help|list)$")
 
 
 def _dry(c: str) -> bool:
@@ -301,7 +327,7 @@ def classify(cmd: str, extra_danger: list[str] | None = None, extra_safe: list[s
         return "normal"
     c = plain(c)
     if any(rx.search(c) for rx in DANGER_RX):
-        return "normal" if _dry(c) else "dangerous"
+        return "normal" if _dry(c) or _only_tells(c) else "dangerous"
     return "safe" if extra_safe and _reads_only(c, list(extra_safe)) else "normal"
 
 

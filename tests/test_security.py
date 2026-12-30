@@ -208,6 +208,28 @@ def test_a_rehearsal_is_not_red(cmd):
     assert policy.classify(cmd) != "dangerous" and not policy.loss(cmd)
 
 
+@pytest.mark.parametrize("cmd", ["qm destroy 100", "vagrant destroy", "git restore :/", "git restore --staged --worktree f", "journalctl --vacuum-time 2d", "ipcrm --all", "kill 123", "pip uninstall x", "snapper delete 1", "gitlab-ctl restart nginx",
+                                 "command rm -rf /x", "man -P 'rm -rf /' ls", "bash -c 'rm -rf /' --help", "tldr x && rm -rf /", "docker rmi x; echo --help", "wipefs -a /dev/sdb", "kubectl annotate po x a=b"])
+def test_found_in_real_help_pages_red(cmd):
+    assert policy.classify(cmd) == "dangerous"
+
+
+@pytest.mark.parametrize("cmd", ["docker rmi --help", "man rm", "tldr mkfs.fat", "killall --list", "passwd --status bob", "wipefs /dev/sdb", "kubectl annotate po x --list", "kill -HUP 1", "kill -0 5", "kill %1", "git restore --staged f", "command -v rm", "aws s3 rm help"])
+def test_found_in_real_help_pages_not_red(cmd):
+    assert policy.classify(cmd) != "dangerous" and not policy.loss(cmd)
+
+
+def test_an_escape_sequence_in_two_pieces_leaves_no_text(tmp_path):
+    from dvsynq.terminal_mgr import Tab
+    whole = "a\x1b[1;31mred\x1b[0m \x1b]0;my title\x07b \x1b]0;other\x1b\\c\x1b(Bd\n"
+    for i in range(len(whole)):
+        t = Tab.__new__(Tab)
+        t.cut = ""
+        got = t._whole(whole[:i]) + "|" + t._whole(whole[i:])
+        from dvsynq.terminal_mgr import strip_ansi
+        assert "".join(strip_ansi(x) for x in got.split("|")) == "ared b cd\n", i
+
+
 @pytest.mark.parametrize("cmd", ["kubectl delete pod x --dry-run=none", "kubectl delete pod x --dry-run=client; rm -rf /", "kubectl delete pod $(rm -rf /) --dry-run=client", "echo --dry-run=client && kubectl delete ns x"])
 def test_a_rehearsal_cannot_hide_the_real_thing(cmd):
     assert policy.classify(cmd) == "dangerous"

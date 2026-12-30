@@ -4,7 +4,7 @@
 
 ## TC-214 Kubernetes: health sweep + pods (kubectl stand-in: no cluster on this machine)
 
-**✅ Passed** · 2.7 s
+**✅ Passed** · 2.8 s
 
 **Steps**
 
@@ -40,7 +40,7 @@
 
 ## TC-216 Kubernetes: changing actions are typed for review, never run; injection refused
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 3.8 s
 
 **Steps**
 

@@ -25,7 +25,7 @@
 
 ## TC-296 Futuristic look: no line, click or text is hidden
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 3.6 s
 
 **Steps**
 
@@ -46,7 +46,7 @@
 
 ## TC-297 Futuristic look: large output is as quick as before
 
-**✅ Passed** · 9.3 s
+**✅ Passed** · 10.1 s
 
 **Steps**
 
@@ -55,13 +55,13 @@
 
 **Checked results**
 
-- ✅ 3 MB of output: 1.31 s with the look, 1.09 s without
+- ✅ 3 MB of output: 1.39 s with the look, 1.24 s without
 
 ![TC-297: Futuristic look: large output is as quick as before](images/tc-297.webp)
 
 ## TC-298 Futuristic look: on, off, themes and high contrast
 
-**✅ Passed** · 7.6 s
+**✅ Passed** · 7.7 s
 
 **Steps**
 
@@ -101,7 +101,7 @@
 
 ## TC-300 Info line: place, command, exit code and errors
 
-**✅ Passed** · 36.7 s
+**✅ Passed** · 37.0 s
 
 **Steps**
 
@@ -132,7 +132,7 @@
 
 ## TC-301 Info line: a click leads to the next step
 
-**✅ Passed** · 4.2 s
+**✅ Passed** · 4.3 s
 
 **Steps**
 
@@ -222,7 +222,7 @@
 
 ## TC-304 Futuristic look: connection states
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 

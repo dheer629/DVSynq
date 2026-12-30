@@ -19,7 +19,7 @@
 
 ## TC-232 Upload real runbooks in 6 formats + a scanned PDF
 
-**✅ Passed** · 5.8 s
+**✅ Passed** · 5.6 s
 
 **Steps**
 
@@ -247,7 +247,7 @@
 
 ## TC-244 Scale: 300 runbooks (3.4 MB, 5651 passages)
 
-**✅ Passed** · 0.94 s
+**✅ Passed** · 0.96 s
 
 **Steps**
 
@@ -256,7 +256,7 @@
 
 **Checked results**
 
-- ✅ full index built in 0.9 s
+- ✅ full index built in 1.0 s
 - ✅ median search 2 ms
 - ✅ needle-in-haystack: 20/20 unique markers found at rank 1
 
@@ -371,7 +371,7 @@
 
 ## TC-251 Content corner cases: Hindi/emoji, tabs, 5 MB single line
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 
@@ -420,7 +420,7 @@
 
 ## TC-254 Upload images and scans: PNG, JPG photo, thin-font photo, GIF, BMP, WEBP, TIFF, tiny, huge, transparent, EXIF, blank, corrupt, scanned PDF
 
-**✅ Passed** · 29.9 s
+**✅ Passed** · 30.5 s
 
 **Steps**
 
@@ -428,7 +428,7 @@
 
 **Checked results**
 
-- ✅ 14 images / scanned docs uploaded and OCR'd in 29.1 s
+- ✅ 14 images / scanned docs uploaded and OCR'd in 29.7 s
 - ✅ terminal_screenshot.png: OCR text found by search (rank 1)
 - ✅ whiteboard_photo.jpg: OCR text found by search (rank 1)
 - ✅ whiteboard_thin_font.jpg: OCR text found by search (rank 1)
@@ -466,7 +466,7 @@
 
 ## TC-256 Restart: OCR results cached (no re-OCR), everything still searchable
 
-**✅ Passed** · 2.07 s
+**✅ Passed** · 2.21 s
 
 **Steps**
 
@@ -476,14 +476,14 @@
 
 **Checked results**
 
-- ✅ re-index after restart 2.07 s (13 images would take ~15 s to OCR again)
+- ✅ re-index after restart 2.21 s (13 images would take ~15 s to OCR again)
 - ✅ image + Notepad++ needles still found
 
 ![TC-256: Restart: OCR results cached (no re-OCR), everything still searchable](images/tc-256.webp)
 
 ## TC-257 AI: screenshot to a text-only model (OCR), RAG answer from a whiteboard photo
 
-**✅ Passed** · 5.8 s
+**✅ Passed** · 6.1 s
 
 **Steps**
 
@@ -499,7 +499,7 @@
 
 ## TC-258 Memory: command history in dvsynq.db (command bar, Flow, Kube, Transfer)
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 

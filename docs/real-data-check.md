@@ -1,14 +1,50 @@
 # Check with real data
 
-DVSynq 1.4.1, 29 December 2026. Data that DVSynq had not been written for, compared with an independent answer: the meaning recorded by others, the labels of experts, `grep`, or a second calculation.
+DVSynq 1.8.1, 30 December 2026. Data that DVSynq had not been written for, compared with an independent answer: the meaning recorded by others, the labels of experts, `grep`, or a second calculation.
+
+## Protections
+
+New in 1.8.1. The question is always the same: does DVSynq stop what it should stop, and leave the rest alone?
+
+**Safety colours.** The meaning of each command is taken from the words of its author. A command that "deletes" or "stops" something should be red. One that "lists" or "shows" something should not.
+
+| Commands | They delete or stop something | Red in 1.8.0 | Red in 1.8.1 | Green (would be a serious mistake) | They only show something | Red by mistake, 1.8.0 | 1.8.1 |
+|---|---|---|---|---|---|---|---|
+| 6,477 of [tldr](https://github.com/tldr-pages/tldr) | 598 | 414 | **522** | **0**, before too | 2,007 | 32 | **3** |
+| 652 of [cheatsheets](https://github.com/cheat/cheatsheets) | 54 | 39 | **43** | **0**, before too | 127 | 0 | **0** |
+
+The rules were improved with the first collection. The second one was not used for that, so it shows better what to expect from commands DVSynq has never seen. The commands that are not red are amber.
+
+**Everything else.**
+
+| What | Real data | Compared with | Result |
+|---|---|---|---|
+| Typed on a production system | 80 destructive commands | What the server received | **Each one asks. With Enter alone, none arrives** |
+| The same with the switch on NORMAL | The same 80 | The same | **All arrive unchanged, no question** |
+| Typed on a production system | 40 reading commands | The same | **All arrive, no question** |
+| Files with hostile names, downloaded | 326 names from the [list of naughty strings](https://github.com/minimaxir/big-list-of-naughty-strings) | The content of each file | **None lost, all in the chosen folder, all names valid on Windows** |
+| Hostile session names and window titles | 513 names, 507 titles | The same text | **Shown letter by letter, no script ran** |
+| Scripts pasted into the terminal | 7 scripts of [Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh), 2,225 lines | The file on the server, byte for byte | **All the same** (ESC characters are taken out on purpose) |
+| Manifests checked | 405 files of the [Kubernetes documentation](https://github.com/kubernetes/website), 458 objects | They are correct examples | **No error reported.** 1.8.0 called one of them broken |
+| Server keys | 3 kinds of keys | `ssh-keygen`, `ssh-keyscan` | **The same fingerprints** |
+
+Five manifests that the documentation shortens with `...` were left out. One more is refused by `kubectl` too.
+
+![Real commands on a production system: reading commands ran, and the last one stays on the line until you answer](images/real-production.webp)
+
+![A manifest of the Kubernetes documentation with one space too many: DVSynq names the line](images/real-manifest.webp)
+
+![A new server key and its fingerprint](images/real-server-key.webp)
+
+![Session names made of code and unusual characters](images/real-hostile-names.webp)
 
 ## Real programs, shells and documents
 
-New in 1.4.1. The answer always comes from another program.
+First done with 1.4.1. Repeated with 1.8.1, with the same results. The answer always comes from another program.
 
 | What | Real data | Compared with | 1.4.0 | 1.4.1 |
 |---|---|---|---|---|
-| Prompt recognised | All 143 themes of [Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh), in a real repository | | 48 | **93** |
+| Prompt recognised | All 143 themes of [Oh My Zsh](https://github.com/ohmyzsh/ohmyzsh), in a real repository | | 48 | **93** (92 in some runs) |
 | User, host, folder, branch, root | The same | The truth | None wrong | **None wrong** |
 | Command read from the line | The 93 themes where DVSynq reads a command | The command typed | Not checked; wrong with the default theme | **93 right** |
 | Exit codes | 26 commands, 13 different codes | `$?` in bash | 26 right | **26 right** |
@@ -37,7 +73,7 @@ A theme that DVSynq does not recognise shows less in the info line, never someth
 
 ## Logs, tables and commands
 
-First done with 1.1.53 on 27 December 2026. The logs, tables and the search of the builder were repeated with 1.4.1, with the same results.
+First done with 1.1.53 on 27 December 2026. The logs, tables and the search of the builder were repeated with 1.8.1, with the same results.
 
 | What | Real data | Compared with | Before (1.1.51) | Since 1.1.53 |
 |---|---|---|---|---|
@@ -75,8 +111,10 @@ The account of the test has no credit, so two free models were used. They are sm
 
 ## What was not checked
 
+- **The destructive commands** were typed into a program that only writes down what it receives. Nothing was deleted.
+- **Safety colours** follow known commands. A script or an unknown program can do anything, and DVSynq cannot see that from its name.
 - **Helm, Flux, Argo CD and Terraform commands** were checked for syntax and safety colour, not run.
-- **Brain with a live account** was not repeated for 1.4.1.
+- **Brain with a live account** was not repeated for 1.8.1.
 - **Windows:** these checks run on Linux. On Windows, GitHub builds the program, installs it and starts it.
 - **Docker** commands were not run. Their tables are checked with samples.
 
@@ -85,7 +123,8 @@ The account of the test has no credit, so two free models were used. They are sm
 ```bash
 python tests/e2e/realdata_sweep.py --out results     # fetches the data at fixed versions
 python tests/e2e/realuse_sweep.py --out results      # needs zsh vim nano less mc tmux git
+sudo -E python tests/e2e/realguard_sweep.py --out results  # the protections; needs a test machine
 python tests/e2e/cluster_check.py                    # needs a Kubernetes cluster you can discard
 ```
 
-The data is not part of this repository. All three run on GitHub for every push.
+The data is not part of this repository. All four run on GitHub for every push.

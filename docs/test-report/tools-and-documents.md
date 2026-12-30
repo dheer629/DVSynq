@@ -19,7 +19,7 @@
 
 ## TC-220 Network tools: all six, and no command injection
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -79,7 +79,7 @@
 
 ## TC-223 Text workbench: every tool with a known result
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 3.6 s
 
 **Steps**
 
@@ -99,7 +99,7 @@
 
 ## TC-224 Text workbench: open Notepad++ files (encoding + EOL detection), save as UTF-8-BOM / CRLF
 
-**✅ Passed** · 4.5 s
+**✅ Passed** · 4.6 s
 
 **Steps**
 
@@ -147,7 +147,7 @@
 
 ## TC-226 Documents: new MOP and cheat sheet, open, folder, delete
 
-**✅ Passed** · 6.6 s
+**✅ Passed** · 6.5 s
 
 **Steps**
 
@@ -166,7 +166,7 @@
 
 ## TC-227 MOP .txt export opens cleanly in Notepad++ (UTF-8-BOM, CR LF)
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -201,7 +201,7 @@
 
 ## TC-229 Diagnose: the question goes to Brain
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 

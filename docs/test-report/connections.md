@@ -38,7 +38,7 @@
 
 ## TC-113 Quick connect understands host, port and ssh command forms
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -143,7 +143,7 @@
 
 ## TC-119 SSH agent sign-in and agent forwarding
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -177,7 +177,7 @@
 
 ## TC-121 PuTTY .ppk keys and an EC2 .pem on a key-only server (EC2 style)
 
-**✅ Passed** · 7.2 s
+**✅ Passed** · 7.1 s
 
 **Steps**
 
@@ -201,7 +201,7 @@
 
 ## TC-122 Automatic reconnect after the server drops the connection
 
-**✅ Passed** · 3.4 s
+**✅ Passed** · 3.2 s
 
 **Steps**
 
@@ -218,7 +218,7 @@
 
 ## TC-123 Duplicate tab + reconnect
 
-**✅ Passed** · 5.2 s
+**✅ Passed** · 5.3 s
 
 **Steps**
 

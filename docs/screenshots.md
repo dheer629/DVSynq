@@ -1,6 +1,6 @@
 # Screenshots
 
-All 90 pictures of DVSynq 1.8.0. They are taken from the running program with an invented company. Cluster data and AI answers are samples.
+All 90 pictures of DVSynq 1.8.1. They are taken from the running program with an invented company. Cluster data and AI answers are samples.
 
 Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Terminal](#terminal) · [Several hosts](#several-hosts) · [DevOps tools](#devops-tools) · [Kubernetes and monitoring](#kubernetes-and-monitoring) · [Tunnels and files](#tunnels-and-files) · [Brain, the AI assistant](#brain-the-ai-assistant) · [Knowledge and documents](#knowledge-and-documents) · [Automation](#automation) · [Settings and look](#settings-and-look) · [Help](#help)
 
@@ -447,6 +447,18 @@ The [test report](test-report/README.md) has a picture for almost every one of i
 ## Real programs and data
 
 From the [check with real data](real-data-check.md).
+
+**A production system: 40 real reading commands ran, the destructive one waits for your answer**
+
+![Reading commands ran, a destructive one waits](images/real-production.webp)
+
+**A real manifest with one space too many**
+
+![The line of the mistake in a manifest](images/real-manifest.webp)
+
+**A new server key with its fingerprint**
+
+![A new server key](images/real-server-key.webp)
 
 **A zsh prompt with the default theme of Oh My Zsh**
 

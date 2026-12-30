@@ -21,7 +21,7 @@
 
 ## TC-175 SFTP remote editor, rename, delete
 
-**✅ Passed** · 2.7 s
+**✅ Passed** · 2.8 s
 
 **Steps**
 
@@ -95,7 +95,7 @@
 
 ## TC-179 File transfer: WinSCP-style dual pane - Local (this PC) | Remote, wide view
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -221,7 +221,7 @@
 
 ## TC-186 Transfer panel: Up, path box, drop files, Ctrl+S in the editor
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 

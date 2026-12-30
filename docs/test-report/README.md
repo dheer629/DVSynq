@@ -1,8 +1,8 @@
-# Test report: DVSynq 1.8.0
+# Test report: DVSynq 1.8.1
 
-**417 of 418 test cases passed**, 0 failed, 1 skipped. 2571 single results were checked.
+**424 of 425 test cases passed**, 0 failed, 1 skipped. 2611 single results were checked.
 
-Run on 2026-12-30 14:17 on Linux, after commit `91b90cc`. Unit tests: 1148 passed, 4 skipped.
+Run on 2026-12-30 16:39 on Linux, after commit `c42359c`. Unit tests: 1 failed, 1179 passed, 4 skipped.
 
 - [Feature list](features.md): every menu entry, setting, shortcut, AI tool and command
 - [test-cases.csv](test-cases.csv): all test cases with steps and results, for Excel or a test management tool
@@ -35,7 +35,7 @@ Run on 2026-12-30 14:17 on Linux, after commit `91b90cc`. Unit tests: 1148 passe
 | [AI assistant: every tool](ai-assistant-every-tool.md) | 19 | 133 | 19 | 0 | 0 |
 | [AI providers](ai-providers.md) | 6 | 51 | 6 | 0 | 0 |
 | [Command line](command-line.md) | 8 | 48 | 8 | 0 | 0 |
-| [Slim window](slim-window.md) | 47 | 339 | 47 | 0 | 0 |
+| [Slim window](slim-window.md) | 54 | 379 | 54 | 0 | 0 |
 
 ## How complete the tests are
 
@@ -45,7 +45,7 @@ Measured while the tests ran, not estimated:
 |---|---|
 | Tools of the AI assistant | 77 of 77 (100%) |
 | API addresses | 93 of 103 (90%) |
-| Functions of the interface | 2543 of 2779 (91%) |
+| Functions of the interface | 2546 of 2782 (91%) |
 
 The rest is mostly error handling, rare cases and shortcuts to functions that a test reached another way. The addresses not reached are browser sign-ins with real provider accounts, the Windows file window, and a few that only scripts use. Unit tests cover the sign-ins against a local server.
 

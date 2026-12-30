@@ -21,7 +21,7 @@
 
 ## TC-188 Create SOCKS5 (-D) tunnel
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -70,7 +70,7 @@
 
 ## TC-191 Tunnel Doctor: port in use -> Apply fix
 
-**✅ Passed** · 2.9 s
+**✅ Passed** · 3.0 s
 
 **Steps**
 
@@ -97,9 +97,9 @@
 
 - ✅ password asked in the terminal for the imported PuTTY session; connected to real sshd
 - ✅ PuTTY: 3 tunnels started with the tab
-- ✅ PuTTY: -L 33223 -> web server through SSH
-- ✅ PuTTY: -D 42227 SOCKS5 CONNECT -> web server
-- ✅ PuTTY: -R 49451 on the SSH server -> back to this PC
+- ✅ PuTTY: -L 41111 -> web server through SSH
+- ✅ PuTTY: -D 60285 SOCKS5 CONNECT -> web server
+- ✅ PuTTY: -R 54973 on the SSH server -> back to this PC
 - ✅ PuTTY: live connection counters (each tunnel used once)
 - ✅ PuTTY: Tunnels panel lists them under 'Running inside tabs'
 - ✅ PuTTY: status bar shows 3 tunnel(s)
@@ -108,7 +108,7 @@
 
 ## TC-193 Change Settings on an open tab: add and remove a forward live
 
-**✅ Passed** · 2.4 s
+**✅ Passed** · 2.5 s
 
 **Steps**
 
@@ -120,7 +120,7 @@
 
 - ✅ Tunnels page marks the forwards running on this connection
 - ✅ Check tunnels: L forwards verified through the server, D and R listed
-- ✅ Apply started L33957 on the open connection (real traffic)
+- ✅ Apply started L53891 on the open connection (real traffic)
 - ✅ the change was saved to the session
 - ✅ Remove + Apply stopped it again
 
@@ -128,7 +128,7 @@
 
 ## TC-194 SuperPuTTY session using a PuTTY saved session: same tunnels work
 
-**✅ Passed** · 6.4 s
+**✅ Passed** · 5.8 s
 
 **Steps**
 
@@ -140,9 +140,9 @@
 - ✅ closing the tab stops its tunnels (port freed)
 - ✅ SuperPuTTY session connected
 - ✅ SuperPuTTY (via PuTTY session): 3 tunnels started with the tab
-- ✅ SuperPuTTY (via PuTTY session): -L 33223 -> web server through SSH
-- ✅ SuperPuTTY (via PuTTY session): -D 42227 SOCKS5 CONNECT -> web server
-- ✅ SuperPuTTY (via PuTTY session): -R 49451 on the SSH server -> back to this PC
+- ✅ SuperPuTTY (via PuTTY session): -L 41111 -> web server through SSH
+- ✅ SuperPuTTY (via PuTTY session): -D 60285 SOCKS5 CONNECT -> web server
+- ✅ SuperPuTTY (via PuTTY session): -R 54973 on the SSH server -> back to this PC
 - ✅ SuperPuTTY (via PuTTY session): live connection counters (each tunnel used once)
 - ✅ SuperPuTTY (via PuTTY session): Tunnels panel lists them under 'Running inside tabs'
 - ✅ SuperPuTTY (via PuTTY session): status bar shows 3 tunnel(s)
@@ -162,9 +162,9 @@
 
 - ✅ SuperPuTTY ExtraArgs session connected
 - ✅ ExtraArgs: 3 tunnels started with the tab
-- ✅ ExtraArgs: -L 40463 -> web server through SSH
-- ✅ ExtraArgs: -D 59861 SOCKS5 CONNECT -> web server
-- ✅ ExtraArgs: -R 43685 on the SSH server -> back to this PC
+- ✅ ExtraArgs: -L 38489 -> web server through SSH
+- ✅ ExtraArgs: -D 41717 SOCKS5 CONNECT -> web server
+- ✅ ExtraArgs: -R 52655 on the SSH server -> back to this PC
 - ✅ ExtraArgs: live connection counters (each tunnel used once)
 - ✅ ExtraArgs: Tunnels panel lists them under 'Running inside tabs'
 - ✅ ExtraArgs: status bar shows 3 tunnel(s)
@@ -222,7 +222,7 @@
 
 ## TC-199 -L, -D (by IP and by name) and -R carry real traffic
 
-**✅ Passed** · 0.6 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -232,11 +232,11 @@
 **Checked results**
 
 - ✅ gateway connected with its three forwards running
-- ✅ -L 51063 -> web server through SSH
-- ✅ -D 49923 SOCKS5 by IP
+- ✅ -L 52907 -> web server through SSH
+- ✅ -D 49093 SOCKS5 by IP
 - ✅ -D SOCKS5 by host name (resolved on the server side)
 - ✅ -D to a closed port: SOCKS error returned, listener stays up
-- ✅ -R 60993: the server reaches back to this PC
+- ✅ -R 39331: the server reaches back to this PC
 
 ## TC-200 Data integrity (32 MB) and 30 parallel connections
 
@@ -250,7 +250,7 @@
 
 **Checked results**
 
-- ✅ 32 MB through -L: SHA-256 identical (33.1 MB/s)
+- ✅ 32 MB through -L: SHA-256 identical (30.8 MB/s)
 - ✅ 32 MB through -D SOCKS5: SHA-256 identical
 - ✅ 30 parallel connections through -L all answered correctly
 - ✅ 30 parallel SOCKS5 connections all answered correctly
@@ -343,7 +343,7 @@
 
 ## TC-207 Busy local port: reported, the other forwards still start
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -430,7 +430,7 @@
 
 ## TC-213 Open session: forwards list, Check tunnels now, delete a tunnel, export
 
-**✅ Passed** · 11.5 s
+**✅ Passed** · 10.9 s
 
 **Steps**
 

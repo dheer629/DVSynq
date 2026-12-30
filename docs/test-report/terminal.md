@@ -37,7 +37,7 @@
 
 ## TC-127 Terminal fits above the command bar (no hidden last line)
 
-**✅ Passed** · 3.3 s
+**✅ Passed** · 3.4 s
 
 **Steps**
 
@@ -73,7 +73,7 @@
 
 ## TC-129 Tab menu: every entry
 
-**✅ Passed** · 10.3 s
+**✅ Passed** · 10.4 s
 
 **Steps**
 
@@ -102,7 +102,7 @@
 
 ## TC-130 Terminal menu: every entry, right-click paste
 
-**✅ Passed** · 7.3 s
+**✅ Passed** · 6.9 s
 
 **Steps**
 
@@ -128,7 +128,7 @@
 
 ## TC-131 Tab colours: every tab its own colour (tab, terminal frame, status bar) + Alt+number
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -164,7 +164,7 @@
 
 ## TC-133 Views: grid, split vertical, split horizontal
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -200,7 +200,7 @@
 
 ## TC-135 Terminal typography, page view and local spelling
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.3 s
 
 **Steps**
 
@@ -272,7 +272,7 @@
 
 ## TC-138 Page view: snapshot with reading fonts and formatting
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -293,7 +293,7 @@
 
 ## TC-139 Windows search shortcuts in a terminal and scratch copy
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -310,7 +310,7 @@
 
 ## TC-140 Find in scrollback (Ctrl+Shift+F)
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -453,7 +453,7 @@
 
 ## TC-148 Session logs: open, analyze, folder
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.2 s
 
 **Steps**
 
@@ -472,7 +472,7 @@
 
 ## TC-149 Screenshot of the current terminal
 
-**✅ Passed** · 4.1 s
+**✅ Passed** · 4.2 s
 
 **Steps**
 
@@ -490,7 +490,7 @@
 
 ## TC-150 Hide addresses, black out a part
 
-**✅ Passed** · 4.1 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -508,7 +508,7 @@
 
 ## TC-151 Screenshots of all tabs: PNG, PDF, attach
 
-**✅ Passed** · 7.2 s
+**✅ Passed** · 7.4 s
 
 **Steps**
 
@@ -530,7 +530,7 @@
 
 ## TC-152 Terminal with earlier output, copy
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 
@@ -587,7 +587,7 @@
 
 ## TC-155 Filter, compare, text and colour windows: every button
 
-**✅ Passed** · 6.0 s
+**✅ Passed** · 5.9 s
 
 **Steps**
 

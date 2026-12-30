@@ -41,7 +41,7 @@
 
 ## TC-158 MultiExec (MobaXterm-style mirrored typing)
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -123,7 +123,7 @@
 
 ## TC-162 Multi-tab mode: dangerous commands ask first; select by site folder, All, Invert
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -142,7 +142,7 @@
 
 ## TC-163 Multi-tab with DVSynq Brain: '#' on selected tabs, Brain selects tabs and runs side by side
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -175,7 +175,7 @@
 
 ## TC-165 Collect, Pulse and history: every button
 
-**✅ Passed** · 3.3 s
+**✅ Passed** · 3.2 s
 
 **Steps**
 

@@ -251,7 +251,8 @@ function ensureTab(info) {
     term.onSelectionChange(() => { const cs = (t.info.view || {}).copy_on_select; if ((cs ? cs === "on" : S.settings.copy_on_select) && term.hasSelection()) { clearTimeout(selT); selT = setTimeout(() => term.hasSelection() && clipWrite(term.getSelection()), 120); } });
     term.attachCustomKeyEventHandler(e => keyHandler(e, t));
     term.onBell(() => ringBell(t));
-    term.onTitleChange(title => { if ((t.info.view || {}).remote_title && title) tabAction(t.id, "rename", { title }); });
+    let titleT = 0;                                      // some programs change the title many times a second: only the last one counts
+    term.onTitleChange(title => { if (!(t.info.view || {}).remote_title || !title) return; clearTimeout(titleT); titleT = setTimeout(() => S.tabs.has(t.id) && tabAction(t.id, "rename", { title }), 200); });
     wrap.addEventListener("mousedown", () => activate(info.id));
     wrap.addEventListener("focusin", e => {
       if (S.active !== info.id && e.target.closest(".xterm") && wrap.offsetWidth) activate(info.id);
@@ -1063,7 +1064,8 @@ function cleanPaste(text) {
 }
 function pasteText(text) {
   const lines = text.replace(/\r\n?/g, "\n").replace(/\n$/, "").split("\n"), full = lines.filter(l => l.trim()), risk = riskNow(full);
-  const red = full.filter((_, i) => risk[i] === "dangerous"), row = l => l.length > 110 ? l.slice(0, 107) + "…" : l;
+  const note = l => /^\s*#/.test(l);                             // a comment: usually does nothing, but zsh can run what follows ; in it
+  const red = full.filter((l, i) => risk[i] === "dangerous" && !(note(l) && !/[;&|`]|\$\(/.test(l))).sort((a, b) => note(a) - note(b)), row = l => l.length > 110 ? l.slice(0, 107) + "…" : l;
   return `Paste ${lines.length} line${lines.length > 1 ? "s" : ""}. Each line break can run a command at once.\n${red.length ? `\n${red.length} NOT SAFE:\n${red.slice(0, 5).map(l => "!! " + row(l)).join("\n")}\n` : ""}\n${
     lines.slice(0, 10).map(row).join("\n")}${lines.length > 10 ? `\n… ${lines.length - 10} more` : ""}\n\nInto`;
 }

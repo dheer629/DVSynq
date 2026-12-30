@@ -2,6 +2,17 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.8.1 (2026-12-30)
+
+Checked with 32,000 real commands, hostile names, real scripts and manifests. What was wrong is corrected.
+
+- **More dangerous commands are red.** Of 598 commands whose authors say that they delete or stop something, 522 are red now, 414 before. New are, among others, virtual machines (`qm`, `pct`), `kill`, `ipset del`, `rmmod`, `gitlab-ctl stop`, uninstalling packages, and deleting branches. The others are amber. None is green.
+- **Fewer false alarms.** Help pages and lists such as `rm --help` or `killall --list` are not red any more.
+- **Pasting a script:** the preview shows real commands first and does not count comments as unsafe.
+- **Check YAML** called a manifest broken that `kubectl` accepts (`\'` in double quotes). It is now a warning.
+- **Logs, search and Brain:** a colour code that arrived in two pieces could leave a few stray characters in the text.
+- **Tab titles** no longer flicker when a server changes them many times a second.
+
 ## 1.8.0 (2026-12-30)
 
 - **Hover help for everything.** Rest the mouse on a button, field, option or menu entry, and a box says what it does, often with an example. This now covers all settings, all session settings, tunnels, import and export, every tool window and all menus. Before, only the toolbars and panels had it.

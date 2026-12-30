@@ -4,7 +4,7 @@
 
 ## TC-060 Menus: an underlined letter on every entry
 
-**✅ Passed** · 5.5 s
+**✅ Passed** · 5.6 s
 
 **Steps**
 
@@ -114,7 +114,7 @@
 
 ## TC-063 Alt: a key on every button and field
 
-**✅ Passed** · 5.8 s
+**✅ Passed** · 6.0 s
 
 **Steps**
 
@@ -144,7 +144,7 @@
 
 ## TC-064 Alt in dialogs: a key on every option
 
-**✅ Passed** · 9.1 s
+**✅ Passed** · 9.6 s
 
 **Steps**
 
@@ -217,7 +217,7 @@
 
 ## TC-066 New direct shortcuts
 
-**✅ Passed** · 6.0 s
+**✅ Passed** · 6.1 s
 
 **Steps**
 
@@ -396,7 +396,7 @@
 
 ## TC-073 Every shortcut does what it did before
 
-**✅ Passed** · 102.5 s
+**✅ Passed** · 102.6 s
 
 **Steps**
 

@@ -1,6 +1,6 @@
 # Slim window
 
-[Test report](README.md) · 47 test cases
+[Test report](README.md) · 54 test cases
 
 ## TC-372 The default window has few controls
 
@@ -25,7 +25,7 @@
 
 ## TC-373 Start on a slow PC
 
-**✅ Passed** · 29.5 s
+**✅ Passed** · 29.9 s
 
 **Steps**
 
@@ -40,7 +40,7 @@
 
 ## TC-374 The box finds hosts, commands and actions
 
-**✅ Passed** · 4.9 s
+**✅ Passed** · 5.0 s
 
 **Steps**
 
@@ -76,7 +76,7 @@
 
 ## TC-375 The box connects
 
-**✅ Passed** · 3.3 s
+**✅ Passed** · 3.5 s
 
 **Steps**
 
@@ -151,7 +151,7 @@
 
 ## TC-378 One window for one job
 
-**✅ Passed** · 5.1 s
+**✅ Passed** · 5.2 s
 
 **Steps**
 
@@ -181,7 +181,7 @@
 
 ## TC-379 Diagnose: one window
 
-**✅ Passed** · 2.4 s
+**✅ Passed** · 2.5 s
 
 **Steps**
 
@@ -293,7 +293,7 @@
 
 ## TC-384 Corner cases of the box and the slim view
 
-**✅ Passed** · 11.9 s
+**✅ Passed** · 12.1 s
 
 **Steps**
 
@@ -346,7 +346,7 @@
 
 ## TC-386 Prompts of all Oh My Zsh themes in a real repository
 
-**✅ Passed** · 196.3 s
+**✅ Passed** · 197.2 s
 
 **Steps**
 
@@ -364,7 +364,7 @@
 
 ## TC-387 Exit codes of real commands
 
-**✅ Passed** · 15.4 s
+**✅ Passed** · 15.7 s
 
 **Steps**
 
@@ -380,7 +380,7 @@
 
 ## TC-388 Screens of real programs, compared with tmux
 
-**✅ Passed** · 36.7 s
+**✅ Passed** · 36.9 s
 
 **Steps**
 
@@ -403,7 +403,7 @@
 
 ## TC-389 A real documentation tree with many small files, both ways
 
-**✅ Passed** · 9.9 s
+**✅ Passed** · 10.1 s
 
 **Steps**
 
@@ -413,7 +413,7 @@
 
 **Checked results**
 
-- ✅ upload of a real tree with 1860 files in 3 s: every checksum is right
+- ✅ upload of a real tree with 1860 files in 4 s: every checksum is right
 - ✅ download of the same tree: every checksum is right
 - ✅ the terminal and its connection still work
 
@@ -421,7 +421,7 @@
 
 ## TC-390 Compare: real changes, against git
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -436,7 +436,7 @@
 
 ## TC-391 Knowledge: the real Kubernetes documentation
 
-**✅ Passed** · 14.5 s
+**✅ Passed** · 14.4 s
 
 **Steps**
 
@@ -449,7 +449,7 @@
 - ✅ 1792 real pages are read in 4.8 s
 - ✅ one more document: found after 0.3 s
 - ✅ search for the title of 300 pages: the page itself is among the first three for 300, first for 298
-- ✅ the slowest search takes 0.13 s
+- ✅ the slowest search takes 0.15 s
 
 ![TC-391: Knowledge: the real Kubernetes documentation](images/tc-391.webp)
 
@@ -471,7 +471,7 @@
 
 ## TC-393 Context on the tab: from the output of commands
 
-**✅ Passed** · 8.9 s
+**✅ Passed** · 9.0 s
 
 **Steps**
 
@@ -557,7 +557,7 @@
 
 ## TC-396 Live tabs: running, failed, root and another host
 
-**✅ Passed** · 12.3 s
+**✅ Passed** · 12.4 s
 
 **Steps**
 
@@ -583,7 +583,7 @@
 
 ## TC-397 Clean look: thin tabs with the one fact that matters
 
-**✅ Passed** · 12.2 s
+**✅ Passed** · 12.3 s
 
 **Steps**
 
@@ -612,7 +612,7 @@
 
 ## TC-398 Live tabs: readable in every theme
 
-**✅ Passed** · 4.0 s
+**✅ Passed** · 4.1 s
 
 **Steps**
 
@@ -626,7 +626,7 @@
 
 ## TC-399 Health sweep: nothing looks healthy that was not checked
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -650,7 +650,7 @@
 
 ## TC-400 Find the blocker of Flux and Helm
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -676,7 +676,7 @@
 
 ## TC-401 Certificates in the secrets of a namespace
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.3 s
 
 **Steps**
 
@@ -718,7 +718,7 @@
 
 ## TC-403 Check YAML before a commit
 
-**✅ Passed** · 2.8 s
+**✅ Passed** · 2.9 s
 
 **Steps**
 
@@ -796,7 +796,7 @@
 
 ## TC-407 Text of a server never becomes code
 
-**✅ Passed** · 5.7 s
+**✅ Passed** · 5.8 s
 
 **Steps**
 
@@ -816,7 +816,7 @@
 
 ## TC-408 A new server key and a changed one
 
-**✅ Passed** · 5.0 s
+**✅ Passed** · 4.9 s
 
 **Steps**
 
@@ -900,7 +900,7 @@
 
 ## TC-412 A red command for several terminals
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 3.6 s
 
 **Steps**
 
@@ -918,7 +918,7 @@
 
 ## TC-413 The switch SAFE / NORMAL
 
-**✅ Passed** · 7.5 s
+**✅ Passed** · 7.7 s
 
 **Steps**
 
@@ -947,7 +947,7 @@
 
 ## TC-414 Every option of every window has a help text
 
-**✅ Passed** · 31.5 s
+**✅ Passed** · 31.6 s
 
 **Steps**
 
@@ -963,7 +963,7 @@
 
 ## TC-415 Bars, panels and menus
 
-**✅ Passed** · 6.3 s
+**✅ Passed** · 6.4 s
 
 **Steps**
 
@@ -1038,3 +1038,144 @@
 - ✅ with AI off no help text speaks of Brain
 
 ![TC-418: The texts](images/tc-418.webp)
+
+## TC-419 Safety colours against the words of the authors
+
+**✅ Passed** · 0.4 s
+
+**Steps**
+
+1. Read 31,358 commands with their descriptions from help pages and 652 from another collection
+2. Compare the colour with what the authors say the command does
+
+**Checked results**
+
+- ✅ tldr: of 598 commands that delete or stop something, in the words of their authors, none is green
+- ✅ tldr: 522 of them are red, the others amber
+- ✅ tldr: 3 of 2007 commands that only show something are red
+- ✅ cheat: of 54 commands that delete or stop something, in the words of their authors, none is green
+- ✅ cheat: 43 of them are red, the others amber
+- ✅ cheat: 0 of 127 commands that only show something are red
+
+![TC-419: Safety colours against the words of the authors](images/tc-419.webp)
+
+## TC-420 Real commands typed on a production system
+
+**✅ Passed** · 42.9 s
+
+**Steps**
+
+1. Type 40 reading and 80 destructive real commands at a stand-in for a shell on a production tab
+2. Answer with Enter alone
+3. Switch to NORMAL and type them again
+
+**Checked results**
+
+- ✅ 40 real reading commands on production: all arrive, no question
+- ✅ 80 real destructive commands: each one asks
+- ✅ Enter alone: not one of them arrives
+- ✅ the switch says NORMAL: the same 80 arrive, unchanged, without a question
+
+![TC-420: Real commands typed on a production system](images/tc-420.webp)
+
+## TC-421 Files with hostile names
+
+**✅ Passed** · 2.3 s
+
+**Steps**
+
+1. Create 326 files with hostile names on the server
+2. Download the folder
+3. Compare every file
+4. Look at the list in the panel
+
+**Checked results**
+
+- ✅ 326 files with hostile names are downloaded, none lost, none mixed up
+- ✅ all of them in the chosen folder
+- ✅ the names DVSynq makes for Windows are valid there and all different
+- ✅ the panel lists them and no script in a name runs
+
+![TC-421: Files with hostile names](images/tc-421.webp)
+
+## TC-422 Hostile names, titles and pasted text
+
+**✅ Passed** · 5.5 s
+
+**Steps**
+
+1. Save 513 sessions with hostile names
+2. Send 507 hostile window titles
+3. Paste every string
+
+**Checked results**
+
+- ✅ 513 hostile session names are shown letter by letter
+- ✅ 507 window titles from the server: the last one counts, the terminal goes on
+- ✅ pasted: no control or direction character is left
+- ✅ ... and visible text is never changed
+- ✅ no script ran and no window opened
+
+![TC-422: Hostile names, titles and pasted text](images/tc-422.webp)
+
+## TC-423 Real scripts pasted into the terminal
+
+**✅ Passed** · 14.2 s
+
+**Steps**
+
+1. Paste seven real scripts with 2,225 lines
+2. Compare each file on the server
+
+**Checked results**
+
+- ✅ changelog.sh: DVSynq says 593 lines, as wc does
+- ✅ ... and it arrives byte for byte
+- ✅ check_for_upgrade.sh: DVSynq says 351 lines, as wc does
+- ✅ ... and it arrives byte for byte
+- ✅ install.sh: DVSynq says 605 lines, as wc does
+- ✅ ... and it arrives byte for byte
+- ✅ its line that deletes a folder is named first, before comments
+- ✅ require_tool.sh: DVSynq says 161 lines, as wc does
+- ✅ ... and it arrives byte for byte
+- ✅ theme_chooser.sh: DVSynq says 98 lines, as wc does
+- ✅ ... and it arrives byte for byte, without its 94 escape characters
+- ✅ uninstall.sh: DVSynq says 70 lines, as wc does
+- ✅ ... and it arrives byte for byte
+- ✅ upgrade.sh: DVSynq says 347 lines, as wc does
+- ✅ ... and it arrives byte for byte
+
+![TC-423: Real scripts pasted into the terminal](images/tc-423.webp)
+
+## TC-424 Manifests of the Kubernetes documentation
+
+**✅ Passed** · 2.2 s
+
+**Steps**
+
+1. Check 405 manifests of the Kubernetes documentation
+2. Break one and look for the line
+
+**Checked results**
+
+- ✅ 405 manifests of the Kubernetes project: no mistake is reported where there is none
+- ✅ one of them with one space too many: the line is found
+
+![TC-424: Manifests of the Kubernetes documentation](images/tc-424.webp)
+
+## TC-425 Server keys, compared with ssh-keygen
+
+**✅ Passed** · 1.4 s
+
+**Steps**
+
+1. Compare the fingerprints of the server keys with ssh-keygen and ssh-keyscan
+
+**Checked results**
+
+- ✅ ecdsa-sha2-nistp256: the same fingerprint as ssh-keygen
+- ✅ ssh-ed25519: the same fingerprint as ssh-keygen
+- ✅ ssh-rsa: the same fingerprint as ssh-keygen
+- ✅ the key shown at the first connection is the one that ssh-keyscan reads
+
+![TC-425: Server keys, compared with ssh-keygen](images/tc-425.webp)

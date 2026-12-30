@@ -4,7 +4,7 @@
 
 ## TC-305 Help: every tab
 
-**✅ Passed** · 4.3 s
+**✅ Passed** · 4.5 s
 
 **Steps**
 
@@ -39,7 +39,7 @@
 
 ## TC-306 Help: one search for all tabs
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 3.9 s
 
 **Steps**
 
@@ -81,7 +81,7 @@
 
 ## TC-308 Help: every button
 
-**✅ Passed** · 17.6 s
+**✅ Passed** · 18.3 s
 
 **Steps**
 

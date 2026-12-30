@@ -123,7 +123,7 @@ watch 'rm x'
 echo $(rm x)
 sudo -u root bash -c 'rm -r x'""".splitlines()
 
-ASKS_ONLY = ["mkdir x", "cp a b", "kill 1234", "iptables -A INPUT -p tcp --dport 443 -j ACCEPT", "sudo fdisk -l", "tar xzf passwd.tar.gz", "git commit -m 'stop reset'",
+ASKS_ONLY = ["mkdir x", "cp a b", "kill -HUP 1234", "iptables -A INPUT -p tcp --dport 443 -j ACCEPT", "sudo fdisk -l", "tar xzf passwd.tar.gz", "git commit -m 'stop reset'",
              "curl https://example.net/x.json | python -m json.tool", "chmod -r x", "git pull", "terraform plan -destroy", "dd if=x of=/dev/null"]
 
 
