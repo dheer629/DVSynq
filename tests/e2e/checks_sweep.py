@@ -246,7 +246,7 @@ async def run(out: Path):
             S(r, "the report can be copied", "# YAML check" in await js("navigator.clipboard.readText()"))
             S(r, "nothing ran in the terminal for it", len(W.lines(A.id)) == n)
             await W.close_modal()
-            env = {**os.environ, "PYTHONPATH": str(ROOT)}
+            env = {**os.environ, "PYTHONPATH": os.pathsep.join([str(ROOT), os.environ.get("PYTHONPATH", "")])}
             x = subprocess.run([sys.executable, "-m", "dvsynq", "check-yaml", str(f / "values.yaml"), str(f / "good.yaml")], capture_output=True, text=True, env=env, cwd=ROOT)
             S(r, "dvsynq check-yaml: exit code 1", x.returncode == 1 and "nodeSelector" not in x.stderr and "line 8" in x.stdout, (x.returncode, x.stdout[:300], x.stderr[:200]))
             x = subprocess.run([sys.executable, "-m", "dvsynq", "check-yaml", str(f / "good.yaml")], capture_output=True, text=True, env=env, cwd=ROOT)

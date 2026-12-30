@@ -229,6 +229,7 @@ def _(ok):
     app.page.wait_for_timeout(900)
     ok("selecting with the mouse copies to Windows, as in PuTTY", ps("Get-Clipboard -Raw") == "COPY-ME-123", (pos, app.js("S.tabs.get(S.active).term.getSelection()"), app.js("api('/api/clipboard')"), ps("Get-Clipboard -Raw"), app.text()[-300:].strip()))
     ps(f"Set-Clipboard -Value \"Write-Output 'pasted {SPECIAL}'\"")
+    app.page.mouse.click(pos["x"] + 300, pos["y"])                 # ends the selection: with one, the right button copies and pastes that
     app.page.mouse.click(pos["x"] + 300, pos["y"], button="right")
     app.page.wait_for_timeout(900)
     app.page.keyboard.press("Enter")

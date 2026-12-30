@@ -22,7 +22,7 @@ from typing import Any, Callable
 from .config import Store, production
 from .outbox import HIGH, LOW
 from .guard import Question
-from .transports import TRANSPORTS, NeedPassword, Transport, TransportError
+from .transports import TRANSPORTS, LoginCancelled, NeedPassword, Transport, TransportError
 
 ANSI_RE = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)|\x1b[PX^_][^\x1b]*\x1b\\|\x1b[()][0-9A-Za-z]|\x1b[=>78DEHMNOZc]")
 # tokenizer for highlight: escape sequences vs text; incomplete escape at tail is held back
@@ -662,6 +662,7 @@ class TabManager:
         """Quick check of everything this tab's connection depends on and provides: the proxy it goes through,
         and each forward - is it listening here, and does the server let it reach its destination."""
         from .transports import _is_loopback, proxy_applies
+        from .nettools import tcp_check
         from .tunnel_doctor import probe_forwarding
         s, out = tab.session, {"connected": tab.status == "connected", "proxy": None, "tunnels": []}
         px = s.get("proxy") or {}
@@ -675,9 +676,10 @@ class TabManager:
         client = getattr(tab.transport, "client", None) if tab.status == "connected" else None
         live = {(str(getattr(t, "type", "")).upper(), int(getattr(t, "listen_port", 0) or 0)): t for t in tab.tunnels}
         errs = {int((e.get("spec") or {}).get("listen_port") or 0): e.get("reason") for e in (tab.tunnel_errors or [])}
+        key_of = lambda t: [str(t.get(k) or "") for k in ("type", "listen_host", "listen_port", "dest_host", "dest_port")]  # noqa: E731
         for spec in s.get("tunnels") or []:
             typ, lp = str(spec.get("type", "L")).upper()[:1], int(spec.get("listen_port") or 0)
-            tn = live.get((typ, lp))
+            tn = live.get((typ, lp)) or next((t for t in tab.tunnels if key_of(getattr(t, "spec", {})) == key_of(spec)), None)       # port 0: the real one is another
             row = {"type": typ, "listen": f"{spec.get('listen_host') or ('127.0.0.1' if typ != 'R' else '')}:{lp}",
                    "dest": "SOCKS (any destination)" if typ == "D" else f"{spec.get('dest_host')}:{spec.get('dest_port')}",
                    "running": bool(tn and getattr(tn, "running", False)), "connections": getattr(tn, "connections", 0) if tn else 0}
@@ -691,7 +693,8 @@ class TabManager:
             elif typ == "D":
                 row.update(ok=True, detail="SOCKS listener running - each connection is opened through the server on demand")
             else:
-                row.update(ok=True, detail="the server is listening and forwarding back to this PC")
+                r = await self.loop.run_in_executor(None, tcp_check, str(spec.get("dest_host") or "127.0.0.1"), int(spec.get("dest_port") or 0), 4)
+                row.update(ok=bool(r["open"]), detail="the server is listening and forwarding back to this PC" if r["open"] else f"the server is listening, but nothing answers on {row['dest']} from this PC")
             out["tunnels"].append(row)
         return out
 
@@ -807,6 +810,18 @@ class TabManager:
         tab.connection_id = uuid.uuid4().hex
         tab.transport = tr
 
+        async def question(text: str, echo: bool):
+            if gone():
+                return None
+            self._status(tab, "need_password", "the server asks")
+            self.emit({"t": "need_password", "tab": tab.id, "reason": text.strip(), "session": tab.session.get("name"), "inline": True})
+            a = await self.ask_inline(tab, text, echo)
+            if a is not None and not gone():
+                self._status(tab, "connecting")
+            return a
+        tr.ask = lambda text, echo: asyncio.run_coroutine_threadsafe(question(text, echo), loop).result()
+        tr.say = lambda text: loop.call_soon_threadsafe(tab.ingest, (text.replace("\n", "\r\n") + "\r\n").encode())
+
         def gone() -> bool:                                # closed or reconnected while this connection was being made
             return tab.id not in self.tabs or tab.transport is not tr
         try:
@@ -833,6 +848,10 @@ class TabManager:
             self._status(tab, "need_password", str(e))
             self.emit({"t": "need_password", "tab": tab.id, "reason": str(e), "session": tab.session.get("name"), "inline": True})
             return "need_password"
+        except LoginCancelled:
+            if not gone():
+                self._status(tab, "closed", "cancelled")
+            return "closed"
         except Exception as e:
             if gone():
                 return "closed"

@@ -181,6 +181,8 @@ class Tool:
 
 
 def _q(s: str) -> str:
+    if any(ord(c) < 32 or ord(c) == 127 for c in str(s)):    # typed into a terminal: Ctrl+C or Enter inside a value would act as a key
+        raise ValueError("control characters are not allowed here")
     return shlex.quote(str(s))
 
 

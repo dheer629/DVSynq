@@ -496,6 +496,38 @@ def normalize_ai_settings(ai: dict) -> None:
         ai.update(provider="custom", model="auto", base_url="")
 
 
+def fitting(default: Any, given: Any, wrong: list, path: str = "") -> Any:
+    """What was given, where it is of the right kind. A value of the wrong kind (a word instead of a number) is left out and named in `wrong`:
+    one mistake in a file that people edit must not stop the program from starting."""
+    if isinstance(default, dict):
+        if isinstance(given, dict):
+            return {k: fitting(default[k], v, wrong, f"{path}{k}.") if k in default and default[k] is not None else v for k, v in given.items()
+                    if k not in default or default[k] is None or _kind_ok(default[k], v, wrong, f"{path}{k}")}
+        wrong.append(path.rstrip("."))
+        return {}
+    if isinstance(default, bool):
+        return bool(given)
+    if isinstance(default, (int, float)):
+        return type(default)(float(given)) if isinstance(given, str) else given
+    return str(given) if isinstance(default, str) else given
+
+
+def _kind_ok(default: Any, v: Any, wrong: list, path: str) -> bool:
+    if isinstance(default, bool):
+        ok = isinstance(v, bool) or v in (0, 1) and isinstance(v, int)
+    elif isinstance(default, (int, float)):
+        ok = isinstance(v, (int, float)) and not isinstance(v, bool) and abs(v) < 1e8 or isinstance(v, str) and bool(re.fullmatch(r"-?\d{1,8}(\.\d+)?", v))
+    elif isinstance(default, str):
+        ok = isinstance(v, (str, int, float)) and not isinstance(v, bool)
+    elif isinstance(default, list):                                   # lists hold names, or groups such as a highlighting rule
+        ok = isinstance(v, list) and all(isinstance(x, type(default[0]) if default else (str, dict)) for x in v)
+    else:
+        ok = isinstance(v, type(default))
+    if not ok:
+        wrong.append(path)
+    return ok
+
+
 # ---------------------------------------------------------------- main store
 class Store:
     def __init__(self, root: Path | None = None):
@@ -505,7 +537,13 @@ class Store:
         self._lock = threading.RLock()
         self.config_error = ""
         self.secrets = SecretStore(self.root / "secrets.json")
-        self.settings = _deep_merge(DEFAULT_SETTINGS, self._load_settings())
+        wrong: list[str] = []
+        self.settings = _deep_merge(DEFAULT_SETTINGS, fitting(DEFAULT_SETTINGS, self._load_settings(), wrong))
+        if wrong:
+            keep = self.root / f"{CONFIG_NAME}.before-reset"
+            if (self.root / CONFIG_NAME).exists():
+                keep.write_bytes((self.root / CONFIG_NAME).read_bytes())
+            self.config_error = f"{len(wrong)} setting(s) had a value of the wrong kind and use the default now: {', '.join(wrong[:8])}{' …' if len(wrong) > 8 else ''}. The file as it was: {keep.name}"
         # Older dialogs carried OpenRouter slugs into a direct OpenAI connection.
         ai = self.settings["ai"]
         previous_ai = ai.copy()
@@ -535,8 +573,13 @@ class Store:
         p = self.root / name
         if p.exists():
             try:
-                return json.loads(p.read_text(encoding="utf-8"))
-            except Exception:
+                d = json.loads(p.read_text(encoding="utf-8"))
+                if type(d) is not type(default) or isinstance(d, list) and not all(isinstance(x, dict) for x in d) \
+                        or name == "sessions.json" and not (isinstance(d.get("folders", []), list) and all(isinstance(x, dict) for x in d.get("sessions", []))):
+                    raise ValueError("not what DVSynq writes there")
+                return d
+            except Exception as e:
+                self.config_error = f"{name} could not be read ({e}). It was set aside, nothing was deleted"
                 bak = p.with_suffix(".corrupt-%d" % int(time.time()))
                 p.replace(bak)
         return copy.deepcopy(default)
@@ -549,6 +592,10 @@ class Store:
                 import yaml
                 d = yaml.safe_load(y.read_text(encoding="utf-8")) or {}
                 if isinstance(d, dict):
+                    if not isinstance(d.get("settings_rev"), int):
+                        d.pop("settings_rev", None)
+                    if not isinstance(d.get("scrollback"), int):
+                        d.pop("scrollback", None)
                     if int(d.get("settings_rev") or 0) < 2:   # 1.1.6: plain connect - no auto SFTP, no latency pings
                         d["sftp_auto_open"] = False
                         d["show_latency"] = False
@@ -694,7 +741,7 @@ class Store:
                 profile = self.ai_profile(prov)
                 change.setdefault("model", profile["model"])
                 change.setdefault("base_url", profile["base_url"])
-            self.settings = _deep_merge(self.settings, patch)
+            self.settings = _deep_merge(self.settings, fitting(DEFAULT_SETTINGS, patch, []))
             ai = self.settings["ai"]
             ai["model"] = (ai.get("model") or "").strip() or "auto"
             ai["base_url"] = (ai.get("base_url") or "").strip().rstrip("/")

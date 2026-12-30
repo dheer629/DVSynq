@@ -10,6 +10,7 @@ Fixes are never applied by diagnose(); apply_fix() runs one after the user appro
 """
 from __future__ import annotations
 
+import fnmatch
 import re
 import socket
 import time
@@ -75,8 +76,9 @@ def probe_forwarding(client, t: str, dh: str, dp: int) -> dict:
     tr = client.get_transport()
     if t == "R":
         try:
-            port = tr.request_port_forward("127.0.0.1", 0)
-            tr.cancel_port_forward("127.0.0.1", port)
+            from .tunnels import remote_listen, remote_unlisten
+            port = remote_listen(tr, "127.0.0.1", 0, lambda chan: chan.close())
+            remote_unlisten(tr, "127.0.0.1", port)
             return {"allowed": True, "dest_ok": None, "detail": f"server accepted a test remote listener (port {port})"}
         except Exception as e:
             return {"allowed": False, "dest_ok": None, "detail": f"server refused remote forwarding: {e}"}
@@ -91,6 +93,15 @@ def probe_forwarding(client, t: str, dh: str, dp: int) -> dict:
         return {"allowed": True, "dest_ok": False, "detail": f"forwarding allowed, but the server could not connect to {target[0]}:{target[1]} ({e.text})"}
     except Exception as e:
         return {"allowed": None, "dest_ok": None, "detail": f"probe inconclusive: {e}"}
+
+
+def _permitted(rule: str, host: str, port: int) -> bool:
+    """PermitOpen host:port ..., PermitListen [host:]port ..., with * for any."""
+    for x in rule.lower().replace("[", "").replace("]", "").split():
+        h, _, p = x.rpartition(":")
+        if x == "any" or p in ("*", str(port)) and (not h or not host or fnmatch.fnmatch(host.lower(), h) or {h, host.lower()} <= {"localhost", "127.0.0.1", "::1"}):
+            return True
+    return False
 
 
 def _check(checks, name, ok, detail):
@@ -117,7 +128,7 @@ def diagnose(spec: dict, store, client=None, running_tunnel=None) -> dict:
         _check(checks, "listen port valid", False, f"listen_port={lp}")
         causes.append("Listen port is missing or out of range.")
         free = nettools.find_free_port(10000)
-        rec["listen_port"] = free
+        rec["listen_port"] = lp = free                          # the other checks go on with this one
         fixes.append(_spec_fix("set-listen-port", f"Use free local port {free}", {"listen_port": free},
                                "A valid free port is required for the tunnel listener."))
     else:
@@ -181,14 +192,15 @@ def diagnose(spec: dict, store, client=None, running_tunnel=None) -> dict:
             "sudo sshd -t && sudo systemctl reload sshd",
             "Server policy blocks port forwarding. Only do this if your security policy allows it - on "
             "hardened/telco hosts ask the platform owner instead."))
-    if permitopen and t in ("L", "D") and "any" not in permitopen.group(1):
-        ok = bool(dh) and f"{dh}:{dp}".lower() in permitopen.group(1)
+    if permitopen and t in ("L", "D") and not re.match(r"any\b", permitopen.group(1)):
+        ok = t == "L" and _permitted(permitopen.group(1), dh, dp)
         _check(checks, "sshd PermitOpen", ok, f"PermitOpen {permitopen.group(1)}")
         if not ok:
             causes.append(f"sshd PermitOpen restricts destinations to: {permitopen.group(1)}. "
-                          f"Pick one of those destinations or ask the admin to add {dh}:{dp}.")
-    if permitlisten and t == "R" and "any" not in permitlisten.group(1):
-        _check(checks, "sshd PermitListen", str(lp) in permitlisten.group(1), f"PermitListen {permitlisten.group(1)}")
+                          + (f"Pick one of those destinations or ask the admin to add {dh}:{dp}." if t == "L" else "The SOCKS port reaches only these."))
+    if permitlisten and t == "R" and not re.match(r"any\b", permitlisten.group(1)):
+        if not _check(checks, "sshd PermitListen", _permitted(permitlisten.group(1), lh, lp), f"PermitListen {permitlisten.group(1)}"):
+            causes.append(f"sshd PermitListen allows only these remote ports: {permitlisten.group(1)}. Pick one of them or ask the admin to add {lp}.")
 
     # 4. per-type checks ------------------------------------------------------
     if t in ("L", "D"):
@@ -228,8 +240,9 @@ def diagnose(spec: dict, store, client=None, running_tunnel=None) -> dict:
             _dest_from_server(client, dh, dp, checks, causes, fixes, rec, spec)
     else:  # R
         code, out = _exec(client, nettools.remote_listen_cmd(lp))
-        busy = "NOT_LISTENING" not in out and code is not None
-        _check(checks, "remote listen port free", not busy, out[:300] if busy else f"{lp} free on server")
+        mine = running_tunnel is not None and running_tunnel.running
+        busy = "NOT_LISTENING" not in out and code is not None and not mine
+        _check(checks, "remote listen port free", not busy, "held by this tunnel" if mine else out[:300] if busy else f"{lp} free on server" if code is not None else "not checked")
         if busy:
             code2, freep = _exec(client, _FREE_PORT)
             if freep.strip().isdigit():

@@ -150,20 +150,72 @@ def _recv_exact(sock, n: int) -> bytes:
     return buf
 
 
+def command_socket(cmd: str):
+    """A socket whose other end is the input and output of a program, for example plink -nc or nc -X.
+    (paramiko.ProxyCommand waits with select(), which Windows has only for sockets, and it removes the backslashes of Windows paths.)"""
+    import shlex
+    try:
+        p = subprocess.Popen(cmd if IS_WINDOWS else shlex.split(cmd), stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, bufsize=0,
+                             creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+    except (OSError, ValueError) as e:
+        raise TransportError(f"the local proxy command did not start: {e}") from None
+    ours, theirs = socket.socketpair()
+    said = bytearray()
+
+    def errors():
+        while (d := p.stderr.read(4096)):
+            del said[:-2000]
+            said.extend(d)
+
+    def to_program():
+        try:
+            while (d := theirs.recv(65536)):
+                p.stdin.write(d)
+        except OSError:
+            pass
+        finally:
+            p.terminate()
+
+    def from_program():
+        try:
+            while (d := p.stdout.read(65536)):
+                theirs.sendall(d)
+        except OSError:
+            pass
+        finally:
+            try:
+                theirs.shutdown(socket.SHUT_RDWR)
+            except OSError:
+                pass
+            theirs.close()
+            p.wait()
+    threads = [threading.Thread(target=f, daemon=True) for f in (errors, to_program, from_program)]
+    for t in threads:
+        t.start()
+    try:
+        code = p.wait(0.4)                                   # a wrong option or name: say what the program said
+    except subprocess.TimeoutExpired:
+        return ours
+    threads[0].join(1)
+    if code:
+        ours.close()
+        raise TransportError(f"the local proxy command ended with code {code}: {said.decode('utf-8', 'replace').strip()[-300:] or 'it said nothing'}")
+    return ours
+
+
 def proxy_socket(proxy: dict, host: str, port: int, user: str = "", timeout: float = 15):
     """A socket to host:port through a SOCKS4/4a, SOCKS5, HTTP CONNECT or Telnet proxy, or a local proxy command."""
     import socket as _s
     typ = proxy.get("type")
     ph, pp = proxy.get("host") or "127.0.0.1", int(proxy.get("port") or 0)
     if typ == "cmd":
-        import paramiko
         cmd = proxy.get("command") or ""
         if not cmd:
             raise TransportError("local proxy command is empty (PuTTY: Connection -> Proxy -> Telnet/Local command)")
         cmd = (cmd.replace("%host", host).replace("%port", str(port)).replace("%user", user or "")
                .replace("%proxyhost", ph).replace("%proxyport", str(pp)).replace("%pass", proxy.get("password") or "")
                .replace("%%", "%"))
-        return paramiko.ProxyCommand(cmd)
+        return command_socket(cmd)
     try:
         sock = _s.create_connection((ph, pp), timeout=timeout)
     except OSError as e:
@@ -177,7 +229,10 @@ def proxy_socket(proxy: dict, host: str, port: int, user: str = "", timeout: flo
             sock.sendall(b"\x05\x02\x00\x02" if pu else b"\x05\x01\x00")
             ver, meth = _recv_exact(sock, 2)
             if meth == 0x02:
-                sock.sendall(b"\x01" + bytes([len(pu)]) + pu.encode() + bytes([len(pw)]) + pw.encode())
+                ub, wb = pu.encode(), pw.encode()                      # the length is in bytes: an umlaut has two
+                if len(ub) > 255 or len(wb) > 255:
+                    raise TransportError("SOCKS5 allows at most 255 bytes for the user name and the password")
+                sock.sendall(b"\x01" + bytes([len(ub)]) + ub + bytes([len(wb)]) + wb)
                 if _recv_exact(sock, 2)[1] != 0:
                     raise TransportError("SOCKS5 proxy rejected the user name / password")
             elif meth != 0x00:
@@ -210,7 +265,7 @@ def proxy_socket(proxy: dict, host: str, port: int, user: str = "", timeout: flo
             sock.sendall((req + "\r\n").encode())
             head = b""
             while b"\r\n\r\n" not in head and len(head) < 65536:
-                d = sock.recv(4096)
+                d = sock.recv(1)                       # not more than the answer of the proxy: the greeting of the SSH server can follow at once
                 if not d:
                     break
                 head += d
@@ -233,28 +288,124 @@ def proxy_socket(proxy: dict, host: str, port: int, user: str = "", timeout: flo
     return sock
 
 
-def finish_password_auth(client, session: dict, store: Store, username: str, password: str):
+class LoginCancelled(TransportError):
+    pass
+
+
+def _login_transport():
+    """paramiko's transport, which also remembers which ways to sign in the server offers."""
+    import paramiko
+
+    class T(paramiko.Transport):
+        offered: list | None = None
+
+        def types(self, username: str) -> list:
+            if self.offered is None:                          # the first question of a connection is free: servers do not count it as a failed attempt
+                try:
+                    self.offered = self.auth_none(username)
+                except paramiko.BadAuthenticationType as e:
+                    self.offered = list(e.allowed_types)
+            return self.offered
+
+        def auth_publickey(self, username, key, event=None):
+            offered = self.types(username)
+            if self.is_authenticated():
+                return []
+            if "publickey" not in offered:                    # every refused key would count as a failed attempt
+                raise paramiko.BadAuthenticationType("this server takes no keys", offered)
+            self.offered = super().auth_publickey(username, key, event) or self.offered
+            return [] if self.is_authenticated() else self.offered
+
+        def auth_interactive_dumb(self, username, handler=None, submethods=""):
+            raise paramiko.AuthenticationException("the key was accepted, the server wants more")      # login() goes on from here
+    return T
+
+
+_PASSWORD = re.compile(r"pass ?(word|phrase)|passwor?t|kennwort|contrase|mot de passe|senha|mật khẩu|密码|密碼|パスワード|암호", re.I)
+
+
+def login(tr, username: str, password: str | None, label: str, ask=None, say=None) -> None:
+    """Signs in with a password and with whatever else the server asks (a code, a token, a new password), as PuTTY does.
+    password: a saved or typed one. It answers the first question for a password and is never sent twice.
+    ask(text, echo): shows a question of the server in the terminal and returns the answer, None when the user gives up. Without it (command line,
+    jump hosts, tunnels) only the password can be given."""
+    import paramiko
+    box, stage = [password] if password else [], {"asked": 0, "stop": False, "unknown": ""}
+
+    def answer(title, instructions, prompts):
+        out = []
+        text = "\n".join(guard.clean(x) for t in (title, instructions) for x in str(t or "").splitlines() if x.strip())
+        if text and say:
+            say(text)
+        for p, echo in prompts:
+            p = guard.clean(p)
+            stage["asked"] += 1
+            secret = not echo and bool(_PASSWORD.search(p))
+            if box and (secret or ask is None and stage["asked"] == 1):
+                out.append(box.pop())
+            elif ask is None:
+                stage["unknown"] = p.strip()
+                out.append("")
+            else:
+                a = None if stage["stop"] else ask(label if secret else p if p.endswith(" ") else p + " ", echo)
+                stage["stop"] = stage["stop"] or a is None
+                out.append(a or "")
+        return out
+    before, tr.auth_timeout = tr.auth_timeout, 300                 # a code can take a while to arrive
+    left, broken = 3 if ask else 1, set()
+    try:
+        while True:
+            ways = [w for w in tr.types(username) if w not in broken]
+            if tr.is_authenticated():
+                return
+            way = next((w for w in ("keyboard-interactive", "password") if w in ways), None)
+            if way is None:
+                raise TransportError(f"authentication failed: Bad authentication type; allowed types: {list(tr.offered or [])}")
+            asked = stage["asked"]
+            try:
+                if way == "password":
+                    pw = box.pop() if box else ask(label, False) if ask else None
+                    if pw is None:
+                        if ask:
+                            raise LoginCancelled("cancelled")
+                        raise TransportError(f"authentication failed: the server also asks for “{stage['unknown'] or 'a password'}”. Open the session in a tab to answer it")
+                    more = tr.auth_password(username, pw, fallback=False)
+                else:
+                    more = tr.auth_interactive(username, answer)
+                if tr.is_authenticated():
+                    return
+                tr.offered = more                                  # this step was right, the server wants another one
+                continue
+            except paramiko.BadAuthenticationType as e:
+                tr.offered, wrong = list(e.allowed_types), False
+                broken.add(way)
+            except paramiko.SSHException as e:
+                if stage["stop"]:
+                    raise LoginCancelled("cancelled") from None
+                if not tr.is_active():
+                    raise TransportError("authentication failed (the server closed the connection)") from e
+                wrong = way == "password" or stage["asked"] > asked
+                if not wrong:                                      # it asked nothing and refused: this way is switched off, the password was not used
+                    broken.add(way)
+            if wrong:
+                left -= 1
+                if stage["unknown"]:
+                    raise TransportError(f"authentication failed: the server also asks for “{stage['unknown']}”. Open the session in a tab to answer it")
+                if left <= 0:
+                    raise TransportError("authentication failed")
+                if say:
+                    say("Access denied")
+    finally:
+        tr.auth_timeout = before
+
+
+def finish_password_auth(client, session: dict, store: Store, username: str, password: str, ask=None, say=None):
     """Authenticate on a connection that is already open (it asked for a password). Wrong password: raises and the
     connection stays usable for the next try, as long as the server allows more attempts."""
-    import paramiko
     tr = client.get_transport()
     if not tr or not tr.is_active():
         raise TransportError("connection closed")
-    try:
-        tr.auth_password(username, password)
-    except paramiko.BadAuthenticationType as e:
-        if "password" not in e.allowed_types and "keyboard-interactive" not in e.allowed_types:
-            raise TransportError(_auth_hint(f"authentication failed: {e}", session.get("key_file"))) from None
-        tr.auth_interactive(username, lambda t, i, prompts: [password for _ in prompts])
-    except paramiko.AuthenticationException:
-        try:     # some servers (PAM / RHEL) only take the password through keyboard-interactive
-            tr.auth_interactive(username, lambda t, i, prompts: [password for _ in prompts])
-        except Exception:
-            if not tr.is_active():
-                raise TransportError("authentication failed (the server closed the connection)")
-            raise TransportError("authentication failed")
-    if not tr.is_authenticated():
-        raise TransportError("authentication failed")
+    login(tr, username, password, f"{username}@{session.get('host')}'s password: ", ask, say)
     ka = int(session.get("keepalive") or store.settings.get("keepalive_seconds") or 0)
     if ka > 0:
         tr.set_keepalive(ka)
@@ -272,7 +423,7 @@ def _auth_hint(msg: str, key_file: str | None) -> str:
     return msg
 
 
-def open_ssh_client(session: dict, store: Store, password: str | None, depth: int = 0):
+def open_ssh_client(session: dict, store: Store, password: str | None, depth: int = 0, ask=None, say=None):
     """Return a connected paramiko.SSHClient (honours jump_session recursively)."""
     import paramiko
     if depth > 4:
@@ -293,7 +444,21 @@ def open_ssh_client(session: dict, store: Store, password: str | None, depth: in
         if live is not None:                             # the jump host is already open in a tab: share it
             jump_client, own_jump = live, False
         else:
-            jump_client = open_ssh_client(js, store, store.session_password(js["id"]) if js.get("id") else None, depth + 1)
+            # A question for the password of the jump host must never leave this function as NeedPassword: the terminal would then
+            # sign in to the jump host and show its shell as the shell of the target.
+            jn, jpw = js.get("name") or js.get("host"), store.session_password(js["id"]) if js.get("id") else None
+            for once in (True, False):
+                try:
+                    jump_client = open_ssh_client(js, store, jpw, depth + 1, ask, say)
+                    break
+                except NeedPassword as e:
+                    if getattr(e, "client", None) is not None:
+                        e.client.close()
+                    if not ask or not once:
+                        raise TransportError(f"the jump host '{jn}' was not opened: {e}. Open it in its own tab first, or save its password") from None
+                    jpw = ask(f"Passphrase for the private key of the jump host '{jn}': ", False)
+                    if not jpw:
+                        raise LoginCancelled("cancelled") from None
         try:
             sock = jump_client.get_transport().open_channel(
                 "direct-tcpip", (session["host"], int(session["port"] or 22)), ("127.0.0.1", 0), timeout=15)
@@ -316,7 +481,9 @@ def open_ssh_client(session: dict, store: Store, password: str | None, depth: in
         allow_agent=auth in ("auto", "agent"),
         look_for_keys=auth in ("auto", "key") and not key_file,
         key_filename=key_file if auth in ("auto", "key") else None,
-        password=pw if auth in ("auto", "password") else None,
+        password=None,                                # login() gives it, once, to the question that asks for it
+        passphrase=pw if auth in ("auto", "key") else None,
+        transport_factory=_login_transport(),
         compress=bool(session.get("compression")),
     )
     if not kw["username"]:
@@ -343,43 +510,34 @@ def open_ssh_client(session: dict, store: Store, password: str | None, depth: in
         raise guard.changed_key(store.root / "known_hosts", name, e.expected_key, e.key) from None
     except paramiko.PasswordRequiredException:
         raise NeedPassword("private key passphrase required")
-    except paramiko.AuthenticationException as e:
-        tr = client.get_transport()
-        if pw and tr and tr.is_active():
-            try:  # keyboard-interactive fallback (common on RHEL / PAM)
-                tr.auth_interactive(kw["username"], lambda t, i, prompts: [pw for _ in prompts])
-            except Exception:
-                client.close()
-                raise TransportError(_auth_hint(f"authentication failed: {e}", key_file))
-        elif not pw:
-            # keep this connection open: the password typed next is tried on it (like PuTTY), instead of a whole
-            # new TCP + key exchange (+ jump host / proxy) round - that made every password login slow
-            client._dt_jump = jump_client if own_jump else None
-            e2 = NeedPassword("password required")
-            e2.client, e2.username = client, kw["username"]
-            raise e2
-        else:
-            client.close()
-            raise TransportError(_auth_hint(f"authentication failed: {e}", key_file))
     except paramiko.SSHException as e:
-        tr0 = client.get_transport()
-        if "No authentication methods available" in str(e) and not pw and tr0 and tr0.is_active():
-            try:                                  # a key-only server (cloud VM): asking for a password cannot help
-                tr0.auth_none(kw["username"])
-            except paramiko.BadAuthenticationType as b:
-                if b.allowed_types and all(t == "publickey" for t in b.allowed_types):
-                    client.close()
-                    raise TransportError(_auth_hint(f"authentication failed: {b}", key_file)) from None
-            except Exception:
-                pass
-            client._dt_jump = jump_client if own_jump else None
-            e2 = NeedPassword("password required")
-            e2.client, e2.username = client, kw["username"]
-            raise e2
-        client.close()
-        if "No authentication methods available" in str(e) and not pw:
-            raise NeedPassword("password required")
-        raise TransportError(str(e))
+        tr = client.get_transport()
+        denied = isinstance(e, paramiko.AuthenticationException)
+        if not tr or not tr.is_active():
+            client.close()
+            if denied and auth == "auto":                 # too many keys in the agent: the server hung up before the password had its turn
+                return open_ssh_client(dict(session, auth="password"), store, password, depth, ask, say)
+            raise TransportError(_auth_hint(f"authentication failed: {e}", key_file) if denied else str(e))
+        client._dt_jump = jump_client if own_jump else None
+        if not denied and "No authentication methods available" not in str(e):
+            client.close()
+            raise TransportError(str(e))
+        try:
+            ways = tr.types(kw["username"])
+            if not pw and not tr.is_authenticated() and not (ask and ("keyboard-interactive" in ways or depth)) and {"password", "keyboard-interactive"} & set(ways):
+                # keep this connection open: the password typed next is tried on it (like PuTTY), instead of a whole
+                # new TCP + key exchange (+ jump host / proxy) round - that made every password login slow
+                e2 = NeedPassword("password required")
+                e2.client, e2.username = client, kw["username"]
+                raise e2
+            login(tr, kw["username"], pw, f"{kw['username']}@{session['host']}'s password: ", ask, say)
+        except TransportError as e3:
+            client.close()
+            if own_jump and jump_client:
+                jump_client.close()
+            if isinstance(e3, LoginCancelled) or depth:
+                raise
+            raise TransportError(_auth_hint(str(e3), key_file)) from None
     tr = client.get_transport()
     ka = int(session.get("keepalive") or store.settings.get("keepalive_seconds") or 0)
     if tr and ka > 0:
@@ -446,6 +604,7 @@ class SSHTransport(Transport):
     protocol = "ssh"
     supports_exec = True
     supports_sftp = True
+    ask = say = None                                 # questions of the server while signing in: set by the terminal (see login())
 
     def connect(self) -> None:
         self._sftp = None
@@ -453,14 +612,14 @@ class SSHTransport(Transport):
         pre = getattr(self, "preauth", None)
         if pre is not None and self.password:
             try:
-                self.client = finish_password_auth(pre[0], self.session, self.store, pre[1], self.password)
+                self.client = finish_password_auth(pre[0], self.session, self.store, pre[1], self.password, self.ask, self.say)
             except TransportError as e:
                 if "closed" in str(e):          # the server dropped it: fall back to a fresh connection
-                    self.client = open_ssh_client(self.session, self.store, self.password)
+                    self.client = open_ssh_client(self.session, self.store, self.password, 0, self.ask, self.say)
                 else:
                     raise
         else:
-            self.client = open_ssh_client(self.session, self.store, self.password)
+            self.client = open_ssh_client(self.session, self.store, self.password, 0, self.ask, self.say)
         if self.session.get("id"):
             LIVE_CLIENTS[self.session["id"]] = self.client      # other sessions may use this one as their jump host
         tr = self.client.get_transport()
@@ -531,7 +690,8 @@ class SSHTransport(Transport):
     def sftp(self):
         with self._sftp_lock:
             if self._sftp is None or self._sftp.sock.closed:
-                self._sftp = self.client.open_sftp()
+                from .sftp import SharedSFTP
+                self._sftp = SharedSFTP.from_transport(self.client.get_transport())
             return self._sftp
 
     def close(self) -> None:

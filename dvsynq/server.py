@@ -296,8 +296,10 @@ class App:
         if tab and output is None:
             output = (await self.tabs.exec(tab, server_script(spec), 90)).get("stdout", "")
         client = TabServer(spec, output, tab.transport.client) if tab else None
+        mine = self.tunnels.active.get(spec.get("id", "")) or next((x for t in self.tabs.tabs.values() for x in t.tunnels if x.running and x.type == str(spec.get("type") or "L").upper()[0]
+                                                                    and x.listen_port == int(spec.get("listen_port") or 0) and (not tab or t is tab)), None)      # its own port is not "in use by another"
         return await asyncio.get_running_loop().run_in_executor(
-            None, lambda: diagnose(spec, self.store, client=client, running_tunnel=self.tunnels.active.get(spec.get("id", ""))))
+            None, lambda: diagnose(spec, self.store, client=client, running_tunnel=mine))
 
     async def pulse(self, probe: bool = True) -> dict:
         """Health: health of every open tab and every tunnel. Runs only when the user asks for it."""
@@ -1206,6 +1208,7 @@ def build_app(core: App) -> web.Application:
                     continue
                 f = await io(sf.open, rp, "wb")
                 f.set_pipelined(True)
+                n0 = n
                 try:
                     while True:
                         chunk = await part.read_chunk(262144)
@@ -1214,7 +1217,9 @@ def build_app(core: App) -> web.Application:
                         await io(f.write, chunk)
                         n += len(chunk)
                 finally:
-                    f.close()
+                    await io(f.close)
+                if (there := (await io(sf.stat, rp)).st_size) != n - n0:
+                    return J({"error": f"only {there} of {n - n0} bytes of {part.filename} arrived in {dest_dir}. Is the disk full?"}, status=500)
         return J({"ok": True, "bytes": n, "files": files, "via": "sftp" if sf is not None else "scp"})
 
     async def scp_op(t, a, p, np_, overwrite):
@@ -1276,34 +1281,51 @@ def build_app(core: App) -> web.Application:
             return J({"error": f"{a} {p}: {msg}"}, status=400)
         return J({"ok": True})
 
+    import io as _io
+
     async def sftp_read(req):
         t, sf = await io(transfer_mode, req)
         if sf is None:
-            import io as _io
             buf = _io.BytesIO()
             await io(scpmod.get, VisibleShell(core.tabs, t), req.query["path"], buf.write)
-            d = buf.getvalue()[:5_000_000]
-            return J({"path": req.query["path"], "content": d.decode("utf-8", "replace"), "truncated": len(d) >= 5_000_000, "via": "scp"})
+            return J({"path": req.query["path"], **xfer.as_text(buf.getvalue()), "via": "scp"})
 
         def go():
             with sf.open(req.query["path"], "rb") as f:
-                d = f.read(5_000_000)
-            return {"path": req.query["path"], "content": d.decode("utf-8", "replace"), "truncated": len(d) >= 5_000_000}
+                return {"path": req.query["path"], **xfer.as_text(f.read(xfer.EDIT_MAX + 1))}
         return J(await io(go))
 
     async def sftp_write(req):
         t, sf = await io(transfer_mode, req)
         b = await body(req)
-        if sf is None:
-            data = b["content"].encode("utf-8")
-            await io(lambda: scpmod.put(VisibleShell(core.tabs, t), [data], len(data), b["path"]))
-            return J({"ok": True, "via": "scp"})
+        data = xfer.from_text(b["content"], b.get("encoding") or "utf-8", bool(b.get("crlf")))
+
+        def now() -> bytes | None:
+            """What is in the file at this moment. None: it is gone."""
+            if sf is None:
+                buf = _io.BytesIO()
+                scpmod.get(VisibleShell(core.tabs, t), b["path"], buf.write)
+                return buf.getvalue()
+            try:
+                sf.stat(b["path"])
+            except IOError:
+                return None
+            with sf.open(b["path"], "rb") as f:
+                return f.read()
 
         def go():
-            with sf.open(b["path"], "wb") as f:
-                f.write(b["content"].encode("utf-8"))
-            return {"ok": True}
-        return J(await io(go))
+            if b.get("sha") and (cur := now()) is not None and xfer.sha(cur) != b["sha"]:
+                return {"error": f"{b['path']} was changed on the server after you opened it", "changed": True}
+            if sf is None:
+                scpmod.put(VisibleShell(core.tabs, t), [data], len(data), b["path"])
+            else:
+                with sf.open(b["path"], "wb") as f:
+                    f.write(data)
+                if (n := sf.stat(b["path"]).st_size) != len(data):
+                    raise IOError(f"only {n} of {len(data)} bytes are in {b['path']}. Is the disk full? Your text is still in the editor")
+            return {"ok": True, "sha": xfer.sha(data), **({"via": "scp"} if sf is None else {})}
+        r = await io(go)
+        return J(r, status=409 if r.get("changed") else 200)
 
     # ---- tunnels
     async def tunnels_get(req):

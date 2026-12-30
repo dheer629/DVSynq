@@ -134,15 +134,17 @@ lcl.addEventListener("drop", guard(async e => {
   const raw = e.dataTransfer.getData(XF_MIME);
   const dest = dropTarget("local", e);
   if (raw) { const d = JSON.parse(raw); if (d.side === "remote") return xfTransfer("download", d.paths, dest); return; }
-  const files = [...e.dataTransfer.files];
+  const files = droppedFiles(e.dataTransfer);
+  let done = 0;
   if (!files.length) return;
   if (!dest) return toast("Open a folder on the Local side first", "warn");
   for (const f of files) {
     const fd = new FormData(); fd.append("path", dest); fd.append("file", f, f.name);
     const r = await api("/api/local/upload", { body: fd, throws: false });
-    if (r.error) toast(r.error, "warn");
+    if (r.error) toast(r.error, "warn"); else done++;
   }
-  toast(`Copied ${files.length} file(s) to ${dest}`, "ok"); renderLocal();
+  if (done) toast(`Copied ${done} file(s) to ${dest}`, "ok");
+  renderLocal();
 }));
 // the Remote pane already accepts files from Explorer (app.js uploadFiles); add pane-to-pane drops
 $("#sftp-list").addEventListener("drop", guard(async e => {

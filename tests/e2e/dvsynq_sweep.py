@@ -102,7 +102,7 @@ async def run(out: Path):
     st.secrets.set("ai_key:openrouter", "test-key-openrouter")
     chrome = os.environ.get("E2E_CHROME") or shutil.which("google-chrome") or shutil.which("chromium")
     errors: list[str] = []
-    cli_env = dict(os.environ, PYTHONPATH=str(ROOT), NO_COLOR="1")
+    cli_env = dict(os.environ, PYTHONPATH=os.pathsep.join([str(ROOT), os.environ.get("PYTHONPATH", "")]), NO_COLOR="1")
     cli_env.pop("OPENROUTER_API_KEY", None)
 
     async def cli(*args, timeout=180, stdin=None):
@@ -206,7 +206,7 @@ async def run(out: Path):
             (legacy / "sessions.json").write_text(json.dumps({"folders": ["PROD/ALPHA"], "sessions": [{"id": "a1", "name": "LONDON-old", "folder": "PROD/ALPHA", "host": "10.20.30.40", "port": 22}]}))
             (legacy / "kb").mkdir(); (legacy / "kb" / "runbook.md").write_text("# kept\n")
             env = {k: v for k, v in os.environ.items() if k not in ("DVSYNQ_HOME", "DHEERTERM_HOME")}
-            env.update(HOME=str(home), PYTHONPATH=str(ROOT))
+            env.update(HOME=str(home), PYTHONPATH=os.pathsep.join([str(ROOT), os.environ.get("PYTHONPATH", "")]))
             code = ("from dvsynq.config import Store; s=Store(); import json; print(json.dumps({'root':str(s.root),'theme':s.settings['theme'],"
                     "'font':s.settings['font_size'],'sessions':[x['name'] for x in s.sessions]}))")
             res = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True, timeout=60)
@@ -227,10 +227,10 @@ async def run(out: Path):
             d2 = Path(tempfile.mkdtemp(prefix="dvs_yaml_"))
             (d2 / "dvsynq.yaml").write_text("theme: nord\nfont_size: 17\nai:\n  mode: readonly\n")
             code = "from dvsynq.config import Store; from pathlib import Path; import sys; s=Store(Path(sys.argv[1])); print(s.settings['theme'], s.settings['font_size'], s.settings['ai']['mode'], s.settings['ai']['provider'])"
-            res = subprocess.run([sys.executable, "-c", code, str(d2)], env=dict(os.environ, PYTHONPATH=str(ROOT)), capture_output=True, text=True, timeout=60)
+            res = subprocess.run([sys.executable, "-c", code, str(d2)], env=dict(os.environ, PYTHONPATH=os.pathsep.join([str(ROOT), os.environ.get("PYTHONPATH", "")])), capture_output=True, text=True, timeout=60)
             S(r, "hand-edited dvsynq.yaml is applied (theme nord, font 17, readonly) and defaults fill the rest", res.stdout.split() == ["nord", "17", "readonly", "openrouter"], res.stdout + res.stderr[-200:])
             (d2 / "dvsynq.yaml").write_text("theme: [unclosed\n  font_size 17\n")
-            res = subprocess.run([sys.executable, "-c", code, str(d2)], env=dict(os.environ, PYTHONPATH=str(ROOT)), capture_output=True, text=True, timeout=60)
+            res = subprocess.run([sys.executable, "-c", code, str(d2)], env=dict(os.environ, PYTHONPATH=os.pathsep.join([str(ROOT), os.environ.get("PYTHONPATH", "")])), capture_output=True, text=True, timeout=60)
             S(r, "a broken dvsynq.yaml is set aside and DVSynq still starts with defaults", res.returncode == 0 and res.stdout.split()[:1] == ["dvsynq"]
               and any(p.name.startswith("dvsynq.yaml.corrupt") for p in d2.iterdir()), res.stdout + res.stderr[-200:])
             S(r, "dvsynq.db created (SQLite command history)", (data / "dvsynq.db").exists() and (data / "dvsynq.db").read_bytes()[:15] == b"SQLite format 3")

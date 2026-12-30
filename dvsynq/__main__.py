@@ -52,9 +52,14 @@ def start_server(port: int, data_dir: str | None = None):
     def run():
         asyncio.set_event_loop(loop)
         runner = web.AppRunner(app, access_log=None)
-        loop.run_until_complete(runner.setup())
-        site = web.TCPSite(runner, "127.0.0.1", port)
-        loop.run_until_complete(site.start())
+        try:
+            loop.run_until_complete(runner.setup())
+            site = web.TCPSite(runner, "127.0.0.1", port)
+            loop.run_until_complete(site.start())
+        except Exception as e:                    # noqa: BLE001 - told by the caller, a window without a server would only stay blank
+            holder["error"] = e
+            ready.set()
+            return
         holder["runner"] = runner
         ready.set()
         loop.run_forever()
@@ -63,6 +68,8 @@ def start_server(port: int, data_dir: str | None = None):
     th = threading.Thread(target=run, daemon=True, name="dvsynq-server")
     th.start()
     ready.wait(20)
+    if "runner" not in holder:
+        raise RuntimeError("DVSynq could not start its server: " + (f"{type(holder['error']).__name__}: {holder['error']}" if "error" in holder else "no answer in 20 seconds")) from holder.get("error")
 
     def stop():
         loop.call_soon_threadsafe(loop.stop)
@@ -262,7 +269,16 @@ def main(argv=None) -> int:
             ctypes.windll.shell32.SetCurrentProcessExplicitAppUserModelID("Dheeraj.DVSynqAI")
         except Exception:
             pass
-    core, url, loop, stop = start_server(port, a.data_dir)
+    try:
+        core, url, loop, stop = start_server(port, a.data_dir)
+    except Exception as e:                        # noqa: BLE001
+        import traceback
+        _stage(f"start failed: {traceback.format_exc()}")
+        print(f"{APP_NAME}: {e}", flush=True)
+        if sys.platform.startswith("win") and not a.headless:
+            import ctypes
+            ctypes.windll.user32.MessageBoxW(None, f"{e}\n\nYour sessions and settings are untouched in\n{root}\n\nDetails: %APPDATA%\\DVSynq\\logs\\startup.log", "DVSynq AI could not start", 0x10 | 0x40000)
+        return 1
     _stage(f"server up on 127.0.0.1:{port}")
     write_runtime(core.store.root, port, core.token)
     import atexit

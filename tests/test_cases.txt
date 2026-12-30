@@ -476,3 +476,9 @@ realguard|Hostile names, titles|Save 513 sessions with hostile names;Send 507 ho
 realguard|Real scripts pasted|Paste seven real scripts with 2,225 lines;Compare each file on the server
 realguard|Manifests of|Check 405 manifests of the Kubernetes documentation;Break one and look for the line
 realguard|Server keys|Compare the fingerprints of the server keys with ssh-keygen and ssh-keyscan
+files|Editing a file|Open an old file with umlauts and Windows line ends;Change a number and save;Compare every byte on the server;Let somebody else change the file and save again;Close with unsaved text;Open a file with empty first lines and a program
+files|A new name|Rename a file to a name that is taken;Answer No, then Yes
+files|Files dropped|Drop files from this PC on the server side, one name is taken;Answer No, then Yes;Drop five large files and switch to another tab at once;Drop files on the side of this PC
+files|Two remote tunnels|Open a session with two remote tunnels to two services;Ask both ports from the server;Run the test of the tunnel doctor;Stop one tunnel
+files|A file whose name|Create a file whose name contains a command;Press tail, change its rights, delete it
+files|Every action|Run every action of the menus with an open terminal;Close all tabs and run every action again

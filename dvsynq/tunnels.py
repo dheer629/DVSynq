@@ -23,6 +23,40 @@ class _Server(socketserver.ThreadingTCPServer):
         super().__init__(address, handler, **k)
 
 
+# ---- remote ports. paramiko keeps one handler per connection: the last tunnel would get the data of all, and ending one would end all.
+_ASK = threading.Lock()
+
+
+def remote_listen(tr, address: str, port: int, handler) -> int:
+    """Asks the server to listen. handler(channel) gets the connections of this port only. Returns the port."""
+    table = tr.__dict__.setdefault("_dvs_remote_ports", {})
+
+    def dispatch(chan, _origin, server):
+        fn = table.get((server[0], server[1])) or next((h for (_a, p), h in list(table.items()) if p == server[1]), None)
+        if fn:
+            threading.Thread(target=fn, args=(chan,), daemon=True).start()       # this is the thread that serves the whole connection: nothing may wait here
+        else:
+            chan.close()
+    with _ASK:
+        if port:
+            if (address, port) in table:
+                raise RuntimeError(f"remote port {port} is already forwarded on this connection")
+            table[(address, port)] = handler                     # before the question: the first connection can come with the answer
+        try:
+            got = tr.request_port_forward(address, port, handler=dispatch)
+        except Exception:
+            table.pop((address, port), None)
+            raise
+        table[(address, got)] = handler
+    return got
+
+
+def remote_unlisten(tr, address: str, port: int) -> None:
+    if tr.__dict__.get("_dvs_remote_ports", {}).pop((address, port), None) and tr.is_active():
+        with _ASK:
+            tr.global_request("cancel-tcpip-forward", (address, port), wait=True)      # not cancel_port_forward: that also drops the handler of the others
+
+
 class Tunnel:
     def __init__(self, spec: dict, client=None, owner: str = "", store=None):
         self.spec = dict(spec)
@@ -65,7 +99,7 @@ class Tunnel:
                 self.client = open_ssh_client(sess, self.store, None)
             tr = self.client.get_transport()
             if self.type == "R":
-                tr.request_port_forward(self.listen_host, self.listen_port, handler=self._remote_handler)
+                self.listen_port = remote_listen(tr, self.listen_host, self.listen_port, self._remote_handler)
             else:
                 tun = self
 
@@ -98,7 +132,7 @@ class Tunnel:
                 self.server.shutdown()
                 self.server.server_close()
             elif self.type == "R" and self.client:
-                self.client.get_transport().cancel_port_forward(self.listen_host, self.listen_port)
+                remote_unlisten(self.client.get_transport(), self.listen_host, self.listen_port)
         except Exception:
             pass
         if self.own_client and self.client:
@@ -112,18 +146,28 @@ class Tunnel:
     def _open(self, host: str, port: int, peer):
         return self.client.get_transport().open_channel("direct-tcpip", (host, port), peer)
 
+    def _tell(self, msg: str) -> None:
+        self.error = msg
+        if self.on_event and msg not in self._reported:              # report each distinct problem once
+            self._reported.add(msg)
+            try:
+                self.on_event(f"forward {self.type} {self.listen_host}:{self.listen_port} -> {self.dest_host}:{self.dest_port}: {msg}")
+            except Exception:
+                pass
+
     def _handle_local(self, sock: socket.socket) -> None:
         self.connections += 1
-        peer = sock.getpeername()
+        peer, to = sock.getpeername(), f"{self.dest_host}:{self.dest_port}" if self.type != "D" else "the address that was asked for"
         try:
             if self.type == "D":
-                host, port = _socks5_handshake(sock)
+                host, port, yes, no = _socks_handshake(sock)
+                to = f"{host}:{port}"
                 try:
                     chan = self._open(host, port, peer)
                 except Exception:
-                    sock.sendall(b"\x05\x05\x00\x01" + b"\x00" * 6)
+                    sock.sendall(no)
                     raise
-                sock.sendall(b"\x05\x00\x00\x01" + b"\x00" * 6)
+                sock.sendall(yes)
             else:
                 chan = self._open(self.dest_host, self.dest_port, peer)
         except Exception as e:
@@ -133,27 +177,22 @@ class Tunnel:
             if code == 1 or "prohibited" in msg.lower() or "administratively" in msg.lower():
                 msg = "the SSH server refuses port forwarding (AllowTcpForwarding / PermitOpen)"
             elif code == 2 or "connect failed" in msg.lower():
-                msg = f"the SSH server could not reach {self.dest_host}:{self.dest_port} (host down, port closed or firewalled)"
+                msg = f"the SSH server could not reach {to} (host down, port closed or firewalled)"
             elif code == 4:
                 msg = "the SSH server is out of resources for new forwarded connections"
-            self.error = msg
-            if self.on_event and msg not in self._reported:          # report each distinct problem once
-                self._reported.add(msg)
-                try:
-                    self.on_event(f"forward {self.type} {self.listen_host}:{self.listen_port} -> {self.dest_host}:{self.dest_port}: {msg}")
-                except Exception:
-                    pass
+            self._tell(msg)
             return
         done = threading.Event()
         _pump_blocking(chan, sock, done)
 
-    def _remote_handler(self, chan, _origin, _server) -> None:
+    def _remote_handler(self, chan) -> None:
         self.connections += 1
         try:
             sock = socket.create_connection((self.dest_host, self.dest_port), timeout=10)
             sock.settimeout(None)
-        except Exception:
+        except Exception as e:
             chan.close()
+            self._tell(f"this PC could not reach {self.dest_host}:{self.dest_port} ({e})")
             return
         pump(chan, sock)
 
@@ -175,7 +214,8 @@ def _recv_exact(sock: socket.socket, n: int) -> bytes:
     return buf
 
 
-def _socks5_handshake(sock: socket.socket) -> tuple[str, int]:
+def _socks_handshake(sock: socket.socket) -> tuple[str, int, bytes, bytes]:
+    """What a program asks of the SOCKS port: host, port, and the answers for yes and no in its own version (5, 4 or 4a)."""
     ver, nmeth = _recv_exact(sock, 2)
     if ver == 4:  # SOCKS4/4a
         rest = _recv_exact(sock, 6)
@@ -189,8 +229,11 @@ def _socks5_handshake(sock: socket.socket) -> tuple[str, int]:
             while (c := _recv_exact(sock, 1)) != b"\x00":
                 name += c
             host = name.decode()
-        sock.sendall(b"\x00\x5a" + b"\x00" * 6)
-        return host, port
+        no = b"\x00\x5b" + b"\x00" * 6
+        if nmeth != 1:                                        # in version 4 this byte is the command
+            sock.sendall(no)
+            raise ConnectionError("only CONNECT supported")
+        return host, port, b"\x00\x5a" + b"\x00" * 6, no
     if ver != 5:
         raise ConnectionError("not SOCKS")
     _recv_exact(sock, nmeth)
@@ -208,7 +251,7 @@ def _socks5_handshake(sock: socket.socket) -> tuple[str, int]:
     else:
         raise ConnectionError("bad atyp")
     port = struct.unpack(">H", _recv_exact(sock, 2))[0]
-    return host, port
+    return host, port, b"\x05\x00\x00\x01" + b"\x00" * 6, b"\x05\x05\x00\x01" + b"\x00" * 6
 
 
 class TunnelManager:

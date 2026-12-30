@@ -14,6 +14,8 @@ class SCPError(Exception):
 
 
 def _q(p: str) -> str:
+    if any(ord(c) < 32 or ord(c) == 127 for c in p):        # these commands are typed: Ctrl+C or Enter inside a name would act as a key
+        raise SCPError(f"the name {p!r} has control characters. Use SFTP for this file")
     return shlex.quote(p)
 
 
