@@ -7,13 +7,16 @@ permissions:
 jobs:
   win:
     runs-on: windows-latest
+    env:
+      PSNativeCommandUseErrorActionPreference: 'false'
     timeout-minutes: 20
     steps:
       - shell: pwsh
         run: |
+          $ErrorActionPreference = 'Continue'
           curl.exe -sL -o d.zip https://github.com/dheer629/DVSynq/releases/download/v1.8.2/DVSynq-Windows-1.8.2.zip
           Expand-Archive d.zip d; $exe = (Get-ChildItem d -Recurse -Filter DVSynq.exe | Select-Object -First 1).FullName; $exe
-          function Try($label) {
+          function Probe($label) {
             $p = Start-Process $exe -ArgumentList "--gui" -PassThru; Start-Sleep 25
             $c = Get-CimInstance Win32_Process | Where-Object { $_.Name -match 'webview2' -and $_.CommandLine -match 'embedded-browser-webview=1' } | Select-Object -First 1
             "RESULT $label port=$($c.CommandLine -match '9333') listen=$([bool](netstat -ano | Select-String ':9333 .*LISTEN'))"
@@ -22,6 +25,6 @@ jobs:
           foreach ($h in "HKCU", "HKLM") {
             $k = "${h}:\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments"
             New-Item $k -Force | Out-Null; New-ItemProperty $k -Name "DVSynq.exe" -Value "--remote-debugging-port=9333" -Force | Out-Null
-            Try "$h exe"; Remove-Item $k -Recurse
+            Probe "$h exe"; Remove-Item $k -Recurse
           }
           exit 0
