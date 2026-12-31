@@ -1,10 +1,10 @@
 # Slim window
 
-[Test report](README.md) · 64 test cases
+[Test report](README.md) · 65 test cases
 
 ## TC-372 The default window has few controls
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.5 s
 
 **Steps**
 
@@ -25,7 +25,7 @@
 
 ## TC-373 Start on a slow PC
 
-**✅ Passed** · 32.0 s
+**✅ Passed** · 31.7 s
 
 **Steps**
 
@@ -40,7 +40,7 @@
 
 ## TC-374 The box finds hosts, commands and actions
 
-**✅ Passed** · 5.5 s
+**✅ Passed** · 5.0 s
 
 **Steps**
 
@@ -181,7 +181,7 @@
 
 ## TC-379 Diagnose: one window
 
-**✅ Passed** · 2.5 s
+**✅ Passed** · 2.6 s
 
 **Steps**
 
@@ -271,7 +271,7 @@
 
 ## TC-383 Actions that are only in the box
 
-**✅ Passed** · 2.8 s
+**✅ Passed** · 2.7 s
 
 **Steps**
 
@@ -356,15 +356,15 @@
 
 **Checked results**
 
-- ✅ 143 real zsh themes: the prompt is found in 93, user in 16, folder in 29, branch in 32
-- ✅ the typed command is read right in all 92, never mixed with the prompt or text on its right
+- ✅ 143 real zsh themes: the prompt is found in 93, user in 16, folder in 28, branch in 32
+- ✅ the typed command is read right in all 93, never mixed with the prompt or text on its right
 - ✅ never a wrong user, host, folder, branch or ROOT
 
 ![TC-386: Prompts of all Oh My Zsh themes in a real repository](images/tc-386.webp)
 
 ## TC-387 Exit codes of real commands
 
-**✅ Passed** · 15.5 s
+**✅ Passed** · 15.6 s
 
 **Steps**
 
@@ -380,7 +380,7 @@
 
 ## TC-388 Screens of real programs, compared with tmux
 
-**✅ Passed** · 36.2 s
+**✅ Passed** · 36.7 s
 
 **Steps**
 
@@ -403,7 +403,7 @@
 
 ## TC-389 A real documentation tree with many small files, both ways
 
-**✅ Passed** · 9.9 s
+**✅ Passed** · 10.8 s
 
 **Steps**
 
@@ -413,7 +413,7 @@
 
 **Checked results**
 
-- ✅ upload of a real tree with 1860 files in 3 s: every checksum is right
+- ✅ upload of a real tree with 1860 files in 4 s: every checksum is right
 - ✅ download of the same tree: every checksum is right
 - ✅ the terminal and its connection still work
 
@@ -436,7 +436,7 @@
 
 ## TC-391 Knowledge: the real Kubernetes documentation
 
-**✅ Passed** · 14.2 s
+**✅ Passed** · 15.0 s
 
 **Steps**
 
@@ -446,10 +446,10 @@
 
 **Checked results**
 
-- ✅ 1792 real pages are read in 4.7 s
+- ✅ 1792 real pages are read in 4.9 s
 - ✅ one more document: found after 0.3 s
 - ✅ search for the title of 300 pages: the page itself is among the first three for 300, first for 298
-- ✅ the slowest search takes 0.14 s
+- ✅ the slowest search takes 0.13 s
 
 ![TC-391: Knowledge: the real Kubernetes documentation](images/tc-391.webp)
 
@@ -527,7 +527,7 @@
 
 ## TC-395 Context on the tab: other shells, prompts and odd cases
 
-**✅ Passed** · 15.4 s
+**✅ Passed** · 15.5 s
 
 **Steps**
 
@@ -557,7 +557,7 @@
 
 ## TC-396 Live tabs: running, failed, root and another host
 
-**✅ Passed** · 12.2 s
+**✅ Passed** · 12.3 s
 
 **Steps**
 
@@ -583,7 +583,7 @@
 
 ## TC-397 Clean look: thin tabs with the one fact that matters
 
-**✅ Passed** · 12.2 s
+**✅ Passed** · 12.4 s
 
 **Steps**
 
@@ -612,7 +612,7 @@
 
 ## TC-398 Live tabs: readable in every theme
 
-**✅ Passed** · 4.1 s
+**✅ Passed** · 4.2 s
 
 **Steps**
 
@@ -626,7 +626,7 @@
 
 ## TC-399 Health sweep: nothing looks healthy that was not checked
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -718,7 +718,7 @@
 
 ## TC-403 Check YAML before a commit
 
-**✅ Passed** · 2.8 s
+**✅ Passed** · 2.9 s
 
 **Steps**
 
@@ -796,7 +796,7 @@
 
 ## TC-407 Text of a server never becomes code
 
-**✅ Passed** · 5.7 s
+**✅ Passed** · 5.8 s
 
 **Steps**
 
@@ -816,7 +816,7 @@
 
 ## TC-408 A new server key and a changed one
 
-**✅ Passed** · 4.9 s
+**✅ Passed** · 5.0 s
 
 **Steps**
 
@@ -918,7 +918,7 @@
 
 ## TC-413 The switch SAFE / NORMAL
 
-**✅ Passed** · 7.7 s
+**✅ Passed** · 7.8 s
 
 **Steps**
 
@@ -981,7 +981,7 @@
 
 ## TC-416 How the help appears
 
-**✅ Passed** · 6.1 s
+**✅ Passed** · 6.2 s
 
 **Steps**
 
@@ -1004,7 +1004,7 @@
 
 ## TC-417 Settings: turn it off and on
 
-**✅ Passed** · 5.7 s
+**✅ Passed** · 5.8 s
 
 **Steps**
 
@@ -1041,7 +1041,7 @@
 
 ## TC-419 Safety colours against the words of the authors
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -1061,7 +1061,7 @@
 
 ## TC-420 Real commands typed on a production system
 
-**✅ Passed** · 40.8 s
+**✅ Passed** · 43.9 s
 
 **Steps**
 
@@ -1080,7 +1080,7 @@
 
 ## TC-421 Files with hostile names
 
-**✅ Passed** · 4.2 s
+**✅ Passed** · 4.4 s
 
 **Steps**
 
@@ -1104,7 +1104,7 @@
 
 ## TC-422 Hostile names, titles and pasted text
 
-**✅ Passed** · 5.4 s
+**✅ Passed** · 5.7 s
 
 **Steps**
 
@@ -1124,7 +1124,7 @@
 
 ## TC-423 Real scripts pasted into the terminal
 
-**✅ Passed** · 14.2 s
+**✅ Passed** · 14.4 s
 
 **Steps**
 
@@ -1186,7 +1186,7 @@
 
 ## TC-426 Editing a file on a server changes only what you change
 
-**✅ Passed** · 2.4 s
+**✅ Passed** · 2.5 s
 
 **Steps**
 
@@ -1250,7 +1250,7 @@
 
 ## TC-429 Two remote tunnels in one session
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -1285,7 +1285,7 @@
 
 ## TC-431 Every action of the menus, with and without a terminal
 
-**✅ Passed** · 24.8 s
+**✅ Passed** · 24.9 s
 
 **Steps**
 
@@ -1361,7 +1361,7 @@
 
 ## TC-435 The icons in every theme
 
-**✅ Passed** · 3.6 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -1373,3 +1373,24 @@
 - ✅ every icon colour can be seen in every theme (3:1 or more)
 
 ![TC-435: The icons in every theme](images/tc-435.webp)
+
+## TC-436 Thousands of sessions
+
+**✅ Passed** · 0.8 s
+
+**Steps**
+
+1. Add 3000 sessions in 30 folders
+2. Measure the drawing of the tree
+3. Open a folder
+4. Rename the folder above with F2
+5. Filter for one session
+
+**Checked results**
+
+- ✅ 3000 more sessions in closed folders: the tree is drawn in a moment
+- ✅ an open folder shows all its sessions, a closed one still shows how many it has
+- ✅ a renamed folder keeps its open folders open
+- ✅ the filter finds a session in a closed folder
+
+![TC-436: Thousands of sessions](images/tc-436.webp)

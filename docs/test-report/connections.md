@@ -21,7 +21,7 @@
 
 ## TC-112 Quick connect user@host:port with password prompt
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -38,7 +38,7 @@
 
 ## TC-113 Quick connect understands host, port and ssh command forms
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -54,7 +54,7 @@
 
 ## TC-114 Telnet to a real telnet server
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -90,7 +90,7 @@
 
 ## TC-116 Serial line (real pseudo-terminal pair)
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -107,7 +107,7 @@
 
 ## TC-117 Local shell
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -160,7 +160,7 @@
 
 ## TC-120 X11 forwarding with a real X server
 
-**✅ Passed** · 11.1 s
+**✅ Passed** · 11.0 s
 
 **Steps**
 
@@ -218,7 +218,7 @@
 
 ## TC-123 Duplicate tab + reconnect
 
-**✅ Passed** · 5.2 s
+**✅ Passed** · 5.3 s
 
 **Steps**
 

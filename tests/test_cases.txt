@@ -486,3 +486,4 @@ icons|Every session shows|Add 13 sessions of different kinds and folders;Compare
 icons|Choose an icon|Right-click a session, Icon, choose one;The same for a folder;Rename the folder above;Choose Automatic
 icons|Pin sessions|Pin two sessions;Go through the tree with the arrow keys;Filter;Unpin one
 icons|The icons in every|Choose each of the 23 themes;Measure the contrast of the eight icon colours
+icons|Thousands of sessions|Add 3000 sessions in 30 folders;Measure the drawing of the tree;Open a folder;Rename the folder above with F2;Filter for one session

@@ -68,7 +68,12 @@ const ICON_WORDS = [
   [/\b(aws|azure|gcp|cloud|ec2)\d*\b/, "cloud"],
 ];
 const words = s => String(s || "").toLowerCase().replace(/[_./-]+/g, " ");
-const byWord = s => ICON_WORDS.find(([rx]) => rx.test(words(s)))?.[1] || "";
+const wordIcons = new Map();          // name -> icon: the tree is drawn often, the names stay
+const byWord = s => {
+  let i = wordIcons.get(s);
+  if (i === undefined) { const w = words(s); if (wordIcons.size > 20000) wordIcons.clear(); wordIcons.set(s, i = ICON_WORDS.find(([rx]) => rx.test(w))?.[1] || ""); }
+  return i;
+};
 const autoIcon = s => ({ serial: "plug", telnet: "antenna", raw: "antenna", local: "terminal", rdp: "monitor", vnc: "monitor" }[s.protocol] || byWord(s.name) || "server");
 const sessionIcon = s => icon(Object.hasOwn(ICONS, s.icon || "") ? s.icon : autoIcon(s), s.color);
 const autoFolderIcon = path => { const n = words(path.split("/").pop()); return /\b(prod\w*|live)\b/.test(n) ? "production" : /\b(test\w*|lab|dev\w*|stag\w*|qa|uat|sandbox)\b/.test(n) ? "flask" : /\b(team|users?|people)\b/.test(n) ? "people" : byWord(n) || "folder"; };

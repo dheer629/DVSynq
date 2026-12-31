@@ -60,7 +60,7 @@
 
 ## TC-217 Health: host health checked against /proc and df on the host
 
-**✅ Passed** · 3.0 s
+**✅ Passed** · 2.9 s
 
 **Steps**
 

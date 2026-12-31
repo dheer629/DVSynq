@@ -64,7 +64,7 @@
 
 ## TC-307 Help: all features are explained
 
-**✅ Passed** · 0.0 s
+**✅ Passed** · 0.1 s
 
 **Steps**
 
@@ -81,7 +81,7 @@
 
 ## TC-308 Help: every button
 
-**✅ Passed** · 17.9 s
+**✅ Passed** · 18.0 s
 
 **Steps**
 

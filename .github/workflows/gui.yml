@@ -114,6 +114,16 @@ jobs:
           python -m pip install playwright==1.63.0 pywinauto==0.6.9
           $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter DVSynq.exe | Select-Object -First 1 -ExpandProperty FullName
           python tests/windows/gui_e2e.py --exe $exe --out gui_check\window
+      - name: 8. Update - the published version is installed and open, the new installer goes over it
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download --repo $env:GITHUB_REPOSITORY --pattern "DVSynq-Setup-*.exe" --dir published
+          if (-not (Test-Path published\DVSynq-Setup-*.exe)) { Write-Host "no published version yet: nothing to update"; exit 0 }
+          $old = Get-ChildItem published\DVSynq-Setup-*.exe | Select-Object -First 1 -ExpandProperty FullName
+          $new = Get-ChildItem dist\DVSynq-Setup-*.exe | Select-Object -First 1 -ExpandProperty FullName
+          ./tests/windows/update_check.ps1 -Setup $new -Old $old
       - name: Summarize Windows launch evidence
         if: always()
         shell: pwsh

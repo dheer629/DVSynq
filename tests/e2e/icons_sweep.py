@@ -114,6 +114,27 @@ async def run(out: Path):
             S(r, "Unpin removes it from the top", await until(lambda: js(f"JSON.stringify({names}) === '[\"web-01\"]'")))
         await W.step("Pin sessions to the top", s_pin)
 
+        async def s_big(r):
+            with st.together():
+                for i in range(3000):
+                    st.upsert_session({"name": f"node-{i:04d}", "folder": f"Big/Site{i % 30:02d}", "host": "192.0.2.9"})
+            core.broadcast_sessions()
+            await until(lambda: js("S.state.sessions.sessions.length > 3000"))
+            ms = await js("(() => { const a = []; for (let i = 0; i < 9; i++) { const t = performance.now(); renderSessions(); document.querySelector('#sess-tree').offsetHeight; a.push(performance.now() - t); } return a.sort((x, y) => x - y)[4]; })()")
+            S(r, "3000 more sessions in closed folders: the tree is drawn in a moment", ms < 60, f"{ms:.0f} ms")
+            await js("['Big', 'Big/Site07'].forEach(f => S.expanded.add(f)); renderSessions()")
+            S(r, "an open folder shows all its sessions, a closed one still shows how many it has", await js("(() => { const q = f => document.querySelector(`#sess-tree [data-folder=\"${f}\"]`); return q('Big/Site07').querySelectorAll('.item').length === 100 && q('Big/Site08').querySelector('.muted').textContent === '100'; })()"))
+            await js("(() => { window.__p = window.prompt; window.prompt = () => 'Large'; })()")
+            await pg.locator('#sess-tree [data-folder="Big"] > .row').click()
+            await pg.keyboard.press("F2")
+            done = await until(lambda: js("S.state.sessions.folders.includes('Large/Site07')"))
+            S(r, "a renamed folder keeps its open folders open", done and await until(lambda: js("S.expanded.has('Large/Site07') && !S.expanded.has('Big/Site07')")))
+            await js("window.prompt = window.__p")
+            await pg.fill("#sess-filter", "node-2999")
+            S(r, "the filter finds a session in a closed folder", await until(lambda: js("[...document.querySelectorAll('#sess-tree .item .nm')].map(x => x.textContent).join() === 'node-2999'")))
+            await pg.fill("#sess-filter", "")
+        await W.step("Thousands of sessions", s_big)
+
         async def s_themes(r):
             low = []
             for th in await js("Object.keys(APP_THEMES)"):

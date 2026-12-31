@@ -27,7 +27,7 @@
 
 ## TC-340 Tools: open, connect, duplicate, reconnect, close tabs
 
-**✅ Passed** · 4.3 s
+**✅ Passed** · 4.2 s
 
 **Steps**
 
@@ -49,7 +49,7 @@
 
 ## TC-341 Tools: drive the window (views, panels, tabs, notification)
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -104,7 +104,7 @@
 
 ## TC-343 Tools: text operations and token decoder
 
-**✅ Passed** · 2.9 s
+**✅ Passed** · 2.7 s
 
 **Steps**
 
@@ -120,7 +120,7 @@
 
 ## TC-344 Tools: logs, digest, certificates, request tracing
 
-**✅ Passed** · 4.0 s
+**✅ Passed** · 3.9 s
 
 **Steps**
 
@@ -159,7 +159,7 @@
 
 ## TC-346 Tools: network checks, tunnels, Tunnel Doctor and fix
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -229,7 +229,7 @@
 
 ## TC-349 Tools: attachments, pictures, screen
 
-**✅ Passed** · 3.4 s
+**✅ Passed** · 3.5 s
 
 **Steps**
 
@@ -278,7 +278,7 @@
 
 ## TC-351 Tools: knowledge base, documents, history
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -369,7 +369,7 @@
 
 ## TC-356 AI helper: apply the Tunnel Doctor fix after approval
 
-**✅ Passed** · 7.4 s
+**✅ Passed** · 7.5 s
 
 **Steps**
 

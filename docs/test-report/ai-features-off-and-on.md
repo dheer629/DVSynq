@@ -4,7 +4,7 @@
 
 ## TC-324 Turn AI features off while Brain waits for an approval
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -24,7 +24,7 @@
 
 ## TC-325 Off: no AI in any menu, panel, dialog or tooltip
 
-**✅ Passed** · 9.9 s
+**✅ Passed** · 10.1 s
 
 **Steps**
 
@@ -103,7 +103,7 @@
 
 ## TC-326 Off: no request leaves, whatever is pressed or sent
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -127,7 +127,7 @@
 
 ## TC-327 Off: everything else works
 
-**✅ Passed** · 2.9 s
+**✅ Passed** · 3.0 s
 
 **Steps**
 

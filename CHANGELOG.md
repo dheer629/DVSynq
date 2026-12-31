@@ -2,6 +2,15 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.10.1 (2026-12-31)
+
+**Checked against every older version, and a faster session tree.**
+
+- **The session tree is quick again with thousands of sessions.** The icons of 1.10.0 made it slower. With 3000 sessions in closed folders it is now drawn in about 2 milliseconds. 1.8.2 needed about 10, 1.10.0 about 35.
+- **Renaming a folder keeps it open,** and the open folders in it too.
+- **Compared with every version since 1.1.39:** no menu entry, setting, shortcut or AI tool got lost. Settings, sessions, tunnels and saved passwords of all of them open in this version, and an older version still opens the settings of this one.
+- **Every build now tests a real update on Windows:** the published version is installed, holds a session with a password and is open, then the new installer goes over it. For this release it was also done from 1.1.43, 1.1.56, 1.5.2 and 1.8.2.
+
 ## 1.10.0 (2026-12-31)
 
 **Icons, pins and a warm light theme.** The first download with the corrections of 1.9.0.

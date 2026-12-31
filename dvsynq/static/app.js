@@ -580,9 +580,9 @@ function renderSessions() {
   const build = (n, depth) => {
     let h = "";
     for (const [name, c] of Object.entries(n.children).sort((a, b) => a[0].localeCompare(b[0]))) {
-      const inner = build(c, depth + 1);
-      if (q && !inner) continue;
       const col = !S.expanded.has(c.path) && !q;          // folders start collapsed, like SuperPuTTY
+      const inner = col ? "" : build(c, depth + 1);       // the rows of a closed folder are made when it opens: thousands of sessions stay quick
+      if (q && !inner) continue;
       h += `<div class="folder${col ? " collapsed" : ""}" data-folder="${esc(c.path)}"><div class="row" draggable="false">${icon("chevron")}${folderIcon(c.path)}<b>${esc(name)}</b><span class="muted small">${countIn(c)}</span></div><div class="children">${inner}</div></div>`;
     }
     for (const s of n.items.sort((a, b) => a.name.localeCompare(b.name))) h += row(s);

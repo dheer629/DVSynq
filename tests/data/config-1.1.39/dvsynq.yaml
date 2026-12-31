@@ -1,0 +1,59 @@
+# DVSynq AI configuration - edit while DVSynq is closed, or use Settings in the app.
+# API keys and passwords are NOT stored here (they live encrypted in secrets.json).
+theme: arctic
+term_theme: auto
+font_family: Cascadia Mono, Consolas, 'DejaVu Sans Mono', monospace
+font_size: 17
+scrollback: 4321
+cursor_blink: true
+copy_on_select: true
+right_click_paste: true
+default_protocol: ssh
+default_username: ''
+log_all_sessions: false
+keepalive_seconds: 30
+restore_last_layout: true
+confirm_close_tab: true
+putty_path: ''
+winscp_path: ''
+sftp_auto_open: false
+show_latency: false
+start_minimal: true
+settings_rev: 3
+tree_hosts: false
+show_cmdbar: true
+highlight_enabled: true
+log_timestamps: true
+mop_to_memory: true
+cheatsheet_to_memory: true
+multiexec: false
+tab_colors: distinct
+highlight_rules:
+- pattern: \b(error|errors|fail(ed|ure)?|fatal|exception|panic|denied|refused|crashloopbackoff|oomkilled|evicted|imagepullbackoff|errimagepull|unhealthy|traceback)\b
+  color: 1;31
+  ignore_case: true
+  enabled: true
+- pattern: \b(warn(ing)?|deprecated|timeout|timed out|retry(ing)?|backoff|pending|terminating|notready)\b
+  color: 1;33
+  ignore_case: true
+  enabled: true
+- pattern: \b(success(ful)?|succeeded|ok|running|ready|completed|healthy|active)\b
+  color: '32'
+  ignore_case: true
+  enabled: true
+- pattern: \b(?:\d{1,3}\.){3}\d{1,3}(?::\d+)?\b
+  color: '36'
+  ignore_case: false
+  enabled: true
+ai:
+  provider: openrouter
+  base_url: ''
+  model: auto
+  temperature: 0.2
+  max_steps: 25
+  mode: ask
+  max_output_chars: 16000
+  extra_dangerous_patterns: []
+  extra_safe_prefixes: []
+  custom_apis: []
+brand: dvsynq

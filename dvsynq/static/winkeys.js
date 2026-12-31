@@ -33,7 +33,7 @@ const Tree = (() => {
       if (n && n.trim() && n.trim() !== s.name) await post("/api/sessions", { ...s, name: n.trim() });
     } else {
       const f = folder(r), at = f.lastIndexOf("/"), n = prompt("Folder name", f.slice(at + 1));
-      if (n && n.trim() && n.trim() !== f.slice(at + 1)) { const to = f.slice(0, at + 1) + n.trim(); await post("/api/folders", { action: "rename", path: f, new_path: to }); if (S.expanded.delete(f)) S.expanded.add(to); cur = "f:" + to; }
+      if (n && n.trim() && n.trim() !== f.slice(at + 1)) { const to = f.slice(0, at + 1) + n.trim(); await post("/api/folders", { action: "rename", path: f, new_path: to }); for (const x of [...S.expanded]) if (x === f || x.startsWith(f + "/")) { S.expanded.delete(x); S.expanded.add(to + x.slice(f.length)); } cur = "f:" + to; renderSessions(); }      // open folders stay open under the new name
     }
   });
   const remove = guard(async r => {
