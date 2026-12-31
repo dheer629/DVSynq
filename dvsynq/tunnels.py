@@ -8,6 +8,7 @@ import socket
 import socketserver
 import struct
 import threading
+import time
 import uuid
 
 from .transports import pump
@@ -171,7 +172,7 @@ class Tunnel:
             else:
                 chan = self._open(self.dest_host, self.dest_port, peer)
         except Exception as e:
-            sock.close()
+            _hang_up(sock)
             msg = str(e) or e.__class__.__name__
             code = getattr(e, "code", None)
             if code == 1 or "prohibited" in msg.lower() or "administratively" in msg.lower():
@@ -202,6 +203,21 @@ def _pump_blocking(chan, sock, done) -> None:
     # keep handler thread alive until both directions finish
     while not chan.closed:
         done.wait(0.5)
+
+
+def _hang_up(sock: socket.socket) -> None:
+    """Closes after a refusal. What the program still sends is read first: closing with unread data is a reset, and Windows then throws the answer away."""
+    try:
+        sock.shutdown(socket.SHUT_WR)
+        end = time.monotonic() + 1
+        while (left := end - time.monotonic()) > 0:
+            sock.settimeout(left)
+            if not sock.recv(4096):
+                break
+    except OSError:
+        pass
+    finally:
+        sock.close()
 
 
 def _recv_exact(sock: socket.socket, n: int) -> bytes:

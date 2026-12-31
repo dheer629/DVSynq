@@ -10,6 +10,7 @@ Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [rel
   - On a slow connection, Enter was pressed before the server had shown the whole line. DVSynq then read `shop-pr` instead of `shop-prod`.
   - Several commands were sent at once, the first for another context. A later one for the current production context was not noticed.
 - Tabs marked **PROD** always asked and were not affected.
+- **Dynamic (SOCKS) tunnels:** when a connection is refused, the program gets the reason. On Windows it sometimes got "connection reset".
 
 ## 1.10.1 (2026-12-31)
 
