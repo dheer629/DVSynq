@@ -1,6 +1,6 @@
 ; DVSynq AI - per-user installer (no admin rights needed).
 ; Same AppId as DheerTerm, so installing DVSynq AI replaces DheerTerm cleanly (data is migrated by the app).
-#define AppVer "1.10.1"
+#define AppVer "1.10.2"
 [Setup]
 CloseApplications=force
 RestartApplications=no

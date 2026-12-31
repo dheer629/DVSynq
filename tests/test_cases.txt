@@ -461,7 +461,7 @@ security|Text of a server|Put HTML with a script into the window;Use a window ti
 security|A new server key|Connect and answer with Enter, no and yes;Give the server another saved key;Answer yes, then replace;Connect to a production system
 security|A configuration file|Import a file that turns protections off and starts a program;Connect and answer with Enter, then yes
 security|A paste that|Paste text with hidden characters and an early end mark;Paste four lines with one red command
-security|Red commands on production|Answer with Enter, yes and the name of the system;Use kubectl without context, with a context and with --dry-run
+security|Red commands on production|Answer with Enter, yes and the name of the system;Use kubectl without context, with a context and with --dry-run;Press Enter before the server has shown the whole line;Send several commands for different contexts
 security|A red command for several|Send it to two terminals;Answer with Enter, yes and 2
 security|The switch SAFE|Click the switch at the top;Run a red command on production and paste two lines;Connect to a new server and to one with a changed key;Reload the window;Click the switch again
 hover|Every option of every window|Open each of the 44 windows with all its pages;Look for a control without help

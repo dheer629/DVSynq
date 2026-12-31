@@ -512,7 +512,7 @@ OK: Alt shows the keys, Alt again hides them
 OK: another shortcut still works while the keys are shown
 OK: typing works as before afterwards
 OK: Alt+Tab does not show them
-OK: with 'Pass Ctrl and Alt keys to shell' Alt+F goes to the shell",PASS,2.4
+OK: with 'Pass Ctrl and Alt keys to shell' Alt+F goes to the shell",PASS,2.3
 TC-063,Keys on every button and option,Alt: a key on every button and field,"1. Show all toolbars
 2. Tap Alt
 3. Type the key of each button
@@ -527,7 +527,7 @@ OK: panel sftp: no visible button without a key
 OK: panel kube: no visible button without a key
 OK: panel pulse: no visible button without a key
 OK: panel kb: no visible button without a key
-OK: panel docs: no visible button without a key",PASS,5.9
+OK: panel docs: no visible button without a key",PASS,5.8
 TC-064,Keys on every button and option,Alt in dialogs: a key on every option,"1. Open 14 dialogs
 2. Tap Alt
 3. Type the key of each option","OK: Settings: 35 buttons and fields, each with its own key
@@ -560,7 +560,7 @@ OK: New tunnel: every key presses its own button
 OK: Regex tester: 13 buttons and fields, each with its own key
 OK: Regex tester: every key presses its own button
 OK: JWT decoder: 8 buttons and fields, each with its own key
-OK: JWT decoder: every key presses its own button",PASS,9.5
+OK: JWT decoder: every key presses its own button",PASS,9.2
 TC-065,Keys on every button and option,Hovering: name and keys of every button,"1. Point at every button
 2. Read its tooltip","OK: hovering shows the name and the keys for each of 113 buttons
 OK: the tooltip goes away
@@ -570,7 +570,7 @@ OK: [data-panel=kube]: Ctrl+Shift+4
 OK: #hb-save: Ctrl+S
 OK: #btn-palette: Ctrl+Shift+P
 OK: #menubar [data-menu=file]: Alt+F
-OK: no second tooltip from the browser, and the title is back afterwards",PASS,18.1
+OK: no second tooltip from the browser, and the title is back afterwards",PASS,18.0
 TC-066,Keys on every button and option,New direct shortcuts,"1. Press Ctrl+Shift+1 to 8, Ctrl+Shift+R, Ctrl+Shift+F9 and Ctrl+Shift+F10
 2. Read the palette and the keyboard guide","OK: Ctrl+Shift+1: sessions
 OK: Ctrl+Shift+2: tunnels
@@ -586,7 +586,7 @@ OK: Ctrl+Shift+F9 starts and stops a macro
 OK: Ctrl+Shift+F10: screenshots of all tabs
 OK: the command palette shows the keys
 OK: Esc closes the palette
-OK: the keyboard guide explains Alt and lists the new keys",PASS,6.0
+OK: the keyboard guide explains Alt and lists the new keys",PASS,5.9
 TC-067,Keys on every button and option,Session list with the standard keys,"1. Move with the arrow keys, Home, End and letters
 2. Press Enter, F2, Del, Alt+Enter, Shift+F10 and the menu key
 3. Look at the saved sessions","OK: F5 refreshes the list
@@ -610,7 +610,7 @@ OK: F2 renames a folder, with everything in it
 OK: ↓ goes from the filter to the first session
 OK: Enter connects
 OK: Esc empties the filter
-OK: Esc again goes to the terminal",PASS,6.2
+OK: Esc again goes to the terminal",PASS,6.1
 TC-068,Keys on every button and option,File lists with the keys of Windows Explorer,"1. Select with the arrow keys
 2. Copy with Ctrl+C and Ctrl+V in both directions
 3. Press F2, Del, F5, Enter, Alt+↑ and Ctrl+Shift+N
@@ -658,10 +658,10 @@ OK: Ctrl+Shift+T opens the closed tab again
 OK: Alt+Enter: the settings of the current session
 OK: nothing to reopen is explained",PASS,4.0
 TC-072,Keys on every button and option,Keys are readable in every theme,"1. Choose each of the 23 themes
-2. Measure the contrast of the keys",OK: keys and the marked entry are readable in all 23 themes,PASS,12.5
+2. Measure the contrast of the keys",OK: keys and the marked entry are readable in all 23 themes,PASS,12.4
 TC-073,Keys on every button and option,Every shortcut does what it did before,"1. Press 179 key combinations with the focus in a terminal, in the slim view and with all toolbars
 2. Compare what happens with the list recorded from version 1.1.56","OK: slim view: 137 of 179 key combinations do something, each as recorded
-OK: all toolbars: 137 of 179 key combinations do something, each as recorded",PASS,102.5
+OK: all toolbars: 137 of 179 key combinations do something, each as recorded",PASS,102.6
 TC-074,Keys on every button and option,Alt+A and Alt+W open their menus,"1. Press Alt+A and Alt+W in the slim view
 2. Look at the entries
 3. Turn AI off and press them again","OK: Alt+A opens its menu although it has no button
@@ -2209,7 +2209,7 @@ OK: line breaks never get through
 OK: a command that destroys is red
 OK: odd characters stay text for the shell
 OK: Save as snippet adds one and keeps all others
-OK: the area buttons narrow the list",PASS,4.9
+OK: the area buttons narrow the list",PASS,4.8
 TC-317,DevOps tools,Ctrl + click on what the output shows,"1. Ctrl + click a pod, unit, address, file and image
 2. Choose a command from the menu
 3. Click a path that covers two lines","OK: Ctrl + click on a pod: commands for it
@@ -2235,7 +2235,7 @@ OK: df: every row has all columns
 OK: real output of ps: a table
 OK: ps: every row has all columns
 OK: real output of ls: a table or a clear message
-OK: JSON opens as a tree, and a copied path works in the real jq",PASS,10.5
+OK: JSON opens as a tree, and a copied path works in the real jq",PASS,10.4
 TC-319,DevOps tools,Question before a red command on production,"1. Mark a session as production
 2. Run red commands: typed, pasted, from the history and the command bar
 3. Answer No and Yes
@@ -2253,7 +2253,7 @@ OK: also for pasted lines
 OK: also from the command bar
 OK: the check takes 3 ms
 OK: the question can be turned off in Settings
-OK: the mark can be removed",PASS,8.1
+OK: the mark can be removed",PASS,8.0
 TC-320,DevOps tools,Time of a command and Kubernetes context,"1. Run a command of two seconds
 2. Run kubectl with a context
 3. Let a long command end in another tab","OK: the header shows how long the last command took
@@ -2266,20 +2266,20 @@ TC-321,DevOps tools,Jump between commands and errors,"1. Print several outputs w
 OK: ... and to the one before that
 OK: Ctrl+Alt+↓ goes forward
 OK: Ctrl+Alt+PgDn goes to the next error
-OK: a full-screen program keeps its keys",PASS,5.2
+OK: a full-screen program keeps its keys",PASS,5.1
 TC-322,DevOps tools,DevOps features: quiet and quick,"1. Wait and check that nothing is sent
 2. Print 60,000 lines and read the screen","OK: nothing is sent to the server by itself
-OK: 60,000 lines in 0.5 s, and reading the screen takes 73 ms",PASS,4.6
+OK: 60,000 lines in 0.3 s, and reading the screen takes 38 ms",PASS,4.6
 TC-323,DevOps tools,"Large output: complete, and Ctrl+C works at once","1. Print 300,000 numbered lines and check that none is missing
 2. Print a log with errors without end and press Ctrl+C
 3. Print a large output while the window is minimized","OK: 300,000 lines arrive
 OK: no line is missing, twice or out of order
 OK: the engine keeps the same lines
-OK: Ctrl+C stops an endless log within 5 s (0.5 s)
+OK: Ctrl+C stops an endless log within 5 s (0.6 s)
 OK: the reader goes on afterwards
 OK: and the terminal answers
 OK: a minimized window does not hold the server up
-OK: ... and shows everything afterwards",PASS,9.1
+OK: ... and shows everything afterwards",PASS,9.0
 TC-324,AI features off and on,Turn AI features off while Brain waits for an approval,"1. Let Brain ask for approval
 2. Choose AI > Turn off AI features
 3. Answer No, then Yes","OK: while Brain works DVSynq asks first, and No changes nothing
@@ -3016,7 +3016,7 @@ OK: the tooltip has all of them
 OK: the mark of a production system stays
 OK: it is kept after a restart of the window
 OK: one click brings everything back
-OK: it is in the box at the top too",PASS,12.4
+OK: it is in the box at the top too",PASS,12.2
 TC-398,Slim window,Live tabs: readable in every theme,1. Measure the contrast of every fact in all themes,OK: the text can be read in every theme,PASS,4.2
 TC-399,Slim window,Health sweep: nothing looks healthy that was not checked,"1. Sweep a namespace with a half ready pod and failed Flux objects
 2. Repeat it with an account that may not read nodes
@@ -3028,7 +3028,7 @@ OK: no pill says 0 for a part that was not read
 OK: nodes that the account may not read: 'nodes ?', and why
 OK: ... the rest is still checked
 OK: a cluster that does not answer is never healthy
-OK: ... and the sweep stops instead of trying nine times",PASS,1.5
+OK: ... and the sweep stops instead of trying nine times",PASS,1.6
 TC-400,Slim window,Find the blocker of Flux and Helm,"1. Look for the blocker of three waiting objects
 2. Type one of the next steps
 3. Repeat it with limited rights and in an empty namespace","OK: one object is named: the one at the start
@@ -3041,7 +3041,7 @@ OK: the suspended but ready one is no blocker
 OK: next steps with their colour
 OK: a step is typed at the prompt and does not run
 OK: the same with an account for this namespace only
-OK: an empty namespace: no blocker, and no praise",PASS,1.7
+OK: an empty namespace: no blocker, and no praise",PASS,1.9
 TC-401,Slim window,Certificates in the secrets of a namespace,"1. Read the certificates of a namespace
 2. Look for keys and secret values on the screen","OK: it asks for a namespace first
 OK: the expired certificate
@@ -3057,7 +3057,7 @@ OK: an expired one, seen from the host
 OK: ... with the command in its terminal
 OK: nothing listens there
 OK: a port that speaks something else
-OK: text that is no address is refused",PASS,1.3
+OK: text that is no address is refused",PASS,1.2
 TC-403,Slim window,Check YAML before a commit,"1. Paste broken YAML inside a ConfigMap
 2. Compare a Job with the version before
 3. Attach several files
@@ -3069,7 +3069,7 @@ OK: several files, the bad ones first
 OK: the report can be copied
 OK: nothing ran in the terminal for it
 OK: dvsynq check-yaml: exit code 1
-OK: ... and 0 for a good file",PASS,2.9
+OK: ... and 0 for a good file",PASS,2.8
 TC-404,Slim window,The Kubernetes panel follows the tab,"1. Switch the context in the tab
 2. Write another namespace","OK: context and namespace of the tab are filled in
 OK: what you wrote yourself stays",PASS,0.1
@@ -3090,7 +3090,7 @@ TC-407,Slim window,Text of a server never becomes code,"1. Put HTML with a scrip
 OK: text cannot be turned into a program
 OK: a window title and a file name of the server stay text
 OK: a server can neither write nor read the clipboard
-OK: ... and no answer is typed into the shell",PASS,5.8
+OK: ... and no answer is typed into the shell",PASS,5.9
 TC-408,Slim window,A new server key and a changed one,"1. Connect and answer with Enter, no and yes
 2. Give the server another saved key
 3. Answer yes, then replace
@@ -3102,7 +3102,7 @@ OK: a changed key is a warning with the old and the new key
 OK: yes is not enough: not connected
 OK: replace: connected, other servers keep their key
 OK: standard setting: a usual server connects and shows its new key
-OK: ... a production system asks",PASS,5.0
+OK: ... a production system asks",PASS,5.1
 TC-409,Slim window,A configuration file of somebody else,"1. Import a file that turns protections off and starts a program
 2. Connect and answer with Enter, then yes","OK: the import says what it did not take over
 OK: ... and the protections are as before
@@ -3115,19 +3115,33 @@ OK: ... and DVSynq says so
 OK: several lines: the lines are shown, the red ones first
 OK: No: nothing is pasted",PASS,1.8
 TC-411,Slim window,Red commands on production,"1. Answer with Enter, yes and the name of the system
-2. Use kubectl without context, with a context and with --dry-run","OK: Enter, pressed once too often, is not a yes
+2. Use kubectl without context, with a context and with --dry-run
+3. Press Enter before the server has shown the whole line
+4. Send several commands for different contexts","OK: Enter, pressed once too often, is not a yes
 OK: yes: it runs
 OK: what cannot be undone wants the name of the system, not yes
 OK: the name: it runs
 OK: kubectl: context and namespace are in the question, also when they are not known
 OK: ... known: they are named, and that the command does not say it
 OK: a production context asks on a tab that is not production
-OK: a rehearsal (--dry-run) does not ask",PASS,9.1
+OK: a rehearsal (--dry-run) does not ask
+OK: a slow line, Enter is faster than the echo ('kubectl --context shop-pr'): it still asks and names shop-prod
+OK: a slow line, Enter is faster than the echo ('kubectl --context shop-'): it still asks and names shop-prod
+OK: a slow line, Enter is faster than the echo ('kubectl --con'): it still asks and names shop-prod
+OK: a slow line, Enter is faster than the echo (''): it still asks and names shop-prod
+OK: a slow line, Enter is faster than the echo ('kubectl --context=eu-li'): it still asks and names eu-live
+OK: current shop-prod: kubectl --context dev get pods ⏎ kubectl delete ns shop goes to shop-prod
+OK: current shop-prod: kubectl --context dev get pods && kubectl delete ns shop goes to shop-prod
+OK: current dev: kubectl get pods; helm uninstall web --kube-context shop-prod goes to shop-prod
+OK: current dev: kubectl delete deploy web \ ⏎   --context shop-prod goes to shop-prod
+OK: current dev: kubectl patch cm x -p 'a;b' --context 'shop-prod' goes to shop-prod
+OK: current shop-prod: kubectl --context de ⏎ kubectl --context dev delete ns shop goes to dev
+OK: current dev: kubectl delete ns shop goes to dev",PASS,9.2
 TC-412,Slim window,A red command for several terminals,"1. Send it to two terminals
 2. Answer with Enter, yes and 2","OK: Enter alone: it runs nowhere, after one question
 OK: yes: it runs nowhere, after one question
 OK: their number: it runs on both, after one question
-OK: the terminals are named",PASS,3.7
+OK: the terminals are named",PASS,3.6
 TC-413,Slim window,The switch SAFE / NORMAL,"1. Click the switch at the top
 2. Run a red command on production and paste two lines
 3. Connect to a new server and to one with a changed key

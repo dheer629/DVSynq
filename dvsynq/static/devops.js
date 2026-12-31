@@ -400,13 +400,20 @@ function redOf(cmds, all = false) {
   return whole.length ? { show: all ? whole.slice(0, 6).map(c => noTricks(c).slice(0, 200)).join("\n") + (whole.length > 6 ? `\n… and ${whole.length - 6} more` : "") : noTricks(whole.reduce((a, b) => a.length <= b.length ? a : b)).slice(0, 600), loss: whole.map(c => lossSeen.get(c)).find(Boolean) || "", impact: whole.map(c => impactSeen.get(c)).find(Boolean) || "It can delete, stop or restart something." } : null;
 }
 const noTricks = s => s.replace(/[\x00-\x08\x0a-\x1f\x7f-\x9f\u00ad\u200b\u200e\u200f\u2028-\u202e\u2060-\u2069\ufeff]/g, " ");
-/** Where a kubectl, helm or flux command goes: the options of the command count, then what is known of this shell. */
+/** Where the kubectl, helm and flux commands go: the options of a command count, then what is known of this shell. Each command by itself, and one on production is
+    enough. The first text can be the screen of a slow line, which still lacks the end of what was typed ("--context shop-pr"): such a beginning does not count. */
 function kubeTarget(t, cmd) {
   if (!KUBE_CMD.test(cmd)) return null;
-  const opt = re => re.exec(cmd)?.[1]?.replace(/["']/g, "") || "", now = typeof kubeNow === "function" ? kubeNow(t) : null;
-  const ctx = opt(/\s--(?:kube-)?context[=\s]+(\S+)/) || now?.ctx || "", all = /\s(-A|--all-namespaces)\b/.test(cmd);
-  const own = opt(/\s(?:-n|--namespace)[=\s]*(\S+)/), ns = all ? "ALL NAMESPACES" : own || now?.ns || "";
-  return { ctx, prod: PROD_WORD.test(ctx), text: `Context: ${ctx || "NOT KNOWN"}${now?.old && !/context/.test(cmd) ? " (may have changed)" : ""}\nNamespace: ${ns || "NOT KNOWN"}${ns && !own && !all ? " (not in the command, the current one is used)" : ""}\n` };
+  const whole = cmd.replace(/\\\r?\n\s*/g, " "), now = typeof kubeNow === "function" ? kubeNow(t) : null;
+  const lines = [...new Set(whole.split("\n").map(x => x.trim()))].filter(x => x && KUBE_CMD.test(x + " ")), full = lines.filter(x => !lines.some(y => y !== x && y.startsWith(x)));
+  const opt = (c, re) => re.exec(c)?.[1]?.replace(/["']/g, "") || "", CTX = /\s--(?:kube-)?context[=\s]+(\S+)/;
+  const list = full.flatMap(l => l.split(/&&|\|\||[;|]/)).filter(c => KUBE_CMD.test(c + " ")).map(c => {
+    const own = opt(c, /\s(?:-n|--namespace)[=\s]*(\S+)/), all = /\s(-A|--all-namespaces)\b/.test(c), said = opt(c, CTX);
+    return { ctx: said || now?.ctx || "", said, own, all, ns: all ? "ALL NAMESPACES" : own || now?.ns || "" };
+  });
+  const named = full.flatMap(l => [...l.matchAll(new RegExp(CTX, "g"))].map(m => m[1].replace(/["']/g, ""))).find(c => PROD_WORD.test(c));        // also when a ; stands in quotes
+  const k = list.find(x => PROD_WORD.test(x.ctx)) || list[0] || { ctx: now?.ctx || "", ns: now?.ns || "" }; if (named && !PROD_WORD.test(k.ctx)) k.ctx = k.said = named;
+  return { ctx: k.ctx, prod: PROD_WORD.test(k.ctx), text: `Context: ${k.ctx || "NOT KNOWN"}${now?.old && !k.said ? " (may have changed)" : ""}\nNamespace: ${k.ns || "NOT KNOWN"}${k.ns && !k.own && !k.all ? " (not in the command, the current one is used)" : ""}\n` };
 }
 /** A word must be typed: Enter, pressed once too often, never answers yes. */
 const typed = (text, word) => (prompt(text) || "").trim().toLowerCase() === word.trim().toLowerCase();

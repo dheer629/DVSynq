@@ -64,21 +64,31 @@ class App:
                     continue
         else:
             raise RuntimeError(f"the window did not load: {why}")
-        self.errors, self.asked, self.answer = [], [], None
+        self.errors = []
+        # The questions are answered in the page. Answering them from outside is a race with the window itself, which took the test tool down with it.
+        self.page.evaluate("""() => { window.__asked = []; window.__answer = null;
+            const q = m => { window.__asked.push(String(m)); return window.__answer; };
+            window.confirm = m => q(m) !== null; window.prompt = m => q(m); window.alert = m => { q(m); }; }""")
         self.page.on("pageerror", lambda e: self.errors.append(str(e)))
         self.page.on("console", lambda m: self.errors.append(m.text) if m.type == "error" and "Content Security" in m.text else None)
-        self.page.on("dialog", self.dialog)
         self.page.wait_for_timeout(1500)
 
-    def dialog(self, d):
-        self.asked.append(d.message)
-        try:
-            if self.answer is None:
-                d.dismiss()
-            else:
-                d.accept(self.answer if d.type == "prompt" else None)
-        except Exception:                                      # noqa: BLE001 - the page went on without it
-            pass
+    @property
+    def asked(self) -> list:
+        return self.page.evaluate("window.__asked")
+
+    @asked.setter
+    def asked(self, v):
+        self.page.evaluate("v => { window.__asked = v; }", v)
+
+    @property
+    def answer(self):
+        """What the next questions get: None = Cancel, a text = OK."""
+        return self.page.evaluate("window.__answer")
+
+    @answer.setter
+    def answer(self, v):
+        self.page.evaluate("v => { window.__answer = v; }", v)
 
     def js(self, code, arg=None):
         return self.page.evaluate(code, arg)
@@ -118,7 +128,8 @@ class App:
 
     def hwnd(self):
         from pywinauto import Desktop
-        return next(w for w in Desktop(backend="win32").windows() if "DVSynq AI" in w.window_text() and w.is_visible())
+        # by its process: the release page in a browser is called "DVSynq AI" too
+        return next(w for w in Desktop(backend="win32").windows(process=self.rt["pid"]) if "DVSynq AI" in w.window_text() and w.is_visible())
 
 
 def policy(on: bool):
@@ -235,7 +246,7 @@ def _(ok):
     app.page.keyboard.press("Enter")
     ok("the right mouse button pastes from Windows", app.until(lambda: re.search(f"^pasted {SPECIAL}", app.text(), re.M), 10), app.text())
     ps("Set-Clipboard -Value \"Write-Output one1`r`nWrite-Output two2\"")
-    app.asked.clear()
+    app.asked = []
     app.page.keyboard.press("Control+Shift+V")
     app.page.wait_for_timeout(1500)
     shown = app.js("document.querySelector('#modal-root .overlay')?.innerText || ''") + " ".join(app.asked)
@@ -363,6 +374,24 @@ def _(ok):
     web.close()
 
 
+def dialogs():
+    """The dialogs of DVSynq. A machine can have others open."""
+    from pywinauto import Desktop
+    return [w for w in Desktop(backend="win32").windows(class_name="#32770", process=app.rt["pid"]) if w.is_visible()]
+
+
+def press(d, *names):
+    """Clicks a button of a dialog, whichever window has the keyboard. Again, when the dialog was still busy and the click got lost."""
+    for _ in range(8):
+        try:
+            next(b for b in d.descendants(class_name="Button") if b.window_text().replace("&", "") in names).click()
+        except Exception:                                      # noqa: BLE001 - it closes at this moment
+            pass
+        time.sleep(1.5)
+        if not d.is_visible():
+            return
+
+
 def native(kind, name, act):
     """The dialog of Windows blocks the call: a thread asks for it, this one uses it."""
     out: dict = {}
@@ -373,11 +402,10 @@ def native(kind, name, act):
         out.update(json.load(urllib.request.urlopen(req, timeout=60)))
     th = threading.Thread(target=ask)
     th.start()
-    from pywinauto import Desktop
     dlg = None
     for _ in range(60):
         time.sleep(0.5)
-        dlg = next((w for w in Desktop(backend="win32").windows(class_name="#32770") if w.is_visible()), None)
+        dlg = next(iter(dialogs()), None)
         if dlg:
             break
     if dlg:
@@ -390,11 +418,23 @@ def native(kind, name, act):
 
 @step("File dialogs of Windows")
 def _(ok):
-    from pywinauto.keyboard import send_keys
     target = WORK / "saved here.log"
-    seen, r = native("save", "dvsynq.log", lambda d: send_keys("^a" + str(target).replace(" ", "{SPACE}").replace("~", "{~}") + "{ENTER}", pause=0.01))
+
+    def save(d):
+        """The path goes into the field in one piece: single key presses can get lost while the dialog is still loading its folder."""
+        name = app.until(lambda: next((e for e in d.descendants(class_name="Edit") if e.is_visible() and "dvsynq" in e.window_text()), None), 15)
+        if not name:
+            press(d, "Cancel")
+            return
+        for _ in range(3):
+            name.set_edit_text(str(target))
+            time.sleep(0.5)
+            if name.window_text() == str(target):
+                break
+        press(d, "Save")
+    seen, r = native("save", "dvsynq.log", save)
     ok("Save: the Windows dialog opens, and the typed path comes back", seen and r.get("path") and Path(r["path"]).name == target.name and Path(r["path"]).parent.samefile(WORK), (seen, r))
-    seen, r = native("open", "", lambda d: send_keys("{ESC}"))
+    seen, r = native("open", "", lambda d: press(d, "Cancel"))
     ok("Open: Cancel gives no file and no error", seen and r.get("path") == "", (seen, r))
 
 
@@ -438,22 +478,20 @@ def _(ok):
 
 @step("Closing with open terminals asks, and nothing is left running")
 def _(ok):
-    from pywinauto import Desktop
-    from pywinauto.keyboard import send_keys
+    old = [x.window_text() for x in dialogs()]
+    ok("no dialog of an earlier step is still open", not old, old)
     kids = ps(f"(Get-CimInstance Win32_Process | Where-Object {{ $_.ParentProcessId -eq {app.rt['pid']} }}).ProcessId -join ','")
     w = app.hwnd()
     threading.Thread(target=lambda: w.post_message(0x0010, 0, 0), daemon=True).start()
     dlg = None
     for _ in range(20):
         time.sleep(0.5)
-        dlg = next((x for x in Desktop(backend="win32").windows(class_name="#32770") if x.is_visible()), None)
+        dlg = next(iter(dialogs()), None)
         if dlg:
             break
     ok("Windows asks before the window closes", dlg is not None)
     if dlg:
-        dlg.set_focus()
-        time.sleep(0.5)
-        send_keys("{ENTER}")
+        press(dlg, "OK", "Yes")
     for _ in range(40):
         time.sleep(0.5)
         if not ps(f"(Get-Process -Id {app.rt['pid']} -ErrorAction SilentlyContinue).Id"):

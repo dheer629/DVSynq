@@ -297,6 +297,21 @@ async def run(out: Path):
             S(r, "a production context asks on a tab that is not production", "PRODUCTION: shop-prod" in q, q)
             q = await ask("kubectl --context shop-prod delete deployment web --dry-run=client", "")
             S(r, "a rehearsal (--dry-run) does not ask", q == "", q)
+            slow = """async ([shown, keys]) => { const t = S.tabs.get(S.active), old = window.prompt; let q = ''; await new Promise(r => t.term.write(shown, r)); t.input = keys; t.edited = false;
+                window.prompt = m => { q = m; return ''; }; const sent = ops.typed(t, '\\r'); window.prompt = old; t.input = ''; await new Promise(r => t.term.write('\\b \\b'.repeat(shown.length), r)); return [sent, q]; }"""
+            for shown, ctx_ in (("kubectl --context shop-pr", "shop-prod"), ("kubectl --context shop-", "shop-prod"), ("kubectl --con", "shop-prod"), ("", "shop-prod"), ("kubectl --context=eu-li", "eu-live")):
+                sent, q = await js(slow, [shown, f"kubectl --context {ctx_} -n shop delete deployment web"])
+                S(r, f"a slow line, Enter is faster than the echo ('{shown}'): it still asks and names {ctx_}", not sent and f"PRODUCTION: {ctx_}" in q and f"Context: {ctx_}\n" in q, (sent, q))
+            where = "([now, cmd]) => { const t = S.tabs.get(S.active); setKube(t, { ctx: now, ns: 'shop' }, 'shell', false); const k = kubeTarget(t, cmd); return [k.ctx, k.prod, k.text]; }"
+            for now, cmd, want in (("shop-prod", "kubectl --context dev get pods\nkubectl delete ns shop", "shop-prod"),              # the second one uses the current context
+                                   ("shop-prod", "kubectl --context dev get pods && kubectl delete ns shop", "shop-prod"),
+                                   ("dev", "kubectl get pods; helm uninstall web --kube-context shop-prod", "shop-prod"),
+                                   ("dev", "kubectl delete deploy web \\\n  --context shop-prod", "shop-prod"),
+                                   ("dev", "kubectl patch cm x -p 'a;b' --context 'shop-prod'", "shop-prod"),
+                                   ("shop-prod", "kubectl --context de\nkubectl --context dev delete ns shop", "dev"),                  # nothing goes to production
+                                   ("dev", "kubectl delete ns shop", "dev")):
+                got = await js(where, [now, cmd])
+                S(r, f"current {now}: {' ⏎ '.join(cmd.split(chr(10)))} goes to {want}", got[0] == want and got[1] == (want == "shop-prod") and f"Context: {want}" in got[2], got)
         await W.step("Red commands on production", s_prod)
 
         async def s_many(r):
