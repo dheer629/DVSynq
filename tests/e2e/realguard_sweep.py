@@ -271,7 +271,8 @@ async def run(out: Path, data: Path):
                 for i, x in enumerate(flat):
                     st.upsert_session({"name": x, "folder": "Hostile", "host": f"h{i}.example.net", "notes": x})
             core.broadcast_sessions()
-            await js("expandAllSessions()")
+            await pg.wait_for_function("S.state.sessions.folders.includes('Hostile')")
+            await js("expandAllSessions()")         # a closed folder has no rows
             await pg.wait_for_timeout(1200)
             shown = set(await js("[...document.querySelectorAll('#sess-tree .item .nm')].map(x => x.textContent)"))
             lost = [x for x in flat if x not in shown]

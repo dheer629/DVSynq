@@ -392,7 +392,18 @@ def native(kind, name, act):
 def _(ok):
     from pywinauto.keyboard import send_keys
     target = WORK / "saved here.log"
-    seen, r = native("save", "dvsynq.log", lambda d: send_keys("^a" + str(target).replace(" ", "{SPACE}").replace("~", "{~}") + "{ENTER}", pause=0.01))
+
+    def save(d):
+        """The path goes into the field in one piece: single key presses can get lost while the dialog is still loading its folder."""
+        name = app.until(lambda: next((e for e in d.descendants(class_name="Edit") if e.is_visible() and "dvsynq" in e.window_text()), None), 15)
+        for _ in range(3):
+            name.set_edit_text(str(target))
+            time.sleep(0.5)
+            if name.window_text() == str(target):
+                break
+        name.set_focus()
+        send_keys("{ENTER}")
+    seen, r = native("save", "dvsynq.log", save)
     ok("Save: the Windows dialog opens, and the typed path comes back", seen and r.get("path") and Path(r["path"]).name == target.name and Path(r["path"]).parent.samefile(WORK), (seen, r))
     seen, r = native("open", "", lambda d: send_keys("{ESC}"))
     ok("Open: Cancel gives no file and no error", seen and r.get("path") == "", (seen, r))
@@ -440,6 +451,8 @@ def _(ok):
 def _(ok):
     from pywinauto import Desktop
     from pywinauto.keyboard import send_keys
+    old = [x.window_text() for x in Desktop(backend="win32").windows(class_name="#32770") if x.is_visible()]
+    ok("no dialog of an earlier step is still open", not old, old)
     kids = ps(f"(Get-CimInstance Win32_Process | Where-Object {{ $_.ParentProcessId -eq {app.rt['pid']} }}).ProcessId -join ','")
     w = app.hwnd()
     threading.Thread(target=lambda: w.post_message(0x0010, 0, 0), daemon=True).start()

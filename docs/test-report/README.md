@@ -1,8 +1,8 @@
-# Test report: DVSynq 1.10.0
+# Test report: DVSynq 1.10.1
 
-**434 of 435 test cases passed**, 0 failed, 1 skipped. 2653 single results were checked.
+**435 of 436 test cases passed**, 0 failed, 1 skipped. 2657 single results were checked.
 
-Run on 2026-12-30 22:52 on Linux, after commit `05a9e2f`. Unit tests: 1357 passed, 4 skipped.
+Run on 2026-12-31 05:51 on Linux, after commit `5ff00cc`. Unit tests: 1358 passed, 4 skipped.
 
 - [Feature list](features.md): every menu entry, setting, shortcut, AI tool and command
 - [test-cases.csv](test-cases.csv): all test cases with steps and results, for Excel or a test management tool
@@ -35,7 +35,7 @@ Run on 2026-12-30 22:52 on Linux, after commit `05a9e2f`. Unit tests: 1357 passe
 | [AI assistant: every tool](ai-assistant-every-tool.md) | 19 | 133 | 19 | 0 | 0 |
 | [AI providers](ai-providers.md) | 6 | 51 | 6 | 0 | 0 |
 | [Command line](command-line.md) | 8 | 48 | 8 | 0 | 0 |
-| [Slim window](slim-window.md) | 64 | 419 | 64 | 0 | 0 |
+| [Slim window](slim-window.md) | 65 | 423 | 65 | 0 | 0 |
 
 ## How complete the tests are
 

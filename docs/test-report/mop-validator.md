@@ -28,7 +28,7 @@
 
 ## TC-312 Check a MOP: details, lines, commands, report
 
-**✅ Passed** · 1.3 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -89,7 +89,7 @@
 
 ## TC-315 Check a MOP: Brain review, without AI, small window
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 

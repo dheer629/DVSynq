@@ -44,6 +44,8 @@ GitHub builds the program for every push, installs it on a Windows machine and u
 
 ## Run the tests
 
+It also makes a real update (`tests/windows/update_check.ps1`): the published version is installed, gets a session with a tunnel and a password, and stays open. The new installer goes over it. Everything must still be there.
+
 Unit tests run on Windows and Linux:
 
 ```powershell
