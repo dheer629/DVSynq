@@ -381,8 +381,15 @@ def dialogs():
 
 
 def press(d, *names):
-    """Clicks a button of a dialog, whichever window has the keyboard."""
-    next(b for b in d.descendants(class_name="Button") if b.window_text().replace("&", "") in names).click()
+    """Clicks a button of a dialog, whichever window has the keyboard. Again, when the dialog was still busy and the click got lost."""
+    for _ in range(8):
+        try:
+            next(b for b in d.descendants(class_name="Button") if b.window_text().replace("&", "") in names).click()
+        except Exception:                                      # noqa: BLE001 - it closes at this moment
+            pass
+        time.sleep(1.5)
+        if not d.is_visible():
+            return
 
 
 def native(kind, name, act):
