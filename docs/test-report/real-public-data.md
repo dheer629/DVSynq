@@ -20,7 +20,7 @@
 
 ## TC-294 Transfer real logs and pages both ways, compare checksums
 
-**✅ Passed** · 7.4 s
+**✅ Passed** · 7.7 s
 
 **Steps**
 
@@ -37,7 +37,7 @@
 
 ## TC-295 Show 16 real logs in the terminal, compare every line
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -67,7 +67,7 @@
 
 ## TC-296 Filter lines on real logs, compare with grep
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -84,7 +84,7 @@
 
 ## TC-297 Log analysis of real logs, compare with the experts' labels
 
-**✅ Passed** · 0.6 s
+**✅ Passed** · 0.7 s
 
 **Steps**
 
@@ -130,7 +130,7 @@
 
 ## TC-299 Memory search over 3,000 real pages
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 3.6 s
 
 **Steps**
 
@@ -163,7 +163,7 @@
 
 ## TC-301 Tables: real outputs of 27 programs, compare every cell
 
-**✅ Passed** · 10.6 s
+**✅ Passed** · 11.4 s
 
 **Steps**
 

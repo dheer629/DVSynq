@@ -46,7 +46,7 @@
 
 ## TC-307 Futuristic look: large output is as quick as before
 
-**✅ Passed** · 9.1 s
+**✅ Passed** · 8.7 s
 
 **Steps**
 
@@ -55,13 +55,13 @@
 
 **Checked results**
 
-- ✅ 3 MB of output: 1.21 s with the look, 1.12 s without
+- ✅ 3 MB of output: 1.24 s with the look, 1.05 s without
 
 ![TC-307: Futuristic look: large output is as quick as before](images/tc-307.webp)
 
 ## TC-308 Futuristic look: on, off, themes and high contrast
 
-**✅ Passed** · 8.2 s
+**✅ Passed** · 8.1 s
 
 **Steps**
 
@@ -101,7 +101,7 @@
 
 ## TC-310 Info line: place, command, exit code and errors
 
-**✅ Passed** · 36.8 s
+**✅ Passed** · 36.7 s
 
 **Steps**
 
@@ -132,7 +132,7 @@
 
 ## TC-311 Info line: a click leads to the next step
 
-**✅ Passed** · 4.9 s
+**✅ Passed** · 4.8 s
 
 **Steps**
 
@@ -180,7 +180,7 @@
 
 ## TC-313 Themes: ten new ones and the gallery
 
-**✅ Passed** · 13.0 s
+**✅ Passed** · 13.2 s
 
 **Steps**
 

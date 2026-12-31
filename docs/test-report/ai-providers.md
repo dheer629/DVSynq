@@ -69,7 +69,7 @@
 
 ## TC-371 Custom AI APIs and locally running AI (find, test, use)
 
-**✅ Passed** · 5.3 s
+**✅ Passed** · 5.2 s
 
 **Steps**
 
@@ -121,7 +121,7 @@
 
 ## TC-373 AI settings: own API, model list, clear key
 
-**✅ Passed** · 1.3 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 

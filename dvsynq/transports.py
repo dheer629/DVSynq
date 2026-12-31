@@ -48,6 +48,7 @@ class Transport:
         self._out: collections.deque = collections.deque()       # what was typed or pasted and is not sent yet
         self._out_new = threading.Condition()
         self._out_runs = False
+        self._fit: tuple | None = None
 
     # lifecycle ------------------------------------------------------------
     def connect(self) -> None:  # blocking
@@ -112,7 +113,28 @@ class Transport:
                 return
 
     def resize(self, cols: int, rows: int) -> None:
+        """Tells the other side. Can wait, as write does."""
         self.cols, self.rows = cols, rows
+
+    def fit(self, cols: int, rows: int) -> None:
+        """Never waits. Of several sizes only the last one matters."""
+        with self._out_new:
+            runs, self._fit = self._fit, (cols, rows)
+        self.cols, self.rows = cols, rows
+        if runs is None:
+            threading.Thread(target=self._fitter, daemon=True).start()
+
+    def _fitter(self) -> None:
+        while not self.closed:
+            want = self._fit
+            try:
+                self.resize(*want)
+            except Exception:                             # noqa: BLE001
+                pass
+            with self._out_new:
+                if self._fit == want:
+                    self._fit = None
+                    return
 
     def close(self) -> None:
         self.closed = True
@@ -752,13 +774,19 @@ class SSHTransport(Transport):
 
         def goodbye() -> None:
             for c in (getattr(self, "chan", None), getattr(self, "_sftp", None), client, getattr(client, "_dt_jump", None)):
-                try:
-                    c and c.close()
-                except Exception:
-                    pass
+                hang_up(c)
+
+        def hang_up(c) -> None:
+            try:
+                c and c.close()
+            except Exception:
+                pass
         t = threading.Thread(target=goodbye, daemon=True)
         t.start()
-        t.join(0.3)                                      # nearly always done by then. On a dead line it ends when the line does, and nobody waits
+        t.join(0.3)                                      # nearly always done by then
+        if t.is_alive():                                 # a dead line: no polite end, cut it. That also frees the thread that is still sending
+            for c in (client, getattr(client, "_dt_jump", None)):
+                threading.Thread(target=hang_up, args=(c,), daemon=True).start()
 
 
 def pump(chan, sock, on_done=None) -> None:

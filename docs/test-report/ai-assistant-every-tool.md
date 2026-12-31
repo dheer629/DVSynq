@@ -27,7 +27,7 @@
 
 ## TC-350 Tools: open, connect, duplicate, reconnect, close tabs
 
-**✅ Passed** · 4.3 s
+**✅ Passed** · 4.2 s
 
 **Steps**
 
@@ -49,7 +49,7 @@
 
 ## TC-351 Tools: drive the window (views, panels, tabs, notification)
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -77,7 +77,7 @@
 
 ## TC-352 Tools: commands, keys, reading, waiting, comparing
 
-**✅ Passed** · 6.0 s
+**✅ Passed** · 5.9 s
 
 **Steps**
 
@@ -104,7 +104,7 @@
 
 ## TC-353 Tools: text operations and token decoder
 
-**✅ Passed** · 3.0 s
+**✅ Passed** · 2.9 s
 
 **Steps**
 
@@ -120,7 +120,7 @@
 
 ## TC-354 Tools: logs, digest, certificates, request tracing
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -159,7 +159,7 @@
 
 ## TC-356 Tools: network checks, tunnels, Tunnel Doctor and fix
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 3.8 s
 
 **Steps**
 
@@ -229,7 +229,7 @@
 
 ## TC-359 Tools: attachments, pictures, screen
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 3.2 s
 
 **Steps**
 
@@ -251,7 +251,7 @@
 
 ## TC-360 Tools: snippets, macros, scripts, layouts, settings, programs
 
-**✅ Passed** · 5.9 s
+**✅ Passed** · 5.7 s
 
 **Steps**
 
@@ -278,7 +278,7 @@
 
 ## TC-361 Tools: knowledge base, documents, history
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -302,7 +302,7 @@
 
 ## TC-362 Tools: read a web page, web search
 
-**✅ Passed** · 0.6 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -349,7 +349,7 @@
 
 ## TC-365 AI helper: Tunnel doctor chip (real sshd probe, port conflict)
 
-**✅ Passed** · 3.0 s
+**✅ Passed** · 2.9 s
 
 **Steps**
 
@@ -387,7 +387,7 @@
 
 ## TC-367 AI helper: create a tunnel from a sentence
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 

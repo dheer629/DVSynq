@@ -2,6 +2,14 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.12.1 (2026-12-31)
+
+**Correction: closing a tab on a dead line could still freeze DVSynq.**
+
+- **1.12.0 corrected this only in part.** When the network was gone, a paste was still on its way and the tab had a remote forward (`-R`), closing that tab still froze the program. The same happened when you changed the size of the window. Neither waits for the server now, and the dead connection is cut at once.
+
+Everything else is as in [1.12.0](https://github.com/dheer629/DVSynq/releases/tag/v1.12.0): all settings of PuTTY and SuperPuTTY are taken over, sessions only for tunnels, flow control for serial lines.
+
 ## 1.12.0 (2026-12-31)
 
 **Closing a tab could freeze DVSynq. And every setting of PuTTY and SuperPuTTY now comes over.**
