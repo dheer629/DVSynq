@@ -2,6 +2,12 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.12.2 (2026-12-31)
+
+**Correction of a detail.** Everything important is in [1.12.0](https://github.com/dheer629/DVSynq/releases/tag/v1.12.0) and [1.12.1](https://github.com/dheer629/DVSynq/releases/tag/v1.12.1): settings of PuTTY and SuperPuTTY, sessions only for tunnels, and no more freeze on a dead line.
+
+- A request to the AI that was on its way while you turned AI features off ended without a word. It now says that AI features are off.
+
 ## 1.12.1 (2026-12-31)
 
 **Correction: closing a tab on a dead line could still freeze DVSynq.**

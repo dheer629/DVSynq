@@ -2406,7 +2406,7 @@ TC-334,AI features off and on,Turn AI features off while Brain waits for an appr
 OK: Yes: the task stops
 OK: the command that waited for approval did not run
 OK: the Brain panel and the AI entries are gone
-OK: a message says where to turn them on again",PASS,2.2
+OK: a message says where to turn them on again",PASS,2.3
 TC-335,AI features off and on,"Off: no AI in any menu, panel, dialog or tooltip","1. Open every menu, panel and dialog, the command palette, About and Settings
 2. Look for anything AI in texts and tooltips","OK: no AI in: main window with all toolbars
 OK: menu file: no line at the start, at the end or twice
@@ -2472,7 +2472,7 @@ OK: no AI in: shortcuts
 OK: safe diagnosis is open
 OK: no AI in: safe diagnosis
 OK: About is open
-OK: Settings, AI agent: only the switch",PASS,10.2
+OK: Settings, AI agent: only the switch",PASS,10.3
 TC-336,AI features off and on,"Off: no request leaves, whatever is pressed or sent","1. Press the AI shortcuts
 2. Send AI messages past the window
 3. Open every AI address
@@ -2483,7 +2483,8 @@ OK: messages sent past the window are refused by the engine
 OK: every AI address answers 403
 OK: a line with # goes to the shell as it is
 OK: nothing was sent to the provider
-OK: dvsynq ask in the console says that AI is off",PASS,1.5
+OK: dvsynq ask in the console says that AI is off
+OK: a request that was on its way when AI was turned off gets a message, not an error",PASS,2.4
 TC-337,AI features off and on,Off: everything else works,"1. Use the terminal, Transfer, Multi-run, Memory search, New MOP and Safe diagnosis
 2. Reload
 3. Save the settings","OK: terminal
@@ -2494,7 +2495,7 @@ OK: New MOP
 OK: Safe diagnosis checks the evidence on this PC
 OK: the colours for safe and dangerous commands
 OK: after a reload AI is still off
-OK: Save in Settings does not turn it on",PASS,3.3
+OK: Save in Settings does not turn it on",PASS,3.2
 TC-338,AI features off and on,"On again: chat, settings and panel as before","1. Turn it on in Settings, with the button next to the logo, the View menu and the command palette
 2. Compare the colours of the button and of every open tab, in four themes
 3. Look at the chat and the settings
@@ -2511,7 +2512,7 @@ OK: minimal look: the button next to the logo says AI ON or AI OFF and changes c
 OK: minimal look: every open tab changes colour too
 OK: minimal look: the space bar turns it on again
 OK: Tools > AI features switches off and on
-OK: the command palette too",PASS,10.2
+OK: the command palette too",PASS,10.4
 TC-339,AI assistant: safety,Reject with a note,1. Reject a command and write why,"OK: the note reaches the AI and the command did not run
 OK: the note is shown in the chat",PASS,0.7
 TC-340,AI assistant: safety,Approve read-only commands for this task,"1. Choose Allow read-only commands for this task
@@ -3492,7 +3493,7 @@ TC-455,Slim window,Two windows never share their fields,"1. Edit a session, pres
 OK: Control+Shift+O does not open a second session window over the first
 OK: nothing else can either, and it says which window is in the way
 OK: Save changes the session of this window, and no other
-OK: the export window is open once too",PASS,1.2
+OK: the export window is open once too",PASS,1.1
 TC-456,Slim window,An open window has the keyboard,"1. Open Settings
 2. Press 13 shortcuts that close, copy or change terminals
 3. Close Settings and press one again","OK: with a window open, no shortcut closes, copies or changes the terminals behind it, or takes the keyboard away
@@ -3501,7 +3502,7 @@ TC-457,Slim window,A random user,"1. Click, double-click, right-click, type diff
 2. Look for errors, wrong texts, frozen windows and leftovers
 3. Start the window again and connect","OK: thousands of random clicks, keys, drags and difficult texts: no error in the window, the server or its log
 OK: afterwards the window starts as always
-OK: and a session still connects",PASS,210.3
+OK: and a session still connects",PASS,211.7
 TC-458,Slim window,Impossible numbers,"1. Save a session with 99999999999 columns and rows, open it
 2. The same with 1
 3. Use port 99999
@@ -3513,4 +3514,4 @@ OK: a port that does not exist is explained in plain words
 OK: an error inside DVSynq while it connects is shown, the tab does not say connecting for ever
 OK: searching works in a line of more than a million characters
 OK: an unfinished regular expression in the search gets a hint
-OK: All tasks in the command window goes back to the list",PASS,34.7
+OK: All tasks in the command window goes back to the list",PASS,34.6

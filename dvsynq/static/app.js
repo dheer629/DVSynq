@@ -10,6 +10,8 @@ const S = {
 };
 
 // ------------------------------------------------------------------ API
+/** A request that was on its way while AI features were turned off. */
+class AiIsOff extends Error { }
 async function api(path, opts = {}) {
   const o = { method: opts.method || (opts.body !== undefined ? "POST" : "GET"), headers: {} };
   if (opts.body instanceof FormData) o.body = opts.body;
@@ -18,7 +20,7 @@ async function api(path, opts = {}) {
   const ct = r.headers.get("Content-Type") || "";
   const d = ct.includes("json") ? await r.json() : await r.text();
   // throws: false - the caller reads the error itself, also with a status such as 409 "already exists"
-  if (d && d.error ? opts.throws !== false : !r.ok) throw new Error((d && d.error) || r.statusText);
+  if (d && d.error ? opts.throws !== false : !r.ok) throw new (d && d.ai_off ? AiIsOff : Error)((d && d.error) || r.statusText);
   return d;
 }
 const post = (p, b) => api(p, { body: b ?? {} });
@@ -988,7 +990,7 @@ function menu(e, items, keys = true) {                 // keys: false when the e
 document.addEventListener("click", e => { if (!e.target.closest("#ctxmenu")) $("#ctxmenu").classList.add("hidden"); });
 /** Two windows with the same fields cannot be open together: one would read and save the values of the other. The open one stays. */
 class WindowIsOpen extends Error { }
-for (const ev of ["error", "unhandledrejection"]) addEventListener(ev, e => { const x = e.error || e.reason; if (x instanceof WindowIsOpen) { e.preventDefault(); toast(x.message, "warn"); } });
+for (const ev of ["error", "unhandledrejection"]) addEventListener(ev, e => { const x = e.error || e.reason; if (x instanceof WindowIsOpen || x instanceof AiIsOff) { e.preventDefault(); toast(x.message, "warn"); } });
 function modal(title, html, buttons = [], opt = {}) {
   const ov = document.createElement("div"); ov.className = "overlay";
   ov.innerHTML = `<div class="modal ${opt.wide ? "wide" : ""} ${opt.cls || ""}"><div class="mh">${title}<span class="grow"></span><button class="icon" data-close>✕</button></div><div class="mb">${html}</div>${buttons.length ? `<div class="mf"></div>` : ""}</div>`;

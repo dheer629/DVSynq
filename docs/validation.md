@@ -3,7 +3,7 @@
 What was checked before a version, what was found, and how each correction is kept from coming back. The results of every single test case are in the
 [test report](test-report/README.md).
 
-## 1.12.0 and 1.12.1: SuperPuTTY and PuTTY, moved over
+## 1.12.0 to 1.12.2: SuperPuTTY and PuTTY, moved over
 
 A real export with 173 sessions was opened on a closed test machine that has every address of it, with real OpenSSH servers and services behind the tunnels.
 Nothing of that export is in this repository. The test that stays, `superputty_sweep`, has the same shapes with invented names.
@@ -28,6 +28,7 @@ Nothing of that export is in this repository. The test that stays, `superputty_s
 | Medium | A session on `localhost` was sent into a SOCKS port | test_putty_settings, superputty_sweep |
 | Medium | A password in ExtraArgs was copied into the notes | test_putty_settings, superputty_sweep |
 | Low | The same local port in ExtraArgs and in the PuTTY session: two forwards, one failed | test_putty_settings |
+| Low | A request to the AI on its way while AI features were turned off failed without a message. Found by the random user on GitHub | aiswitch_sweep |
 | Low | Saving a session replaced a character set that is not in the list | superputty_sweep |
 
 Not tested: a real COM port with a device, fonts and colours of PuTTY (they are not taken over).

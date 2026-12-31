@@ -1572,7 +1572,7 @@
 
 ## TC-455 Two windows never share their fields
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -1609,7 +1609,7 @@
 
 ## TC-457 A random user
 
-**✅ Passed** · 210.3 s
+**✅ Passed** · 211.7 s
 
 **Steps**
 
@@ -1627,7 +1627,7 @@
 
 ## TC-458 Impossible numbers
 
-**✅ Passed** · 34.7 s
+**✅ Passed** · 34.6 s
 
 **Steps**
 
