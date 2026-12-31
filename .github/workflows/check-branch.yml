@@ -29,8 +29,13 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download --repo $env:GITHUB_REPOSITORY --pattern "DVSynq-Setup-*.exe" --dir published
-          if (-not (Test-Path published\DVSynq-Setup-*.exe)) { Write-Host "no published version yet: nothing to update"; exit 0 }
-          $old = Get-ChildItem published\DVSynq-Setup-*.exe | Select-Object -First 1 -ExpandProperty FullName
           $new = Get-ChildItem dist\DVSynq-Setup-*.exe | Select-Object -First 1 -ExpandProperty FullName
-          ./tests/windows/update_check.ps1 -Setup $new -Old $old
+          $fail = 0
+          foreach ($t in "v1.8.2", "v1.5.2", "v1.1.56", "v1.1.43") {
+            gh release download $t --repo $env:GITHUB_REPOSITORY --pattern "DVSynq-Setup-*.exe" --dir "published-$t"
+            $old = Get-ChildItem "published-$t\DVSynq-Setup-*.exe" | Select-Object -First 1 -ExpandProperty FullName
+            if (Test-Path "$env:APPDATA\DVSynq-before-update") { Remove-Item "$env:APPDATA\DVSynq-before-update" -Recurse -Force }
+            pwsh -NoProfile -File ./tests/windows/update_check.ps1 -Setup $new -Old $old
+            if ($LASTEXITCODE) { $fail++ }
+          }
+          exit $fail
