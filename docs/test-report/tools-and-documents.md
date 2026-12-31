@@ -2,9 +2,9 @@
 
 [Test report](README.md) · 12 test cases
 
-## TC-219 Network tools: port scan with banners
+## TC-229 Network tools: port scan with banners
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -15,9 +15,9 @@
 - ✅ port scan finds real sshd on 2222 and 2223
 - ✅ service banner captured
 
-![TC-219: Network tools: port scan with banners](images/tc-219.webp)
+![TC-229: Network tools: port scan with banners](images/tc-229.webp)
 
-## TC-220 Network tools: all six, and no command injection
+## TC-230 Network tools: all six, and no command injection
 
 **✅ Passed** · 2.1 s
 
@@ -37,9 +37,9 @@
 - ✅ ping: runs in a terminal you can see
 - ✅ a command hidden in the host name is refused with a clear message
 
-![TC-220: Network tools: all six, and no command injection](images/tc-220.webp)
+![TC-230: Network tools: all six, and no command injection](images/tc-230.webp)
 
-## TC-221 JWT decoder
+## TC-231 JWT decoder
 
 **✅ Passed** · 0.4 s
 
@@ -52,9 +52,9 @@
 
 - ✅ subject, roles and validity decoded offline
 
-![TC-221: JWT decoder](images/tc-221.webp)
+![TC-231: JWT decoder](images/tc-231.webp)
 
-## TC-222 Text workbench (Notepad++ TextFX-style tools)
+## TC-232 Text workbench (Notepad++ TextFX-style tools)
 
 **✅ Passed** · 2.1 s
 
@@ -75,9 +75,9 @@
 - ✅ regex replace with groups
 - ✅ SHA-256
 
-![TC-222: Text workbench (Notepad++ TextFX-style tools)](images/tc-222.webp)
+![TC-232: Text workbench (Notepad++ TextFX-style tools)](images/tc-232.webp)
 
-## TC-223 Text workbench: every tool with a known result
+## TC-233 Text workbench: every tool with a known result
 
 **✅ Passed** · 3.4 s
 
@@ -95,9 +95,9 @@
 - ✅ find and replace with groups
 - ✅ a wrong pattern is explained, not lost
 
-![TC-223: Text workbench: every tool with a known result](images/tc-223.webp)
+![TC-233: Text workbench: every tool with a known result](images/tc-233.webp)
 
-## TC-224 Text workbench: open Notepad++ files (encoding + EOL detection), save as UTF-8-BOM / CRLF
+## TC-234 Text workbench: open Notepad++ files (encoding + EOL detection), save as UTF-8-BOM / CRLF
 
 **✅ Passed** · 4.5 s
 
@@ -123,11 +123,11 @@
 - ✅ Save as UTF-8-BOM + Windows CR LF: BOM present, only CRLF line ends
 - ✅ saved file keeps the original name
 
-![TC-224: Text workbench: open Notepad++ files (encoding + EOL detection), save as UTF-8-BOM / CRLF](images/tc-224.webp)
+![TC-234: Text workbench: open Notepad++ files (encoding + EOL detection), save as UTF-8-BOM / CRLF](images/tc-234.webp)
 
-## TC-225 MOP generator (txt / pdf / html / md) + Documents panel
+## TC-235 MOP generator (txt / pdf / html / md) + Documents panel
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 
@@ -143,9 +143,9 @@
 - ✅ html + md also written
 - ✅ the MOP is also filed in the local RAG folder (kb/MOP)
 
-![TC-225: MOP generator (txt / pdf / html / md) + Documents panel](images/tc-225.webp)
+![TC-235: MOP generator (txt / pdf / html / md) + Documents panel](images/tc-235.webp)
 
-## TC-226 Documents: new MOP and cheat sheet, open, folder, delete
+## TC-236 Documents: new MOP and cheat sheet, open, folder, delete
 
 **✅ Passed** · 6.6 s
 
@@ -162,9 +162,9 @@
 - ✅ a document opens
 - ✅ Open folder
 
-![TC-226: Documents: new MOP and cheat sheet, open, folder, delete](images/tc-226.webp)
+![TC-236: Documents: new MOP and cheat sheet, open, folder, delete](images/tc-236.webp)
 
-## TC-227 MOP .txt export opens cleanly in Notepad++ (UTF-8-BOM, CR LF)
+## TC-237 MOP .txt export opens cleanly in Notepad++ (UTF-8-BOM, CR LF)
 
 **✅ Passed** · 1.5 s
 
@@ -180,9 +180,9 @@
 - ✅ typographic dash/quotes folded to ASCII (copy-paste safe into a shell), command literal
 - ✅ same bytes from the MOP generator
 
-![TC-227: MOP .txt export opens cleanly in Notepad++ (UTF-8-BOM, CR LF)](images/tc-227.webp)
+![TC-237: MOP .txt export opens cleanly in Notepad++ (UTF-8-BOM, CR LF)](images/tc-237.webp)
 
-## TC-228 Brand on MOP exports (txt / html / sh)
+## TC-238 Brand on MOP exports (txt / html / sh)
 
 **✅ Passed** · 0.0 s
 
@@ -197,9 +197,9 @@
 - ✅ MOP .html and .sh carry the product brand only
 - ✅ MOP author defaults to the product
 
-![TC-228: Brand on MOP exports (txt / html / sh)](images/tc-228.webp)
+![TC-238: Brand on MOP exports (txt / html / sh)](images/tc-238.webp)
 
-## TC-229 Diagnose: the question goes to Brain
+## TC-239 Diagnose: the question goes to Brain
 
 **✅ Passed** · 1.0 s
 
@@ -216,9 +216,9 @@
 - ✅ Local review detects memory and restart signals without a model request
 - ✅ Diagnose hands the question to Brain
 
-![TC-229: Diagnose: the question goes to Brain](images/tc-229.webp)
+![TC-239: Diagnose: the question goes to Brain](images/tc-239.webp)
 
-## TC-230 Safe diagnosis: local review, masking, signals and report
+## TC-240 Safe diagnosis: local review, masking, signals and report
 
 **✅ Passed** · 0.8 s
 
@@ -236,4 +236,4 @@
 - ✅ nothing was sent to the AI before approval
 - ✅ Save report writes a plain-text incident report
 
-![TC-230: Safe diagnosis: local review, masking, signals and report](images/tc-230.webp)
+![TC-240: Safe diagnosis: local review, masking, signals and report](images/tc-240.webp)

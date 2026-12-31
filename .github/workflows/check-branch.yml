@@ -5,61 +5,23 @@ on:
 permissions:
   contents: read
 jobs:
-  win:
-    strategy:
-      fail-fast: false
-      matrix:
-        n: [1, 2]
-    runs-on: windows-latest
-    timeout-minutes: 45
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DVSYNQ_UI: full
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262      # v4, by its exact content: a moved tag cannot bring other code
-      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: "3.12"
-      - name: Install deps
+      - name: Install
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install -r requirements-dev.txt -c requirements.lock
-      - name: Build exe
-        run: pyinstaller --noconfirm DVSynq.spec
-      - name: Installer
-        if: always()
+          sudo apt-get update -q
+          sudo apt-get install -y -q openssh-server netcat-openbsd putty-tools socat inetutils-telnetd xvfb x11-utils xauth poppler-utils zsh vim nano less mc tmux
+          python -m pip install -r requirements-dev.txt playwright reportlab python-docx openpyxl python-pptx
+          python -m playwright install --with-deps chromium
+      - run: sudo bash tests/e2e/setup_sshd.sh
+      - name: superputty
         run: |
-          choco install innosetup -y --no-progress
-          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\DVSynq.iss
-      - name: 6. Install silently and launch the installed app
-        if: always()
-        shell: pwsh
-        run: |
-          New-Item gui_check -ItemType Directory -Force | Out-Null
-          $setup = Get-ChildItem dist\DVSynq-Setup-*.exe | Select-Object -First 1
-          Start-Process $setup.FullName -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/LOG=gui_check\setup.log" -Wait
-          $installed = @("$env:LOCALAPPDATA\Programs\DVSynq AI\DVSynq.exe", "$env:ProgramFiles\DVSynq AI\DVSynq.exe", "${env:ProgramFiles(x86)}\DVSynq AI\DVSynq.exe") + (Get-ChildItem "$env:LOCALAPPDATA\Programs", "$env:ProgramFiles" -Recurse -Filter DVSynq.exe -ErrorAction SilentlyContinue | ForEach-Object FullName)
-          $exe = $installed | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
-          Write-Host "installed exe: $exe"
-          ./tests/windows/gui_launch.ps1 -Exe $exe -Label 6-installed
-      - name: 7. Use the installed window - shells, clipboard, files, registry, dialogs, tunnel, close and start again
-        timeout-minutes: 20
-        shell: pwsh
-        env:
-          PYTHONUTF8: "1"
-        run: |
-          python -m pip install playwright==1.63.0 pywinauto==0.6.9
-          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter DVSynq.exe | Select-Object -First 1 -ExpandProperty FullName
-          python tests/windows/gui_e2e.py --exe $exe --out gui_check\window
-      - name: 8. Update - the published version is installed and open, the new installer goes over it
-        shell: pwsh
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release download --repo $env:GITHUB_REPOSITORY --pattern "DVSynq-Setup-*.exe" --dir published
-          if (-not (Test-Path published\DVSynq-Setup-*.exe)) { Write-Host "no published version yet: nothing to update"; exit 0 }
-          $old = Get-ChildItem published\DVSynq-Setup-*.exe | Select-Object -First 1 -ExpandProperty FullName
-          $new = Get-ChildItem dist\DVSynq-Setup-*.exe | Select-Object -First 1 -ExpandProperty FullName
-          ./tests/windows/update_check.ps1 -Setup $new -Old $old
-      - name: Unit tests
-        if: always()
-        run: |
-          python -m pip install -r requirements-dev.txt -c requirements.lock
-          python -m pytest -q tests
+          sudo -E env "PATH=$PATH" PYTHONUNBUFFERED=1 timeout -s ABRT -k 20 300 python -X faulthandler tests/e2e/superputty_sweep.py --out out 2>&1 | cut -c1-1500

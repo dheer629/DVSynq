@@ -2,7 +2,7 @@
 
 [Test report](README.md) · 10 test cases
 
-## TC-329 Reject with a note
+## TC-339 Reject with a note
 
 **✅ Passed** · 0.7 s
 
@@ -15,11 +15,11 @@
 - ✅ the note reaches the AI and the command did not run
 - ✅ the note is shown in the chat
 
-![TC-329: Reject with a note](images/tc-329.webp)
+![TC-339: Reject with a note](images/tc-339.webp)
 
-## TC-330 Approve read-only commands for this task
+## TC-340 Approve read-only commands for this task
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -33,11 +33,11 @@
 - ✅ a change still asks, without that option
 - ✅ Alt+N rejects
 
-![TC-330: Approve read-only commands for this task](images/tc-330.webp)
+![TC-340: Approve read-only commands for this task](images/tc-340.webp)
 
-## TC-331 Every command explained; copy it, save it, save the chat
+## TC-341 Every command explained; copy it, save it, save the chat
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -59,11 +59,11 @@
 - ✅ Save whole chat to Downloads (Markdown)
 - ✅ Save all commands + summaries
 
-![TC-331: Every command explained; copy it, save it, save the chat](images/tc-331.webp)
+![TC-341: Every command explained; copy it, save it, save the chat](images/tc-341.webp)
 
-## TC-332 Brain opens sessions only after approval, several with one card
+## TC-342 Brain opens sessions only after approval, several with one card
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -81,11 +81,11 @@
 - ✅ already open: the card says so
 - ✅ rejected: no new tab
 
-![TC-332: Brain opens sessions only after approval, several with one card](images/tc-332.webp)
+![TC-342: Brain opens sessions only after approval, several with one card](images/tc-342.webp)
 
-## TC-333 Stay on the current tab, ask before another one
+## TC-343 Stay on the current tab, ask before another one
 
-**✅ Passed** · 2.7 s
+**✅ Passed** · 2.8 s
 
 **Steps**
 
@@ -106,11 +106,11 @@
 - ✅ reading another tab's screen asks too
 - ✅ after Allow it is read
 
-![TC-333: Stay on the current tab, ask before another one](images/tc-333.webp)
+![TC-343: Stay on the current tab, ask before another one](images/tc-343.webp)
 
-## TC-334 Colour code: safe, check first, not safe
+## TC-344 Colour code: safe, check first, not safe
 
-**✅ Passed** · 4.2 s
+**✅ Passed** · 4.4 s
 
 **Steps**
 
@@ -131,9 +131,9 @@
 - ✅ approval card for 'rm -rf /srv/x' is danger
 - ✅ approval card for 'touch /tmp/x' is check
 
-![TC-334: Colour code: safe, check first, not safe](images/tc-334.webp)
+![TC-344: Colour code: safe, check first, not safe](images/tc-344.webp)
 
-## TC-335 AI commands are shown in the target terminal and run only after approval (auto and ask)
+## TC-345 AI commands are shown in the target terminal and run only after approval (auto and ask)
 
 **✅ Passed** · 2.7 s
 
@@ -154,9 +154,9 @@
 - ✅ ask: after approval it runs in the visible terminal
 - ✅ ask: it ran once, only in ALPHA
 
-![TC-335: AI commands are shown in the target terminal and run only after approval (auto and ask)](images/tc-335.webp)
+![TC-345: AI commands are shown in the target terminal and run only after approval (auto and ask)](images/tc-345.webp)
 
-## TC-336 Approval modes: readonly / ask (reject + approve) / auto / dangerous
+## TC-346 Approval modes: readonly / ask (reject + approve) / auto / dangerous
 
 **✅ Passed** · 5.6 s
 
@@ -175,9 +175,9 @@
 - ✅ auto: approved command ran
 - ✅ auto: dangerous command (rm -rf) STILL needs approval + impact warning
 
-![TC-336: Approval modes: readonly / ask (reject + approve) / auto / dangerous](images/tc-336.webp)
+![TC-346: Approval modes: readonly / ask (reject + approve) / auto / dangerous](images/tc-346.webp)
 
-## TC-337 Privacy masking on / off
+## TC-347 Privacy masking on / off
 
 **✅ Passed** · 2.2 s
 
@@ -191,9 +191,9 @@
 - ✅ privacy ON: IMSI never leaves the PC (pseudonymised)
 - ✅ privacy OFF: sent as typed
 
-![TC-337: Privacy masking on / off](images/tc-337.webp)
+![TC-347: Privacy masking on / off](images/tc-347.webp)
 
-## TC-338 Access: start token, no secrets in the window's data, no path escape
+## TC-348 Access: start token, no secrets in the window's data, no path escape
 
 **✅ Passed** · 0.0 s
 

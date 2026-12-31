@@ -2,7 +2,7 @@
 
 [Test report](README.md) · 6 test cases
 
-## TC-305 Help: every tab
+## TC-315 Help: every tab
 
 **✅ Passed** · 4.8 s
 
@@ -35,11 +35,11 @@
 - ✅ the guide shows formatted text, not marks
 - ✅ Esc closes it, and nothing was sent to the server
 
-![TC-305: Help: every tab](images/tc-305.webp)
+![TC-315: Help: every tab](images/tc-315.webp)
 
-## TC-306 Help: one search for all tabs
+## TC-316 Help: one search for all tabs
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 3.8 s
 
 **Steps**
 
@@ -60,11 +60,11 @@
 - ✅ nothing found is said, and the text is not run as HTML
 - ✅ an empty search shows everything again
 
-![TC-306: Help: one search for all tabs](images/tc-306.webp)
+![TC-316: Help: one search for all tabs](images/tc-316.webp)
 
-## TC-307 Help: all features are explained
+## TC-317 Help: all features are explained
 
-**✅ Passed** · 0.1 s
+**✅ Passed** · 0.0 s
 
 **Steps**
 
@@ -77,11 +77,11 @@
 - ✅ and none is missing
 - ✅ the keys in the list are the keys in the menus
 
-![TC-307: Help: all features are explained](images/tc-307.webp)
+![TC-317: Help: all features are explained](images/tc-317.webp)
 
-## TC-308 Help: every button
+## TC-318 Help: every button
 
-**✅ Passed** · 33.0 s
+**✅ Passed** · 34.3 s
 
 **Steps**
 
@@ -99,11 +99,11 @@
 - ✅ it is typed at the prompt and not run
 - ✅ Open starts the feature
 
-![TC-308: Help: every button](images/tc-308.webp)
+![TC-318: Help: every button](images/tc-318.webp)
 
-## TC-309 Help: command builder
+## TC-319 Help: command builder
 
-**✅ Passed** · 12.2 s
+**✅ Passed** · 12.6 s
 
 **Steps**
 
@@ -150,9 +150,9 @@
 - ✅ the command works on the server
 - ✅ what you used last is first the next time
 
-![TC-309: Help: command builder](images/tc-309.webp)
+![TC-319: Help: command builder](images/tc-319.webp)
 
-## TC-310 Help: without AI, small window, light theme
+## TC-320 Help: without AI, small window, light theme
 
 **✅ Passed** · 3.4 s
 
@@ -168,4 +168,4 @@
 - ✅ it also fits a small window and a light theme
 - ✅ asked again, the open window changes its tab
 
-![TC-310: Help: without AI, small window, light theme](images/tc-310.webp)
+![TC-320: Help: without AI, small window, light theme](images/tc-320.webp)

@@ -55,7 +55,7 @@
 - ✅ all 25 pages open
 - ✅ the algorithm lists are filled from the SSH library
 - ✅ saved passwords are not sent back to the window, only 'saved'
-- ✅ all 73 fields are the same after saving and opening again
+- ✅ all 75 fields are the same after saving and opening again
 - ✅ both forwards are saved
 - ✅ no password is stored in readable form
 - ✅ saving again without typing them keeps both
@@ -113,7 +113,7 @@
 
 ## TC-084 Session options work on a live server (size, environment, compression, keys, look, log)
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.4 s
 
 **Steps**
 
@@ -158,7 +158,7 @@
 
 ## TC-086 Close on exit and warn before closing
 
-**✅ Passed** · 6.7 s
+**✅ Passed** · 6.5 s
 
 **Steps**
 
@@ -207,7 +207,7 @@
 
 ## TC-089 Credential vault: add, use, delete
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -244,7 +244,7 @@
 
 ## TC-091 Folder menu: new, rename, connect all, delete with or without sessions
 
-**✅ Passed** · 5.2 s
+**✅ Passed** · 5.1 s
 
 **Steps**
 
@@ -265,7 +265,7 @@
 
 ## TC-092 Session menu, hover card, drag to a folder, filter
 
-**✅ Passed** · 25.8 s
+**✅ Passed** · 26.0 s
 
 **Steps**
 
@@ -340,7 +340,7 @@
 
 ## TC-096 Import from MobaXterm, SecureCRT and OpenSSH
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 
@@ -448,7 +448,7 @@
 
 ## TC-102 Configuration export: everything to one file, passwords encrypted with a passphrase
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 
@@ -507,7 +507,7 @@
 
 ## TC-105 Layouts: save, close all, restore
 
-**✅ Passed** · 6.8 s
+**✅ Passed** · 6.9 s
 
 **Steps**
 
@@ -525,7 +525,7 @@
 
 ## TC-106 Layouts: save, load, delete
 
-**✅ Passed** · 2.5 s
+**✅ Passed** · 2.4 s
 
 **Steps**
 
@@ -544,7 +544,7 @@
 
 ## TC-107 Restart: the last workspace can be restored
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -563,7 +563,7 @@
 
 ## TC-108 Settings: all four pages, every setting saved, reloaded and used
 
-**✅ Passed** · 4.4 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -594,7 +594,7 @@
 
 ## TC-109 Settings that act on connecting: SFTP, logging, latency, confirm, default user
 
-**✅ Passed** · 21.1 s
+**✅ Passed** · 22.0 s
 
 **Steps**
 
@@ -614,7 +614,7 @@
 
 ## TC-110 Session window: saved list, connection type, forwards list, proxy test
 
-**✅ Passed** · 3.1 s
+**✅ Passed** · 3.2 s
 
 **Steps**
 

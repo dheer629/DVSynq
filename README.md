@@ -78,7 +78,7 @@ The builds are not code-signed, so Windows may show a SmartScreen warning. [Gett
 
 ## Tested
 
-The [test report](docs/test-report/README.md) lists every feature and each of the 448 test cases, with steps, checked results and pictures. [Check with real data](docs/real-data-check.md) has the results with real outputs, logs and commands. [Performance](docs/performance.md) has the measurements.
+The [test report](docs/test-report/README.md) lists every feature and each of the 458 test cases, with steps, checked results and pictures. [Check with real data](docs/real-data-check.md) has the results with real outputs, logs and commands. [Performance](docs/performance.md) has the measurements.
 
 ## Command line
 

@@ -2,9 +2,9 @@
 
 [Test report](README.md) · 5 test cases
 
-## TC-324 Turn AI features off while Brain waits for an approval
+## TC-334 Turn AI features off while Brain waits for an approval
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -20,11 +20,11 @@
 - ✅ the Brain panel and the AI entries are gone
 - ✅ a message says where to turn them on again
 
-![TC-324: Turn AI features off while Brain waits for an approval](images/tc-324.webp)
+![TC-334: Turn AI features off while Brain waits for an approval](images/tc-334.webp)
 
-## TC-325 Off: no AI in any menu, panel, dialog or tooltip
+## TC-335 Off: no AI in any menu, panel, dialog or tooltip
 
-**✅ Passed** · 10.5 s
+**✅ Passed** · 10.4 s
 
 **Steps**
 
@@ -99,9 +99,9 @@
 - ✅ About is open
 - ✅ Settings, AI agent: only the switch
 
-![TC-325: Off: no AI in any menu, panel, dialog or tooltip](images/tc-325.webp)
+![TC-335: Off: no AI in any menu, panel, dialog or tooltip](images/tc-335.webp)
 
-## TC-326 Off: no request leaves, whatever is pressed or sent
+## TC-336 Off: no request leaves, whatever is pressed or sent
 
 **✅ Passed** · 1.6 s
 
@@ -123,11 +123,11 @@
 - ✅ nothing was sent to the provider
 - ✅ dvsynq ask in the console says that AI is off
 
-![TC-326: Off: no request leaves, whatever is pressed or sent](images/tc-326.webp)
+![TC-336: Off: no request leaves, whatever is pressed or sent](images/tc-336.webp)
 
-## TC-327 Off: everything else works
+## TC-337 Off: everything else works
 
-**✅ Passed** · 3.6 s
+**✅ Passed** · 3.3 s
 
 **Steps**
 
@@ -147,11 +147,11 @@
 - ✅ after a reload AI is still off
 - ✅ Save in Settings does not turn it on
 
-![TC-327: Off: everything else works](images/tc-327.webp)
+![TC-337: Off: everything else works](images/tc-337.webp)
 
-## TC-328 On again: chat, settings and panel as before
+## TC-338 On again: chat, settings and panel as before
 
-**✅ Passed** · 10.4 s
+**✅ Passed** · 10.3 s
 
 **Steps**
 
@@ -177,4 +177,4 @@
 - ✅ Tools > AI features switches off and on
 - ✅ the command palette too
 
-![TC-328: On again: chat, settings and panel as before](images/tc-328.webp)
+![TC-338: On again: chat, settings and panel as before](images/tc-338.webp)

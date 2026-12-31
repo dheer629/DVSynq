@@ -1,4 +1,4 @@
-# Features of DVSynq 1.11.1
+# Features of DVSynq 1.12.0
 
 [Test report](README.md)
 
@@ -52,7 +52,7 @@ This list is read from the running application, so nothing is missing. The tests
 | Connection | Seconds between keepalives, reconnect automatically when the connection drops, disable Nagle's algorithm (TCP_NODELAY) |
 | Data | Auto-login username, Terminal-type string, Environment variables |
 | Proxy | Proxy type, Proxy hostname, Port, Exclude hosts/IPs, consider proxying local host connections, Username, Password, Telnet / local command, Connect this session first, SSH jump host |
-| SSH | enable compression |
+| SSH | enable compression, don't start a shell or command at all |
 | Kex & Cipher | Key exchange, Ciphers, MACs |
 | Host keys | Preferred types |
 | Auth | Method, Private key file, Identity (vault), Password, save the password (encrypted), allow agent forwarding |
@@ -60,7 +60,7 @@ This list is read from the running application, so nothing is missing. The tests
 | Tunnels | local ports accept connections from other hosts, remote ports do the same (SSH-2 only), Forwarded ports, Add new forwarded port, Local, Remote, Dynamic |
 | Telnet / Raw |  |
 | Automation | Logon actionsexpect => send, Remote commands |
-| Serial | Serial line, Speed (baud), Data bits, Parity, Stop bits |
+| Serial | Serial line, Speed (baud), Data bits, Parity, Stop bits, Flow control |
 | Local shell | Shell |
 
 ## Program settings
