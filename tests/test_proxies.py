@@ -233,7 +233,13 @@ def test_our_own_socks_port(ssh, tmp_path):
             c.sendall(b"\x05\x01\x00")
             c.recv(2)
             c.sendall(b"\x05\x02\x00\x01" + b"\x7f\0\0\1" + b"\0\x16")           # BIND: not offered
-            assert c.recv(10)[1] == 7
+            assert c.recv(10)[1] == 7 and c.recv(1) == b""                         # the reason arrives, then a proper end instead of a reset
+            c.close()
+            c = socket.create_connection(("127.0.0.1", port), 5)
+            c.sendall(b"\x05\x01\x00")
+            c.recv(2)
+            c.sendall(b"\x05\x01\x00\x01" + b"\x7f\0\0\1" + b"\0\1" + b"early" * 2000)       # nobody listens there, and the program did not wait for the answer
+            assert c.recv(10)[1] not in (0, 7) and c.recv(1) == b""
             c.close()
             return out
         got = await asyncio.get_running_loop().run_in_executor(None, ask)
