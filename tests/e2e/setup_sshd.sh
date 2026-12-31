@@ -31,6 +31,10 @@ sed -e 's/^Port 2222/Port 2225/' -e 's#/run/sshd_2222.pid#/run/sshd_2225.pid#' -
   -e 's/^KbdInteractiveAuthentication yes/KbdInteractiveAuthentication no/' /etc/ssh/e2e/sshd_2222.conf > /etc/ssh/e2e/sshd_2225.conf
 echo 'AuthenticationMethods publickey' >> /etc/ssh/e2e/sshd_2225.conf
 echo 'AllowUsers ec2-user' >> /etc/ssh/e2e/sshd_2225.conf
+# an account that may forward ports but has no shell (PuTTY: "Don't start a shell or command at all")
+id tunnelonly >/dev/null 2>&1 || useradd -m -s /usr/sbin/nologin tunnelonly
+echo 'tunnelonly:E2e-Passw0rd!' | chpasswd
+grep -qx /usr/sbin/nologin /etc/shells || echo /usr/sbin/nologin >> /etc/shells          # PAM lets it sign in
 id ec2-user >/dev/null 2>&1 || useradd -m -s /bin/bash ec2-user
 passwd -l ec2-user >/dev/null 2>&1 || true
 usermod -p '*' ec2-user 2>/dev/null || true          # no password at all, but not "locked" for key logins

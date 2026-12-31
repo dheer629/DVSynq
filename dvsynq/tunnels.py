@@ -21,7 +21,30 @@ class _Server(socketserver.ThreadingTCPServer):
     def __init__(self, address, handler, **k):
         if ":" in (address[0] or ""):                      # ::1 and other IPv6 addresses
             address, self.address_family = (address[0].strip("[]"), address[1]), socket.AF_INET6
+        self.open = True
         super().__init__(address, handler, **k)
+
+    def run(self) -> None:
+        while self.open:
+            try:
+                request, address = self.get_request()
+            except OSError:
+                if self.open:
+                    time.sleep(0.05)                      # too many open files, a caller that is gone already
+                continue
+            try:
+                self.process_request(request, address)
+            except Exception:
+                self.shutdown_request(request)
+
+    def stop(self) -> None:
+        """At once: serve_forever and shutdown() need up to half a second for each port, and a tab can have many."""
+        self.open = False
+        try:
+            self.socket.shutdown(socket.SHUT_RDWR)        # Linux: wakes the thread that waits in accept
+        except OSError:
+            pass                                          # Windows: closing does that
+        self.server_close()
 
 
 # ---- remote ports. paramiko keeps one handler per connection: the last tunnel would get the data of all, and ending one would end all.
@@ -54,8 +77,8 @@ def remote_listen(tr, address: str, port: int, handler) -> int:
 
 def remote_unlisten(tr, address: str, port: int) -> None:
     if tr.__dict__.get("_dvs_remote_ports", {}).pop((address, port), None) and tr.is_active():
-        with _ASK:
-            tr.global_request("cancel-tcpip-forward", (address, port), wait=True)      # not cancel_port_forward: that also drops the handler of the others
+        # no answer wanted: on a line that is dead none ever comes, and DVSynq would stand still. Not cancel_port_forward: that also drops the handler of the others
+        tr.global_request("cancel-tcpip-forward", (address, port), wait=False)
 
 
 class Tunnel:
@@ -109,7 +132,7 @@ class Tunnel:
                         tun._handle_local(self.request)
                 self.server = _Server((self.listen_host, self.listen_port), H)
                 self.listen_port = self.server.server_address[1]
-                threading.Thread(target=self.server.serve_forever, daemon=True).start()
+                threading.Thread(target=self.server.run, daemon=True).start()
             self.running = True
             self.error = ""
             if self.type == "L" and self.spec.get("probe", not self.owner):  # standalone tunnels: verify with the server now
@@ -130,8 +153,7 @@ class Tunnel:
         self.running = False
         try:
             if self.server:
-                self.server.shutdown()
-                self.server.server_close()
+                self.server.stop()
             elif self.type == "R" and self.client:
                 remote_unlisten(self.client.get_transport(), self.listen_host, self.listen_port)
         except Exception:

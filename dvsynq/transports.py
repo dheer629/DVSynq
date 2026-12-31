@@ -6,6 +6,7 @@ telnet (RFC 854 with NAWS/TTYPE), raw TCP, serial (pyserial), local shell.
 """
 from __future__ import annotations
 
+import collections
 import os
 import re
 import socket
@@ -44,6 +45,9 @@ class Transport:
         self.cols, self.rows = cols, rows
         self.closed = False
         self._closed_once = threading.Lock()
+        self._out: collections.deque = collections.deque()       # what was typed or pasted and is not sent yet
+        self._out_new = threading.Condition()
+        self._out_runs = False
 
     # lifecycle ------------------------------------------------------------
     def connect(self) -> None:  # blocking
@@ -72,7 +76,40 @@ class Transport:
                 pass
 
     def write(self, data: bytes) -> None:
+        """Sends, and waits as long as the other side takes no more."""
         raise NotImplementedError
+
+    def send(self, data: bytes) -> None:
+        """Never waits: a thread of this terminal does the sending. A server that stops reading must not stop the other terminals."""
+        with self._out_new:
+            if data == b"\x03" and self._out:
+                self._out.clear()                        # Ctrl+C: the rest of a paste is not wanted any more
+            self._out.extend(data[i:i + 32768] for i in range(0, len(data), 32768))
+            if self._out_runs:
+                self._out_new.notify()
+            else:
+                self._out_runs = True
+                threading.Thread(target=self._sender, daemon=True, name=f"wr-{self.protocol}").start()
+
+    def _sender(self) -> None:
+        while True:
+            with self._out_new:
+                if not self._out:
+                    self._out_new.wait(30)
+                if self.closed or not self._out:          # half a minute without a key: the next one starts a new thread
+                    self._out.clear()
+                    self._out_runs = False
+                    return
+                data = self._out.popleft()
+            try:
+                self.write(data)
+            except Exception as e:                        # noqa: BLE001
+                with self._out_new:
+                    self._out.clear()
+                    self._out_runs = False
+                if not self.closed:
+                    self._fire_close(f"write failed: {e}")
+                return
 
     def resize(self, cols: int, rows: int) -> None:
         self.cols, self.rows = cols, rows
@@ -632,6 +669,10 @@ class SSHTransport(Transport):
                 tr.sock.setsockopt(_so.IPPROTO_TCP, _so.TCP_NODELAY, 1)
             except Exception:
                 pass
+        if self.session.get("no_shell"):                 # PuTTY "Don't start a shell or command at all"
+            self.chan = None
+            self.on_data(b"\x1b[36m[DVSynq] connected without a command line: this session is only for its tunnels and files\x1b[0m\r\n")
+            return
         chan = tr.open_session(window_size=512 * 1024, timeout=15)      # what the server may send ahead: enough for a far server, little enough for Ctrl+C
         if self.session.get("agent_forward"):
             try:
@@ -670,6 +711,12 @@ class SSHTransport(Transport):
         pump(channel, sock)
 
     def _reader(self) -> None:
+        if self.chan is None:
+            tr = self.client.get_transport()
+            while tr is not None and tr.is_active() and not self.closed:
+                tr.join(0.5)
+            self._fire_close("connection closed")
+            return
         while True:
             data = self.chan.recv(65536)
             if not data:
@@ -680,7 +727,7 @@ class SSHTransport(Transport):
         self._fire_close(f"remote shell exited ({code})" if code >= 0 else "connection closed without an exit code")
 
     def write(self, data: bytes) -> None:
-        if not self.closed:
+        if not self.closed and self.chan is not None:
             self.chan.sendall(data)
 
     def resize(self, cols: int, rows: int) -> None:
@@ -699,19 +746,19 @@ class SSHTransport(Transport):
 
     def close(self) -> None:
         super().close()
-        for c in (getattr(self, "chan", None), getattr(self, "_sftp", None)):
-            try:
-                c and c.close()
-            except Exception:
-                pass
-        try:
-            if LIVE_CLIENTS.get(self.session.get("id", "")) is self.client:
-                LIVE_CLIENTS.pop(self.session.get("id", ""), None)
-            self.client.close()
-            j = getattr(self.client, "_dt_jump", None)
-            j and j.close()
-        except Exception:
-            pass
+        client = getattr(self, "client", None)
+        if LIVE_CLIENTS.get(self.session.get("id", "")) is client:
+            LIVE_CLIENTS.pop(self.session.get("id", ""), None)
+
+        def goodbye() -> None:
+            for c in (getattr(self, "chan", None), getattr(self, "_sftp", None), client, getattr(client, "_dt_jump", None)):
+                try:
+                    c and c.close()
+                except Exception:
+                    pass
+        t = threading.Thread(target=goodbye, daemon=True)
+        t.start()
+        t.join(0.3)                                      # nearly always done by then. On a dead line it ends when the line does, and nobody waits
 
 
 def pump(chan, sock, on_done=None) -> None:
@@ -925,7 +972,7 @@ class SerialTransport(Transport):
         self.ser = serial.Serial(
             port=s.get("serial_port") or "COM1", baudrate=int(s.get("baud") or 115200),
             bytesize=int(s.get("data_bits") or 8), parity=(s.get("parity") or "N")[0].upper(),
-            stopbits=float(s.get("stop_bits") or 1), timeout=0.2)
+            stopbits=float(s.get("stop_bits") or 1), timeout=0.2, **{s["flow_control"]: True} if s.get("flow_control") in ("xonxoff", "rtscts", "dsrdtr") else {})
 
     def _reader(self) -> None:
         while not self.closed:

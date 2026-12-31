@@ -335,7 +335,7 @@ def test_putty_dynamic_forward_missed_by_old_import_is_found(sshd, store, monkey
         assert tb.status == "connected", (tb.status, tb.reason, tb.stream[-600:])
         assert "from session 'Hendrix-gw'" in tb.stream
         fixed = store.find_session(a["id"])
-        assert any(t["type"] == "D" and t["listen_port"] == dport for t in fixed["tunnels"]) and fixed["putty_rev"] == 2
+        assert any(t["type"] == "D" and t["listen_port"] == dport for t in fixed["tunnels"]) and fixed["putty_rev"] == 3
         await core.shutdown()
     run(go())
 

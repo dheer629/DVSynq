@@ -2,7 +2,7 @@
 
 [Test report](README.md) · 29 test cases
 
-## TC-231 Knowledge base panel
+## TC-241 Knowledge base panel
 
 **✅ Passed** · 1.8 s
 
@@ -15,9 +15,9 @@
 - ✅ KB panel open with built-in guide indexed
 - ✅ upload takes multiple files of any type (PDF/Office/images/any Notepad++ text file); the server decides
 
-![TC-231: Knowledge base panel](images/tc-231.webp)
+![TC-241: Knowledge base panel](images/tc-241.webp)
 
-## TC-232 Upload real runbooks in 6 formats + a scanned PDF
+## TC-242 Upload real runbooks in 6 formats + a scanned PDF
 
 **✅ Passed** · 5.8 s
 
@@ -36,9 +36,9 @@
 - ✅ node_housekeeping.log.txt: indexed (80 passages), original kept
 - ✅ document list shows types, passage counts and the OCR badge for the scanned PDF
 
-![TC-232: Upload real runbooks in 6 formats + a scanned PDF](images/tc-232.webp)
+![TC-242: Upload real runbooks in 6 formats + a scanned PDF](images/tc-242.webp)
 
-## TC-233 Golden question set: retrieval quality (hit@1 / hit@3)
+## TC-243 Golden question set: retrieval quality (hit@1 / hit@3)
 
 **✅ Passed** · 7.4 s
 
@@ -63,9 +63,9 @@
 - ✅ hit@1 = 9/10 (required >= 80%)
 - ✅ matched words highlighted in excerpts
 
-![TC-233: Golden question set: retrieval quality (hit@1 / hit@3)](images/tc-233.webp)
+![TC-243: Golden question set: retrieval quality (hit@1 / hit@3)](images/tc-243.webp)
 
-## TC-234 Citations: open the document at the cited line + original file
+## TC-244 Citations: open the document at the cited line + original file
 
 **✅ Passed** · 1.3 s
 
@@ -80,11 +80,11 @@
 - ✅ page marker visible for PDF citations
 - ✅ 'Open original .pdf' serves the uploaded PDF unchanged
 
-![TC-234: Citations: open the document at the cited line + original file](images/tc-234.webp)
+![TC-244: Citations: open the document at the cited line + original file](images/tc-244.webp)
 
-## TC-235 Documents: corner cases
+## TC-245 Documents: corner cases
 
-**✅ Passed** · 8.4 s
+**✅ Passed** · 8.5 s
 
 **Steps**
 
@@ -106,9 +106,9 @@
 - ✅ the original of a page in Hindi can be downloaded
 - ✅ two articles with one title are both kept
 
-![TC-235: Documents: corner cases](images/tc-235.webp)
+![TC-245: Documents: corner cases](images/tc-245.webp)
 
-## TC-236 Live folder sync: drop, edit, delete
+## TC-246 Live folder sync: drop, edit, delete
 
 **✅ Passed** · 6.3 s
 
@@ -124,9 +124,9 @@
 - ✅ edited file re-indexed automatically
 - ✅ Delete in the UI removes it from disk and the index
 
-![TC-236: Live folder sync: drop, edit, delete](images/tc-236.webp)
+![TC-246: Live folder sync: drop, edit, delete](images/tc-246.webp)
 
-## TC-237 Security: traversal, file-name sanitising, unsupported types
+## TC-247 Security: traversal, file-name sanitising, unsupported types
 
 **✅ Passed** · 0.0 s
 
@@ -141,9 +141,9 @@
 - ✅ upload file name sanitised into the KB folder
 - ✅ unsupported type rejected with a clear message
 
-![TC-237: Security: traversal, file-name sanitising, unsupported types](images/tc-237.webp)
+![TC-247: Security: traversal, file-name sanitising, unsupported types](images/tc-247.webp)
 
-## TC-238 Agent RAG answer with citation (OpenRouter / OpenAI protocol)
+## TC-248 Agent RAG answer with citation (OpenRouter / OpenAI protocol)
 
 **✅ Passed** · 2.0 s
 
@@ -161,9 +161,9 @@
 - ✅ ... and opens the document at that line
 - ✅ agent used kb_search then kb_read (line range)
 
-![TC-238: Agent RAG answer with citation (OpenRouter / OpenAI protocol)](images/tc-238.webp)
+![TC-248: Agent RAG answer with citation (OpenRouter / OpenAI protocol)](images/tc-248.webp)
 
-## TC-239 Agent RAG from the compressed PDF (Anthropic protocol)
+## TC-249 Agent RAG from the compressed PDF (Anthropic protocol)
 
 **✅ Passed** · 1.5 s
 
@@ -176,9 +176,9 @@
 - ✅ Anthropic protocol run finished
 - ✅ answer quotes the PDF command and cites the page
 
-![TC-239: Agent RAG from the compressed PDF (Anthropic protocol)](images/tc-239.webp)
+![TC-249: Agent RAG from the compressed PDF (Anthropic protocol)](images/tc-249.webp)
 
-## TC-240 Agent RAG: question not covered by the KB
+## TC-250 Agent RAG: question not covered by the KB
 
 **✅ Passed** · 1.5 s
 
@@ -190,9 +190,9 @@
 
 - ✅ no matching passage -> agent says it is not in the KB (no invented runbook)
 
-![TC-240: Agent RAG: question not covered by the KB](images/tc-240.webp)
+![TC-250: Agent RAG: question not covered by the KB](images/tc-250.webp)
 
-## TC-241 Learned fixes join the RAG index
+## TC-251 Learned fixes join the RAG index
 
 **✅ Passed** · 1.1 s
 
@@ -205,9 +205,9 @@
 
 - ✅ agent-learned fix is searchable and ranked first (learned boost)
 
-![TC-241: Learned fixes join the RAG index](images/tc-241.webp)
+![TC-251: Learned fixes join the RAG index](images/tc-251.webp)
 
-## TC-242 User cheat sheets are filed in the RAG folder automatically
+## TC-252 User cheat sheets are filed in the RAG folder automatically
 
 **✅ Passed** · 4.5 s
 
@@ -226,9 +226,9 @@
 - ✅ Brain's create_cheatsheet files it in the RAG folder and returns its Memory id
 - ✅ the Brain-made cheat sheet is searchable right away
 
-![TC-242: User cheat sheets are filed in the RAG folder automatically](images/tc-242.webp)
+![TC-252: User cheat sheets are filed in the RAG folder automatically](images/tc-252.webp)
 
-## TC-243 Persistence across restart (extraction cache reused)
+## TC-253 Persistence across restart (extraction cache reused)
 
 **✅ Passed** · 0.04 s
 
@@ -240,12 +240,12 @@
 **Checked results**
 
 - ✅ all uploaded documents still indexed after restart
-- ✅ restart re-index 39 ms using cached PDF/Office text
+- ✅ restart re-index 40 ms using cached PDF/Office text
 - ✅ same answer after restart
 
-![TC-243: Persistence across restart (extraction cache reused)](images/tc-243.webp)
+![TC-253: Persistence across restart (extraction cache reused)](images/tc-253.webp)
 
-## TC-244 Scale: 300 runbooks (3.4 MB, 5651 passages)
+## TC-254 Scale: 300 runbooks (3.4 MB, 5651 passages)
 
 **✅ Passed** · 0.96 s
 
@@ -260,9 +260,9 @@
 - ✅ median search 2 ms
 - ✅ needle-in-haystack: 20/20 unique markers found at rank 1
 
-![TC-244: Scale: 300 runbooks (3.4 MB, 5651 passages)](images/tc-244.webp)
+![TC-254: Scale: 300 runbooks (3.4 MB, 5651 passages)](images/tc-254.webp)
 
-## TC-245 Knowledge base search + article
+## TC-255 Knowledge base search + article
 
 **✅ Passed** · 0.4 s
 
@@ -275,9 +275,9 @@
 
 - ✅ offline knowledge base finds the tunnel guide
 
-![TC-245: Knowledge base search + article](images/tc-245.webp)
+![TC-255: Knowledge base search + article](images/tc-255.webp)
 
-## TC-246 A new MOP is searchable in Memory (automatic RAG folder)
+## TC-256 A new MOP is searchable in Memory (automatic RAG folder)
 
 **✅ Passed** · 0.1 s
 
@@ -290,9 +290,9 @@
 
 - ✅ Memory finds the new MOP at once, no upload needed
 
-![TC-246: A new MOP is searchable in Memory (automatic RAG folder)](images/tc-246.webp)
+![TC-256: A new MOP is searchable in Memory (automatic RAG folder)](images/tc-256.webp)
 
-## TC-247 Upload 26 Notepad++ files at once (KB panel)
+## TC-257 Upload 26 Notepad++ files at once (KB panel)
 
 **✅ Passed** · 3.7 s
 
@@ -306,11 +306,11 @@
 - ✅ all 22 Notepad++ files indexed (22/22)
 - ✅ summary toast instead of 26 toasts
 
-![TC-247: Upload 26 Notepad++ files at once (KB panel)](images/tc-247.webp)
+![TC-257: Upload 26 Notepad++ files at once (KB panel)](images/tc-257.webp)
 
-## TC-248 Every Notepad++ encoding: UTF-8, UTF-8-BOM, ANSI, UCS-2 LE/BE BOM, UTF-16 without BOM
+## TC-258 Every Notepad++ encoding: UTF-8, UTF-8-BOM, ANSI, UCS-2 LE/BE BOM, UTF-16 without BOM
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -327,9 +327,9 @@
 - ✅ npp_utf16le_nobom.txt: found by search and decoded correctly ('€1200')
 - ✅ ANSI file shows € — ’ “ ” correctly in the viewer
 
-![TC-248: Every Notepad++ encoding: UTF-8, UTF-8-BOM, ANSI, UCS-2 LE/BE BOM, UTF-16 without BOM](images/tc-248.webp)
+![TC-258: Every Notepad++ encoding: UTF-8, UTF-8-BOM, ANSI, UCS-2 LE/BE BOM, UTF-16 without BOM](images/tc-258.webp)
 
-## TC-249 Every EOL: Windows CR LF, Unix LF, Macintosh CR, mixed
+## TC-259 Every EOL: Windows CR LF, Unix LF, Macintosh CR, mixed
 
 **✅ Passed** · 1.4 s
 
@@ -345,11 +345,11 @@
 - ✅ eol_mixed.txt: searchable, split into 4 lines
 - ✅ old-Mac CR-only file shows as separate numbered lines
 
-![TC-249: Every EOL: Windows CR LF, Unix LF, Macintosh CR, mixed](images/tc-249.webp)
+![TC-259: Every EOL: Windows CR LF, Unix LF, Macintosh CR, mixed](images/tc-259.webp)
 
-## TC-250 Odd / no extensions: .bak .cfg .conf .log.1 .out .nfo .text .config hosts
+## TC-260 Odd / no extensions: .bak .cfg .conf .log.1 .out .nfo .text .config hosts
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -367,9 +367,9 @@
 - ✅ notes.text: indexed and found
 - ✅ kube.config: indexed and found
 
-![TC-250: Odd / no extensions: .bak .cfg .conf .log.1 .out .nfo .text .config hosts](images/tc-250.webp)
+![TC-260: Odd / no extensions: .bak .cfg .conf .log.1 .out .nfo .text .config hosts](images/tc-260.webp)
 
-## TC-251 Content corner cases: Hindi/emoji, tabs, 5 MB single line
+## TC-261 Content corner cases: Hindi/emoji, tabs, 5 MB single line
 
 **✅ Passed** · 0.7 s
 
@@ -383,9 +383,9 @@
 - ✅ tab-separated file indexed
 - ✅ 5 MB single-line minified JSON: needle found in 4 ms, cited as line 1
 
-![TC-251: Content corner cases: Hindi/emoji, tabs, 5 MB single line](images/tc-251.webp)
+![TC-261: Content corner cases: Hindi/emoji, tabs, 5 MB single line](images/tc-261.webp)
 
-## TC-252 Edge files: empty, whitespace, renamed binary, NUL bytes, duplicate upload
+## TC-262 Edge files: empty, whitespace, renamed binary, NUL bytes, duplicate upload
 
 **✅ Passed** · 2.5 s
 
@@ -402,9 +402,9 @@
 - ✅ log with NUL bytes indexed (NULs stripped)
 - ✅ uploading the same file again replaces it (no duplicate)
 
-![TC-252: Edge files: empty, whitespace, renamed binary, NUL bytes, duplicate upload](images/tc-252.webp)
+![TC-262: Edge files: empty, whitespace, renamed binary, NUL bytes, duplicate upload](images/tc-262.webp)
 
-## TC-253 Drop a Notepad++ file (UTF-16, no extension) into the KB folder
+## TC-263 Drop a Notepad++ file (UTF-16, no extension) into the KB folder
 
 **✅ Passed** · 1.7 s
 
@@ -416,11 +416,11 @@
 
 - ✅ UTF-16 file without extension dropped into the KB folder is picked up live
 
-![TC-253: Drop a Notepad++ file (UTF-16, no extension) into the KB folder](images/tc-253.webp)
+![TC-263: Drop a Notepad++ file (UTF-16, no extension) into the KB folder](images/tc-263.webp)
 
-## TC-254 Upload images and scans: PNG, JPG photo, thin-font photo, GIF, BMP, WEBP, TIFF, tiny, huge, transparent, EXIF, blank, corrupt, scanned PDF
+## TC-264 Upload images and scans: PNG, JPG photo, thin-font photo, GIF, BMP, WEBP, TIFF, tiny, huge, transparent, EXIF, blank, corrupt, scanned PDF
 
-**✅ Passed** · 32.2 s
+**✅ Passed** · 30.7 s
 
 **Steps**
 
@@ -428,7 +428,7 @@
 
 **Checked results**
 
-- ✅ 14 images / scanned docs uploaded and OCR'd in 31.3 s
+- ✅ 14 images / scanned docs uploaded and OCR'd in 29.9 s
 - ✅ terminal_screenshot.png: OCR text found by search (rank 1)
 - ✅ whiteboard_photo.jpg: OCR text found by search (rank 1)
 - ✅ whiteboard_thin_font.jpg: OCR text found by search (rank 1)
@@ -444,9 +444,9 @@
 - ✅ corrupt.png: flagged with a clear reason
 - ✅ scanned_handover.pdf: OCR text found by search (rank 1)
 
-![TC-254: Upload images and scans: PNG, JPG photo, thin-font photo, GIF, BMP, WEBP, TIFF, tiny, huge, transparent, EXIF, blank, corrupt, scanned PDF](images/tc-254.webp)
+![TC-264: Upload images and scans: PNG, JPG photo, thin-font photo, GIF, BMP, WEBP, TIFF, tiny, huge, transparent, EXIF, blank, corrupt, scanned PDF](images/tc-264.webp)
 
-## TC-255 Image search results, image viewer with OCR text, scanned PDF and TIFF pages
+## TC-265 Image search results, image viewer with OCR text, scanned PDF and TIFF pages
 
 **✅ Passed** · 1.3 s
 
@@ -462,11 +462,11 @@
 - ✅ scanned PDF (image only) OCR'd and cited with its page
 - ✅ multi-page TIFF: page 2 cited
 
-![TC-255: Image search results, image viewer with OCR text, scanned PDF and TIFF pages](images/tc-255.webp)
+![TC-265: Image search results, image viewer with OCR text, scanned PDF and TIFF pages](images/tc-265.webp)
 
-## TC-256 Restart: OCR results cached (no re-OCR), everything still searchable
+## TC-266 Restart: OCR results cached (no re-OCR), everything still searchable
 
-**✅ Passed** · 2.26 s
+**✅ Passed** · 2.28 s
 
 **Steps**
 
@@ -476,12 +476,12 @@
 
 **Checked results**
 
-- ✅ re-index after restart 2.26 s (13 images would take ~15 s to OCR again)
+- ✅ re-index after restart 2.28 s (13 images would take ~15 s to OCR again)
 - ✅ image + Notepad++ needles still found
 
-![TC-256: Restart: OCR results cached (no re-OCR), everything still searchable](images/tc-256.webp)
+![TC-266: Restart: OCR results cached (no re-OCR), everything still searchable](images/tc-266.webp)
 
-## TC-257 AI: screenshot to a text-only model (OCR), RAG answer from a whiteboard photo
+## TC-267 AI: screenshot to a text-only model (OCR), RAG answer from a whiteboard photo
 
 **✅ Passed** · 6.1 s
 
@@ -495,9 +495,9 @@
 - ✅ text-only model: screenshot answered from local OCR text
 - ✅ agent RAG answer quotes the whiteboard photo and cites it [OCR]
 
-![TC-257: AI: screenshot to a text-only model (OCR), RAG answer from a whiteboard photo](images/tc-257.webp)
+![TC-267: AI: screenshot to a text-only model (OCR), RAG answer from a whiteboard photo](images/tc-267.webp)
 
-## TC-258 Memory: command history in dvsynq.db (command bar, Flow, Kube, Transfer)
+## TC-268 Memory: command history in dvsynq.db (command bar, Flow, Kube, Transfer)
 
 **✅ Passed** · 2.0 s
 
@@ -516,11 +516,11 @@
 - ✅ search filters the history
 - ✅ click puts the command back in the command bar
 
-![TC-258: Memory: command history in dvsynq.db (command bar, Flow, Kube, Transfer)](images/tc-258.webp)
+![TC-268: Memory: command history in dvsynq.db (command bar, Flow, Kube, Transfer)](images/tc-268.webp)
 
-## TC-259 Memory panel: write an article, re-index, open, delete
+## TC-269 Memory panel: write an article, re-index, open, delete
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -538,4 +538,4 @@
 - ✅ the article is found
 - ✅ Delete removes the article from the search
 
-![TC-259: Memory panel: write an article, re-index, open, delete](images/tc-259.webp)
+![TC-269: Memory panel: write an article, re-index, open, delete](images/tc-269.webp)

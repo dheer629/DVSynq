@@ -79,7 +79,7 @@ File → Credential vault. An identity holds username + password or key file. Po
 
 ## Importing sessions
 File → Import sessions:
-- PuTTY saved sessions (Windows registry) including port forwardings, X11, agent forwarding.
+- PuTTY saved sessions (Windows registry) including port forwardings, X11, agent forwarding, proxy, compression, Backspace key, bell, character set, environment, cursor, title, closing, logging, serial parameters. Not: window size, fonts, colours, passwords.
 - SuperPuTTY `Sessions.XML` (folders preserved).
 - MobaXterm `.mxtsessions` or `MobaXterm.ini` (SSH, Telnet, RDP, VNC, serial, folders).
 - SecureCRT: the Sessions folder (`%APPDATA%\VanDyke\Config\Sessions`) or a zip of it.

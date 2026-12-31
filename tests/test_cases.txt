@@ -219,6 +219,16 @@ tunnel_import|SuperPuTTY ExtraArgs|Open a session with -L, -D and -R in ExtraArg
 tunnel_import|PuTTY session on hardened|Open the session on a server that forbids forwarding
 tunnel_import|Saved tunnel|Create a tunnel through an imported session;Send traffic
 tunnel_import|Tunnel overview|Look at all tunnels after the imports
+superputty|A whole SuperPuTTY setup|Choose File > Import;Select Sessions.XML with more than 170 sessions and a PuTTY .reg file;Import the same files again
+superputty|Every session of the export|Open every session;Type the user name where it is asked, and the password;Compare the server and the user
+superputty|Tunnels in ExtraArgs|Open the sessions with -L and -D, alone and combined;Copy 8 MB through each;Close the tab;Look whether the ports are free
+superputty|A tab with tunnels on a dead|Open a session with 7 forwards;Cut the line without a word;Paste 3 MB;Close the tab;Use another tab meanwhile
+superputty|Sessions behind the tunnel|Open sessions on localhost whose tunnel belongs to another session;Open one that points into a SOCKS port;Open one whose port nobody forwards
+superputty|Every PuTTY setting is taken|Import a saved session with every setting changed, and one with none changed;Compare each field;Open the settings window
+superputty|Every PuTTY setting does|Open that session;Check compression, keepalive, title, remote command, variables, character set, Backspace, cursor, log, forwards, closing
+superputty|Sessions only for tunnels|Open a session of an account that has no shell;Send traffic;Do the same with -N;Cut the connection
+superputty|Serial lines|Import a serial session from SuperPuTTY and one from PuTTY;Open them on a real pair of lines;Compare speed, bits, parity, flow control;Send text both ways
+superputty|A character set that|Save a session with a character set that is not in the list
 tunnel_matrix|-L, -D|Open a gateway with local, dynamic and remote forwards;Send traffic by address and by name
 tunnel_matrix|Data integrity|Copy 32 MB through a tunnel;Open 30 connections at once;Compare checksums
 tunnel_matrix|Session behind another|Open a session whose proxy is another session's tunnel

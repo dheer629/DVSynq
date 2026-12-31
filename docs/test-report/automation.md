@@ -24,7 +24,7 @@
 
 ## TC-167 Button bar snippet
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -96,7 +96,7 @@
 
 ## TC-171 Macro record + replay
 
-**✅ Passed** · 4.5 s
+**✅ Passed** · 4.3 s
 
 **Steps**
 

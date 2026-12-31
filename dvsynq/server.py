@@ -421,7 +421,11 @@ class App:
             p = putty.get(s["putty_session"])
             if not p:
                 continue
-            if importers.merge_putty_into(s, p):   # idempotent: only counts real changes
+            if int(s.get("putty_rev") or 0) >= 3:  # done before: what was changed in DVSynq since then stays
+                continue
+            changed = importers.merge_putty_into(s, p)   # idempotent: only counts real changes
+            s["putty_rev"] = 3 if IS_WINDOWS else s.get("putty_rev", 0)
+            if changed:
                 self.store.upsert_session(s)
                 linked.add(s["id"])
         return linked

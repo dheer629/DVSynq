@@ -2,7 +2,7 @@
 
 [Test report](README.md) · 5 test cases
 
-## TC-214 Kubernetes: health sweep + pods (kubectl stand-in: no cluster on this machine)
+## TC-224 Kubernetes: health sweep + pods (kubectl stand-in: no cluster on this machine)
 
 **✅ Passed** · 2.3 s
 
@@ -19,9 +19,9 @@
 - ✅ pods view runs the literal command (no variables)
 - ✅ pods: web Running
 
-![TC-214: Kubernetes: health sweep + pods (kubectl stand-in: no cluster on this machine)](images/tc-214.webp)
+![TC-224: Kubernetes: health sweep + pods (kubectl stand-in: no cluster on this machine)](images/tc-224.webp)
 
-## TC-215 Kubernetes: previous logs of the crash-looping pod (root cause)
+## TC-225 Kubernetes: previous logs of the crash-looping pod (root cause)
 
 **✅ Passed** · 0.5 s
 
@@ -36,9 +36,9 @@
 - ✅ runtime had discarded the previous log -> fell back to the current container and said so
 - ✅ commands are literal (kubectl -n prod-demo logs crashy ...)
 
-![TC-215: Kubernetes: previous logs of the crash-looping pod (root cause)](images/tc-215.webp)
+![TC-225: Kubernetes: previous logs of the crash-looping pod (root cause)](images/tc-225.webp)
 
-## TC-216 Kubernetes: changing actions are typed for review, never run; injection refused
+## TC-226 Kubernetes: changing actions are typed for review, never run; injection refused
 
 **✅ Passed** · 3.8 s
 
@@ -56,9 +56,9 @@
 - ✅ shell injection in a namespace is refused
 - ✅ switching hosts clears the Kubernetes target and result
 
-![TC-216: Kubernetes: changing actions are typed for review, never run; injection refused](images/tc-216.webp)
+![TC-226: Kubernetes: changing actions are typed for review, never run; injection refused](images/tc-226.webp)
 
-## TC-217 Health: host health checked against /proc and df on the host
+## TC-227 Health: host health checked against /proc and df on the host
 
 **✅ Passed** · 2.9 s
 
@@ -81,9 +81,9 @@
 - ✅ the probe is visible in the terminal, not hidden
 - ✅ overall state pill shown
 
-![TC-217: Health: host health checked against /proc and df on the host](images/tc-217.webp)
+![TC-227: Health: host health checked against /proc and df on the host](images/tc-227.webp)
 
-## TC-218 Health: thresholds (warn / crit) and failed units
+## TC-228 Health: thresholds (warn / crit) and failed units
 
 **✅ Passed** · 0.0 s
 
@@ -98,4 +98,4 @@
 - ✅ 98% memory and 97% disk -> crit
 - ✅ failed systemd unit reported
 
-![TC-218: Health: thresholds (warn / crit) and failed units](images/tc-218.webp)
+![TC-228: Health: thresholds (warn / crit) and failed units](images/tc-228.webp)

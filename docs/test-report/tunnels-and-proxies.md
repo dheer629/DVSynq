@@ -1,10 +1,10 @@
 # Tunnels and proxies
 
-[Test report](README.md) · 27 test cases
+[Test report](README.md) · 37 test cases
 
 ## TC-187 Create -L tunnel in the UI (Find free port)
 
-**✅ Passed** · 2.4 s
+**✅ Passed** · 2.3 s
 
 **Steps**
 
@@ -51,7 +51,7 @@
 
 ## TC-190 Tunnel Doctor on real hardened sshd (AllowTcpForwarding no)
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -70,7 +70,7 @@
 
 ## TC-191 Tunnel Doctor: port in use -> Apply fix
 
-**✅ Passed** · 2.9 s
+**✅ Passed** · 3.0 s
 
 **Steps**
 
@@ -86,7 +86,7 @@
 
 ## TC-192 PuTTY session: -L, -D (SOCKS5), -R tunnels carry real traffic
 
-**✅ Passed** · 3.2 s
+**✅ Passed** · 3.1 s
 
 **Steps**
 
@@ -97,9 +97,9 @@
 
 - ✅ password asked in the terminal for the imported PuTTY session; connected to real sshd
 - ✅ PuTTY: 3 tunnels started with the tab
-- ✅ PuTTY: -L 48971 -> web server through SSH
-- ✅ PuTTY: -D 39137 SOCKS5 CONNECT -> web server
-- ✅ PuTTY: -R 36595 on the SSH server -> back to this PC
+- ✅ PuTTY: -L 50761 -> web server through SSH
+- ✅ PuTTY: -D 35327 SOCKS5 CONNECT -> web server
+- ✅ PuTTY: -R 55571 on the SSH server -> back to this PC
 - ✅ PuTTY: live connection counters (each tunnel used once)
 - ✅ PuTTY: Tunnels panel lists them under 'Running inside tabs'
 - ✅ PuTTY: status bar shows 3 tunnel(s)
@@ -108,7 +108,7 @@
 
 ## TC-193 Change Settings on an open tab: add and remove a forward live
 
-**✅ Passed** · 4.3 s
+**✅ Passed** · 4.2 s
 
 **Steps**
 
@@ -120,7 +120,7 @@
 
 - ✅ Tunnels page marks the forwards running on this connection
 - ✅ Check tunnels: L forwards verified through the server, D and R listed
-- ✅ Apply started L40461 on the open connection (real traffic)
+- ✅ Apply started L52873 on the open connection (real traffic)
 - ✅ the change was saved to the session
 - ✅ Remove + Apply stopped it again
 
@@ -128,7 +128,7 @@
 
 ## TC-194 SuperPuTTY session using a PuTTY saved session: same tunnels work
 
-**✅ Passed** · 6.4 s
+**✅ Passed** · 5.1 s
 
 **Steps**
 
@@ -140,9 +140,9 @@
 - ✅ closing the tab stops its tunnels (port freed)
 - ✅ SuperPuTTY session connected
 - ✅ SuperPuTTY (via PuTTY session): 3 tunnels started with the tab
-- ✅ SuperPuTTY (via PuTTY session): -L 48971 -> web server through SSH
-- ✅ SuperPuTTY (via PuTTY session): -D 39137 SOCKS5 CONNECT -> web server
-- ✅ SuperPuTTY (via PuTTY session): -R 36595 on the SSH server -> back to this PC
+- ✅ SuperPuTTY (via PuTTY session): -L 50761 -> web server through SSH
+- ✅ SuperPuTTY (via PuTTY session): -D 35327 SOCKS5 CONNECT -> web server
+- ✅ SuperPuTTY (via PuTTY session): -R 55571 on the SSH server -> back to this PC
 - ✅ SuperPuTTY (via PuTTY session): live connection counters (each tunnel used once)
 - ✅ SuperPuTTY (via PuTTY session): Tunnels panel lists them under 'Running inside tabs'
 - ✅ SuperPuTTY (via PuTTY session): status bar shows 3 tunnel(s)
@@ -162,9 +162,9 @@
 
 - ✅ SuperPuTTY ExtraArgs session connected
 - ✅ ExtraArgs: 3 tunnels started with the tab
-- ✅ ExtraArgs: -L 37259 -> web server through SSH
-- ✅ ExtraArgs: -D 42611 SOCKS5 CONNECT -> web server
-- ✅ ExtraArgs: -R 56691 on the SSH server -> back to this PC
+- ✅ ExtraArgs: -L 51343 -> web server through SSH
+- ✅ ExtraArgs: -D 39329 SOCKS5 CONNECT -> web server
+- ✅ ExtraArgs: -R 47123 on the SSH server -> back to this PC
 - ✅ ExtraArgs: live connection counters (each tunnel used once)
 - ✅ ExtraArgs: Tunnels panel lists them under 'Running inside tabs'
 - ✅ ExtraArgs: status bar shows 3 tunnel(s)
@@ -192,7 +192,7 @@
 
 ## TC-197 Saved tunnel (Tunnels panel) using an imported PuTTY session
 
-**✅ Passed** · 2.9 s
+**✅ Passed** · 2.8 s
 
 **Steps**
 
@@ -220,7 +220,256 @@
 
 ![TC-198: Tunnel overview after all imports](images/tc-198.webp)
 
-## TC-199 -L, -D (by IP and by name) and -R carry real traffic
+## TC-199 A whole SuperPuTTY setup comes in
+
+**✅ Passed** · 1.6 s
+
+**Steps**
+
+1. Choose File > Import
+2. Select Sessions.XML with more than 170 sessions and a PuTTY .reg file
+3. Import the same files again
+
+**Checked results**
+
+- ✅ all 173 sessions come in, also those with a name that is used in another folder
+- ✅ the PuTTY saved sessions come in, Default Settings does not
+- ✅ this takes a moment, not minutes (0.1 s)
+- ✅ the same files again add nothing
+- ✅ a password in the options is not kept in the notes
+
+![TC-199: A whole SuperPuTTY setup comes in](images/tc-199.webp)
+
+## TC-200 Every session of the export connects to its own server
+
+**✅ Passed** · 20.5 s
+
+**Steps**
+
+1. Open every session
+2. Type the user name where it is asked, and the password
+3. Compare the server and the user
+
+**Checked results**
+
+- ✅ each of the 156 sessions reaches its own server, as the right user
+- ✅ sessions without a user name ask for it (75 times)
+- ✅ "user@host" in the host field is taken apart
+- ✅ slowest sign-in 0.8 s, all of them in 20 s
+
+![TC-200: Every session of the export connects to its own server](images/tc-200.webp)
+
+## TC-201 Tunnels in ExtraArgs carry data
+
+**✅ Passed** · 4.8 s
+
+**Steps**
+
+1. Open the sessions with -L and -D, alone and combined
+2. Copy 8 MB through each
+3. Close the tab
+4. Look whether the ports are free
+
+**Checked results**
+
+- ✅ way in 1: connected, 1 forwards run
+- ✅ way in 1: -L 56189 leads to the right place, 8 MB arrive unchanged
+- ✅ way in 1: the ports are free again when the tab is closed
+- ✅ way in 2: connected, 2 forwards run
+- ✅ way in 2: -L 60403 leads to the right place, 8 MB arrive unchanged
+- ✅ way in 2: -D 56147 leads to the right place, 8 MB arrive unchanged
+- ✅ way in 2: the ports are free again when the tab is closed
+- ✅ way in 3: connected, 3 forwards run
+- ✅ way in 3: -L 34391 leads to the right place, 8 MB arrive unchanged
+- ✅ way in 3: -D 46671 leads to the right place, 8 MB arrive unchanged
+- ✅ way in 3: -L 50799 leads to the right place, 8 MB arrive unchanged
+- ✅ way in 3: the ports are free again when the tab is closed
+- ✅ way in 4: connected, 4 forwards run
+- ✅ way in 4: -L 46833 leads to the right place, 8 MB arrive unchanged
+- ✅ way in 4: -D 44841 leads to the right place, 8 MB arrive unchanged
+- ✅ way in 4: -L 59209 leads to the right place, 8 MB arrive unchanged
+- ✅ way in 4: -L 41167 leads to the right place, 8 MB arrive unchanged
+- ✅ way in 4: the ports are free again when the tab is closed
+- ✅ way in 5: connected, 3 forwards run
+- ✅ way in 5: -L 46801 leads to the SSH server behind it
+- ✅ way in 5: -L 44063 leads to the SSH server behind it
+- ✅ way in 5: -D 60393 leads to the right place, 8 MB arrive unchanged
+- ✅ way in 5: the ports are free again when the tab is closed
+
+![TC-201: Tunnels in ExtraArgs carry data](images/tc-201.webp)
+
+## TC-202 A tab with tunnels on a dead line
+
+**✅ Passed** · 3.6 s
+
+**Steps**
+
+1. Open a session with 7 forwards
+2. Cut the line without a word
+3. Paste 3 MB
+4. Close the tab
+5. Use another tab meanwhile
+
+**Checked results**
+
+- ✅ seven forwards, one of them on the server
+- ✅ the tab closes, although the server never answers
+- ✅ the other tabs go on meanwhile, also after a paste of 3 MB into the dead one (longest pause 0.00 s)
+
+![TC-202: A tab with tunnels on a dead line](images/tc-202.webp)
+
+## TC-203 Sessions behind the tunnel of another session
+
+**✅ Passed** · 5.9 s
+
+**Steps**
+
+1. Open sessions on localhost whose tunnel belongs to another session
+2. Open one that points into a SOCKS port
+3. Open one whose port nobody forwards
+
+**Checked results**
+
+- ✅ 'till by tunnel': opens 'way in 5' first and lands on the server behind it
+- ✅ 'stock by tunnel': uses the tab that is open and lands on the server behind it
+- ✅ 'office by saved session': opens 'office way in' first and lands on the server behind it
+- ✅ a session that points into a SOCKS port: says why this cannot work and what to change
+- ✅ the same while that SOCKS port is open
+- ✅ a port that no session forwards: says so, with the forward that is missing
+
+![TC-203: Sessions behind the tunnel of another session](images/tc-203.webp)
+
+## TC-204 Every PuTTY setting is taken over
+
+**✅ Passed** · 0.4 s
+
+**Steps**
+
+1. Import a saved session with every setting changed, and one with none changed
+2. Compare each field
+3. Open the settings window
+
+**Checked results**
+
+- ✅ Compression = 1 becomes compression
+- ✅ TCPNoDelay = 0 becomes tcp_nodelay
+- ✅ BackspaceIsDelete = 0 becomes backspace
+- ✅ CloseOnExit = 2 becomes close_on_exit
+- ✅ WarnOnClose = 0 becomes confirm_close
+- ✅ WinTitle = 'Till system' becomes window_title
+- ✅ LFImpliesCR = 1 becomes convert_eol
+- ✅ LocalEcho = 1 becomes local_echo
+- ✅ LineCodePage = 'ISO-8859-1:1998 (Latin-1, West Europe)' becomes encoding
+- ✅ Environment = 'DVS_SHOP=till\\\\,7,LC_DVS=two' becomes env
+- ✅ CurType = 1 becomes cursor_style
+- ✅ BlinkCur = 1 becomes cursor_blink
+- ✅ Beep = 2 becomes bell
+- ✅ ScrollbackLines = 250000 becomes scrollback
+- ✅ LogType = 1 becomes log_session
+- ✅ TerminalType = 'xterm-color' becomes term_type
+- ✅ PingIntervalSecs = 45 becomes keepalive
+- ✅ X11Forward = 1 becomes x11
+- ✅ X11Display = 'localhost:4' becomes x11_display
+- ✅ AgentFwd = 1 becomes agent_forward
+- ✅ RemoteCommand = 'echo READY_FOR_SALE' becomes startup_commands
+- ✅ LocalPortAcceptAll = 1 becomes local_accept_all
+- ✅ ports accept other hosts, also a forward from the command line
+- ✅ one port in both places: the command line wins, as in PuTTY
+- ✅ a saved session with nothing changed leaves the general settings of DVSynq in charge
+- ✅ the settings window shows them
+
+![TC-204: Every PuTTY setting is taken over](images/tc-204.webp)
+
+## TC-205 Every PuTTY setting does what it says
+
+**✅ Passed** · 5.2 s
+
+**Steps**
+
+1. Open that session
+2. Check compression, keepalive, title, remote command, variables, character set, Backspace, cursor, log, forwards, closing
+
+**Checked results**
+
+- ✅ compression is on, both ways
+- ✅ Nagle's algorithm is left on
+- ✅ a keepalive every 45 s
+- ✅ the tab has PuTTY's window title
+- ✅ the remote command ran
+- ✅ environment variables arrive, with a comma in the value
+- ✅ text of a Latin-1 server is read right
+- ✅ Backspace sends Control-H
+- ✅ cursor, blinking, lines kept and line ends of the terminal
+- ✅ the session is written to a log file
+- ✅ forwards run, open for other hosts
+- ✅ "Close window on exit: Always": the tab goes when the shell ends
+- ✅ "Warn before closing window" is off: no question
+
+![TC-205: Every PuTTY setting does what it says](images/tc-205.webp)
+
+## TC-206 Sessions only for tunnels
+
+**✅ Passed** · 6.1 s
+
+**Steps**
+
+1. Open a session of an account that has no shell
+2. Send traffic
+3. Do the same with -N
+4. Cut the connection
+
+**Checked results**
+
+- ✅ an account without a shell stays connected
+- ✅ its tunnel carries data
+- ✅ typing there does no harm
+- ✅ the same with -N and -C in ExtraArgs
+- ✅ a lost connection is noticed, although there is no terminal
+- ✅ the choice is in the settings window, ticked
+- ✅ and can be changed
+- ✅ without it the server ends the session at once
+
+![TC-206: Sessions only for tunnels](images/tc-206.webp)
+
+## TC-207 Serial lines
+
+**✅ Passed** · 3.6 s
+
+**Steps**
+
+1. Import a serial session from SuperPuTTY and one from PuTTY
+2. Open them on a real pair of lines
+3. Compare speed, bits, parity, flow control
+4. Send text both ways
+
+**Checked results**
+
+- ✅ scale: line and speed
+- ✅ scale: 7 data bits, even parity, 2 stop bits, XON/XOFF
+- ✅ scale: text goes both ways
+- ✅ scale by registry: line and speed
+- ✅ scale by registry: 7 data bits, odd parity, 2 stop bits, XON/XOFF
+- ✅ scale by registry: text goes both ways
+- ✅ flow control is in the settings window
+- ✅ and is kept
+
+![TC-207: Serial lines](images/tc-207.webp)
+
+## TC-208 A character set that is not in the list
+
+**✅ Passed** · 1.2 s
+
+**Steps**
+
+1. Save a session with a character set that is not in the list
+
+**Checked results**
+
+- ✅ a character set that is not in the list survives Save
+
+![TC-208: A character set that is not in the list](images/tc-208.webp)
+
+## TC-209 -L, -D (by IP and by name) and -R carry real traffic
 
 **✅ Passed** · 0.6 s
 
@@ -232,15 +481,15 @@
 **Checked results**
 
 - ✅ gateway connected with its three forwards running
-- ✅ -L 50041 -> web server through SSH
-- ✅ -D 53267 SOCKS5 by IP
+- ✅ -L 37637 -> web server through SSH
+- ✅ -D 54711 SOCKS5 by IP
 - ✅ -D SOCKS5 by host name (resolved on the server side)
 - ✅ -D to a closed port: SOCKS error returned, listener stays up
-- ✅ -R 43343: the server reaches back to this PC
+- ✅ -R 52769: the server reaches back to this PC
 
-## TC-200 Data integrity (32 MB) and 30 parallel connections
+## TC-210 Data integrity (32 MB) and 30 parallel connections
 
-**✅ Passed** · 5.2 s
+**✅ Passed** · 4.6 s
 
 **Steps**
 
@@ -250,15 +499,15 @@
 
 **Checked results**
 
-- ✅ 32 MB through -L: SHA-256 identical (29.0 MB/s)
+- ✅ 32 MB through -L: SHA-256 identical (32.3 MB/s)
 - ✅ 32 MB through -D SOCKS5: SHA-256 identical
 - ✅ 30 parallel connections through -L all answered correctly
 - ✅ 30 parallel SOCKS5 connections all answered correctly
 - ✅ connection counters count every use
 
-## TC-201 Session behind another session's SOCKS tunnel (gateway opened first automatically)
+## TC-211 Session behind another session's SOCKS tunnel (gateway opened first automatically)
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -273,7 +522,7 @@
 - ✅ Check tunnels: proxy reachable and provided by the gateway session
 - ✅ Check tunnels: the site's -L reaches its destination
 
-## TC-202 Missing proxy provider is explained
+## TC-212 Missing proxy provider is explained
 
 **✅ Passed** · 3.1 s
 
@@ -285,7 +534,7 @@
 
 - ✅ proxy port nobody provides: clear message naming the missing forward, no hang
 
-## TC-203 HTTP CONNECT proxy
+## TC-213 HTTP CONNECT proxy
 
 **✅ Passed** · 0.5 s
 
@@ -298,9 +547,9 @@
 - ✅ connected through an HTTP CONNECT proxy
 - ✅ -L of a proxied session works
 
-## TC-204 Jump host carries the target's forwards
+## TC-214 Jump host carries the target's forwards
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -312,9 +561,9 @@
 - ✅ connected through the jump host (shared gateway connection)
 - ✅ -L of the target behind the jump host works
 
-## TC-205 Forwards over a key-only server with a PuTTY .ppk key (EC2 style)
+## TC-215 Forwards over a key-only server with a PuTTY .ppk key (EC2 style)
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -328,9 +577,9 @@
 - ✅ -D over the .ppk session
 - ✅ -R over the .ppk session
 
-## TC-206 Forwarding refused by the server is reported
+## TC-216 Forwarding refused by the server is reported
 
-**✅ Passed** · 2.4 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -341,9 +590,9 @@
 - ✅ server with AllowTcpForwarding no: Check tunnels marks the -L failed with the reason
 - ✅ the shell session itself stays usable
 
-## TC-207 Busy local port: reported, the other forwards still start
+## TC-217 Busy local port: reported, the other forwards still start
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -355,9 +604,9 @@
 - ✅ busy local port: '1 of 2 port forwards not started' with the reason
 - ✅ the other forward still runs
 
-## TC-208 Saved tunnels: free port pick, stop and restart
+## TC-218 Saved tunnels: free port pick, stop and restart
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -372,9 +621,9 @@
 - ✅ stop frees the port
 - ✅ start again on the same port works
 
-## TC-209 Change Settings adds and removes a forward live
+## TC-219 Change Settings adds and removes a forward live
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -385,9 +634,9 @@
 - ✅ Change Settings: a new -L starts on the open tab
 - ✅ Change Settings: removing it stops it and frees the port
 
-## TC-210 Reconnect restarts every forward
+## TC-220 Reconnect restarts every forward
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -401,7 +650,7 @@
 - ✅ -D works after reconnect
 - ✅ -R works after reconnect
 
-## TC-211 IPv6 loopback listener
+## TC-221 IPv6 loopback listener
 
 **➖ Skipped** · 0.0 s
 
@@ -414,9 +663,9 @@
 
 - Not run on this machine: needs something this machine does not have
 
-## TC-212 Closing tabs frees all ports (local and on the server)
+## TC-222 Closing tabs frees all ports (local and on the server)
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.0 s
 
 **Steps**
 
@@ -428,9 +677,9 @@
 - ✅ closing the tabs frees every local forward port
 - ✅ the server-side -R listener is gone too
 
-## TC-213 Open session: forwards list, Check tunnels now, delete a tunnel, export
+## TC-223 Open session: forwards list, Check tunnels now, delete a tunnel, export
 
-**✅ Passed** · 11.6 s
+**✅ Passed** · 11.0 s
 
 **Steps**
 
@@ -447,4 +696,4 @@
 - ✅ export of the sessions only: JSON
 - ✅ export of the sessions only: OpenSSH config
 
-![TC-213: Open session: forwards list, Check tunnels now, delete a tunnel, export](images/tc-213.webp)
+![TC-223: Open session: forwards list, Check tunnels now, delete a tunnel, export](images/tc-223.webp)

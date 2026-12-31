@@ -75,8 +75,8 @@ Choose **File → Import sessions**, or press **Ctrl+Shift+I**.
 
 | Source | What is imported |
 |---|---|
-| **PuTTY** | Saved sessions from this PC or a `.reg` file, with port forwards, keys, proxy, X11, agent forwarding and serial settings |
-| **SuperPuTTY** | `Sessions.XML` with its folders. Sessions keep the tunnels and key of the PuTTY session they load. |
+| **PuTTY** | Saved sessions from this PC or a `.reg` file, with port forwards, keys, proxy and the settings [listed below](#settings-of-putty-and-superputty) |
+| **SuperPuTTY** | `Sessions.XML` with its folders. Sessions keep the tunnels, the key and the settings of the PuTTY session they load. |
 | **MobaXterm** | `.mxtsessions` or `MobaXterm.ini` |
 | **SecureCRT** | The Sessions folder, or a ZIP of it |
 | **OpenSSH** | `~/.ssh/config`, including forwards and `ProxyJump` |
@@ -84,6 +84,35 @@ Choose **File → Import sessions**, or press **Ctrl+Shift+I**.
 A session from a file can start a program on your PC, such as a proxy command. DVSynq shows the program and asks before it starts it for the first time.
 
 You can choose several files at once. Import your PuTTY and SuperPuTTY files together so that they are linked.
+
+### Settings of PuTTY and SuperPuTTY
+
+PuTTY saves every setting, also those you never touched. DVSynq takes over what differs from PuTTY's own default. Everything else follows the settings of DVSynq.
+
+| Page in PuTTY | Taken over |
+|---|---|
+| Session | Host, port, type, serial line and speed, close window on exit |
+| Logging | Session output goes to a log file |
+| Terminal, Keyboard, Bell | Implicit CR in every LF, local echo, the Backspace key, style of the bell |
+| Window, Behaviour, Appearance | Lines of scrollback (more than 100,000), window title, warn before closing, shape and blinking of the cursor |
+| Translation | Remote character set |
+| Connection, Data, Proxy | Keepalives, Nagle's algorithm, user name, terminal type, environment variables, every type of proxy |
+| SSH, Auth, X11, Tunnels | Remote command, compression, *Don't start a shell or command at all*, key file, agent forwarding, X11 and its display, all forwards |
+| Serial | Data bits, stop bits, parity, flow control |
+
+From **ExtraArgs** of SuperPuTTY: `-L -R -D -l -i -A -X -C -N -load -proxycmd -sercfg -sessionlog`. When the saved session and ExtraArgs use the same local port, ExtraArgs win, as in PuTTY.
+
+Not taken over, on purpose:
+
+- **Size of the window, fonts and colours.** The terminal fills its tab, and themes give the colours. Change them in the session window.
+- **Passwords** (`-pw`). DVSynq asks for the password and can save it encrypted.
+- **Lists of ciphers and key types.** DVSynq offers the strongest that both sides know.
+
+Sessions that you imported with an earlier version get these settings the next time you open them, if PuTTY is on this PC. What you changed in DVSynq stays, and a tunnel that you removed does not come back.
+
+### Sessions that need another session
+
+A session on `localhost` usually goes through the tunnel of another one. DVSynq finds the session with that forward, also among PuTTY's saved sessions, opens it first and waits for the port. When there is none, the terminal says which forward is missing. A SOCKS port (`-D`) is not a way to a server: give the session the real address and that port as its proxy.
 
 ## Keys and cloud servers
 
