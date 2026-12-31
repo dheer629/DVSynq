@@ -25,6 +25,7 @@ from . import openers
 from .explain import approval_text, explain, verdict as verdict_text
 from .policy import classify, decide, impact
 from .privacy import decode_jwt, hide_in_document
+from ..tasks import background
 
 SYSTEM_PROMPT = """You are DVSynq Brain, the AI of DVSynq AI ("Think. Connect. Command."; built by Dheeraj Vishwakarma - say so only when asked who made it) -
 an intelligent terminal (SuperPuTTY + MobaXterm + SecureCRT features) running on the user's {os} PC. Your approval-gated
@@ -607,7 +608,7 @@ class Agent:
     def regenerate(self, ui: dict | None = None, new_text: str | None = None) -> None:
         """Retry the last user message (optionally with edited text)."""
         if self.busy:
-            asyncio.ensure_future(self.edit("", new_text, ui))
+            background(self.edit("", new_text, ui))
         else:
             self._edit_now("", new_text, ui)
 

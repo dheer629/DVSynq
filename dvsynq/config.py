@@ -500,6 +500,23 @@ def normalize_ai_settings(ai: dict) -> None:
         ai.update(provider="custom", model="auto", base_url="")
 
 
+# smallest and largest useful value; 0 = not set. A terminal 99999999999 columns wide takes all memory and the window with it, each time the session opens
+SESSION_LIMITS = {"cols": (10, 1000), "rows": (3, 200), "font_size": (6, 72), "scrollback": (100, 1_000_000), "keepalive": (1, 86_400)}
+SETTING_LIMITS = {"font_size": (6, 72), "scrollback": (1000, 1_000_000), "keepalive_seconds": (0, 86_400)}
+
+
+def within(values: dict, limits: dict, defaults: dict, zero: bool = True) -> dict:
+    """Numbers outside of the limits go to the nearest one, no number to the default. zero: 0 stays 0."""
+    for k, (low, high) in limits.items():
+        if k in values:
+            try:
+                n = float(values[k] or 0)
+                values[k] = 0 if zero and n == 0 else int(max(low, min(high, n)))
+            except (TypeError, ValueError):
+                values[k] = defaults[k]
+    return values
+
+
 def fitting(default: Any, given: Any, wrong: list, path: str = "") -> Any:
     """What was given, where it is of the right kind. A value of the wrong kind (a word instead of a number) is left out and named in `wrong`:
     one mistake in a file that people edit must not stop the program from starting."""
@@ -542,7 +559,7 @@ class Store:
         self.config_error = ""
         self.secrets = SecretStore(self.root / "secrets.json")
         wrong: list[str] = []
-        self.settings = _deep_merge(DEFAULT_SETTINGS, fitting(DEFAULT_SETTINGS, self._load_settings(), wrong))
+        self.settings = within(_deep_merge(DEFAULT_SETTINGS, fitting(DEFAULT_SETTINGS, self._load_settings(), wrong)), SETTING_LIMITS, DEFAULT_SETTINGS, zero=False)
         if wrong:
             keep = self.root / f"{CONFIG_NAME}.before-reset"
             if (self.root / CONFIG_NAME).exists():
@@ -745,7 +762,7 @@ class Store:
                 profile = self.ai_profile(prov)
                 change.setdefault("model", profile["model"])
                 change.setdefault("base_url", profile["base_url"])
-            self.settings = _deep_merge(self.settings, fitting(DEFAULT_SETTINGS, patch, []))
+            self.settings = within(_deep_merge(self.settings, fitting(DEFAULT_SETTINGS, patch, [])), SETTING_LIMITS, DEFAULT_SETTINGS, zero=False)
             ai = self.settings["ai"]
             ai["model"] = (ai.get("model") or "").strip() or "auto"
             ai["base_url"] = (ai.get("base_url") or "").strip().rstrip("/")
@@ -855,7 +872,7 @@ class Store:
         if not out["port"]:
             out["port"] = {"ssh": 22, "telnet": 23, "raw": 23}.get(out["protocol"], 0)
         out["folder"] = "/".join(p for p in str(out["folder"]).replace("\\", "/").split("/") if p)
-        return out
+        return within(out, SESSION_LIMITS, SESSION_FIELDS)
 
     def find_session(self, key: str) -> dict | None:
         if not key:

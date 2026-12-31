@@ -328,6 +328,14 @@ jobs:
           rc=$?
           sudo chown -R "$USER" e2e_out
           exit $rc
+      - name: Windows that do not disturb each other, and a random user
+        if: always()
+        run: |
+          set +e
+          sudo -E env "PATH=$PATH" python tests/e2e/random_sweep.py --out "$PWD/e2e_out/random"
+          rc=$?
+          sudo chown -R "$USER" e2e_out
+          exit $rc
       - name: Screenshots and chat export
         if: always()
         run: |

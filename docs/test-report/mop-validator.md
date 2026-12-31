@@ -4,7 +4,7 @@
 
 ## TC-311 Check a MOP: from Memory (RAG)
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -51,7 +51,7 @@
 
 ## TC-313 Check a MOP: attached, dropped and pasted
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 1.2 s
 
 **Steps**
 

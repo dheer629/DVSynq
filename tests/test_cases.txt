@@ -495,3 +495,7 @@ motion|Press and hold to approve|Look at the buttons of a red and of an ordinary
 motion|Waiting for data|Open the file list of a server;Drag a panel fast, then rest
 motion|The pin fills up|Click the pin of a session, twice;Click the pin of a snippet
 motion|Motion off|Switch motion off;Let Windows show no animations;Print 4000 lines and look for movement in the terminal
+random|Two windows never share|Edit a session, press Ctrl+Shift+N and Ctrl+Shift+O;Save and compare all sessions;Open the export window twice
+random|An open window has|Open Settings;Press 13 shortcuts that close, copy or change terminals;Close Settings and press one again
+random|A random user|Click, double-click, right-click, type difficult texts, press keys and shortcuts, drag and resize for 200 seconds;Look for errors, wrong texts, frozen windows and leftovers;Start the window again and connect
+random|Impossible numbers|Save a session with 99999999999 columns and rows, open it;The same with 1;Use port 99999;Open the command builder, choose a task, go back;Search for an unfinished regular expression;Search in one line of 1.4 million characters

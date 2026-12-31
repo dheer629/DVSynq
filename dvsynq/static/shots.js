@@ -113,8 +113,8 @@ function shotGallery() {
     [["Attach to Brain", "", need(async () => { const fs = await Promise.all(chosen().map(async s => new File([await shotBlob(s)], `${s.title.replace(/[^\w-]+/g, "_")}.png`, { type: "image/png" }))); setTimeout(() => addFiles(fs), 0); return true; }), "ai"],
      ["Copy", "", need(async () => {
        if (chosen().length > 1) { toast("Choose one picture to copy, or save them", "warn"); return false; }
-       const r = await send("copy");
-       if (r.fallback) { try { await navigator.clipboard.write([new ClipboardItem({ "image/png": shotBlob(chosen()[0]) })]); } catch (e) { toast("Could not copy: " + r.error, "error"); return false; } }
+       const one = chosen()[0], r = await send("copy");            // it can be removed while the clipboard is busy
+       if (r.fallback) { try { await navigator.clipboard.write([new ClipboardItem({ "image/png": shotBlob(one) })]); } catch (e) { toast("Could not copy: " + r.error, "error"); return false; } }
        toast("Picture copied", "ok", "", 1500); return false; })],
      ["Save as PDF", "", save("pdf")], ["Save to Downloads", "primary", save("png")]], { wide: true });
   const grid = $(".shot-grid", m.el);

@@ -46,7 +46,7 @@
 
 ## TC-297 Futuristic look: large output is as quick as before
 
-**✅ Passed** · 9.2 s
+**✅ Passed** · 9.6 s
 
 **Steps**
 
@@ -55,7 +55,7 @@
 
 **Checked results**
 
-- ✅ 3 MB of output: 1.23 s with the look, 1.13 s without
+- ✅ 3 MB of output: 1.29 s with the look, 1.16 s without
 
 ![TC-297: Futuristic look: large output is as quick as before](images/tc-297.webp)
 
@@ -132,7 +132,7 @@
 
 ## TC-301 Info line: a click leads to the next step
 
-**✅ Passed** · 4.7 s
+**✅ Passed** · 4.8 s
 
 **Steps**
 
@@ -180,7 +180,7 @@
 
 ## TC-303 Themes: ten new ones and the gallery
 
-**✅ Passed** · 12.9 s
+**✅ Passed** · 13.2 s
 
 **Steps**
 

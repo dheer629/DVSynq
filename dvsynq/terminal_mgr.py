@@ -8,6 +8,7 @@ macro recording, wait_for(regex), command exec (typed into the terminal, never h
 from __future__ import annotations
 
 import asyncio
+import logging
 import codecs
 import collections
 import contextvars
@@ -24,6 +25,7 @@ from .config import Store, production
 from .outbox import HIGH, LOW
 from .guard import Question
 from .transports import TRANSPORTS, LoginCancelled, NeedPassword, Transport, TransportError
+from .tasks import background
 
 ANSI_RE = re.compile(r"\x1b\[[0-?]*[ -/]*[@-~]|\x1b\][^\x07\x1b]*(?:\x07|\x1b\\)|\x1b[PX^_][^\x1b]*\x1b\\|\x1b[()][0-9A-Za-z]|\x1b[=>78DEHMNOZc]")
 # tokenizer for highlight: escape sequences vs text; incomplete escape at tail is held back
@@ -113,6 +115,7 @@ class Highlighter:
         return "".join(out)
 
 
+log = logging.getLogger("dvsynq")
 VIEW_KEYS = ("font_family", "font_size", "cols", "rows", "scrollback", "cursor_style", "cursor_blink", "term_theme",
              "bell", "backspace", "close_on_exit", "convert_eol", "no_bracketed_paste", "remote_title",
              "confirm_close", "right_click", "copy_on_select", "local_echo")
@@ -734,6 +737,16 @@ class TabManager:
             return True
 
     async def _connect(self, tab: Tab, password: str | None) -> None:
+        """Whatever goes wrong is shown in the tab. It never stays on "connecting"."""
+        try:
+            await self._connect_steps(tab, password)
+        except Exception as e:                                  # noqa: BLE001
+            log.exception("connecting failed")
+            if tab.id in self.tabs and tab.status != "connected":
+                self._status(tab, "error", str(e) or type(e).__name__)
+                tab.ingest(f"\r\n\x1b[1;31m[DVSynq] connection failed: {e or type(e).__name__}\x1b[0m\r\n".encode())
+
+    async def _connect_steps(self, tab: Tab, password: str | None) -> None:
         """Connect like PuTTY: ask "login as:" in the terminal when there is no user name, and
         "user@host's password:" when the server wants one (3 tries). Nothing else runs in the background."""
         tab.conn_gen += 1
@@ -837,6 +850,9 @@ class TabManager:
         def gone() -> bool:                                # closed or reconnected while this connection was being made
             return tab.id not in self.tabs or tab.transport is not tr
         try:
+            port = tab.session.get("port") or 0
+            if tab.session.get("protocol", "ssh") in ("ssh", "telnet", "raw") and port and not 0 < int(port) < 65536:
+                raise TransportError(f"there is no port {port}. Ports go from 1 to 65535. Right-click the tab, Change Settings")
             await loop.run_in_executor(None, tr.connect)
             if gone():
                 await loop.run_in_executor(None, tr.close)      # never keep a connection that has no tab
@@ -891,7 +907,7 @@ class TabManager:
             self.resize(tab, tab.cols, tab.rows)
         if tab.session.get("protocol") == "ssh" and tab.session.get("tunnels"):
             await self._start_session_tunnels(tab, tr)
-        asyncio.ensure_future(self._post_login(tab))
+        background(self._post_login(tab))
         return "connected"
 
     @staticmethod
@@ -1005,7 +1021,7 @@ class TabManager:
             if tab.id in self.tabs and not tab.user_closed and tab.status in ("closed", "error"):
                 self._status(tab, "connecting")
                 await self._connect(tab, None)
-        asyncio.ensure_future(go())
+        background(go())
 
     async def reconnect(self, tab: Tab, password: str | None = None) -> None:
         self.cancel_inline(tab)
@@ -1045,7 +1061,7 @@ class TabManager:
             return
         if not tab.transport or tab.status != "connected":
             if tab.status in ("closed", "error") and data in ("\r", "\n") and not tab.user_closed and tab.session.get("protocol", "ssh") == "ssh":
-                asyncio.ensure_future(self.reconnect(tab))        # PuTTY "press Enter to reconnect"
+                background(self.reconnect(tab))        # PuTTY "press Enter to reconnect"
             return
         raw = data.encode(tab.session.get("encoding") or "utf-8", "replace")
         tab.bytes_out += len(raw)
@@ -1059,7 +1075,7 @@ class TabManager:
             self._on_closed(tab, f"write failed: {e}")
 
     def resize(self, tab: Tab, cols: int, rows: int) -> None:
-        cols, rows = max(10, int(cols)), max(3, int(rows))
+        cols, rows = max(10, min(1000, int(cols))), max(3, min(200, int(rows)))
         tab.cols, tab.rows = cols, rows
         if tab.transport and tab.status == "connected":
             try:

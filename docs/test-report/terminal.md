@@ -4,7 +4,7 @@
 
 ## TC-125 Two real SSH tabs with output
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 3.8 s
 
 **Steps**
 
@@ -55,7 +55,7 @@
 
 ## TC-128 Active tab stands out; background output is flagged
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -73,7 +73,7 @@
 
 ## TC-129 Tab menu: every entry
 
-**✅ Passed** · 10.7 s
+**✅ Passed** · 10.8 s
 
 **Steps**
 
@@ -148,7 +148,7 @@
 
 ## TC-132 Tab colours: colour picker, Auto, and 'one colour per site folder' mode
 
-**✅ Passed** · 1.3 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -221,7 +221,7 @@
 
 ## TC-136 Format bar: − / + / size box / Ctrl± / Ctrl+wheel / Reset
 
-**✅ Passed** · 2.6 s
+**✅ Passed** · 2.7 s
 
 **Steps**
 
@@ -244,7 +244,7 @@
 
 ## TC-137 Format bar: bold, italic, underline, strike, fonts, spacing, colours, Save default
 
-**✅ Passed** · 6.8 s
+**✅ Passed** · 6.9 s
 
 **Steps**
 
@@ -272,7 +272,7 @@
 
 ## TC-138 Page view: snapshot with reading fonts and formatting
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -341,7 +341,7 @@
 
 ## TC-142 Find in all tabs -> Search results panel (Notepad++ style)
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -362,7 +362,7 @@
 
 ## TC-143 Mark all + bookmarks (Ctrl+F2 / F2)
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.2 s
 
 **Steps**
 
@@ -416,7 +416,7 @@
 
 ## TC-146 Regex tester + save / copy output
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.3 s
 
 **Steps**
 
@@ -490,7 +490,7 @@
 
 ## TC-150 Hide addresses, black out a part
 
-**✅ Passed** · 4.0 s
+**✅ Passed** · 4.1 s
 
 **Steps**
 
@@ -508,7 +508,7 @@
 
 ## TC-151 Screenshots of all tabs: PNG, PDF, attach
 
-**✅ Passed** · 7.0 s
+**✅ Passed** · 7.1 s
 
 **Steps**
 
@@ -587,7 +587,7 @@
 
 ## TC-155 Filter, compare, text and colour windows: every button
 
-**✅ Passed** · 5.9 s
+**✅ Passed** · 6.0 s
 
 **Steps**
 

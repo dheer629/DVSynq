@@ -4,7 +4,7 @@
 
 ## TC-219 Network tools: port scan with banners
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -19,7 +19,7 @@
 
 ## TC-220 Network tools: all six, and no command injection
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -79,7 +79,7 @@
 
 ## TC-223 Text workbench: every tool with a known result
 
-**✅ Passed** · 3.2 s
+**✅ Passed** · 3.4 s
 
 **Steps**
 
@@ -127,7 +127,7 @@
 
 ## TC-225 MOP generator (txt / pdf / html / md) + Documents panel
 
-**✅ Passed** · 0.6 s
+**✅ Passed** · 0.7 s
 
 **Steps**
 

@@ -41,7 +41,7 @@
 
 ## TC-158 MultiExec (MobaXterm-style mirrored typing)
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -61,7 +61,7 @@
 
 ## TC-159 MultiExec needs a checked, confirmed group and stops when it changes
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 

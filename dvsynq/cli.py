@@ -31,6 +31,7 @@ from pathlib import Path
 
 from . import APP_NAME, __version__, brand
 from .config import AI_OFF
+from .tasks import background
 
 COMMANDS = ("connect", "sessions", "kube", "monitor", "sftp", "scp", "ai", "ask", "history", "config", "login", "check-mop", "check-yaml", "cert", "version", "help")
 C = {"cyan": "\x1b[96m", "violet": "\x1b[95m", "dim": "\x1b[2m", "red": "\x1b[91m", "yellow": "\x1b[93m", "green": "\x1b[92m",
@@ -539,7 +540,7 @@ class ConsoleBrain:
         elif e == "note":
             out(c("yellow", "  · " + ev.get("text", "")))
         elif e == "approval":
-            asyncio.ensure_future(self.approve(ev))
+            background(self.approve(ev))
         elif e == "error":
             out(c("red", "error: " + ev.get("message", "")))
             self.finish(False)

@@ -30,7 +30,8 @@ function toast(msg, level = "info", link = "", ms = 6000) {
   $("#toasts").append(t);
   setTimeout(() => t.remove(), level === "error" || link ? ms * 2 : ms);
 }
-const guard = fn => async (...a) => { const done = working(a[0]); let ok = false; try { const r = await fn(...a); ok = true; return r; } catch (e) { toast(e.message, "error"); } finally { done(ok); } };
+/** Runs a handler and shows its error. What fails only because its window was closed in the meantime is of no interest. */
+const guard = fn => async (...a) => { const done = working(a[0]), win = a[0] instanceof Event ? a[0].target.closest?.(".overlay") : null; let ok = false; try { const r = await fn(...a); ok = true; return r; } catch (e) { if (e instanceof TypeError) { if (win && !win.isConnected) return; console.error(e.stack); } toast(e.message, "error"); } finally { done(ok); } };
 
 // ------------------------------------------------------------------ WebSocket
 let ws, wsRetry = 0;
@@ -746,8 +747,8 @@ function editSession(s, opt = {}) {
     <label></label><label class="chk"><input type="checkbox" id="f-nobp" ${d.no_bracketed_paste ? "checked" : ""}> disable bracketed paste mode</label>
     <label></label><label class="chk"><input type="checkbox" id="f-rtitle" ${d.remote_title ? "checked" : ""}> let the server set the tab title (xterm title sequence)</label>`)}
   ${pane("window", `<h4>Options controlling the window</h4>
-    <label>Columns</label><input id="f-cols" type="number" min="0" value="${d.cols || 0}">
-    <label>Rows</label><input id="f-rows" type="number" min="0" value="${d.rows || 0}">
+    <label>Columns</label><input id="f-cols" type="number" min="0" max="1000" value="${d.cols || 0}">
+    <label>Rows</label><input id="f-rows" type="number" min="0" max="200" value="${d.rows || 0}">
     <label></label><span class="small">0 × 0 = the terminal fits the tab (like PuTTY "change the number of rows and columns").</span>
     <label>Lines of scrollback</label><div class="row"><input id="f-sb" type="number" min="0" max="1000000" style="width:140px" value="${d.scrollback || st.scrollback}"><button type="button" data-go="max" data-of="f-sb">Max</button><span class="small">global: ${st.scrollback.toLocaleString()}</span></div>
     <label>Window title</label><input id="f-wt" value="${esc(d.window_title || "")}" placeholder="(session name)">`)}
@@ -857,7 +858,7 @@ function editSession(s, opt = {}) {
     const load = () => { const x = picked(); if (!x) return toast("Pick a saved session", "warn"); root.closest(".overlay").remove(); editSession(x, { cat: "session" }); };
     $("#f-sload").onclick = load; $("#f-slist").ondblclick = load;
     if (live) { $("#f-sload").disabled = true; $("#f-sload").title = "Close Change Settings and use the session list to load another session"; }
-    $("#f-ssave").onclick = guard(async () => { const r = await saveSess(); d.id = r.id; toast(`Saved "${r.name}"`, "ok"); setTimeout(fillList, 300); });
+    $("#f-ssave").onclick = guard(async () => { const r = await saveSess(); d.id = r.id; toast(`Saved "${r.name}"`, "ok"); setTimeout(() => root.isConnected && fillList(), 300); });
     $("#f-sdel").onclick = guard(async () => { const x = picked(); if (!x) return toast("Pick a saved session", "warn"); if (!await holdAsk(`Delete saved session "${x.name}"?`)) return; await api(`/api/sessions/${x.id}`, { method: "DELETE" }); S.state.sessions.sessions = S.state.sessions.sessions.filter(y => y.id !== x.id); fillList(); });
     $("#f-reconnect2").onchange = e => { $("#f-reconnect").checked = e.target.checked; };
     $("#f-reconnect").onchange = e => { $("#f-reconnect2").checked = e.target.checked; };
@@ -981,9 +982,14 @@ function menu(e, items, keys = true) {                 // keys: false when the e
   m.style.left = x + "px"; m.style.top = y + "px"; growFrom(m, e.clientX, e.clientY);
 }
 document.addEventListener("click", e => { if (!e.target.closest("#ctxmenu")) $("#ctxmenu").classList.add("hidden"); });
+/** Two windows with the same fields cannot be open together: one would read and save the values of the other. The open one stays. */
+class WindowIsOpen extends Error { }
+for (const ev of ["error", "unhandledrejection"]) addEventListener(ev, e => { const x = e.error || e.reason; if (x instanceof WindowIsOpen) { e.preventDefault(); toast(x.message, "warn"); } });
 function modal(title, html, buttons = [], opt = {}) {
   const ov = document.createElement("div"); ov.className = "overlay";
   ov.innerHTML = `<div class="modal ${opt.wide ? "wide" : ""} ${opt.cls || ""}"><div class="mh">${title}<span class="grow"></span><button class="icon" data-close>✕</button></div><div class="mb">${html}</div>${buttons.length ? `<div class="mf"></div>` : ""}</div>`;
+  const open = $$("[id]", ov).map(x => document.getElementById(x.id)?.closest("#modal-root .overlay")).find(Boolean);
+  if (open) { open.firstElementChild.classList.remove("nudge"); void open.offsetWidth; open.firstElementChild.classList.add("nudge"); throw new WindowIsOpen(`Close "${$(".mh", open).innerText.split("\n")[0].trim()}" first. Both windows use the same fields`); }
   const before = document.activeElement;
   const close = () => { if (opt.stay?.()) return; ov.remove(); opt.onclose && opt.onclose(); if (before?.isConnected && before !== document.body && (!document.activeElement || document.activeElement === document.body)) before.focus({ preventScroll: true }); };      // the focus goes back to where it was
   ov.addEventListener("mousedown", e => { if (e.target === ov) close(); });
@@ -1141,6 +1147,7 @@ function globalShortcut(e) {
   return false;
 }
 document.addEventListener("keydown", e => {
+  if ($("#modal-root .overlay")) { if (e.ctrlKey && e.shiftKey && /^[ntwp]$/i.test(e.key)) e.preventDefault(); return; }        // an open window has the keyboard: nothing behind it is closed, copied or changed
   if (e.altKey && !e.ctrlKey && !e.shiftKey && /^Digit[1-9]$/.test(e.code)) { const id = S.order[+e.code.slice(5) - 1]; if (id) { e.preventDefault(); activate(id); } return; }
   if (e.ctrlKey && e.shiftKey && !e.target.closest(".xterm")) globalShortcut(e);
   else if (e.ctrlKey && e.key === "Tab" && !e.target.closest(".xterm")) { e.preventDefault(); cycleTab(e.shiftKey ? -1 : 1); }
@@ -1369,9 +1376,9 @@ async function diagnoseTunnel(id, failed = "") {
         ${(f.impact || []).map(i => `<div class="imp">⚠ ${esc(i)}</div>`).join("")}
         <div style="text-align:right"><button class="btn primary" data-fix="${esc(f.id)}">Apply this fix</button></div></div>`).join("")}` : ""}`;
     $(".mb", m.el).innerHTML = body;
-    $(".mb", m.el).insertAdjacentHTML("beforeend", `<div style="text-align:right;margin-top:8px"><button class="btn ai-only" id="dg-ai">✦ Let the AI agent handle it</button> <button class="btn" id="dg-mop">📋 MOP of these fixes</button></div>`);
-    $("#dg-ai", m.el).onclick = () => { m.close(); askAgent(`Tunnel id ${id}: Tunnel Doctor found: ${d.root_causes.join(" | ") || "no root cause"}. Re-run diagnose_tunnel, explain, recommend the right ports/config, and ask me before applying fixes.`); };
-    $("#dg-mop", m.el).onclick = () => { m.close(); askAgent(`Create a MOP (txt + pdf) to fix tunnel id ${id} based on diagnose_tunnel results: pre-checks, each fix as a step with literal commands, impact, expected result and rollback.`); };
+    $(".mb", m.el).insertAdjacentHTML("beforeend", `<div style="text-align:right;margin-top:8px"><button class="btn ai-only" data-dg="ai">✦ Let the AI agent handle it</button> <button class="btn" data-dg="mop">📋 MOP of these fixes</button></div>`);
+    $("[data-dg=ai]", m.el).onclick = () => { m.close(); askAgent(`Tunnel id ${id}: Tunnel Doctor found: ${d.root_causes.join(" | ") || "no root cause"}. Re-run diagnose_tunnel, explain, recommend the right ports/config, and ask me before applying fixes.`); };
+    $("[data-dg=mop]", m.el).onclick = () => { m.close(); askAgent(`Create a MOP (txt + pdf) to fix tunnel id ${id} based on diagnose_tunnel results: pre-checks, each fix as a step with literal commands, impact, expected result and rollback.`); };
     $$("[data-fix]", m.el).forEach(b => b.onclick = guard(async () => {
       const f = d.fixes.find(x => x.id === b.dataset.fix);
       if (!confirm(`Apply "${f.title}"?\n\n${f.command ? `This command runs in a terminal you can see:\n${f.command}\n\n` : ""}${(f.impact || []).join("\n")}`)) return;

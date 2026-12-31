@@ -19,7 +19,7 @@
 
 ## TC-232 Upload real runbooks in 6 formats + a scanned PDF
 
-**✅ Passed** · 5.7 s
+**✅ Passed** · 5.8 s
 
 **Steps**
 
@@ -209,7 +209,7 @@
 
 ## TC-242 User cheat sheets are filed in the RAG folder automatically
 
-**✅ Passed** · 4.4 s
+**✅ Passed** · 4.5 s
 
 **Steps**
 
@@ -247,7 +247,7 @@
 
 ## TC-244 Scale: 300 runbooks (3.4 MB, 5651 passages)
 
-**✅ Passed** · 0.95 s
+**✅ Passed** · 0.96 s
 
 **Steps**
 
@@ -264,7 +264,7 @@
 
 ## TC-245 Knowledge base search + article
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -349,7 +349,7 @@
 
 ## TC-250 Odd / no extensions: .bak .cfg .conf .log.1 .out .nfo .text .config hosts
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -381,7 +381,7 @@
 
 - ✅ Hindi + emoji text searchable
 - ✅ tab-separated file indexed
-- ✅ 5 MB single-line minified JSON: needle found in 3 ms, cited as line 1
+- ✅ 5 MB single-line minified JSON: needle found in 4 ms, cited as line 1
 
 ![TC-251: Content corner cases: Hindi/emoji, tabs, 5 MB single line](images/tc-251.webp)
 
@@ -420,7 +420,7 @@
 
 ## TC-254 Upload images and scans: PNG, JPG photo, thin-font photo, GIF, BMP, WEBP, TIFF, tiny, huge, transparent, EXIF, blank, corrupt, scanned PDF
 
-**✅ Passed** · 29.6 s
+**✅ Passed** · 32.2 s
 
 **Steps**
 
@@ -428,7 +428,7 @@
 
 **Checked results**
 
-- ✅ 14 images / scanned docs uploaded and OCR'd in 28.8 s
+- ✅ 14 images / scanned docs uploaded and OCR'd in 31.3 s
 - ✅ terminal_screenshot.png: OCR text found by search (rank 1)
 - ✅ whiteboard_photo.jpg: OCR text found by search (rank 1)
 - ✅ whiteboard_thin_font.jpg: OCR text found by search (rank 1)
@@ -466,7 +466,7 @@
 
 ## TC-256 Restart: OCR results cached (no re-OCR), everything still searchable
 
-**✅ Passed** · 2.16 s
+**✅ Passed** · 2.26 s
 
 **Steps**
 
@@ -476,7 +476,7 @@
 
 **Checked results**
 
-- ✅ re-index after restart 2.16 s (13 images would take ~15 s to OCR again)
+- ✅ re-index after restart 2.26 s (13 images would take ~15 s to OCR again)
 - ✅ image + Notepad++ needles still found
 
 ![TC-256: Restart: OCR results cached (no re-OCR), everything still searchable](images/tc-256.webp)

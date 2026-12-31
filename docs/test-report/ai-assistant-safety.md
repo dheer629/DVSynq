@@ -19,7 +19,7 @@
 
 ## TC-330 Approve read-only commands for this task
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -37,7 +37,7 @@
 
 ## TC-331 Every command explained; copy it, save it, save the chat
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -63,7 +63,7 @@
 
 ## TC-332 Brain opens sessions only after approval, several with one card
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -85,7 +85,7 @@
 
 ## TC-333 Stay on the current tab, ask before another one
 
-**✅ Passed** · 2.8 s
+**✅ Passed** · 2.7 s
 
 **Steps**
 
@@ -110,7 +110,7 @@
 
 ## TC-334 Colour code: safe, check first, not safe
 
-**✅ Passed** · 4.3 s
+**✅ Passed** · 4.2 s
 
 **Steps**
 
@@ -135,7 +135,7 @@
 
 ## TC-335 AI commands are shown in the target terminal and run only after approval (auto and ask)
 
-**✅ Passed** · 2.6 s
+**✅ Passed** · 2.7 s
 
 **Steps**
 

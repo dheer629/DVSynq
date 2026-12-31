@@ -4,7 +4,7 @@
 
 ## TC-358 Provider matrix: 16 providers, Test connection + auth headers
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 

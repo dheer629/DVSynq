@@ -1,10 +1,10 @@
 # Slim window
 
-[Test report](README.md) · 73 test cases
+[Test report](README.md) · 77 test cases
 
 ## TC-372 The default window has few controls
 
-**✅ Passed** · 2.4 s
+**✅ Passed** · 2.3 s
 
 **Steps**
 
@@ -25,7 +25,7 @@
 
 ## TC-373 Start on a slow PC
 
-**✅ Passed** · 31.9 s
+**✅ Passed** · 32.6 s
 
 **Steps**
 
@@ -40,7 +40,7 @@
 
 ## TC-374 The box finds hosts, commands and actions
 
-**✅ Passed** · 5.0 s
+**✅ Passed** · 5.2 s
 
 **Steps**
 
@@ -181,7 +181,7 @@
 
 ## TC-379 Diagnose: one window
 
-**✅ Passed** · 4.1 s
+**✅ Passed** · 4.2 s
 
 **Steps**
 
@@ -209,7 +209,7 @@
 
 ## TC-380 Multi-tab: type, collect or mirror
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 0.7 s
 
 **Steps**
 
@@ -232,7 +232,7 @@
 
 ## TC-381 Bars come back when wanted, old layouts are taken over
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.3 s
 
 **Steps**
 
@@ -293,7 +293,7 @@
 
 ## TC-384 Corner cases of the box and the slim view
 
-**✅ Passed** · 12.3 s
+**✅ Passed** · 12.4 s
 
 **Steps**
 
@@ -346,7 +346,7 @@
 
 ## TC-386 Prompts of all Oh My Zsh themes in a real repository
 
-**✅ Passed** · 196.7 s
+**✅ Passed** · 198.0 s
 
 **Steps**
 
@@ -356,8 +356,8 @@
 
 **Checked results**
 
-- ✅ 143 real zsh themes: the prompt is found in 92, user in 16, folder in 28, branch in 32
-- ✅ the typed command is read right in all 91, never mixed with the prompt or text on its right
+- ✅ 143 real zsh themes: the prompt is found in 93, user in 16, folder in 28, branch in 32
+- ✅ the typed command is read right in all 93, never mixed with the prompt or text on its right
 - ✅ never a wrong user, host, folder, branch or ROOT
 
 ![TC-386: Prompts of all Oh My Zsh themes in a real repository](images/tc-386.webp)
@@ -380,7 +380,7 @@
 
 ## TC-388 Screens of real programs, compared with tmux
 
-**✅ Passed** · 36.3 s
+**✅ Passed** · 36.7 s
 
 **Steps**
 
@@ -403,7 +403,7 @@
 
 ## TC-389 A real documentation tree with many small files, both ways
 
-**✅ Passed** · 9.9 s
+**✅ Passed** · 10.4 s
 
 **Steps**
 
@@ -413,7 +413,7 @@
 
 **Checked results**
 
-- ✅ upload of a real tree with 1860 files in 3 s: every checksum is right
+- ✅ upload of a real tree with 1860 files in 4 s: every checksum is right
 - ✅ download of the same tree: every checksum is right
 - ✅ the terminal and its connection still work
 
@@ -421,7 +421,7 @@
 
 ## TC-390 Compare: real changes, against git
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -436,7 +436,7 @@
 
 ## TC-391 Knowledge: the real Kubernetes documentation
 
-**✅ Passed** · 13.0 s
+**✅ Passed** · 14.7 s
 
 **Steps**
 
@@ -446,10 +446,10 @@
 
 **Checked results**
 
-- ✅ 1792 real pages are read in 4.9 s
-- ✅ one more document: found after 0.2 s
+- ✅ 1792 real pages are read in 5.0 s
+- ✅ one more document: found after 0.3 s
 - ✅ search for the title of 300 pages: the page itself is among the first three for 300, first for 298
-- ✅ the slowest search takes 0.13 s
+- ✅ the slowest search takes 0.15 s
 
 ![TC-391: Knowledge: the real Kubernetes documentation](images/tc-391.webp)
 
@@ -471,7 +471,7 @@
 
 ## TC-393 Context on the tab: from the output of commands
 
-**✅ Passed** · 8.9 s
+**✅ Passed** · 9.0 s
 
 **Steps**
 
@@ -527,7 +527,7 @@
 
 ## TC-395 Context on the tab: other shells, prompts and odd cases
 
-**✅ Passed** · 15.7 s
+**✅ Passed** · 15.6 s
 
 **Steps**
 
@@ -557,7 +557,7 @@
 
 ## TC-396 Live tabs: running, failed, root and another host
 
-**✅ Passed** · 12.3 s
+**✅ Passed** · 12.5 s
 
 **Steps**
 
@@ -583,7 +583,7 @@
 
 ## TC-397 Clean look: thin tabs with the one fact that matters
 
-**✅ Passed** · 12.3 s
+**✅ Passed** · 12.5 s
 
 **Steps**
 
@@ -626,7 +626,7 @@
 
 ## TC-399 Health sweep: nothing looks healthy that was not checked
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -696,7 +696,7 @@
 
 ## TC-402 Certificate of an address
 
-**✅ Passed** · 1.3 s
+**✅ Passed** · 1.2 s
 
 **Steps**
 
@@ -961,7 +961,7 @@
 
 ## TC-414 Every option of every window has a help text
 
-**✅ Passed** · 31.4 s
+**✅ Passed** · 31.5 s
 
 **Steps**
 
@@ -977,7 +977,7 @@
 
 ## TC-415 Bars, panels and menus
 
-**✅ Passed** · 6.3 s
+**✅ Passed** · 6.4 s
 
 **Steps**
 
@@ -1018,7 +1018,7 @@
 
 ## TC-417 Settings: turn it off and on
 
-**✅ Passed** · 5.7 s
+**✅ Passed** · 5.8 s
 
 **Steps**
 
@@ -1075,7 +1075,7 @@
 
 ## TC-420 Real commands typed on a production system
 
-**✅ Passed** · 40.6 s
+**✅ Passed** · 42.8 s
 
 **Steps**
 
@@ -1094,7 +1094,7 @@
 
 ## TC-421 Files with hostile names
 
-**✅ Passed** · 4.2 s
+**✅ Passed** · 4.3 s
 
 **Steps**
 
@@ -1118,7 +1118,7 @@
 
 ## TC-422 Hostile names, titles and pasted text
 
-**✅ Passed** · 5.6 s
+**✅ Passed** · 5.7 s
 
 **Steps**
 
@@ -1138,7 +1138,7 @@
 
 ## TC-423 Real scripts pasted into the terminal
 
-**✅ Passed** · 14.1 s
+**✅ Passed** · 14.3 s
 
 **Steps**
 
@@ -1167,7 +1167,7 @@
 
 ## TC-424 Manifests of the Kubernetes documentation
 
-**✅ Passed** · 2.4 s
+**✅ Passed** · 2.5 s
 
 **Steps**
 
@@ -1183,7 +1183,7 @@
 
 ## TC-425 Server keys, compared with ssh-keygen
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -1200,7 +1200,7 @@
 
 ## TC-426 Editing a file on a server changes only what you change
 
-**✅ Passed** · 2.4 s
+**✅ Passed** · 2.5 s
 
 **Steps**
 
@@ -1264,7 +1264,7 @@
 
 ## TC-429 Two remote tunnels in one session
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -1299,7 +1299,7 @@
 
 ## TC-431 Every action of the menus, with and without a terminal
 
-**✅ Passed** · 24.8 s
+**✅ Passed** · 25.1 s
 
 **Steps**
 
@@ -1334,7 +1334,7 @@
 
 ## TC-433 Choose an icon
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -1354,7 +1354,7 @@
 
 ## TC-434 Pin sessions to the top
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -1375,7 +1375,7 @@
 
 ## TC-435 The icons in every theme
 
-**✅ Passed** · 3.6 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -1448,7 +1448,7 @@
 
 ## TC-439 Switches and buttons
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -1470,7 +1470,7 @@
 
 ## TC-440 Press and hold to delete
 
-**✅ Passed** · 10.7 s
+**✅ Passed** · 10.8 s
 
 **Steps**
 
@@ -1552,7 +1552,7 @@
 
 ## TC-444 Motion off, and as Windows says
 
-**✅ Passed** · 2.5 s
+**✅ Passed** · 2.6 s
 
 **Steps**
 
@@ -1569,3 +1569,83 @@
 - ✅ the text of the terminal has no movement
 
 ![TC-444: Motion off, and as Windows says](images/tc-444.webp)
+
+## TC-445 Two windows never share their fields
+
+**✅ Passed** · 1.2 s
+
+**Steps**
+
+1. Edit a session, press Ctrl+Shift+N and Ctrl+Shift+O
+2. Save and compare all sessions
+3. Open the export window twice
+
+**Checked results**
+
+- ✅ Control+Shift+N does not open a second session window over the first
+- ✅ Control+Shift+O does not open a second session window over the first
+- ✅ nothing else can either, and it says which window is in the way
+- ✅ Save changes the session of this window, and no other
+- ✅ the export window is open once too
+
+![TC-445: Two windows never share their fields](images/tc-445.webp)
+
+## TC-446 An open window has the keyboard
+
+**✅ Passed** · 2.1 s
+
+**Steps**
+
+1. Open Settings
+2. Press 13 shortcuts that close, copy or change terminals
+3. Close Settings and press one again
+
+**Checked results**
+
+- ✅ with a window open, no shortcut closes, copies or changes the terminals behind it, or takes the keyboard away
+- ✅ without a window they work
+
+![TC-446: An open window has the keyboard](images/tc-446.webp)
+
+## TC-447 A random user
+
+**✅ Passed** · 211.2 s
+
+**Steps**
+
+1. Click, double-click, right-click, type difficult texts, press keys and shortcuts, drag and resize for 200 seconds
+2. Look for errors, wrong texts, frozen windows and leftovers
+3. Start the window again and connect
+
+**Checked results**
+
+- ✅ thousands of random clicks, keys, drags and difficult texts: no error in the window, the server or its log
+- ✅ afterwards the window starts as always
+- ✅ and a session still connects
+
+![TC-447: A random user](images/tc-447.webp)
+
+## TC-448 Impossible numbers
+
+**✅ Passed** · 34.6 s
+
+**Steps**
+
+1. Save a session with 99999999999 columns and rows, open it
+2. The same with 1
+3. Use port 99999
+4. Open the command builder, choose a task, go back
+5. Search for an unfinished regular expression
+6. Search in one line of 1.4 million characters
+
+**Checked results**
+
+- ✅ a terminal of 99999999999 x 99999999999 becomes 1000 x 200 and the window lives
+- ✅ a terminal of 1 x 1 becomes 10 x 3 and the window lives
+- ✅ a port that does not exist is explained in plain words
+- ✅ an error inside DVSynq while it connects is shown, the tab does not say connecting for ever
+- ✅ searching works in a line of more than a million characters
+- ✅ an unfinished regular expression in the search gets a hint
+- ✅ All tasks in the command window goes back to the list
+
+![TC-448: Impossible numbers](images/tc-448.webp)
