@@ -9,7 +9,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        n: [1, 2, 3, 4]
+        n: [1, 2, 3, 4, 5, 6]
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
@@ -40,6 +40,7 @@ jobs:
           Write-Host "installed exe: $exe"
           ./tests/windows/gui_launch.ps1 -Exe $exe -Label 6-installed
       - name: 7. Use the installed window - shells, clipboard, files, registry, dialogs, tunnel, close and start again
+        timeout-minutes: 20
         shell: pwsh
         env:
           PYTHONUTF8: "1"

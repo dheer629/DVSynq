@@ -64,21 +64,31 @@ class App:
                     continue
         else:
             raise RuntimeError(f"the window did not load: {why}")
-        self.errors, self.asked, self.answer = [], [], None
+        self.errors = []
+        # The questions are answered in the page. Answering them from outside is a race with the window itself, which took the test tool down with it.
+        self.page.evaluate("""() => { window.__asked = []; window.__answer = null;
+            const q = m => { window.__asked.push(String(m)); return window.__answer; };
+            window.confirm = m => q(m) !== null; window.prompt = m => q(m); window.alert = m => { q(m); }; }""")
         self.page.on("pageerror", lambda e: self.errors.append(str(e)))
         self.page.on("console", lambda m: self.errors.append(m.text) if m.type == "error" and "Content Security" in m.text else None)
-        self.page.on("dialog", self.dialog)
         self.page.wait_for_timeout(1500)
 
-    def dialog(self, d):
-        self.asked.append(d.message)
-        try:
-            if self.answer is None:
-                d.dismiss()
-            else:
-                d.accept(self.answer if d.type == "prompt" else None)
-        except Exception:                                      # noqa: BLE001 - the page went on without it
-            pass
+    @property
+    def asked(self) -> list:
+        return self.page.evaluate("window.__asked")
+
+    @asked.setter
+    def asked(self, v):
+        self.page.evaluate("v => { window.__asked = v; }", v)
+
+    @property
+    def answer(self):
+        """What the next questions get: None = Cancel, a text = OK."""
+        return self.page.evaluate("window.__answer")
+
+    @answer.setter
+    def answer(self, v):
+        self.page.evaluate("v => { window.__answer = v; }", v)
 
     def js(self, code, arg=None):
         return self.page.evaluate(code, arg)
@@ -118,7 +128,8 @@ class App:
 
     def hwnd(self):
         from pywinauto import Desktop
-        return next(w for w in Desktop(backend="win32").windows() if "DVSynq AI" in w.window_text() and w.is_visible())
+        # by its process: the release page in a browser is called "DVSynq AI" too
+        return next(w for w in Desktop(backend="win32").windows(process=self.rt["pid"]) if "DVSynq AI" in w.window_text() and w.is_visible())
 
 
 def policy(on: bool):
@@ -235,7 +246,7 @@ def _(ok):
     app.page.keyboard.press("Enter")
     ok("the right mouse button pastes from Windows", app.until(lambda: re.search(f"^pasted {SPECIAL}", app.text(), re.M), 10), app.text())
     ps("Set-Clipboard -Value \"Write-Output one1`r`nWrite-Output two2\"")
-    app.asked.clear()
+    app.asked = []
     app.page.keyboard.press("Control+Shift+V")
     app.page.wait_for_timeout(1500)
     shown = app.js("document.querySelector('#modal-root .overlay')?.innerText || ''") + " ".join(app.asked)
@@ -396,6 +407,9 @@ def _(ok):
     def save(d):
         """The path goes into the field in one piece: single key presses can get lost while the dialog is still loading its folder."""
         name = app.until(lambda: next((e for e in d.descendants(class_name="Edit") if e.is_visible() and "dvsynq" in e.window_text()), None), 15)
+        if not name:
+            send_keys("{ESC}")
+            return
         for _ in range(3):
             name.set_edit_text(str(target))
             time.sleep(0.5)
