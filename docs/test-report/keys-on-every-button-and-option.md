@@ -4,7 +4,7 @@
 
 ## TC-060 Menus: an underlined letter on every entry
 
-**✅ Passed** · 5.5 s
+**✅ Passed** · 5.8 s
 
 **Steps**
 
@@ -48,7 +48,7 @@
 
 ## TC-061 Right-click menus: an underlined letter on every entry
 
-**✅ Passed** · 5.4 s
+**✅ Passed** · 5.5 s
 
 **Steps**
 
@@ -114,7 +114,7 @@
 
 ## TC-063 Alt: a key on every button and field
 
-**✅ Passed** · 5.8 s
+**✅ Passed** · 6.0 s
 
 **Steps**
 
@@ -144,7 +144,7 @@
 
 ## TC-064 Alt in dialogs: a key on every option
 
-**✅ Passed** · 9.2 s
+**✅ Passed** · 9.4 s
 
 **Steps**
 
@@ -194,7 +194,7 @@
 
 ## TC-065 Hovering: name and keys of every button
 
-**✅ Passed** · 18.0 s
+**✅ Passed** · 18.1 s
 
 **Steps**
 
@@ -217,7 +217,7 @@
 
 ## TC-066 New direct shortcuts
 
-**✅ Passed** · 5.9 s
+**✅ Passed** · 6.1 s
 
 **Steps**
 
@@ -246,7 +246,7 @@
 
 ## TC-067 Session list with the standard keys
 
-**✅ Passed** · 6.1 s
+**✅ Passed** · 6.2 s
 
 **Steps**
 
@@ -283,7 +283,7 @@
 
 ## TC-068 File lists with the keys of Windows Explorer
 
-**✅ Passed** · 9.7 s
+**✅ Passed** · 9.8 s
 
 **Steps**
 
@@ -312,7 +312,7 @@
 
 ## TC-069 Dialogs with the standard keys
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -334,7 +334,7 @@
 
 ## TC-070 F5, F6, F10, F11, Shift+F10, menu key, scrolling
 
-**✅ Passed** · 8.0 s
+**✅ Passed** · 8.1 s
 
 **Steps**
 
@@ -381,7 +381,7 @@
 
 ## TC-072 Keys are readable in every theme
 
-**✅ Passed** · 12.4 s
+**✅ Passed** · 12.5 s
 
 **Steps**
 
@@ -396,7 +396,7 @@
 
 ## TC-073 Every shortcut does what it did before
 
-**✅ Passed** · 102.6 s
+**✅ Passed** · 103.6 s
 
 **Steps**
 
@@ -412,7 +412,7 @@
 
 ## TC-074 Alt+A and Alt+W open their menus
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 

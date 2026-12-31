@@ -37,8 +37,8 @@ const Tree = (() => {
     }
   });
   const remove = guard(async r => {
-    if (r.matches(".item")) { const s = session(r); if (confirm(`Delete session "${s.name}"?`)) await api(`/api/sessions/${s.id}`, { method: "DELETE" }); }
-    else if (confirm(`Delete the folder "${folder(r)}"? Its sessions are kept.`)) await post("/api/folders", { action: "delete", path: folder(r) });
+    if (r.matches(".item")) { const s = session(r); if (await holdAsk(`Delete session "${s.name}"?`)) await api(`/api/sessions/${s.id}`, { method: "DELETE" }); }
+    else { const f = folder(r); if (await holdAsk(`Delete the folder "${f}"?\nIts sessions are kept.`)) await post("/api/folders", { action: "delete", path: f }); }
   });
   function toggle(r, open) { const f = folder(r); if (S.expanded.has(f) !== open) { open ? S.expanded.add(f) : S.expanded.delete(f); renderSessions(); mark(find()); } }
   function openMenuAt(r) {
@@ -79,7 +79,7 @@ for (const side of ["local", "remote"]) {
   const press = (tr, what) => $(side === "local" ? `[data-la=${what}]` : `[data-fa=${what}]`, tr)?.click();
   const remove = guard(async trs => {
     if (trs.length === 1) return press(trs[0], "del");
-    if (!confirm(`Delete these ${trs.length} files and folders ${side === "local" ? "from this PC" : "from the server"}?\n\n${trs.slice(0, 10).map(t => t.dataset.n).join("\n")}${trs.length > 10 ? "\n…" : ""}`)) return;
+    if (!await holdAsk(`Delete these ${trs.length} files and folders ${side === "local" ? "from this PC" : "from the server"}?\n\n${trs.slice(0, 10).map(t => t.dataset.n).join("\n")}${trs.length > 10 ? "\n…" : ""}`)) return;
     const failed = [];
     for (const t of trs) {
       const r = side === "local" ? await api("/api/local/op", { body: { action: "delete", path: join(t.dataset.n) }, throws: false })

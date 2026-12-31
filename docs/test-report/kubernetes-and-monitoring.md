@@ -4,7 +4,7 @@
 
 ## TC-214 Kubernetes: health sweep + pods (kubectl stand-in: no cluster on this machine)
 
-**✅ Passed** · 2.7 s
+**✅ Passed** · 2.3 s
 
 **Steps**
 

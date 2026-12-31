@@ -25,6 +25,7 @@ ROOT = Path(__file__).resolve().parents[2]
 for d in (ROOT / "tests", Path(__file__).resolve().parent, ROOT):
     sys.path.insert(0, str(d))
 
+from hold import held  # noqa: E402
 from capture_sweep import read  # noqa: E402
 from test_agent_chat import Model  # noqa: E402
 from ui_sweep import PW, Sweep  # noqa: E402
@@ -52,7 +53,7 @@ async def run(out: Path):
         chrome = shutil.which("google-chrome") or shutil.which("chromium")
         flags = ["--no-sandbox", "--auto-accept-this-tab-capture", "--auto-select-tab-capture-source-by-title=DVSynq"]
         b = await (p.chromium.launch(executable_path=chrome, args=flags) if chrome else p.chromium.launch(args=flags))
-        ctx = await b.new_context(viewport={"width": 1500, "height": 900}, accept_downloads=True)
+        ctx = await held(await b.new_context(viewport={"width": 1500, "height": 900}, accept_downloads=True))
         await ctx.grant_permissions(["clipboard-read", "clipboard-write"])
         W.pg = pg = await ctx.new_page()
         errors: list[str] = []

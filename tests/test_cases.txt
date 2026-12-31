@@ -487,3 +487,15 @@ icons|Choose an icon|Right-click a session, Icon, choose one;The same for a fold
 icons|Pin sessions|Pin two sessions;Go through the tree with the arrow keys;Filter;Unpin one
 icons|The icons in every|Choose each of the 23 themes;Measure the contrast of the eight icon colours
 icons|Thousands of sessions|Add 3000 sessions in 30 folders;Measure the drawing of the tree;Open a folder;Rename the folder above with F2;Filter for one session
+motion|The mark of the current tab glides|Change the terminal tab;Change the page of the settings window;Change the tab of a panel
+motion|Menus open from the click|Right-click a session;Open a menu at the edge of the window;Click the box at the top and leave it
+motion|Switches and buttons|Click the switch SAFE;Move the mouse over a main button;Click a button with a long job and look at its progress
+motion|Press and hold to delete|Click, click twice, press Enter once, let go too early, leave the button;Hold it with the mouse and with Enter;Press Esc, also while it is held;Read the button in all 23 themes;Delete a session from the tree
+motion|Press and hold to approve|Look at the buttons of a red and of an ordinary command of the AI
+motion|Waiting for data|Open the file list of a server;Drag a panel fast, then rest
+motion|The pin fills up|Click the pin of a session, twice;Click the pin of a snippet
+motion|Motion off|Switch motion off;Let Windows show no animations;Print 4000 lines and look for movement in the terminal
+random|Two windows never share|Edit a session, press Ctrl+Shift+N and Ctrl+Shift+O;Save and compare all sessions;Open the export window twice
+random|An open window has|Open Settings;Press 13 shortcuts that close, copy or change terminals;Close Settings and press one again
+random|A random user|Click, double-click, right-click, type difficult texts, press keys and shortcuts, drag and resize for 200 seconds;Look for errors, wrong texts, frozen windows and leftovers;Start the window again and connect
+random|Impossible numbers|Save a session with 99999999999 columns and rows, open it;The same with 1;Use port 99999;Open the command builder, choose a task, go back;Search for an unfinished regular expression;Search in one line of 1.4 million characters

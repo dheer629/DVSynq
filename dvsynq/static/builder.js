@@ -180,7 +180,7 @@ function builderPane(pane, close) {
       return preview();
     }
     if (!b) return;
-    if (b.dataset.do === "back") { const s = $("#hp-q"); s.value = ""; s.dispatchEvent(new Event("input")); pick(true); s.focus(); return; }      // all tasks, not the last search
+    if (b.dataset.do === "back") { const s = $("#cb-q") || $("#hp-q"); if (s) { s.value = ""; s.dispatchEvent(new Event("input")); } pick(true); s?.focus(); return; }      // all tasks, not the last search
     const gap = missing(); if (gap >= 0) { $(`[data-o="${gap}"]`, pane).focus(); toast("Still needed: " + parts[gap].label, "warn"); return; }
     const c = buildCommand(cur.x, vals());
     try { localStorage.setItem("dvsynq_builder", JSON.stringify([cur.x[0], ...recent.filter(n => n !== cur.x[0])].slice(0, 4))); } catch (x) { /* private mode */ }

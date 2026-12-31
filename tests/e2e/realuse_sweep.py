@@ -24,6 +24,7 @@ for d in (Path(__file__).resolve().parent, ROOT):
     sys.path.insert(0, str(d))
 
 os.environ.setdefault("DVSYNQ_UI", "minimal")
+from hold import held  # noqa: E402
 from ui_sweep import PW, Sweep  # noqa: E402
 from dvsynq import __version__  # noqa: E402
 from dvsynq.__main__ import _free_port, start_server  # noqa: E402
@@ -75,7 +76,7 @@ async def run(out: Path, data: Path):
     async with async_playwright() as p:
         chrome = shutil.which("google-chrome") or shutil.which("chromium")
         b = await (p.chromium.launch(executable_path=chrome, args=["--no-sandbox"]) if chrome else p.chromium.launch())
-        W.pg = pg = await (await b.new_context(viewport={"width": 1600, "height": 940})).new_page()
+        W.pg = pg = await (await held(await b.new_context(viewport={"width": 1600, "height": 940}))).new_page()
         js, errors = pg.evaluate, []
         pg.on("pageerror", lambda e: errors.append(str(e)))
         pg.on("dialog", lambda d: asyncio.ensure_future(d.accept()))

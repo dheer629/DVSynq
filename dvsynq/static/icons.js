@@ -89,4 +89,4 @@ function iconDlg(what, name, now, auto, save) {
 }
 const sessionIconDlg = s => iconDlg("session", s.name, Object.hasOwn(ICONS, s.icon || "") ? s.icon : "", autoIcon(s), i => post("/api/sessions", { ...s, icon: i }));
 const folderIconDlg = f => iconDlg("folder", f, (S.settings.folder_icons || {})[f] || "", autoFolderIcon(f), async i => { S.settings = await post("/api/settings", { folder_icons: { [f]: i } }); renderSessions(); });
-const pinSession = s => post("/api/sessions", { ...s, pinned: !s.pinned }).catch(e => toast(e.message, "error"));
+const pinSession = s => (pouring = s.pinned ? "" : s.id, post("/api/sessions", { ...s, pinned: !s.pinned })).catch(e => toast(e.message, "error"));

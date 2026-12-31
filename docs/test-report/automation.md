@@ -4,7 +4,7 @@
 
 ## TC-166 Snippets, macros and scripts in one panel
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.3 s
 
 **Steps**
 
@@ -39,7 +39,7 @@
 
 ## TC-168 Command builder snippet with {{placeholder}} choices
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -71,7 +71,7 @@
 
 ## TC-170 Snippet menu: every entry; delete a macro
 
-**✅ Passed** · 4.1 s
+**✅ Passed** · 6.0 s
 
 **Steps**
 
@@ -96,7 +96,7 @@
 
 ## TC-171 Macro record + replay
 
-**✅ Passed** · 4.0 s
+**✅ Passed** · 4.5 s
 
 **Steps**
 
@@ -112,7 +112,7 @@
 
 ## TC-172 SecureCRT-style Python script (dt API)
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.7 s
 
 **Steps**
 

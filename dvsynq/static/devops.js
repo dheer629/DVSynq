@@ -496,7 +496,7 @@ const ops = {
     t.run.timer = setTimeout(() => {
       const r = t.run; if (!r || t.term.buffer.active.type === "alternate") return;
       const p = splitPrompt(cursorLine(t).text); if (!p || p.cmd.trim() || promptKey(p.head) !== r.key) return;
-      const ms = r.last - r.from; t.run = null; t.took = ms; t.done = { cmd: r.cmd, ms, code: t.code, errs: this.errors(t, r.mark) }; this.where(t); if (!(t.kubeSaid > r.from)) kubeAfter(t, r.cmd, r.mark); paintTab(t); r.mark?.dispose(); hudDraw(t);
+      const ms = (r.last ?? performance.now()) - r.from; t.run = null; t.took = ms; t.done = { cmd: r.cmd, ms, code: t.code, errs: this.errors(t, r.mark) }; this.where(t); if (!(t.kubeSaid > r.from)) kubeAfter(t, r.cmd, r.mark); paintTab(t); r.mark?.dispose(); hudDraw(t);
       if (ms >= 15000 && (t.id !== S.active || document.hidden || !document.hasFocus())) toast(`${t.info.title}: finished after ${took(ms)}\n${r.cmd.slice(0, 120)}`, "ok", "", 15000);
     }, 150);
   },

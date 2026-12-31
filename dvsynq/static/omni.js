@@ -81,6 +81,7 @@ const Omni = (() => {
     $$(".pi", list).forEach((e, n) => { e.classList.toggle("sel", n === sel); e.setAttribute("aria-selected", n === sel); if (n === sel) e.scrollIntoView({ block: "nearest" }); });
     cur.length ? box.setAttribute("aria-activedescendant", "om-" + sel) : box.removeAttribute("aria-activedescendant");
   }
+  box.addEventListener("transitionend", () => { if (list.offsetWidth) place(); });          // the box grows when it is used
   function place() { const r = box.getBoundingClientRect(), w = Math.min(Math.max(r.width, 640), innerWidth - 16); Object.assign(list.style, { left: Math.max(8, Math.min(r.left, innerWidth - w - 8)) + "px", top: r.bottom + 4 + "px", width: w + "px" }); }
   function show() { if (!S.state) return; if (list.hidden) { all = items(); sel = 0; list.hidden = false; box.setAttribute("aria-expanded", "true"); api("/api/state").then(s => { if (!list.hidden && s.kb && JSON.stringify(s.kb) !== JSON.stringify(S.state.kb)) { S.state.kb = s.kb; all = items(); draw(); } }).catch(() => { /* offline: the list we have */ }); } place(); draw(); }
   function hide() { list.hidden = true; seq++; box.setAttribute("aria-expanded", "false"); box.removeAttribute("aria-activedescendant"); }

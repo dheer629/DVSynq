@@ -2,6 +2,39 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.11.1 (2026-12-31)
+
+**Corrections. One of them protects your saved sessions: please update.**
+
+A new test, a random user who clicks, types and drags for as long as we like, made more than 700 000 steps. These are the errors it led to:
+
+- **A session could get the values of another one.** With a session window open, Ctrl+Shift+N or Ctrl+Shift+O opened a second one over it. Saving the upper one wrote the values of the lower one into it. Two windows with the same fields can no longer be open together.
+- **Shortcuts reached the terminals behind an open window.** Ctrl+Shift+W, for example, closed the terminal there. An open window now has the keyboard for itself.
+- **A very large number in Columns or Rows closed the whole program,** again each time the session was opened. Sizes, scrollback and keepalive now have limits. A session that is already saved this way opens again.
+- **A port that does not exist** is explained in plain words.
+- **Search with Regex:** an unfinished expression such as `(` gets a hint. Before, it failed again with each new line of output.
+- **Search works in very long lines,** such as JSON of a megabyte without a line break. With a full scrollback it could go round for ever and use up the memory.
+- **A connection that fails inside DVSynq** says so. The tab could stay on "connecting".
+- **Command builder:** "All tasks" works in the command window too.
+- **Work in the background** can no longer be dropped halfway by Python, and its errors are written to the log.
+- Buttons whose window was closed in the meantime no longer show a strange message.
+
+## 1.11.0 (2026-12-31)
+
+**Small movements that show what happens, and press and hold for what cannot be undone.**
+
+- **Press and hold to delete.** Sessions, folders, files, documents, tunnels, snippets, your own APIs and the command history are deleted only after you hold the button, or Enter, for a moment. A click, or Enter pressed once too often, does nothing. Snippets were deleted without any question before.
+- **Press and hold to approve a NOT SAFE command** of the AI. Reject is still one click.
+- **The mark of the current tab glides** to the next one: terminals, panels and the pages of a window.
+- **Menus and windows open from the place you clicked.**
+- **The box at the top grows** when you use it, and so do the search boxes in windows.
+- **Grey lines** stand where files, Kubernetes answers and documents will appear, until the data takes over.
+- **A button shows its progress** while it works. For uploads and downloads it shows how far they are.
+- **Switches** are squeezed as they move, **main buttons** lean a little towards the mouse, **dragged panels and sessions** tilt with their speed.
+- **The pin fills up** when you pin a session or a snippet. A pin stands beside each session under the mouse: one click is enough.
+- **Help:** a command that you chose quickly in the search stays open. The texts of Help, when they came a moment later, threw it away.
+- **One switch for all of it:** Settings → General → Motion: as Windows, on or off. The text of the terminal never moves.
+
 ## 1.10.2 (2026-12-31)
 
 **An important correction of the production question. Please update.**

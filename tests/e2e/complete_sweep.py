@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[2]
 for d in (ROOT / "tests", Path(__file__).resolve().parent, ROOT):
     sys.path.insert(0, str(d))
 
+from hold import held  # noqa: E402
 from aiohttp import web  # noqa: E402
 from test_agent_chat import Model  # noqa: E402
 from ui_sweep import PW, Sweep  # noqa: E402
@@ -91,7 +92,7 @@ async def run(out: Path, only: str = ""):
     async with async_playwright() as p:
         chrome = shutil.which("google-chrome") or shutil.which("chromium")
         b = await (p.chromium.launch(executable_path=chrome, args=["--no-sandbox", "--auto-accept-this-tab-capture", "--use-fake-ui-for-media-stream"]) if chrome else p.chromium.launch())
-        ctx = await b.new_context(viewport={"width": 1500, "height": 920}, accept_downloads=True)
+        ctx = await held(await b.new_context(viewport={"width": 1500, "height": 920}, accept_downloads=True))
         await ctx.grant_permissions(["clipboard-read", "clipboard-write"])
         W.pg = pg = await ctx.new_page()
         pg.set_default_timeout(9000)
@@ -1246,7 +1247,7 @@ async def run(out: Path, only: str = ""):
             ids = set(await js("[...document.querySelectorAll('.modal [id^=s-], .modal [id^=a-]')].filter(e => ['INPUT','SELECT','TEXTAREA'].includes(e.tagName)).map(e => e.id)"))
             text = {"s-user": "opsuser", "s-ka": "17", "s-putty": "C:\\Tools\\putty.exe", "s-winscp": "C:\\Tools\\WinSCP.exe", "s-font": "DejaVu Sans Mono", "s-fs": "16", "s-sb": "7000",
                     "a-model": "m", "a-url": url, "a-temp": "0.5", "a-maxtok": "900", "a-steps": "31", "a-maxout": "12000", "a-proxy": "", "a-ca": "", "a-to": "120", "a-dang": "nuke-it", "a-safe": "mytool status"}
-            sel = {"s-hostkeys": "ask", "s-tabcolors": "folder", "s-proto": "telnet", "a-mode": "auto"}
+            sel = {"s-hostkeys": "ask", "s-motion": "off", "s-tabcolors": "folder", "s-proto": "telnet", "a-mode": "auto"}
             boxes = [x for x in ids if await js(f"document.querySelector('#{x}').type") == "checkbox" and x not in ("a-free", "a-tools", "a-on")]
             other = {"s-theme", "s-termtheme", "a-prov", "a-key", "a-client", "a-project", "a-secret", "a-tenant", "a-account", "a-client-file", "a-mq", "a-free", "a-tools", "a-on"}
             S(r, "the test knows every setting", ids <= set(text) | set(sel) | set(boxes) | other, ids - set(text) - set(sel) - set(boxes) - other)
@@ -1935,9 +1936,11 @@ async def run(out: Path, only: str = ""):
             await js(f"S.selected = null; colourPicker(S.tabs.get('{t.id}'))")
             await pg.evaluate("(() => { const c = document.querySelector('#cp-custom'); c.value = '#123456'; c.onchange({target: c}); })()")
             S(r, "Tab colour: own colour", await until(lambda: t.color == "#123456"), t.color)
+            await W.close_modal()
             await js(f"colourPicker(S.tabs.get('{t.id}'))")
             await click("#cp-none")
             S(r, "Tab colour: none", await until(lambda: not t.color), t.color)
+            await W.close_modal()
             await js(f"colourPicker(S.tabs.get('{t.id}'))")
             await click("#cp-auto")
             S(r, "Tab colour: automatic", await until(lambda: t.color), t.color)

@@ -25,6 +25,7 @@ for d in (ROOT / "tests", Path(__file__).resolve().parent, ROOT):
 os.environ.setdefault("DVSYNQ_UI", "minimal")
 os.environ["BROWSER"] = "true"                                    # and "open this folder"
 webbrowser.open = lambda *a, **k: True                       # links of the Help menu
+from hold import held  # noqa: E402
 from ui_sweep import PW, Sweep, evidence_shots  # noqa: E402
 from dvsynq import __version__  # noqa: E402
 from dvsynq.__main__ import _free_port, start_server  # noqa: E402
@@ -49,7 +50,7 @@ async def run(out: Path):
     async with async_playwright() as p:
         chrome = shutil.which("google-chrome") or shutil.which("chromium")
         b = await (p.chromium.launch(executable_path=chrome, args=["--no-sandbox"]) if chrome else p.chromium.launch())
-        ctx = await b.new_context(viewport={"width": 1600, "height": 900})
+        ctx = await held(await b.new_context(viewport={"width": 1600, "height": 900}))
         W.pg = pg = await ctx.new_page()
         js, errors, asked, answers = pg.evaluate, [], [], []
         pg.on("pageerror", lambda e: errors.append(str(e)))

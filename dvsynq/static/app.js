@@ -30,7 +30,8 @@ function toast(msg, level = "info", link = "", ms = 6000) {
   $("#toasts").append(t);
   setTimeout(() => t.remove(), level === "error" || link ? ms * 2 : ms);
 }
-const guard = fn => async (...a) => { try { return await fn(...a); } catch (e) { toast(e.message, "error"); } };
+/** Runs a handler and shows its error. What fails only because its window was closed in the meantime is of no interest. */
+const guard = fn => async (...a) => { const done = working(a[0]), win = a[0] instanceof Event ? a[0].target.closest?.(".overlay") : null; let ok = false; try { const r = await fn(...a); ok = true; return r; } catch (e) { if (e instanceof TypeError) { if (win && !win.isConnected) return; console.error(e.stack); } toast(e.message, "error"); } finally { done(ok); } };
 
 // ------------------------------------------------------------------ WebSocket
 let ws, wsRetry = 0;
@@ -167,6 +168,7 @@ function termTheme() {
 darkMQ && darkMQ.addEventListener && darkMQ.addEventListener("change", () => S.settings && S.settings.theme === "system" && applySettings());
 let settingsShown = "", viewShown = "";
 function applySettings() {
+  Motion.apply(S.settings.motion);
   const st = S.settings, app = resolvedAppTheme(), { ai, info_hide, info_line, tree_hosts, futuristic, ...look } = st;
   const all = JSON.stringify(st) + app + !!forcedMQ?.matches, view = JSON.stringify(look) + app;      // a change arrives twice, as the answer and as news to all windows: draw it once
   if (all === settingsShown) return;
@@ -406,7 +408,7 @@ function renderTabbar() {
     bar.append(el); paintTab(t, el);
     if (focused?.dataset.tid === id) el.querySelector(part).focus({preventScroll:true});
   }
-  bar.scrollLeft = scroll;
+  bar.scrollLeft = scroll; glideFrom("tabs", $(".tab.active", bar), S.active);
   if ((visible && !focused) || bar.dataset.current !== S.active) {
     bar.dataset.current = S.active || "";
     revealCurrent();
@@ -576,7 +578,7 @@ function renderSessions() {
   sessions.filter(s => !q || JSON.stringify([s.name, s.host, s.folder, s.username]).toLowerCase().includes(q))
     .forEach(s => node(s.folder).items.push(s));
   const row = (s, top) => `<div class="item${live.has(s.id) ? " live" : ""}${cur && cur === s.id ? " current" : ""}" draggable="true" data-sid="${s.id}"${top ? ' data-top="1"' : ""}>${sessionIcon(s)}<span class="nm">${esc(s.name)}</span>
-        ${s.pinned ? `<span class="pinned" title="Pinned">${icon("pin")}</span>` : ""}${s.protocol === "ssh" ? "" : `<span class="proto ${s.protocol}">${s.protocol.toUpperCase()}</span>`}<span class="meta">${esc(s.protocol === "serial" ? s.serial_port : s.protocol === "local" ? (s.shell || "") : s.host || "")}</span></div>`;
+        <button class="pinb${s.pinned ? " pinned" : ""}" data-pin tabindex="-1" title="${s.pinned ? "Unpin" : "Pin to the top"}" aria-pressed="${!!s.pinned}">${pinMark(s.pinned, s.id)}</button>${s.protocol === "ssh" ? "" : `<span class="proto ${s.protocol}">${s.protocol.toUpperCase()}</span>`}<span class="meta">${esc(s.protocol === "serial" ? s.serial_port : s.protocol === "local" ? (s.shell || "") : s.host || "")}</span></div>`;
   const build = (n, depth) => {
     let h = "";
     for (const [name, c] of Object.entries(n.children).sort((a, b) => a[0].localeCompare(b[0]))) {
@@ -594,10 +596,11 @@ function renderSessions() {
 }
 $("#sess-filter").oninput = renderSessions;
 $("#sess-tree").addEventListener("click", e => {
+  const pin = e.target.closest("[data-pin]"); if (pin) return void pinSession(findSession(pin.closest(".item").dataset.sid));
   const row = e.target.closest(".folder>.row");
   if (row) { const f = row.parentElement.dataset.folder; S.expanded.has(f) ? S.expanded.delete(f) : S.expanded.add(f); renderSessions(); }
 });
-$("#sess-tree").addEventListener("dblclick", e => { const it = e.target.closest(".item"); if (it) openSession(it.dataset.sid); });
+$("#sess-tree").addEventListener("dblclick", e => { if (e.target.closest("[data-pin]")) return; const it = e.target.closest(".item"); if (it) openSession(it.dataset.sid); });
 $("#sess-tree").addEventListener("contextmenu", e => {
   e.preventDefault();
   const it = e.target.closest(".item"), fo = e.target.closest(".folder");
@@ -607,7 +610,7 @@ $("#sess-tree").addEventListener("contextmenu", e => {
     ["Expand all folders", expandAllSessions],
     ["Collapse all folders", () => { S.expanded.clear(); renderSessions(); }]]);
 });
-$("#sess-tree").addEventListener("dragstart", e => { const it = e.target.closest(".item"); if (it) e.dataTransfer.setData("sid", it.dataset.sid); });
+$("#sess-tree").addEventListener("dragstart", e => { const it = e.target.closest(".item"); if (it) { e.dataTransfer.setData("sid", it.dataset.sid); dragCard(e, $("svg", it).outerHTML + esc($(".nm", it).textContent)); } });
 $("#sess-tree").addEventListener("dragover", e => { const f = e.target.closest(".folder>.row, #sess-tree"); if (f) { e.preventDefault(); } });
 $("#sess-tree").addEventListener("drop", guard(async e => {
   e.preventDefault();
@@ -631,7 +634,7 @@ function sessionMenu(e, s) {
     ["Copy as ssh command", () => { clipWrite(`ssh ${s.port && s.port !== 22 ? "-p " + s.port + " " : ""}${s.username ? s.username + "@" : ""}${s.host}`); toast("Copied", "ok"); }],
     ["Ask AI about this host", () => askAgent(`Open session "${s.name}" and give me a quick health overview (uptime, disk, memory, failed services, and Kubernetes status if kubectl exists).`), "ai"],
     "-",
-    ["Delete   Del", guard(async () => { if (confirm(`Delete session "${s.name}"?`)) await api(`/api/sessions/${s.id}`, { method: "DELETE" }); })],
+    ["Delete   Del", guard(async () => { if (await holdAsk(`Delete session "${s.name}"?`)) await api(`/api/sessions/${s.id}`, { method: "DELETE" }); })],
   ], false);
 }
 function folderMenu(e, f) {
@@ -644,7 +647,7 @@ function folderMenu(e, f) {
     ["Icon…", () => folderIconDlg(f)],
     ["Rename…", guard(async () => { const n = prompt("New folder path", f); if (n) await post("/api/folders", { action: "rename", path: f, new_path: n }); })],
     ["Delete folder (keep sessions)", guard(async () => post("/api/folders", { action: "delete", path: f }))],
-    ["Delete folder AND sessions", guard(async () => { if (confirm(`Delete ${inside.length} sessions?`)) await post("/api/folders", { action: "delete", path: f, delete_sessions: true }); })],
+    ["Delete folder AND sessions", guard(async () => { if (await holdAsk(`Delete ${inside.length} sessions?\n${inside.slice(0, 12).map(x => x.name).join("\n")}${inside.length > 12 ? "\n…" : ""}`)) await post("/api/folders", { action: "delete", path: f, delete_sessions: true }); })],
   ], false);
 }
 const newFolder = guard(async (prefix = "") => { const p = prompt("Folder path (use / for nesting)", typeof prefix === "string" ? prefix : ""); if (p) await post("/api/folders", { action: "create", path: p }); });
@@ -744,8 +747,8 @@ function editSession(s, opt = {}) {
     <label></label><label class="chk"><input type="checkbox" id="f-nobp" ${d.no_bracketed_paste ? "checked" : ""}> disable bracketed paste mode</label>
     <label></label><label class="chk"><input type="checkbox" id="f-rtitle" ${d.remote_title ? "checked" : ""}> let the server set the tab title (xterm title sequence)</label>`)}
   ${pane("window", `<h4>Options controlling the window</h4>
-    <label>Columns</label><input id="f-cols" type="number" min="0" value="${d.cols || 0}">
-    <label>Rows</label><input id="f-rows" type="number" min="0" value="${d.rows || 0}">
+    <label>Columns</label><input id="f-cols" type="number" min="0" max="1000" value="${d.cols || 0}">
+    <label>Rows</label><input id="f-rows" type="number" min="0" max="200" value="${d.rows || 0}">
     <label></label><span class="small">0 × 0 = the terminal fits the tab (like PuTTY "change the number of rows and columns").</span>
     <label>Lines of scrollback</label><div class="row"><input id="f-sb" type="number" min="0" max="1000000" style="width:140px" value="${d.scrollback || st.scrollback}"><button type="button" data-go="max" data-of="f-sb">Max</button><span class="small">global: ${st.scrollback.toLocaleString()}</span></div>
     <label>Window title</label><input id="f-wt" value="${esc(d.window_title || "")}" placeholder="(session name)">`)}
@@ -855,8 +858,8 @@ function editSession(s, opt = {}) {
     const load = () => { const x = picked(); if (!x) return toast("Pick a saved session", "warn"); root.closest(".overlay").remove(); editSession(x, { cat: "session" }); };
     $("#f-sload").onclick = load; $("#f-slist").ondblclick = load;
     if (live) { $("#f-sload").disabled = true; $("#f-sload").title = "Close Change Settings and use the session list to load another session"; }
-    $("#f-ssave").onclick = guard(async () => { const r = await saveSess(); d.id = r.id; toast(`Saved "${r.name}"`, "ok"); setTimeout(fillList, 300); });
-    $("#f-sdel").onclick = guard(async () => { const x = picked(); if (!x) return toast("Pick a saved session", "warn"); if (!confirm(`Delete saved session "${x.name}"?`)) return; await api(`/api/sessions/${x.id}`, { method: "DELETE" }); S.state.sessions.sessions = S.state.sessions.sessions.filter(y => y.id !== x.id); fillList(); });
+    $("#f-ssave").onclick = guard(async () => { const r = await saveSess(); d.id = r.id; toast(`Saved "${r.name}"`, "ok"); setTimeout(() => root.isConnected && fillList(), 300); });
+    $("#f-sdel").onclick = guard(async () => { const x = picked(); if (!x) return toast("Pick a saved session", "warn"); if (!await holdAsk(`Delete saved session "${x.name}"?`)) return; await api(`/api/sessions/${x.id}`, { method: "DELETE" }); S.state.sessions.sessions = S.state.sessions.sessions.filter(y => y.id !== x.id); fillList(); });
     $("#f-reconnect2").onchange = e => { $("#f-reconnect").checked = e.target.checked; };
     $("#f-reconnect").onchange = e => { $("#f-reconnect2").checked = e.target.checked; };
     api("/api/ssh_algorithms").then(a => { const f = (id, l) => { const el = $("#" + id); if (el) el.textContent = l.join("  ·  "); }; f("f-akex", a.kex); f("f-acip", a.ciphers); f("f-amac", a.macs); f("f-ahk", a.hostkeys); }).catch(() => { });
@@ -976,12 +979,17 @@ function menu(e, items, keys = true) {                 // keys: false when the e
   underlineKeys($$(":scope > div", m));
   m.classList.remove("hidden");
   const x = Math.min(e.clientX, innerWidth - m.offsetWidth - 8), y = Math.min(e.clientY, innerHeight - m.offsetHeight - 8);
-  m.style.left = x + "px"; m.style.top = y + "px";
+  m.style.left = x + "px"; m.style.top = y + "px"; growFrom(m, e.clientX, e.clientY);
 }
 document.addEventListener("click", e => { if (!e.target.closest("#ctxmenu")) $("#ctxmenu").classList.add("hidden"); });
+/** Two windows with the same fields cannot be open together: one would read and save the values of the other. The open one stays. */
+class WindowIsOpen extends Error { }
+for (const ev of ["error", "unhandledrejection"]) addEventListener(ev, e => { const x = e.error || e.reason; if (x instanceof WindowIsOpen) { e.preventDefault(); toast(x.message, "warn"); } });
 function modal(title, html, buttons = [], opt = {}) {
   const ov = document.createElement("div"); ov.className = "overlay";
   ov.innerHTML = `<div class="modal ${opt.wide ? "wide" : ""} ${opt.cls || ""}"><div class="mh">${title}<span class="grow"></span><button class="icon" data-close>✕</button></div><div class="mb">${html}</div>${buttons.length ? `<div class="mf"></div>` : ""}</div>`;
+  const open = $$("[id]", ov).map(x => document.getElementById(x.id)?.closest("#modal-root .overlay")).find(Boolean);
+  if (open) { open.firstElementChild.classList.remove("nudge"); void open.offsetWidth; open.firstElementChild.classList.add("nudge"); throw new WindowIsOpen(`Close "${$(".mh", open).innerText.split("\n")[0].trim()}" first. Both windows use the same fields`); }
   const before = document.activeElement;
   const close = () => { if (opt.stay?.()) return; ov.remove(); opt.onclose && opt.onclose(); if (before?.isConnected && before !== document.body && (!document.activeElement || document.activeElement === document.body)) before.focus({ preventScroll: true }); };      // the focus goes back to where it was
   ov.addEventListener("mousedown", e => { if (e.target === ov) close(); });
@@ -989,11 +997,11 @@ function modal(title, html, buttons = [], opt = {}) {
   for (const [label, cls, fn, ai] of buttons) {
     if (ai && !aiOn()) continue;
     const b = document.createElement("button"); b.className = "btn " + cls; b.textContent = label;
-    b.onclick = async () => { b.disabled = true; try { if (await fn(ov)) close(); } catch (e) { toast(e.message, "error"); } b.disabled = false; };
+    b.onclick = async () => { const done = working(b); b.disabled = true; try { if (await fn(ov)) close(); } catch (e) { toast(e.message, "error"); } b.disabled = false; done(); };
     $(".mf", ov).append(b);
   }
   ov.addEventListener("keydown", e => { if (e.key === "Escape") close(); });
-  $("#modal-root").append(ov);
+  $("#modal-root").append(ov); growWindow(ov.firstElementChild);
   opt.onopen && opt.onopen(ov);
   setTimeout(() => { if (!ov.contains(document.activeElement)) { const f = ov.querySelector("input:not([type=hidden]):not([type=checkbox]),textarea,select"); f && f.focus(); } }, 0);
   return { el: ov, close };
@@ -1139,6 +1147,7 @@ function globalShortcut(e) {
   return false;
 }
 document.addEventListener("keydown", e => {
+  if ($("#modal-root .overlay")) { if (e.ctrlKey && e.shiftKey && /^[ntwp]$/i.test(e.key)) e.preventDefault(); return; }        // an open window has the keyboard: nothing behind it is closed, copied or changed
   if (e.altKey && !e.ctrlKey && !e.shiftKey && /^Digit[1-9]$/.test(e.code)) { const id = S.order[+e.code.slice(5) - 1]; if (id) { e.preventDefault(); activate(id); } return; }
   if (e.ctrlKey && e.shiftKey && !e.target.closest(".xterm")) globalShortcut(e);
   else if (e.ctrlKey && e.key === "Tab" && !e.target.closest(".xterm")) { e.preventDefault(); cycleTab(e.shiftKey ? -1 : 1); }
@@ -1233,7 +1242,7 @@ function renderSnippets() {
   const groups = {};
   S.state.snippets.filter(s => !q || (s.name + s.command + s.folder).toLowerCase().includes(q)).forEach(s => (groups[s.folder || "General"] ||= []).push(s));
   box.innerHTML = Object.keys(groups).sort().map(g => `<div class="folder ${S.collapsed.has("sn:" + g) && !q ? "collapsed" : ""}" data-g="${esc(g)}"><div class="row">📁 <b>${esc(g)}</b> <span class="muted small">${groups[g].length}</span></div><div class="children">` +
-    groups[g].map(s => `<div class="item" data-id="${s.id}" title="${esc(s.command)}"><span>${s.pinned ? "★" : "☆"}</span><span>${esc(s.name)}</span><span class="meta" data-risk>${esc(s.command)}</span></div>`).join("") + `</div></div>`).join("");
+    groups[g].map(s => `<div class="item" data-id="${s.id}" title="${esc(s.command)}"><button class="pinb" data-pin title="${s.pinned ? "Unpin from the button bar" : "Pin to the button bar"}" aria-pressed="${!!s.pinned}">${pinMark(s.pinned, s.id)}</button><span>${esc(s.name)}</span><span class="meta" data-risk>${esc(s.command)}</span></div>`).join("") + `</div></div>`).join("");
 }
 $("#snip-filter").oninput = renderSnippets;
 $("#snip-list").addEventListener("click", e => {
@@ -1241,7 +1250,7 @@ $("#snip-list").addEventListener("click", e => {
   if (row) { const g = "sn:" + row.parentElement.dataset.g; S.collapsed.has(g) ? S.collapsed.delete(g) : S.collapsed.add(g); return renderSnippets(); }
   const it = e.target.closest(".item"); if (!it) return;
   const sn = S.state.snippets.find(s => s.id === it.dataset.id);
-  if (e.target.textContent === "★" || e.target.textContent === "☆") { sn.pinned = !sn.pinned; return saveSnippets(); }
+  if (e.target.closest("[data-pin]")) { sn.pinned = !sn.pinned; pouring = sn.pinned ? sn.id : ""; return saveSnippets(); }
   runSnippet(sn, e.shiftKey ? "selected" : "active");
 });
 $("#snip-list").addEventListener("contextmenu", e => {
@@ -1250,7 +1259,7 @@ $("#snip-list").addEventListener("contextmenu", e => {
   menu(e, [["Send to active", () => runSnippet(sn, "active")], ["Send to selected", () => runSnippet(sn, "selected")], ["Send to all", () => runSnippet(sn, "all")],
     ["Ask AI to run & explain", () => askAgent(`Run snippet "${sn.name}" (${sn.command}) on the active tab and explain the result.`), "ai"],
     ["Edit…", () => editSnippet(sn)], [sn.pinned ? "Unpin from button bar" : "Pin to button bar", () => { sn.pinned = !sn.pinned; saveSnippets(); }],
-    ["Delete", () => { S.state.snippets = S.state.snippets.filter(x => x !== sn); saveSnippets(); }]]);
+    ["Delete", async () => { if (!await holdAsk(`Delete the snippet "${sn.name}"?\n${sn.command}`)) return; S.state.snippets = S.state.snippets.filter(x => x !== sn); saveSnippets(); }]]);
 });
 $("#btn-new-snippet").onclick = () => editSnippet({});
 const saveSnippets = guard(async () => { await post("/api/snippets", { snippets: S.state.snippets }); renderSnippets(); renderButtonBar(); });
@@ -1326,7 +1335,7 @@ $("#tunnel-list").addEventListener("click", guard(async e => {
   if (a === "diagnose") diagnoseTunnel(id);
   if (a === "ai") askAgent(`Tunnel "${t.name}" (id ${id}) has a problem. Run diagnose_tunnel, explain the root cause and which port/config is right, propose fixes with impact, and ask me before applying anything.`);
   if (a === "edit") editTunnel(t);
-  if (a === "del" && confirm("Delete tunnel?")) await api(`/api/tunnels/${id}`, { method: "DELETE" });
+  if (a === "del" && await holdAsk("Delete tunnel?")) await api(`/api/tunnels/${id}`, { method: "DELETE" });
   refreshTunnels();
 }));
 $("#btn-new-tunnel").onclick = () => editTunnel({});
@@ -1367,9 +1376,9 @@ async function diagnoseTunnel(id, failed = "") {
         ${(f.impact || []).map(i => `<div class="imp">⚠ ${esc(i)}</div>`).join("")}
         <div style="text-align:right"><button class="btn primary" data-fix="${esc(f.id)}">Apply this fix</button></div></div>`).join("")}` : ""}`;
     $(".mb", m.el).innerHTML = body;
-    $(".mb", m.el).insertAdjacentHTML("beforeend", `<div style="text-align:right;margin-top:8px"><button class="btn ai-only" id="dg-ai">✦ Let the AI agent handle it</button> <button class="btn" id="dg-mop">📋 MOP of these fixes</button></div>`);
-    $("#dg-ai", m.el).onclick = () => { m.close(); askAgent(`Tunnel id ${id}: Tunnel Doctor found: ${d.root_causes.join(" | ") || "no root cause"}. Re-run diagnose_tunnel, explain, recommend the right ports/config, and ask me before applying fixes.`); };
-    $("#dg-mop", m.el).onclick = () => { m.close(); askAgent(`Create a MOP (txt + pdf) to fix tunnel id ${id} based on diagnose_tunnel results: pre-checks, each fix as a step with literal commands, impact, expected result and rollback.`); };
+    $(".mb", m.el).insertAdjacentHTML("beforeend", `<div style="text-align:right;margin-top:8px"><button class="btn ai-only" data-dg="ai">✦ Let the AI agent handle it</button> <button class="btn" data-dg="mop">📋 MOP of these fixes</button></div>`);
+    $("[data-dg=ai]", m.el).onclick = () => { m.close(); askAgent(`Tunnel id ${id}: Tunnel Doctor found: ${d.root_causes.join(" | ") || "no root cause"}. Re-run diagnose_tunnel, explain, recommend the right ports/config, and ask me before applying fixes.`); };
+    $("[data-dg=mop]", m.el).onclick = () => { m.close(); askAgent(`Create a MOP (txt + pdf) to fix tunnel id ${id} based on diagnose_tunnel results: pre-checks, each fix as a step with literal commands, impact, expected result and rollback.`); };
     $$("[data-fix]", m.el).forEach(b => b.onclick = guard(async () => {
       const f = d.fixes.find(x => x.id === b.dataset.fix);
       if (!confirm(`Apply "${f.title}"?\n\n${f.command ? `This command runs in a terminal you can see:\n${f.command}\n\n` : ""}${(f.impact || []).join("\n")}`)) return;
@@ -1412,7 +1421,7 @@ async function renderSftp() {
   const t = S.sftp.tab && S.tabs.get(S.sftp.tab);
   $("#sftp-tab").textContent = t ? t.info.title : "";
   if (!t || !t.info.supports_sftp) { box.innerHTML = `<p class="muted" style="padding:10px">Activate a connected SSH tab to browse files.</p>`; return; }
-  box.innerHTML = `<p style="padding:10px"><span class="spinner"></span></p>`;
+  skeleton(box, 9, "Reading the folder");
   try {
     const d = await api(`/api/sftp/${t.id}/list?path=${encodeURIComponent(S.sftp.path)}${via('&')}`);
     if (ask !== sftpAsk) return;
@@ -1450,7 +1459,7 @@ $("#sftp-list").addEventListener("click", guard(async e => {
     renderSftp();
   }
   if (a === "chmod") { const m = prompt("Octal mode", "644"); if (m) { await post(`/api/sftp/${tid}/op${via('?')}`, { action: "chmod", path: p, new_path: m }); renderSftp(); } }
-  if (a === "del" && confirm(`Delete ${p}?`)) { await post(`/api/sftp/${tid}/op${via('?')}`, { action: tr.dataset.d === "1" ? "rmdir" : "delete", path: p }); renderSftp(); }
+  if (a === "del" && await holdAsk(`Delete ${p}?`)) { await post(`/api/sftp/${tid}/op${via('?')}`, { action: tr.dataset.d === "1" ? "rmdir" : "delete", path: p }); renderSftp(); }
 }));
 $("#sftp-up").onclick = () => { S.sftp.path = S.sftp.path.replace(/\/[^/]*$/, "") || "/"; renderSftp(); };
 $("#sftp-refresh").onclick = renderSftp;
@@ -1517,6 +1526,7 @@ async function kbSearch() {
   const q = $("#kb-q").value.trim(), box = $("#kb-results");
   kbStats();
   if (!q) {
+    skeletonIfEmpty(box, 5);
     const docs = await api("/api/kb/docs");
     if (seq !== kbSeq) return;  // a newer search finished first
     box.innerHTML = docs.map(d => `<div class="kbhit" data-doc="${esc(d.doc)}"><b>${KB_ICON[d.ext] || "📄"} ${esc(d.title)}</b> <span class="src ${d.source}">${d.source}</span>${d.ocr ? ` <span class="src ocr" title="text recognised locally (OCR)">OCR</span>` : ""} <span class="muted small">${d.sections} passages</span>${d.error ? `<div class="err-text small">⚠ ${esc(d.error)}</div>` : ""}</div>`).join("");
@@ -1541,7 +1551,7 @@ async function openKbDoc(doc, line = 0) {
   const btns = [];
   if (bin) btns.push(["Open original " + d.ext, "", () => { window.open(`/api/kb/doc?doc=${encodeURIComponent(doc)}&raw=1`); }]);
   if (del) btns.push(["Check as MOP", "", () => { mopCheck(doc); return true; }]);
-  if (del) btns.push(["Delete", "danger", async () => { if (confirm("Delete this document?")) { await post("/api/kb", { action: "delete", doc }); kbSearch(); return true; } }]);
+  if (del) btns.push(["Delete", "danger", async () => { if (await holdAsk("Delete this document?")) { await post("/api/kb", { action: "delete", doc }); kbSearch(); return true; } }]);
   modal(`${KB_ICON[d.ext] || "📄"} ${esc(d.name)} <span class="muted small">${esc(doc)}</span>`, body, btns, { wide: true, onopen: ov => { const el = line && ($("#kbl-" + line, ov) || kbPlace(ov, d.content, line)); el && el.scrollIntoView({ block: "center" }); } });
 }
 /** The place of a line in a Markdown page that is shown formatted: the smallest element with its text. */
@@ -1578,6 +1588,7 @@ $("#kb-reindex").onclick = guard(async () => { const r = await post("/api/kb", {
 
 // ---- Documents
 async function renderDocs() {
+  skeletonIfEmpty($("#docs-list"), 4);
   const docs = await api("/api/documents");
   const groups = {};
   docs.forEach(d => (groups[d.name.replace(/\.[^.]+$/, "")] ||= []).push(d));
@@ -1592,7 +1603,7 @@ $("#docs-list").addEventListener("click", guard(async e => {
   if (e.target.dataset.check) mopCheck("document:" + e.target.dataset.check);
   if (o) window.open(`/api/documents/${encodeURIComponent(o)}?inline=${/\.(html|pdf|txt|md)$/.test(o) ? 1 : ""}`);
   if (dl) S.docGroups[dl].forEach((f, i) => setTimeout(() => window.open(`/api/documents/${encodeURIComponent(f.name)}`), i * 300));
-  if (del && confirm("Delete all formats of this document?")) { for (const f of S.docGroups[del]) await api(`/api/documents/${encodeURIComponent(f.name)}`, { method: "DELETE" }); renderDocs(); }
+  if (del && await holdAsk("Delete all formats of this document?")) { for (const f of S.docGroups[del]) await api(`/api/documents/${encodeURIComponent(f.name)}`, { method: "DELETE" }); renderDocs(); }
 }));
 $("#docs-new").onclick = () => newMop();
 $("#docs-new-cs") && ($("#docs-new-cs").onclick = () => newCheatsheet());
@@ -1852,7 +1863,7 @@ $("#agent-history").onclick = guard(async () => {
     const id = e.target.closest("[data-cid]")?.dataset.cid, c = d.items.find(x => x.id === id), b = e.target.closest("button"); if (!c || !b) return;
     if ("load" in b.dataset) { const r = await post("/api/agent/conversations", { action: "load", id }); m.close(); restoreChat(r); }
     if ("star" in b.dataset) await op({ action: "star", id, starred: !c.starred });
-    if ("del" in b.dataset && confirm(`Delete "${c.title}"?`)) await op({ action: "delete", id });
+    if ("del" in b.dataset && await holdAsk(`Delete "${c.title}"?`)) await op({ action: "delete", id });
     if ("ren" in b.dataset) {
       const inp = document.createElement("input"); inp.value = c.title; inp.maxLength = 120; inp.style.width = "100%"; b.closest("tr").cells[0].replaceChildren(inp); inp.focus(); inp.select();
       inp.onkeydown = guard(async k => { if (k.key === "Escape") { k.stopPropagation(); draw(); } if (k.key === "Enter" && inp.value.trim()) { k.preventDefault(); await op({ action: "rename", id, name: inp.value.trim() }); } });
@@ -2005,6 +2016,7 @@ function approvalCard(m) {
     wsSend({ t: "approve", id: m.id, ok, scope: edited ? "" : scope, feedback, edited: edited ? { command: ta.value } : ok && ses?.length > 1 ? { sessions: $$(".seslist input:checked", d).map(x => x.value) } : null });
     settleCard(m.id, ok ? "approved" : scope || "rejected", feedback || (edited ? "Edited. The new command is checked again." : ""));
   };
+  if (m.risk === "dangerous") $$('[data-ok="1"]', d).forEach(b => holdButton(b, "approve this command"));
   if (ses?.length > 1) $(".seslist", d).onchange = () => { const n = $$(".seslist input:checked", d).length, b = $(".row [data-ok='1']", d); b.disabled = !n; b.textContent = n ? `Open ${n} session${n > 1 ? "s" : ""}` : "Open"; };
   if (ta) ta.addEventListener("input", () => { const ed = ta.value !== args.command; $$(".aps", d).forEach(x => x.classList.toggle("stale", ed)); d.classList.toggle("edited", ed); });
   d.onclick = e => {
@@ -2334,6 +2346,7 @@ function settingsDlg() {
     <label>Window layout</label><div><button class="btn" type="button" id="s-resetview">⟲ Reset view to default</button> <span class="muted small">panels, docks, sizes and floating windows (Ctrl+Shift+0)</span></div>
     <label></label><label class="chk"><input type="checkbox" id="s-minimal" ${st.start_minimal !== false ? "checked" : ""}> always start in the slim view</label>
     <label></label><label class="chk"><input type="checkbox" id="s-treehosts" ${st.tree_hosts ? "checked" : ""}> always show host/IP in the session tree</label>
+    <label>Motion</label><select id="s-motion">${[["auto", "As Windows (Settings → Accessibility → Visual effects)"], ["on", "On: tabs glide, menus grow from the click, buttons show progress"], ["off", "Off: nothing moves"]].map(([k, l]) => `<option value="${k}" ${(st.motion || "auto") === k ? "selected" : ""}>${l}</option>`).join("")}</select>
     <label></label><label class="chk"><input type="checkbox" id="s-hover" ${st.hover_help !== false ? "checked" : ""}> hover help: explain a button or option when the mouse rests on it (Shift+F1 for the selected one)</label>
     <label>Default protocol</label><select id="s-proto"><option>ssh</option><option>telnet</option><option>serial</option><option>local</option></select>
     <label>Default username</label><input id="s-user" value="${esc(st.default_username)}">
@@ -2609,7 +2622,7 @@ function settingsDlg() {
         invalidate();
         const current = revision;
         picker.classList.remove("hidden");
-        list.textContent = "Loading…";
+        skeleton(list, 5);
         const r = await api("/api/ai/models", {body: draft(), throws: false});
         if (revision !== current || !prov.isConnected) return;
         if (r.error) { list.textContent = r.error + " You can enter the model manually."; return; }
@@ -2628,7 +2641,7 @@ function settingsDlg() {
     const v = id => $("#" + id).value, c = id => $("#" + id).checked;
     const rules = $$("#hl-rows .hl-row").map(r => ({ pattern: $(".p", r).value, color: $(".c", r).value, ignore_case: $(".i", r).checked, enabled: $(".e", r).checked })).filter(r => r.pattern);
     const body = {
-      futuristic: c("s-future"), info_line: c("s-info"), start_minimal: c("s-minimal"), tree_hosts: c("s-treehosts"), hover_help: c("s-hover"), prod_guard: c("s-prodguard"), host_keys: v("s-hostkeys"), theme: v("s-theme"), term_theme: v("s-termtheme"), tab_colors: v("s-tabcolors"), default_protocol: v("s-proto"), default_username: v("s-user"), keepalive_seconds: +v("s-ka"), restore_last_layout: c("s-restore"),
+      futuristic: c("s-future"), info_line: c("s-info"), start_minimal: c("s-minimal"), tree_hosts: c("s-treehosts"), hover_help: c("s-hover"), motion: v("s-motion"), prod_guard: c("s-prodguard"), host_keys: v("s-hostkeys"), theme: v("s-theme"), term_theme: v("s-termtheme"), tab_colors: v("s-tabcolors"), default_protocol: v("s-proto"), default_username: v("s-user"), keepalive_seconds: +v("s-ka"), restore_last_layout: c("s-restore"),
       sftp_auto_open: c("s-sftp"), show_latency: c("s-latency"), confirm_close_tab: c("s-confirm"), log_all_sessions: c("s-logall"), log_timestamps: c("s-logts"), mop_to_memory: c("s-mopmem"), cheatsheet_to_memory: c("s-csmem"), putty_path: v("s-putty"), winscp_path: v("s-winscp"),
       font_family: v("s-font"), font_size: +v("s-fs"), scrollback: Math.max(1000, Math.min(+v("s-sb") || 100000, 1000000)), cursor_blink: c("s-blink"), copy_on_select: c("s-cos"), right_click_paste: c("s-rcp"),
       highlight_enabled: c("s-hl"), highlight_rules: rules,

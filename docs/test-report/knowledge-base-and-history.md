@@ -84,7 +84,7 @@
 
 ## TC-235 Documents: corner cases
 
-**✅ Passed** · 8.1 s
+**✅ Passed** · 8.4 s
 
 **Steps**
 
@@ -110,7 +110,7 @@
 
 ## TC-236 Live folder sync: drop, edit, delete
 
-**✅ Passed** · 6.1 s
+**✅ Passed** · 6.3 s
 
 **Steps**
 
@@ -240,7 +240,7 @@
 **Checked results**
 
 - ✅ all uploaded documents still indexed after restart
-- ✅ restart re-index 40 ms using cached PDF/Office text
+- ✅ restart re-index 39 ms using cached PDF/Office text
 - ✅ same answer after restart
 
 ![TC-243: Persistence across restart (extraction cache reused)](images/tc-243.webp)
@@ -349,7 +349,7 @@
 
 ## TC-250 Odd / no extensions: .bak .cfg .conf .log.1 .out .nfo .text .config hosts
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -406,7 +406,7 @@
 
 ## TC-253 Drop a Notepad++ file (UTF-16, no extension) into the KB folder
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -420,7 +420,7 @@
 
 ## TC-254 Upload images and scans: PNG, JPG photo, thin-font photo, GIF, BMP, WEBP, TIFF, tiny, huge, transparent, EXIF, blank, corrupt, scanned PDF
 
-**✅ Passed** · 33.4 s
+**✅ Passed** · 32.2 s
 
 **Steps**
 
@@ -428,7 +428,7 @@
 
 **Checked results**
 
-- ✅ 14 images / scanned docs uploaded and OCR'd in 32.6 s
+- ✅ 14 images / scanned docs uploaded and OCR'd in 31.3 s
 - ✅ terminal_screenshot.png: OCR text found by search (rank 1)
 - ✅ whiteboard_photo.jpg: OCR text found by search (rank 1)
 - ✅ whiteboard_thin_font.jpg: OCR text found by search (rank 1)
@@ -466,7 +466,7 @@
 
 ## TC-256 Restart: OCR results cached (no re-OCR), everything still searchable
 
-**✅ Passed** · 2.29 s
+**✅ Passed** · 2.26 s
 
 **Steps**
 
@@ -476,7 +476,7 @@
 
 **Checked results**
 
-- ✅ re-index after restart 2.29 s (13 images would take ~15 s to OCR again)
+- ✅ re-index after restart 2.26 s (13 images would take ~15 s to OCR again)
 - ✅ image + Notepad++ needles still found
 
 ![TC-256: Restart: OCR results cached (no re-OCR), everything still searchable](images/tc-256.webp)
@@ -499,7 +499,7 @@
 
 ## TC-258 Memory: command history in dvsynq.db (command bar, Flow, Kube, Transfer)
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 

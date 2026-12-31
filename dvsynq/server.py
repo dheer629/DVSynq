@@ -32,6 +32,7 @@ from .terminal_mgr import BRAIN, TabManager, VisibleShell
 from .transports import list_serial_ports
 from .tunnel_doctor import TabServer, apply_fix, diagnose, server_script
 from .tunnels import TunnelManager
+from .tasks import background
 
 STATIC = Path(__file__).parent / "static"
 
@@ -73,7 +74,7 @@ class App:
             return
         self._bg = [asyncio.ensure_future(self._latency_loop()), asyncio.ensure_future(self._layout_loop()),
                     # tunnels marked "start automatically" connect AFTER the window is up - never delay the start
-                    asyncio.ensure_future(self._autostart_later())]
+                    background(self._autostart_later())]
 
     async def _autostart_later(self) -> None:
         await asyncio.sleep(3)
@@ -1002,7 +1003,7 @@ def build_app(core: App) -> web.Application:
         if a == "close":
             core.tabs.close(t)
         elif a in ("reconnect", "password"):
-            asyncio.ensure_future(core.tabs.reconnect(t, b.get("password") or None))
+            background(core.tabs.reconnect(t, b.get("password") or None))
             if a == "password" and b.get("save") and core.store.find_session(t.session.get("id", "")):
                 s = core.store.find_session(t.session["id"])
                 s["save_password"] = True
@@ -2253,13 +2254,13 @@ def build_app(core: App) -> web.Application:
         elif t == "agent_queue":
             core.agent.queue_action(str(m.get("action", "")), str(m.get("id", "")), str(m.get("text", "")))
         elif t == "agent_regenerate":
-            asyncio.ensure_future(core.agent.edit(str(m.get("uid") or ""), m.get("text"), m.get("ui") or {}))
+            background(core.agent.edit(str(m.get("uid") or ""), m.get("text"), m.get("ui") or {}))
         elif t == "agent_version":
             core.agent.switch_version(str(m.get("uid", "")), int(m.get("index", -1)))
         elif t == "agent_stop":
             core.agent.stop()
         elif t == "agent_reset":
-            asyncio.ensure_future(agent_new())
+            background(agent_new())
         elif t == "approve":
             core.agent.answer_approval(m["id"], m.get("ok") is True, m.get("edited"),
                                        m.get("feedback") or "", m.get("scope") or "")

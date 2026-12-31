@@ -110,3 +110,5 @@ Off at first. All of this is also in the menus or in the box at the top.
 - Alt+A opens the Brain menu, Alt+W the menu of tabs and views.
 - Icons: every session and folder has an icon, found from the protocol and the name. Right-click -> Icon... chooses another, Automatic goes back.
 - Pins: right-click a session -> Pin to the top shows it above the tree as well. Unpin removes it there.
+- Press and hold: deleting (sessions, folders, files, documents, tunnels, snippets, history) and approving a NOT SAFE command of the AI need a held button, or Enter held. A click does nothing. Esc cancels.
+- Motion: Settings -> General -> Motion: as Windows, on, off. Press and hold stays when motion is off.

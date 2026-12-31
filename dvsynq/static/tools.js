@@ -118,11 +118,13 @@ function renderHotbar() {
     "-", ["Hide this toolbar (View menu brings it back)", () => toggleBar("hotbar")],
   ]);
 }
+/** An unfinished expression such as "(" gets a hint. The terminal would keep it and fail again with each new line of output. */
+function regexOk(q, o) { try { buildRegex(q, o); return true; } catch (e) { toast(e.message.replace("Invalid regular expression", "This expression is not complete"), "warn"); return false; } }
 function saveFindOpts() { try { localStorage.setItem("dt_findopts", JSON.stringify(findOpts)); } catch (e) { } }
 const SEARCH_DECO = { matchBackground: "#614d00", activeMatchBackground: "#a40e26", matchOverviewRuler: "#d29922", activeMatchColorOverviewRuler: "#f85149" };
 function findStep(dir) {
   const t = S.tabs.get(S.active); if (!t) return toast("No active tab", "warn");
-  const q = $("#hb-q").value; if (!q) return;
+  const q = $("#hb-q").value; if (!q || !regexOk(q, findOpts)) return;
   const o = { regex: findOpts.regex, caseSensitive: findOpts.mc, wholeWord: findOpts.ww, decorations: SEARCH_DECO };
   const ok = dir > 0 ? t.search.findNext(q, o) : t.search.findPrevious(q, o);
   if (!ok) toast(`"${q}" not found in ${t.info.title}`, "warn", "", 1500);
@@ -206,6 +208,7 @@ document.addEventListener("keydown", e => {   // F4 / Shift+F4 = next / previous
 // ------------------------------------------------------------------ Mark all
 function markAll(q = $("#hb-q").value, o = findOpts, quiet = false) {
   if (!q) return toast("Type the text to mark in the find box", "warn");
+  if (!regexOk(q, o)) return;
   let n = 0;
   for (const id of scopeTabs(o.scope)) {
     const t = S.tabs.get(id); if (!t) continue;
