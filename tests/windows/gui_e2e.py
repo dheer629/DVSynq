@@ -374,6 +374,17 @@ def _(ok):
     web.close()
 
 
+def dialogs():
+    """The dialogs of DVSynq. A machine can have others open."""
+    from pywinauto import Desktop
+    return [w for w in Desktop(backend="win32").windows(class_name="#32770", process=app.rt["pid"]) if w.is_visible()]
+
+
+def press(d, *names):
+    """Clicks a button of a dialog, whichever window has the keyboard."""
+    next(b for b in d.descendants(class_name="Button") if b.window_text().replace("&", "") in names).click()
+
+
 def native(kind, name, act):
     """The dialog of Windows blocks the call: a thread asks for it, this one uses it."""
     out: dict = {}
@@ -384,11 +395,10 @@ def native(kind, name, act):
         out.update(json.load(urllib.request.urlopen(req, timeout=60)))
     th = threading.Thread(target=ask)
     th.start()
-    from pywinauto import Desktop
     dlg = None
     for _ in range(60):
         time.sleep(0.5)
-        dlg = next((w for w in Desktop(backend="win32").windows(class_name="#32770") if w.is_visible()), None)
+        dlg = next(iter(dialogs()), None)
         if dlg:
             break
     if dlg:
@@ -401,25 +411,23 @@ def native(kind, name, act):
 
 @step("File dialogs of Windows")
 def _(ok):
-    from pywinauto.keyboard import send_keys
     target = WORK / "saved here.log"
 
     def save(d):
         """The path goes into the field in one piece: single key presses can get lost while the dialog is still loading its folder."""
         name = app.until(lambda: next((e for e in d.descendants(class_name="Edit") if e.is_visible() and "dvsynq" in e.window_text()), None), 15)
         if not name:
-            send_keys("{ESC}")
+            press(d, "Cancel")
             return
         for _ in range(3):
             name.set_edit_text(str(target))
             time.sleep(0.5)
             if name.window_text() == str(target):
                 break
-        name.set_focus()
-        send_keys("{ENTER}")
+        press(d, "Save")
     seen, r = native("save", "dvsynq.log", save)
     ok("Save: the Windows dialog opens, and the typed path comes back", seen and r.get("path") and Path(r["path"]).name == target.name and Path(r["path"]).parent.samefile(WORK), (seen, r))
-    seen, r = native("open", "", lambda d: send_keys("{ESC}"))
+    seen, r = native("open", "", lambda d: press(d, "Cancel"))
     ok("Open: Cancel gives no file and no error", seen and r.get("path") == "", (seen, r))
 
 
@@ -463,9 +471,7 @@ def _(ok):
 
 @step("Closing with open terminals asks, and nothing is left running")
 def _(ok):
-    from pywinauto import Desktop
-    from pywinauto.keyboard import send_keys
-    old = [x.window_text() for x in Desktop(backend="win32").windows(class_name="#32770") if x.is_visible()]
+    old = [x.window_text() for x in dialogs()]
     ok("no dialog of an earlier step is still open", not old, old)
     kids = ps(f"(Get-CimInstance Win32_Process | Where-Object {{ $_.ParentProcessId -eq {app.rt['pid']} }}).ProcessId -join ','")
     w = app.hwnd()
@@ -473,14 +479,12 @@ def _(ok):
     dlg = None
     for _ in range(20):
         time.sleep(0.5)
-        dlg = next((x for x in Desktop(backend="win32").windows(class_name="#32770") if x.is_visible()), None)
+        dlg = next(iter(dialogs()), None)
         if dlg:
             break
     ok("Windows asks before the window closes", dlg is not None)
     if dlg:
-        dlg.set_focus()
-        time.sleep(0.5)
-        send_keys("{ENTER}")
+        press(dlg, "OK", "Yes")
     for _ in range(40):
         time.sleep(0.5)
         if not ps(f"(Get-Process -Id {app.rt['pid']} -ErrorAction SilentlyContinue).Id"):

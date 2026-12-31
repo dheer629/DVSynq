@@ -583,7 +583,7 @@
 
 ## TC-397 Clean look: thin tabs with the one fact that matters
 
-**✅ Passed** · 12.4 s
+**✅ Passed** · 12.2 s
 
 **Steps**
 
@@ -626,7 +626,7 @@
 
 ## TC-399 Health sweep: nothing looks healthy that was not checked
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -650,7 +650,7 @@
 
 ## TC-400 Find the blocker of Flux and Helm
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -696,7 +696,7 @@
 
 ## TC-402 Certificate of an address
 
-**✅ Passed** · 1.3 s
+**✅ Passed** · 1.2 s
 
 **Steps**
 
@@ -718,7 +718,7 @@
 
 ## TC-403 Check YAML before a commit
 
-**✅ Passed** · 2.9 s
+**✅ Passed** · 2.8 s
 
 **Steps**
 
@@ -796,7 +796,7 @@
 
 ## TC-407 Text of a server never becomes code
 
-**✅ Passed** · 5.8 s
+**✅ Passed** · 5.9 s
 
 **Steps**
 
@@ -816,7 +816,7 @@
 
 ## TC-408 A new server key and a changed one
 
-**✅ Passed** · 5.0 s
+**✅ Passed** · 5.1 s
 
 **Steps**
 
@@ -878,12 +878,14 @@
 
 ## TC-411 Red commands on production
 
-**✅ Passed** · 9.1 s
+**✅ Passed** · 9.2 s
 
 **Steps**
 
 1. Answer with Enter, yes and the name of the system
 2. Use kubectl without context, with a context and with --dry-run
+3. Press Enter before the server has shown the whole line
+4. Send several commands for different contexts
 
 **Checked results**
 
@@ -895,12 +897,24 @@
 - ✅ ... known: they are named, and that the command does not say it
 - ✅ a production context asks on a tab that is not production
 - ✅ a rehearsal (--dry-run) does not ask
+- ✅ a slow line, Enter is faster than the echo ('kubectl --context shop-pr'): it still asks and names shop-prod
+- ✅ a slow line, Enter is faster than the echo ('kubectl --context shop-'): it still asks and names shop-prod
+- ✅ a slow line, Enter is faster than the echo ('kubectl --con'): it still asks and names shop-prod
+- ✅ a slow line, Enter is faster than the echo (''): it still asks and names shop-prod
+- ✅ a slow line, Enter is faster than the echo ('kubectl --context=eu-li'): it still asks and names eu-live
+- ✅ current shop-prod: kubectl --context dev get pods ⏎ kubectl delete ns shop goes to shop-prod
+- ✅ current shop-prod: kubectl --context dev get pods && kubectl delete ns shop goes to shop-prod
+- ✅ current dev: kubectl get pods; helm uninstall web --kube-context shop-prod goes to shop-prod
+- ✅ current dev: kubectl delete deploy web \ ⏎   --context shop-prod goes to shop-prod
+- ✅ current dev: kubectl patch cm x -p 'a;b' --context 'shop-prod' goes to shop-prod
+- ✅ current shop-prod: kubectl --context de ⏎ kubectl --context dev delete ns shop goes to dev
+- ✅ current dev: kubectl delete ns shop goes to dev
 
 ![TC-411: Red commands on production](images/tc-411.webp)
 
 ## TC-412 A red command for several terminals
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 3.6 s
 
 **Steps**
 
