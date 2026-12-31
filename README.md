@@ -56,7 +56,7 @@ Type a host, a command or what you want to do. The box finds your sessions, open
 2. Compare the file with `SHA256SUMS.txt` from the same release:
 
    ```powershell
-   Get-FileHash .\DVSynq-Setup-1.10.1.exe -Algorithm SHA256
+   Get-FileHash .\DVSynq-Setup-1.10.2.exe -Algorithm SHA256
    ```
 
 3. Start DVSynq, type `user@host` in the box at the top and press Enter.

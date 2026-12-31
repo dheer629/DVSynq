@@ -2,6 +2,15 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.10.2 (2026-12-31)
+
+**An important correction of the production question. Please update.**
+
+- **A red `kubectl`, `helm` or `flux` command for a production context always asks now.** Two cases since 1.7.0 went through without the question, on a tab that is not marked as production:
+  - On a slow connection, Enter was pressed before the server had shown the whole line. DVSynq then read `shop-pr` instead of `shop-prod`.
+  - Several commands were sent at once, the first for another context. A later one for the current production context was not noticed.
+- Tabs marked **PROD** always asked and were not affected.
+
 ## 1.10.1 (2026-12-31)
 
 **Checked against every older version, and a faster session tree.**

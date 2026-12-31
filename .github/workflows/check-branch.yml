@@ -32,6 +32,7 @@ jobs:
         if: always()
         shell: pwsh
         run: |
+          New-Item gui_check -ItemType Directory -Force | Out-Null
           $setup = Get-ChildItem dist\DVSynq-Setup-*.exe | Select-Object -First 1
           Start-Process $setup.FullName -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/LOG=gui_check\setup.log" -Wait
           $installed = @("$env:LOCALAPPDATA\Programs\DVSynq AI\DVSynq.exe", "$env:ProgramFiles\DVSynq AI\DVSynq.exe", "${env:ProgramFiles(x86)}\DVSynq AI\DVSynq.exe") + (Get-ChildItem "$env:LOCALAPPDATA\Programs", "$env:ProgramFiles" -Recurse -Filter DVSynq.exe -ErrorAction SilentlyContinue | ForEach-Object FullName)
