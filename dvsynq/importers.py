@@ -2,6 +2,8 @@
 SecureCRT session folders (dir or .zip), OpenSSH ~/.ssh/config. Exporters: JSON, ssh_config."""
 from __future__ import annotations
 
+import codecs
+import copy
 import io
 import re
 import urllib.parse
@@ -9,7 +11,7 @@ import zipfile
 from pathlib import Path
 
 from . import guard
-from .config import IS_WINDOWS
+from .config import DEFAULT_SETTINGS, IS_WINDOWS, SESSION_FIELDS
 
 
 def _s(name, host, port=22, user="", proto="ssh", folder="", **kw) -> dict:
@@ -32,6 +34,7 @@ def _putty_session(name: str, g) -> dict:
     port = int(g("PortNumber", 22) or 22)
     sess = _s(name, host, port, user, proto, "PuTTY", key_file=str(g("PublicKeyFile", "") or ""),
               x11=bool(int(g("X11Forward", 0) or 0)), agent_forward=bool(int(g("AgentFwd", 0) or 0)))
+    sess.update(_putty_options(g, proto))
     ka = int(g("PingIntervalSecs", 0) or 0) or int(g("PingInterval", 0) or 0) * 60
     if ka:
         sess["keepalive"] = ka
@@ -61,6 +64,108 @@ def _putty_session(name: str, g) -> dict:
     if g("RemoteCommand", ""):
         sess["startup_commands"] = str(g("RemoteCommand"))
     return sess
+
+
+def _num(v, default: int = 0) -> int:
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return default
+
+
+def putty_charset(name: str) -> str:
+    """PuTTY's "Remote character set" (LineCodePage) as a Python codec name, "" = UTF-8 or not known here."""
+    n = str(name or "").strip().lower()
+    m = re.match(r"(iso-8859-\d+|win(?:dows-)?\d{3,4}|cp\d{3,4}|koi8-[ru]|\d{3,5})", n)
+    if not m:
+        return ""
+    c = re.sub(r"^(win(dows-)?|cp)?(\d+)$", r"cp\3", m.group(1))
+    c = {"iso-8859-1": "latin-1", "cp65001": "", "cp28591": "latin-1"}.get(c, c)
+    try:
+        c and codecs.lookup(c)
+    except LookupError:
+        return ""
+    return c
+
+
+def putty_map(text: str) -> dict:
+    """PuTTY writes lists as "name=value,name=value" with a backslash before = , and \\."""
+    out, key, cur, i = {}, None, "", 0
+    text = str(text or "")
+    while i <= len(text):
+        ch = text[i] if i < len(text) else ","
+        if ch == "\\" and i + 1 < len(text):
+            cur += text[i + 1]
+            i += 1
+        elif ch == "=" and key is None:
+            key, cur = cur, ""
+        elif ch == ",":
+            if key or cur:
+                out[key if key is not None else cur] = cur if key is not None else ""
+            key, cur = None, ""
+        else:
+            cur += ch
+        i += 1
+    return out
+
+
+FLOW = {0: "", 1: "xonxoff", 2: "rtscts", 3: "dsrdtr"}
+
+
+def _putty_options(g, proto: str) -> dict:
+    """The rest of a PuTTY saved session. PuTTY writes every setting, also those nobody touched: only values that
+    differ from PuTTY's own default are taken over, so the general settings of DVSynq keep working."""
+    o: dict = {}
+    yes = lambda k: _num(g(k, 0)) != 0      # noqa: E731
+    for key, field in (("Compression", "compression"), ("LFImpliesCR", "convert_eol"), ("SshNoShell", "no_shell")):
+        if yes(key):
+            o[field] = True
+    if _num(g("TCPNoDelay", 1), 1) == 0:
+        o["tcp_nodelay"] = False
+    if _num(g("BackspaceIsDelete", 1), 1) == 0:
+        o["backspace"] = "ctrl-h"
+    if _num(g("CloseOnExit", 1), 1) == 2:
+        o["close_on_exit"] = "always"
+    if _num(g("WarnOnClose", 1), 1) == 0:
+        o["confirm_close"] = "off"
+    title = str(g("WinTitle", "") or "").strip()
+    if title:
+        o["window_title"] = title
+    echo = {0: "on", 1: "off"}.get(_num(g("LocalEcho", 2), 2))
+    if echo:
+        o["local_echo"] = echo
+    enc = putty_charset(g("LineCodePage", ""))
+    if enc:
+        o["encoding"] = enc
+    env = putty_map(g("Environment", ""))
+    if env:
+        o["env"] = env
+    cur = {1: "underline", 2: "bar"}.get(_num(g("CurType", 0)))
+    if cur:
+        o["cursor_style"] = cur
+    if yes("BlinkCur"):
+        o["cursor_blink"] = "on"
+    bell = {0: "none", 2: "visual", 3: "sound", 4: "sound"}.get(_num(g("Beep", 1), 1))
+    if bell:
+        o["bell"] = bell
+    lines = _num(g("ScrollbackLines", 0))
+    if lines > DEFAULT_SETTINGS["scrollback"]:
+        o["scrollback"] = lines
+    if _num(g("LogType", 0)) in (1, 2):
+        o["log_session"] = True
+    disp = str(g("X11Display", "") or "").strip()
+    if disp:
+        o["x11_display"] = disp
+    for key, field in (("LocalPortAcceptAll", "local_accept_all"), ("RemotePortAcceptAll", "remote_accept_all")):
+        if yes(key):
+            o[field] = True
+    if proto == "serial":
+        o["data_bits"] = _num(g("SerialDataBits", 8), 8)
+        half = _num(g("SerialStopHalfbits", 2), 2)
+        o["stop_bits"] = 1.5 if half == 3 else 2 if half == 4 else 1
+        o["parity"] = "NOEMS"[min(max(_num(g("SerialParity", 0)), 0), 4)]
+        o["flow_control"] = FLOW.get(_num(g("SerialFlowControl", 1), 1), "")
+    return o
 
 
 def import_putty_registry() -> list[dict]:
@@ -160,6 +265,28 @@ def _fwd_arg(flag: str, spec: str) -> dict | None:
         return None
 
 
+def _serial_config(text: str) -> dict:
+    """plink -sercfg 19200,8,n,1,X"""
+    out: dict = {}
+    for x in text.split(","):
+        if x in ("1", "2", "1.5"):
+            out["stop_bits"] = float(x) if x == "1.5" else int(x)
+        elif x in ("5", "6", "7", "8", "9"):
+            out["data_bits"] = int(x)
+        elif x in tuple("noems"):
+            out["parity"] = x.upper()
+        elif x in tuple("NXRD"):
+            out["flow_control"] = FLOW["NXRD".index(x)]
+        elif x.isdigit():
+            out["baud"] = int(x)
+    return out
+
+
+def _without_password(args: str) -> str:
+    """ExtraArgs are kept as a note. A password in them is not: notes are plain text."""
+    return re.sub(r'(?<!\S)-pw\s+("[^"]*"|\S+)\s*', "", args or "").strip()
+
+
 def parse_putty_args(args: str) -> dict:
     """PuTTY/plink command-line options used in SuperPuTTY ExtraArgs."""
     import shlex
@@ -188,10 +315,22 @@ def parse_putty_args(args: str) -> dict:
             out["username"] = nxt; i += 1
         elif t == "-i" and nxt:
             out["key_file"] = nxt; i += 1
-        elif t in ("-pw", "-load", "-proxycmd", "-sercfg", "-hostkey", "-m"):
+        elif t == "-sercfg" and nxt:
+            out.update(_serial_config(nxt)); i += 1
+        elif t == "-proxycmd" and nxt:
+            out["proxy"] = {"type": "cmd", "host": "", "port": 0, "command": nxt}; i += 1
+        elif t in ("-sessionlog", "-sshlog", "-sshrawlog"):
+            out["log_session"] = out.get("log_session") or t == "-sessionlog"; i += 1
+        elif t in ("-pw", "-pwfile", "-load", "-hostkey", "-m", "-cert", "-loghost", "-nc"):
             if t == "-load":
                 out["putty_session"] = nxt
             i += 1
+        elif t == "-C":
+            out["compression"] = True
+        elif t == "-N":
+            out["no_shell"] = True
+        elif t == "-serial":
+            out["protocol"] = "serial"
         elif t == "-A":
             out["agent_forward"] = True
         elif t == "-X":
@@ -216,14 +355,17 @@ def import_superputty_xml(text: str) -> list[dict]:
                  "Mintty": "local", "RLogin": "telnet", "SCP": "ssh", "VNC": "vnc", "RDP": "rdp"}.get(a.get("Proto", "SSH"), "ssh")
         extra = a.get("ExtraArgs", "")
         sess = _s(a.get("SessionName", sid.split("/")[-1]), a.get("Host", ""), a.get("Port", 22),
-                  a.get("Username", ""), proto, folder, notes=extra)
+                  a.get("Username", ""), proto, folder, notes=_without_password(extra))
         ps = a.get("PuttySession", "")
         if ps and ps != "Default Settings":
             sess["putty_session"] = ps
         ea = parse_putty_args(extra)
-        for k in ("username", "key_file", "agent_forward", "x11", "putty_session"):
+        for k in ("username", "key_file", "agent_forward", "x11", "putty_session", "compression", "no_shell", "proxy", "log_session",
+                  "baud", "data_bits", "parity", "stop_bits", "flow_control"):
             if ea.get(k) and not sess.get(k):
                 sess[k] = ea[k]
+        if proto == "serial":                                 # SuperPuTTY keeps the name of the line in the host field
+            sess["serial_port"] = a.get("Host", "") or "COM1"
         if ea.get("port") and not a.get("Port"):
             sess["port"] = ea["port"]
         if ea.get("tunnels"):
@@ -275,21 +417,49 @@ def putty_for(sess: dict) -> dict | None:
 def merge_putty_into(sess: dict, putty: dict) -> bool:
     """Give a SuperPuTTY session what its referenced PuTTY saved session defines (tunnels, key, user, forwarding)."""
     changed = False
-    have = {(t.get("type"), int(t.get("listen_port") or 0)) for t in sess.get("tunnels") or []}
+    slot = lambda t: (t.get("type") == "R", int(t.get("listen_port") or 0))      # noqa: E731
+    have = {slot(t) for t in sess.get("tunnels") or []}      # as in PuTTY: one local port, one forward; the command line wins
     for t in putty.get("tunnels") or []:
-        if (t["type"], int(t["listen_port"])) not in have:
+        if slot(t) not in have:
             sess.setdefault("tunnels", []).append(dict(t))
             changed = True
-    for k in ("key_file", "username", "jump_session", "jump", "proxy", "term_type", "startup_commands"):
+    for k in ("key_file", "username", "jump_session", "jump", "proxy", "startup_commands"):
         if putty.get(k) and not sess.get(k):
-            sess[k] = putty[k]
+            sess[k] = copy.deepcopy(putty[k])
             changed = True
+    if not sess.get("host") and putty.get("host"):         # a session that is only the name of a PuTTY session
+        sess["host"], sess["port"] = putty["host"], putty.get("port") or sess.get("port")
+        changed = True
     for k in ("x11", "agent_forward"):
         if putty.get(k) and not sess.get(k):
             sess[k] = True
             changed = True
     if putty.get("keepalive") and sess.get("keepalive", 30) == 30:
         sess["keepalive"] = putty["keepalive"]
+    return merge_putty_options(sess, putty) or changed
+
+
+# what a PuTTY saved session says about the terminal and the connection, next to tunnels, key, user and proxy
+PUTTY_OPTIONS = ("compression", "tcp_nodelay", "no_shell", "backspace", "close_on_exit", "confirm_close", "window_title", "convert_eol",
+                 "local_echo", "encoding", "env", "cursor_style", "cursor_blink", "bell", "scrollback", "log_session", "x11_display",
+                 "local_accept_all", "remote_accept_all", "term_type", "baud", "data_bits", "parity", "stop_bits", "flow_control")
+
+
+def merge_putty_options(sess: dict, putty: dict) -> bool:
+    """Only where the session still has the default: what the user chose in DVSynq stays."""
+    changed = False
+    serial = putty.get("protocol") == "serial"
+    for k in PUTTY_OPTIONS:
+        v, d = putty.get(k), SESSION_FIELDS[k]
+        if v in (None, d) or sess.get(k, d) != d or (k == "term_type" and v == "xterm") or \
+                (k in ("baud", "data_bits", "parity", "stop_bits", "flow_control") and not serial):
+            continue
+        sess[k] = copy.deepcopy(v)
+        changed = True
+    if sess.get("local_accept_all"):
+        for t in sess.get("tunnels") or []:
+            if t.get("type") in ("L", "D") and t.get("listen_host") in ("", "127.0.0.1", "localhost"):
+                t["listen_host"] = "0.0.0.0"
     return changed
 
 

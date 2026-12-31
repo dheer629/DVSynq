@@ -54,5 +54,8 @@ spec validity → SSH reachability (TCP + DNS) → login → sshd AllowTcpForwar
   - "Local ports accept connections from other hosts" becomes bind address 0.0.0.0.
 - **SuperPuTTY:** import `Documents\SuperPuTTY\Sessions.XML`, together with `putty.reg` if your sessions load PuTTY saved sessions; the order doesn't matter.
   - Tunnels written in Extra Args (`-L 16443:127.0.0.1:6443 -D 1080 -R 9000:localhost:3000`) are imported as well.
+  - A session on localhost needs a local forward (L) of another session. A dynamic forward (D) is a SOCKS proxy: an SSH session cannot connect into it. Give the session the real address and the proxy SOCKS 5 localhost:PORT.
+  - Two sessions that forward the same local port cannot be open together. The second one says which tab has the port.
+- **Session only for tunnels:** Change Settings → Connection → SSH → "don't start a shell or command at all" (PuTTY's option, plink `-N`). For accounts without a shell.
 - Imported tunnels start automatically when the session's tab connects and stop when it closes. You can see them in the Tunnels panel under "Running inside tabs", and edit them in Edit session → Tunnels & forwarding.
 - If a forward is refused (`AllowTcpForwarding no` / `PermitOpen`), the terminal says so. Save the tunnel in the Tunnels panel and press 🩺 Diagnose for the root cause and fixes.

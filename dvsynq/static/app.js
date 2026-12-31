@@ -761,7 +761,8 @@ function editSession(s, opt = {}) {
     <label>Warn before closing</label>${radios("f-cc", [["", "Global setting"], ["on", "Yes"], ["off", "No"]], d.confirm_close)}
     <label></label><label class="chk"><input type="checkbox" id="f-reconnect2" ${d.auto_reconnect ? "checked" : ""}> reconnect automatically when the connection drops</label>`)}
   ${pane("translation", `<h4>Character set translation</h4>
-    <label>Remote character set</label>${sel("f-enc", [["utf-8", "UTF-8"], ["latin-1", "ISO-8859-1"], ["cp1252", "Windows-1252"], ["cp437", "CP437"], ["cp850", "CP850"], ["koi8-r", "KOI8-R"], ["shift_jis", "Shift-JIS"], ["gb18030", "GB18030"]], d.encoding)}`)}
+    <label>Remote character set</label>${sel("f-enc", [["utf-8", "UTF-8"], ["latin-1", "ISO-8859-1"], ["cp1252", "Windows-1252"], ["cp437", "CP437"], ["cp850", "CP850"], ["koi8-r", "KOI8-R"], ["shift_jis", "Shift-JIS"], ["gb18030", "GB18030"],
+      ...(["utf-8", "latin-1", "cp1252", "cp437", "cp850", "koi8-r", "shift_jis", "gb18030"].includes(d.encoding || "utf-8") ? [] : [[d.encoding, d.encoding.toUpperCase()]])], d.encoding)}`)}
   ${pane("selection", `<h4>Options controlling copy and paste</h4>
     <label>Right mouse button</label>${radios("f-rc", [["", "Global setting"], ["paste", "Paste (PuTTY)"], ["menu", "Context menu"]], d.right_click)}
     <label>Copy on select</label>${radios("f-cos", [["", "Global setting"], ["on", "Yes"], ["off", "No"]], d.copy_on_select)}
@@ -791,7 +792,9 @@ function editSession(s, opt = {}) {
     <label></label><span class="small">A proxy on localhost is usually another session's tunnel (for example D1080). DVSynq connects that session first and waits for the port – the way you would by hand in SuperPuTTY.</span>
     <label>SSH jump host</label><select id="f-jump">${sessOpt(d.jump_session, "— direct —")}</select>`)}
   ${pane("ssh", `<h4>Options controlling SSH connections</h4>
-    <label></label><label class="chk"><input type="checkbox" id="f-comp" ${d.compression ? "checked" : ""}> enable compression</label>`)}
+    <label></label><label class="chk"><input type="checkbox" id="f-comp" ${d.compression ? "checked" : ""}> enable compression</label>
+    <label></label><label class="chk"><input type="checkbox" id="f-noshell" ${d.no_shell ? "checked" : ""}> don't start a shell or command at all</label>
+    <label></label><span class="small">For a session that is only there for its tunnels, or for an account that may not have a shell.</span>`)}
   ${pane("kex", `<h4>Key exchange, ciphers and MACs</h4>
     <label></label><span class="small">DVSynq negotiates the strongest algorithms both sides support, in this order of preference:</span>
     <label>Key exchange</label><div class="algo" id="f-akex">…</div><label>Ciphers</label><div class="algo" id="f-acip">…</div><label>MACs</label><div class="algo" id="f-amac">…</div>`)}
@@ -829,6 +832,7 @@ function editSession(s, opt = {}) {
     <label>Data bits</label><input id="f-dbits" type="number" value="${d.data_bits}">
     <label>Parity</label>${sel("f-parity", [["N", "None"], ["E", "Even"], ["O", "Odd"], ["M", "Mark"], ["S", "Space"]], d.parity)}
     <label>Stop bits</label>${sel("f-sbits", [["1", "1"], ["1.5", "1.5"], ["2", "2"]], d.stop_bits)}
+    <label>Flow control</label>${sel("f-sflow", [["", "None"], ["xonxoff", "XON/XOFF"], ["rtscts", "RTS/CTS"], ["dsrdtr", "DSR/DTR"]], d.flow_control || "")}
 `)}
   ${pane("localsh", `<h4>Local shell</h4>
     <label>Shell</label><input id="f-shell" value="${esc(d.shell || "")}" placeholder="pwsh.exe / powershell.exe / cmd.exe / wsl.exe / bash">`)}
@@ -919,11 +923,11 @@ function editSession(s, opt = {}) {
       font_family: v("f-font").trim(), font_size: +v("f-fs") || 0, cursor_style: rv("f-cur"), cursor_blink: rv("f-blink"), term_theme: v("f-tt"),
       keepalive: +v("f-ka"), auto_reconnect: c("f-reconnect"), term_type: v("f-term"), env: envv,
       proxy: pxt ? { ...px, type: pxt, host: v("f-pxh") || "localhost", port: +v("f-pxp") || ({ http: 8080, telnet: 23 }[pxt] || 1080), exclude: v("f-pxx"), localhost: c("f-pxl"), username: v("f-pxu"), password: v("f-pxw"), command: v("f-pxc") } : {},
-      connect_first: v("f-cf"), jump_session: v("f-jump"), compression: c("f-comp"),
+      connect_first: v("f-cf"), jump_session: v("f-jump"), compression: c("f-comp"), no_shell: c("f-noshell"),
       auth: v("f-auth"), key_file: v("f-key").trim(), identity: v("f-identity"), save_password: c("f-savepw"), agent_forward: c("f-agentfwd"),
       x11: c("f-x11"), x11_display: v("f-x11d"), tunnels, local_accept_all: lall, remote_accept_all: rall,
       logon_actions: logon, startup_commands: v("f-startup"),
-      serial_port: v("f-sport"), baud: +v("f-baud"), data_bits: +v("f-dbits"), parity: v("f-parity"), stop_bits: +v("f-sbits"), shell: v("f-shell"),
+      serial_port: v("f-sport"), baud: +v("f-baud"), data_bits: +v("f-dbits"), parity: v("f-parity"), stop_bits: +v("f-sbits"), flow_control: v("f-sflow"), shell: v("f-shell"),
     };
     delete body.has_password;
     if (v("f-pw")) body.password = v("f-pw"); else delete body.password;
@@ -2146,7 +2150,7 @@ function importDlg() {
   const tn = t => t.type === "D" ? `-D ${t.listen_host || "127.0.0.1"}:${t.listen_port}` : `-${t.type} ${t.listen_host ? t.listen_host + ":" : ""}${t.listen_port} → ${t.dest_host}:${t.dest_port}`;
   modal("⤓ Import sessions / configuration", `<p>Pick one or more files - they are imported in order and linked together:</p>
     <ul class="small" style="margin:0 0 8px 18px;padding:0">
-      <li><b>SuperPuTTY</b> <code>Sessions.XML</code> (%USERPROFILE%\\Documents\\SuperPuTTY) - folders, ExtraArgs <code>-L/-R/-D/-P/-l/-i/-A/-X</code>, and the PuTTY session each one loads</li>
+      <li><b>SuperPuTTY</b> <code>Sessions.XML</code> (%USERPROFILE%\\Documents\\SuperPuTTY) - folders, ExtraArgs <code>-L/-R/-D/-l/-i/-A/-X/-C/-N/-sercfg</code>, and the PuTTY session each one loads</li>
       <li><b>PuTTY / KiTTY</b> <code>.reg</code> export - tunnels (PortForwardings), keys, keepalive, X11/agent forwarding, SSH proxy → jump host.
         <br><span class="muted">Export: <code>reg export HKCU\\Software\\SimonTatham\\PuTTY\\Sessions putty.reg</code></span></li>
       <li><b>MobaXterm</b> <code>.mxtsessions</code> / <code>MobaXterm.ini</code>, <b>SecureCRT</b> <code>.ini</code> or zipped Sessions folder, <b>OpenSSH</b> config (LocalForward/RemoteForward/DynamicForward), DVSynq JSON</li></ul>

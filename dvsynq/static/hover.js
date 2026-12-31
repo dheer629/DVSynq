@@ -47,7 +47,7 @@ const HINTS = {
   "#f-pxx": "Hosts that are reached directly, separated by commas.\nExample: *.example.net,192.0.2.*", "#f-pxl": "Also use the proxy for localhost and 127.0.0.1. Usually off", "#f-pxu": "User name for the proxy, not for the host", "#f-pxw": "Password for the proxy. It is saved encrypted",
   "#f-pxc": "A program that makes the connection, or the text for a Telnet proxy. %host and %port are filled in.\nExample: plink -load jump -nc %host:%port", "#f-pxtest": "Tries to reach the host through this proxy now, without a login",
   "#f-cf": "This session is opened first, and DVSynq waits for its tunnel", "#f-jump": "Log in to this host first and go on from there, as with ssh -J",
-  "#f-comp": "Packs the data. Helps on slow lines, costs time on fast ones",
+  "#f-noshell": "Connects and opens the tunnels, but asks the server for no command line", "#f-comp": "Packs the data. Helps on slow lines, costs time on fast ones",
   "#f-auth": "Auto tries the agent, then keys, then asks for the password. Choose one method when the server allows only a few attempts", "#f-key": "Your private key: OpenSSH, PuTTY .ppk or the .pem of a cloud server", "#f-identity": "User name with password or key from the credential vault. Change it there once for all sessions",
   "#f-pw": "Leave it empty to be asked when connecting", "#f-savepw": "Saved encrypted for your Windows account. Nobody else on this PC can read it", "#f-agentfwd": "The host may use the keys of your agent to log in further. Turn it on only for hosts you trust",
   "#f-x11": "Needs an X server on this PC, such as VcXsrv", "#f-x11d": "Where the X server listens. localhost:0 is the usual place",
@@ -56,7 +56,7 @@ const HINTS = {
   "#f-tsp": "The port that listens.\nLocal and Dynamic: on this PC. Remote: on the server", "#f-tdst": "Where the traffic goes, as host:port.\nExample: db-01.example.net:5432. Not needed for Dynamic", "#f-tadd": "Put this tunnel into the list",
   "@f-ttyp=L": "A port on this PC leads to a service behind the server.\nExample: localhost:15432 → database", "@f-ttyp=R": "A port on the server leads to a service on this PC", "@f-ttyp=D": "A SOCKS proxy on this PC. Browsers and other sessions reach everything behind the server through it",
   "#f-tcheck": "Tests each tunnel now: does it listen here, and does the server reach the destination?",
-  "#f-sport": "The port of the cable. Device Manager shows its number.\nExample: COM3", "#f-baud": "Both sides need the same speed. Usual are 9600 and 115200", "#f-dbits": "Nearly always 8", "#f-parity": "Check bit of each character. Nearly always None", "#f-sbits": "Nearly always 1",
+  "#f-sport": "The port of the cable. Device Manager shows its number.\nExample: COM3", "#f-baud": "Both sides need the same speed. Usual are 9600 and 115200", "#f-dbits": "Nearly always 8", "#f-parity": "Check bit of each character. Nearly always None", "#f-sflow": "Who says stop when one side is too fast. Usual is none. Both sides need the same", "#f-sbits": "Nearly always 1",
   "#f-shell": "The program to start.\nExample: pwsh.exe, cmd.exe or wsl.exe", "#f-logon": "Waits for a text and sends an answer, one per line: text => answer. \\r is Enter.\nPasswords here are readable in the settings; use the password field or the vault for them",
   "#f-startup": "Typed after the login, one command per line. You see them in the terminal.\nExample: cd /srv/shop",
   // ---------------------------------------------------------------- program settings

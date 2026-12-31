@@ -12,7 +12,10 @@ What was checked before this version, what was found, and how each correction is
 | Random user | more than 700 000 clicks, keys, drags and texts in 19 runs | the last 3 runs, on the final code: 236 000 steps, no error |
 | Analysis of the source | ruff, pyflakes, bandit, eslint over all window code | one kind of real error, corrected |
 | Settings of older versions | the sample of 1.1.39 | opens, nothing lost |
-| Windows | on GitHub, for each version: build, install, a real window with 15 steps, an update over the published version | see [Actions](https://github.com/dheer629/DVSynq/actions) |
+| Windows, on two machines of GitHub | the installed program in its real window: 15 steps, 53 checks | 0 failed |
+| Windows, update | the installer over the published 1.11.0, which was open | 0 failed, nothing lost |
+| Windows, unit tests | 1355 passed, 29 skipped (they need Linux) | 0 failed |
+| Each new version | the same again, automatically | see [Actions](https://github.com/dheer629/DVSynq/actions) |
 
 The random user clicks, double-clicks, right-clicks, types difficult texts, presses keys and shortcuts, drags, and changes the size of the window, thousands
 of times. After each group of steps it looks for errors in the window, answers 5xx of the server, errors in the log, words such as *undefined* or *NaN* on the

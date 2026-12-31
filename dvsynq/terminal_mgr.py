@@ -143,6 +143,7 @@ class Tab:
         self.stream = ""          # tail of stripped text for wait_for
         self.stream_off = 0        # absolute offset of stream[0]
         self.waiters: list[tuple[re.Pattern, int, asyncio.Future]] = []
+        self.no_way = b""                       # why a session on this PC's own address has nobody to talk to
         self.decoder = codecs.getincrementaldecoder(session.get("encoding") or "utf-8")("replace")
         self.alt = False
         self.esc_hold = ""
@@ -517,15 +518,16 @@ class TabManager:
             return False
 
     @staticmethod
-    def _forwards_port(sess: dict, port: int) -> bool:
-        return any(str(t.get("type", "L")).upper()[:1] in ("L", "D") and int(t.get("listen_port") or 0) == int(port)
+    def _forwards_port(sess: dict, port: int, kinds: str = "LD") -> bool:
+        return any(str(t.get("type", "L")).upper()[:1] in tuple(kinds) and int(t.get("listen_port") or 0) == int(port)
                    for t in sess.get("tunnels") or [])
 
     def _repair_from_putty(self, s: dict) -> bool:
         """Sessions imported from PuTTY/SuperPuTTY get anything the import missed (e.g. dynamic D1080 forwards)
         from the PuTTY saved session in the registry - the settings SuperPuTTY itself uses."""
         from . import importers
-        if int(s.get("putty_rev") or 0) >= 2:
+        rev = int(s.get("putty_rev") or 0)
+        if rev >= 3:
             return False                                  # already repaired once: later edits in DVSynq win
         try:
             p = importers.putty_for(s)
@@ -533,28 +535,31 @@ class TabManager:
             p = None
         if not p:
             return False
-        importers.merge_putty_into(s, p)
-        s["putty_rev"] = 2
+        if rev >= 2:                                      # tunnels, key and proxy came over earlier: the user may have removed some since
+            importers.merge_putty_options(s, p)
+        else:
+            importers.merge_putty_into(s, p)
+        s["putty_rev"] = 3
         if s.get("id") and self.store.find_session(s["id"]):
             self.store.upsert_session(dict(s))
         return True
 
-    def _provider_of(self, port: int, me: dict):
-        """The session whose tunnel provides 127.0.0.1:port. An open tab wins, then the session's own
+    def _provider_of(self, port: int, me: dict, kinds: str = "LD"):
+        """kinds: "L" for a session that connects to the port itself, "D" and "L" for a proxy. The session whose tunnel provides 127.0.0.1:port. An open tab wins, then the session's own
         'connect first' choice, then one in the same folder, then any saved session, then a PuTTY saved session."""
         from . import importers
         mid = me.get("id", "")
         for t in self.tabs.values():
             if t.user_closed or t.session.get("id") == mid and mid:
                 continue
-            if self._forwards_port(t.session, port):
+            if self._forwards_port(t.session, port, kinds):
                 return t.session
         first = me.get("connect_first")
         if first:
             fs = self.store.find_session(first)
             if fs:
                 self._repair_from_putty(fs)
-                if self._forwards_port(fs, port):
+                if self._forwards_port(fs, port, kinds):
                     return fs
         allp = {}
         try:
@@ -565,27 +570,52 @@ class TabManager:
         for s in self.store.sessions:
             if s.get("id") == mid or s.get("protocol", "ssh") != "ssh":
                 continue
-            if self._forwards_port(s, port):
+            if self._forwards_port(s, port, kinds):
                 cands.append(s)
                 continue
             p = allp.get(s.get("putty_session") or "") or allp.get(s.get("name") or "")
-            if p and int(s.get("putty_rev") or 0) < 2 and self._forwards_port(p, port):
+            if p and int(s.get("putty_rev") or 0) < 2 and self._forwards_port(p, port, kinds):
                 cands.append(s)
         if cands:
             open_ids = {t.session.get("id") for t in self.tabs.values() if not t.user_closed}
             cands.sort(key=lambda x: (x.get("id") not in open_ids, x.get("folder") != me.get("folder"), x.get("name", "").lower()))
             best = cands[0]
-            if not self._forwards_port(best, port):
+            if not self._forwards_port(best, port, kinds):
                 p = allp.get(best.get("putty_session") or "") or allp.get(best.get("name") or "")
                 p and importers.merge_putty_into(best, p)
-                best["putty_rev"] = 2
+                best["putty_rev"] = 3
                 if best.get("id") and self.store.find_session(best["id"]):
                     self.store.upsert_session(dict(best))
             return best
         for name, p in sorted(allp.items()):                         # only in PuTTY: open it as an unsaved tab
-            if name != me.get("name") and p.get("protocol", "ssh") == "ssh" and self._forwards_port(p, port):
+            if name != me.get("name") and p.get("protocol", "ssh") == "ssh" and self._forwards_port(p, port, kinds):
                 return dict(p, id="putty:" + name)
         return None
+
+    def _tab_with(self, port: int, kinds: str):
+        return next((t for t in self.tabs.values() if not t.user_closed and t.status == "connected" and self._forwards_port(t.session, port, kinds)), None)
+
+    async def _direct_way(self, tab: Tab, port: int, why: str, wanted: dict | None = None) -> bool:
+        """A session on this PC's own address, and no other session has a local forward for that port. False = it cannot work."""
+        name = tab.session.get("name")
+        if wanted:                                        # the right session exists, but another tab has the port
+            other = self._tab_with(port, "D").session.get("name")
+            tab.ingest((f"\x1b[33m[DVSynq] '{name}' needs {why} from session '{wanted['name']}', but the open tab '{other}' uses port {port} as a SOCKS proxy "
+                        f"(D{port}).\r\nClose that tab, or give one of the two another port. Then press Enter here to retry.\x1b[0m\r\n").encode())
+            self._status(tab, "error", f"port {port} is in use by '{other}'")
+            return False
+        socks = await self.loop.run_in_executor(None, self._provider_of, port, tab.session, "D")
+        if socks and (self._tab_for(socks["id"]) or not await self.loop.run_in_executor(None, self._port_open, port)):
+            tab.ingest((f"\x1b[33m[DVSynq] '{name}' connects to {why}. Session '{socks['name']}' opens port {port} as a SOCKS proxy (D{port}), "
+                        f"and an SSH connection cannot go straight into a SOCKS proxy.\r\nEither give this session the real address of the server "
+                        f"and the proxy SOCKS 5 localhost:{port} (Change Settings, Connection, Proxy), or give '{socks['name']}' a local forward "
+                        f"L{port} to that server.\x1b[0m\r\n").encode())
+            self._status(tab, "error", f"port {port} is a SOCKS proxy")
+            return False
+        tab.no_way = (f"\x1b[33m[DVSynq] nothing listens on {why}, and no saved session forwards port {port} (L{port}).\r\n"
+                      f"If the tunnel is in a PuTTY saved session, import PuTTY's sessions too. Or add L{port} to the session that leads there "
+                      f"(Change Settings, Connection, SSH, Tunnels).\x1b[0m\r\n").encode()          # said when the connection fails: no extra knock on the port
+        return True
 
     async def _ensure_dependencies(self, tab: Tab, gen: int) -> bool:
         from .transports import _is_loopback, _live_client, proxy_applies
@@ -594,13 +624,17 @@ class TabManager:
         if s.get("putty_session") or s.get("folder") or s.get("name"):
             if await self.loop.run_in_executor(None, self._repair_from_putty, s):
                 tab.session = s
-        need_port, why = 0, ""
+        need_port, why, kinds = 0, "", "LD"
+        tab.no_way = b""
         px = s.get("proxy")
         if proxy_applies(px, s.get("host", "")) and _is_loopback(px.get("host", "127.0.0.1")) and px.get("type") != "cmd":
             need_port, why = int(px.get("port") or 0), f"{px.get('type', '').upper()} proxy {px.get('host')}:{px.get('port')}"
         elif not s.get("jump_session") and _is_loopback(str(s.get("host", "")).rsplit("@", 1)[-1]):
-            need_port, why = int(s.get("port") or 22), f"{s.get('host')}:{s.get('port') or 22}"
-        provider = await self.loop.run_in_executor(None, self._provider_of, need_port, s) if need_port else None
+            need_port, why, kinds = int(s.get("port") or 22), f"{s.get('host')}:{s.get('port') or 22}", "L"
+        provider = await self.loop.run_in_executor(None, self._provider_of, need_port, s, kinds) if need_port else None
+        if kinds == "L" and need_port and not s.get("connect_first") and (not provider or self._tab_with(need_port, "D") and not self._tab_with(need_port, "L")) \
+                and not await self._direct_way(tab, need_port, why, provider):
+            return False
         if need_port and not provider and s.get("connect_first"):
             provider = self.store.find_session(s["connect_first"])       # the user's explicit choice, even if its forward is unknown
         if provider and await self.loop.run_in_executor(None, self._port_open, need_port):
@@ -630,10 +664,10 @@ class TabManager:
         if not other:
             other = await self.open(dict(dep))
             self.emit({"t": "ui", "action": "tab_note", "tab": other.id})
-        elif provider and need_port and other.status == "connected" and not self._forwards_port(other.session, need_port) \
-                and self._forwards_port(provider, need_port):
+        elif provider and need_port and other.status == "connected" and not self._forwards_port(other.session, need_port, kinds) \
+                and self._forwards_port(provider, need_port, kinds):
             # the provider tab is already open but was started without that forward (older import): add it live
-            spec = next(t for t in provider["tunnels"] if int(t.get("listen_port") or 0) == need_port)
+            spec = next(t for t in provider["tunnels"] if self._forwards_port({"tunnels": [t]}, need_port, kinds))
             await self.apply_settings(other, dict(other.session, tunnels=list(other.session.get("tunnels") or []) + [dict(spec)]))
         for _ in range(600):                                  # up to 5 minutes (time to type a password there)
             await asyncio.sleep(0.5)
@@ -891,6 +925,8 @@ class TabManager:
             self._drop_preauth(tab)
             self._status(tab, "error", str(e))
             tab.ingest(f"\r\n\x1b[1;31m[DVSynq] connection failed: {e}\x1b[0m\r\n".encode())
+            if tab.no_way and ("Unable to connect" in str(e) or "refused" in str(e)):
+                tab.ingest(tab.no_way)
             if tab.session.get("auto_reconnect") and not tab.user_closed:
                 self._schedule_reconnect(tab)
             return "error"
@@ -1070,7 +1106,7 @@ class TabManager:
             tab.recording.append({"d": data, "dt": round(now - tab.rec_t, 3)})
             tab.rec_t = now
         try:
-            tab.transport.write(raw)
+            tab.transport.send(raw)
         except Exception as e:
             self._on_closed(tab, f"write failed: {e}")
 

@@ -286,10 +286,10 @@ async def run(out: Path, only: str = ""):
                "f-sb": "54321", "f-wt": "Titled", "f-font": "DejaVu Sans Mono", "f-fs": "17", "f-ka": "11", "f-username": "opsuser", "f-term": "xterm",
                "f-env": "LC_DVS=hello\nDVS_B=two=2", "f-pxh": "127.0.0.9", "f-pxp": "3128", "f-pxx": "127.0.0.1", "f-pxu": "pu", "f-pxw": "ppw", "f-pxc": "nc %host %port",
                "f-x11d": "localhost:3", "f-logon": "never-seen => x", "f-startup": "echo STARTED_OK", "f-sport": "COM7", "f-baud": "57600", "f-dbits": "7", "f-shell": "pwsh.exe"}
-        CHECKS = {"f-nocolor": False, "f-log": True, "f-eol": True, "f-hl": False, "f-nobp": True, "f-rtitle": True, "f-reconnect": True, "f-nodelay": False, "f-pxl": True, "f-comp": True,
+        CHECKS = {"f-nocolor": False, "f-log": True, "f-eol": True, "f-hl": False, "f-nobp": True, "f-rtitle": True, "f-reconnect": True, "f-nodelay": False, "f-pxl": True, "f-comp": True, "f-noshell": True,
                   "f-savepw": True, "f-agentfwd": True, "f-x11": True, "f-lall": True, "f-rall": True}
         RADIOS = {"f-coe": "always", "f-lecho": "on", "f-bs": "ctrl-h", "f-bell": "sound", "f-cur": "bar", "f-blink": "off", "f-cc": "off", "f-rc": "menu", "f-cos": "off"}
-        SELECTS = {"f-prod": "on", "f-enc": "utf-8", "f-tt": "dracula", "f-pxt": "http", "f-auth": "password", "f-parity": "E", "f-sbits": "2"}
+        SELECTS = {"f-prod": "on", "f-enc": "utf-8", "f-tt": "dracula", "f-pxt": "http", "f-auth": "password", "f-parity": "E", "f-sbits": "2", "f-sflow": "xonxoff"}
 
         async def read_form():
             return await js("""(() => { const o = {}; for (const e of document.querySelectorAll('.pcfg [id^=f-]')) if (['INPUT','TEXTAREA','SELECT'].includes(e.tagName) && !e.multiple)

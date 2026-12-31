@@ -263,7 +263,7 @@ SESSION_FIELDS: dict[str, Any] = {
     "jump_session": "",    # id or name of another ssh session used as bastion
     "jump": {},            # PuTTY "SSH proxy" naming a host: {"host", "port", "username"}
     "proxy": {},           # {"type": socks5|socks4|http|telnet|cmd, "host", "port", "username", "password", "command", "exclude", "localhost", "remote_dns"}
-    "putty_rev": 0,        # 2 = gaps of older PuTTY imports (e.g. D1080) filled from the registry once
+    "putty_rev": 0,        # 2 = gaps of older PuTTY imports (e.g. D1080) filled from the registry once, 3 = also its terminal options
     "connect_first": "",   # id of the session that must be connected first (provides this one's proxy / tunnel)
     "putty_session": "",   # SuperPuTTY: name of the PuTTY saved session it loads (tunnels/key inherited on import)
     "identity": "",        # credential-vault identity id (overrides username/auth/key/password)
@@ -299,6 +299,7 @@ SESSION_FIELDS: dict[str, Any] = {
     "close_on_exit": "",   # "" = only on clean exit (PuTTY default) | always | never
     "window_title": "",    # tab title shown instead of the session name
     "compression": False,
+    "no_shell": False,     # PuTTY SSH: don't start a shell or command at all (a session only for its tunnels)
     "tcp_nodelay": True,   # PuTTY Connection: disable Nagle's algorithm
     "convert_eol": False,  # PuTTY Terminal: implicit CR in every LF
     "no_bracketed_paste": False,   # PuTTY Features: disable bracketed paste mode
@@ -315,6 +316,7 @@ SESSION_FIELDS: dict[str, Any] = {
     "data_bits": 8,
     "parity": "N",
     "stop_bits": 1,
+    "flow_control": "",    # "" none | xonxoff | rtscts | dsrdtr
     # local
     "shell": "",
 }
