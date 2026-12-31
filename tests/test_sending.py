@@ -54,3 +54,20 @@ def test_a_failure_ends_the_connection_once():
     t.closed = True
     t.send(b"more")
     assert until(lambda: not t._out_runs) and t.got == []
+
+
+def test_a_new_size_never_waits_and_the_last_one_counts():
+    t, told = T(), []
+
+    def resize(cols, rows):
+        t.go.wait(10)
+        told.append((cols, rows))
+    t.resize = resize
+    a = time.time()
+    for n in range(100, 150):
+        t.fit(n, 40)
+    assert time.time() - a < 0.5 and (t.cols, t.rows) == (149, 40)
+    t.go.set()
+    assert until(lambda: told[-1:] == [(149, 40)]) and len(told) <= 2
+    t.fit(80, 24)
+    assert until(lambda: told[-1] == (80, 24))

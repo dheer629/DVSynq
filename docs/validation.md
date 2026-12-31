@@ -3,7 +3,7 @@
 What was checked before a version, what was found, and how each correction is kept from coming back. The results of every single test case are in the
 [test report](test-report/README.md).
 
-## 1.12.0: SuperPuTTY and PuTTY, moved over
+## 1.12.0 and 1.12.1: SuperPuTTY and PuTTY, moved over
 
 A real export with 173 sessions was opened on a closed test machine that has every address of it, with real OpenSSH servers and services behind the tunnels.
 Nothing of that export is in this repository. The test that stays, `superputty_sweep`, has the same shapes with invented names.
@@ -22,6 +22,7 @@ Nothing of that export is in this repository. The test that stays, `superputty_s
 |---|---|---|
 | **High** | Closing a tab with a remote forward on a dead line: the whole program stood still until the connection ended | superputty_sweep, *A tab with tunnels on a dead line* |
 | **High** | A paste of some MB into a program that reads nothing: all terminals stood still | test_sending, superputty_sweep |
+| **High** | The same with a paste still on its way, or a new size of the window. Found by the run on GitHub after 1.12.0 was published, where the line has less room; corrected in 1.12.1. The test now makes the room small everywhere | test_sending, superputty_sweep, *A tab with tunnels on a dead line* |
 | Medium | Closing a tab with tunnels stopped the other terminals, up to half a second for each tunnel | test_putty_settings, superputty_sweep |
 | Medium | Most terminal and serial settings of PuTTY were not taken over | test_putty_settings, superputty_sweep |
 | Medium | A session on `localhost` was sent into a SOCKS port | test_putty_settings, superputty_sweep |

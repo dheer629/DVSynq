@@ -86,7 +86,11 @@ class _Web(http.server.BaseHTTPRequestHandler):
 
 
 def relay(ip: str, port: int, to: int, freeze: bool = False):
-    s = _Server((ip, port), _Relay)
+    s = _Server((ip, port), _Relay, bind_and_activate=False)
+    if freeze:                                            # little room on the way: what is sent into a dead line soon has to wait
+        s.socket.setsockopt(socket.SOL_SOCKET, socket.SO_RCVBUF, 8192)
+    s.server_bind()
+    s.server_activate()
     s.to, s.may_freeze = to, freeze
     threading.Thread(target=s.serve_forever, daemon=True).start()
     return s
@@ -361,6 +365,7 @@ async def run(out: Path):
             t, other = await open_(find("dead line")), await open_(find("way in 1"))
             await asyncio.sleep(1)
             S(r, "seven forwards, one of them on the server", t.status == "connected" and sum(x["running"] for x in t.info()["tunnels"]) == 7, t.info()["tunnels"])
+            t.transport.client.get_transport().sock.setsockopt(socket.SOL_SOCKET, socket.SO_SNDBUF, 8192)
             FROZEN.set()
             await asyncio.sleep(0.5)
             gaps, stop_ = [0.0], asyncio.Event()
@@ -374,6 +379,10 @@ async def run(out: Path):
             pulse = asyncio.ensure_future(beat())
             core.tabs.loop.call_soon_threadsafe(core.tabs.write, t, "3 MB that nobody takes" * 140_000)
             await asyncio.sleep(1)
+            await pg.set_viewport_size({"width": 1300, "height": 800})       # a new size is told to the server, too
+            await pg.wait_for_timeout(600)
+            await pg.set_viewport_size({"width": 1500, "height": 940})
+            tr = t.transport.client.get_transport()
             await W.js(f"closeTab('{t.id}')")
             for _ in range(100):
                 await asyncio.sleep(0.1)
@@ -384,6 +393,11 @@ async def run(out: Path):
             await pulse
             FROZEN.clear()
             S(r, "the tab closes, although the server never answers", t.id not in core.tabs.tabs)
+            for _ in range(50):
+                if not tr.is_active() and not t.transport._out_runs:
+                    break
+                await asyncio.sleep(0.1)
+            S(r, "nothing of it goes on behind the scenes", not tr.is_active() and not t.transport._out_runs)
             S(r, f"the other tabs go on meanwhile, also after a paste of 3 MB into the dead one (longest pause {max(gaps):.2f} s)", "still here" in out_ and max(gaps) < 0.5, max(gaps))
             await close_all()
         await W.step("A tab with tunnels on a dead line", s_dead)

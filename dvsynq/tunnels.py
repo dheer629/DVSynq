@@ -77,8 +77,11 @@ def remote_listen(tr, address: str, port: int, handler) -> int:
 
 def remote_unlisten(tr, address: str, port: int) -> None:
     if tr.__dict__.get("_dvs_remote_ports", {}).pop((address, port), None) and tr.is_active():
-        # no answer wanted: on a line that is dead none ever comes, and DVSynq would stand still. Not cancel_port_forward: that also drops the handler of the others
-        tr.global_request("cancel-tcpip-forward", (address, port), wait=False)
+        # no answer wanted: on a line that is dead none ever comes. Not cancel_port_forward: that also drops the handler of the others.
+        # In a thread: even sending waits, when a paste that nobody takes is before it
+        t = threading.Thread(target=tr.global_request, args=("cancel-tcpip-forward", (address, port)), kwargs={"wait": False}, daemon=True)
+        t.start()
+        t.join(0.3)
 
 
 class Tunnel:
@@ -149,12 +152,13 @@ class Tunnel:
             self.running = False
             raise
 
-    def stop(self) -> None:
+    def stop(self, leaving: bool = False) -> None:
+        """leaving: the connection ends too, and the server then drops the remote port by itself."""
         self.running = False
         try:
             if self.server:
                 self.server.stop()
-            elif self.type == "R" and self.client:
+            elif self.type == "R" and self.client and not leaving and not self.own_client:
                 remote_unlisten(self.client.get_transport(), self.listen_host, self.listen_port)
         except Exception:
             pass

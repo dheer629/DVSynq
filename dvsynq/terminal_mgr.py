@@ -1033,7 +1033,7 @@ class TabManager:
 
     def _on_closed(self, tab: Tab, reason: str) -> None:
         for tn in tab.tunnels:
-            tn.stop()
+            tn.stop(leaving=True)
         tab.tunnels = []
         if tab.id not in self.tabs:
             return
@@ -1075,7 +1075,7 @@ class TabManager:
         self.cancel_inline(tab)
         self._drop_preauth(tab)
         for tn in tab.tunnels:
-            tn.stop()
+            tn.stop(leaving=True)
         if tab.transport:
             try:
                 tab.transport.close()
@@ -1115,7 +1115,7 @@ class TabManager:
         tab.cols, tab.rows = cols, rows
         if tab.transport and tab.status == "connected":
             try:
-                tab.transport.resize(cols, rows)
+                tab.transport.fit(cols, rows)
             except Exception:
                 pass
 
