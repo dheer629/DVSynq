@@ -26,7 +26,8 @@ from aiohttp import web  # noqa: E402
 from PIL import Image  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT))
+sys.path[:0] = [str(ROOT), str(ROOT / "tests" / "e2e")]
+from hold import held  # noqa: E402
 from dvsynq.__main__ import _free_port, start_server  # noqa: E402
 
 OUT = ROOT / "docs" / "images"
@@ -235,7 +236,7 @@ async def run(only: set[str]) -> int:
     chrome = os.environ.get("E2E_CHROME") or shutil.which("google-chrome") or shutil.which("chromium")
     async with async_playwright() as p:
         b = await (p.chromium.launch(executable_path=chrome, args=["--no-sandbox"]) if chrome else p.chromium.launch())
-        ctx = await b.new_context(viewport=SIZE, device_scale_factor=1.5)
+        ctx = await held(await b.new_context(viewport=SIZE, device_scale_factor=1.5))
         await ctx.grant_permissions(["clipboard-read", "clipboard-write"])
         pg = await ctx.new_page()
         pg.on("pageerror", lambda e: errors.append(str(e)))
@@ -1146,6 +1147,19 @@ Check that payments work.
             await nap(1)
             await js("document.querySelectorAll('.toast').forEach(t => t.remove())")
             await save("linen")
+            await js("""() => { window.__leaveHold = 1; window.__h = holdAsk('Delete session "' + S.state.sessions.sessions[0].name + '"?\\nThe folder and its other sessions stay.'); }""")
+            await nap(0.6)
+            await js("document.querySelector('.hold-win .hold').classList.add('holding')")
+            await nap(0.5)
+            await save("hold-to-delete", ".modal")
+            await js("document.querySelector('.hold-win .mf .btn').click()")
+            await js("""() => { modal('⬆ Upload 12 files', '<p>release-2.4.1.tar.gz and 11 more → /srv/app/releases</p>', [['Cancel', '', () => true], ['Upload', 'primary', () => new Promise(r => window.__u = r)]]); document.querySelector('.modal .btn.primary').click(); }""")
+            await nap(0.6)
+            await js("workingAt(document.querySelector('.modal .btn.primary'), .6)")
+            await nap(0.5)
+            await save("motion-progress", ".modal")
+            await js("window.__u(true)")
+            await nap(0.4)
             await js("sessionIconDlg(S.state.sessions.sessions.find(s => s.protocol === 'ssh'))")
             await nap(0.6)
             await save("icon-picker", ".modal")

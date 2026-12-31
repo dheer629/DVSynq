@@ -160,7 +160,7 @@
 
 ## TC-164 Multi-tab mode keyboard toggle (Ctrl+Shift+B)
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 
@@ -175,7 +175,7 @@
 
 ## TC-165 Collect, Pulse and history: every button
 
-**✅ Passed** · 3.0 s
+**✅ Passed** · 3.2 s
 
 **Steps**
 

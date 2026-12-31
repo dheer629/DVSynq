@@ -126,6 +126,26 @@ The line above each terminal tells you where you are and what happened. Items th
 
 Some themes, such as DVSynq and Aurora, add glowing corners, a faint grid and a glowing cursor. Turn this off or on in **View → Futuristic look** or in **Settings → General**. High contrast always uses the plain look. If Windows is set to show no animations, nothing moves.
 
+## Motion
+
+Small movements show what happens: the mark of the current tab glides to the next one, menus open from the place you clicked, the box at the top grows when you use it, grey lines hold the place of data that is still on its way, buttons show their progress, and a dragged panel tilts with its speed. The text of the terminal never moves.
+
+![A button that shows its progress](images/motion-progress.webp)
+
+**Settings → General → Motion** has three choices:
+
+| Choice | What it does |
+|---|---|
+| **As Windows** | No movement when *Animation effects* is off in Windows (Settings → Accessibility → Visual effects) |
+| **On** | Always |
+| **Off** | Never |
+
+## Press and hold
+
+What cannot be undone needs a held button: deleting sessions, folders, files, documents, tunnels, snippets or the command history, and approving a **NOT SAFE** command of the AI. Hold the button, or **Enter**, until it is filled. A single click or key does nothing, **Esc** cancels. This stays the same when motion is off.
+
+![Press and hold to delete](images/hold-to-delete.webp)
+
 ## Tab colours
 
 Every tab gets its own colour. **Settings → General → Tab colours** can use one colour per folder instead, or none. A colour set in a session always applies.

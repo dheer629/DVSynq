@@ -225,6 +225,7 @@ function renderLayout() {
       const pe = panelEl(g.active);
       if (pe) { lq(".dbody", ge).append(pe); pe.classList.add("shown"); }
       const bar = lq(".dtabs", ge), on = lq(".dtab.active", ge); if (on && bar.scrollWidth > bar.clientWidth) bar.scrollLeft = on.offsetLeft - bar.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2;
+      glideFrom("dock-" + dn + i, on, g.active);
     });
   }
   // floating windows
@@ -305,12 +306,12 @@ document.addEventListener("pointerdown", e => {
   if (fh && !e.target.closest("button")) {   // move floating window (drop on a dock edge to dock it)
     const pid = fh.parentElement.dataset.pid, f = L.floating[pid], x0 = e.clientX - f.x, y0 = e.clientY - f.y, win = fh.parentElement;
     f.z = ++zTop; win.style.zIndex = f.z;
-    let zone = null;
+    let zone = null; const lean = tilt(win, 2.2);
     drag(e, ev => {
-      f.x = ev.clientX - x0; f.y = ev.clientY - y0; clampFloat(f);
+      lean.move(ev.clientX); f.x = ev.clientX - x0; f.y = ev.clientY - y0; clampFloat(f);
       win.style.left = f.x + "px"; win.style.top = f.y + "px";
       zone = dropZoneAt(ev.clientX, ev.clientY, true); showZones(zone);
-    }, () => { hideZones(); if (zone && zone.kind !== "float") applyDrop(pid, zone); else saveLayout(); }, "grabbing");
+    }, () => { lean.end(); hideZones(); if (zone && zone.kind !== "float") applyDrop(pid, zone); else saveLayout(); }, "grabbing");
     return;
   }
   const fr = e.target.closest(".fres");
@@ -323,11 +324,11 @@ document.addEventListener("pointerdown", e => {
   const tab = e.target.closest(".dtab");
   if (tab && e.button === 0 && !e.target.closest(".dx")) {   // drag a tab to re-dock / float
     const pid = tab.dataset.pid, x0 = e.clientX, y0 = e.clientY;
-    let moving = false, zone = null, ghost = null;
+    let moving = false, zone = null, ghost = null, lean = null;
     drag(e, ev => {
       if (!moving && Math.hypot(ev.clientX - x0, ev.clientY - y0) < 7) return;
-      if (!moving) { moving = true; ghost = document.createElement("div"); ghost.className = "dghost"; ghost.textContent = PANELS[pid].icon + " " + PANELS[pid].title; document.body.append(ghost); }
-      ghost.style.left = ev.clientX + 12 + "px"; ghost.style.top = ev.clientY + 8 + "px";
+      if (!moving) { moving = true; ghost = document.createElement("div"); ghost.className = "dghost"; ghost.innerHTML = icon(PANELS[pid].svg) + PANELS[pid].title; document.body.append(ghost); lean = tilt(ghost); }
+      ghost.style.left = ev.clientX + 12 + "px"; ghost.style.top = ev.clientY + 8 + "px"; lean.move(ev.clientX);
       zone = dropZoneAt(ev.clientX, ev.clientY); showZones(zone);
     }, ev => {
       ghost && ghost.remove(); hideZones();

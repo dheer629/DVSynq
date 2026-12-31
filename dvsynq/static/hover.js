@@ -61,6 +61,7 @@ const HINTS = {
   "#f-startup": "Typed after the login, one command per line. You see them in the terminal.\nExample: cd /srv/shop",
   // ---------------------------------------------------------------- program settings
   "mt:g": "Look, start, safety, logging and other programs", "mt:t": "Font, scrolling, cursor and mouse", "mt:h": "Which words are coloured in the terminal", "mt:ai": "Provider, key, model and what the AI may see and do",
+  "#s-motion": "Small movements: the mark of a tab glides, menus grow from the click, a dragged panel tilts. Nothing moves in the terminal text.\nHold to confirm works with motion off too",
   "#s-hover": "The boxes that explain a button or option when the mouse rests on it. This is one",
   "#s-future": "A frame and a soft glow around the terminal. Only for the look", "#s-info": "One line above each terminal with the facts you need most. Right-click it to choose them",
   "#s-tabcolors": "Different colours tell tabs apart. One colour per folder shows which site a tab belongs to", "#s-export": "Save sessions and settings to one file, as a backup or for another PC", "#s-import": "Read sessions or a backup from a file", "#s-resetview": "Put all panels back in their place. Sessions and settings are not touched",

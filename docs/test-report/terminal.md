@@ -55,7 +55,7 @@
 
 ## TC-128 Active tab stands out; background output is flagged
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -73,7 +73,7 @@
 
 ## TC-129 Tab menu: every entry
 
-**✅ Passed** · 10.1 s
+**✅ Passed** · 10.7 s
 
 **Steps**
 
@@ -102,7 +102,7 @@
 
 ## TC-130 Terminal menu: every entry, right-click paste
 
-**✅ Passed** · 6.8 s
+**✅ Passed** · 7.3 s
 
 **Steps**
 
@@ -128,7 +128,7 @@
 
 ## TC-131 Tab colours: every tab its own colour (tab, terminal frame, status bar) + Alt+number
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -148,7 +148,7 @@
 
 ## TC-132 Tab colours: colour picker, Auto, and 'one colour per site folder' mode
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.3 s
 
 **Steps**
 
@@ -200,7 +200,7 @@
 
 ## TC-135 Terminal typography, page view and local spelling
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -221,7 +221,7 @@
 
 ## TC-136 Format bar: − / + / size box / Ctrl± / Ctrl+wheel / Reset
 
-**✅ Passed** · 2.7 s
+**✅ Passed** · 2.6 s
 
 **Steps**
 
@@ -244,7 +244,7 @@
 
 ## TC-137 Format bar: bold, italic, underline, strike, fonts, spacing, colours, Save default
 
-**✅ Passed** · 7.0 s
+**✅ Passed** · 6.8 s
 
 **Steps**
 
@@ -272,7 +272,7 @@
 
 ## TC-138 Page view: snapshot with reading fonts and formatting
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -293,7 +293,7 @@
 
 ## TC-139 Windows search shortcuts in a terminal and scratch copy
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -362,7 +362,7 @@
 
 ## TC-143 Mark all + bookmarks (Ctrl+F2 / F2)
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -453,7 +453,7 @@
 
 ## TC-148 Session logs: open, analyze, folder
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.3 s
 
 **Steps**
 
@@ -472,7 +472,7 @@
 
 ## TC-149 Screenshot of the current terminal
 
-**✅ Passed** · 4.8 s
+**✅ Passed** · 4.3 s
 
 **Steps**
 
@@ -490,7 +490,7 @@
 
 ## TC-150 Hide addresses, black out a part
 
-**✅ Passed** · 4.2 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -530,7 +530,7 @@
 
 ## TC-152 Terminal with earlier output, copy
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -546,7 +546,7 @@
 
 ## TC-153 Terminal output: one file, separate files
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -566,7 +566,7 @@
 
 ## TC-154 Add to a log file, choose a file, copy
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -587,7 +587,7 @@
 
 ## TC-155 Filter, compare, text and colour windows: every button
 
-**✅ Passed** · 5.8 s
+**✅ Passed** · 5.9 s
 
 **Steps**
 

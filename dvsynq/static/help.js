@@ -65,7 +65,7 @@ const HELP_TRICKS = {
   ],
   "Snippets, macros and scripts": [
     ["Ask for a value", "<code>{{pod}}</code> in a snippet asks for text, <code>{{context:dev|test|prod}}</code> offers a choice."],
-    ["A command as a button", "★ on a snippet puts it on the button bar (<b>View → Toolbar</b>)."],
+    ["A command as a button", "The pin on a snippet puts it on the button bar (<b>View → Toolbar</b>)."],
     ["Send to several tabs", "<kbd>Shift</kbd> + click a snippet sends it to the checked tabs."],
     ["Save a command from the library", "Fill it in and choose <b>Save as snippet</b>.", "Commands", () => deck()],
     ["Repeat your typing", "<kbd>Ctrl+Shift+F9</kbd> starts and stops the recording of a macro."],
@@ -189,7 +189,7 @@ function helpCenter(tab = "start", q = "") {
         for (const part of content.split(/^## /m).slice(1)) { const at = part.indexOf("\n"), name = part.slice(0, at).trim(); if (aiOn() || !/\b(AI|Brain|chats)\b/.test(name)) groups[name] = (groups[name] || "") + md(joinLines(part.slice(at + 1).trim())); }
       } catch (e) { groups["Not available"] = esc(e.message); }
     }
-    fill(id, doc(groups)); if (box.value) search();
+    fill(id, doc(groups)); if (box.value) search(false, id);
   }));
 
   function show(id) {
@@ -199,10 +199,12 @@ function helpCenter(tab = "start", q = "") {
     box.placeholder = id === "build" ? "What do you want to do? For example: logs of a pod, find big files, check a port" : "Search in all of Help: a key, a command, a problem …";
   }
   const active = () => $(".mtabs .active", el).dataset.mt;
-  function search(jump) {
+  /** only: a page that came late. The others stay as they are, above all a command that is just being built. */
+  function search(jump, only = "") {
     const typed = box.value.toLowerCase().split(/\s+/).filter(Boolean), real = typed.filter(w => !/^(a|an|the|of|to|in|on|for|my|me|how|do|i|is|with|and|want|can)$/.test(w)), words = real.length ? real : typed, hits = {}, has = s => { s = s.toLowerCase(); return words.every(w => s.includes(w)); };
     for (const [id] of tabs) {
       let n = 0;
+      if (only && id !== only) continue;
       if (id === "build") n = pane(id).search(box.value.trim());
       else
       for (const s of $$("section", pane(id))) {

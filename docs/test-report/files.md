@@ -4,7 +4,7 @@
 
 ## TC-174 SFTP browser: list, upload, download
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.3 s
 
 **Steps**
 
@@ -21,7 +21,7 @@
 
 ## TC-175 SFTP remote editor, rename, delete
 
-**✅ Passed** · 2.7 s
+**✅ Passed** · 2.8 s
 
 **Steps**
 
@@ -56,7 +56,7 @@
 
 ## TC-177 File transfer: SCP mode - list, upload, download, mkdir, move, edit, delete
 
-**✅ Passed** · 2.7 s
+**✅ Passed** · 2.8 s
 
 **Steps**
 
@@ -77,7 +77,7 @@
 
 ## TC-178 File transfer: host without SFTP subsystem -> SCP after the user chooses it
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.2 s
 
 **Steps**
 
@@ -130,7 +130,7 @@
 
 ## TC-181 File transfer: drag a remote file/folder onto Local -> download (folder-row targets)
 
-**✅ Passed** · 4.2 s
+**✅ Passed** · 4.4 s
 
 **Steps**
 
@@ -221,7 +221,7 @@
 
 ## TC-186 Transfer panel: Up, path box, drop files, Ctrl+S in the editor
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 

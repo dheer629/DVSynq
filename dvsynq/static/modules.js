@@ -86,7 +86,7 @@ $("#kube-acts").addEventListener("click", guard(async e => {
   resetKubeResult();
   const sequence = KS.sequence;
   const out = $("#kube-out");
-  out.innerHTML = `<p><span class="spinner"></span> running on ${esc(t.info.title)}…</p>`;
+  skeleton(out, 7, `running on ${esc(t.info.title)}`);
   let r; try { r = await post(`/api/kube/${t.id}`, body); } catch (err) { if (sequence === KS.sequence) out.innerHTML = `<p class="fail-t">${esc(err.message)}</p>`; return; }
   if (sequence !== KS.sequence || !routeValid(route) || S.active !== t.id) {
     if (r.typed) toast("A command was staged on the original terminal. Check it before pressing Enter.", "warn");
@@ -166,12 +166,12 @@ $("#mem-tabs").addEventListener("click", e => {
 });
 let histT = 0, histSeq = 0;
 async function historyLoad() {
-  const seq = ++histSeq;
+  const seq = ++histSeq; skeletonIfEmpty($("#hist-list"), 6);
   const q = new URLSearchParams({ q: $("#hist-q").value.trim(), source: $("#hist-src").value, unique: $("#hist-uniq").checked ? "1" : "0", limit: "300" });
   const d = await api("/api/history?" + q);
   if (seq !== histSeq) return;
   $("#hist-stats").innerHTML = `${d.stats.count} commands in <code>dvsynq.db</code> · ${Object.entries(d.stats.by_source).map(([k, v]) => `${k} ${v}`).join(" · ")} <a href="#" id="hist-clear">clear</a>`;
-  $("#hist-clear").onclick = guard(async ev => { ev.preventDefault(); if (confirm("Delete the whole command history?")) { await post("/api/history", { action: "clear" }); historyLoad(); } });
+  $("#hist-clear").onclick = guard(async ev => { ev.preventDefault(); if (await holdAsk("Delete the whole command history?")) { await post("/api/history", { action: "clear" }); historyLoad(); } });
   $("#hist-list").innerHTML = d.items.length ? d.items.map(h => `<div class="hist-row" data-c="${esc(h.command)}" title="Click: put in the command bar">
       <span class="src ${esc(h.source)}">${esc(h.source)}</span> <code data-risk>${esc(h.command)}</code>
       <div class="meta">${new Date(h.ts * 1000).toLocaleString()} · ${esc(h.session || "-")}${h.host ? " · " + esc(h.host) : ""}${h.exit_code != null ? ` · exit ${h.exit_code}` : ""}

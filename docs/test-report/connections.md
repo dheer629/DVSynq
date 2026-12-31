@@ -107,7 +107,7 @@
 
 ## TC-117 Local shell
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -160,7 +160,7 @@
 
 ## TC-120 X11 forwarding with a real X server
 
-**✅ Passed** · 11.0 s
+**✅ Passed** · 10.9 s
 
 **Steps**
 
@@ -177,7 +177,7 @@
 
 ## TC-121 PuTTY .ppk keys and an EC2 .pem on a key-only server (EC2 style)
 
-**✅ Passed** · 7.2 s
+**✅ Passed** · 7.7 s
 
 **Steps**
 
@@ -218,7 +218,7 @@
 
 ## TC-123 Duplicate tab + reconnect
 
-**✅ Passed** · 5.3 s
+**✅ Passed** · 5.4 s
 
 **Steps**
 

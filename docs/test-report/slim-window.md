@@ -1,10 +1,10 @@
 # Slim window
 
-[Test report](README.md) · 65 test cases
+[Test report](README.md) · 73 test cases
 
 ## TC-372 The default window has few controls
 
-**✅ Passed** · 2.5 s
+**✅ Passed** · 2.4 s
 
 **Steps**
 
@@ -25,7 +25,7 @@
 
 ## TC-373 Start on a slow PC
 
-**✅ Passed** · 31.7 s
+**✅ Passed** · 31.9 s
 
 **Steps**
 
@@ -34,7 +34,7 @@
 
 **Checked results**
 
-- ✅ each of the 33 scripts may come late, the window still starts
+- ✅ each of the 34 scripts may come late, the window still starts
 
 ![TC-373: Start on a slow PC](images/tc-373.webp)
 
@@ -76,7 +76,7 @@
 
 ## TC-375 The box connects
 
-**✅ Passed** · 3.5 s
+**✅ Passed** · 3.4 s
 
 **Steps**
 
@@ -103,7 +103,7 @@
 
 ## TC-376 Nothing chosen in the box runs by itself
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -151,7 +151,7 @@
 
 ## TC-378 One window for one job
 
-**✅ Passed** · 5.2 s
+**✅ Passed** · 6.2 s
 
 **Steps**
 
@@ -181,7 +181,7 @@
 
 ## TC-379 Diagnose: one window
 
-**✅ Passed** · 2.6 s
+**✅ Passed** · 4.1 s
 
 **Steps**
 
@@ -209,7 +209,7 @@
 
 ## TC-380 Multi-tab: type, collect or mirror
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -271,7 +271,7 @@
 
 ## TC-383 Actions that are only in the box
 
-**✅ Passed** · 2.7 s
+**✅ Passed** · 2.8 s
 
 **Steps**
 
@@ -293,7 +293,7 @@
 
 ## TC-384 Corner cases of the box and the slim view
 
-**✅ Passed** · 12.1 s
+**✅ Passed** · 12.3 s
 
 **Steps**
 
@@ -346,7 +346,7 @@
 
 ## TC-386 Prompts of all Oh My Zsh themes in a real repository
 
-**✅ Passed** · 197.3 s
+**✅ Passed** · 196.7 s
 
 **Steps**
 
@@ -356,15 +356,15 @@
 
 **Checked results**
 
-- ✅ 143 real zsh themes: the prompt is found in 93, user in 16, folder in 28, branch in 32
-- ✅ the typed command is read right in all 93, never mixed with the prompt or text on its right
+- ✅ 143 real zsh themes: the prompt is found in 92, user in 16, folder in 28, branch in 32
+- ✅ the typed command is read right in all 91, never mixed with the prompt or text on its right
 - ✅ never a wrong user, host, folder, branch or ROOT
 
 ![TC-386: Prompts of all Oh My Zsh themes in a real repository](images/tc-386.webp)
 
 ## TC-387 Exit codes of real commands
 
-**✅ Passed** · 15.6 s
+**✅ Passed** · 15.5 s
 
 **Steps**
 
@@ -380,7 +380,7 @@
 
 ## TC-388 Screens of real programs, compared with tmux
 
-**✅ Passed** · 36.7 s
+**✅ Passed** · 36.3 s
 
 **Steps**
 
@@ -403,7 +403,7 @@
 
 ## TC-389 A real documentation tree with many small files, both ways
 
-**✅ Passed** · 10.8 s
+**✅ Passed** · 9.9 s
 
 **Steps**
 
@@ -413,7 +413,7 @@
 
 **Checked results**
 
-- ✅ upload of a real tree with 1860 files in 4 s: every checksum is right
+- ✅ upload of a real tree with 1860 files in 3 s: every checksum is right
 - ✅ download of the same tree: every checksum is right
 - ✅ the terminal and its connection still work
 
@@ -421,7 +421,7 @@
 
 ## TC-390 Compare: real changes, against git
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -436,7 +436,7 @@
 
 ## TC-391 Knowledge: the real Kubernetes documentation
 
-**✅ Passed** · 15.0 s
+**✅ Passed** · 13.0 s
 
 **Steps**
 
@@ -447,7 +447,7 @@
 **Checked results**
 
 - ✅ 1792 real pages are read in 4.9 s
-- ✅ one more document: found after 0.3 s
+- ✅ one more document: found after 0.2 s
 - ✅ search for the title of 300 pages: the page itself is among the first three for 300, first for 298
 - ✅ the slowest search takes 0.13 s
 
@@ -455,7 +455,7 @@
 
 ## TC-392 MOP validator: real runbooks
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 
@@ -527,7 +527,7 @@
 
 ## TC-395 Context on the tab: other shells, prompts and odd cases
 
-**✅ Passed** · 15.5 s
+**✅ Passed** · 15.7 s
 
 **Steps**
 
@@ -583,7 +583,7 @@
 
 ## TC-397 Clean look: thin tabs with the one fact that matters
 
-**✅ Passed** · 12.2 s
+**✅ Passed** · 12.3 s
 
 **Steps**
 
@@ -626,7 +626,7 @@
 
 ## TC-399 Health sweep: nothing looks healthy that was not checked
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -676,7 +676,7 @@
 
 ## TC-401 Certificates in the secrets of a namespace
 
-**✅ Passed** · 1.3 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -696,7 +696,7 @@
 
 ## TC-402 Certificate of an address
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.3 s
 
 **Steps**
 
@@ -718,7 +718,7 @@
 
 ## TC-403 Check YAML before a commit
 
-**✅ Passed** · 2.8 s
+**✅ Passed** · 3.1 s
 
 **Steps**
 
@@ -796,7 +796,7 @@
 
 ## TC-407 Text of a server never becomes code
 
-**✅ Passed** · 5.9 s
+**✅ Passed** · 5.8 s
 
 **Steps**
 
@@ -816,7 +816,7 @@
 
 ## TC-408 A new server key and a changed one
 
-**✅ Passed** · 5.1 s
+**✅ Passed** · 5.0 s
 
 **Steps**
 
@@ -914,7 +914,7 @@
 
 ## TC-412 A red command for several terminals
 
-**✅ Passed** · 3.6 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -932,7 +932,7 @@
 
 ## TC-413 The switch SAFE / NORMAL
 
-**✅ Passed** · 7.8 s
+**✅ Passed** · 7.7 s
 
 **Steps**
 
@@ -970,7 +970,7 @@
 
 **Checked results**
 
-- ✅ 2286 controls in 44 windows, all with help
+- ✅ 2287 controls in 44 windows, all with help
 - ✅ the second step of the command builder too
 
 ![TC-414: Every option of every window has a help text](images/tc-414.webp)
@@ -1018,7 +1018,7 @@
 
 ## TC-417 Settings: turn it off and on
 
-**✅ Passed** · 5.8 s
+**✅ Passed** · 5.7 s
 
 **Steps**
 
@@ -1047,7 +1047,7 @@
 **Checked results**
 
 - ✅ no text for an option that is gone
-- ✅ 586 texts, all short enough to read at a glance
+- ✅ 587 texts, all short enough to read at a glance
 - ✅ written alike: no final full stop in a single sentence, no double spaces
 - ✅ with AI off no help text speaks of Brain
 
@@ -1075,7 +1075,7 @@
 
 ## TC-420 Real commands typed on a production system
 
-**✅ Passed** · 43.9 s
+**✅ Passed** · 40.6 s
 
 **Steps**
 
@@ -1094,7 +1094,7 @@
 
 ## TC-421 Files with hostile names
 
-**✅ Passed** · 4.4 s
+**✅ Passed** · 4.2 s
 
 **Steps**
 
@@ -1118,7 +1118,7 @@
 
 ## TC-422 Hostile names, titles and pasted text
 
-**✅ Passed** · 5.7 s
+**✅ Passed** · 5.6 s
 
 **Steps**
 
@@ -1138,7 +1138,7 @@
 
 ## TC-423 Real scripts pasted into the terminal
 
-**✅ Passed** · 14.4 s
+**✅ Passed** · 14.1 s
 
 **Steps**
 
@@ -1167,7 +1167,7 @@
 
 ## TC-424 Manifests of the Kubernetes documentation
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.4 s
 
 **Steps**
 
@@ -1200,7 +1200,7 @@
 
 ## TC-426 Editing a file on a server changes only what you change
 
-**✅ Passed** · 2.5 s
+**✅ Passed** · 2.4 s
 
 **Steps**
 
@@ -1264,7 +1264,7 @@
 
 ## TC-429 Two remote tunnels in one session
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -1283,7 +1283,7 @@
 
 ## TC-430 A file whose name is a command
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -1299,7 +1299,7 @@
 
 ## TC-431 Every action of the menus, with and without a terminal
 
-**✅ Passed** · 24.9 s
+**✅ Passed** · 24.8 s
 
 **Steps**
 
@@ -1334,7 +1334,7 @@
 
 ## TC-433 Choose an icon
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -1375,7 +1375,7 @@
 
 ## TC-435 The icons in every theme
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 3.6 s
 
 **Steps**
 
@@ -1408,3 +1408,164 @@
 - ✅ the filter finds a session in a closed folder
 
 ![TC-436: Thousands of sessions](images/tc-436.webp)
+
+## TC-437 The mark of the current tab glides
+
+**✅ Passed** · 0.7 s
+
+**Steps**
+
+1. Change the terminal tab
+2. Change the page of the settings window
+3. Change the tab of a panel
+
+**Checked results**
+
+- ✅ the mark slides from the old tab to the new one
+- ✅ it ends, and the tab has its own colour again
+- ✅ the pages of a window too
+- ✅ and the tabs of the panels
+
+![TC-437: The mark of the current tab glides](images/tc-437.webp)
+
+## TC-438 Menus open from the click, the box at the top grows
+
+**✅ Passed** · 1.1 s
+
+**Steps**
+
+1. Right-click a session
+2. Open a menu at the edge of the window
+3. Click the box at the top and leave it
+
+**Checked results**
+
+- ✅ a menu grows from the point of the click
+- ✅ at the edge of the window from its other corner
+- ✅ the box at the top grows when it is used, and shrinks again
+
+![TC-438: Menus open from the click, the box at the top grows](images/tc-438.webp)
+
+## TC-439 Switches and buttons
+
+**✅ Passed** · 1.6 s
+
+**Steps**
+
+1. Click the switch SAFE
+2. Move the mouse over a main button
+3. Click a button with a long job and look at its progress
+
+**Checked results**
+
+- ✅ a switch is squeezed while it moves
+- ✅ and it switches
+- ✅ the main button leans towards the mouse, a few pixels only
+- ✅ and goes back
+- ✅ a button that works shows it
+- ✅ and how far it is
+- ✅ when it is done the window closes
+
+![TC-439: Switches and buttons](images/tc-439.webp)
+
+## TC-440 Press and hold to delete
+
+**✅ Passed** · 10.7 s
+
+**Steps**
+
+1. Click, click twice, press Enter once, let go too early, leave the button
+2. Hold it with the mouse and with Enter
+3. Press Esc, also while it is held
+4. Read the button in all 23 themes
+5. Delete a session from the tree
+
+**Checked results**
+
+- ✅ a click, also two, deletes nothing
+- ✅ Enter, pressed once, neither
+- ✅ let go too early: nothing
+- ✅ the mouse leaves the button: nothing
+- ✅ held: yes
+- ✅ Enter, held: yes
+- ✅ Esc: no
+- ✅ Esc while it is held: no
+- ✅ the button can be read in every theme, empty and full
+- ✅ Del in the session tree asks this way
+- ✅ and deletes when it is held
+
+![TC-440: Press and hold to delete](images/tc-440.webp)
+
+## TC-441 Press and hold to approve a red command
+
+**✅ Passed** · 0.4 s
+
+**Steps**
+
+1. Look at the buttons of a red and of an ordinary command of the AI
+
+**Checked results**
+
+- ✅ a NOT SAFE command of the AI is approved by holding
+- ✅ an ordinary one with a click
+- ✅ Reject never has to be held
+
+![TC-441: Press and hold to approve a red command](images/tc-441.webp)
+
+## TC-442 Waiting for data, and dragging
+
+**✅ Passed** · 0.9 s
+
+**Steps**
+
+1. Open the file list of a server
+2. Drag a panel fast, then rest
+
+**Checked results**
+
+- ✅ grey lines stand where the data will be, and a screen reader hears it
+- ✅ the data takes over at once
+- ✅ the file list of a server does this
+- ✅ a dragged panel tilts in the direction it is moved, 11 degrees at most
+- ✅ and hangs straight when it rests
+- ✅ nothing is left of it
+
+![TC-442: Waiting for data, and dragging](images/tc-442.webp)
+
+## TC-443 The pin fills up
+
+**✅ Passed** · 1.6 s
+
+**Steps**
+
+1. Click the pin of a session, twice
+2. Click the pin of a snippet
+
+**Checked results**
+
+- ✅ a click on the pin of a session pins it, and the pin fills up
+- ✅ it fills once, not each time the tree is drawn
+- ✅ a second click takes it down
+- ✅ the pin of a snippet too, and nothing is run
+
+![TC-443: The pin fills up](images/tc-443.webp)
+
+## TC-444 Motion off, and as Windows says
+
+**✅ Passed** · 2.5 s
+
+**Steps**
+
+1. Switch motion off
+2. Let Windows show no animations
+3. Print 4000 lines and look for movement in the terminal
+
+**Checked results**
+
+- ✅ Off: nothing glides or grows
+- ✅ but what cannot be undone must still be held
+- ✅ Automatic: when Windows shows no animations, DVSynq has none
+- ✅ and moves again when Windows does
+- ✅ the text of the terminal has no movement
+
+![TC-444: Motion off, and as Windows says](images/tc-444.webp)

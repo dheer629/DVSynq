@@ -320,6 +320,14 @@ jobs:
           rc=$?
           sudo chown -R "$USER" e2e_out
           exit $rc
+      - name: Movements of the window, press and hold
+        if: always()
+        run: |
+          set +e
+          sudo -E env "PATH=$PATH" python tests/e2e/motion_sweep.py --out e2e_out/motion
+          rc=$?
+          sudo chown -R "$USER" e2e_out
+          exit $rc
       - name: Screenshots and chat export
         if: always()
         run: |

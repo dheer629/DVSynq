@@ -4,7 +4,7 @@
 
 ## TC-339 Tools: sessions, folders, vault list, import
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -27,7 +27,7 @@
 
 ## TC-340 Tools: open, connect, duplicate, reconnect, close tabs
 
-**✅ Passed** · 4.2 s
+**✅ Passed** · 4.4 s
 
 **Steps**
 
@@ -49,7 +49,7 @@
 
 ## TC-341 Tools: drive the window (views, panels, tabs, notification)
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -104,7 +104,7 @@
 
 ## TC-343 Tools: text operations and token decoder
 
-**✅ Passed** · 2.7 s
+**✅ Passed** · 2.9 s
 
 **Steps**
 
@@ -120,7 +120,7 @@
 
 ## TC-344 Tools: logs, digest, certificates, request tracing
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -143,7 +143,7 @@
 
 ## TC-345 Tools: Kubernetes health and pod logs
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 4.1 s
 
 **Steps**
 
@@ -159,7 +159,7 @@
 
 ## TC-346 Tools: network checks, tunnels, Tunnel Doctor and fix
 
-**✅ Passed** · 4.0 s
+**✅ Passed** · 4.1 s
 
 **Steps**
 
@@ -210,7 +210,7 @@
 
 ## TC-348 Tools: files on this PC
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -251,7 +251,7 @@
 
 ## TC-350 Tools: snippets, macros, scripts, layouts, settings, programs
 
-**✅ Passed** · 5.8 s
+**✅ Passed** · 5.9 s
 
 **Steps**
 
@@ -278,7 +278,7 @@
 
 ## TC-351 Tools: knowledge base, documents, history
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -332,7 +332,7 @@
 
 ## TC-354 Agent drives the UI: find in all tabs, dock panel, reset layout
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 3.6 s
 
 **Steps**
 
@@ -349,7 +349,7 @@
 
 ## TC-355 AI helper: Tunnel doctor chip (real sshd probe, port conflict)
 
-**✅ Passed** · 3.0 s
+**✅ Passed** · 2.9 s
 
 **Steps**
 
@@ -387,7 +387,7 @@
 
 ## TC-357 AI helper: create a tunnel from a sentence
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 

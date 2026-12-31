@@ -4,7 +4,7 @@ The **Snippets** panel on the left holds snippets, macros and scripts.
 
 ## Snippets
 
-A snippet is a saved command. Click it to run it in the current tab, or **Shift+click** to run it in the checked tabs. ★ pins it to the button bar.
+A snippet is a saved command. Click it to run it in the current tab, or **Shift+click** to run it in the checked tabs. The pin puts it on the button bar.
 
 **Tools → Commands → My commands** lists your snippets and macros too, with a search. There a command is only typed at the prompt. A command with several lines is shown first and runs after **Run**.
 

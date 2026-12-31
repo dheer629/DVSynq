@@ -24,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from hold import held  # noqa: E402
 from ui_sweep import PW, Sweep, evidence_shots  # noqa: E402
 from ai_helpers_sweep import RUN_ID, start_brain  # noqa: E402
 from dvsynq import __version__  # noqa: E402
@@ -66,7 +67,7 @@ async def run(out: Path):
     S = W.chk
     async with async_playwright() as p:
         b = await (p.chromium.launch(executable_path=chrome, args=["--no-sandbox"]) if chrome else p.chromium.launch())
-        ctx = await b.new_context(viewport={"width": 1600, "height": 940}, accept_downloads=True)
+        ctx = await held(await b.new_context(viewport={"width": 1600, "height": 940}, accept_downloads=True))
         pg = await ctx.new_page()
         W.pg = pg
         pg.on("pageerror", lambda e: errors.append(str(e)))

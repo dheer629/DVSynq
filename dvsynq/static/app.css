@@ -1146,3 +1146,39 @@ body.theme-linen{--bg:#f1ebe6;--bg2:#fcfbf9;--bg3:#ece7e2;--bd:#ddd6ce;--fg:#242
 .st-soft .tree .row>.ic.t-mute{order:9;margin-left:auto;width:12px;height:12px;opacity:.6}
 .st-soft .tree-h{font-size:12.5px;padding:12px 8px 4px}
 .p-soft .thb i{background:none}.p-soft .thb i.on{background:color-mix(in srgb,var(--a) 18%,var(--b));border-radius:5px}
+
+/* ---- motion (motion.js). html.motion = it may move; without it everything is there at once */
+.motion.ui-minimal #toolbar #qc #qc-target{max-width:400px;transition:max-width .24s cubic-bezier(.2,.8,.2,1),box-shadow .2s}
+.motion.ui-minimal #toolbar #qc #qc-target:focus{max-width:760px;box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 22%,transparent)}
+.motion :is(#hp-q,#cb-q,#mc-q,#tv-q,#jv-q){max-width:360px;transition:max-width .24s cubic-bezier(.2,.8,.2,1)}.motion :is(#hp-q,#cb-q,#mc-q,#tv-q,#jv-q):is(:focus,:not(:placeholder-shown)){max-width:100%}
+.gliding{position:relative;isolation:isolate;background:transparent!important;border-color:transparent!important;box-shadow:none!important}
+.glide{position:absolute;left:0;top:0;box-sizing:border-box;z-index:-1;pointer-events:none}
+.motion .dtab,.motion .mtabs button,.motion .seg button{transition:color .18s}
+.motion .squash i::after{animation:squash .3s ease-out}.motion .squash:active i::after{width:16px}
+@keyframes squash{0%{transform:none}38%{transform:scale(1.55,.72)}72%{transform:scale(.88,1.1)}100%{transform:none}}
+.motion .chk input[type=checkbox]{transition:transform .16s cubic-bezier(.3,1.5,.5,1)}.motion .chk:active input[type=checkbox]{transform:scale(1.12,.76)}
+.motion .btn.primary{transition:translate .16s ease-out}.motion .btn:active:not(.hold){scale:.975}
+.btn.busy{position:relative;overflow:hidden;isolation:isolate}
+.btn.busy::after{content:"";position:absolute;inset:0;z-index:-1;width:var(--p,36%);background:color-mix(in srgb,currentColor 26%,transparent);transition:width .2s}
+.motion .btn.busy:not([style*="--p"])::after{animation:busy 1.15s ease-in-out infinite}
+@keyframes busy{from{transform:translateX(-110%)}to{transform:translateX(290%)}}
+.btn.busy:disabled{opacity:.85}
+.btn.did{box-shadow:inset 0 -3px 0 var(--ok)}
+.sk{padding:8px 10px}.sk>div{display:flex;align-items:center;gap:9px;height:25px}
+.sk i,.sk b{display:block;height:10px;border-radius:5px;background:color-mix(in srgb,var(--fg) 13%,transparent);flex:none}.sk i{width:14px;height:14px;border-radius:4px}.sk b:last-child{margin-left:auto}
+.motion .sk :is(i,b){animation:sk 1.1s ease-in-out infinite alternate}.motion .sk>div:nth-child(even) :is(i,b){animation-delay:-.45s}
+@keyframes sk{to{opacity:.42}}
+.dghost .ic{margin-right:7px}.drag-card{pointer-events:none}
+.hold{position:relative;overflow:hidden;isolation:isolate;touch-action:none;user-select:none}
+body .btn.danger.hold{background:#6d1228!important;border-color:#c2183f!important;color:#fff!important}
+.hold::before{content:"";position:absolute;inset:0;z-index:-1;transform-origin:left;transform:scaleX(0);background:#c2183f;transition:transform .16s ease-out}
+.hold.holding::before{transform:scaleX(1);transition:transform var(--hold) linear}
+.hold::after{content:"hold";margin-left:7px;padding:0 5px;border:1px solid currentColor;border-radius:8px;font-size:10px;opacity:.8}
+.motion .hold.nudge{animation:nudge .28s}@keyframes nudge{25%{translate:-4px}60%{translate:3px}}
+.hold.nudge{outline:2px solid var(--warn);outline-offset:2px}
+.modal.hold-win{width:min(460px,94vw)}.hold-what{margin:0;white-space:pre-wrap;word-break:break-word;font:13px var(--font);max-height:40vh;overflow:auto}
+.pinb{background:none;border:0;padding:0 1px;color:var(--mut);cursor:pointer;flex:none;line-height:1}
+.pinm{--ic:var(--mut);overflow:visible}.pinm .liq{fill:var(--acc);stroke:none;transform:translateY(12px)}.pinm.full{--ic:var(--acc)}.pinm.full .liq{transform:translateY(-1px)}
+.pinm.pour .liq{animation:pour .8s cubic-bezier(.3,.7,.3,1)}@keyframes pour{0%{transform:translate(0,12px)}70%{transform:translate(9px,2px)}100%{transform:translate(12px,-1px)}}
+.tree .pinb .pinm,.st-soft .tree .pinb .pinm{width:14px;height:14px}
+#sess-tree .pinb:not(.pinned){opacity:0}#sess-tree .item:is(:hover,.kcur) .pinb:not(.pinned){opacity:.8}

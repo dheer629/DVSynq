@@ -1,6 +1,6 @@
 # Screenshots
 
-All 92 pictures of DVSynq 1.10.2. They are taken from the running program with an invented company. Cluster data and AI answers are samples.
+All 94 pictures of DVSynq 1.11.0. They are taken from the running program with an invented company. Cluster data and AI answers are samples.
 
 Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Terminal](#terminal) · [Several hosts](#several-hosts) · [DevOps tools](#devops-tools) · [Kubernetes and monitoring](#kubernetes-and-monitoring) · [Tunnels and files](#tunnels-and-files) · [Brain, the AI assistant](#brain-the-ai-assistant) · [Knowledge and documents](#knowledge-and-documents) · [Automation](#automation) · [Settings and look](#settings-and-look) · [Help](#help)
 
@@ -381,6 +381,14 @@ Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Term
 **Two saved layouts**
 
 ![Two saved layouts](images/layouts.webp)
+
+**Press and hold to delete**
+
+![Press and hold to delete](images/hold-to-delete.webp)
+
+**A button that shows its progress**
+
+![A button that shows its progress](images/motion-progress.webp)
 
 **The Linen theme with icons and pinned sessions**
 

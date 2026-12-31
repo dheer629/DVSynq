@@ -65,7 +65,7 @@ function customApiDlg(def = {}, done = () => {}, autoSignin = false) {
     <span></span><div><button class="btn" type="button" id="ca-test">Test connection</button> <span id="ca-res" class="small" role="status"></span></div>
     <p class="small muted" style="grid-column:1/-1">Works with Ollama, LM Studio, llama.cpp, vLLM, Jan, LocalAI, LiteLLM, Azure-style and company gateways, and any other OpenAI- or Anthropic-compatible API. A server on this PC (127.0.0.1) is reached directly, never through a proxy, and nothing leaves the PC. Redaction and subscriber-ID masking still apply.</p></div>`,
   [["Delete", "danger" + (editing ? "" : " hidden"), async () => {
-      if (!confirm(`Delete custom API "${def.name}"? Its saved key is removed too.`)) return false;
+      if (!await holdAsk(`Delete custom API "${def.name}"?\nIts saved key is removed too.`)) return false;
       const r = await post("/api/ai/custom", { action: "delete", id: def.id });
       S.settings.ai = r.ai; done(null); return true; }],
    ["Save", "", async ov => save(ov, false)],

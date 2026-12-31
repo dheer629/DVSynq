@@ -88,6 +88,7 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "settings_rev": 3,
     "folder_icons": {},       # folder path -> icon
     "tree_hosts": False,      # session tree shows host/IP on hover only (View -> Always show host/IP)
+    "motion": "auto",         # movement in the window: auto = as Windows says, on, off
     "hover_help": True,       # boxes that explain a control when the mouse rests on it
     "prod_guard": True,       # the switch SAFE / NORMAL: questions before red commands, pastes of several lines, new production servers
     "host_keys": "prod",      # a server never seen before: prod = ask for production systems, ask = always ask, show = trust and show its key

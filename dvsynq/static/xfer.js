@@ -64,7 +64,7 @@ $("#lc-list").addEventListener("click", guard(async e => {
   const name = tr.dataset.n, p = ljoin(name), a = e.target.dataset.la;
   if (!a) return xfSelect("local", name, e);
   if (a === "ren") { const n = prompt("New name", name); if (n && n !== name) { await post("/api/local/op", { action: "rename", path: p, new_name: n }); renderLocal(); } }
-  if (a === "del" && confirm(`Delete ${p} from this PC${tr.dataset.d === "1" ? " (folder and everything in it)" : ""}?`)) { await post("/api/local/op", { action: "delete", path: p }); renderLocal(); }
+  if (a === "del" && await holdAsk(`Delete ${p} from this PC${tr.dataset.d === "1" ? " (folder and everything in it)" : ""}?`)) { await post("/api/local/op", { action: "delete", path: p }); renderLocal(); }
 }));
 $("#lc-list").addEventListener("dblclick", e => {
   const tr = e.target.closest("tr"); if (!tr || e.target.dataset.la) return;
@@ -111,6 +111,7 @@ function dragStart(side, e) {
   e.dataTransfer.setData(XF_MIME, JSON.stringify({ side, paths, tab: S.sftp.tab }));
   e.dataTransfer.setData("text/plain", paths.join("\n"));
   e.dataTransfer.effectAllowed = "copy";
+  if (side === "local" || names.length > 1 || tr.dataset.d === "1") dragCard(e, icon(names.length > 1 ? "panes" : tr.dataset.d === "1" ? "folder" : "file") + esc(names.length > 1 ? names.length + " items" : names[0]));      // a single remote file can go to Explorer: Windows needs its own picture there
   if (side === "remote" && names.length === 1 && tr.dataset.d !== "1") {   // drag a remote file out to Explorer / desktop
     const url = `${location.origin}/api/sftp/${S.sftp.tab}/download?path=${encodeURIComponent(paths[0])}${via("&")}`;
     e.dataTransfer.setData("DownloadURL", `application/octet-stream:${names[0]}:${url}`);
@@ -185,6 +186,7 @@ function xfQueueRow(direction, items, target) {
 }
 function xfProgress(m) {
   const row = S.xfRow; if (!row || m.status === "done") return;
+  $$(".btn.busy").forEach(b => workingAt(b, m.total ? m.done / m.total : 0));
   row.querySelector(".xq-b i").style.width = (m.total ? Math.round(100 * m.done / m.total) : 0) + "%";
   row.querySelector(".xq-s").textContent = `${m.done}/${m.total} · ${String(m.file || "").split(/[\\/]/).pop()}`;
 }

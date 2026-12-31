@@ -20,7 +20,7 @@
 
 ## TC-082 New session editor (password, logon action, startup command, logging)
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -37,7 +37,7 @@
 
 ## TC-083 Session settings: all 25 pages, every field saved and restored
 
-**✅ Passed** · 6.5 s
+**✅ Passed** · 7.4 s
 
 **Steps**
 
@@ -178,7 +178,7 @@
 
 ## TC-087 Credential vault identity (shared by sessions)
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -244,7 +244,7 @@
 
 ## TC-091 Folder menu: new, rename, connect all, delete with or without sessions
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 5.1 s
 
 **Steps**
 
@@ -265,7 +265,7 @@
 
 ## TC-092 Session menu, hover card, drag to a folder, filter
 
-**✅ Passed** · 24.7 s
+**✅ Passed** · 25.7 s
 
 **Steps**
 
@@ -293,7 +293,7 @@
 
 ## TC-093 Session context menu: delete
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -340,7 +340,7 @@
 
 ## TC-096 Import from MobaXterm, SecureCRT and OpenSSH
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -448,7 +448,7 @@
 
 ## TC-102 Configuration export: everything to one file, passwords encrypted with a passphrase
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 
@@ -467,7 +467,7 @@
 
 ## TC-103 Configuration import: preview, wrong passphrase refused, merge restores sessions + passwords + settings, backup first
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -507,7 +507,7 @@
 
 ## TC-105 Layouts: save, close all, restore
 
-**✅ Passed** · 6.4 s
+**✅ Passed** · 6.8 s
 
 **Steps**
 
@@ -544,7 +544,7 @@
 
 ## TC-107 Restart: the last workspace can be restored
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -563,7 +563,7 @@
 
 ## TC-108 Settings: all four pages, every setting saved, reloaded and used
 
-**✅ Passed** · 4.0 s
+**✅ Passed** · 4.1 s
 
 **Steps**
 
@@ -578,7 +578,7 @@
 - ✅ the test knows every setting
 - ✅ highlight rules: add one, remove one
 - ✅ the AI switch works at once, off and on
-- ✅ 45 settings are the same after saving and opening again
+- ✅ 46 settings are the same after saving and opening again
 - ✅ they are in the file on disk
 - ✅ the new highlight rule colours the terminal (magenta)
 - ✅ font size is used at once
@@ -594,7 +594,7 @@
 
 ## TC-109 Settings that act on connecting: SFTP, logging, latency, confirm, default user
 
-**✅ Passed** · 9.2 s
+**✅ Passed** · 23.3 s
 
 **Steps**
 
