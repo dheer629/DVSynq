@@ -17,6 +17,7 @@ import re
 import threading
 import time
 import uuid
+from concurrent.futures import TimeoutError as FutureTimeout
 from typing import Any, Callable
 
 from .config import Store, production
@@ -819,7 +820,18 @@ class TabManager:
             if a is not None and not gone():
                 self._status(tab, "connecting")
             return a
-        tr.ask = lambda text, echo: asyncio.run_coroutine_threadsafe(question(text, echo), loop).result()
+
+        def ask(text: str, echo: bool):                    # in the thread that signs in
+            if not loop.is_running():
+                return None
+            fut = asyncio.run_coroutine_threadsafe(question(text, echo), loop)
+            while True:
+                try:
+                    return fut.result(0.5)
+                except FutureTimeout:
+                    if not loop.is_running():              # DVSynq closes while the server waits for an answer: this thread must end too
+                        return None
+        tr.ask = ask
         tr.say = lambda text: loop.call_soon_threadsafe(tab.ingest, (text.replace("\n", "\r\n") + "\r\n").encode())
 
         def gone() -> bool:                                # closed or reconnected while this connection was being made

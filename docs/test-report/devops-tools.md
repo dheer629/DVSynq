@@ -57,7 +57,7 @@
 
 ## TC-318 Output as a table and as a JSON tree
 
-**✅ Passed** · 10.3 s
+**✅ Passed** · 10.4 s
 
 **Steps**
 
@@ -85,7 +85,7 @@
 
 ## TC-319 Question before a red command on production
 
-**✅ Passed** · 8.0 s
+**✅ Passed** · 8.1 s
 
 **Steps**
 
@@ -116,7 +116,7 @@
 
 ## TC-320 Time of a command and Kubernetes context
 
-**✅ Passed** · 6.6 s
+**✅ Passed** · 6.7 s
 
 **Steps**
 
@@ -135,7 +135,7 @@
 
 ## TC-321 Jump between commands and errors
 
-**✅ Passed** · 5.1 s
+**✅ Passed** · 5.2 s
 
 **Steps**
 
@@ -155,7 +155,7 @@
 
 ## TC-322 DevOps features: quiet and quick
 
-**✅ Passed** · 4.6 s
+**✅ Passed** · 4.8 s
 
 **Steps**
 
@@ -165,13 +165,13 @@
 **Checked results**
 
 - ✅ nothing is sent to the server by itself
-- ✅ 60,000 lines in 0.4 s, and reading the screen takes 51 ms
+- ✅ 60,000 lines in 0.5 s, and reading the screen takes 62 ms
 
 ![TC-322: DevOps features: quiet and quick](images/tc-322.webp)
 
 ## TC-323 Large output: complete, and Ctrl+C works at once
 
-**✅ Passed** · 8.7 s
+**✅ Passed** · 9.2 s
 
 **Steps**
 

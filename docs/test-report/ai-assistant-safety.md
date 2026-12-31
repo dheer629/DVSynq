@@ -4,7 +4,7 @@
 
 ## TC-329 Reject with a note
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -63,7 +63,7 @@
 
 ## TC-332 Brain opens sessions only after approval, several with one card
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -85,7 +85,7 @@
 
 ## TC-333 Stay on the current tab, ask before another one
 
-**✅ Passed** · 2.7 s
+**✅ Passed** · 2.8 s
 
 **Steps**
 

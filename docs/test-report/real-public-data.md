@@ -37,7 +37,7 @@
 
 ## TC-285 Show 16 real logs in the terminal, compare every line
 
-**✅ Passed** · 3.5 s
+**✅ Passed** · 3.2 s
 
 **Steps**
 
@@ -67,7 +67,7 @@
 
 ## TC-286 Filter lines on real logs, compare with grep
 
-**✅ Passed** · 1.3 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -84,7 +84,7 @@
 
 ## TC-287 Log analysis of real logs, compare with the experts' labels
 
-**✅ Passed** · 0.6 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -163,7 +163,7 @@
 
 ## TC-291 Tables: real outputs of 27 programs, compare every cell
 
-**✅ Passed** · 10.6 s
+**✅ Passed** · 10.4 s
 
 **Steps**
 
@@ -187,7 +187,7 @@
 
 ## TC-292 Errors, prompts and names in 32,000 real log lines
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 

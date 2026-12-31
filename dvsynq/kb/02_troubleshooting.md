@@ -2,10 +2,12 @@
 
 ## SSH: authentication failed
 - Check username and authentication method in the session. "auto" tries agent/Pageant, keys in `~/.ssh`, then password.
-- RHEL hosts with PAM often use keyboard-interactive; DVSynq falls back to it automatically when a password is known.
+- Second factor: questions such as "Verification code:" appear in the terminal, one after another. A saved password answers only the question for the password. This also works after a key, and for a password that has expired ("New password:").
+- A password is sent once. Older versions sent a wrong one twice, which locked accounts sooner.
+- Command line, standalone tunnels and scripts have nobody to ask: they name the question that is missing.
 - PuTTY `.ppk`, OpenSSH and `.pem` keys work as they are, no conversion needed. If the key is refused, check the user name (cloud images use `ec2-user`, `ubuntu`, `admin` ...).
 - Encrypted key: you are asked for the passphrase.
-- Account locked / expired password: log in once with PuTTY to change it.
+- Account locked: only the administrator of the server can open it again.
 
 ## SSH: HOST KEY MISMATCH, the key of the server has changed
 The server shows another key than the one saved in `%APPDATA%\DVSynq\known_hosts`. Either the server was rebuilt, or somebody sits between you and it. DVSynq stops before the password is sent and shows the old and the new key. Verify the new key with the server owner. Only if the change is expected: connect again and type `replace`.
@@ -32,7 +34,8 @@ Another program (PuTTY, device manager tool) holds the COM port. Close it. Check
 Start an X server on Windows (VcXsrv with "Disable access control", or Xming), set display `localhost:0`, enable X11 on the session, and make sure the server has `X11Forwarding yes` and `xauth` installed.
 
 ## Local shell has no colors / prompt on Windows
-Install pywinpty (bundled in the exe). Without it the local shell runs in basic pipe mode.
+Update to 1.9.0. In earlier versions a file was missing from the program, and PowerShell, cmd and Git Bash closed right after they opened.
+As "Shell" of a local session you can enter `powershell.exe`, `cmd.exe`, `wsl.exe -d Ubuntu`, or a full path with spaces such as `C:\Program Files\Git\bin\bash.exe`.
 
 ## AI agent: HTTP 401 / 403
 Check the selected provider, endpoint, account and model. In Settings → AI agent, sign in or enter the provider key, test the connection and save. Save the proxy and CA file before browser sign-in. Some services require a deployment name or separate API permission.

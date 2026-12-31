@@ -20,9 +20,13 @@ Three resets are easy to confuse: **Ctrl+0** resets the text size, **Reset** in 
 
 Open **View → Theme** and click a picture. The window changes at once. **System** follows the light or dark mode of Windows. The terminal colours follow the theme, or you can choose them separately in the same window.
 
-![The theme window with all 22 themes](images/theme-gallery.webp)
+![The theme window with all 23 themes](images/theme-gallery.webp)
 
-Ten themes also change the shapes of tabs, buttons and the info line:
+**Linen** is made for long days on a bright screen: warm light sides, a white work area, soft violet for what is selected, and open folders as quiet headings.
+
+![The Linen theme with icons and pinned sessions](images/linen.webp)
+
+Eleven themes also change the shapes of tabs, buttons and the info line:
 
 | Style | Themes |
 |---|---|
@@ -31,8 +35,9 @@ Ten themes also change the shapes of tabs, buttons and the info line:
 | **Round** | Arctic (cool white), Deep sea (navy and teal) |
 | **Blocks** | Ember (warm dark, amber), Blueprint (blue on a grid) |
 | **Glow** | Aurora (violet and green) |
+| **Soft** | Linen (warm light, violet) |
 
-![All 22 themes](images/themes.webp)
+![All 23 themes](images/themes.webp)
 
 ![The workspace in the Windows light theme](images/theme-light.webp)
 

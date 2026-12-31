@@ -15,6 +15,12 @@ Type an address in the box at the top (**Ctrl+T**) and press Enter. The second l
 
 If the session has no user name, the terminal asks `login as:`, as PuTTY does. A wrong password can be tried again, up to three times. **Ctrl+C** cancels, and Enter on a closed tab reconnects.
 
+### Second factor
+
+Some servers ask more than a password, for example a code from your phone. Each question appears in the terminal, as in PuTTY. A saved password answers only the question for the password. A key followed by a code works the same way, and so does a password that has expired and must be changed.
+
+A jump host asks for its own password under its own name.
+
 ### The key of a server
 
 Each server has a key that proves which server it is. DVSynq saves it on the first connection.
@@ -33,8 +39,12 @@ Each server has a key that proves which server it is. DVSynq saves it on the fir
 - Folders start closed. Type in **Filter sessions** to open every folder with a match.
 - Point at a session to see its address. After a moment a card shows the user, proxy, tunnels and notes.
 - A green bar marks sessions that are open.
+- The icon shows what it is: a database, a cluster, a gateway, a web server. DVSynq finds it from the protocol and the name. **Right-click → Icon…** chooses another one, for folders too. **Automatic** goes back.
+- **Right-click → Pin to the top** shows a session above the tree as well. **Unpin** removes it there.
 - Right-click a session to connect, edit, duplicate, move or delete it, open it in PuTTY or WinSCP, or copy it as an `ssh` command.
 ![The right-click menu of a session](images/session-menu.webp)
+
+![Choose the icon of a session](images/icon-picker.webp)
 
 - **Settings → General → Always show host/IP in the session tree** keeps the addresses visible.
 

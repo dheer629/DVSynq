@@ -320,10 +320,10 @@ async def run(out: Path):
 
         async def s_new_themes(r):
             new = await js("Object.keys(APP_THEMES).filter(k => APP_THEMES[k][4])")
-            S(r, "ten themes with a style of their own", len(new) == 10, new)
+            S(r, "eleven themes with a style of their own", len(new) == 11, new)
             await js("runAction('theme')")
             await pg.wait_for_selector("#th-list")
-            S(r, "View > Theme shows all 22 as pictures", await pg.locator(".thc").count() == 22)
+            S(r, "View > Theme shows all 23 as pictures", await pg.locator(".thc").count() == 23)
             await pic("a_gallery")
             await pg.click("#th-kind [data-k=light]")
             light = await js("[...document.querySelectorAll('.thc')].filter(e => e.offsetParent).map(e => e.dataset.v)")
@@ -336,7 +336,7 @@ async def run(out: Path):
                 ok = await js(f"document.body.classList.contains('theme-{th}') && document.querySelector('.thc.sel').dataset.v === '{th}'")
                 looks[th] = await js("""(() => { const q = s => getComputedStyle(document.querySelector(s)), t = q('#tabbar .tab.active'), b = document.body.className.match(/st-(\\w+)/)[1]; return [b, q('#toolbar').backgroundColor, t.borderRadius, t.backgroundColor, S.tabs.get(S.active).term.options.theme.background].join(); })()""")
                 S(r, f"{th}: one click applies it to window and terminal", ok and st.settings["theme"] == th)
-            S(r, "no two of them look the same", len(set(looks.values())) == 10 and len({v.split(',')[0] for v in looks.values()}) == 5, looks)
+            S(r, "no two of them look the same", len(set(looks.values())) == 11 and len({v.split(',')[0] for v in looks.values()}) == 6, looks)
             await pg.select_option("#th-term", "white")
             await pg.wait_for_timeout(400)
             S(r, "terminal colours can differ from the window", st.settings["term_theme"] == "white" and await js("S.tabs.get(S.active).term.options.theme.background") == "#ffffff")

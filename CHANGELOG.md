@@ -2,6 +2,58 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.10.1 (2026-12-31)
+
+**Checked against every older version, and a faster session tree.**
+
+- **The session tree is quick again with thousands of sessions.** The icons of 1.10.0 made it slower. With 3000 sessions in closed folders it is now drawn in about 2 milliseconds. 1.8.2 needed about 10, 1.10.0 about 35.
+- **Renaming a folder keeps it open,** and the open folders in it too.
+- **Compared with every version since 1.1.39:** no menu entry, setting, shortcut or AI tool got lost. Settings, sessions, tunnels and saved passwords of all of them open in this version, and an older version still opens the settings of this one.
+- **Every build now tests a real update on Windows:** the published version is installed, holds a session with a password and is open, then the new installer goes over it.
+
+## 1.10.0 (2026-12-31)
+
+**Icons, pins and a warm light theme.** The first download with the corrections of 1.9.0.
+
+- **Line icons in two tones** for sessions, folders, panels and files. DVSynq finds the fitting one from the protocol and the name: a database, a cluster, a gateway, a web server, mail, monitoring, storage, a build server and more. They have their own colours for light and dark, and are readable in every theme.
+- **Choose an icon yourself:** right-click a session or a folder → **Icon…**, 28 to choose from. **Automatic** goes back. A session with a tab colour shows its icon in that colour.
+- **Pin sessions:** right-click → **Pin to the top**. Pinned sessions stand above the tree and stay in their folder too.
+- **New theme Linen:** View → Theme. Warm light sides, a white work area, soft violet for what is selected, more room between the rows, and open folders as quiet headings. It has its own terminal colours. Your current theme stays until you choose it.
+- The tree shows SERIAL, TELNET, LOCAL, RDP and VNC as a label. SSH, the normal case, has none any more.
+
+## 1.9.0 (2026-12-30, published with 1.10.0)
+
+Every function was tested again, this time also in the real window on Windows, and with code coverage to find what no test had ever run. This found serious mistakes in all earlier versions. **Please update.**
+
+**Wrong place**
+
+- **Two remote tunnels (R) in one session:** both server ports led to the destination of the last one. Each port now reaches its own destination. Stopping one, or pressing Diagnose, no longer ends the others.
+- **A jump host that asks for its password:** its terminal could appear under the name of the target. Now the jump host asks under its own name, and the target opens.
+- **Dropping files from Explorer** overwrote files of the same name on the server without a question. After switching tabs, the rest of the files went to the other server. Both are fixed.
+
+**Sign-in**
+
+- **Second factor:** questions such as "Verification code:" now appear in the terminal. Before, DVSynq answered every question with the password. A key plus a code works too, and so does changing an expired password.
+- A wrong password is sent once, not twice.
+- Proxies: user names and passwords with umlauts, SOCKS4 programs on a SOCKS port, a local proxy command on Windows, and a rare failure behind HTTP proxies.
+
+**Windows**
+
+- **PowerShell, cmd and Git Bash work.** In the installed program they closed right after they opened, because a file was missing. Shells in folders with spaces work too.
+- Multi-tab and Brain see the output and the right exit code of commands in local shells.
+
+**Files**
+
+- **The editor keeps files intact:** encoding, Windows line ends and empty first lines stay. It asks when somebody else changed the file, and before it closes unsaved text. It does not save over programs.
+- **The file panel could wait for ever** when two actions ran at the same moment.
+- Renaming to a name that is taken asks, instead of only failing.
+- The tail button could run a command that was hidden in a file name.
+
+**Start**
+
+- A wrong value in the settings file no longer stops DVSynq from starting. It uses the default and names the setting.
+- If the start fails, a message says why.
+
 ## 1.8.2 (2026-12-30)
 
 - **Fixed:** in the file transfer panel, the folder field could change while you typed. When the server's first answer came late, its folder was mixed into your path. The field now keeps what you type. **Esc** shows the current folder again.

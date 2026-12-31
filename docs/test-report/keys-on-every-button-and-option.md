@@ -48,7 +48,7 @@
 
 ## TC-061 Right-click menus: an underlined letter on every entry
 
-**✅ Passed** · 5.1 s
+**✅ Passed** · 5.3 s
 
 **Steps**
 
@@ -57,10 +57,10 @@
 
 **Checked results**
 
-- ✅ Session in the tree: each of 12 entries has its own underlined letter
+- ✅ Session in the tree: each of 14 entries has its own underlined letter
 - ✅ Session in the tree: every letter runs its own entry
 - ✅ Session in the tree: the letter is part of the name
-- ✅ Folder: each of 7 entries has its own underlined letter
+- ✅ Folder: each of 8 entries has its own underlined letter
 - ✅ Folder: every letter runs its own entry
 - ✅ Folder: the letter is part of the name
 - ✅ Tab: each of 20 entries has its own underlined letter
@@ -114,7 +114,7 @@
 
 ## TC-063 Alt: a key on every button and field
 
-**✅ Passed** · 5.7 s
+**✅ Passed** · 5.9 s
 
 **Steps**
 
@@ -144,7 +144,7 @@
 
 ## TC-064 Alt in dialogs: a key on every option
 
-**✅ Passed** · 9.0 s
+**✅ Passed** · 9.1 s
 
 **Steps**
 
@@ -154,7 +154,7 @@
 
 **Checked results**
 
-- ✅ Settings: 34 buttons and fields, each with its own key
+- ✅ Settings: 35 buttons and fields, each with its own key
 - ✅ Settings: every key presses its own button
 - ✅ Settings: Esc hides the keys, the dialog stays open
 - ✅ Session window: 48 buttons and fields, each with its own key
@@ -246,7 +246,7 @@
 
 ## TC-067 Session list with the standard keys
 
-**✅ Passed** · 6.1 s
+**✅ Passed** · 6.2 s
 
 **Steps**
 
@@ -334,7 +334,7 @@
 
 ## TC-070 F5, F6, F10, F11, Shift+F10, menu key, scrolling
 
-**✅ Passed** · 7.9 s
+**✅ Passed** · 7.8 s
 
 **Steps**
 
@@ -359,7 +359,7 @@
 
 ## TC-071 Print, save as, close and reopen
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -381,22 +381,22 @@
 
 ## TC-072 Keys are readable in every theme
 
-**✅ Passed** · 11.9 s
+**✅ Passed** · 12.4 s
 
 **Steps**
 
-1. Choose each of the 22 themes
+1. Choose each of the 23 themes
 2. Measure the contrast of the keys
 
 **Checked results**
 
-- ✅ keys and the marked entry are readable in all 22 themes
+- ✅ keys and the marked entry are readable in all 23 themes
 
 ![TC-072: light](images/tc-072-light.webp)
 
 ## TC-073 Every shortcut does what it did before
 
-**✅ Passed** · 101.9 s
+**✅ Passed** · 102.4 s
 
 **Steps**
 

@@ -219,3 +219,48 @@ def test_jump_host_without_a_question(gate, tmp_path):
     with pytest.raises(TransportError, match="the jump host 'localhost' was not opened"):
         open_ssh_client({"id": "", "name": "x", "host": "127.0.0.1", "port": target.port, "username": "tester", "auth": "password", "jump_session": "no", "jump": {"host": "localhost", "port": gw.port, "username": "tester"}}, Store(tmp_path), "right")
     assert not target.log and not gw.log
+
+
+@pytest.mark.parametrize("text, ours", [("Password: ", True), ("tester's Password:", True), ("LDAP password for tester:", True), ("Passwort: ", True), ("Enter passphrase:", True),
+                                        ("New password: ", False), ("Retype new password: ", False), ("(current) UNIX password: ", False), ("One-time password: ", False), ("Verification code: ", False), ("PASSCODE: ", False)])
+def test_which_question_gets_the_saved_password(text, ours):
+    from dvsynq.transports import login
+    asked = []
+
+    class Server:
+        auth_timeout, offered, inside = 30, ["keyboard-interactive"], False
+
+        def types(self, u):
+            return self.offered
+
+        def is_authenticated(self):
+            return self.inside
+
+        def is_active(self):
+            return True
+
+        def auth_interactive(self, u, answer):
+            self.got = answer("", "", [(text, False)])
+            self.inside = True
+            return []
+    s = Server()
+    login(s, "tester", "saved", "tester@host's password: ", lambda t, echo: asked.append((t, echo)) or "typed", None)
+    assert (s.got == ["saved"] and not asked) if ours else (s.got == ["typed"] and asked == [(text if text.endswith(" ") else text + " ", False)])
+
+
+def test_dvsynq_ends_while_a_server_is_asking(gate, tmp_path):
+    """The window is closed at the question for the code: no hidden program may stay behind."""
+    import subprocess
+    import sys
+    from pathlib import Path
+    s = gate("kbd")
+    code = f"""import asyncio, time
+from dvsynq.__main__ import start_server, _free_port
+core, url, loop, stop = start_server(_free_port(), {str(tmp_path / 'd')!r})
+t = asyncio.run_coroutine_threadsafe(core.tabs.open({{'name': 'x', 'protocol': 'ssh', 'host': '127.0.0.1', 'port': {s.port}, 'username': 'tester', 'auth': 'password', 'id': 'q'}}, None), loop).result(20)
+for _ in range(100):
+    if 'password: ' in t.stream: break
+    time.sleep(0.05)
+print(t.status); stop()"""
+    r = subprocess.run([sys.executable, "-c", code], cwd=Path(__file__).parents[1], capture_output=True, text=True, timeout=25)
+    assert r.stdout.strip() == "need_password" and r.returncode == 0, r.stderr[-500:]

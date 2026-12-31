@@ -324,6 +324,9 @@ def _login_transport():
 _PASSWORD = re.compile(r"pass ?(word|phrase)|passwor?t|kennwort|contrase|mot de passe|senha|mật khẩu|密码|密碼|パスワード|암호", re.I)
 
 
+_ANOTHER = re.compile(r"\b(new|re-?type|re-?enter|repeat|again|verify|confirm|current|old|one.?time|otp|token|second|neues?|wiederhol\w*|nouveau|nueva)\b|\(current\)", re.I)      # not the password of the session
+
+
 def login(tr, username: str, password: str | None, label: str, ask=None, say=None) -> None:
     """Signs in with a password and with whatever else the server asks (a code, a token, a new password), as PuTTY does.
     password: a saved or typed one. It answers the first question for a password and is never sent twice.
@@ -340,8 +343,8 @@ def login(tr, username: str, password: str | None, label: str, ask=None, say=Non
         for p, echo in prompts:
             p = guard.clean(p)
             stage["asked"] += 1
-            secret = not echo and bool(_PASSWORD.search(p))
-            if box and (secret or ask is None and stage["asked"] == 1):
+            secret = not echo and bool(_PASSWORD.search(p)) and not _ANOTHER.search(p)
+            if box and (secret or ask is None and stage["asked"] == 1 and not _ANOTHER.search(p)):
                 out.append(box.pop())
             elif ask is None:
                 stage["unknown"] = p.strip()

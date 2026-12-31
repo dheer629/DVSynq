@@ -4,7 +4,7 @@
 
 ## TC-219 Network tools: port scan with banners
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 
@@ -79,7 +79,7 @@
 
 ## TC-223 Text workbench: every tool with a known result
 
-**✅ Passed** · 3.2 s
+**✅ Passed** · 3.9 s
 
 **Steps**
 
@@ -147,7 +147,7 @@
 
 ## TC-226 Documents: new MOP and cheat sheet, open, folder, delete
 
-**✅ Passed** · 6.6 s
+**✅ Passed** · 6.5 s
 
 **Steps**
 
@@ -166,7 +166,7 @@
 
 ## TC-227 MOP .txt export opens cleanly in Notepad++ (UTF-8-BOM, CR LF)
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -201,7 +201,7 @@
 
 ## TC-229 Diagnose: the question goes to Brain
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 

@@ -23,7 +23,7 @@
 
 ## TC-215 Kubernetes: previous logs of the crash-looping pod (root cause)
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -60,7 +60,7 @@
 
 ## TC-217 Health: host health checked against /proc and df on the host
 
-**✅ Passed** · 2.9 s
+**✅ Passed** · 3.0 s
 
 **Steps**
 

@@ -73,7 +73,7 @@
 
 ## TC-129 Tab menu: every entry
 
-**✅ Passed** · 10.1 s
+**✅ Passed** · 10.4 s
 
 **Steps**
 
@@ -200,7 +200,7 @@
 
 ## TC-135 Terminal typography, page view and local spelling
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -244,7 +244,7 @@
 
 ## TC-137 Format bar: bold, italic, underline, strike, fonts, spacing, colours, Save default
 
-**✅ Passed** · 6.9 s
+**✅ Passed** · 6.8 s
 
 **Steps**
 
@@ -416,7 +416,7 @@
 
 ## TC-146 Regex tester + save / copy output
 
-**✅ Passed** · 1.3 s
+**✅ Passed** · 1.2 s
 
 **Steps**
 
@@ -472,7 +472,7 @@
 
 ## TC-149 Screenshot of the current terminal
 
-**✅ Passed** · 4.0 s
+**✅ Passed** · 4.3 s
 
 **Steps**
 
@@ -490,7 +490,7 @@
 
 ## TC-150 Hide addresses, black out a part
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 4.3 s
 
 **Steps**
 
@@ -508,7 +508,7 @@
 
 ## TC-151 Screenshots of all tabs: PNG, PDF, attach
 
-**✅ Passed** · 7.0 s
+**✅ Passed** · 7.5 s
 
 **Steps**
 
@@ -530,7 +530,7 @@
 
 ## TC-152 Terminal with earlier output, copy
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 

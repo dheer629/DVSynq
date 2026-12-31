@@ -19,6 +19,7 @@ The [test report](test-report/README.md) shows every feature, every test case wi
 | `help_sweep` | The Help window: every tab, the search, every button, all menu entries explained, with and without AI |
 | `realdata_sweep` | Real public data: server logs of 16 systems from [loghub](https://github.com/logpai/loghub) command pages from [tldr](https://github.com/tldr-pages/tldr) and command outputs from [jc](https://github.com/kellyjonbrazil/jc), fetched at fixed versions. Transfer, terminal, filter, log analysis, Safe diagnosis, Memory search, session log, tables, errors, names and the search of the command builder are compared with the files, `grep` and the experts' labels |
 | `realuse_sweep` | Real programs and documents: all Oh My Zsh themes, exit codes, screens of vim, less, nano, git and Midnight Commander against tmux, 1,860 files both ways, compare against git, search in the Kubernetes documentation, real runbooks |
+| `icons_sweep` | The icon of every kind of session, choosing one, folders that are renamed, pins, icons readable in every theme |
 | `files_sweep` | Editing, renaming and dropping files never destroys anything unasked, each of two remote tunnels reaches its own service, a file name that is a command, every menu action |
 | `realguard_sweep` | The protections with real data: the safety colours against the descriptions of 32,000 commands, real destructive commands typed on production, hostile names, real scripts pasted, manifests, server keys |
 | `tabs_sweep` | Facts on the tabs and the clean look: Kubernetes context from commands, shells and prompts, running and failed commands, root, another host, contrast in every theme. With the real `kubectl` on GitHub |
@@ -37,6 +38,10 @@ The [test report](test-report/README.md) shows every feature, every test case wi
 
 `complete_sweep` and `brain_tools_sweep` read the list of menu entries and tools from the running app, and fail when one of them has no test.
 
+## Windows
+
+GitHub builds the program for every push, installs it on a Windows machine and uses its real window (`tests/windows/gui_e2e.py`): PowerShell, cmd and Git Bash, the clipboard, files with long names and other alphabets, PuTTY sessions in the registry, the file dialogs, a tunnel, every menu action, closing and starting again.
+
 ## Run the tests
 
 Unit tests run on Windows and Linux:
@@ -49,7 +54,7 @@ python -m pytest -q tests
 The scenario suites need a Linux machine you can discard. They create accounts and start SSH servers. [The test report](test-report/README.md#run-it-yourself) lists the packages.
 
 ```bash
-bash tests/e2e/run_all.sh /tmp/results                  # everything, about 25 minutes
+bash tests/e2e/run_all.sh /tmp/results                  # everything, about 45 minutes
 bash tests/e2e/run_all.sh /tmp/results chat_sweep       # one suite
 python tools/make_test_report.py /tmp/results           # writes docs/test-report
 ```

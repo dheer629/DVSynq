@@ -25,7 +25,7 @@
 
 ## TC-296 Futuristic look: no line, click or text is hidden
 
-**✅ Passed** · 3.6 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -46,7 +46,7 @@
 
 ## TC-297 Futuristic look: large output is as quick as before
 
-**✅ Passed** · 9.0 s
+**✅ Passed** · 9.3 s
 
 **Steps**
 
@@ -55,7 +55,7 @@
 
 **Checked results**
 
-- ✅ 3 MB of output: 1.22 s with the look, 1.07 s without
+- ✅ 3 MB of output: 1.26 s with the look, 1.16 s without
 
 ![TC-297: Futuristic look: large output is as quick as before](images/tc-297.webp)
 
@@ -180,7 +180,7 @@
 
 ## TC-303 Themes: ten new ones and the gallery
 
-**✅ Passed** · 11.8 s
+**✅ Passed** · 12.9 s
 
 **Steps**
 
@@ -192,10 +192,11 @@
 
 **Checked results**
 
-- ✅ ten themes with a style of their own
-- ✅ View > Theme shows all 22 as pictures
+- ✅ eleven themes with a style of their own
+- ✅ View > Theme shows all 23 as pictures
 - ✅ Light shows only light ones
 - ✅ graphite: one click applies it to window and terminal
+- ✅ linen: one click applies it to window and terminal
 - ✅ paper: one click applies it to window and terminal
 - ✅ arctic: one click applies it to window and terminal
 - ✅ deep-sea: one click applies it to window and terminal
@@ -208,6 +209,7 @@
 - ✅ no two of them look the same
 - ✅ terminal colours can differ from the window
 - ✅ graphite: every text of the window has a contrast of at least 4.5
+- ✅ linen: every text of the window has a contrast of at least 4.5
 - ✅ paper: every text of the window has a contrast of at least 4.5
 - ✅ arctic: every text of the window has a contrast of at least 4.5
 - ✅ deep-sea: every text of the window has a contrast of at least 4.5

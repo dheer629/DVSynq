@@ -19,7 +19,7 @@
 
 ## TC-232 Upload real runbooks in 6 formats + a scanned PDF
 
-**✅ Passed** · 5.3 s
+**✅ Passed** · 5.8 s
 
 **Steps**
 
@@ -240,14 +240,14 @@
 **Checked results**
 
 - ✅ all uploaded documents still indexed after restart
-- ✅ restart re-index 39 ms using cached PDF/Office text
+- ✅ restart re-index 40 ms using cached PDF/Office text
 - ✅ same answer after restart
 
 ![TC-243: Persistence across restart (extraction cache reused)](images/tc-243.webp)
 
 ## TC-244 Scale: 300 runbooks (3.4 MB, 5651 passages)
 
-**✅ Passed** · 0.96 s
+**✅ Passed** · 0.95 s
 
 **Steps**
 
@@ -371,7 +371,7 @@
 
 ## TC-251 Content corner cases: Hindi/emoji, tabs, 5 MB single line
 
-**✅ Passed** · 0.6 s
+**✅ Passed** · 0.7 s
 
 **Steps**
 
@@ -381,7 +381,7 @@
 
 - ✅ Hindi + emoji text searchable
 - ✅ tab-separated file indexed
-- ✅ 5 MB single-line minified JSON: needle found in 4 ms, cited as line 1
+- ✅ 5 MB single-line minified JSON: needle found in 3 ms, cited as line 1
 
 ![TC-251: Content corner cases: Hindi/emoji, tabs, 5 MB single line](images/tc-251.webp)
 
@@ -420,7 +420,7 @@
 
 ## TC-254 Upload images and scans: PNG, JPG photo, thin-font photo, GIF, BMP, WEBP, TIFF, tiny, huge, transparent, EXIF, blank, corrupt, scanned PDF
 
-**✅ Passed** · 29.3 s
+**✅ Passed** · 30.7 s
 
 **Steps**
 
@@ -428,7 +428,7 @@
 
 **Checked results**
 
-- ✅ 14 images / scanned docs uploaded and OCR'd in 28.5 s
+- ✅ 14 images / scanned docs uploaded and OCR'd in 29.9 s
 - ✅ terminal_screenshot.png: OCR text found by search (rank 1)
 - ✅ whiteboard_photo.jpg: OCR text found by search (rank 1)
 - ✅ whiteboard_thin_font.jpg: OCR text found by search (rank 1)
@@ -466,7 +466,7 @@
 
 ## TC-256 Restart: OCR results cached (no re-OCR), everything still searchable
 
-**✅ Passed** · 2.12 s
+**✅ Passed** · 2.15 s
 
 **Steps**
 
@@ -476,7 +476,7 @@
 
 **Checked results**
 
-- ✅ re-index after restart 2.12 s (13 images would take ~15 s to OCR again)
+- ✅ re-index after restart 2.15 s (13 images would take ~15 s to OCR again)
 - ✅ image + Notepad++ needles still found
 
 ![TC-256: Restart: OCR results cached (no re-OCR), everything still searchable](images/tc-256.webp)
@@ -499,7 +499,7 @@
 
 ## TC-258 Memory: command history in dvsynq.db (command bar, Flow, Kube, Transfer)
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -520,7 +520,7 @@
 
 ## TC-259 Memory panel: write an article, re-index, open, delete
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.3 s
 
 **Steps**
 

@@ -76,7 +76,7 @@ keys|File lists with the keys|Select with the arrow keys;Copy with Ctrl+C and Ct
 keys|Dialogs with the standard|Press Ctrl+Tab, Tab, Enter and Esc in dialogs;Check where the focus goes
 keys|F5, F6, F10, F11|Press each key at the prompt and in a full-screen program;Scroll with the keyboard;Check that F5 never reloads the window
 keys|Print, save as|Press Ctrl+P with and without a selection;Press Ctrl+Shift+S;Close a tab and press Ctrl+Shift+T
-keys|Keys are readable|Choose each of the 22 themes;Measure the contrast of the keys
+keys|Keys are readable|Choose each of the 23 themes;Measure the contrast of the keys
 keys|Every shortcut does what|Press 179 key combinations with the focus in a terminal, in the slim view and with all toolbars;Compare what happens with the list recorded from version 1.1.56
 keys|Alt+A and Alt+W|Press Alt+A and Alt+W in the slim view;Look at the entries;Turn AI off and press them again
 
@@ -482,3 +482,8 @@ files|Files dropped|Drop files from this PC on the server side, one name is take
 files|Two remote tunnels|Open a session with two remote tunnels to two services;Ask both ports from the server;Run the test of the tunnel doctor;Stop one tunnel
 files|A file whose name|Create a file whose name contains a command;Press tail, change its rights, delete it
 files|Every action|Run every action of the menus with an open terminal;Close all tabs and run every action again
+icons|Every session shows|Add 13 sessions of different kinds and folders;Compare the icon of each with the expected one;Load a session with a wrong icon and colour
+icons|Choose an icon|Right-click a session, Icon, choose one;The same for a folder;Rename the folder above;Choose Automatic
+icons|Pin sessions|Pin two sessions;Go through the tree with the arrow keys;Filter;Unpin one
+icons|The icons in every|Choose each of the 23 themes;Measure the contrast of the eight icon colours
+icons|Thousands of sessions|Add 3000 sessions in 30 folders;Measure the drawing of the tree;Open a folder;Rename the folder above with F2;Filter for one session

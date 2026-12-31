@@ -1135,13 +1135,22 @@ Check that payments work.
             await type_in(lon, "kubectl -n shop get pods", "tail -n 6 orders.log")
             pics = []
             for th in ("dvsynq", "windows-light", "windows-dark", "light", "midnight", "solarized-light", "solarized-dark", "dracula", "nord", "high-contrast", "matrix", "system",
-                       "graphite", "paper", "arctic", "deep-sea", "pine", "ember", "aurora", "ink", "blueprint", "clear-sight"):
+                       "graphite", "paper", "arctic", "deep-sea", "pine", "ember", "aurora", "ink", "blueprint", "clear-sight", "linen"):
                 await js(f"setTheme('{th}', 'auto')")
                 await nap(0.9)
                 await js("document.querySelectorAll('.toast').forEach(t => t.remove())")
                 im = await grab({"x": 0, "y": 0, "width": 1100, "height": 420})
                 pics.append(im.resize((im.width // 2, im.height // 2), Image.LANCZOS))
             sheet("themes", pics, 3)
+            await js("(async () => { for (const s of S.state.sessions.sessions.filter(s => s.protocol === 'ssh').slice(0, 2)) await pinSession(s); const top = S.state.sessions.sessions[0].folder.split('/')[0]; S.expanded.add(top); renderSessions(); })()")
+            await nap(1)
+            await js("document.querySelectorAll('.toast').forEach(t => t.remove())")
+            await save("linen")
+            await js("sessionIconDlg(S.state.sessions.sessions.find(s => s.protocol === 'ssh'))")
+            await nap(0.6)
+            await save("icon-picker", ".modal")
+            await js(shut)
+            await js("Promise.all(S.state.sessions.sessions.filter(s => s.pinned).map(pinSession))")
             await js("setTheme('dvsynq', 'auto').then(() => themeDlg())")
             await nap(0.8)
             await save("theme-gallery", ".modal")
