@@ -37,7 +37,7 @@
 
 ## TC-083 Session settings: all 25 pages, every field saved and restored
 
-**✅ Passed** · 7.2 s
+**✅ Passed** · 7.8 s
 
 **Steps**
 
@@ -113,7 +113,7 @@
 
 ## TC-084 Session options work on a live server (size, environment, compression, keys, look, log)
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -178,7 +178,7 @@
 
 ## TC-087 Credential vault identity (shared by sessions)
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -207,7 +207,7 @@
 
 ## TC-089 Credential vault: add, use, delete
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -244,7 +244,7 @@
 
 ## TC-091 Folder menu: new, rename, connect all, delete with or without sessions
 
-**✅ Passed** · 5.3 s
+**✅ Passed** · 5.4 s
 
 **Steps**
 
@@ -265,7 +265,7 @@
 
 ## TC-092 Session menu, hover card, drag to a folder, filter
 
-**✅ Passed** · 25.9 s
+**✅ Passed** · 26.2 s
 
 **Steps**
 
@@ -325,7 +325,7 @@
 
 ## TC-095 Import OpenSSH config (with LocalForward)
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.1 s
 
 **Steps**
 
@@ -467,7 +467,7 @@
 
 ## TC-103 Configuration import: preview, wrong passphrase refused, merge restores sessions + passwords + settings, backup first
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -525,7 +525,7 @@
 
 ## TC-106 Layouts: save, load, delete
 
-**✅ Passed** · 2.5 s
+**✅ Passed** · 2.3 s
 
 **Steps**
 
@@ -544,7 +544,7 @@
 
 ## TC-107 Restart: the last workspace can be restored
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -563,7 +563,7 @@
 
 ## TC-108 Settings: all four pages, every setting saved, reloaded and used
 
-**✅ Passed** · 4.0 s
+**✅ Passed** · 4.2 s
 
 **Steps**
 
@@ -594,7 +594,7 @@
 
 ## TC-109 Settings that act on connecting: SFTP, logging, latency, confirm, default user
 
-**✅ Passed** · 4.8 s
+**✅ Passed** · 22.0 s
 
 **Steps**
 

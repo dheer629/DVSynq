@@ -4,7 +4,7 @@
 
 ## TC-125 Two real SSH tabs with output
 
-**✅ Passed** · 3.6 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -37,7 +37,7 @@
 
 ## TC-127 Terminal fits above the command bar (no hidden last line)
 
-**✅ Passed** · 3.4 s
+**✅ Passed** · 3.3 s
 
 **Steps**
 
@@ -164,7 +164,7 @@
 
 ## TC-133 Views: grid, split vertical, split horizontal
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -200,7 +200,7 @@
 
 ## TC-135 Terminal typography, page view and local spelling
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -244,7 +244,7 @@
 
 ## TC-137 Format bar: bold, italic, underline, strike, fonts, spacing, colours, Save default
 
-**✅ Passed** · 6.8 s
+**✅ Passed** · 6.9 s
 
 **Steps**
 
@@ -325,7 +325,7 @@
 
 ## TC-141 Find and Replace in editable text
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.2 s
 
 **Steps**
 
@@ -453,7 +453,7 @@
 
 ## TC-148 Session logs: open, analyze, folder
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -472,7 +472,7 @@
 
 ## TC-149 Screenshot of the current terminal
 
-**✅ Passed** · 4.2 s
+**✅ Passed** · 4.3 s
 
 **Steps**
 
@@ -508,7 +508,7 @@
 
 ## TC-151 Screenshots of all tabs: PNG, PDF, attach
 
-**✅ Passed** · 6.8 s
+**✅ Passed** · 6.9 s
 
 **Steps**
 
@@ -530,7 +530,7 @@
 
 ## TC-152 Terminal with earlier output, copy
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -587,7 +587,7 @@
 
 ## TC-155 Filter, compare, text and colour windows: every button
 
-**✅ Passed** · 5.8 s
+**✅ Passed** · 5.7 s
 
 **Steps**
 

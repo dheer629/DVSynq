@@ -2,7 +2,7 @@
 
 [Test report](README.md) · 10 test cases
 
-## TC-305 Futuristic look: every value in the header is true
+## TC-318 Futuristic look: every value in the header is true
 
 **✅ Passed** · 7.7 s
 
@@ -21,9 +21,9 @@
 - ✅ the status bar counts too
 - ✅ nothing is sent to the server for it
 
-![TC-305: Futuristic look: every value in the header is true](images/tc-305.webp)
+![TC-318: Futuristic look: every value in the header is true](images/tc-318.webp)
 
-## TC-306 Futuristic look: no line, click or text is hidden
+## TC-319 Futuristic look: no line, click or text is hidden
 
 **✅ Passed** · 3.6 s
 
@@ -42,11 +42,11 @@
 - ✅ text at the glowing corner can be selected with the mouse
 - ✅ split view keeps one header for each terminal
 
-![TC-306: Futuristic look: no line, click or text is hidden](images/tc-306.webp)
+![TC-319: Futuristic look: no line, click or text is hidden](images/tc-319.webp)
 
-## TC-307 Futuristic look: large output is as quick as before
+## TC-320 Futuristic look: large output is as quick as before
 
-**✅ Passed** · 8.7 s
+**✅ Passed** · 9.0 s
 
 **Steps**
 
@@ -55,11 +55,11 @@
 
 **Checked results**
 
-- ✅ 3 MB of output: 1.24 s with the look, 1.05 s without
+- ✅ 3 MB of output: 1.28 s with the look, 1.03 s without
 
-![TC-307: Futuristic look: large output is as quick as before](images/tc-307.webp)
+![TC-320: Futuristic look: large output is as quick as before](images/tc-320.webp)
 
-## TC-308 Futuristic look: on, off, themes and high contrast
+## TC-321 Futuristic look: on, off, themes and high contrast
 
 **✅ Passed** · 8.1 s
 
@@ -81,9 +81,9 @@
 - ✅ dvsynq: the look uses the colours of the theme
 - ✅ high contrast always gets the plain look, with the info line
 
-![TC-308: Futuristic look: on, off, themes and high contrast](images/tc-308.webp)
+![TC-321: Futuristic look: on, off, themes and high contrast](images/tc-321.webp)
 
-## TC-309 Info line: prompts of many systems
+## TC-322 Info line: prompts of many systems
 
 **✅ Passed** · 0.1 s
 
@@ -97,11 +97,11 @@
 - ✅ the command after a prompt is read right
 - ✅ ordinary output is not taken for a prompt
 
-![TC-309: Info line: prompts of many systems](images/tc-309.webp)
+![TC-322: Info line: prompts of many systems](images/tc-322.webp)
 
-## TC-310 Info line: place, command, exit code and errors
+## TC-323 Info line: place, command, exit code and errors
 
-**✅ Passed** · 36.7 s
+**✅ Passed** · 36.8 s
 
 **Steps**
 
@@ -128,9 +128,9 @@
 - ✅ ... nor at a prompt that is not known
 - ✅ ... and not any more afterwards
 
-![TC-310: Info line: place, command, exit code and errors](images/tc-310.webp)
+![TC-323: Info line: place, command, exit code and errors](images/tc-323.webp)
 
-## TC-311 Info line: a click leads to the next step
+## TC-324 Info line: a click leads to the next step
 
 **✅ Passed** · 4.8 s
 
@@ -155,9 +155,9 @@
 - ✅ a running log is shown
 - ✅ ... until it is stopped
 
-![TC-311: Info line: a click leads to the next step](images/tc-311.webp)
+![TC-324: Info line: a click leads to the next step](images/tc-324.webp)
 
-## TC-312 Info line: narrow windows, split view and tab tooltip
+## TC-325 Info line: narrow windows, split view and tab tooltip
 
 **✅ Passed** · 8.1 s
 
@@ -176,11 +176,11 @@
 - ✅ split view shows the most important facts in the header of each terminal
 - ✅ the tooltip of a tab has them too
 
-![TC-312: Info line: narrow windows, split view and tab tooltip](images/tc-312.webp)
+![TC-325: Info line: narrow windows, split view and tab tooltip](images/tc-325.webp)
 
-## TC-313 Themes: ten new ones and the gallery
+## TC-326 Themes: ten new ones and the gallery
 
-**✅ Passed** · 13.2 s
+**✅ Passed** · 13.1 s
 
 **Steps**
 
@@ -220,9 +220,9 @@
 - ✅ blueprint: every text of the window has a contrast of at least 4.5
 - ✅ clear-sight: every text of the window has a contrast of at least 4.5
 
-![TC-313: Themes: ten new ones and the gallery](images/tc-313.webp)
+![TC-326: Themes: ten new ones and the gallery](images/tc-326.webp)
 
-## TC-314 Futuristic look: connection states
+## TC-327 Futuristic look: connection states
 
 **✅ Passed** · 0.7 s
 
@@ -238,4 +238,4 @@
 - ✅ after reconnecting it says ONLINE and the time starts again
 - ✅ with 'reduce motion' in Windows nothing moves
 
-![TC-314: Futuristic look: connection states](images/tc-314.webp)
+![TC-327: Futuristic look: connection states](images/tc-327.webp)

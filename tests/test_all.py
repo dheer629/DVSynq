@@ -319,9 +319,9 @@ def test_putty_dynamic_forward_missed_by_old_import_is_found(sshd, store, monkey
     (registry) of the same name, repaired once, connected first - and B connects through it."""
     from dvsynq import importers
     dport = nettools.find_free_port(46500)
-    a = add_test_session(store, sshd, name="Hendrix-gw", tunnels=[])
+    a = add_test_session(store, sshd, name="harbor-gw", tunnels=[])
     b = add_test_session(store, sshd, name="siteA-ui", proxy={"type": "socks5", "host": "localhost", "port": dport, "localhost": True})
-    reg = {"Hendrix-gw": {"name": "Hendrix-gw", "host": "127.0.0.1", "port": sshd.port, "protocol": "ssh",
+    reg = {"harbor-gw": {"name": "harbor-gw", "host": "127.0.0.1", "port": sshd.port, "protocol": "ssh",
                           "tunnels": importers._putty_forwards("D%d=" % dport)}}
     monkeypatch.setattr(importers, "putty_all", lambda: reg)
 
@@ -333,7 +333,7 @@ def test_putty_dynamic_forward_missed_by_old_import_is_found(sshd, store, monkey
                 break
             await asyncio.sleep(0.2)
         assert tb.status == "connected", (tb.status, tb.reason, tb.stream[-600:])
-        assert "from session 'Hendrix-gw'" in tb.stream
+        assert "from session 'harbor-gw'" in tb.stream
         fixed = store.find_session(a["id"])
         assert any(t["type"] == "D" and t["listen_port"] == dport for t in fixed["tunnels"]) and fixed["putty_rev"] == 3
         await core.shutdown()

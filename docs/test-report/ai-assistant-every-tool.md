@@ -2,9 +2,9 @@
 
 [Test report](README.md) · 19 test cases
 
-## TC-349 Tools: sessions, folders, vault list, import
+## TC-362 Tools: sessions, folders, vault list, import
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -23,11 +23,11 @@
 - ✅ delete_session rejected: nothing is deleted
 - ✅ delete_session after approval, on a red card
 
-![TC-349: Tools: sessions, folders, vault list, import](images/tc-349.webp)
+![TC-362: Tools: sessions, folders, vault list, import](images/tc-362.webp)
 
-## TC-350 Tools: open, connect, duplicate, reconnect, close tabs
+## TC-363 Tools: open, connect, duplicate, reconnect, close tabs
 
-**✅ Passed** · 4.2 s
+**✅ Passed** · 4.3 s
 
 **Steps**
 
@@ -45,9 +45,9 @@
 - ✅ reconnect_tab
 - ✅ close_tab
 
-![TC-350: Tools: open, connect, duplicate, reconnect, close tabs](images/tc-350.webp)
+![TC-363: Tools: open, connect, duplicate, reconnect, close tabs](images/tc-363.webp)
 
-## TC-351 Tools: drive the window (views, panels, tabs, notification)
+## TC-364 Tools: drive the window (views, panels, tabs, notification)
 
 **✅ Passed** · 2.1 s
 
@@ -73,9 +73,9 @@
 - ✅ reset_layout
 - ✅ notify shows a message
 
-![TC-351: Tools: drive the window (views, panels, tabs, notification)](images/tc-351.webp)
+![TC-364: Tools: drive the window (views, panels, tabs, notification)](images/tc-364.webp)
 
-## TC-352 Tools: commands, keys, reading, waiting, comparing
+## TC-365 Tools: commands, keys, reading, waiting, comparing
 
 **✅ Passed** · 5.9 s
 
@@ -100,9 +100,9 @@
 - ✅ compare_tabs shows the difference
 - ✅ run_local_command opens a visible local terminal
 
-![TC-352: Tools: commands, keys, reading, waiting, comparing](images/tc-352.webp)
+![TC-365: Tools: commands, keys, reading, waiting, comparing](images/tc-365.webp)
 
-## TC-353 Tools: text operations and token decoder
+## TC-366 Tools: text operations and token decoder
 
 **✅ Passed** · 2.9 s
 
@@ -116,9 +116,9 @@
 - ✅ text_transform: 30 operations with known results
 - ✅ jwt_decode
 
-![TC-353: Tools: text operations and token decoder](images/tc-353.webp)
+![TC-366: Tools: text operations and token decoder](images/tc-366.webp)
 
-## TC-354 Tools: logs, digest, certificates, request tracing
+## TC-367 Tools: logs, digest, certificates, request tracing
 
 **✅ Passed** · 4.0 s
 
@@ -139,11 +139,11 @@
 - ✅ trace_id: one timeline over two services
 - ✅ session_logs lists and reads DVSynq's own logs
 
-![TC-354: Tools: logs, digest, certificates, request tracing](images/tc-354.webp)
+![TC-367: Tools: logs, digest, certificates, request tracing](images/tc-367.webp)
 
-## TC-355 Tools: Kubernetes health and pod logs
+## TC-368 Tools: Kubernetes health and pod logs
 
-**✅ Passed** · 4.1 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -155,9 +155,9 @@
 - ✅ the kubectl command was shown on a card first
 - ✅ k8s_logs --previous shows the cause
 
-![TC-355: Tools: Kubernetes health and pod logs](images/tc-355.webp)
+![TC-368: Tools: Kubernetes health and pod logs](images/tc-368.webp)
 
-## TC-356 Tools: network checks, tunnels, Tunnel Doctor and fix
+## TC-369 Tools: network checks, tunnels, Tunnel Doctor and fix
 
 **✅ Passed** · 3.8 s
 
@@ -182,11 +182,11 @@
 - ✅ apply_tunnel_fix: another port, traffic works again
 - ✅ tunnel_control delete
 
-![TC-356: Tools: network checks, tunnels, Tunnel Doctor and fix](images/tc-356.webp)
+![TC-369: Tools: network checks, tunnels, Tunnel Doctor and fix](images/tc-369.webp)
 
-## TC-357 Tools: files on the server (SFTP) and copies both ways
+## TC-370 Tools: files on the server (SFTP) and copies both ways
 
-**✅ Passed** · 5.0 s
+**✅ Passed** · 4.9 s
 
 **Steps**
 
@@ -206,9 +206,9 @@
 - ✅ sftp_manage chmod
 - ✅ sftp_manage delete and rmdir, on red cards
 
-![TC-357: Tools: files on the server (SFTP) and copies both ways](images/tc-357.webp)
+![TC-370: Tools: files on the server (SFTP) and copies both ways](images/tc-370.webp)
 
-## TC-358 Tools: files on this PC
+## TC-371 Tools: files on this PC
 
 **✅ Passed** · 1.5 s
 
@@ -225,11 +225,11 @@
 - ✅ write_local_file does not overwrite by itself
 - ✅ … and keeps a copy when it may
 
-![TC-358: Tools: files on this PC](images/tc-358.webp)
+![TC-371: Tools: files on this PC](images/tc-371.webp)
 
-## TC-359 Tools: attachments, pictures, screen
+## TC-372 Tools: attachments, pictures, screen
 
-**✅ Passed** · 3.2 s
+**✅ Passed** · 3.5 s
 
 **Steps**
 
@@ -247,11 +247,11 @@
 - ✅ save_attachment
 - ✅ screen_capture, after approval
 
-![TC-359: Tools: attachments, pictures, screen](images/tc-359.webp)
+![TC-372: Tools: attachments, pictures, screen](images/tc-372.webp)
 
-## TC-360 Tools: snippets, macros, scripts, layouts, settings, programs
+## TC-373 Tools: snippets, macros, scripts, layouts, settings, programs
 
-**✅ Passed** · 5.7 s
+**✅ Passed** · 5.6 s
 
 **Steps**
 
@@ -274,11 +274,11 @@
 - ✅ settings read, no key
 - ✅ launch_external, after approval
 
-![TC-360: Tools: snippets, macros, scripts, layouts, settings, programs](images/tc-360.webp)
+![TC-373: Tools: snippets, macros, scripts, layouts, settings, programs](images/tc-373.webp)
 
-## TC-361 Tools: knowledge base, documents, history
+## TC-374 Tools: knowledge base, documents, history
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -298,9 +298,9 @@
 - ✅ command_history searches the saved history
 - ✅ commands_run lists this chat's commands for a MOP
 
-![TC-361: Tools: knowledge base, documents, history](images/tc-361.webp)
+![TC-374: Tools: knowledge base, documents, history](images/tc-374.webp)
 
-## TC-362 Tools: read a web page, web search
+## TC-375 Tools: read a web page, web search
 
 **✅ Passed** · 0.5 s
 
@@ -315,9 +315,9 @@
 - ✅ fetch_url reads a page as text
 - ✅ web_search reads the result list (recorded page; the search site is not reachable here)
 
-![TC-362: Tools: read a web page, web search](images/tc-362.webp)
+![TC-375: Tools: read a web page, web search](images/tc-375.webp)
 
-## TC-363 Check: no tool was left out
+## TC-376 Check: no tool was left out
 
 **✅ Passed** · 0.0 s
 
@@ -330,7 +330,7 @@
 
 - ✅ all 77 tools of the running app were used with success
 
-## TC-364 Agent drives the UI: find in all tabs, dock panel, reset layout
+## TC-377 Agent drives the UI: find in all tabs, dock panel, reset layout
 
 **✅ Passed** · 3.6 s
 
@@ -345,11 +345,11 @@
 - ✅ agent docked Search results on the right
 - ✅ agent reset the window layout
 
-![TC-364: Agent drives the UI: find in all tabs, dock panel, reset layout](images/tc-364.webp)
+![TC-377: Agent drives the UI: find in all tabs, dock panel, reset layout](images/tc-377.webp)
 
-## TC-365 AI helper: Tunnel doctor chip (real sshd probe, port conflict)
+## TC-378 AI helper: Tunnel doctor chip (real sshd probe, port conflict)
 
-**✅ Passed** · 2.9 s
+**✅ Passed** · 3.0 s
 
 **Steps**
 
@@ -365,9 +365,9 @@
 - ✅ port conflict found for the clashing tunnel
 - ✅ tool chain list_tunnels -> diagnose_tunnel
 
-![TC-365: AI helper: Tunnel doctor chip (real sshd probe, port conflict)](images/tc-365.webp)
+![TC-378: AI helper: Tunnel doctor chip (real sshd probe, port conflict)](images/tc-378.webp)
 
-## TC-366 AI helper: apply the Tunnel Doctor fix after approval
+## TC-379 AI helper: apply the Tunnel Doctor fix after approval
 
 **✅ Passed** · 7.5 s
 
@@ -383,11 +383,11 @@
 - ✅ tunnel moved to a free port and running
 - ✅ real traffic through the fixed tunnel (sshd banner)
 
-![TC-366: AI helper: apply the Tunnel Doctor fix after approval](images/tc-366.webp)
+![TC-379: AI helper: apply the Tunnel Doctor fix after approval](images/tc-379.webp)
 
-## TC-367 AI helper: create a tunnel from a sentence
+## TC-380 AI helper: create a tunnel from a sentence
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -402,4 +402,4 @@
 - ✅ real sshd banner through the AI-made tunnel
 - ✅ Tunnels panel shows it running
 
-![TC-367: AI helper: create a tunnel from a sentence](images/tc-367.webp)
+![TC-380: AI helper: create a tunnel from a sentence](images/tc-380.webp)

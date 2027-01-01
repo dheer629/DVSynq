@@ -2,9 +2,9 @@
 
 [Test report](README.md) · 5 test cases
 
-## TC-334 Turn AI features off while Brain waits for an approval
+## TC-347 Turn AI features off while Brain waits for an approval
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -20,9 +20,9 @@
 - ✅ the Brain panel and the AI entries are gone
 - ✅ a message says where to turn them on again
 
-![TC-334: Turn AI features off while Brain waits for an approval](images/tc-334.webp)
+![TC-347: Turn AI features off while Brain waits for an approval](images/tc-347.webp)
 
-## TC-335 Off: no AI in any menu, panel, dialog or tooltip
+## TC-348 Off: no AI in any menu, panel, dialog or tooltip
 
 **✅ Passed** · 10.3 s
 
@@ -99,11 +99,11 @@
 - ✅ About is open
 - ✅ Settings, AI agent: only the switch
 
-![TC-335: Off: no AI in any menu, panel, dialog or tooltip](images/tc-335.webp)
+![TC-348: Off: no AI in any menu, panel, dialog or tooltip](images/tc-348.webp)
 
-## TC-336 Off: no request leaves, whatever is pressed or sent
+## TC-349 Off: no request leaves, whatever is pressed or sent
 
-**✅ Passed** · 2.4 s
+**✅ Passed** · 2.5 s
 
 **Steps**
 
@@ -124,11 +124,11 @@
 - ✅ dvsynq ask in the console says that AI is off
 - ✅ a request that was on its way when AI was turned off gets a message, not an error
 
-![TC-336: Off: no request leaves, whatever is pressed or sent](images/tc-336.webp)
+![TC-349: Off: no request leaves, whatever is pressed or sent](images/tc-349.webp)
 
-## TC-337 Off: everything else works
+## TC-350 Off: everything else works
 
-**✅ Passed** · 3.2 s
+**✅ Passed** · 3.8 s
 
 **Steps**
 
@@ -148,11 +148,11 @@
 - ✅ after a reload AI is still off
 - ✅ Save in Settings does not turn it on
 
-![TC-337: Off: everything else works](images/tc-337.webp)
+![TC-350: Off: everything else works](images/tc-350.webp)
 
-## TC-338 On again: chat, settings and panel as before
+## TC-351 On again: chat, settings and panel as before
 
-**✅ Passed** · 10.4 s
+**✅ Passed** · 10.2 s
 
 **Steps**
 
@@ -178,4 +178,4 @@
 - ✅ Tools > AI features switches off and on
 - ✅ the command palette too
 
-![TC-338: On again: chat, settings and panel as before](images/tc-338.webp)
+![TC-351: On again: chat, settings and panel as before](images/tc-351.webp)

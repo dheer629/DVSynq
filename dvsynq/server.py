@@ -3,6 +3,7 @@ requires a per-launch random token (cookie) for every request."""
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import datetime as dt
 import html
 import json
@@ -280,7 +281,7 @@ class App:
 
         def progress(p):
             loop.call_soon_threadsafe(self.emit, {"t": "xfer", "id": jid, "direction": direction, "tab": t.title, **p})
-        res = await loop.run_in_executor(None, xfer.run, direction, remote, jobs, progress)
+        res = await loop.run_in_executor(None, xfer.run, direction, remote, jobs, progress, overwrite)
         arrow = "->"
         self.remember(f"{remote.via} {direction} {', '.join(items)[:300]} {arrow} {dest}", "transfer", t, 0, res["seconds"])
         return {"job": jid, "direction": direction, **res}
@@ -1220,20 +1221,30 @@ def build_app(core: App) -> web.Application:
                         tmp.unlink(missing_ok=True)
                     core.remember(f"scp upload {part.filename} -> {rp}", "transfer", t, 0)
                     continue
-                f = await io(sf.open, rp, "wb")
-                f.set_pipelined(True)
-                n0 = n
+                land = xfer.landing(sf, rp)
+                path = await io(land.__enter__)
                 try:
-                    while True:
-                        chunk = await part.read_chunk(262144)
-                        if not chunk:
-                            break
-                        await io(f.write, chunk)
-                        n += len(chunk)
-                finally:
-                    await io(f.close)
-                if (there := (await io(sf.stat, rp)).st_size) != n - n0:
-                    return J({"error": f"only {there} of {n - n0} bytes of {part.filename} arrived in {dest_dir}. Is the disk full?"}, status=500)
+                    f = await io(sf.open, path, "wb")
+                    f.set_pipelined(True)
+                    n0 = n
+                    try:
+                        while True:
+                            chunk = await part.read_chunk(262144)
+                            if not chunk:
+                                break
+                            await io(f.write, chunk)
+                            n += len(chunk)
+                    finally:
+                        await io(f.close)
+                    if (there := (await io(sf.stat, path)).st_size) != n - n0:
+                        raise IOError(f"only {there} of {n - n0} bytes of {part.filename} arrived in {dest_dir}. Is the disk full?")
+                except BaseException as e:
+                    with contextlib.suppress(type(e)):
+                        await io(land.__exit__, type(e), e, e.__traceback__)
+                    if isinstance(e, OSError):
+                        return J({"error": str(e)}, status=500)
+                    raise
+                await io(land.__exit__, None, None, None)
         return J({"ok": True, "bytes": n, "files": files, "via": "sftp" if sf is not None else "scp"})
 
     async def scp_op(t, a, p, np_, overwrite):
@@ -1333,10 +1344,11 @@ def build_app(core: App) -> web.Application:
             if sf is None:
                 scpmod.put(VisibleShell(core.tabs, t), [data], len(data), b["path"])
             else:
-                with sf.open(b["path"], "wb") as f:
-                    f.write(data)
-                if (n := sf.stat(b["path"]).st_size) != len(data):
-                    raise IOError(f"only {n} of {len(data)} bytes are in {b['path']}. Is the disk full? Your text is still in the editor")
+                with xfer.landing(sf, b["path"]) as path:
+                    with sf.open(path, "wb") as f:
+                        f.write(data)
+                    if (n := sf.stat(path).st_size) != len(data):
+                        raise IOError(f"only {n} of {len(data)} bytes are in {b['path']}. Is the disk full? Your text is still in the editor")
             return {"ok": True, "sha": xfer.sha(data), **({"via": "scp"} if sf is None else {})}
         r = await io(go)
         return J(r, status=409 if r.get("changed") else 200)

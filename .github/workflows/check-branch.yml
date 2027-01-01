@@ -58,6 +58,18 @@ jobs:
           $old = Get-ChildItem published\DVSynq-Setup-*.exe | Select-Object -First 1 -ExpandProperty FullName
           $new = Get-ChildItem dist\DVSynq-Setup-*.exe | Select-Object -First 1 -ExpandProperty FullName
           ./tests/windows/update_check.ps1 -Setup $new -Old $old
+      - name: 7 the validation kit for a PC, with PuTTY and SuperPuTTY sessions in place
+        if: always()
+        shell: pwsh
+        run: |
+          $k = "HKCU:\Software\SimonTatham\PuTTY\Sessions\shop%20web"
+          New-Item -Force $k | Out-Null
+          Set-ItemProperty $k HostName "web.example.net"; Set-ItemProperty $k Protocol "ssh"; Set-ItemProperty $k PortForwardings "L8080=127.0.0.1:80"
+          $f = "$([Environment]::GetFolderPath('MyDocuments'))\SuperPuTTY"; New-Item -ItemType Directory -Force $f | Out-Null
+          '<?xml version="1.0"?><ArrayOfSessionData><SessionData SessionId="Shop/db" SessionName="db" Host="db.example.net" Port="22" Proto="SSH" PuttySession="shop web" Username="ops" ExtraArgs="-D 1080" /></ArrayOfSessionData>' | Set-Content "$f\Sessions.XML"
+          New-Item -ItemType Directory -Force check_out | Out-Null
+          powershell -NoProfile -ExecutionPolicy Bypass -File tests\windows\validate.ps1 -Out (Resolve-Path check_out).Path
+          exit $LASTEXITCODE
       - name: Unit tests
         if: always()
         run: |
@@ -80,13 +92,6 @@ jobs:
           python -m pip install -r requirements-dev.txt playwright reportlab python-docx openpyxl python-pptx
           python -m playwright install --with-deps chromium
       - run: sudo bash tests/e2e/setup_sshd.sh
-      - name: options
+      - name: journeys
         run: |
-          sudo -E env "PATH=$PATH" PYTHONUNBUFFERED=1 timeout -s ABRT -k 20 600 python -X faulthandler tests/e2e/putty_options_sweep.py --out out 2>&1 | cut -c1-2500
-      - name: superputty
-        if: always()
-        run: |
-          sudo -E env "PATH=$PATH" PYTHONUNBUFFERED=1 timeout -s ABRT -k 20 300 python -X faulthandler tests/e2e/superputty_sweep.py --out out2 2>&1 | cut -c1-1500
-      - name: random
-        if: always()
-        run: sudo -E env "PATH=$PATH" timeout 500 python tests/e2e/random_sweep.py --out out3 --seconds 170 2>&1 | cut -c1-1500
+          sudo -E env "PATH=$PATH" PYTHONUNBUFFERED=1 timeout -s ABRT -k 20 900 python -X faulthandler tests/e2e/journeys_sweep.py --out out 2>&1 | cut -c1-2500
