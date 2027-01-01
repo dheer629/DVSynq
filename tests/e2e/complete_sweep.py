@@ -892,6 +892,41 @@ async def run(out: Path, only: str = ""):
                 await pg.keyboard.press("Escape")
                 await menu_item("help", "Releases and updates")
                 S(r, "Help > Releases and updates opens the project page", await until(lambda: any("github.com/dheer629/DVSynq/releases" in u for u in opened_urls), 4), (opened_urls, await toast_text()))
+                from dvsynq import updates
+                real, asked = updates.latest, []
+
+                async def answer(mine, **net):
+                    asked.append(mine)
+                    if len(asked) == 1:
+                        return updates.read({"tag_name": "v99.1.0", "published_at": "2099-01-02T00:00:00Z", "body": "- <b>better</b>", "assets": []}, mine)
+                    if len(asked) == 2:
+                        return updates.read({"tag_name": "v" + mine}, mine)
+                    raise ValueError("GitHub answered 403")
+                updates.latest = answer
+                try:
+                    await menu_item("help", "Is there a newer version?")
+                    got = await until(lambda: js("document.querySelector('.overlay .modal')?.innerText || ''"), 5) or ""
+                    S(r, "Help > Is there a newer version?: there is one", "99.1.0 is available" in got and "<b>better</b>" in got, got[:200])
+                    await shot("_newer")
+                    n = len(opened_urls)
+                    await click(".overlay .mf .btn.primary")
+                    S(r, "its button opens the download page, nothing is downloaded", await until(lambda: len(opened_urls) > n) and "releases" in opened_urls[-1], opened_urls)
+                    await menu_item("help", "Is there a newer version?")
+                    S(r, "no newer version", await until(lambda: js("[...document.querySelectorAll('.toast')].some(x => x.innerText.includes('You have the latest version'))")), await toast_text())
+                    await menu_item("help", "Is there a newer version?")
+                    got = await until(lambda: js("document.querySelector('.overlay .modal')?.innerText || ''"), 5) or ""
+                    S(r, "GitHub cannot be reached: it says so", "GitHub could not be asked: GitHub answered 403" in got, got[:200])
+                    await W.close_modal()
+                finally:
+                    updates.latest = real
+                await menu_item("help", "About DVSynq AI")
+                await click("#ab-files")
+                S(r, "About > Check the files", await until(lambda: js("/source|complete/.test(document.querySelector('#ab-said').innerText)")), await js("document.querySelector('#ab-said').innerText"))
+                await click("#ab-lic")
+                S(r, "About > Licences", await until(lambda: js("(document.querySelector('pre.lic')?.innerText || '').length > 40")))
+                await shot("_licences")
+                await W.close_modal()
+                await W.close_modal()
                 calls.write_text("")
                 await menu_item("help", "Open data and log folder")
                 S(r, "Help > Open data and log folder", await until(lambda: "xdg-open" in calls.read_text()))

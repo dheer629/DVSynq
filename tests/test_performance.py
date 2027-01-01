@@ -121,7 +121,7 @@ def test_import_writes_once(tmp_path, monkeypatch):
     st = Store(tmp_path)
     writes = []
     real = os.replace
-    monkeypatch.setattr(os, "replace", lambda a, b: (writes.append(Path(b).name), real(a, b))[1])
+    monkeypatch.setattr(os, "replace", lambda a, b: (writes.append(Path(b).relative_to(tmp_path).as_posix()), real(a, b))[1])
     with st.together():
         for i in range(300):
             st.upsert_session({"name": f"w{i}", "folder": f"A/{i % 7}", "host": f"192.0.2.{i % 250}"})

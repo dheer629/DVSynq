@@ -1,7 +1,7 @@
 # Builds runtime\ : a private, relocatable Windows Python 3.12 with every DVSynq dependency and PyInstaller
 # pre-installed (same idea as DataDeco's bundled runtime). Build_EXE.bat / Run_DVSynq.bat / DVSynq_Debug.bat use it,
 # so building or running from source needs no Python install, no venv, no pip and no internet.
-param([string]$Version = "3.12.10", [string]$Sha256 = "SHA_TO_FILL", [string]$Out = "runtime")
+param([string]$Version = "3.12.10", [string]$Sha256 = "0EB85C2DFCCCCF1B17352DE4C397F69194035B7D37149EACC16F1147D93DE3B8", [string]$Out = "runtime")
 $ErrorActionPreference = "Stop"
 $ProgressPreference = "SilentlyContinue"
 [Net.ServicePointManager]::SecurityProtocol = "Tls12"

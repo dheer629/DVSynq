@@ -10,7 +10,7 @@ from pathlib import Path
 
 import pytest
 
-from dvsynq import crashlog, safefile, updates, verify
+from dvsynq import safefile, updates, verify
 from dvsynq.config import CONFIG_NAME, Store
 from dvsynq.history import History
 
