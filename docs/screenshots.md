@@ -1,6 +1,6 @@
 # Screenshots
 
-All 94 pictures of DVSynq 1.14.2. They are taken from the running program with an invented company. Cluster data and AI answers are samples.
+All 94 pictures of DVSynq 1.15.0. They are taken from the running program with an invented company. Cluster data and AI answers are samples.
 
 Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Terminal](#terminal) · [Several hosts](#several-hosts) · [DevOps tools](#devops-tools) · [Kubernetes and monitoring](#kubernetes-and-monitoring) · [Tunnels and files](#tunnels-and-files) · [Brain, the AI assistant](#brain-the-ai-assistant) · [Knowledge and documents](#knowledge-and-documents) · [Automation](#automation) · [Settings and look](#settings-and-look) · [Help](#help)
 

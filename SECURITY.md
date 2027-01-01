@@ -8,7 +8,7 @@ Fixes are made in the latest release.
 
 ## Where your data is
 
-DVSynq has no server of its own and sends no usage data. Sessions, history, documents and settings stay [on your PC](docs/files-and-settings.md).
+DVSynq has no server of its own, sends no usage data, and looks for a new version only when you click on it. Sessions, history, documents and settings stay [on your PC](docs/files-and-settings.md).
 
 | Data | Protection |
 |---|---|
@@ -56,7 +56,7 @@ Commands *you* send from the command bar, snippets, MultiExec and scripts run wi
 
 ## How a release is built
 
-The program is built on GitHub from the public source, with exact versions of all packages ([requirements.lock](requirements.lock)) and of the build steps. Every Monday, and after every change, the packages are compared with the public lists of known weaknesses.
+The program is built on GitHub from the public source, with the exact version and SHA-256 of every Python package ([requirements.lock](requirements.lock)) and of the build steps. The same files are then tested and published, and only when every test passed. `DVSynq-<version>.cdx.json` beside the release lists the parts. Every Monday, and before every release, the packages are compared with the public lists of known weaknesses.
 
 ## Known limits
 

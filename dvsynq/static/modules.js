@@ -13,11 +13,31 @@ function brandAbout() {
       <div style="flex:1"><div style="font-size:20px;font-weight:800">${esc(b.product)} <span class="muted" style="font-size:13px;font-weight:400">v${esc(st.version || "")}</span></div>
         <div class="muted">Terminal for Windows with sessions, tunnels, file transfer and an AI assistant that asks before every command</div></div></div>
     <table class="grid"><tr><td>Data folder</td><td><code>${esc(st.data_dir || "")}</code></td></tr>
-      <tr><td>Updates</td><td><button type="button" class="btn small" id="ab-up">Releases on GitHub</button></td></tr>
-      <tr><td>Built with</td><td>xterm.js · paramiko · aiohttp · RapidOCR</td></tr>
+      <tr><td>Updates</td><td><button type="button" class="btn small" id="ab-new" title="Asks GitHub once whether there is a newer version. DVSynq never looks by itself">Check now</button> <button type="button" class="btn small" id="ab-up">Releases on GitHub</button></td></tr>
+      <tr><td>Installation</td><td><button type="button" class="btn small" id="ab-files" title="Is every file of the program here, and as it was built? Finds what a virus scanner took away">Check the files</button> <span class="muted" id="ab-said" role="status"></span></td></tr>
+      <tr><td>Built with</td><td>xterm.js · paramiko · aiohttp · RapidOCR <button type="button" class="btn small" id="ab-lic" title="The programs inside DVSynq and their licences">Licences</button></td></tr>
       <tr><td>Developer</td><td>${esc(b.developer)} <button type="button" class="btn small" id="ab-li">LinkedIn</button></td></tr></table>`, [["Open data folder", "", () => { tool("datadir"); return false; }]]);
   $("#ab-li", m.el).onclick = openLinkedIn;
   $("#ab-up", m.el).onclick = () => runAction("updates");
+  $("#ab-new", m.el).onclick = () => checkNewer();
+  $("#ab-files", m.el).onclick = async () => {
+    const out = $("#ab-said", m.el); out.textContent = "Checking…";
+    try { const r = await api("/api/installation"); out.textContent = r.said[0].toUpperCase() + r.said.slice(1) + "."; out.style.color = r.ok ? "" : "var(--red)"; } catch (e) { out.textContent = e.message; }
+  };
+  $("#ab-lic", m.el).onclick = async () => {
+    const t = await fetch("/api/licences").then(r => r.text()).catch(e => String(e));
+    modal("Licences", `<pre class="lic">${esc(t)}</pre>`, [], { wide: true });
+  };
+}
+/** One question to GitHub, only after a click. */
+async function checkNewer() {
+  toast("Asking GitHub…", "ok", "", 1500);
+  const r = await api("/api/update").catch(e => ({ error: e.message }));
+  if (!r.error && !r.newer) return toast(`You have the latest version (${r.mine})`, "ok");
+  const page = () => { runAction("updates"); return true; };
+  modal(r.error ? "No answer" : `DVSynq ${esc(r.latest)} is available`, r.error ? `<p>${esc(r.error)}</p><p class="muted">Open the page in your browser instead.</p>`
+    : `<p>You have ${esc(r.mine)}. Version ${esc(r.latest)} is from ${esc(r.date)}.</p><pre class="lic">${esc(r.notes)}</pre>
+      <p class="muted">Download the setup on the next page and open it. It goes over this version: your sessions and settings stay, open connections end.</p>`, [["Open the download page", "primary", page]]);
 }
 
 // ------------------------------------------------------------------ snippets panel

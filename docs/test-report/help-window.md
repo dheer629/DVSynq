@@ -4,7 +4,7 @@
 
 ## TC-328 Help: every tab
 
-**✅ Passed** · 4.6 s
+**✅ Passed** · 4.8 s
 
 **Steps**
 
@@ -81,7 +81,7 @@
 
 ## TC-331 Help: every button
 
-**✅ Passed** · 38.6 s
+**✅ Passed** · 37.6 s
 
 **Steps**
 
@@ -103,7 +103,7 @@
 
 ## TC-332 Help: command builder
 
-**✅ Passed** · 12.3 s
+**✅ Passed** · 12.5 s
 
 **Steps**
 

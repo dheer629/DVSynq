@@ -107,7 +107,7 @@ def test_bad_files_are_refused(tmp_path):
         backup.apply(st, {"format": "dvsynq-config", "format_version": 99})
     with pytest.raises(ValueError):
         backup.apply(st, backup.build(st), "wipe")
-    assert not (st.root / "backups").exists() or not list((st.root / "backups").glob("*"))
+    assert not (st.root / "backups").exists() or not list((st.root / "backups").glob("*.json"))
 
 
 def test_partial_export_and_session_importer_accepts_it(tmp_path):

@@ -68,11 +68,13 @@ Use a Linux machine that you can throw away. The kit makes accounts and SSH serv
 
 ## Windows
 
-GitHub builds the program for every push, installs it on a Windows machine and uses its real window (`tests/windows/gui_e2e.py`): PowerShell, cmd and Git Bash, the clipboard, files with long names and other alphabets, PuTTY sessions in the registry, the file dialogs, a tunnel, every menu action, closing and starting again.
+GitHub builds the program once for every push, and tests exactly the files that the release gets. It installs them on a Windows machine and uses its real window (`tests/windows/gui_e2e.py`): PowerShell, cmd and Git Bash, the clipboard, files with long names and other alphabets, PuTTY sessions in the registry, the file dialogs, a tunnel, every menu action, closing and starting again.
 
 ## Run the tests
 
-It also makes a real update (`tests/windows/update_check.ps1`): the published version is installed, gets a session with a tunnel and a password, and stays open. The new installer goes over it. Everything must still be there.
+It also makes a real update (`tests/windows/update_check.ps1`): the published version is installed, gets a session with a tunnel and a password, and stays open. The new installer goes over it. Everything must still be there. At the end it removes the program: PATH and shortcuts must be clean, and your data must stay.
+
+The release is published by the last job, `tools/publish.sh`, only when every other job is green.
 
 Unit tests run on Windows and Linux:
 

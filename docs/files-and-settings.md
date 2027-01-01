@@ -4,7 +4,7 @@ Your data is in `%APPDATA%\DVSynq`. **Help → Open data and log folder** opens 
 
 | File or folder | Contents |
 |---|---|
-| `dvsynq.yaml` | Settings. You can edit it while DVSynq is closed. A damaged file is set aside and DVSynq starts with defaults. |
+| `dvsynq.yaml` | Settings. You can edit it while DVSynq is closed. See also [Damaged files](#damaged-files). |
 | `sessions.json`, `identities.json`, `tunnels.json`, `snippets.json`, `macros.json`, `layouts.json` | Your sessions and what belongs to them |
 | `secrets.json` | Passwords (also of proxies) and API keys, encrypted with Windows DPAPI |
 | `known_hosts` | Keys of the servers you connected to |
@@ -16,12 +16,22 @@ Your data is in `%APPDATA%\DVSynq`. **Help → Open data and log folder** opens 
 | `logs\` | Session logs and the start-up log |
 | `agent\` | Conversations with Brain |
 | `backups\` | Configuration saved before each import |
+| `backups\auto\` | The last saved copy of sessions, settings, passwords and lists, and one copy for each of the last seven days with a change (not of passwords) |
+| `logs\crash.log` | Errors of the program itself. They are not sent to anybody |
 
 **Logon actions, startup commands and notes of a session are stored readable** in `sessions.json`. Do not put a password there. Save it in the session or in the credential vault.
 
 DPAPI ties secrets to your Windows account. Copying the folder to another PC does not carry your passwords with it. Use [export and import](sessions.md#back-up-and-move-to-another-pc) with a passphrase instead.
 
 Logs, documents and conversations are not encrypted. Restrict access to the folder if several people use the PC.
+
+## Damaged files
+
+If a file is damaged, for example after a power cut, DVSynq uses its newest good copy from `backups\auto\` and tells you which one. The damaged file stays beside it, with `corrupt` in its name.
+
+To go back to an earlier day yourself: close DVSynq, and copy for example `backups\auto\20270101-sessions.json` over `sessions.json`.
+
+If another program holds a file, DVSynq waits about four seconds and then stops with a message. It never goes on with an empty list.
 
 ## Start options
 

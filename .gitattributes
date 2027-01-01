@@ -2,3 +2,6 @@
 *.cmd text eol=crlf
 *.iss text eol=crlf
 *.ps1 text eol=crlf
+# the BuildKit is the source to build from: no guides of any version in it
+docs/releases/*.pdf export-ignore
+docs/releases/*.zip export-ignore

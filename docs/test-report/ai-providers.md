@@ -69,7 +69,7 @@
 
 ## TC-384 Custom AI APIs and locally running AI (find, test, use)
 
-**✅ Passed** · 5.3 s
+**✅ Passed** · 5.2 s
 
 **Steps**
 
@@ -99,7 +99,7 @@
 
 ## TC-385 Custom AI API with company browser sign-in (SSO)
 
-**✅ Passed** · 4.1 s
+**✅ Passed** · 4.2 s
 
 **Steps**
 

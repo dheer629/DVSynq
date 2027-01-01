@@ -4,7 +4,7 @@
 
 ## TC-472 A move to a new PC
 
-**✅ Passed** · 36.9 s
+**✅ Passed** · 7.2 s
 
 **Steps**
 
@@ -31,7 +31,7 @@
 
 ## TC-473 A change at night, from the plan to the report
 
-**✅ Passed** · 20.5 s
+**✅ Passed** · 5.6 s
 
 **Steps**
 
@@ -61,7 +61,7 @@
 
 ## TC-474 Ended hard while it writes
 
-**✅ Passed** · 46.5 s
+**✅ Passed** · 18.2 s
 
 **Steps**
 
@@ -71,7 +71,7 @@
 
 **Checked results**
 
-- ✅ ended hard 8 times while saving: it starts each time, and every session saved before is there (137)
+- ✅ ended hard 8 times while saving: it starts each time, and every session saved before is there (166)
 - ✅ no file was damaged
 - ✅ the saved password still works
 - ✅ a second copy on the same folder sees the same sessions
@@ -81,7 +81,7 @@
 
 ## TC-475 A full disk
 
-**✅ Passed** · 33.7 s
+**✅ Passed** · 3.8 s
 
 **Steps**
 
@@ -107,7 +107,7 @@
 
 ## TC-476 A bad line and a server that restarts
 
-**✅ Passed** · 53.0 s
+**✅ Passed** · 32.3 s
 
 **Steps**
 
@@ -137,7 +137,7 @@
 
 ## TC-477 Two windows
 
-**✅ Passed** · 18.7 s
+**✅ Passed** · 3.8 s
 
 **Steps**
 
@@ -160,7 +160,7 @@
 
 ## TC-478 5,000 sessions and 30 busy terminals
 
-**✅ Passed** · 45.4 s
+**✅ Passed** · 31.3 s
 
 **Steps**
 
@@ -173,10 +173,10 @@
 **Checked results**
 
 - ✅ 5,000 sessions come in (2.6 s)
-- ✅ one of them is found while typing (0.18 s)
+- ✅ one of them is found while typing (0.05 s)
 - ✅ 30 terminals are open
 - ✅ all 30 print 20,000 lines at the same time, each one complete (7 s)
-- ✅ typing is quick afterwards (0.16 s)
+- ✅ typing is quick afterwards (0.21 s)
 - ✅ memory of the program: 153 MB
 - ✅ all closed
 
@@ -184,7 +184,7 @@
 
 ## TC-479 Names in every script
 
-**✅ Passed** · 47.7 s
+**✅ Passed** · 17.9 s
 
 **Steps**
 

@@ -19,7 +19,7 @@
 
 ## TC-243 Network tools: all six, and no command injection
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -56,7 +56,7 @@
 
 ## TC-245 Text workbench (Notepad++ TextFX-style tools)
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -79,7 +79,7 @@
 
 ## TC-246 Text workbench: every tool with a known result
 
-**✅ Passed** · 3.3 s
+**✅ Passed** · 3.5 s
 
 **Steps**
 
@@ -127,7 +127,7 @@
 
 ## TC-248 MOP generator (txt / pdf / html / md) + Documents panel
 
-**✅ Passed** · 0.6 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -147,7 +147,7 @@
 
 ## TC-249 Documents: new MOP and cheat sheet, open, folder, delete
 
-**✅ Passed** · 6.8 s
+**✅ Passed** · 6.6 s
 
 **Steps**
 

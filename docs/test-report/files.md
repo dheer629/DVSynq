@@ -21,7 +21,7 @@
 
 ## TC-175 SFTP remote editor, rename, delete
 
-**✅ Passed** · 2.9 s
+**✅ Passed** · 2.8 s
 
 **Steps**
 
@@ -40,7 +40,7 @@
 
 ## TC-176 File transfer: SFTP upload + download (byte-identical)
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 

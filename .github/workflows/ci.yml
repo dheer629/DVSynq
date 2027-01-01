@@ -1,4 +1,6 @@
 name: ci
+# build -> the same files are installed and used (launch), and the program is used on Linux (e2e-real), the packages are looked up (packages)
+# -> publish, only when all of them are green. Nothing is built a second time: what was tested is what you download.
 on:
   push:
     branches: [main]
@@ -10,11 +12,16 @@ env:
   AZURE_CORE_COLLECT_TELEMETRY: "no"
 permissions:
   contents: read
+concurrency:          # one after the other: two versions must not overtake each other
+  group: ci-${{ github.ref }}
+  cancel-in-progress: false
 jobs:
+  packages:
+    uses: ./.github/workflows/audit.yml
+
   build:
     runs-on: windows-latest
-    permissions:
-      contents: write   # publishes the release (unsigned; see tools/Sign-Windows.ps1 for signed packages)
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262      # v4, by its exact content: a moved tag cannot bring other code
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
@@ -22,20 +29,34 @@ jobs:
           python-version: "3.12"
       - name: Install deps
         run: |
-          python -m pip install --upgrade pip
-          python -m pip install -r requirements-dev.txt -c requirements.lock
+          python -m pip install --require-hashes -r requirements.lock
+          python -m pip check
       - name: Lint
-        run: python -m pyflakes dvsynq tests tools/provider_probe.py tools/session_probe.py
+        run: python -m pyflakes dvsynq tests tools
       - name: Documentation links, anchors and pictures
         run: python tools/make_guide.py --check
       - name: Unit + integration tests
         run: python -m pytest -q -rs tests
       - name: Build exe
-        run: pyinstaller --noconfirm DVSynq.spec
+        shell: pwsh
+        run: |
+          $env:SOURCE_DATE_EPOCH = git log -1 --format=%ct          # the date of the source, not of this run
+          $env:PYTHONHASHSEED = "1"
+          pyinstaller --noconfirm --clean DVSynq.spec
+          if ($LASTEXITCODE) { exit 1 }
+          python -m dvsynq.verify check dist\DVSynq
+          if ($LASTEXITCODE) { exit 1 }
+          $f = "dist\DVSynq\_internal\base_library.zip"            # a missing file must be found
+          Move-Item $f keep.zip
+          python -m dvsynq.verify check dist\DVSynq
+          $found = $LASTEXITCODE
+          Move-Item keep.zip $f
+          if (-not $found) { Write-Host "the missing file was not found"; exit 1 }
+          exit 0
       - name: Smoke test exe
         shell: cmd
         run: |
-          dist\DVSynq\DVSynq.exe --smoke
+          dist\DVSynq\DVSynq.exe --smoke || (type "%TEMP%\dvsynq_selftest.txt" & exit /b 1)
           type "%TEMP%\dvsynq_selftest.txt"
       - name: CLI smoke on Windows (dvsynq version / sessions / config through the installer's dvsynq.cmd, piped output)
         shell: cmd
@@ -88,6 +109,7 @@ jobs:
           if (Test-Path "docs/releases/DVSynq-User-Guide-$ver.pdf") {
             Copy-Item "docs/releases/DVSynq-User-Guide-$ver.*" dist/
           }
+          Copy-Item dist\DVSynq\_internal\sbom.cdx.json "dist\DVSynq-$ver.cdx.json"
           $sums = Get-ChildItem dist -File | Where-Object { $_.Name -ne 'SHA256SUMS.txt' } | Get-FileHash -Algorithm SHA256 |
             ForEach-Object { "$($_.Hash.ToLower())  $(Split-Path $_.Path -Leaf)" }
           $sums | Set-Content dist\SHA256SUMS.txt -Encoding ascii
@@ -110,34 +132,23 @@ jobs:
           $global:LASTEXITCODE = 0
       - name: Windows SSH capacity check
         run: python -m tools.session_probe --sessions 100 --seconds 60 --output sessions.jsonl
-      - name: Publish to release v<version> (unsigned build; every check above passed)
-        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
-        shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Hand the files over to the next jobs
+        shell: pwsh
         run: |
-          VER=$(python -c "import dvsynq;print(dvsynq.__version__)")
-          NOTES="DVSynq AI $VER - Windows x64 (unsigned). Built by CI from ${GITHUB_SHA::7}. See CHANGELOG.md."
-          [ -f "docs/releases/v$VER.md" ] && NOTES_FILE="docs/releases/v$VER.md" || NOTES_FILE=""
-          if ! gh release view "v$VER" >/dev/null 2>&1; then
-            if [ -n "$NOTES_FILE" ]; then gh release create "v$VER" --latest --title "DVSynq AI $VER" --notes-file "$NOTES_FILE" --target "$GITHUB_SHA"
-            else gh release create "v$VER" --latest --title "DVSynq AI $VER" --notes "$NOTES" --target "$GITHUB_SHA"; fi
-          fi
-          shopt -s nullglob
-          # one file after the other, each up to five times: a slow upload must not leave a release without its installer
-          for f in dist/DVSynq-Setup-*.exe dist/DVSynq-Windows-*.zip dist/DVSynq-User-Guide-* dist/SHA256SUMS.txt dist/DVSynq-Validation-Kit-*.zip dist/DVSynq-BuildKit-*.zip dist/DVSynq-runtime-win64-py312.zip; do
-            for n in 1 2 3 4 5; do
-              if gh release upload "v$VER" "$f" --clobber; then break; fi
-              if [ "$n" = 5 ]; then echo "::error::upload failed: $f"; exit 1; fi
-              sleep $((n * 15))
-            done
-          done
+          New-Item -ItemType Directory out | Out-Null
+          Get-ChildItem dist -File | Copy-Item -Destination out
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4.6.2
+        with:
+          name: release
+          path: out/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
 
   e2e-real:
     # Real end-to-end: real OpenSSH host + real OpenRouter model calls (secret OPENROUTER_API_KEY)
     runs-on: ubuntu-latest
-    permissions:
-      contents: write   # attaches the test report to the release
+    timeout-minutes: 120
     env:
       DVSYNQ_UI: full        # the sweeps drive the full toolbar; the minimal look has its own step
     steps:
@@ -484,15 +495,217 @@ jobs:
                   print(f"Verified {suite} scenarios={len(steps)} checks={len(checks)} page_errors=0")
                   print(f"- {suite} passed {len(steps)} scenarios and {len(checks)} checks", file=summary)
           PY
-      - name: Publish E2E report to release v<version>
-        if: always() && (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v'))
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Test report
+        if: always()
         run: |
-          VER=$(python -c "import dvsynq;print(dvsynq.__version__)")
           sudo chown -R "$USER" e2e_out || true
           [ -d e2e_out ] || exit 0
           grep -rl "sk-or-v1-[0-9a-f]\{20,\}" e2e_out && { echo "::error::API key found in report files"; exit 1; }
-          (cd e2e_out && zip -qr ../DVSynq-E2E-report.zip .)
-          gh release view "v$VER" >/dev/null 2>&1 || { echo "No release yet (the Windows build publishes it): report not attached."; exit 0; }
-          gh release upload "v$VER" DVSynq-E2E-report.zip --clobber
+          mkdir report && (cd e2e_out && zip -qr ../report/DVSynq-E2E-report.zip .)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02   # v4.6.2
+        with:
+          name: report
+          path: report/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  launch:
+    needs: build
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262      # v4, by its exact content: a moved tag cannot bring other code
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065  # v5
+        with:
+          python-version: "3.12"
+      - name: Install deps
+        run: |
+          python -m pip install --require-hashes -r requirements.lock
+          python -m pip check
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: release
+          path: dist/
+      - name: The files of the build, nothing is built here
+        shell: pwsh
+        run: |
+          Expand-Archive dist\DVSynq-Windows-*.zip dist
+          python -m dvsynq.verify check dist\DVSynq
+          exit $LASTEXITCODE
+      - name: 1. Fresh user - double-click DVSynq.exe
+        if: always()
+        shell: pwsh
+        run: ./tests/windows/gui_launch.ps1 -Exe dist\DVSynq\DVSynq.exe -Label 1-fresh
+      - name: 2. Second launch (single instance hand-over, existing data)
+        if: always()
+        shell: pwsh
+        run: ./tests/windows/gui_launch.ps1 -Exe dist\DVSynq\DVSynq.exe -Label 2-relaunch
+      - name: 3. Upgrade from DheerTerm (legacy data folder incl. a WebView2 profile)
+        if: always()
+        shell: pwsh
+        run: |
+          Remove-Item "$env:APPDATA\DVSynq" -Recurse -Force -ErrorAction SilentlyContinue
+          $old = "$env:APPDATA\DheerTerm"
+          New-Item -ItemType Directory -Force "$old\webview\EBWebView\Default", "$old\logs", "$old\kb" | Out-Null
+          '{"theme":"windows-light"}' | Set-Content "$old\settings.json"
+          '{"folders":["PROD/ALPHA"],"sessions":[{"id":"a1","name":"LONDON","folder":"PROD/ALPHA","host":"10.20.30.40","port":22}]}' | Set-Content "$old\sessions.json"
+          'x' | Set-Content "$old\webview\EBWebView\Default\Preferences"
+          'lock' | Set-Content "$old\webview\EBWebView\lockfile"
+          ./tests/windows/gui_launch.ps1 -Exe dist\DVSynq\DVSynq.exe -Label 3-upgrade
+      - name: 4. Orphaned copy (server running, no window) - a double-click must still open a window
+        if: always()
+        shell: pwsh
+        run: |
+          $orphan = Start-Process dist\DVSynq\DVSynq.exe -ArgumentList "--headless" -PassThru
+          Start-Sleep 35
+          ./tests/windows/gui_launch.ps1 -Exe dist\DVSynq\DVSynq.exe -Label 4-orphan -KeepRuntime
+          if (Get-Process -Id $orphan.Id -ErrorAction SilentlyContinue) { Write-Host "orphan still running"; exit 1 }
+      - name: 4b. An OLDER version left running in the background (the 1.1.x upgrade case) - must be replaced
+        if: always()
+        shell: pwsh
+        run: |
+          $old = Start-Process dist\DVSynq\DVSynq.exe -ArgumentList "--headless" -PassThru
+          Start-Sleep 8
+          $rt = "$env:APPDATA\DVSynq\runtime.json"
+          $d = Get-Content $rt -Raw | ConvertFrom-Json
+          $d.version = "1.1.0"; $d.started = $d.started - 3600
+          $d | ConvertTo-Json | Set-Content $rt
+          ./tests/windows/gui_launch.ps1 -Exe dist\DVSynq\DVSynq.exe -Label 4b-old-version -KeepRuntime
+          if (Get-Process -Id $old.Id -ErrorAction SilentlyContinue) { Write-Host "old copy still running"; exit 1 }
+          Select-String -Path "$env:APPDATA\DVSynq\logs\startup.log" -Pattern "older version" | Select-Object -Last 1
+      - name: 5. WebView2 cannot load the page - the watchdog must notice and offer the Edge app window
+        if: always()
+        shell: pwsh
+        run: |
+          # simulate a PC where WebView2 cannot reach the app (dead proxy forced even for 127.0.0.1)
+          # (a policy of the machine: the window sets its own arguments, so the environment variable has no effect)
+          $k = "HKLM:\SOFTWARE\Policies\Microsoft\Edge\WebView2\AdditionalBrowserArguments"
+          New-Item $k -Force | Out-Null
+          New-ItemProperty $k -Name "DVSynq.exe" -Value "--proxy-server=http://127.0.0.1:9 --proxy-bypass-list=<-loopback>" -Force | Out-Null
+          $env:DVSYNQ_WINDOW_WAIT = "20"
+          ./tests/windows/gui_launch.ps1 -Exe dist\DVSynq\DVSynq.exe -Label 5-no-webview2 -AllowFallback
+          $code = $LASTEXITCODE
+          Remove-Item $k -Recurse
+          Get-Content "$env:APPDATA\DVSynq\logs\startup.log" -Tail 12
+          Get-Process msedge -ErrorAction SilentlyContinue | Stop-Process -Force -ErrorAction SilentlyContinue
+          if ($code) { exit $code }
+          if (-not (Select-String -Path "$env:APPDATA\DVSynq\logs\startup.log" -Pattern "NO WINDOW after" -Quiet)) { Write-Host "the watchdog did not notice that the window stayed blank"; exit 1 }
+      - name: 5b. The window stays blank at the first attempt - DVSynq loads the page again by itself
+        shell: pwsh
+        run: |
+          $env:DVSYNQ_TEST_BLANK = "1"
+          ./tests/windows/gui_launch.ps1 -Exe dist\DVSynq\DVSynq.exe -Label 5b-blank
+          $code = $LASTEXITCODE
+          Remove-Item Env:DVSYNQ_TEST_BLANK
+          if ($code) { exit $code }
+          if (-not (Select-String -Path "$env:APPDATA\DVSynq\logs\startup.log" -Pattern "loading it again" -Quiet)) { Write-Host "the page was not loaded again"; exit 1 }
+      - name: 6. Install silently and launch the installed app
+        if: always()
+        shell: pwsh
+        run: |
+          New-Item gui_check -ItemType Directory -Force | Out-Null
+          $setup = Get-ChildItem dist\DVSynq-Setup-*.exe | Select-Object -First 1
+          Start-Process $setup.FullName -ArgumentList "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/LOG=gui_check\setup.log" -Wait
+          $installed = @("$env:LOCALAPPDATA\Programs\DVSynq AI\DVSynq.exe", "$env:ProgramFiles\DVSynq AI\DVSynq.exe", "${env:ProgramFiles(x86)}\DVSynq AI\DVSynq.exe") + (Get-ChildItem "$env:LOCALAPPDATA\Programs", "$env:ProgramFiles" -Recurse -Filter DVSynq.exe -ErrorAction SilentlyContinue | ForEach-Object FullName)
+          $exe = $installed | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
+          Write-Host "installed exe: $exe"
+          ./tests/windows/gui_launch.ps1 -Exe $exe -Label 6-installed
+      - name: 6b. the validation kit for a PC, with PuTTY and SuperPuTTY sessions in place
+        if: always()
+        shell: pwsh
+        run: |
+          $k = "HKCU:\Software\SimonTatham\PuTTY\Sessions\shop%20web"
+          New-Item -Force $k | Out-Null
+          Set-ItemProperty $k HostName "web.example.net"; Set-ItemProperty $k Protocol "ssh"; Set-ItemProperty $k PortForwardings "L8080=127.0.0.1:80"
+          $f = "$([Environment]::GetFolderPath('MyDocuments'))\SuperPuTTY"; New-Item -ItemType Directory -Force $f | Out-Null
+          '<?xml version="1.0"?><ArrayOfSessionData><SessionData SessionId="Shop/db" SessionName="db" Host="db.example.net" Port="22" Proto="SSH" PuttySession="shop web" Username="ops" ExtraArgs="-D 1080" /></ArrayOfSessionData>' | Set-Content "$f\Sessions.XML"
+          New-Item -ItemType Directory -Force check_out | Out-Null
+          powershell -NoProfile -ExecutionPolicy Bypass -File tests\windows\validate.ps1 -Out (Resolve-Path check_out).Path
+          exit $LASTEXITCODE
+      - name: 7. Use the installed window - shells, clipboard, files, registry, dialogs, tunnel, close and start again
+        timeout-minutes: 20
+        shell: pwsh
+        env:
+          PYTHONUTF8: "1"
+        run: |
+          python -m pip install playwright==1.63.0 pywinauto==0.6.9
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter DVSynq.exe | Select-Object -First 1 -ExpandProperty FullName
+          python tests/windows/gui_e2e.py --exe $exe --out gui_check\window
+      - name: 8. Update - the published version is installed and open, the new installer goes over it
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release download --repo $env:GITHUB_REPOSITORY --pattern "DVSynq-Setup-*.exe" --dir published
+          if (-not (Test-Path published\DVSynq-Setup-*.exe)) { Write-Host "no published version yet: nothing to update"; exit 0 }
+          $old = Get-ChildItem published\DVSynq-Setup-*.exe | Select-Object -First 1 -ExpandProperty FullName
+          $new = Get-ChildItem dist\DVSynq-Setup-*.exe | Select-Object -First 1 -ExpandProperty FullName
+          ./tests/windows/update_check.ps1 -Setup $new -Old $old
+      - name: 9. Uninstall - program, shortcuts and PATH are gone, the data of the user stays
+        shell: pwsh
+        run: |
+          $setup = Get-ChildItem dist\DVSynq-Setup-*.exe | Select-Object -First 1 -ExpandProperty FullName
+          $quiet = "/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART"
+          $before = [Environment]::GetEnvironmentVariable("Path", "User")
+          Start-Process $setup -ArgumentList ($quiet + "/TASKS=desktopicon,addpath") -Wait
+          $dir = "$env:LOCALAPPDATA\Programs\DVSynq"; $bad = 0
+          function Ok($what, $good) { if ($good) { Write-Host "   + $what" } else { Write-Host "   X $what"; $script:bad++ } }
+          Ok "installed, and on PATH" ((Test-Path "$dir\DVSynq.exe") -and ([Environment]::GetEnvironmentVariable("Path", "User") -like "*$dir*"))
+          $p = Start-Process "$dir\DVSynq.exe" "--smoke" -PassThru -Wait
+          Ok "self test of the installed program" ($p.ExitCode -eq 0)
+          Get-Content "$env:TEMP\dvsynq_selftest.txt" | Select-String "files of the installation"
+          Start-Process "$dir\unins000.exe" -ArgumentList $quiet -Wait; Start-Sleep 5
+          Ok "the program is gone" (-not (Test-Path "$dir\DVSynq.exe"))
+          Ok "PATH is as before" ([string][Environment]::GetEnvironmentVariable("Path", "User") -eq [string]$before.TrimEnd(";"))
+          Ok "no shortcut is left" (-not (Test-Path "$([Environment]::GetFolderPath('Desktop'))\DVSynq AI.lnk"))
+          Ok "sessions and settings stay" (Test-Path "$env:APPDATA\DVSynq\sessions.json")
+          if ($bad) { Write-Host "PATH before: $before"; Write-Host "PATH now: $([Environment]::GetEnvironmentVariable('Path', 'User'))"; exit 1 }
+          exit 0
+      - name: Summarize Windows launch evidence
+        if: always()
+        shell: pwsh
+        run: |
+          $count = @(Get-ChildItem gui_check -Recurse -Filter *.png -ErrorAction SilentlyContinue).Count
+          "Windows launch screenshots captured on the test runner: $count" >> $env:GITHUB_STEP_SUMMARY
+
+  build-bat:
+    # the user's own build route, exactly as in DVSynq-BuildKit-<version>.zip: source + bundled runtime\, Build_EXE.bat
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262      # v4, by its exact content: a moved tag cannot bring other code
+      - name: Make the BuildKit (git archive + bundled runtime)
+        shell: pwsh
+        run: |
+          git archive --format=zip -o kit_src.zip HEAD
+          Expand-Archive kit_src.zip "$env:RUNNER_TEMP\kit"
+          Push-Location "$env:RUNNER_TEMP\kit"; & "$env:GITHUB_WORKSPACE\tools\make_runtime.ps1" -Out runtime; Pop-Location
+      - name: Build_EXE.bat in the kit (bundled runtime only, no Python on PATH)
+        shell: cmd
+        run: |
+          set "PATH=%SystemRoot%\System32;%SystemRoot%;%SystemRoot%\System32\WindowsPowerShell\v1.0"
+          cd /d "%RUNNER_TEMP%\kit"
+          call Build_EXE.bat /quiet
+          if not exist dist\DVSynq\DVSynq.exe exit /b 1
+      - name: Launch the self-built app
+        shell: pwsh
+        run: ./tests/windows/gui_launch.ps1 -Exe "$env:RUNNER_TEMP\kit\dist\DVSynq\DVSynq.exe" -Label self-built
+
+  publish:
+    needs: [build, packages, launch, build-bat, e2e-real]       # one of them red: nothing is published, the last good release stays the latest
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262      # v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          path: files
+          merge-multiple: true
+      - name: Publish v<version>
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: bash tools/publish.sh files ${{ (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) && ' ' || '--check' }}

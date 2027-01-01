@@ -19,7 +19,7 @@
 
 ## TC-353 Approve read-only commands for this task
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -63,7 +63,7 @@
 
 ## TC-355 Brain opens sessions only after approval, several with one card
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -110,7 +110,7 @@
 
 ## TC-357 Colour code: safe, check first, not safe
 
-**✅ Passed** · 4.5 s
+**✅ Passed** · 4.3 s
 
 **Steps**
 

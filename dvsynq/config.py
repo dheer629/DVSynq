@@ -22,7 +22,7 @@ import uuid
 from pathlib import Path
 from typing import Any
 
-from . import guard
+from . import guard, safefile
 
 IS_WINDOWS = sys.platform.startswith("win")
 
@@ -347,15 +347,11 @@ DB_NAME = "dvsynq.db"
 
 
 def _atomic_write(path: Path, data: Any) -> None:
-    tmp = path.with_suffix(path.suffix + ".tmp")
-    tmp.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
-    os.replace(tmp, path)
+    safefile.write(path, json.dumps(data, indent=2, ensure_ascii=False), copy=path.parent / "backups" / "auto" / path.name)
 
 
 def _atomic_text(path: Path, text: str) -> None:
-    tmp = path.with_name(path.name + f".{uuid.uuid4().hex[:6]}.tmp")
-    tmp.write_text(text, encoding="utf-8")
-    os.replace(tmp, path)
+    safefile.write(path, text)
 
 
 def _deep_merge(base: dict, over: dict) -> dict:
@@ -399,15 +395,18 @@ def default_snippets() -> list[dict]:
 class SecretStore:
     """Passwords / API keys. DPAPI (current Windows user) on Windows, base64 elsewhere."""
 
-    def __init__(self, path: Path):
+    def __init__(self, path: Path, tell=lambda s: None):
         self.path = path
         self._lock = threading.Lock()
-        self._data: dict[str, str] = {}
-        if path.exists():
-            try:
-                self._data = json.loads(path.read_text(encoding="utf-8"))
-            except Exception:
-                self._data = {}
+
+        def parse(text: str) -> dict:
+            d = json.loads(text)
+            if not isinstance(d, dict) or not all(isinstance(v, str) for v in d.values()):
+                raise ValueError("not what DVSynq writes there")
+            return d
+        # No copies of earlier days: a password that you delete is gone. A file that cannot be read is an error, never "no passwords":
+        # the next saved password would write over all others.
+        self._data: dict[str, str] = safefile.load(path.parent, path.name, parse, tell, days=0) or {}
 
     @staticmethod
     def _protect(raw: bytes) -> str:
@@ -442,12 +441,7 @@ class SecretStore:
                 self._data[key] = self._protect(value.encode("utf-8"))
             elif self._data.pop(key, None) is None:
                 return                                   # it was not there: nothing to write
-            _atomic_write(self.path, self._data)
-            if not IS_WINDOWS:
-                try:
-                    os.chmod(self.path, 0o600)
-                except OSError:
-                    pass
+            safefile.write(self.path, json.dumps(self._data, indent=2), copy=self.path.parent / "backups" / "auto" / self.path.name, private=True)
 
     def has(self, key: str) -> bool:
         with self._lock:
@@ -559,14 +553,14 @@ class Store:
             (self.root / sub).mkdir(parents=True, exist_ok=True)
         self._lock = threading.RLock()
         self.config_error = ""
-        self.secrets = SecretStore(self.root / "secrets.json")
+        self.secrets = SecretStore(self.root / "secrets.json", self.tell)
         wrong: list[str] = []
         self.settings = within(_deep_merge(DEFAULT_SETTINGS, fitting(DEFAULT_SETTINGS, self._load_settings(), wrong)), SETTING_LIMITS, DEFAULT_SETTINGS, zero=False)
         if wrong:
             keep = self.root / f"{CONFIG_NAME}.before-reset"
             if (self.root / CONFIG_NAME).exists():
                 keep.write_bytes((self.root / CONFIG_NAME).read_bytes())
-            self.config_error = f"{len(wrong)} setting(s) had a value of the wrong kind and use the default now: {', '.join(wrong[:8])}{' …' if len(wrong) > 8 else ''}. The file as it was: {keep.name}"
+            self.tell(f"{len(wrong)} setting(s) had a value of the wrong kind and use the default now: {', '.join(wrong[:8])}{' …' if len(wrong) > 8 else ''}. The file as it was: {keep.name}")
         # Older dialogs carried OpenRouter slugs into a direct OpenAI connection.
         ai = self.settings["ai"]
         previous_ai = ai.copy()
@@ -592,47 +586,47 @@ class Store:
         self.snippets: list[dict] = self._load("snippets.json", default_snippets())
 
     # ------------- io
+    def tell(self, sentence: str) -> None:
+        """Shown once in the window after the start."""
+        self.config_error = f"{self.config_error}\n{sentence}".strip()
+
     def _load(self, name: str, default: Any) -> Any:
-        p = self.root / name
-        if p.exists():
-            try:
-                d = json.loads(p.read_text(encoding="utf-8"))
-                if type(d) is not type(default) or isinstance(d, list) and not all(isinstance(x, dict) for x in d) \
-                        or name == "sessions.json" and not (isinstance(d.get("folders", []), list) and all(isinstance(x, dict) for x in d.get("sessions", []))):
-                    raise ValueError("not what DVSynq writes there")
-                return d
-            except Exception as e:
-                self.config_error = f"{name} could not be read ({e}). It was set aside, nothing was deleted"
-                bak = p.with_suffix(".corrupt-%d" % int(time.time()))
-                p.replace(bak)
-        return copy.deepcopy(default)
+        def parse(text: str) -> Any:
+            d = json.loads(text)
+            if type(d) is not type(default) or isinstance(d, list) and not all(isinstance(x, dict) for x in d) \
+                    or name == "sessions.json" and not (isinstance(d.get("folders", []), list) and all(isinstance(x, dict) for x in d.get("sessions", []))):
+                raise ValueError("not what DVSynq writes there")
+            return d
+        d = safefile.load(self.root, name, parse, self.tell)
+        return copy.deepcopy(default) if d is None else d
 
     def _load_settings(self) -> dict:
         """dvsynq.yaml (canonical, editable); a DheerTerm settings.json is read once and converted."""
-        y = self.root / CONFIG_NAME
-        if y.exists():
-            try:
-                import yaml
-                d = yaml.safe_load(y.read_text(encoding="utf-8")) or {}
-                if isinstance(d, dict):
-                    if not isinstance(d.get("settings_rev"), int):
-                        d.pop("settings_rev", None)
-                    if not isinstance(d.get("scrollback"), int):
-                        d.pop("scrollback", None)
-                    if int(d.get("settings_rev") or 0) < 2:   # 1.1.6: plain connect - no auto SFTP, no latency pings
-                        d["sftp_auto_open"] = False
-                        d["show_latency"] = False
-                        d["settings_rev"] = 2
-                    if int(d.get("settings_rev") or 0) < 3:   # 1.1.17: scrollback at the maximum by default
-                        if int(d.get("scrollback") or 0) <= 20000:
-                            d["scrollback"] = 100000
-                        d["settings_rev"] = 3
-                    return d
+        def parse(text: str) -> dict:
+            import yaml
+            d = yaml.safe_load(text)
+            if d is None and not text.strip():
+                raise ValueError("the file is empty")
+            d = {} if d is None else d
+            if not isinstance(d, dict):
                 raise ValueError("top level must be a mapping")
-            except Exception as e:
-                y.replace(y.with_suffix(".yaml.corrupt-%d" % int(time.time())))
-                self.config_error = f"{CONFIG_NAME} could not be read ({e}); it was set aside and defaults/backup used"
-        return self._load("settings.json", {})
+            return d
+        d = safefile.load(self.root, CONFIG_NAME, parse, self.tell)
+        if d is None:
+            return self._load("settings.json", {})
+        if not isinstance(d.get("settings_rev"), int):
+            d.pop("settings_rev", None)
+        if not isinstance(d.get("scrollback"), int):
+            d.pop("scrollback", None)
+        if int(d.get("settings_rev") or 0) < 2:   # 1.1.6: plain connect - no auto SFTP, no latency pings
+            d["sftp_auto_open"] = False
+            d["show_latency"] = False
+            d["settings_rev"] = 2
+        if int(d.get("settings_rev") or 0) < 3:   # 1.1.17: scrollback at the maximum by default
+            if int(d.get("scrollback") or 0) <= 20000:
+                d["scrollback"] = 100000
+            d["settings_rev"] = 3
+        return d
 
     def save_settings(self) -> None:
         with self._lock:
@@ -640,9 +634,7 @@ class Store:
             body = yaml.safe_dump(self.settings, sort_keys=False, allow_unicode=True, width=200)
             head = ("# DVSynq AI configuration - edit while DVSynq is closed, or use Settings in the app.\n"
                     "# API keys and passwords are NOT stored here (they live encrypted in secrets.json).\n")
-            tmp = self.root / (CONFIG_NAME + ".tmp")
-            tmp.write_text(head + body, encoding="utf-8")
-            os.replace(tmp, self.root / CONFIG_NAME)
+            safefile.write(self.root / CONFIG_NAME, head + body, copy=self.root / "backups" / "auto" / CONFIG_NAME)
 
     @contextlib.contextmanager
     def together(self):
@@ -670,9 +662,7 @@ class Store:
             # one line for each session: still readable, and much faster to write than an indented file
             rows = ",\n".join(json.dumps(s, ensure_ascii=False) for s in out)
             path = self.root / "sessions.json"
-            tmp = path.with_suffix(".json.tmp")
-            tmp.write_text(f'{{"folders": {json.dumps(self.folders, ensure_ascii=False)},\n"sessions": [\n{rows}\n]}}\n', encoding="utf-8")
-            os.replace(tmp, path)
+            safefile.write(path, f'{{"folders": {json.dumps(self.folders, ensure_ascii=False)},\n"sessions": [\n{rows}\n]}}\n', copy=self.root / "backups" / "auto" / path.name)
 
     def _unlock_proxies(self) -> None:
         plain = False

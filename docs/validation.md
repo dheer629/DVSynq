@@ -3,6 +3,30 @@
 What was checked before a version, what was found, and how each correction is kept from coming back. The results of every single test case are in the
 [test report](test-report/README.md).
 
+## 1.15.0: a bad day, and the way to a release
+
+What happens to your data after a power cut, with a virus scanner that holds files, after a crash or half an update, and can a version with a red test reach you?
+
+| Check | Result |
+|---|---|
+| All window tests | 35 suites, 485 test cases: 484 passed, 0 failed, 1 skipped |
+| Unit tests | Linux 1461 passed, 5 skipped. Windows 1429 passed, 37 skipped |
+| Windows: the files of the release themselves, installed, updated from 1.14.2, used, and removed | 0 failed. 276 program files complete; a missing one is found |
+| The publishing step, against a stand-in for GitHub | 7 cases: good, slow upload, cut upload, changed file, missing file, published already, older version |
+| Reached | 105 of 106 addresses, 77 of 77 AI tools, 2,722 of 2,928 window functions (93.0 %), 14,796 of 16,837 program lines (87.9 %) |
+
+| Weight | What happened | Kept away by |
+|---|---|---|
+| **High** | The password file could not be read for a moment at the start: DVSynq began without passwords, and the next one saved wrote over all others | test_production |
+| **High** | A damaged session file, for example after a power cut: set aside, and the list was empty | test_production |
+| **High** | A release was public before its long test had ended. 1.14.0 and 1.14.1 had a red check | test_production, the job *publish* |
+| Medium | A damaged command history kept DVSynq from starting | test_production |
+| Medium | After removing DVSynq, its folder stayed in PATH | Windows, step 9 |
+| Medium | A new push with the same version replaced files that were published already | test_production |
+| Low | The BuildKit contained the guides of all versions: 1.6 GB | test_production |
+
+Not tested: a real power cut, a real virus scanner, real servers, a real serial device, real AI accounts.
+
 ## 1.14.0 to 1.14.2: the validation kit
 
 [`tests/kit.py`](testing.md#the-validation-kit) ran everything with one command, and recorded what the tests reach.

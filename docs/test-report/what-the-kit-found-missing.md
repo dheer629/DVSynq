@@ -4,7 +4,7 @@
 
 ## TC-480 Every address, every kind of nonsense
 
-**✅ Passed** · 40.8 s
+**✅ Passed** · 11.8 s
 
 **Steps**
 
@@ -14,7 +14,7 @@
 
 **Checked results**
 
-- ✅ 100 addresses, 1507 wrong requests: each one is answered
+- ✅ 103 addresses, 1510 wrong requests: each one is answered
 - ✅ none takes longer than 12 s
 - ✅ none breaks the program or gives a file away
 - ✅ none makes it write outside of its folders
@@ -27,7 +27,7 @@
 
 ## TC-481 Addresses that only scripts and browsers use
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -52,7 +52,7 @@
 
 ## TC-482 Docks, dividers and the facts on the tabs
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 

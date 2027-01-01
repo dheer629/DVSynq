@@ -4,7 +4,7 @@
 
 ## TC-395 The default window has few controls
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.4 s
 
 **Steps**
 
@@ -25,7 +25,7 @@
 
 ## TC-396 Start on a slow PC
 
-**✅ Passed** · 32.1 s
+**✅ Passed** · 31.7 s
 
 **Steps**
 
@@ -40,7 +40,7 @@
 
 ## TC-397 The box finds hosts, commands and actions
 
-**✅ Passed** · 5.1 s
+**✅ Passed** · 5.0 s
 
 **Steps**
 
@@ -181,7 +181,7 @@
 
 ## TC-402 Diagnose: one window
 
-**✅ Passed** · 4.1 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -209,7 +209,7 @@
 
 ## TC-403 Multi-tab: type, collect or mirror
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -331,7 +331,7 @@
 
 ## TC-408 Every name of version 1.1.56 finds its feature
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -346,7 +346,7 @@
 
 ## TC-409 Prompts of all Oh My Zsh themes in a real repository
 
-**✅ Passed** · 197.9 s
+**✅ Passed** · 198.4 s
 
 **Steps**
 
@@ -356,15 +356,15 @@
 
 **Checked results**
 
-- ✅ 143 real zsh themes: the prompt is found in 92, user in 16, folder in 28, branch in 32
-- ✅ the typed command is read right in all 92, never mixed with the prompt or text on its right
+- ✅ 143 real zsh themes: the prompt is found in 93, user in 16, folder in 28, branch in 32
+- ✅ the typed command is read right in all 93, never mixed with the prompt or text on its right
 - ✅ never a wrong user, host, folder, branch or ROOT
 
 ![TC-409: Prompts of all Oh My Zsh themes in a real repository](images/tc-409.webp)
 
 ## TC-410 Exit codes of real commands
 
-**✅ Passed** · 15.5 s
+**✅ Passed** · 15.7 s
 
 **Steps**
 
@@ -380,7 +380,7 @@
 
 ## TC-411 Screens of real programs, compared with tmux
 
-**✅ Passed** · 36.3 s
+**✅ Passed** · 36.9 s
 
 **Steps**
 
@@ -403,7 +403,7 @@
 
 ## TC-412 A real documentation tree with many small files, both ways
 
-**✅ Passed** · 11.8 s
+**✅ Passed** · 12.3 s
 
 **Steps**
 
@@ -413,7 +413,7 @@
 
 **Checked results**
 
-- ✅ upload of a real tree with 1860 files in 4 s: every checksum is right
+- ✅ upload of a real tree with 1860 files in 5 s: every checksum is right
 - ✅ download of the same tree: every checksum is right
 - ✅ the terminal and its connection still work
 
@@ -436,7 +436,7 @@
 
 ## TC-414 Knowledge: the real Kubernetes documentation
 
-**✅ Passed** · 25.0 s
+**✅ Passed** · 25.5 s
 
 **Steps**
 
@@ -446,10 +446,10 @@
 
 **Checked results**
 
-- ✅ 1792 real pages are read in 9.0 s
-- ✅ one more document: found after 0.5 s
+- ✅ 1792 real pages are read in 9.1 s
+- ✅ one more document: found after 0.4 s
 - ✅ search for the title of 300 pages: the page itself is among the first three for 300, first for 298
-- ✅ the slowest search takes 0.16 s
+- ✅ the slowest search takes 0.17 s
 
 ![TC-414: Knowledge: the real Kubernetes documentation](images/tc-414.webp)
 
@@ -471,7 +471,7 @@
 
 ## TC-416 Context on the tab: from the output of commands
 
-**✅ Passed** · 9.0 s
+**✅ Passed** · 8.9 s
 
 **Steps**
 
@@ -527,7 +527,7 @@
 
 ## TC-418 Context on the tab: other shells, prompts and odd cases
 
-**✅ Passed** · 15.7 s
+**✅ Passed** · 15.6 s
 
 **Steps**
 
@@ -557,7 +557,7 @@
 
 ## TC-419 Live tabs: running, failed, root and another host
 
-**✅ Passed** · 12.6 s
+**✅ Passed** · 12.4 s
 
 **Steps**
 
@@ -583,7 +583,7 @@
 
 ## TC-420 Clean look: thin tabs with the one fact that matters
 
-**✅ Passed** · 12.4 s
+**✅ Passed** · 12.3 s
 
 **Steps**
 
@@ -612,7 +612,7 @@
 
 ## TC-421 Live tabs: readable in every theme
 
-**✅ Passed** · 4.2 s
+**✅ Passed** · 4.3 s
 
 **Steps**
 
@@ -696,7 +696,7 @@
 
 ## TC-425 Certificate of an address
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.3 s
 
 **Steps**
 
@@ -718,7 +718,7 @@
 
 ## TC-426 Check YAML before a commit
 
-**✅ Passed** · 3.1 s
+**✅ Passed** · 3.2 s
 
 **Steps**
 
@@ -796,7 +796,7 @@
 
 ## TC-430 Text of a server never becomes code
 
-**✅ Passed** · 5.8 s
+**✅ Passed** · 5.9 s
 
 **Steps**
 
@@ -816,7 +816,7 @@
 
 ## TC-431 A new server key and a changed one
 
-**✅ Passed** · 4.9 s
+**✅ Passed** · 5.1 s
 
 **Steps**
 
@@ -860,7 +860,7 @@
 
 ## TC-433 A paste that is not what it looks like
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -970,7 +970,7 @@
 
 **Checked results**
 
-- ✅ 2291 controls in 44 windows, all with help
+- ✅ 2294 controls in 44 windows, all with help
 - ✅ the second step of the command builder too
 
 ![TC-437: Every option of every window has a help text](images/tc-437.webp)
@@ -995,7 +995,7 @@
 
 ## TC-439 How the help appears
 
-**✅ Passed** · 6.1 s
+**✅ Passed** · 6.2 s
 
 **Steps**
 
@@ -1018,7 +1018,7 @@
 
 ## TC-440 Settings: turn it off and on
 
-**✅ Passed** · 5.8 s
+**✅ Passed** · 5.7 s
 
 **Steps**
 
@@ -1075,7 +1075,7 @@
 
 ## TC-443 Real commands typed on a production system
 
-**✅ Passed** · 41.9 s
+**✅ Passed** · 43.1 s
 
 **Steps**
 
@@ -1094,7 +1094,7 @@
 
 ## TC-444 Files with hostile names
 
-**✅ Passed** · 4.4 s
+**✅ Passed** · 4.5 s
 
 **Steps**
 
@@ -1118,7 +1118,7 @@
 
 ## TC-445 Hostile names, titles and pasted text
 
-**✅ Passed** · 6.0 s
+**✅ Passed** · 6.6 s
 
 **Steps**
 
@@ -1138,7 +1138,7 @@
 
 ## TC-446 Real scripts pasted into the terminal
 
-**✅ Passed** · 14.5 s
+**✅ Passed** · 14.6 s
 
 **Steps**
 
@@ -1167,7 +1167,7 @@
 
 ## TC-447 Manifests of the Kubernetes documentation
 
-**✅ Passed** · 3.3 s
+**✅ Passed** · 3.4 s
 
 **Steps**
 
@@ -1183,7 +1183,7 @@
 
 ## TC-448 Server keys, compared with ssh-keygen
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -1200,7 +1200,7 @@
 
 ## TC-449 Editing a file on a server changes only what you change
 
-**✅ Passed** · 2.6 s
+**✅ Passed** · 2.5 s
 
 **Steps**
 
@@ -1264,7 +1264,7 @@
 
 ## TC-452 Two remote tunnels in one session
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -1299,7 +1299,7 @@
 
 ## TC-454 Every action of the menus, with and without a terminal
 
-**✅ Passed** · 24.9 s
+**✅ Passed** · 25.3 s
 
 **Steps**
 
@@ -1308,8 +1308,8 @@
 
 **Checked results**
 
-- ✅ 104 actions with a terminal: none fails
-- ✅ 104 actions without a terminal: none fails
+- ✅ 105 actions with a terminal: none fails
+- ✅ 105 actions without a terminal: none fails
 
 ![TC-454: Every action of the menus, with and without a terminal](images/tc-454.webp)
 
@@ -1375,7 +1375,7 @@
 
 ## TC-458 The icons in every theme
 
-**✅ Passed** · 3.6 s
+**✅ Passed** · 3.8 s
 
 **Steps**
 
@@ -1572,7 +1572,7 @@
 
 ## TC-468 Two windows never share their fields
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.2 s
 
 **Steps**
 
@@ -1592,7 +1592,7 @@
 
 ## TC-469 An open window has the keyboard
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -1609,7 +1609,7 @@
 
 ## TC-470 A random user
 
-**✅ Passed** · 210.4 s
+**✅ Passed** · 210.2 s
 
 **Steps**
 
@@ -1627,7 +1627,7 @@
 
 ## TC-471 Impossible numbers
 
-**✅ Passed** · 34.5 s
+**✅ Passed** · 34.9 s
 
 **Steps**
 

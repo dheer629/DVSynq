@@ -55,15 +55,17 @@ sudo python tools/make_screenshots.py brain-card   # only some
 Build the PDF guide from the pages in `docs/`. The command also reports broken links and missing or unused pictures:
 
 ```bash
-python tools/make_guide.py 1.14.2
+python tools/make_guide.py 1.15.0
 ```
 
 ## Build and release
+
+To use another version of a package, change it in `requirements.lock` and run `python tools/make_lock.py`, which writes the checksums.
 
 `Build_EXE.bat` builds the program to `dist\DVSynq\`. To release:
 
 1. Change the version in `dvsynq/__init__.py`, `installer/DVSynq.iss`, `assets/version_info.txt` and `tests/test_dvsynq.py`.
 2. Update `CHANGELOG.md`, write `docs/releases/v<version>.md` and build the guide.
-3. Push to `main`. When every Windows check passes, GitHub Actions publishes the release with Setup, ZIP, BuildKit, guide and checksums.
+3. Push to `main`. GitHub Actions builds the files once and tests them. Only when every job is green, after about 75 minutes, it publishes them. A published version is never changed: a correction needs a new number.
 
 Every push to `main` with a new version publishes a release, so use a branch for unfinished work.

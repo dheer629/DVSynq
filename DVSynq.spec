@@ -23,7 +23,15 @@ hidden = collect_submodules("webview") + collect_submodules("paramiko") + [
 
 a = Analysis(["DVSynq.py"], pathex=["."], datas=datas, binaries=binaries, hiddenimports=hidden,
              excludes=["tkinter", "matplotlib", "PyQt5", "PySide6", "IPython", "pandas", "scipy"], noarchive=False)
+# what the program is made of, from what PyInstaller really took (a build of the same source gives the same files)
+sys.path[:0] = [".", "tools"]
+import parts                                                                     # noqa: E402
+from dvsynq import __version__, verify                                           # noqa: E402
+made = Path("build") / "parts"
+parts.write(made, [x[1] for x in [*a.pure, *a.binaries, *a.datas]], Path("."), __version__)
+a.datas += [(n, str(made / n), "DATA") for n in ("sbom.cdx.json", "THIRD-PARTY-NOTICES.txt")]
 pyz = PYZ(a.pure)
 exe = EXE(pyz, a.scripts, [], exclude_binaries=True, name="DVSynq", console=False, upx=False,
           icon="assets/dvsynq.ico", version="assets/version_info.txt")
 coll = COLLECT(exe, a.binaries, a.datas, name="DVSynq", upx=False)
+print(verify.make(Path(DISTPATH) / "DVSynq"), "files in", verify.NAME)            # noqa: F821 - given by PyInstaller

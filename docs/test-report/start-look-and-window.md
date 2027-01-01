@@ -48,7 +48,7 @@
 
 **Checked results**
 
-- ✅ status bar: just 'DVSynq AI v1.14.0' (opens About)
+- ✅ status bar: just 'DVSynq AI v1.15.0' (opens About)
 - ✅ toolbar: no name or LinkedIn; Import and Export visible with their words
 - ✅ toolbar module buttons: Brain, Transfer, Kube, Pulse, Memory
 - ✅ every toolbar control fits and nothing overlaps
@@ -59,7 +59,7 @@
 
 ## TC-004 Brand: About dialog
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 
@@ -69,7 +69,7 @@
 
 **Checked results**
 
-- ✅ About shows v1.14.0
+- ✅ About shows v1.15.0
 - ✅ About shows Data folder
 - ✅ About shows Dheeraj Vishwakarma
 - ✅ and no table of invented product names
@@ -94,7 +94,7 @@
 
 ## TC-006 Brand: theme (Midnight Black, Electric Cyan, Neon Violet)
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -142,7 +142,7 @@
 
 - ✅ dvsynq.yaml written with a header and no secrets
 - ✅ hand-edited dvsynq.yaml is applied (theme nord, font 17, readonly) and defaults fill the rest
-- ✅ a broken dvsynq.yaml is set aside and DVSynq still starts with defaults
+- ✅ a broken dvsynq.yaml is set aside and DVSynq starts with its copy
 - ✅ dvsynq.db created (SQLite command history)
 
 ![TC-008: Configuration dvsynq.yaml + local database dvsynq.db](images/tc-008.webp)
@@ -641,7 +641,7 @@
 
 ## TC-036 Workspace: resize docks with splitters
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -765,7 +765,7 @@
 
 ## TC-043 Menu File: every entry
 
-**✅ Passed** · 7.1 s
+**✅ Passed** · 7.2 s
 
 **Steps**
 
@@ -791,7 +791,7 @@
 
 ## TC-044 Menu Edit: every entry
 
-**✅ Passed** · 7.7 s
+**✅ Passed** · 8.3 s
 
 **Steps**
 
@@ -818,7 +818,7 @@
 
 ## TC-045 Menu Session: every entry
 
-**✅ Passed** · 8.4 s
+**✅ Passed** · 8.8 s
 
 **Steps**
 
@@ -846,7 +846,7 @@
 
 ## TC-046 Menu View: every entry
 
-**✅ Passed** · 17.7 s
+**✅ Passed** · 17.2 s
 
 **Steps**
 
@@ -894,7 +894,7 @@
 
 ## TC-047 Menu Tools: every entry
 
-**✅ Passed** · 23.1 s
+**✅ Passed** · 22.9 s
 
 **Steps**
 
@@ -950,7 +950,7 @@
 
 ## TC-048 Menu AI: every entry
 
-**✅ Passed** · 4.4 s
+**✅ Passed** · 4.5 s
 
 **Steps**
 
@@ -971,7 +971,7 @@
 
 ## TC-049 Menu Window: every entry
 
-**✅ Passed** · 10.1 s
+**✅ Passed** · 10.4 s
 
 **Steps**
 
@@ -1009,7 +1009,7 @@
 
 ## TC-050 Menu Help: every entry
 
-**✅ Passed** · 4.4 s
+**✅ Passed** · 15.5 s
 
 **Steps**
 
@@ -1022,6 +1022,12 @@
 - ✅ Help > About DVSynq AI
 - ✅ Help > Show the key of every button
 - ✅ Help > Releases and updates opens the project page
+- ✅ Help > Is there a newer version?: there is one
+- ✅ its button opens the download page, nothing is downloaded
+- ✅ no newer version
+- ✅ GitHub cannot be reached: it says so
+- ✅ About > Check the files
+- ✅ About > Licences
 - ✅ Help > Open data and log folder
 
 ![TC-050: about dvsynq ai](images/tc-050-about-dvsynq-ai.webp)
@@ -1030,9 +1036,13 @@
 
 ![TC-050: keyboard shortcuts](images/tc-050-keyboard-shortcuts.webp)
 
+![TC-050: licences](images/tc-050-licences.webp)
+
+![TC-050: newer](images/tc-050-newer.webp)
+
 ## TC-051 Menus with the keyboard (Alt+letter, arrows, Enter, Escape)
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -1065,7 +1075,7 @@
 
 **Checked results**
 
-- ✅ all 114 actions of the running app were used, from a menu or from the box
+- ✅ all 115 actions of the running app were used, from a menu or from the box
 
 ## TC-053 Command palette (Ctrl+Shift+P)
 
@@ -1086,7 +1096,7 @@
 
 ## TC-054 Command palette: every entry runs
 
-**✅ Passed** · 20.3 s
+**✅ Passed** · 20.9 s
 
 **Steps**
 
@@ -1099,7 +1109,7 @@
 
 - ✅ the box knows sessions, open tabs, actions, commands, documents, layouts, themes and panels
 - ✅ the entry turns AI off
-- ✅ 210 entries run without an error
+- ✅ 211 entries run without an error
 - ✅ typing 'nord window' and Enter
 - ✅ typing 'dvsynq brand window' and Enter
 - ✅ a session opens from the palette
@@ -1124,7 +1134,7 @@
 
 ## TC-056 Keyboard shortcuts: every one in the shortcut list
 
-**✅ Passed** · 30.7 s
+**✅ Passed** · 30.8 s
 
 **Steps**
 
@@ -1181,7 +1191,7 @@
 
 ## TC-057 Panel menu: dock, split, float, close, reset
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -1204,7 +1214,7 @@
 
 ## TC-058 Quick-access toolbar: every button and the search results buttons
 
-**✅ Passed** · 7.5 s
+**✅ Passed** · 7.3 s
 
 **Steps**
 

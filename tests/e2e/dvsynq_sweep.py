@@ -232,7 +232,7 @@ async def run(out: Path):
             S(r, "hand-edited dvsynq.yaml is applied (theme nord, font 17, readonly) and defaults fill the rest", res.stdout.split() == ["nord", "17", "readonly", "openrouter"], res.stdout + res.stderr[-200:])
             (d2 / "dvsynq.yaml").write_text("theme: [unclosed\n  font_size 17\n")
             res = subprocess.run([sys.executable, "-c", code, str(d2)], env=dict(os.environ, PYTHONPATH=os.pathsep.join([str(ROOT), os.environ.get("PYTHONPATH", "")])), capture_output=True, text=True, timeout=60)
-            S(r, "a broken dvsynq.yaml is set aside and DVSynq still starts with defaults", res.returncode == 0 and res.stdout.split()[:1] == ["dvsynq"]
+            S(r, "a broken dvsynq.yaml is set aside and DVSynq starts with its copy", res.returncode == 0 and res.stdout.split()[:2] == ["nord", "17"]
               and any(p.name.startswith("dvsynq.yaml.corrupt") for p in d2.iterdir()), res.stdout + res.stderr[-200:])
             S(r, "dvsynq.db created (SQLite command history)", (data / "dvsynq.db").exists() and (data / "dvsynq.db").read_bytes()[:15] == b"SQLite format 3")
             r["noshot"] = True

@@ -17,7 +17,7 @@ from dvsynq.history import History  # noqa: E402
 
 
 def test_brand_identity():
-    assert APP_NAME == "DVSynq AI" and __version__ == "1.14.2"
+    assert APP_NAME == "DVSynq AI" and __version__ == "1.15.0"
     assert brand.TAGLINE == "Think. Connect. Command." and brand.DEVELOPER == "Dheeraj Vishwakarma"
     assert brand.LINKEDIN == "https://www.linkedin.com/in/dheeraj-vishwakarma-61350918"
     assert brand.COLOURS == {"midnight_black": "#07090D", "electric_cyan": "#00E5FF", "neon_violet": "#A855F7"}
@@ -55,7 +55,7 @@ def test_yaml_config_roundtrip_and_recovery(tmp_path):
     assert Store(tmp_path).settings["font_size"] == 18
     (tmp_path / "dvsynq.yaml").write_text("theme: [broken\n")
     st3 = Store(tmp_path)
-    assert st3.settings["theme"] == "dvsynq" and "could not be read" in st3.config_error
+    assert st3.settings["font_size"] == 18 and "uses its copy" in st3.config_error
     assert any(p.name.startswith("dvsynq.yaml.corrupt") for p in tmp_path.iterdir())
 
 

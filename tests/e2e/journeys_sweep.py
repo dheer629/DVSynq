@@ -540,7 +540,7 @@ async def run(out: Path):
                 await call(pg, f"/api/tabs/{t}/action", {"action": "close"})
             S(r, "every one of them opens, prints and writes a log", not bad, bad)
             folder = prog.data / "logs"
-            names_ = [x.name for x in folder.glob("*.log")]
+            names_ = [x.name for x in folder.glob("*.log") if x.name != "crash.log"]
             S(r, "each has its own log, and none left its folder", len(names_) == len(names) and not [x for x in prog.data.rglob("*.log") if x.parent != folder], names_)
             hits = {}
             for q in ("दुकान", "店舗", "متجر", "Касса", "café", "🚀"):

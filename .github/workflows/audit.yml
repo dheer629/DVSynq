@@ -1,8 +1,7 @@
 name: audit
-# Known weaknesses in the packages of the Windows program. Runs every Monday too: a weakness can become known long after a release.
+# Known weaknesses in the packages of the Windows program. Part of every release, and every Monday: a weakness can become known long after a release.
 on:
-  push:
-    branches: [main]
+  workflow_call:          # by ci.yml, before each release
   schedule:
     - cron: "17 5 * * 1"
   workflow_dispatch:

@@ -45,7 +45,6 @@ async def main(out, sessions, slow, menus=True):
 
     from playwright.async_api import async_playwright
     from dvsynq.__main__ import _free_port, start_server
-    from dvsynq.config import Store  # noqa: F401
     data = tempfile.mkdtemp(prefix="dv_bench_")
     loop = asyncio.get_running_loop()
     s = time.perf_counter()

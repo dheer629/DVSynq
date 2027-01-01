@@ -4,7 +4,7 @@
 
 ## TC-283 Type and send while an approval is waiting
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -46,7 +46,7 @@
 
 ## TC-285 Send now interrupts and redirects
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -54,14 +54,14 @@
 
 **Checked results**
 
-- ✅ Ctrl+Enter: the model is interrupted and answers the new message (0.2s)
+- ✅ Ctrl+Enter: the model is interrupted and answers the new message (0.1s)
 - ✅ Send now on a queued message does the same
 
 ![TC-285: Send now interrupts and redirects](images/tc-285.webp)
 
 ## TC-286 Stop pauses the queue, Resume continues
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -78,7 +78,7 @@
 
 ## TC-287 Edit any message, keep every version
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -97,7 +97,7 @@
 
 ## TC-288 Reload the window in the middle of a task
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -160,7 +160,7 @@
 
 ## TC-292 Two real SSH tabs (ALPHA / BRAVO) with pod output
 
-**✅ Passed** · 4.0 s
+**✅ Passed** · 4.1 s
 
 **Steps**
 
@@ -210,7 +210,7 @@
 
 ## TC-295 AI helper ✦🩺 Diagnose tab (OpenRouter, streaming, ask mode)
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.2 s
 
 **Steps**
 
@@ -246,7 +246,7 @@
 
 ## TC-297 AI helper ✦🔎 Analyse search results (Anthropic)
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -263,7 +263,7 @@
 
 ## TC-298 AI helpers in Filter lines + Compare tabs (Azure OpenAI)
 
-**✅ Passed** · 2.6 s
+**✅ Passed** · 2.5 s
 
 **Steps**
 
@@ -297,7 +297,7 @@
 
 ## TC-300 Attachments (image + log) and text-only model fallback
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 3.9 s
 
 **Steps**
 
@@ -314,7 +314,7 @@
 
 ## TC-301 AI chat attachments: image, log, PDF, XLSX, ZIP, terminal capture
 
-**✅ Passed** · 3.4 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -349,7 +349,7 @@
 
 ## TC-303 Export all chats, chosen sections, ZIP
 
-**✅ Passed** · 3.5 s
+**✅ Passed** · 3.6 s
 
 **Steps**
 

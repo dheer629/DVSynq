@@ -31,6 +31,7 @@ if not exist "dist\DVSynq\DVSynq.exe" goto :err
 copy /y installer\dvsynq.cmd dist\DVSynq\ >nul
 echo [4/4] Smoke test of the built app ...
 "dist\DVSynq\DVSynq.exe" --smoke
+if errorlevel 1 ( type "%TEMP%\dvsynq_selftest.txt" & goto :err )
 type "%TEMP%\dvsynq_selftest.txt"
 echo.
 echo  Done:  %cd%\dist\DVSynq\DVSynq.exe
@@ -60,7 +61,6 @@ echo  Get it one of these ways, then run Build_EXE.bat again:
 echo    1. Download DVSynq-BuildKit-^<version^>.zip from https://github.com/dheer629/DVSynq/releases/latest
 echo       and unzip it - it is this source plus runtime\.
 echo    2. Or download DVSynq-runtime-win64-py312.zip from the same page and unzip it into this folder.
-echo    3. Or run Get_Runtime.bat (needs the GitHub CLI "gh", signed in - the repository is private).
 echo  You do not need to build at all to use the app: install DVSynq-Setup-^<version^>.exe from the same page.
 if /i not "%~1"=="/quiet" pause
 exit /b 1

@@ -19,7 +19,7 @@
 
 ## TC-255 Upload real runbooks in 6 formats + a scanned PDF
 
-**✅ Passed** · 5.7 s
+**✅ Passed** · 5.8 s
 
 **Steps**
 
@@ -240,7 +240,7 @@
 **Checked results**
 
 - ✅ all uploaded documents still indexed after restart
-- ✅ restart re-index 75 ms using cached PDF/Office text
+- ✅ restart re-index 76 ms using cached PDF/Office text
 - ✅ same answer after restart
 
 ![TC-266: Persistence across restart (extraction cache reused)](images/tc-266.webp)
@@ -406,7 +406,7 @@
 
 ## TC-276 Drop a Notepad++ file (UTF-16, no extension) into the KB folder
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -420,7 +420,7 @@
 
 ## TC-277 Upload images and scans: PNG, JPG photo, thin-font photo, GIF, BMP, WEBP, TIFF, tiny, huge, transparent, EXIF, blank, corrupt, scanned PDF
 
-**✅ Passed** · 29.4 s
+**✅ Passed** · 30.0 s
 
 **Steps**
 
@@ -428,7 +428,7 @@
 
 **Checked results**
 
-- ✅ 14 images / scanned docs uploaded and OCR'd in 28.5 s
+- ✅ 14 images / scanned docs uploaded and OCR'd in 29.2 s
 - ✅ terminal_screenshot.png: OCR text found by search (rank 1)
 - ✅ whiteboard_photo.jpg: OCR text found by search (rank 1)
 - ✅ whiteboard_thin_font.jpg: OCR text found by search (rank 1)
@@ -448,7 +448,7 @@
 
 ## TC-278 Image search results, image viewer with OCR text, scanned PDF and TIFF pages
 
-**✅ Passed** · 1.3 s
+**✅ Passed** · 1.2 s
 
 **Steps**
 
@@ -466,7 +466,7 @@
 
 ## TC-279 Restart: OCR results cached (no re-OCR), everything still searchable
 
-**✅ Passed** · 2.56 s
+**✅ Passed** · 2.79 s
 
 **Steps**
 
@@ -476,14 +476,14 @@
 
 **Checked results**
 
-- ✅ re-index after restart 2.56 s (13 images would take ~15 s to OCR again)
+- ✅ re-index after restart 2.79 s (13 images would take ~15 s to OCR again)
 - ✅ image + Notepad++ needles still found
 
 ![TC-279: Restart: OCR results cached (no re-OCR), everything still searchable](images/tc-279.webp)
 
 ## TC-280 AI: screenshot to a text-only model (OCR), RAG answer from a whiteboard photo
 
-**✅ Passed** · 5.8 s
+**✅ Passed** · 6.1 s
 
 **Steps**
 
@@ -499,7 +499,7 @@
 
 ## TC-281 Memory: command history in dvsynq.db (command bar, Flow, Kube, Transfer)
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 

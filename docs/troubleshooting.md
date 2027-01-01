@@ -5,6 +5,8 @@
 | Symptom | What to do |
 |---|---|
 | Nothing appears | Start **DVSynq AI (debug start - shows errors)** from the Start menu. It shows every message. The log is `%APPDATA%\DVSynq\logs\startup.log`. |
+| "… files are missing" | A virus scanner took files away, or an update was cut off. Install DVSynq again over it. Your sessions stay. **About DVSynq → Check the files** shows whether all is complete |
+| "… cannot be read. Another program may hold it" | A backup, sync or virus program has the file open. Start again in a moment |
 | The window stays empty | Install 1.5.2 or later. Versions 1.3.0 to 1.5.1 could do this on a slow start |
 | "Native window unavailable" | Install the Microsoft Edge WebView2 Runtime, or run `DVSynq.exe --browser` |
 | `dvsynq` is not found | Run Setup again, select **Add the dvsynq command to PATH**, and open a new console |

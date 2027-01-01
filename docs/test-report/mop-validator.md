@@ -28,7 +28,7 @@
 
 ## TC-335 Check a MOP: details, lines, commands, report
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.3 s
 
 **Steps**
 
