@@ -261,6 +261,10 @@ def main(argv=None) -> int:
         _stage(f"previous copy pid {other.get('pid')} {why} - ending it and starting fresh")
         print(f"{APP_NAME}: a previous copy (pid {other.get('pid')}) {why} - restarting", flush=True)
         _end_process(int(other.get("pid") or 0))
+    from . import crashlog
+    crashed = crashlog.start(root, __version__)
+    if crashed:
+        _stage(crashed)
     port = a.port or _free_port()
     _stage(f"start {APP_NAME} {__version__} exe={sys.executable} argv={sys.argv[1:]} frozen={getattr(sys, 'frozen', False)}")
     if sys.platform.startswith("win") and not a.headless:
@@ -279,6 +283,8 @@ def main(argv=None) -> int:
             import ctypes
             ctypes.windll.user32.MessageBoxW(None, f"{e}\n\nYour sessions and settings are untouched in\n{root}\n\nDetails: %APPDATA%\\DVSynq\\logs\\startup.log", "DVSynq AI could not start", 0x10 | 0x40000)
         return 1
+    if crashed:
+        core.store.tell(crashed)
     _stage(f"server up on 127.0.0.1:{port}")
     write_runtime(core.store.root, port, core.token)
     import atexit

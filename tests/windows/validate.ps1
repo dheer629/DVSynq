@@ -98,7 +98,7 @@ $body = ($rows | ForEach-Object { "<tr class='$($_.Result)'><td>$($_.Result)</td
 $file = Join-Path $Out "DVSynq-check.html"
 @"
 <!doctype html><meta charset="utf-8"><title>DVSynq check</title><style>body{font:15px Segoe UI,sans-serif;max-width:1000px;margin:2rem auto;padding:0 16px;color-scheme:light dark}table{border-collapse:collapse;width:100%}td{border-bottom:1px solid #8885;padding:6px}.PASS td:first-child{color:#1a8f4a}.FAIL td:first-child{color:#d0342c}.SKIP td:first-child{color:#b07800}</style>
-<h1>DVSynq $script:ver on this PC</h1><p><b>$sum</b> · $(Get-Date -Format 'yyyy-MM-dd HH:mm') · $([Environment]::OSVersion.VersionString)</p><table>$body</table><p>What no program can check for you is in Checklist.csv.</p>
+<h1>DVSynq $script:ver on this PC</h1><p><b>$sum</b> &middot; $(Get-Date -Format 'yyyy-MM-dd HH:mm') &middot; $([Environment]::OSVersion.VersionString)</p><table>$body</table><p>What no program can check for you is in Checklist.csv.</p>
 "@ | Set-Content $file -Encoding UTF8
 Write-Host "`nVALIDATE: $sum`nReport: $file"
 exit $(if ($bad.Count) { 1 } else { 0 })

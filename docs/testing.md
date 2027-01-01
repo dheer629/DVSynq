@@ -10,6 +10,7 @@ One command runs everything and writes one page with the results:
 python tests/kit.py --out /tmp/kit            # code checks, unit tests, every suite: about 90 minutes
 python tests/kit.py --quick                   # the most important ones: about 20 minutes
 python tests/kit.py --only keys journeys      # some suites
+python tests/kit.py --busy --only security   # with every processor busy, as on a slow PC
 python tests/kit.py --resume --out /tmp/kit   # go on where it was stopped
 ```
 

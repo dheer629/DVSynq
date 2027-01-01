@@ -6,6 +6,7 @@ Searchable from the Memory panel, the AI agent (command_history tool) and `dvsyn
 Local only; passwords never reach it (commands are stored as typed, prompts are not)."""
 from __future__ import annotations
 
+import os
 import sqlite3
 import threading
 import time
@@ -32,11 +33,28 @@ class History:
     def __init__(self, path: Path):
         self.path = Path(path)
         self._lock = threading.Lock()
+        self.damaged = ""
+        try:
+            self._open()
+            if self.db.execute("PRAGMA quick_check(1)").fetchone()[0] != "ok":
+                raise sqlite3.DatabaseError("the quick check found an error")
+        except sqlite3.OperationalError:            # held by another program, or the folder cannot be written: not damaged
+            raise
+        except sqlite3.DatabaseError as e:          # a history must not keep the program from starting
+            self.db.close()
+            bad = self.path.with_name(f"{self.path.stem}.corrupt-{int(time.time())}{self.path.suffix}")
+            os.replace(self.path, bad)
+            for end in ("-wal", "-shm"):
+                self.path.with_name(self.path.name + end).unlink(missing_ok=True)
+            self.damaged = f"The command history was damaged ({e}). It starts empty. The damaged file was kept: {bad.name}"
+            self._open()
+        self.db.execute("INSERT OR IGNORE INTO meta VALUES ('created', ?)", (time.strftime("%Y-%m-%d %H:%M:%S"),))
+        self.db.commit()
+
+    def _open(self) -> None:
         self.db = sqlite3.connect(str(self.path), check_same_thread=False, timeout=10)
         self.db.execute("PRAGMA journal_mode=WAL")
         self.db.executescript(SCHEMA)
-        self.db.execute("INSERT OR IGNORE INTO meta VALUES ('created', ?)", (time.strftime("%Y-%m-%d %H:%M:%S"),))
-        self.db.commit()
 
     def add(self, command: str, source: str, session: str = "", host: str = "", exit_code: int | None = None,
             seconds: float | None = None) -> int:

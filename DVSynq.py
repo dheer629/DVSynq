@@ -13,6 +13,13 @@ import traceback
 def _crash(exc: BaseException) -> int:
     text = f"DVSynq AI failed to start ({time.strftime('%Y-%m-%d %H:%M:%S')})\n" + "".join(
         traceback.format_exception(type(exc), exc, exc.__traceback__))
+    try:                            # files that a virus scanner took away, or an update that was cut off, look like a mistake of the program
+        from dvsynq import verify
+        found = verify.check(verify.here())
+        if found["missing"] or found["changed"]:
+            text += verify.sentence(found) + "\n"
+    except Exception:
+        pass
     paths = []
     for base in (os.path.join(os.environ.get("APPDATA", ""), "DVSynq", "logs") if os.environ.get("APPDATA") else "",
                  tempfile.gettempdir()):

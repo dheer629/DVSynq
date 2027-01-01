@@ -27,7 +27,7 @@
 
 ## TC-363 Tools: open, connect, duplicate, reconnect, close tabs
 
-**✅ Passed** · 4.3 s
+**✅ Passed** · 4.4 s
 
 **Steps**
 
@@ -49,7 +49,7 @@
 
 ## TC-364 Tools: drive the window (views, panels, tabs, notification)
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -77,7 +77,7 @@
 
 ## TC-365 Tools: commands, keys, reading, waiting, comparing
 
-**✅ Passed** · 5.9 s
+**✅ Passed** · 6.2 s
 
 **Steps**
 
@@ -104,7 +104,7 @@
 
 ## TC-366 Tools: text operations and token decoder
 
-**✅ Passed** · 2.9 s
+**✅ Passed** · 3.1 s
 
 **Steps**
 
@@ -143,7 +143,7 @@
 
 ## TC-368 Tools: Kubernetes health and pod logs
 
-**✅ Passed** · 4.0 s
+**✅ Passed** · 4.1 s
 
 **Steps**
 
@@ -159,7 +159,7 @@
 
 ## TC-369 Tools: network checks, tunnels, Tunnel Doctor and fix
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 3.9 s
 
 **Steps**
 
@@ -229,7 +229,7 @@
 
 ## TC-372 Tools: attachments, pictures, screen
 
-**✅ Passed** · 3.5 s
+**✅ Passed** · 3.3 s
 
 **Steps**
 
@@ -251,7 +251,7 @@
 
 ## TC-373 Tools: snippets, macros, scripts, layouts, settings, programs
 
-**✅ Passed** · 5.6 s
+**✅ Passed** · 5.8 s
 
 **Steps**
 
@@ -369,7 +369,7 @@
 
 ## TC-379 AI helper: apply the Tunnel Doctor fix after approval
 
-**✅ Passed** · 7.5 s
+**✅ Passed** · 7.6 s
 
 **Steps**
 

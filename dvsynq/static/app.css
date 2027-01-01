@@ -1182,3 +1182,4 @@ body .btn.danger.hold{background:#6d1228!important;border-color:#c2183f!importan
 .pinm.pour .liq{animation:pour .8s cubic-bezier(.3,.7,.3,1)}@keyframes pour{0%{transform:translate(0,12px)}70%{transform:translate(9px,2px)}100%{transform:translate(12px,-1px)}}
 .tree .pinb .pinm,.st-soft .tree .pinb .pinm{width:14px;height:14px}
 #sess-tree .pinb:not(.pinned){opacity:0}#sess-tree .item:is(:hover,.kcur) .pinb:not(.pinned){opacity:.8}
+.lic { white-space: pre-wrap; max-height: 50vh; overflow: auto; font-size: 12px; user-select: text; }

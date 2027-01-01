@@ -18,6 +18,8 @@ try {
     if ($LASTEXITCODE -ne 0) { throw 'Build failed.' }
     $app = 'dist\DVSynq\DVSynq.exe'
     & "$PSScriptRoot\Sign-Windows.ps1" @argsSign -Path $app
+    python -m dvsynq.verify make dist\DVSynq                # the signature changed the program: a new list of files
+    if ($LASTEXITCODE -ne 0) { throw 'List of files failed.' }
     $smoke = Start-Process -FilePath $app -ArgumentList '--smoke' -PassThru -Wait
     if ($smoke.ExitCode -ne 0) { throw 'Signed application smoke test failed.' }
     & $inno installer\DVSynq.iss

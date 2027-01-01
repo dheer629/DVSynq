@@ -61,7 +61,7 @@
 
 ## TC-159 MultiExec needs a checked, confirmed group and stops when it changes
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -81,7 +81,7 @@
 
 ## TC-160 Multi-tab mode - Type: one command typed into 3 selected terminals (grid view, colour-framed)
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -175,7 +175,7 @@
 
 ## TC-165 Collect, Pulse and history: every button
 
-**✅ Passed** · 3.2 s
+**✅ Passed** · 4.2 s
 
 **Steps**
 
@@ -186,6 +186,7 @@
 
 - ✅ one command on two tabs, collected
 - ✅ Copy the results
+- ✅ a paste right after a copy waits for it, also on a slow PC
 - ✅ Save the results
 - ✅ a double-click on a result opens its tab
 - ✅ Compare with Brain sends the results

@@ -44,6 +44,14 @@ def _smoke(tmp: Path):
         return f"aiohttp {aiohttp.__version__}, paramiko {paramiko.__version__}"
     _()
 
+    @check("files of the installation")
+    def _():
+        from . import verify
+        r = verify.check(verify.here())
+        assert not r["missing"] and not r["changed"] and (r["checked"] or not getattr(sys, "frozen", False)), verify.sentence(r)
+        return verify.sentence(r)
+    _()
+
     @check("optional modules")
     def _():
         out = []

@@ -137,6 +137,7 @@ const ACTIONS = {
   help: ["Help", "Help", "Everything about DVSynq, with a search", () => helpCenter(), { k: "F1", w: "tips tricks troubleshooting user guide devops commands colours marks" }],
   shortcuts: ["Help", "Keyboard shortcuts", "Every key in one list", () => helpCenter("keys"), { k: "Ctrl+/" }],
   showKeys: ["Help", "Show the key of every button", "A yellow key on every button and field", () => setTimeout(() => KeyTips.show(), 0), { k: "Alt" }],
+  newer: ["Help", "Check for a newer version", "Asks GitHub once, now. DVSynq never looks by itself", () => checkNewer(), { w: "update upgrade latest release" }],
   updates: ["Help", "Releases and updates on GitHub", "Download a newer version", () => post("/api/open_url", { url: "https://github.com/dheer629/DVSynq/releases/latest" }).catch(e => toast(e.message, "err"))],
   dataDir: ["Help", "Open data and log folder", "Settings, sessions, logs and documents on this PC", () => tool("datadir")],
   about: ["Help", "About DVSynq AI", "Version and licences", () => brandAbout()],

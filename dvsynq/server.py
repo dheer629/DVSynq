@@ -47,6 +47,8 @@ class App:
         self.store = store or Store()
         self.cli = cli                      # True for the dvsynq CLI: no tunnel autostart, never touches the GUI layout
         self.history = History(self.store.root / "dvsynq.db")
+        if self.history.damaged:
+            self.store.tell(self.history.damaged)
         self.token = secrets.token_urlsafe(24)
         from .ai import policy
         policy.own_patterns = lambda: (list(self.store.settings["ai"].get("extra_dangerous_patterns") or []),
@@ -2228,6 +2230,27 @@ def build_app(core: App) -> web.Application:
     async def brand_get(req):
         return J(brand.info(__version__))
 
+    async def update_get(req):
+        """Only when the user clicks: one question to GitHub, nothing else is sent, nothing is downloaded."""
+        import aiohttp as _ah
+
+        from . import updates
+        from .ai.llm import LLMError
+        try:
+            return J(await updates.latest(__version__, **authn.auth_network(core.store)))
+        except (_ah.ClientError, asyncio.TimeoutError, ValueError, LLMError, OSError) as e:
+            return J({"mine": __version__, "page": updates.PAGE, "error": f"GitHub could not be asked: {str(e).splitlines()[0][:200] if str(e) else 'no answer in 20 seconds'}"})
+
+    async def installation_get(req):
+        from . import verify
+        r = await io(lambda: verify.check(verify.here()))
+        return J({**r, "said": verify.sentence(r), "ok": not r["missing"] and not r["changed"]})
+
+    async def licences_get(req):
+        from . import verify
+        p = verify.here() / "_internal" / "THIRD-PARTY-NOTICES.txt"
+        return web.Response(text=await io(lambda: p.read_text(encoding="utf-8")) if p.exists() else "The Windows program contains this list. Here DVSynq runs from its source: see requirements.lock.")
+
     OPEN_OK = (brand.LINKEDIN, "https://github.com/dheer629/", "https://openrouter.ai/")
 
     async def open_url(req):
@@ -2400,6 +2423,9 @@ def build_app(core: App) -> web.Application:
     r.add_get("/api/history", history_get)
     r.add_post("/api/history", history_post)
     r.add_get("/api/brand", brand_get)
+    r.add_get("/api/update", update_get)
+    r.add_get("/api/installation", installation_get)
+    r.add_get("/api/licences", licences_get)
     r.add_post("/api/open_url", open_url)
     r.add_post("/api/focus", focus)
     r.add_get("/ws", ws_handler)

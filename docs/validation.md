@@ -3,6 +3,37 @@
 What was checked before a version, what was found, and how each correction is kept from coming back. The results of every single test case are in the
 [test report](test-report/README.md).
 
+## 1.14.0 to 1.14.2: the validation kit
+
+[`tests/kit.py`](testing.md#the-validation-kit) ran everything with one command, and recorded what the tests reach.
+
+| Check | Result |
+|---|---|
+| All window tests | 35 suites, 485 test cases: 484 passed, 0 failed, 1 skipped |
+| Unit tests | Linux 1431 passed, 5 skipped. Windows 1406 passed, 30 skipped |
+| Windows: the installed program, the update from 1.13.0, and the kit for a PC | 0 failed. The kit: 14 passed, 1 skipped (the program is not signed) |
+| Addresses of the program reached | 101 of 103 (98.1 %) |
+| Tools of the AI assistant reached | 77 of 77 (100.0 %) |
+| Functions of the window reached | 2,721 of 2,916 (93.3 %) |
+| Lines of the program reached | 14,545 of 16,602 (87.6 %) |
+| Wrong requests | 1,507 to 100 addresses: all answered, none broke the program or wrote outside of its folders |
+| 5,000 sessions | imported in 2 s, one found in 0.2 s |
+| 30 terminals that print 20,000 lines each at once | complete after 4 s, program at 145 MB |
+
+| Weight | What happened | Kept away by |
+|---|---|---|
+| **High** | A transfer that was cut destroyed the file it was going to replace, on the server and on this PC | test_landing, journeys_sweep, *A bad line* |
+| **High** | The backup of the configuration, called with a path, wrote over any file. Found because it wrote over the list of accounts of the test machine | gaps_sweep, *Every address, every kind of nonsense* |
+| Medium | A session log that could not be written failed in silence, and a tab on a full disk could not be closed | journeys_sweep, *A full disk* |
+| Medium | Two tabs with the same name wrote into one log file | journeys_sweep |
+| Medium | The sign-in of OpenRouter stopped the program until a browser in a console was closed | gaps_sweep |
+| Medium | On a busy PC a paste could overtake the copy just before it and bring the old content. Found by the run on GitHub, corrected in 1.14.2 | complete_sweep, with a slow copy |
+| Low | On a busy PC the production question judged only the part of the line that the server had echoed, and asked about a `--dry-run`. Found by the run on GitHub, corrected in 1.14.1 | security_sweep, with `--busy` |
+| Low | Ten addresses answered with names of Python errors | gaps_sweep |
+
+Lines that no test reaches are mostly code that runs only on Windows, sign-ins with real accounts, and rare errors. On Windows, GitHub runs the unit tests and the installed window.
+Not tested: real servers, a real serial device, real AI accounts.
+
 ## 1.13.0: every option of the session window, every key
 
 Each option was set by hand in the session window and tried on a real connection, then once more in *Change Settings* of an open tab. Once with the 173 sessions

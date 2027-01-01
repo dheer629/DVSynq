@@ -2,6 +2,24 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.14.2 (2027-01-01)
+
+**Correction:** a paste right after a copy could bring what was in the clipboard *before*.
+
+- On a busy PC, Ctrl + V could overtake the Ctrl + C just before it. A paste now waits until the copy has arrived.
+- The whole validation kit was run again with every processor busy, and passed.
+
+Everything else is as in [1.14.1](https://github.com/dheer629/DVSynq/releases/tag/v1.14.1).
+
+## 1.14.1 (2027-01-01)
+
+**Correction:** the question before a red command on production looked only at what the screen showed.
+
+- When you pressed Enter before the server had echoed the whole line, DVSynq judged only its beginning. `kubectl delete … --dry-run` was asked about although it changes nothing. It now judges everything you typed. No red command went out without the question.
+- The validation kit can keep the PC busy while it tests (`--busy`). That is how this was found.
+
+Everything else is as in [1.14.0](https://github.com/dheer629/DVSynq/releases/tag/v1.14.0): the validation kit, safe transfers, and logs on a full disk.
+
 ## 1.14.0 (2027-01-01)
 
 **One kit that validates everything, and what it found.**
