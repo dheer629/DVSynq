@@ -209,7 +209,7 @@
 
 ## TC-265 User cheat sheets are filed in the RAG folder automatically
 
-**✅ Passed** · 4.5 s
+**✅ Passed** · 4.6 s
 
 **Steps**
 
@@ -240,14 +240,14 @@
 **Checked results**
 
 - ✅ all uploaded documents still indexed after restart
-- ✅ restart re-index 76 ms using cached PDF/Office text
+- ✅ restart re-index 77 ms using cached PDF/Office text
 - ✅ same answer after restart
 
 ![TC-266: Persistence across restart (extraction cache reused)](images/tc-266.webp)
 
-## TC-267 Scale: 300 runbooks (3.4 MB, 5651 passages)
+## TC-267 Scale: 300 runbooks (3.4 MB, 5654 passages)
 
-**✅ Passed** · 1.73 s
+**✅ Passed** · 1.76 s
 
 **Steps**
 
@@ -256,11 +256,11 @@
 
 **Checked results**
 
-- ✅ full index built in 1.7 s
+- ✅ full index built in 1.8 s
 - ✅ median search 6 ms
 - ✅ needle-in-haystack: 20/20 unique markers found at rank 1
 
-![TC-267: Scale: 300 runbooks (3.4 MB, 5651 passages)](images/tc-267.webp)
+![TC-267: Scale: 300 runbooks (3.4 MB, 5654 passages)](images/tc-267.webp)
 
 ## TC-268 Knowledge base search + article
 
@@ -520,7 +520,7 @@
 
 ## TC-282 Memory panel: write an article, re-index, open, delete
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 

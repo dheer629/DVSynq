@@ -48,7 +48,7 @@
 
 **Checked results**
 
-- ✅ status bar: just 'DVSynq AI v1.15.0' (opens About)
+- ✅ status bar: just 'DVSynq AI v1.15.1' (opens About)
 - ✅ toolbar: no name or LinkedIn; Import and Export visible with their words
 - ✅ toolbar module buttons: Brain, Transfer, Kube, Pulse, Memory
 - ✅ every toolbar control fits and nothing overlaps
@@ -59,7 +59,7 @@
 
 ## TC-004 Brand: About dialog
 
-**✅ Passed** · 0.6 s
+**✅ Passed** · 0.7 s
 
 **Steps**
 
@@ -69,7 +69,7 @@
 
 **Checked results**
 
-- ✅ About shows v1.15.0
+- ✅ About shows v1.15.1
 - ✅ About shows Data folder
 - ✅ About shows Dheeraj Vishwakarma
 - ✅ and no table of invented product names
@@ -94,7 +94,7 @@
 
 ## TC-006 Brand: theme (Midnight Black, Electric Cyan, Neon Violet)
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -765,7 +765,7 @@
 
 ## TC-043 Menu File: every entry
 
-**✅ Passed** · 7.2 s
+**✅ Passed** · 7.1 s
 
 **Steps**
 
@@ -791,7 +791,7 @@
 
 ## TC-044 Menu Edit: every entry
 
-**✅ Passed** · 8.3 s
+**✅ Passed** · 8.5 s
 
 **Steps**
 
@@ -818,7 +818,7 @@
 
 ## TC-045 Menu Session: every entry
 
-**✅ Passed** · 8.8 s
+**✅ Passed** · 9.1 s
 
 **Steps**
 
@@ -846,7 +846,7 @@
 
 ## TC-046 Menu View: every entry
 
-**✅ Passed** · 17.2 s
+**✅ Passed** · 17.9 s
 
 **Steps**
 
@@ -894,7 +894,7 @@
 
 ## TC-047 Menu Tools: every entry
 
-**✅ Passed** · 22.9 s
+**✅ Passed** · 23.3 s
 
 **Steps**
 
@@ -971,7 +971,7 @@
 
 ## TC-049 Menu Window: every entry
 
-**✅ Passed** · 10.4 s
+**✅ Passed** · 10.6 s
 
 **Steps**
 
@@ -1009,7 +1009,7 @@
 
 ## TC-050 Menu Help: every entry
 
-**✅ Passed** · 15.5 s
+**✅ Passed** · 16.0 s
 
 **Steps**
 
@@ -1096,7 +1096,7 @@
 
 ## TC-054 Command palette: every entry runs
 
-**✅ Passed** · 20.9 s
+**✅ Passed** · 21.3 s
 
 **Steps**
 
@@ -1134,7 +1134,7 @@
 
 ## TC-056 Keyboard shortcuts: every one in the shortcut list
 
-**✅ Passed** · 30.8 s
+**✅ Passed** · 31.2 s
 
 **Steps**
 
@@ -1191,7 +1191,7 @@
 
 ## TC-057 Panel menu: dock, split, float, close, reset
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -1214,7 +1214,7 @@
 
 ## TC-058 Quick-access toolbar: every button and the search results buttons
 
-**✅ Passed** · 7.3 s
+**✅ Passed** · 7.4 s
 
 **Steps**
 
@@ -1249,7 +1249,7 @@
 
 ## TC-059 The window loses its connection to DVSynq
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 

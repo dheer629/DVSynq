@@ -3,7 +3,7 @@
 What was checked before a version, what was found, and how each correction is kept from coming back. The results of every single test case are in the
 [test report](test-report/README.md).
 
-## 1.15.0: a bad day, and the way to a release
+## 1.15.0 and 1.15.1: a bad day, and the way to a release
 
 What happens to your data after a power cut, with a virus scanner that holds files, after a crash or half an update, and can a version with a red test reach you?
 
@@ -23,6 +23,7 @@ What happens to your data after a power cut, with a virus scanner that holds fil
 | Medium | A damaged command history kept DVSynq from starting | test_production |
 | Medium | After removing DVSynq, its folder stayed in PATH | Windows, step 9 |
 | Medium | A new push with the same version replaced files that were published already | test_production |
+| Low | *Is there a newer version?* was announced for the Help menu, but was only in the box and in *About*. Found while taking the pictures, corrected in 1.15.1 | test_production, every menu path in the docs |
 | Low | The BuildKit contained the guides of all versions: 1.6 GB | test_production |
 
 Not tested: a real power cut, a real virus scanner, real servers, a real serial device, real AI accounts.

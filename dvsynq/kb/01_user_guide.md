@@ -85,6 +85,12 @@ File → Import sessions:
 - SecureCRT: the Sessions folder (`%APPDATA%\VanDyke\Config\Sessions`) or a zip of it.
 - OpenSSH `~/.ssh/config` (HostName, User, Port, IdentityFile, ProxyJump, Local/Remote/DynamicForward).
 - DVSynq JSON export.
+## Damaged files and automatic copies
+DVSynq keeps the last saved copy of sessions, settings and passwords in `backups\auto\` in the data folder, and one copy of sessions and settings for each of the last seven days with a change. If a file is damaged, for example after a power cut, it uses its newest good copy and says so. The damaged file stays beside it, with `corrupt` in its name.
+
+## Newer versions
+**Help → Is there a newer version?** asks GitHub once, when you click. DVSynq never looks by itself. Run the new Setup over the old version: sessions and settings stay, open connections end. **About DVSynq → Check the files** shows whether the installation is complete.
+
 ## Export / import the configuration (backup, new PC)
 - File → **Export configuration** saves `DVSynq-config-<date>.json` to Downloads.
   - It holds sessions + folders, the credential vault, tunnels, snippets (incl. pinned hot buttons), macros, layouts and settings.

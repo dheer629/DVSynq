@@ -1006,7 +1006,7 @@
 
 ## TC-236 Open session: forwards list, Check tunnels now, delete a tunnel, export
 
-**✅ Passed** · 11.0 s
+**✅ Passed** · 11.1 s
 
 **Steps**
 

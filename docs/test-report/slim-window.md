@@ -25,7 +25,7 @@
 
 ## TC-396 Start on a slow PC
 
-**✅ Passed** · 31.7 s
+**✅ Passed** · 31.9 s
 
 **Steps**
 
@@ -181,7 +181,7 @@
 
 ## TC-402 Diagnose: one window
 
-**✅ Passed** · 4.0 s
+**✅ Passed** · 4.2 s
 
 **Steps**
 
@@ -209,7 +209,7 @@
 
 ## TC-403 Multi-tab: type, collect or mirror
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -256,7 +256,7 @@
 
 ## TC-405 Small and large windows
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -293,7 +293,7 @@
 
 ## TC-407 Corner cases of the box and the slim view
 
-**✅ Passed** · 12.2 s
+**✅ Passed** · 12.4 s
 
 **Steps**
 
@@ -331,7 +331,7 @@
 
 ## TC-408 Every name of version 1.1.56 finds its feature
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -1018,7 +1018,7 @@
 
 ## TC-440 Settings: turn it off and on
 
-**✅ Passed** · 5.7 s
+**✅ Passed** · 5.8 s
 
 **Steps**
 
@@ -1572,7 +1572,7 @@
 
 ## TC-468 Two windows never share their fields
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -1609,7 +1609,7 @@
 
 ## TC-470 A random user
 
-**✅ Passed** · 210.2 s
+**✅ Passed** · 213.6 s
 
 **Steps**
 
@@ -1619,7 +1619,7 @@
 
 **Checked results**
 
-- ✅ thousands of random clicks, keys, drags and difficult texts: no error in the window, the server or its log
+- ✅ hundreds of random clicks, keys, drags and difficult texts: no error in the window, the server or its log
 - ✅ afterwards the window starts as always
 - ✅ and a session still connects
 
@@ -1627,7 +1627,7 @@
 
 ## TC-471 Impossible numbers
 
-**✅ Passed** · 34.9 s
+**✅ Passed** · 34.8 s
 
 **Steps**
 

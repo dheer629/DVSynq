@@ -325,3 +325,35 @@ def test_publishing(tmp_path, case):
 def test_the_build_kit_has_no_guides_in_it():
     t = (ROOT / ".gitattributes").read_text(encoding="utf-8")
     assert "docs/releases/*.pdf export-ignore" in t and "docs/releases/*.zip export-ignore" in t
+
+
+def test_the_docs_name_menu_entries_that_exist():
+    """1.15.0 sent people to Help > Is there a newer version?, and the menu did not have it."""
+    js = (ROOT / "dvsynq/static/menubar.js").read_text(encoding="utf-8")
+    label = {k: re.sub(r"\\u[0-9a-f]{4}|[^\w ?/()-]", "", v).strip().lower() for k, v in re.findall(r'^  (\w+): \["\w[^"]*", (?:\(\) => [^"]*)?"([^"]+)"', js, re.M)}
+    menus = {m: ids.split() for m, ids in re.findall(r'^  (file|edit|view|session|tools|help): "([^"]+)"', js, re.M)}
+    assert len(menus) == 6 and all(i == "-" or i in js for ids in menus.values() for i in ids)
+    docs = [ROOT / "README.md", ROOT / "SECURITY.md", *(ROOT / "docs").glob("*.md"), *(ROOT / "dvsynq/kb").rglob("*.md")]
+    n, wrong = 0, []
+    for p in docs:
+        for menu, entry in re.findall(r"\*\*(File|Edit|View|Session|Tools|Help) → ([^*→]+?)(?: →[^*]*)?\*\*", p.read_text(encoding="utf-8")):
+            n += 1
+            want = re.sub(r"[^\w ?/()-]", "", entry).strip().lower()
+            if not any(label.get(i, "").startswith(want) for i in menus[menu.lower()]):
+                wrong.append((p.name, menu, entry))
+    assert n > 25 and not wrong
+
+
+def test_the_gallery_says_how_many_pictures_it_has():
+    t = (ROOT / "docs/screenshots.md").read_text(encoding="utf-8")
+    shown = re.findall(r"^!\[[^\]]*\]\(images/([\w-]+\.webp)\)", t, re.M)
+    assert int(re.search(r"All (\d+) pictures", t).group(1)) == len(shown) == len(set(shown))
+    assert f"All {len(shown)} pictures" in (ROOT / "docs/README.md").read_text(encoding="utf-8")
+
+
+def test_a_damaged_file_is_told_in_words(tmp_path):
+    for harm, want in ((b"\0" * 9, "(it was empty)"), (b'{"folders": [],\n"sessions": [x]}', "(line 2)"), (b"[]", "(not what DVSynq writes there)")):
+        filled(tmp_path)
+        (tmp_path / "sessions.json").write_bytes(harm)
+        said = Store(tmp_path).config_error
+        assert want in said and "Expecting" not in said and "char" not in said, said

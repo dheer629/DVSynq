@@ -50,18 +50,26 @@ Type a host, a command or what you want to do. The box finds your sessions, open
 
 [How approval works](docs/brain.md#approve-or-reject-a-command) · [Security and privacy](SECURITY.md)
 
+## Your sessions survive a bad day
+
+![After a power cut: the list of sessions was damaged, and DVSynq uses its own copy](docs/images/restored-copy.webp)
+
+- DVSynq keeps its own copies of sessions, settings and passwords, and uses them by itself when a file is damaged. [Damaged files](docs/files-and-settings.md#damaged-files)
+- Passwords and keys are encrypted for your Windows account. A dangerous command on production waits for your answer.
+- A release is published only when every test has passed, with the same files that were tested. [How a release is built](SECURITY.md#how-a-release-is-built)
+
 ## Install
 
 1. Download `DVSynq-Setup-<version>.exe` or the portable ZIP from the [latest release](https://github.com/dheer629/DVSynq/releases/latest). Setup needs no administrator rights.
 2. Compare the file with `SHA256SUMS.txt` from the same release:
 
    ```powershell
-   Get-FileHash .\DVSynq-Setup-1.15.0.exe -Algorithm SHA256
+   Get-FileHash .\DVSynq-Setup-1.15.1.exe -Algorithm SHA256
    ```
 
 3. Start DVSynq, type `user@host` in the box at the top and press Enter.
 
-The builds are not code-signed, so Windows may show a SmartScreen warning. [Getting started](docs/getting-started.md) covers installation, upgrades and the first session.
+The builds are not code-signed, so Windows may show a SmartScreen warning. **Help → Is there a newer version?** asks GitHub when you click it, never by itself. [Getting started](docs/getting-started.md) covers installation, upgrades and the first session.
 
 ## See more
 
@@ -72,13 +80,13 @@ The builds are not code-signed, so Windows may show a SmartScreen warning. [Gett
 | ![The command library, filled in from the pods on the screen](docs/images/command-deck.webp) | ![Commands for a failing pod after Ctrl and click](docs/images/ctrl-click.webp) |
 | 160 commands, filled in from the screen | Ctrl+click a pod for its commands |
 | ![Kubernetes health sweep next to the terminal](docs/images/kube-health.webp) | ![The same workspace in the light theme](docs/images/theme-light.webp) |
-| Kubernetes health sweep | Light theme, one of 22 |
+| Kubernetes health sweep | Light theme, one of 23 |
 
-[All screenshots on one page](docs/screenshots.md). They show the current version with an invented demo company. Cluster data and AI answers are samples.
+[All 120 screenshots on one page](docs/screenshots.md). They show the current version with an invented demo company. Cluster data and AI answers are samples.
 
 ## Tested
 
-The [test report](docs/test-report/README.md) lists every feature and each of the 485 test cases, with steps, checked results and pictures. [Check with real data](docs/real-data-check.md) has the results with real outputs, logs and commands. [Performance](docs/performance.md) has the measurements.
+The [test report](docs/test-report/README.md) lists every feature and each of the 485 test cases, with steps, checked results and pictures. [Check with real data](docs/real-data-check.md) has the results with real outputs, logs and commands. [Performance](docs/performance.md) has the measurements. To check DVSynq on your own PC, use the [validation kit](docs/testing.md#on-your-own-windows-pc) beside each release.
 
 ## Command line
 

@@ -158,7 +158,7 @@ const MENU_ITEMS = {
   view: "pSessions pTunnels pSnippets pFiles pKube pHealth pMemory pDocs - vTabs vGrid vSplitV vSplitH - infoLine cmdbar formatBar toolbar - focus fullScreen resetView - theme futuristic",
   session: "tabSettings tabTunnels checkTunnels - duplicate reconnect saveAsSession tabFiles - macro logStart logStop - reopenTab closeTab closeAll",
   tools: "commands multiTab outputView textTools shotTab network - newMop checkMop checkYaml cheatsheet - brain diagnose aiSettings aiOn",
-  help: "help shortcuts showKeys - updates dataDir - about",
+  help: "help shortcuts showKeys - newer dataDir - about",
 };
 // No button on the menu bar, but Alt+A and Alt+W open them, as in 1.1
 const KEY_MENUS = {

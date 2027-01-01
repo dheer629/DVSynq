@@ -137,7 +137,7 @@
 
 ## TC-085 Character set, server title, line ends, plain paste
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.4 s
 
 **Steps**
 
@@ -158,7 +158,7 @@
 
 ## TC-086 Close on exit and warn before closing
 
-**✅ Passed** · 6.5 s
+**✅ Passed** · 6.6 s
 
 **Steps**
 
@@ -448,7 +448,7 @@
 
 ## TC-102 Configuration export: everything to one file, passwords encrypted with a passphrase
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 
@@ -467,7 +467,7 @@
 
 ## TC-103 Configuration import: preview, wrong passphrase refused, merge restores sessions + passwords + settings, backup first
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -563,7 +563,7 @@
 
 ## TC-108 Settings: all four pages, every setting saved, reloaded and used
 
-**✅ Passed** · 4.5 s
+**✅ Passed** · 4.2 s
 
 **Steps**
 
@@ -594,7 +594,7 @@
 
 ## TC-109 Settings that act on connecting: SFTP, logging, latency, confirm, default user
 
-**✅ Passed** · 9.8 s
+**✅ Passed** · 6.9 s
 
 **Steps**
 

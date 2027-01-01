@@ -73,7 +73,7 @@
 
 ## TC-129 Tab menu: every entry
 
-**✅ Passed** · 10.7 s
+**✅ Passed** · 10.8 s
 
 **Steps**
 
@@ -128,7 +128,7 @@
 
 ## TC-131 Tab colours: every tab its own colour (tab, terminal frame, status bar) + Alt+number
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -148,7 +148,7 @@
 
 ## TC-132 Tab colours: colour picker, Auto, and 'one colour per site folder' mode
 
-**✅ Passed** · 1.3 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -200,7 +200,7 @@
 
 ## TC-135 Terminal typography, page view and local spelling
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 

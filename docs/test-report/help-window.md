@@ -4,7 +4,7 @@
 
 ## TC-328 Help: every tab
 
-**✅ Passed** · 4.8 s
+**✅ Passed** · 4.9 s
 
 **Steps**
 
@@ -39,7 +39,7 @@
 
 ## TC-329 Help: one search for all tabs
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 3.9 s
 
 **Steps**
 
@@ -81,7 +81,7 @@
 
 ## TC-331 Help: every button
 
-**✅ Passed** · 37.6 s
+**✅ Passed** · 36.3 s
 
 **Steps**
 
@@ -103,7 +103,7 @@
 
 ## TC-332 Help: command builder
 
-**✅ Passed** · 12.5 s
+**✅ Passed** · 12.4 s
 
 **Steps**
 
@@ -154,7 +154,7 @@
 
 ## TC-333 Help: without AI, small window, light theme
 
-**✅ Passed** · 3.4 s
+**✅ Passed** · 3.5 s
 
 **Steps**
 

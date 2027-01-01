@@ -29,6 +29,8 @@ Logs, documents and conversations are not encrypted. Restrict access to the fold
 
 If a file is damaged, for example after a power cut, DVSynq uses its newest good copy from `backups\auto\` and tells you which one. The damaged file stays beside it, with `corrupt` in its name.
 
+![The list of sessions was damaged: DVSynq uses its own copy and says so](images/restored-copy.webp)
+
 To go back to an earlier day yourself: close DVSynq, and copy for example `backups\auto\20270101-sessions.json` over `sessions.json`.
 
 If another program holds a file, DVSynq waits about four seconds and then stops with a message. It never goes on with an empty list.

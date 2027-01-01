@@ -13,7 +13,7 @@ DVSynq runs on 64-bit Windows. Download one of these from the [latest release](h
 Compare the hash of your download with its line in `SHA256SUMS.txt` before you open it:
 
 ```powershell
-Get-FileHash .\DVSynq-Setup-1.15.0.exe -Algorithm SHA256
+Get-FileHash .\DVSynq-Setup-1.15.1.exe -Algorithm SHA256
 ```
 
 The builds are not code-signed, so Windows may show a SmartScreen warning.
@@ -22,7 +22,11 @@ The builds are not code-signed, so Windows may show a SmartScreen warning.
 
 ### Upgrade
 
-**Help → Is there a newer version?** asks GitHub once. Save your work and run the new Setup. It asks before it closes an open DVSynq. Sessions, credentials and settings are kept. If you used DheerTerm, the earlier name of this program, its data is copied to DVSynq on the first start and the old folder is left as it was.
+**Help → Is there a newer version?** asks GitHub once and shows what is new.
+
+![A newer version is available. The one in the picture is an example](images/newer-version.webp)
+
+Save your work and run the new Setup. It asks before it closes an open DVSynq. Sessions, credentials and settings are kept. If you used DheerTerm, the earlier name of this program, its data is copied to DVSynq on the first start and the old folder is left as it was.
 
 ## Open your first terminal
 

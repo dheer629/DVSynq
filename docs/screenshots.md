@@ -1,6 +1,6 @@
 # Screenshots
 
-All 94 pictures of DVSynq 1.15.0. They are taken from the running program with an invented company. Cluster data and AI answers are samples.
+All 120 pictures of DVSynq 1.15.1 They are taken from the running program with an invented company. Cluster data and AI answers are samples.
 
 Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Terminal](#terminal) · [Several hosts](#several-hosts) · [DevOps tools](#devops-tools) · [Kubernetes and monitoring](#kubernetes-and-monitoring) · [Tunnels and files](#tunnels-and-files) · [Brain, the AI assistant](#brain-the-ai-assistant) · [Knowledge and documents](#knowledge-and-documents) · [Automation](#automation) · [Settings and look](#settings-and-look) · [Help](#help)
 
@@ -410,6 +410,10 @@ Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Term
 
 ![The workspace in the Windows light theme](images/theme-light.webp)
 
+**The list of sessions was damaged: DVSynq uses its own copy and says so**
+
+![The list of sessions was damaged: DVSynq uses its own copy and says so](images/restored-copy.webp)
+
 ## Help
 
 **The Help window on All features**
@@ -455,6 +459,10 @@ Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Term
 **Help: User guide with its index**
 
 ![Help: User guide with its index](images/help-guide.webp)
+
+**A newer version, after a click in the Help menu. The one in the picture is an example**
+
+![A newer version, after a click in the Help menu. The one in the picture is an example](images/newer-version.webp)
 
 ## Every test case
 
@@ -503,3 +511,7 @@ From the [check with real data](real-data-check.md).
 **A search in 1,792 real pages**
 
 ![A search in 1,792 real pages](images/real-search.webp)
+
+**Session names made of code and unusual characters**
+
+![Session names made of code and unusual characters](images/real-hostile-names.webp)

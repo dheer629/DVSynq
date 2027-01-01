@@ -253,7 +253,9 @@ async def run(only: set[str]) -> int:
                 r = await pg.locator(clip).last.bounding_box()
                 x, y = max(0, r["x"] - pad), max(0, r["y"] - pad)
                 box = {"x": x, "y": y, "width": min(SIZE["width"] - x, r["width"] + 2 * pad), "height": min(pg.viewport_size["height"] - y, maxh or r["height"] + 2 * pad)}
+            await js("show => { const t = document.querySelector('#tip'); if (t) t.style.visibility = show ? '' : 'hidden'; }", name == "session-tree")     # a hint under the resting mouse covers what the picture is about
             raw = await pg.screenshot(**({"clip": box} if box else {}))
+            await js("() => { const t = document.querySelector('#tip'); if (t) t.style.visibility = ''; }")
             if not only or name in only:
                 Image.open(io.BytesIO(raw)).convert("RGB").save(OUT / f"{name}.webp", quality=88, method=6)
                 done.append(name)
@@ -1171,6 +1173,49 @@ Check that payments work.
             await js(shut)
             await js("setTheme('dvsynq', 'auto')")
         await part("views and themes", views2)
+
+        # ------------------------------------------------------------ what 1.15.0 brought
+        async def safety():
+            from dvsynq import __version__, updates
+            real = updates.latest
+
+            async def sample(mine, **net):           # an invented answer of GitHub: the next version does not exist yet
+                major, minor, _ = updates.number(__version__)
+                return updates.read({"tag_name": f"v{major}.{minor + 1}.0", "published_at": "2027-02-01T09:00:00Z", "assets": [],
+                                     "body": "An example. Here you read what is new, before you download anything."}, mine)
+            updates.latest = sample
+            try:
+                await js("checkNewer()")
+                await pg.wait_for_selector(".overlay pre.lic")
+                await nap(0.5)
+                await save("newer-version", ".modal", 24)
+                await js(shut)
+            finally:
+                updates.latest = real
+            # a second DVSynq whose list of sessions was damaged, as after a power cut
+            from dvsynq.config import Store
+            box = Path(tempfile.mkdtemp(prefix="dv_damaged_"))
+            st2 = Store(box)
+            for n in ("lon-web-01", "lon-web-02", "lon-db-01"):
+                st2.upsert_session({"name": n, "folder": "London", "host": f"{n}.example.net"})
+            (box / "sessions.json").write_bytes(b"\0" * 900)
+            _core2, link2, _loop2, stop2 = start_server(_free_port(), str(box))
+            p2 = await ctx.new_page()
+            try:
+                await p2.set_viewport_size({"width": 1100, "height": 560})
+                await p2.goto(link2)
+                await p2.wait_for_selector(".toast")
+                await p2.evaluate("document.querySelectorAll('#sess-tree .folder.collapsed > .row').forEach(r => r.click())")
+                await p2.wait_for_timeout(700)
+                raw = await p2.screenshot()
+                if not only or "restored-copy" in only:
+                    Image.open(io.BytesIO(raw)).convert("RGB").save(OUT / "restored-copy.webp", quality=88, method=6)
+                    done.append("restored-copy")
+            finally:
+                await p2.close()
+                stop2()
+                shutil.rmtree(box, ignore_errors=True)
+        await part("newer version and restored copy", safety)
         await b.close()
     stop()
     print(f"SCREENSHOTS: {len(done)} saved, {len(failed)} failed, page errors: {len(errors)}")

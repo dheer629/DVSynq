@@ -1,5 +1,8 @@
 # Troubleshooting
 
+## Files of DVSynq are missing, or it does not start after an update
+A virus scanner took files away, or an update was cut off. Install DVSynq again over it. Your sessions stay. If a message says that a file cannot be read, a backup, sync or virus program holds it: start again in a moment.
+
 ## SSH: authentication failed
 - Check username and authentication method in the session. "auto" tries agent/Pageant, keys in `~/.ssh`, then password.
 - Second factor: questions such as "Verification code:" appear in the terminal, one after another. A saved password answers only the question for the password. This also works after a key, and for a password that has expired ("New password:").

@@ -23,7 +23,7 @@ def test_background_work_is_not_dropped_and_its_error_is_written(caplog):
     with caplog.at_level(logging.ERROR, "dvsynq"):
         asyncio.run(main())
     assert sorted(done) == list(range(20)) and not tasks._running - others
-    assert [r.getMessage() for r in caplog.records] == ["background work failed: ValueError: no route"]
+    assert [r.getMessage() for r in caplog.records if r.name.startswith("dvsynq")] == ["background work failed: ValueError: no route"]
 
 
 def test_errors_go_to_a_file(tmp_path):

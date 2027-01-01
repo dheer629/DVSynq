@@ -4,7 +4,7 @@
 
 ## TC-387 CLI: dvsynq sessions / version / help
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 
@@ -14,7 +14,7 @@
 
 - ✅ dvsynq sessions lists all three PROD sessions by folder
 - ✅ --json is machine-readable
-- ✅ dvsynq version -> DVSynq AI 1.15.0
+- ✅ dvsynq version -> DVSynq AI 1.15.1
 - ✅ help lists connect, sessions, kube, monitor, sftp, ai, ask
 
 ![TC-387: CLI: dvsynq sessions / version / help](images/tc-387.webp)
@@ -46,13 +46,13 @@
 **Checked results**
 
 - ✅ Pulse table for both hosts
-- ✅ memory % / disk % columns match the host (~12.3% / 90%)
+- ✅ memory % / disk % columns match the host (~13.5% / 63%)
 
 ![TC-389: CLI: dvsynq monitor (Health in the console)](images/tc-389.webp)
 
 ## TC-390 CLI: dvsynq sftp / scp put + get (SHA-256) and SCP fallback
 
-**✅ Passed** · 3.3 s
+**✅ Passed** · 3.4 s
 
 **Steps**
 
@@ -71,7 +71,7 @@
 
 ## TC-391 CLI: dvsynq kube (health sweep + previous logs) - kubectl stand-in
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -86,7 +86,7 @@
 
 ## TC-392 CLI: dvsynq ask / ai (DVSynq Brain in the console, tools on the real host)
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -121,7 +121,7 @@
 
 ## TC-394 CLI: every other option of every command
 
-**✅ Passed** · 27.3 s
+**✅ Passed** · 27.6 s
 
 **Steps**
 

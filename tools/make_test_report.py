@@ -7,12 +7,17 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 import re
 import shutil
 import subprocess
 import sys
+import tempfile
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
+
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -65,7 +70,6 @@ def match(cases: list[dict], res: dict) -> list[str]:
 
 
 def picture(src: Path, dest: Path, width=WIDTH) -> None:
-    from PIL import Image
     im = Image.open(src).convert("RGB")
     if im.width > width:
         im = im.resize((width, round(im.height * width / im.width)), Image.LANCZOS)
@@ -131,6 +135,33 @@ def feature_page(inv: dict, version: str) -> str:
     return "\n".join(o)
 
 
+def _cover(f: Path) -> bool:
+    """The window *About* and the start of the command line name the developer. In the pictures of the test report that is covered."""
+    im = Image.open(f).convert("RGB")
+    big = im.convert("L").resize((im.width * 2, im.height * 2))
+    with tempfile.TemporaryDirectory() as d:
+        big.save(Path(d) / "a.png")
+        r = subprocess.run(["tesseract", str(Path(d) / "a.png"), "-", "tsv"], capture_output=True, text=True, env={**os.environ, "OMP_THREAD_LIMIT": "1"})
+    hit = False
+    for line in r.stdout.splitlines()[1:]:
+        x = line.split("\t")
+        if len(x) == 12 and re.search(r"vish|dh[eo]+[rt]?[a-z]*j|linkedin\.com", x[11], re.I):
+            x0, y0, w, h = (int(v) // 2 for v in x[6:10])
+            box = (max(0, x0 - 3), max(0, y0 - 3), min(im.width, x0 + w + 4), min(im.height, y0 + h + 4))
+            im.paste(im.getpixel((box[0], box[1])), box)
+            hit = True
+    if hit:
+        im.save(f, "WEBP", quality=QUALITY, method=6)
+    return hit
+
+
+def cover_names(files) -> int:
+    if not shutil.which("tesseract"):
+        raise SystemExit("tesseract is needed: the pictures must not show the name of the developer")
+    with ThreadPoolExecutor(os.cpu_count()) as ex:
+        return sum(ex.map(_cover, files))
+
+
 def main() -> int:
     folder = Path(sys.argv[1])
     from dvsynq import __version__
@@ -193,6 +224,7 @@ def main() -> int:
               f"| API addresses | {pct(len(cov['routes_hit']), len(cov['routes']))} |",
               f"| Functions of the interface | {pct(cov['js_hit'], cov['js'])} |", "", notes, ""]
     (OUT / "README.md").write_text("\n".join(readme), "utf-8")
+    print("name of the developer covered in", cover_names(sorted((OUT / "images").glob("*.webp"))), "pictures")
     size = sum(f.stat().st_size for f in OUT.rglob("*") if f.is_file()) / 1e6
     print(f"{len(cases)} test cases, {checks} checks, {len(list((OUT / 'images').iterdir()))} pictures, {size:.1f} MB")
     print("API not reached:", sorted(cov["routes"] - cov["routes_hit"]))

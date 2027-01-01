@@ -78,6 +78,17 @@ def keep_day(root: Path, name: str, text: str, days: int = DAYS) -> None:
         pass
 
 
+def _where(e: Exception, raw: bytes) -> str:
+    """For people: the line to look at after editing by hand, and no words of a parser."""
+    if not raw.strip(b"\0 \r\n\t"):
+        return " (it was empty)"
+    line = getattr(getattr(e, "problem_mark", None), "line", None)
+    line = line + 1 if line is not None else getattr(e, "lineno", None)
+    if line:
+        return f" (line {line})"
+    return f" ({e})" if type(e) is ValueError else ""
+
+
 def load(root: Path, name: str, parse, tell, days: int = DAYS):
     """parse(text) of root/name, or None when there is no such file. parse raises ValueError (or similar) for content that is not good.
     tell(sentence) is called when something else than the file itself had to be used."""
@@ -94,7 +105,7 @@ def load(root: Path, name: str, parse, tell, days: int = DAYS):
     except Exception as e:                          # noqa: BLE001 - whatever is wrong with it, it is not a file of DVSynq
         bad = p.with_name(f"{p.stem}.corrupt-{int(time.time())}" if p.suffix == ".json" else f"{name}.corrupt-{int(time.time())}")
         _again(lambda: os.replace(p, bad))
-        why = (str(e).splitlines() or [""])[0][:120] or type(e).__name__
+        why = _where(e, raw)
         for c in copies(root, name):
             try:
                 text = c.read_text(encoding="utf-8")
@@ -103,9 +114,9 @@ def load(root: Path, name: str, parse, tell, days: int = DAYS):
                 continue
             when = time.strftime("%Y-%m-%d %H:%M", time.localtime(c.stat().st_mtime))
             write(p, text, private=not days)
-            tell(f"{name} was damaged ({why}). DVSynq uses its copy of {when}. The damaged file was kept: {bad.name}")
+            tell(f"{name} was damaged{why}. DVSynq uses its copy of {when}. The damaged file was kept: {bad.name}")
             return d
-        tell(f"{name} could not be read ({why}). It was set aside as {bad.name}, nothing was deleted")
+        tell(f"{name} could not be read{why}. It was set aside as {bad.name}, nothing was deleted")
         return None
     if days:
         keep_day(root, name, text, days)

@@ -79,7 +79,7 @@
 
 ## TC-246 Text workbench: every tool with a known result
 
-**✅ Passed** · 3.5 s
+**✅ Passed** · 3.3 s
 
 **Steps**
 

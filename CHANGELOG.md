@@ -2,6 +2,16 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.15.1 (2027-01-01)
+
+**Correction:** the menu entry that 1.15.0 announced.
+
+- **Help → Is there a newer version?** was only in the box at the top and in *About DVSynq*. It is in the Help menu now, in place of *Releases and updates on GitHub*, which stays in *About* and in the box. The menus stay as short as before. A new test compares every menu path in the documentation with the menus.
+- The message about a damaged file says what is wrong in plain words, with the line if you edited it by hand.
+- All 120 pictures of the documentation were taken again, and the README, the user guide and the Help window were brought up to date.
+
+Everything else is as in [1.15.0](https://github.com/dheer629/DVSynq/releases/tag/v1.15.0).
+
 ## 1.15.0 (2027-01-01)
 
 **Built, checked, installed and repaired like a production tool.**
