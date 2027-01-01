@@ -4,7 +4,7 @@
 
 ## TC-334 Check a MOP: from Memory (RAG)
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -51,7 +51,7 @@
 
 ## TC-336 Check a MOP: attached, dropped and pasted
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -72,7 +72,7 @@
 
 ## TC-337 Check a MOP: reference, Documents and Memory panels
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -89,7 +89,7 @@
 
 ## TC-338 Check a MOP: Brain review, without AI, small window
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 

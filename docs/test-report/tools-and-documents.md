@@ -4,7 +4,7 @@
 
 ## TC-242 Network tools: port scan with banners
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -127,7 +127,7 @@
 
 ## TC-248 MOP generator (txt / pdf / html / md) + Documents panel
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 
@@ -147,7 +147,7 @@
 
 ## TC-249 Documents: new MOP and cheat sheet, open, folder, delete
 
-**✅ Passed** · 6.5 s
+**✅ Passed** · 6.7 s
 
 **Steps**
 

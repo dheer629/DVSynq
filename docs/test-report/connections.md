@@ -38,7 +38,7 @@
 
 ## TC-113 Quick connect understands host, port and ssh command forms
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -143,7 +143,7 @@
 
 ## TC-119 SSH agent sign-in and agent forwarding
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -160,7 +160,7 @@
 
 ## TC-120 X11 forwarding with a real X server
 
-**✅ Passed** · 11.0 s
+**✅ Passed** · 11.1 s
 
 **Steps**
 

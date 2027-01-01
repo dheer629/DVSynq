@@ -54,6 +54,14 @@ jobs:
           if not errorlevel 2 exit /b 1
           type cli_connect.txt
           del dist\DVSynq\dvsynq.cmd
+      - name: Validation kit for a PC
+        shell: pwsh
+        run: |
+          $ver = (Select-String -Path dvsynq\__init__.py -Pattern '__version__ = "([^"]+)"').Matches[0].Groups[1].Value
+          New-Item -ItemType Directory -Force "vk\DVSynq-Validation-Kit-$ver", dist | Out-Null
+          Copy-Item tests\windows\Validate.cmd, tests\windows\validate.ps1, tests\windows\Checklist.csv, tests\windows\README.txt "vk\DVSynq-Validation-Kit-$ver"
+          Copy-Item docs\test-report\test-cases.csv "vk\DVSynq-Validation-Kit-$ver\TestCases.csv"
+          Compress-Archive "vk\DVSynq-Validation-Kit-$ver" "dist\DVSynq-Validation-Kit-$ver.zip" -Force
       - name: Bundled runtime + BuildKit (source + runtime\ - Build_EXE.bat needs no Python install, venv, pip or internet)
         shell: pwsh
         run: |
@@ -117,7 +125,7 @@ jobs:
           fi
           shopt -s nullglob
           # one file after the other, each up to five times: a slow upload must not leave a release without its installer
-          for f in dist/DVSynq-Setup-*.exe dist/DVSynq-Windows-*.zip dist/DVSynq-User-Guide-* dist/SHA256SUMS.txt dist/DVSynq-BuildKit-*.zip dist/DVSynq-runtime-win64-py312.zip; do
+          for f in dist/DVSynq-Setup-*.exe dist/DVSynq-Windows-*.zip dist/DVSynq-User-Guide-* dist/SHA256SUMS.txt dist/DVSynq-Validation-Kit-*.zip dist/DVSynq-BuildKit-*.zip dist/DVSynq-runtime-win64-py312.zip; do
             for n in 1 2 3 4 5; do
               if gh release upload "v$VER" "$f" --clobber; then break; fi
               if [ "$n" = 5 ]; then echo "::error::upload failed: $f"; exit 1; fi
@@ -417,6 +425,17 @@ jobs:
           sudo chown -R "$USER" e2e_out
           python tests/e2e/make_ui_report.py e2e_out/putty_options
           exit $rc
+      - name: Long ways, faults, and every address with every kind of nonsense
+        if: always()
+        run: |
+          set +e
+          rc=0
+          for s in journeys gaps; do
+            sudo -E env "PATH=$PATH" timeout -k 20 900 python tests/e2e/${s}_sweep.py --out e2e_out/$s || rc=1
+            sudo chown -R "$USER" e2e_out
+            python tests/e2e/make_ui_report.py e2e_out/$s
+          done
+          exit $rc
       - name: Local document RAG (PDF/DOCX/XLSX/PPTX/MD/logs, golden questions, agent citations, scale)
         if: always()
         run: |
@@ -456,7 +475,7 @@ jobs:
           import json, os
           from pathlib import Path
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
-              for suite in ('putty_options', 'superputty', 'security', 'hover', 'realguard', 'files', 'ui', 'security', 'complete', 'brain_tools', 'ai', 'chat', 'capture', 'keys', 'export', 'features', 'dvsynq', 'tunnels', 'tunnel_matrix', 'npp_ocr', 'rag'):
+              for suite in ('journeys', 'gaps', 'putty_options', 'superputty', 'security', 'hover', 'realguard', 'files', 'ui', 'security', 'complete', 'brain_tools', 'ai', 'chat', 'capture', 'keys', 'export', 'features', 'dvsynq', 'tunnels', 'tunnel_matrix', 'npp_ocr', 'rag'):
                   data = json.loads((Path('e2e_out') / suite / 'ui_results.json').read_text())
                   steps = data['steps']
                   checks = [c for step in steps for c in step['checks']]

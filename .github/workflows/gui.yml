@@ -107,6 +107,18 @@ jobs:
           $exe = $installed | Where-Object { $_ -and (Test-Path $_) } | Select-Object -First 1
           Write-Host "installed exe: $exe"
           ./tests/windows/gui_launch.ps1 -Exe $exe -Label 6-installed
+      - name: 6b. the validation kit for a PC, with PuTTY and SuperPuTTY sessions in place
+        if: always()
+        shell: pwsh
+        run: |
+          $k = "HKCU:\Software\SimonTatham\PuTTY\Sessions\shop%20web"
+          New-Item -Force $k | Out-Null
+          Set-ItemProperty $k HostName "web.example.net"; Set-ItemProperty $k Protocol "ssh"; Set-ItemProperty $k PortForwardings "L8080=127.0.0.1:80"
+          $f = "$([Environment]::GetFolderPath('MyDocuments'))\SuperPuTTY"; New-Item -ItemType Directory -Force $f | Out-Null
+          '<?xml version="1.0"?><ArrayOfSessionData><SessionData SessionId="Shop/db" SessionName="db" Host="db.example.net" Port="22" Proto="SSH" PuttySession="shop web" Username="ops" ExtraArgs="-D 1080" /></ArrayOfSessionData>' | Set-Content "$f\Sessions.XML"
+          New-Item -ItemType Directory -Force check_out | Out-Null
+          powershell -NoProfile -ExecutionPolicy Bypass -File tests\windows\validate.ps1 -Out (Resolve-Path check_out).Path
+          exit $LASTEXITCODE
       - name: 7. Use the installed window - shells, clipboard, files, registry, dialogs, tunnel, close and start again
         timeout-minutes: 20
         shell: pwsh

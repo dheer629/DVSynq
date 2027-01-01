@@ -3,9 +3,11 @@ requires a per-launch random token (cookie) for every request."""
 from __future__ import annotations
 
 import asyncio
+import contextlib
 import datetime as dt
 import html
 import json
+import logging
 import os
 import re
 import secrets
@@ -32,7 +34,7 @@ from .terminal_mgr import BRAIN, TabManager, VisibleShell
 from .transports import list_serial_ports
 from .tunnel_doctor import TabServer, apply_fix, diagnose, server_script
 from .tunnels import TunnelManager
-from .tasks import background
+from .tasks import background, write_errors_to
 
 STATIC = Path(__file__).parent / "static"
 
@@ -59,6 +61,7 @@ class App:
     # ------------------------------------------------------------------ lifecycle
     async def startup(self, _app=None) -> None:
         self.loop = asyncio.get_running_loop()
+        write_errors_to(self.store.root / "logs")
         self.tabs = TabManager(self.store, self.loop, self.emit)
         self.tabs.behind = self.behind
         self.tunnels = TunnelManager(self.store)
@@ -280,7 +283,7 @@ class App:
 
         def progress(p):
             loop.call_soon_threadsafe(self.emit, {"t": "xfer", "id": jid, "direction": direction, "tab": t.title, **p})
-        res = await loop.run_in_executor(None, xfer.run, direction, remote, jobs, progress)
+        res = await loop.run_in_executor(None, xfer.run, direction, remote, jobs, progress, overwrite)
         arrow = "->"
         self.remember(f"{remote.via} {direction} {', '.join(items)[:300]} {arrow} {dest}", "transfer", t, 0, res["seconds"])
         return {"job": jid, "direction": direction, **res}
@@ -720,6 +723,9 @@ def build_app(core: App) -> web.Application:
             return web.json_response({"error": m if " " in m else f"'{m}' is missing in the request, or there is no such item"}, status=400)
         except ValueError as e:
             return web.json_response({"error": str(e) or "wrong value"}, status=400)
+        except (TypeError, AttributeError, IndexError, AssertionError, NameError) as e:      # not written for people: the details go to the log
+            logging.getLogger("dvsynq").error("%s %s: %s: %s", request.method, request.path, type(e).__name__, e, exc_info=e)
+            return web.json_response({"error": "DVSynq could not do this: something in the request is missing or of the wrong kind. Details are in errors.log (Sessions, Session logs)."}, status=400)
         except Exception as e:
             return web.json_response({"error": f"{type(e).__name__}: {e}"}, status=400)
 
@@ -880,6 +886,11 @@ def build_app(core: App) -> web.Application:
         path = Path(b["path"]).expanduser() if b.get("path") else backup.default_export_path(name)
         if path.is_dir():
             path = path / name
+        elif b.get("path"):                               # a backup never goes over a file that is something else
+            if not path.is_absolute() or path.suffix.lower() != ".json":
+                raise ValueError("Give the whole path of a .json file, or a folder.")
+            if path.exists() and b'"dvsynq-config"' not in path.read_bytes()[:400]:
+                raise ValueError(f"{path} is another file. Choose a new name.")
         await io(lambda: path.write_text(json.dumps(doc, indent=1), encoding="utf-8"))
         return J({"path": str(path), "counts": doc["counts"], "secrets": (doc.get("secrets") or {}).get("count", 0)})
 
@@ -1220,20 +1231,30 @@ def build_app(core: App) -> web.Application:
                         tmp.unlink(missing_ok=True)
                     core.remember(f"scp upload {part.filename} -> {rp}", "transfer", t, 0)
                     continue
-                f = await io(sf.open, rp, "wb")
-                f.set_pipelined(True)
-                n0 = n
+                land = xfer.landing(sf, rp)
+                path = await io(land.__enter__)
                 try:
-                    while True:
-                        chunk = await part.read_chunk(262144)
-                        if not chunk:
-                            break
-                        await io(f.write, chunk)
-                        n += len(chunk)
-                finally:
-                    await io(f.close)
-                if (there := (await io(sf.stat, rp)).st_size) != n - n0:
-                    return J({"error": f"only {there} of {n - n0} bytes of {part.filename} arrived in {dest_dir}. Is the disk full?"}, status=500)
+                    f = await io(sf.open, path, "wb")
+                    f.set_pipelined(True)
+                    n0 = n
+                    try:
+                        while True:
+                            chunk = await part.read_chunk(262144)
+                            if not chunk:
+                                break
+                            await io(f.write, chunk)
+                            n += len(chunk)
+                    finally:
+                        await io(f.close)
+                    if (there := (await io(sf.stat, path)).st_size) != n - n0:
+                        raise IOError(f"only {there} of {n - n0} bytes of {part.filename} arrived in {dest_dir}. Is the disk full?")
+                except BaseException as e:
+                    with contextlib.suppress(type(e)):
+                        await io(land.__exit__, type(e), e, e.__traceback__)
+                    if isinstance(e, OSError):
+                        return J({"error": str(e)}, status=500)
+                    raise
+                await io(land.__exit__, None, None, None)
         return J({"ok": True, "bytes": n, "files": files, "via": "sftp" if sf is not None else "scp"})
 
     async def scp_op(t, a, p, np_, overwrite):
@@ -1333,10 +1354,11 @@ def build_app(core: App) -> web.Application:
             if sf is None:
                 scpmod.put(VisibleShell(core.tabs, t), [data], len(data), b["path"])
             else:
-                with sf.open(b["path"], "wb") as f:
-                    f.write(data)
-                if (n := sf.stat(b["path"]).st_size) != len(data):
-                    raise IOError(f"only {n} of {len(data)} bytes are in {b['path']}. Is the disk full? Your text is still in the editor")
+                with xfer.landing(sf, b["path"]) as path:
+                    with sf.open(path, "wb") as f:
+                        f.write(data)
+                    if (n := sf.stat(path).st_size) != len(data):
+                        raise IOError(f"only {n} of {len(data)} bytes are in {b['path']}. Is the disk full? Your text is still in the editor")
             return {"ok": True, "sha": xfer.sha(data), **({"via": "scp"} if sf is None else {})}
         r = await io(go)
         return J(r, status=409 if r.get("changed") else 200)
@@ -2025,7 +2047,7 @@ def build_app(core: App) -> web.Application:
         url = "https://openrouter.ai/auth?" + urllib.parse.urlencode({"callback_url": cb, "code_challenge": challenge,
                                                                      "code_challenge_method": "S256"})
         if (await body(req)).get("open", True):
-            webbrowser.open(url)
+            await io(webbrowser.open, url)               # a browser that runs in a console does not come back before it is closed
         return J({"url": url})
 
     async def or_callback(req):

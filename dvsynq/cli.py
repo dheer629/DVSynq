@@ -490,7 +490,9 @@ def cmd_sftp(a) -> int:
             if remote.endswith("/"):
                 remote += local.name
             if sf:
-                sf.put(str(local), remote)
+                from .transfer import landing
+                with landing(sf, remote, local.stat().st_size) as path:
+                    sf.put(str(local), path)
             else:
                 with open(local, "rb") as fh:
                     h.run(in_thread(scpmod.put, sh, iter(lambda: fh.read(262144), b""), local.stat().st_size, remote))

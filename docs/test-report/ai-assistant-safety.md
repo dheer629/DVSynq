@@ -19,7 +19,7 @@
 
 ## TC-353 Approve read-only commands for this task
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -37,7 +37,7 @@
 
 ## TC-354 Every command explained; copy it, save it, save the chat
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -110,7 +110,7 @@
 
 ## TC-357 Colour code: safe, check first, not safe
 
-**✅ Passed** · 4.3 s
+**✅ Passed** · 4.5 s
 
 **Steps**
 
@@ -158,7 +158,7 @@
 
 ## TC-359 Approval modes: readonly / ask (reject + approve) / auto / dangerous
 
-**✅ Passed** · 5.6 s
+**✅ Passed** · 5.7 s
 
 **Steps**
 

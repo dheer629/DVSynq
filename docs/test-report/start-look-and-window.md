@@ -20,7 +20,7 @@
 
 ## TC-002 Brand: home screen (logo, tagline, Import / Export / New session)
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -39,7 +39,7 @@
 
 ## TC-003 Brand: subtle toolbar + status bar (name and LinkedIn only in About)
 
-**✅ Passed** · 0.1 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 
@@ -48,7 +48,7 @@
 
 **Checked results**
 
-- ✅ status bar: just 'DVSynq AI v1.13.0' (opens About)
+- ✅ status bar: just 'DVSynq AI v1.14.0' (opens About)
 - ✅ toolbar: no name or LinkedIn; Import and Export visible with their words
 - ✅ toolbar module buttons: Brain, Transfer, Kube, Pulse, Memory
 - ✅ every toolbar control fits and nothing overlaps
@@ -59,7 +59,7 @@
 
 ## TC-004 Brand: About dialog
 
-**✅ Passed** · 0.6 s
+**✅ Passed** · 0.7 s
 
 **Steps**
 
@@ -69,7 +69,7 @@
 
 **Checked results**
 
-- ✅ About shows v1.13.0
+- ✅ About shows v1.14.0
 - ✅ About shows Data folder
 - ✅ About shows Dheeraj Vishwakarma
 - ✅ and no table of invented product names
@@ -111,7 +111,7 @@
 
 ## TC-007 Migration: DheerTerm data -> DVSynq (sessions, settings, KB) on first start
 
-**✅ Passed** · 0.0 s
+**✅ Passed** · 0.1 s
 
 **Steps**
 
@@ -131,7 +131,7 @@
 
 ## TC-008 Configuration dvsynq.yaml + local database dvsynq.db
 
-**✅ Passed** · 0.1 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 
@@ -610,7 +610,7 @@
 
 ## TC-034 System theme follows Windows light/dark mode live (white CLI in light mode)
 
-**✅ Passed** · 1.3 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -626,7 +626,7 @@
 
 ## TC-035 Windows High Contrast mode: app follows the system colours
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -748,7 +748,7 @@
 
 ## TC-042 Hot-button toolbar above the terminals
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -791,7 +791,7 @@
 
 ## TC-044 Menu Edit: every entry
 
-**✅ Passed** · 8.1 s
+**✅ Passed** · 7.8 s
 
 **Steps**
 
@@ -818,7 +818,7 @@
 
 ## TC-045 Menu Session: every entry
 
-**✅ Passed** · 8.6 s
+**✅ Passed** · 7.9 s
 
 **Steps**
 
@@ -846,7 +846,7 @@
 
 ## TC-046 Menu View: every entry
 
-**✅ Passed** · 17.8 s
+**✅ Passed** · 17.6 s
 
 **Steps**
 
@@ -894,7 +894,7 @@
 
 ## TC-047 Menu Tools: every entry
 
-**✅ Passed** · 23.3 s
+**✅ Passed** · 22.9 s
 
 **Steps**
 
@@ -950,7 +950,7 @@
 
 ## TC-048 Menu AI: every entry
 
-**✅ Passed** · 4.3 s
+**✅ Passed** · 4.4 s
 
 **Steps**
 
@@ -971,7 +971,7 @@
 
 ## TC-049 Menu Window: every entry
 
-**✅ Passed** · 10.1 s
+**✅ Passed** · 10.2 s
 
 **Steps**
 
@@ -1009,7 +1009,7 @@
 
 ## TC-050 Menu Help: every entry
 
-**✅ Passed** · 4.5 s
+**✅ Passed** · 4.4 s
 
 **Steps**
 
@@ -1032,7 +1032,7 @@
 
 ## TC-051 Menus with the keyboard (Alt+letter, arrows, Enter, Escape)
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -1086,7 +1086,7 @@
 
 ## TC-054 Command palette: every entry runs
 
-**✅ Passed** · 20.3 s
+**✅ Passed** · 19.7 s
 
 **Steps**
 
@@ -1181,7 +1181,7 @@
 
 ## TC-057 Panel menu: dock, split, float, close, reset
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 

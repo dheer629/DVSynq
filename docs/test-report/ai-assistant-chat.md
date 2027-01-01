@@ -4,7 +4,7 @@
 
 ## TC-283 Type and send while an approval is waiting
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -46,7 +46,7 @@
 
 ## TC-285 Send now interrupts and redirects
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -54,7 +54,7 @@
 
 **Checked results**
 
-- ✅ Ctrl+Enter: the model is interrupted and answers the new message (0.0s)
+- ✅ Ctrl+Enter: the model is interrupted and answers the new message (0.2s)
 - ✅ Send now on a queued message does the same
 
 ![TC-285: Send now interrupts and redirects](images/tc-285.webp)
@@ -78,7 +78,7 @@
 
 ## TC-287 Edit any message, keep every version
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -97,7 +97,7 @@
 
 ## TC-288 Reload the window in the middle of a task
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -112,7 +112,7 @@
 
 ## TC-289 Two windows stay in step
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.4 s
 
 **Steps**
 
@@ -192,7 +192,7 @@
 
 ## TC-294 Conversation history, export, Stop
 
-**✅ Passed** · 3.6 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -246,7 +246,7 @@
 
 ## TC-297 AI helper ✦🔎 Analyse search results (Anthropic)
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -263,7 +263,7 @@
 
 ## TC-298 AI helpers in Filter lines + Compare tabs (Azure OpenAI)
 
-**✅ Passed** · 2.5 s
+**✅ Passed** · 2.6 s
 
 **Steps**
 
@@ -314,7 +314,7 @@
 
 ## TC-301 AI chat attachments: image, log, PDF, XLSX, ZIP, terminal capture
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 3.4 s
 
 **Steps**
 
@@ -384,7 +384,7 @@
 
 ## TC-305 Chat: drop, paste and remove files, copy, regenerate, MOP, save
 
-**✅ Passed** · 3.2 s
+**✅ Passed** · 3.1 s
 
 **Steps**
 

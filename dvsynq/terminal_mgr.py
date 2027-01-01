@@ -149,6 +149,7 @@ class Tab:
         self.esc_hold = ""
         self.cut = ""                                  # the start of an escape sequence whose rest has not arrived yet
         self.log_fh = None
+        self.log_error = ""
         self.log_line_start = True
         self.user_closed = False
         self.reconnects = 0
@@ -308,8 +309,11 @@ class Tab:
         try:
             self.log_fh.write(plain)
             self.log_fh.flush()
-        except Exception:
-            pass
+            self.log_error = ""
+        except Exception as e:                            # a full disk: say it once. Nobody should rely on a log that is not written
+            if not self.log_error:
+                self.log_error = str(getattr(e, "strerror", "") or e)
+                self.mgr.loop.call_soon(self.note, f"the log of this terminal is not written: {self.log_error}. The terminal goes on; the log continues when there is room again")
 
     def text_between(self, a: int, b: int) -> str:
         a = max(a, self.stream_off)
@@ -1089,9 +1093,7 @@ class TabManager:
                 tab.transport.close()
             except Exception:
                 pass
-        if tab.log_fh:
-            tab.log_fh.close()
-            tab.log_fh = None
+        self._end_log(tab)
         self.tabs.pop(tab.id, None)
         if tab.id in self.order:
             self.order.remove(tab.id)
@@ -1183,17 +1185,30 @@ class TabManager:
     def start_log(self, tab: Tab) -> str:
         if tab.log_fh:
             return tab.log_fh.name
-        safe = re.sub(r"[^A-Za-z0-9._-]+", "_", tab.title)[:60]
-        path = self.store.root / "logs" / f"{dt.datetime.now():%Y%m%d-%H%M%S}_{safe}.log"
-        tab.log_fh = open(path, "a", encoding="utf-8")
+        safe = re.sub(r"[^\w.-]+", "_", tab.title)[:60].strip("._") or "terminal"
+        stem, n = f"{dt.datetime.now():%Y%m%d-%H%M%S}_{safe}", 1
+        while True:                                       # two tabs with the same name in the same second: a file each
+            path = self.store.root / "logs" / f"{stem}{'' if n == 1 else f'_{n}'}.log"
+            try:
+                tab.log_fh = open(path, "x", encoding="utf-8")
+                break
+            except FileExistsError:
+                n += 1
         tab.log_line_start = True
         self._changed(tab)
         return str(path)
 
+    @staticmethod
+    def _end_log(tab: Tab) -> None:
+        fh, tab.log_fh = tab.log_fh, None
+        try:
+            fh and fh.close()
+        except OSError:                                   # the last lines do not fit on the disk: the tab closes all the same
+            pass
+
     def stop_log(self, tab: Tab) -> None:
         if tab.log_fh:
-            tab.log_fh.close()
-            tab.log_fh = None
+            self._end_log(tab)
             self._changed(tab)
 
     # --------------------------------------------------------------- macros

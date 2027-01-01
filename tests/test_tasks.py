@@ -24,3 +24,18 @@ def test_background_work_is_not_dropped_and_its_error_is_written(caplog):
         asyncio.run(main())
     assert sorted(done) == list(range(20)) and not tasks._running - others
     assert [r.getMessage() for r in caplog.records] == ["background work failed: ValueError: no route"]
+
+
+def test_errors_go_to_a_file(tmp_path):
+    import logging
+
+    from dvsynq.tasks import write_errors_to
+    for folder in ("a", "b"):                              # a second start writes to its own folder only
+        (tmp_path / folder).mkdir()
+        write_errors_to(tmp_path / folder)
+        logging.getLogger("dvsynq").error("went wrong in %s", folder)
+    assert "in b" not in (tmp_path / "a" / "errors.log").read_text() and "in b" in (tmp_path / "b" / "errors.log").read_text()
+    for h in list(logging.getLogger("dvsynq").handlers):
+        if getattr(h, "dvsynq", False):
+            logging.getLogger("dvsynq").removeHandler(h)
+            h.close()

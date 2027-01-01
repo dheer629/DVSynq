@@ -4,7 +4,7 @@
 
 ## TC-339 Command deck
 
-**✅ Passed** · 5.2 s
+**✅ Passed** · 5.1 s
 
 **Steps**
 
@@ -85,7 +85,7 @@
 
 ## TC-342 Question before a red command on production
 
-**✅ Passed** · 8.2 s
+**✅ Passed** · 8.0 s
 
 **Steps**
 
@@ -155,7 +155,7 @@
 
 ## TC-345 DevOps features: quiet and quick
 
-**✅ Passed** · 4.6 s
+**✅ Passed** · 4.7 s
 
 **Steps**
 
@@ -165,13 +165,13 @@
 **Checked results**
 
 - ✅ nothing is sent to the server by itself
-- ✅ 60,000 lines in 0.4 s, and reading the screen takes 59 ms
+- ✅ 60,000 lines in 0.4 s, and reading the screen takes 56 ms
 
 ![TC-345: DevOps features: quiet and quick](images/tc-345.webp)
 
 ## TC-346 Large output: complete, and Ctrl+C works at once
 
-**✅ Passed** · 8.7 s
+**✅ Passed** · 9.3 s
 
 **Steps**
 
@@ -184,7 +184,7 @@
 - ✅ 300,000 lines arrive
 - ✅ no line is missing, twice or out of order
 - ✅ the engine keeps the same lines
-- ✅ Ctrl+C stops an endless log within 5 s (0.4 s)
+- ✅ Ctrl+C stops an endless log within 5 s (0.6 s)
 - ✅ the reader goes on afterwards
 - ✅ and the terminal answers
 - ✅ a minimized window does not hold the server up

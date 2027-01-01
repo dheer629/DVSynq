@@ -6,6 +6,7 @@ subsystem. Progress is reported per file; nothing is overwritten unless the call
 from __future__ import annotations
 
 import collections
+import contextlib
 import hashlib
 import os
 import posixpath
@@ -150,6 +151,55 @@ def local_op(action: str, path: str, new_name: str = "") -> dict:
 
 
 # ====================================================================== remote filesystem (SFTP or SCP)
+PART = ".dvspart"                       # a file that is still on its way
+BIG = 262144
+
+
+@contextlib.contextmanager
+def landing(sf, remote: str, size: int = BIG):
+    """with landing(sf, path) as p: write to p. A large file, or one that replaces another, arrives beside it and is renamed when it is
+    complete: a cut line or a full disk never leaves half a file under the real name. Where that is not possible (a link, a file of
+    another user, a folder one may not write in), p is the file itself, as before."""
+    part = remote + PART
+    try:
+        was = sf.lstat(remote)
+    except OSError:
+        was = None
+    direct = size < BIG if was is None else not st.S_ISREG(was.st_mode or 0)
+    mine = None
+    if not direct:
+        known = sf.__dict__.setdefault("_dvs_folders", {})      # asked once for each folder: who owns a new file there, and its rights
+        folder = posixpath.dirname(remote)
+        try:
+            if folder not in known:
+                sf.open(part, "w").close()
+                new = sf.stat(part)
+                known[folder] = (new.st_uid, new.st_gid, st.S_IMODE(new.st_mode or 0))
+                mine = part
+            if was is not None and known[folder][:2] != (was.st_uid, was.st_gid):
+                mine and sf.remove(part)
+                direct = True
+        except OSError:
+            direct = True
+    if direct:
+        yield remote
+        return
+    try:
+        yield part
+        if was is not None and st.S_IMODE(was.st_mode) != known[folder][2]:
+            sf.chmod(part, st.S_IMODE(was.st_mode))
+        try:
+            sf.posix_rename(part, remote)
+        except OSError:                                   # a server without this extension
+            if was is not None:
+                sf.remove(remote)
+            sf.rename(part, remote)
+    except BaseException:
+        with contextlib.suppress(Exception):
+            sf.remove(part)
+        raise
+
+
 class Remote:
     def __init__(self, transport, sftp=None):
         self.tr, self.sf = transport, sftp
@@ -195,6 +245,18 @@ class Remote:
                 raise
 
     def get(self, remote: str, local: str, cb=None) -> int:
+        """Into a file beside it first: when the line breaks, the file that was there is still whole."""
+        part = f"{local}{PART}"
+        try:
+            n = self._get(remote, part, cb)
+            os.replace(part, local)
+            return n
+        except BaseException:
+            with contextlib.suppress(OSError):
+                os.unlink(part)
+            raise
+
+    def _get(self, remote: str, local: str, cb=None) -> int:
         if self.sf is not None:
             self.sf.get(remote, local, callback=cb)
             return os.path.getsize(local)
@@ -208,10 +270,14 @@ class Remote:
             scpmod.get(self.tr, remote, w)
         return done[0]
 
-    def put(self, local: str, remote: str, cb=None) -> int:
+    def put(self, local: str, remote: str, cb=None, replace: bool = True) -> int:
         size = os.path.getsize(local)
         if self.sf is not None:
-            self.sf.put(local, remote, callback=cb)
+            if not replace and size < BIG:
+                self.sf.put(local, remote, callback=cb)
+                return size
+            with landing(self.sf, remote, size) as path:
+                self.sf.put(local, path, callback=cb)
             return size
         sent = [0]
         with open(local, "rb") as fh:
@@ -310,7 +376,7 @@ def _more(remote: Remote, n: int) -> list[Remote]:
     return out
 
 
-def run(direction: str, remote: Remote, jobs: list[tuple[str, str, bool]], progress=None) -> dict:
+def run(direction: str, remote: Remote, jobs: list[tuple[str, str, bool]], progress=None, replace: bool = False) -> dict:
     files = [j for j in jobs if not j[2]]
     total = len(files)
     t0, nbytes, done = time.time(), 0, 0
@@ -339,7 +405,7 @@ def run(direction: str, remote: Remote, jobs: list[tuple[str, str, bool]], progr
                     progress({"file": src, "dest": dst, "done": done, "total": total, "bytes": nbytes, "status": "running"})
             try:
                 if direction == "upload":
-                    n = r.put(src, dst)
+                    n = r.put(src, dst, replace=replace)
                 else:
                     os.makedirs(os.path.dirname(dst) or ".", exist_ok=True)
                     n = r.get(src, dst)

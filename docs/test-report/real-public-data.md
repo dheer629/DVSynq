@@ -20,7 +20,7 @@
 
 ## TC-307 Transfer real logs and pages both ways, compare checksums
 
-**✅ Passed** · 7.4 s
+**✅ Passed** · 7.6 s
 
 **Steps**
 
@@ -37,7 +37,7 @@
 
 ## TC-308 Show 16 real logs in the terminal, compare every line
 
-**✅ Passed** · 3.6 s
+**✅ Passed** · 3.8 s
 
 **Steps**
 
@@ -112,7 +112,7 @@
 
 ## TC-311 Safe diagnosis on real incidents
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -130,7 +130,7 @@
 
 ## TC-312 Memory search over 3,000 real pages
 
-**✅ Passed** · 3.6 s
+**✅ Passed** · 5.4 s
 
 **Steps**
 
@@ -148,7 +148,7 @@
 
 ## TC-313 Session log after megabytes of real output
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -163,7 +163,7 @@
 
 ## TC-314 Tables: real outputs of 27 programs, compare every cell
 
-**✅ Passed** · 11.2 s
+**✅ Passed** · 11.5 s
 
 **Steps**
 
@@ -187,7 +187,7 @@
 
 ## TC-315 Errors, prompts and names in 32,000 real log lines
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -205,7 +205,7 @@
 
 ## TC-316 Info line: errors in the output of real logs
 
-**✅ Passed** · 5.8 s
+**✅ Passed** · 5.7 s
 
 **Steps**
 
