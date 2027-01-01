@@ -2,7 +2,7 @@
 
     sudo apt-get install openssh-server socat inetutils-telnetd xvfb x11-utils xauth zsh vim nano less mc tmux poppler-utils putty-tools
     python tests/kit.py --out /tmp/kit                everything: code checks, unit tests, every suite (about 90 minutes)
-    python tests/kit.py --quick                       code checks, unit tests and the suites that reach the most (about 15 minutes)
+    python tests/kit.py --quick                       code checks, unit tests and the suites that reach the most (about 20 minutes)
     python tests/kit.py --only keys putty_options     some suites
     python tests/kit.py --resume --out /tmp/kit       go on where a run was stopped
     python tests/kit.py --report-only --out /tmp/kit  write the report again

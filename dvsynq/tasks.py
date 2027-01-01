@@ -3,6 +3,8 @@ from __future__ import annotations
 
 import asyncio
 import logging
+import logging.handlers
+from pathlib import Path
 
 _running: set = set()
 
@@ -18,3 +20,16 @@ def background(coro) -> asyncio.Task:
     _running.add(task)
     task.add_done_callback(_done)
     return task
+
+
+def write_errors_to(folder: Path) -> None:
+    """Mistakes of the program go to logs/errors.log (1 MB at most). The window has no console where anybody could see them."""
+    log = logging.getLogger("dvsynq")
+    for h in [h for h in log.handlers if getattr(h, "dvsynq", False)]:
+        log.removeHandler(h)
+        h.close()
+    h = logging.handlers.RotatingFileHandler(folder / "errors.log", maxBytes=500_000, backupCount=1, encoding="utf-8", delay=True)
+    h.dvsynq = True                                       # type: ignore[attr-defined]
+    h.setLevel(logging.ERROR)
+    h.setFormatter(logging.Formatter("%(asctime)s %(message)s"))
+    log.addHandler(h)

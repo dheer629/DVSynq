@@ -166,12 +166,18 @@ def landing(sf, remote: str, size: int = BIG):
     except OSError:
         was = None
     direct = size < BIG if was is None else not st.S_ISREG(was.st_mode or 0)
+    mine = None
     if not direct:
+        known = sf.__dict__.setdefault("_dvs_folders", {})      # asked once for each folder: who owns a new file there, and its rights
+        folder = posixpath.dirname(remote)
         try:
-            sf.open(part, "w").close()
-            new = sf.stat(part)
-            if was is not None and (new.st_uid, new.st_gid) != (was.st_uid, was.st_gid):
-                sf.remove(part)
+            if folder not in known:
+                sf.open(part, "w").close()
+                new = sf.stat(part)
+                known[folder] = (new.st_uid, new.st_gid, st.S_IMODE(new.st_mode or 0))
+                mine = part
+            if was is not None and known[folder][:2] != (was.st_uid, was.st_gid):
+                mine and sf.remove(part)
                 direct = True
         except OSError:
             direct = True
@@ -180,7 +186,7 @@ def landing(sf, remote: str, size: int = BIG):
         return
     try:
         yield part
-        if was is not None:
+        if was is not None and st.S_IMODE(was.st_mode) != known[folder][2]:
             sf.chmod(part, st.S_IMODE(was.st_mode))
         try:
             sf.posix_rename(part, remote)
@@ -370,7 +376,7 @@ def _more(remote: Remote, n: int) -> list[Remote]:
     return out
 
 
-def run(direction: str, remote: Remote, jobs: list[tuple[str, str, bool]], progress=None, replace: bool = True) -> dict:
+def run(direction: str, remote: Remote, jobs: list[tuple[str, str, bool]], progress=None, replace: bool = False) -> dict:
     files = [j for j in jobs if not j[2]]
     total = len(files)
     t0, nbytes, done = time.time(), 0, 0

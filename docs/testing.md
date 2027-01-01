@@ -2,6 +2,27 @@
 
 The [test report](test-report/README.md) shows every feature, every test case with its steps, the checked results and pictures. It also says what is not covered.
 
+## The validation kit
+
+One command runs everything and writes one page with the results:
+
+```bash
+python tests/kit.py --out /tmp/kit            # code checks, unit tests, every suite: about 90 minutes
+python tests/kit.py --quick                   # the most important ones: about 20 minutes
+python tests/kit.py --only keys journeys      # some suites
+python tests/kit.py --resume --out /tmp/kit   # go on where it was stopped
+```
+
+`validation.html` shows each test case with its checks. It also shows what the tests reached: addresses of the program, tools of the AI assistant, functions of the window, and lines of each file. What was not reached is listed, not hidden. A suite that passes only at the second try is named.
+
+Use a Linux machine that you can throw away. The kit makes accounts and SSH servers on it.
+
+### On your own Windows PC
+
+`DVSynq-Validation-Kit-….zip` is beside each [release](https://github.com/dheer629/DVSynq/releases/latest). Unpack it and double-click **Validate.cmd**. In about two minutes it checks the installed program: the self test with SSH, files and a tunnel, cmd and PowerShell, the import of your own PuTTY and SuperPuTTY sessions, the encryption of passwords, the backup and the serial ports. It works in a folder of its own, opens no session and sends nothing. The result is `DVSynq-check.html`.
+
+`Checklist.csv` has what only a person can check: your servers, a serial device, two screens, sleep and wake.
+
 ## The suites
 
 | Suite | Covers |
@@ -35,6 +56,8 @@ The [test report](test-report/README.md) shows every feature, every test case wi
 | `ai_helpers_sweep` | All 16 provider protocols, approval modes, attachments |
 | `features_130_sweep` | Formatting, Page view, mirrored typing, Safe diagnosis |
 | `tunnel_import_sweep`, `tunnel_matrix_sweep` | Imports and every kind of tunnel, with real traffic |
+| `journeys_sweep` | Long ways through the program, as its own process: a move to a new PC, a change at night from the plan to the report, kill -9 while it writes, a full disk, a bad line, two windows, 5,000 sessions and 30 busy terminals, names in every script |
+| `gaps_sweep` | What the kit showed as never reached, and every address of the program with 1,500 wrong requests, in a cage where it cannot write anywhere else |
 | `putty_options_sweep` | Every option of the session window, set by hand there and in Change Settings of an open tab, and what it does to a real connection: 8 character sets, 5 types of proxy, tunnels, X11. Every key inside vim, nano and full-screen programs. `--xml FILE` takes the sessions of your own SuperPuTTY export, in a closed lab that has its addresses |
 | `superputty_sweep` | A whole SuperPuTTY setup moved over: more than 170 sessions, each on its own address, tunnels, sessions behind other sessions, every PuTTY setting and what it does, serial lines, a dead line |
 | `rag_sweep`, `npp_ocr_sweep` | Document search, encodings, text recognition |

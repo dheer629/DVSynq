@@ -522,3 +522,19 @@ random|Two windows never share|Edit a session, press Ctrl+Shift+N and Ctrl+Shift
 random|An open window has|Open Settings;Press 13 shortcuts that close, copy or change terminals;Close Settings and press one again
 random|A random user|Click, double-click, right-click, type difficult texts, press keys and shortcuts, drag and resize for 200 seconds;Look for errors, wrong texts, frozen windows and leftovers;Start the window again and connect
 random|Impossible numbers|Save a session with 99999999999 columns and rows, open it;The same with 1;Use port 99999;Open the command builder, choose a task, go back;Search for an unfinished regular expression;Search in one line of 1.4 million characters
+[Long ways and faults]
+journeys|A move to a new PC|Set up sessions, a tunnel, identities, snippets and settings;Export everything with a passphrase;Start DVSynq with an empty folder;Import with a wrong and the right passphrase;Open a session and use its tunnel
+journeys|A change at night|Open three servers, one of them production;Write a MOP and check it;Run a command on two servers;Type a red command on production;Export the output;Save the report and search for it
+journeys|Ended hard while it writes|End the program with kill -9 while it saves, eight times;Start it each time;Start a second copy on the same folder
+journeys|A full disk|Fill the disk;Save a session and a setting;Print 9,000 lines with a log;Make room;Save again;Start again
+journeys|A bad line|Delay every packet by 150 ms;Cut the line four times;Let the server refuse;Cut an upload and a download that replace a file;Try again
+journeys|Two windows|Open two windows;Save, type and delete in one;Look at the other one;Close and reload
+journeys|5,000 sessions|Import 5,000 sessions;Find one;Open 30 terminals;Print 20,000 lines in all of them at once;Type
+journeys|Names in every script|Save and open sessions with names in Hindi, Japanese, Arabic, Cyrillic, emoji, HTML and shell signs;Write logs;Filter;Start again
+[What the kit found missing]
+gaps|Every address, every kind|Send 17 wrong bodies and 5 broken ones to each address of the program, in a cage that cannot write elsewhere;Send everything without the token;Start again
+gaps|Addresses that only scripts|Read a terminal, the configuration and the chat state;Delete an attachment;Call the sign-in addresses with stolen codes
+gaps|Docks, dividers|Hide and show each dock in the view menu;Double-click a divider;Hide a fact on the tabs and show everything
+gaps|Command library|Copy a command;Double-click one;Copy a table as Markdown and JSON;Save it as CSV
+gaps|Files dropped|Drop a manifest on Check YAML;Attach a version before;Drop a procedure on the validator
+gaps|Ctrl+S in windows|Press Ctrl+S in the Text workbench;Copy a grep command and find all;Refresh, go up, type paths and choose a place in Transfer

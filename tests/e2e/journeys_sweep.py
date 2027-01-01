@@ -88,9 +88,12 @@ class Program:
     def __init__(self, data: Path):
         self.data, self.port, self.proc, self.url = data, free(), None, ""
 
-    def start(self, **env) -> "Program":
+    def start(self, cage: Path | None = None, **env) -> "Program":
+        """cage: nothing outside of this folder can be written, whatever the program is told (Linux, as root)."""
         self.log = open(str(self.data) + ".log", "w+b")
-        self.proc = subprocess.Popen([sys.executable, "-m", "dvsynq", "--headless", "--port", str(self.port), "--data-dir", str(self.data)], cwd=ROOT,
+        pre = [] if cage is None else ["unshare", "-m", "sh", "-c", """mount --make-rprivate /; for d in "$1" "$2"; do [ -n "$d" ] && mkdir -p "$d" && mount --bind "$d" "$d"; done
+            mount --bind / / 2>/dev/null; mount -o remount,ro,bind / && shift 2 && exec "$@" """, "cage", str(cage), os.environ.get("DVSYNQ_TRACE", "")]
+        self.proc = subprocess.Popen(pre + [sys.executable, "-m", "dvsynq", "--headless", "--port", str(self.port), "--data-dir", str(self.data)], cwd=ROOT,
                                      stdout=self.log, stderr=subprocess.STDOUT, env={**os.environ, **env, "PYTHONUNBUFFERED": "1"})
         for _ in range(300):
             self.log.flush()
@@ -353,10 +356,11 @@ async def run(out: Path):
                 pg = await window(prog)
                 one = await save(pg, name="first", folder="Shop", log_session=True)
                 t = await open_(pg, one["id"])
-                with open(disk / "filler", "wb") as f, contextlib.suppress(OSError):
-                    while True:
-                        f.write(b"x" * 4096)
-                        f.flush()
+                f = os.open(disk / "filler", os.O_WRONLY | os.O_CREAT)
+                with contextlib.suppress(OSError):
+                    while os.write(f, b"x" * 4096):
+                        pass
+                os.close(f)
                 before = (prog.data / "sessions.json").read_bytes()
                 x = await call(pg, "/api/sessions", {"name": "second", "host": "192.0.2.2", "username": "u", "notes": "n" * 20000})
                 S(r, "saving a session on a full disk: an error in words", bool(x.get("error")) and re.search(r"space|disk|full", x["error"], re.I), x)

@@ -20,7 +20,7 @@ class Sftp:
 
     def stat(self, p):
         s = os.stat(p)
-        return s if self.uid is None or not p.endswith(X.PART) else type("S", (), {"st_uid": self.uid, "st_gid": s.st_gid, "st_size": s.st_size})()
+        return s if self.uid is None or not p.endswith(X.PART) else type("S", (), {"st_uid": self.uid, "st_gid": s.st_gid, "st_size": s.st_size, "st_mode": s.st_mode})()
 
     def open(self, p, m="r"):
         return io.open(p, m if "b" in m else m + "b")
