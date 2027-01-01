@@ -449,7 +449,9 @@ const ops = {
     if (t.term.buffer.active.type === "alternate") return true;
     if (d.length === 1 || !d.startsWith("\x1b")) {
       if (/[\r\n]/.test(d)) {
-        const pasted = d.length > 1 ? d : "", line = cursorLine(t).text, p = splitPrompt(line), cmds = [p ? p.cmd : line, (t.input || "") + pasted.replace(/\r/g, "\n")];
+        const pasted = d.length > 1 ? d : "", line = cursorLine(t).text, p = splitPrompt(line), all = (t.input || "") + pasted.replace(/\r/g, "\n"), seen = (p ? p.cmd : line).trimEnd();
+        // typed faster than the server echoes: the screen has only the beginning ("… delete pod x" without "--dry-run"), the keys have it all
+        const cmds = !t.edited && seen && all.startsWith(seen) ? [all] : [seen, all];
         if (!prodQuestion(t, cmds)) { t.term.focus(); return false; }
         const echo = (p?.cmd || "").trim(), keys = (t.input || "").trim(), cmd = (keys && !t.edited) || keys.startsWith(echo) ? keys : echo; t.input = ""; t.edited = false;     // typed faster than the server echoes, or the shell shows a suggestion: the keys know more
         if (p && cmd) this.began(t, cmd, p.head);

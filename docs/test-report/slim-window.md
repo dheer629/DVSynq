@@ -796,7 +796,7 @@
 
 ## TC-430 Text of a server never becomes code
 
-**✅ Passed** · 5.9 s
+**✅ Passed** · 5.8 s
 
 **Steps**
 
@@ -816,7 +816,7 @@
 
 ## TC-431 A new server key and a changed one
 
-**✅ Passed** · 5.1 s
+**✅ Passed** · 4.9 s
 
 **Steps**
 
@@ -860,7 +860,7 @@
 
 ## TC-433 A paste that is not what it looks like
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -878,7 +878,7 @@
 
 ## TC-434 Red commands on production
 
-**✅ Passed** · 9.1 s
+**✅ Passed** · 9.2 s
 
 **Steps**
 

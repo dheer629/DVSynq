@@ -3368,7 +3368,7 @@ TC-430,Slim window,Text of a server never becomes code,"1. Put HTML with a scrip
 OK: text cannot be turned into a program
 OK: a window title and a file name of the server stay text
 OK: a server can neither write nor read the clipboard
-OK: ... and no answer is typed into the shell",PASS,5.9
+OK: ... and no answer is typed into the shell",PASS,5.8
 TC-431,Slim window,A new server key and a changed one,"1. Connect and answer with Enter, no and yes
 2. Give the server another saved key
 3. Answer yes, then replace
@@ -3380,7 +3380,7 @@ OK: a changed key is a warning with the old and the new key
 OK: yes is not enough: not connected
 OK: replace: connected, other servers keep their key
 OK: standard setting: a usual server connects and shows its new key
-OK: ... a production system asks",PASS,5.1
+OK: ... a production system asks",PASS,4.9
 TC-432,Slim window,A configuration file of somebody else,"1. Import a file that turns protections off and starts a program
 2. Connect and answer with Enter, then yes","OK: the import says what it did not take over
 OK: ... and the protections are as before
@@ -3391,7 +3391,7 @@ TC-433,Slim window,A paste that is not what it looks like,"1. Paste text with hi
 2. Paste four lines with one red command","OK: hidden characters and the end mark of a paste are taken out
 OK: ... and DVSynq says so
 OK: several lines: the lines are shown, the red ones first
-OK: No: nothing is pasted",PASS,1.8
+OK: No: nothing is pasted",PASS,1.7
 TC-434,Slim window,Red commands on production,"1. Answer with Enter, yes and the name of the system
 2. Use kubectl without context, with a context and with --dry-run
 3. Press Enter before the server has shown the whole line
@@ -3414,7 +3414,7 @@ OK: current dev: kubectl get pods; helm uninstall web --kube-context shop-prod g
 OK: current dev: kubectl delete deploy web \ ⏎   --context shop-prod goes to shop-prod
 OK: current dev: kubectl patch cm x -p 'a;b' --context 'shop-prod' goes to shop-prod
 OK: current shop-prod: kubectl --context de ⏎ kubectl --context dev delete ns shop goes to dev
-OK: current dev: kubectl delete ns shop goes to dev",PASS,9.1
+OK: current dev: kubectl delete ns shop goes to dev",PASS,9.2
 TC-435,Slim window,A red command for several terminals,"1. Send it to two terminals
 2. Answer with Enter, yes and 2","OK: Enter alone: it runs nowhere, after one question
 OK: yes: it runs nowhere, after one question

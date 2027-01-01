@@ -4,6 +4,7 @@
     python tests/kit.py --out /tmp/kit                everything: code checks, unit tests, every suite (about 90 minutes)
     python tests/kit.py --quick                       code checks, unit tests and the suites that reach the most (about 20 minutes)
     python tests/kit.py --only keys putty_options     some suites
+    python tests/kit.py --busy --only security        with every processor busy: finds what goes wrong on a slow PC
     python tests/kit.py --resume --out /tmp/kit       go on where a run was stopped
     python tests/kit.py --report-only --out /tmp/kit  write the report again
 
@@ -223,14 +224,20 @@ def main() -> int:
     ap.add_argument("--resume", action="store_true")
     ap.add_argument("--report-only", action="store_true")
     ap.add_argument("--no-lines", action="store_true", help="do not record the lines that ran (quicker)")
+    ap.add_argument("--busy", action="store_true", help="keep every processor busy meanwhile")
     a = ap.parse_args()
     signal.signal(signal.SIGINT, signal.default_int_handler)      # started in the background, Ctrl+C is ignored, by every program below, too
     k = Kit(Path(a.out).resolve(), not a.no_lines)
     only = [s.removesuffix("_sweep") for s in a.only or []]
     if set(only) - set(SUITES):
         ap.error("no such suite: " + " ".join(sorted(set(only) - set(SUITES))))
-    if not a.report_only:
-        k.all(only or (QUICK if a.quick else SUITES), a.resume, not only)
+    load = [subprocess.Popen([sys.executable, "-c", "while True: pass"]) for _ in range(os.cpu_count() or 1)] if a.busy else []
+    try:
+        if not a.report_only:
+            k.all(only or (QUICK if a.quick else SUITES), a.resume, not only)
+    finally:
+        for p in load:
+            p.kill()
     print("\nreport:", k.report())
     bad = [n for n, v in k.r["parts"].items() if not v["ok"]]
     print("VALIDATION:", "everything passed" if not bad else "failed: " + ", ".join(bad))
