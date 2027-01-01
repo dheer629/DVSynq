@@ -657,7 +657,10 @@ jobs:
           Get-Content "$env:TEMP\dvsynq_selftest.txt" | Select-String "files of the installation"
           Start-Process "$dir\unins000.exe" -ArgumentList $quiet -Wait; Start-Sleep 5
           Ok "the program is gone" (-not (Test-Path "$dir\DVSynq.exe"))
-          Ok "PATH is as before" ([string][Environment]::GetEnvironmentVariable("Path", "User") -eq [string]$before.TrimEnd(";"))
+          # an earlier step may have put the folder there: everything else must be as before, and the folder must be gone
+          function Parts([string]$p) { @($p -split ";" | Where-Object { $_ }) }
+          $now = Parts ([Environment]::GetEnvironmentVariable("Path", "User"))
+          Ok "its folder is gone from PATH, the others are as before" (($now -join ";") -eq ((Parts $before | Where-Object { $_ -ne $dir }) -join ";"))
           Ok "no shortcut is left" (-not (Test-Path "$([Environment]::GetFolderPath('Desktop'))\DVSynq AI.lnk"))
           Ok "sessions and settings stay" (Test-Path "$env:APPDATA\DVSynq\sessions.json")
           if ($bad) { Write-Host "PATH before: $before"; Write-Host "PATH now: $([Environment]::GetEnvironmentVariable('Path', 'User'))"; exit 1 }
