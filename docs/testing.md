@@ -35,6 +35,7 @@ The [test report](test-report/README.md) shows every feature, every test case wi
 | `ai_helpers_sweep` | All 16 provider protocols, approval modes, attachments |
 | `features_130_sweep` | Formatting, Page view, mirrored typing, Safe diagnosis |
 | `tunnel_import_sweep`, `tunnel_matrix_sweep` | Imports and every kind of tunnel, with real traffic |
+| `putty_options_sweep` | Every option of the session window, set by hand there and in Change Settings of an open tab, and what it does to a real connection: 8 character sets, 5 types of proxy, tunnels, X11. Every key inside vim, nano and full-screen programs. `--xml FILE` takes the sessions of your own SuperPuTTY export, in a closed lab that has its addresses |
 | `superputty_sweep` | A whole SuperPuTTY setup moved over: more than 170 sessions, each on its own address, tunnels, sessions behind other sessions, every PuTTY setting and what it does, serial lines, a dead line |
 | `rag_sweep`, `npp_ocr_sweep` | Document search, encodings, text recognition |
 | `run_e2e` | Questions to a live AI model. Needs an API key |

@@ -59,7 +59,7 @@ const Tree = (() => {
     else if (e.key === "Enter") { take(); isFolder ? toggle(r, !S.expanded.has(folder(r))) : openSession(r.dataset.sid); }
     else if (e.key === "F2") { take(); rename(r); }
     else if (e.key === "Delete") { take(); remove(r); }
-    else if (e.key.length === 1 && e.key !== " ") {                                   // type a name to go to it
+    else if (e.key.length === 1 && (e.key !== " " || (typed && Date.now() - typedAt < 900))) {                                   // type a name to go to it
       take(); typed = Date.now() - typedAt < 900 ? typed + e.key.toLowerCase() : e.key.toLowerCase(); typedAt = Date.now();
       const from = typed.length > 1 ? i : i + 1, name = x => ($(".nm,b", x)?.textContent || "").toLowerCase();
       const hit = [...all.slice(from), ...all.slice(0, from)].find(x => name(x).startsWith(typed)); if (hit) mark(hit);

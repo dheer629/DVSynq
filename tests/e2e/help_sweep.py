@@ -126,6 +126,7 @@ async def run(out: Path):
             await pg.keyboard.press("F1")
             await pg.wait_for_selector(".help-win")
             S(r, "F1 opens Help on Start here", "Start here" in await name(), await name())
+            await pg.evaluate("Promise.all(document.querySelector('.overlay').getAnimations({subtree: true}).map(a => a.finished.catch(() => 0)))")       # it opens with a movement: measured when it stands still
             box = await js("(() => { const r = document.querySelector('.help-win').getBoundingClientRect(); return [r.width / innerWidth, r.height / innerHeight]; })()")
             S(r, "the window is large", box[0] > .8 and box[1] > .85, box)
             await until(lambda: js("!document.querySelector('.help-win').textContent.includes('Loading …')"), 8)

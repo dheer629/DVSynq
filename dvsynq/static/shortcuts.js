@@ -222,6 +222,8 @@ document.addEventListener("keydown", e => {
   function handle(fn) { e.preventDefault(); e.stopImmediatePropagation(); fn(); }
   if (key==="escape" && SearchUI.escape(e)) return handle(()=>{});
   if (term && ctrl && !shift && shellKeys()) return;
+  // vim, nano, tmux, htop: Ctrl and a letter and F3 belong to the program. Ctrl+C and Ctrl+V copy and paste as always, and every shortcut with Shift stays
+  if (term && !shift && (ctrl ? /^[abd-uw-z]$/.test(key) : key==="f3" && !$(".search-box")) && programNeedsKeys(e)) return;
   if (ctrl && !shift && key==="g") return handle(SearchUI.goToLine);
   if (ctrl && !shift && key==="/") return handle(()=>helpCenter("keys"));
   if (input && ctrl && shift && key==="z") return handle(()=>document.execCommand("redo"));

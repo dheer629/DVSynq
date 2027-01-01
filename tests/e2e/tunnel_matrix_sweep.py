@@ -450,7 +450,11 @@ async def run(out: Path):
                 break
             await asyncio.sleep(0.25)
         S(r, "closing the tabs frees every local forward port", not any(port_open(p) for p in ports), [p for p in ports if port_open(p)])
-        out_ss = os.popen(f"ss -ltn 2>/dev/null | grep -c ':{P['R']} '").read().strip()
+        for _ in range(20):                                       # the server closes it when it sees the end of the connection
+            out_ss = os.popen(f"ss -ltn 2>/dev/null | grep -c ':{P['R']} '").read().strip()
+            if out_ss in ("0", ""):
+                break
+            await asyncio.sleep(0.1)
         S(r, "the server-side -R listener is gone too", out_ss in ("0", ""), out_ss)
     await M.step("Closing tabs frees all ports (local and on the server)", t_close)
 

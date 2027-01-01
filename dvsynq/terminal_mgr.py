@@ -745,7 +745,15 @@ class TabManager:
         old_keys = {key(t) for t in tab.session.get("tunnels") or []}
         new_tunnels = list(new.get("tunnels") or [])
         new_keys = {key(t) for t in new_tunnels}
+        if (new.get("encoding") or "utf-8") != (tab.session.get("encoding") or "utf-8"):
+            tab.decoder = codecs.getincrementaldecoder(new.get("encoding") or "utf-8")("replace")
+        if (new.get("color") or "") != (tab.session.get("color") or ""):
+            tab.color = new.get("color") or self.pick_color(new)
+        if tab.session.get("window_title") and not new.get("window_title") and tab.title == tab.session["window_title"]:
+            tab.title = new.get("name") or new.get("host") or tab.title
         tab.session = dict(new)
+        if tab.transport is not None:                     # read while the connection runs
+            tab.transport.session.update(encoding=new.get("encoding"), local_echo=new.get("local_echo"))
         started, stopped = 0, 0
         for tn in list(tab.tunnels):
             if key(tn.spec if hasattr(tn, "spec") else tn.info()) not in new_keys:

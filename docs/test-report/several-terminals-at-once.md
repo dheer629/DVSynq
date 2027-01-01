@@ -81,7 +81,7 @@
 
 ## TC-160 Multi-tab mode - Type: one command typed into 3 selected terminals (grid view, colour-framed)
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.2 s
 
 **Steps**
 

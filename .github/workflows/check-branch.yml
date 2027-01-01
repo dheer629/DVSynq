@@ -80,6 +80,13 @@ jobs:
           python -m pip install -r requirements-dev.txt playwright reportlab python-docx openpyxl python-pptx
           python -m playwright install --with-deps chromium
       - run: sudo bash tests/e2e/setup_sshd.sh
-      - name: superputty
+      - name: options
         run: |
-          sudo -E env "PATH=$PATH" PYTHONUNBUFFERED=1 timeout -s ABRT -k 20 300 python -X faulthandler tests/e2e/superputty_sweep.py --out out 2>&1 | cut -c1-1500
+          sudo -E env "PATH=$PATH" PYTHONUNBUFFERED=1 timeout -s ABRT -k 20 600 python -X faulthandler tests/e2e/putty_options_sweep.py --out out 2>&1 | cut -c1-2500
+      - name: superputty
+        if: always()
+        run: |
+          sudo -E env "PATH=$PATH" PYTHONUNBUFFERED=1 timeout -s ABRT -k 20 300 python -X faulthandler tests/e2e/superputty_sweep.py --out out2 2>&1 | cut -c1-1500
+      - name: random
+        if: always()
+        run: sudo -E env "PATH=$PATH" timeout 500 python tests/e2e/random_sweep.py --out out3 --seconds 170 2>&1 | cut -c1-1500

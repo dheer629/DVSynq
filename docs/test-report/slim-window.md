@@ -4,7 +4,7 @@
 
 ## TC-382 The default window has few controls
 
-**✅ Passed** · 2.4 s
+**✅ Passed** · 2.3 s
 
 **Steps**
 
@@ -76,7 +76,7 @@
 
 ## TC-385 The box connects
 
-**✅ Passed** · 3.4 s
+**✅ Passed** · 3.5 s
 
 **Steps**
 
@@ -151,7 +151,7 @@
 
 ## TC-388 One window for one job
 
-**✅ Passed** · 6.3 s
+**✅ Passed** · 6.1 s
 
 **Steps**
 
@@ -181,7 +181,7 @@
 
 ## TC-389 Diagnose: one window
 
-**✅ Passed** · 4.2 s
+**✅ Passed** · 4.1 s
 
 **Steps**
 
@@ -271,7 +271,7 @@
 
 ## TC-393 Actions that are only in the box
 
-**✅ Passed** · 2.8 s
+**✅ Passed** · 2.7 s
 
 **Steps**
 
@@ -293,7 +293,7 @@
 
 ## TC-394 Corner cases of the box and the slim view
 
-**✅ Passed** · 12.4 s
+**✅ Passed** · 12.7 s
 
 **Steps**
 
@@ -346,7 +346,7 @@
 
 ## TC-396 Prompts of all Oh My Zsh themes in a real repository
 
-**✅ Passed** · 197.6 s
+**✅ Passed** · 197.1 s
 
 **Steps**
 
@@ -357,14 +357,14 @@
 **Checked results**
 
 - ✅ 143 real zsh themes: the prompt is found in 92, user in 16, folder in 28, branch in 32
-- ✅ the typed command is read right in all 91, never mixed with the prompt or text on its right
+- ✅ the typed command is read right in all 92, never mixed with the prompt or text on its right
 - ✅ never a wrong user, host, folder, branch or ROOT
 
 ![TC-396: Prompts of all Oh My Zsh themes in a real repository](images/tc-396.webp)
 
 ## TC-397 Exit codes of real commands
 
-**✅ Passed** · 15.6 s
+**✅ Passed** · 15.5 s
 
 **Steps**
 
@@ -380,7 +380,7 @@
 
 ## TC-398 Screens of real programs, compared with tmux
 
-**✅ Passed** · 37.0 s
+**✅ Passed** · 38.1 s
 
 **Steps**
 
@@ -403,7 +403,7 @@
 
 ## TC-399 A real documentation tree with many small files, both ways
 
-**✅ Passed** · 10.4 s
+**✅ Passed** · 10.5 s
 
 **Steps**
 
@@ -413,7 +413,7 @@
 
 **Checked results**
 
-- ✅ upload of a real tree with 1860 files in 4 s: every checksum is right
+- ✅ upload of a real tree with 1860 files in 3 s: every checksum is right
 - ✅ download of the same tree: every checksum is right
 - ✅ the terminal and its connection still work
 
@@ -436,7 +436,7 @@
 
 ## TC-401 Knowledge: the real Kubernetes documentation
 
-**✅ Passed** · 14.5 s
+**✅ Passed** · 13.2 s
 
 **Steps**
 
@@ -449,7 +449,7 @@
 - ✅ 1792 real pages are read in 4.7 s
 - ✅ one more document: found after 0.2 s
 - ✅ search for the title of 300 pages: the page itself is among the first three for 300, first for 298
-- ✅ the slowest search takes 0.13 s
+- ✅ the slowest search takes 0.14 s
 
 ![TC-401: Knowledge: the real Kubernetes documentation](images/tc-401.webp)
 
@@ -471,7 +471,7 @@
 
 ## TC-403 Context on the tab: from the output of commands
 
-**✅ Passed** · 9.0 s
+**✅ Passed** · 8.9 s
 
 **Steps**
 
@@ -500,7 +500,7 @@
 
 ## TC-404 Context on the tab: reported by the shell
 
-**✅ Passed** · 11.2 s
+**✅ Passed** · 11.3 s
 
 **Steps**
 
@@ -527,7 +527,7 @@
 
 ## TC-405 Context on the tab: other shells, prompts and odd cases
 
-**✅ Passed** · 15.7 s
+**✅ Passed** · 15.4 s
 
 **Steps**
 
@@ -612,7 +612,7 @@
 
 ## TC-408 Live tabs: readable in every theme
 
-**✅ Passed** · 4.1 s
+**✅ Passed** · 4.2 s
 
 **Steps**
 
@@ -626,7 +626,7 @@
 
 ## TC-409 Health sweep: nothing looks healthy that was not checked
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -650,7 +650,7 @@
 
 ## TC-410 Find the blocker of Flux and Helm
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -676,7 +676,7 @@
 
 ## TC-411 Certificates in the secrets of a namespace
 
-**✅ Passed** · 1.3 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -816,7 +816,7 @@
 
 ## TC-418 A new server key and a changed one
 
-**✅ Passed** · 4.9 s
+**✅ Passed** · 5.1 s
 
 **Steps**
 
@@ -961,7 +961,7 @@
 
 ## TC-424 Every option of every window has a help text
 
-**✅ Passed** · 31.4 s
+**✅ Passed** · 31.3 s
 
 **Steps**
 
@@ -977,7 +977,7 @@
 
 ## TC-425 Bars, panels and menus
 
-**✅ Passed** · 6.4 s
+**✅ Passed** · 6.3 s
 
 **Steps**
 
@@ -1018,7 +1018,7 @@
 
 ## TC-427 Settings: turn it off and on
 
-**✅ Passed** · 5.8 s
+**✅ Passed** · 5.7 s
 
 **Steps**
 
@@ -1055,7 +1055,7 @@
 
 ## TC-429 Safety colours against the words of the authors
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -1075,7 +1075,7 @@
 
 ## TC-430 Real commands typed on a production system
 
-**✅ Passed** · 41.0 s
+**✅ Passed** · 41.3 s
 
 **Steps**
 
@@ -1094,7 +1094,7 @@
 
 ## TC-431 Files with hostile names
 
-**✅ Passed** · 4.2 s
+**✅ Passed** · 4.4 s
 
 **Steps**
 
@@ -1138,7 +1138,7 @@
 
 ## TC-433 Real scripts pasted into the terminal
 
-**✅ Passed** · 14.2 s
+**✅ Passed** · 14.3 s
 
 **Steps**
 
@@ -1264,7 +1264,7 @@
 
 ## TC-439 Two remote tunnels in one session
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -1283,7 +1283,7 @@
 
 ## TC-440 A file whose name is a command
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -1609,7 +1609,7 @@
 
 ## TC-457 A random user
 
-**✅ Passed** · 210.3 s
+**✅ Passed** · 211.7 s
 
 **Steps**
 
@@ -1627,7 +1627,7 @@
 
 ## TC-458 Impossible numbers
 
-**✅ Passed** · 34.7 s
+**✅ Passed** · 34.6 s
 
 **Steps**
 

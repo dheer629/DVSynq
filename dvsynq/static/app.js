@@ -10,6 +10,8 @@ const S = {
 };
 
 // ------------------------------------------------------------------ API
+/** A request that was on its way while AI features were turned off. */
+class AiIsOff extends Error { }
 async function api(path, opts = {}) {
   const o = { method: opts.method || (opts.body !== undefined ? "POST" : "GET"), headers: {} };
   if (opts.body instanceof FormData) o.body = opts.body;
@@ -18,7 +20,7 @@ async function api(path, opts = {}) {
   const ct = r.headers.get("Content-Type") || "";
   const d = ct.includes("json") ? await r.json() : await r.text();
   // throws: false - the caller reads the error itself, also with a status such as 409 "already exists"
-  if (d && d.error ? opts.throws !== false : !r.ok) throw new Error((d && d.error) || r.statusText);
+  if (d && d.error ? opts.throws !== false : !r.ok) throw new (d && d.ai_off ? AiIsOff : Error)((d && d.error) || r.statusText);
   return d;
 }
 const post = (p, b) => api(p, { body: b ?? {} });
@@ -245,7 +247,7 @@ function ensureTab(info) {
       if (t.info.status === "connected") t.info.bytes_out = (t.info.bytes_out || 0) + d.length;
       const tv = t.info.view || {};
       if (tv.backspace === "ctrl-h") d = d.replace(/\x7f/g, "\b");
-      if (tv.local_echo === "on" && !S.multiexec) term.write(d.replace(/\r/g, "\r\n"));
+      if (tv.local_echo === "on" && !S.multiexec && !["telnet", "raw"].includes(t.info.protocol)) term.write(d.replace(/\r/g, "\r\n"));
       if (S.multiexec) {
         if (info.id !== S.active || !mirrorValid()) return setMultiExec(false);
         sendRoute(S.mirror, d);
@@ -311,8 +313,9 @@ function ringBell(t) {
 function fitTab(t) {
   if (!t.wrap.offsetParent) return;
   const v = (t.info && t.info.view) || {};
-  if (+v.cols > 0 && +v.rows > 0) {                      // PuTTY fixed window size
-    if (t.term.cols !== +v.cols || t.term.rows !== +v.rows) t.term.resize(+v.cols, +v.rows);
+  if (+v.cols > 0 || +v.rows > 0) {                      // PuTTY fixed window size. Only one of them set: the other one fits the tab
+    const room = (+v.cols > 0 && +v.rows > 0 ? null : t.fit.proposeDimensions()) || { cols: 120, rows: 32 }, c = +v.cols || room.cols, r = +v.rows || room.rows;
+    if (t.term.cols !== c || t.term.rows !== r) t.term.resize(c, r);
   } else {
     // Anchor the first visible buffer row across resizing and soft-wrap reflow.
     const buf = t.term.buffer.active, top = buf.viewportY;
@@ -738,7 +741,7 @@ function editSession(s, opt = {}) {
     <label></label><label class="chk"><input type="checkbox" id="f-eol" ${d.convert_eol ? "checked" : ""}> implicit CR in every LF</label>
     <label></label><label class="chk"><input type="checkbox" id="f-hl" ${d.highlight !== false ? "checked" : ""}> keyword highlighting (errors, warnings, IPs)</label>
     <label>Local echo</label>${radios("f-lecho", [["", "Auto"], ["on", "Force on"], ["off", "Force off"]], d.local_echo)}
-    <label></label><span class="small">Local echo applies to Telnet / Raw connections (SSH servers echo for you).</span>`)}
+    <label></label><span class="small">Auto: what you type is shown here when the other side does not echo it. Telnet and Raw then send whole lines, as PuTTY does.</span>`)}
   ${pane("keyboard", `<h4>Options controlling the effects of keys</h4>
     <label>The Backspace key</label>${radios("f-bs", [["", "Control-? (127)"], ["ctrl-h", "Control-H"]], d.backspace)}`)}
   ${pane("bell", `<h4>Options controlling the terminal bell</h4>
@@ -749,12 +752,12 @@ function editSession(s, opt = {}) {
   ${pane("window", `<h4>Options controlling the window</h4>
     <label>Columns</label><input id="f-cols" type="number" min="0" max="1000" value="${d.cols || 0}">
     <label>Rows</label><input id="f-rows" type="number" min="0" max="200" value="${d.rows || 0}">
-    <label></label><span class="small">0 × 0 = the terminal fits the tab (like PuTTY "change the number of rows and columns").</span>
+    <label></label><span class="small">0 = as many as fit in the tab (like PuTTY "change the number of rows and columns").</span>
     <label>Lines of scrollback</label><div class="row"><input id="f-sb" type="number" min="0" max="1000000" style="width:140px" value="${d.scrollback || st.scrollback}"><button type="button" data-go="max" data-of="f-sb">Max</button><span class="small">global: ${st.scrollback.toLocaleString()}</span></div>
     <label>Window title</label><input id="f-wt" value="${esc(d.window_title || "")}" placeholder="(session name)">`)}
   ${pane("appearance", `<h4>Font and cursor</h4>
     <label>Font</label><input id="f-font" value="${esc(d.font_family || "")}" placeholder="global: ${esc(st.font_family)}" list="dl-fonts"><datalist id="dl-fonts">${["Cascadia Mono", "Consolas", "Courier New", "Lucida Console", "JetBrains Mono", "DejaVu Sans Mono"].map(f => `<option value="${f}">`).join("")}</datalist>
-    <label>Font size</label><input id="f-fs" type="number" min="0" max="40" value="${d.font_size || 0}" title="0 = global (${st.font_size})">
+    <label>Font size</label><input id="f-fs" type="number" min="0" max="72" value="${d.font_size || 0}" title="0 = global (${st.font_size})">
     <label>Cursor appearance</label>${radios("f-cur", [["", "Global"], ["block", "Block"], ["underline", "Underline"], ["bar", "Vertical line"]], d.cursor_style)}
     <label>Cursor blinks</label>${radios("f-blink", [["", "Global"], ["on", "Yes"], ["off", "No"]], d.cursor_blink)}`)}
   ${pane("behaviour", `<h4>Window behaviour</h4>
@@ -770,7 +773,7 @@ function editSession(s, opt = {}) {
   ${pane("colours", `<h4>Terminal colours</h4>
     <label>Colour scheme</label>${sel("f-tt", [["", "Use global setting"], ...Object.entries(TERM_SCHEMES).filter(([k]) => k !== "auto")], d.term_theme)}`)}
   ${pane("connection", `<h4>Options controlling the connection</h4>
-    <label>Seconds between keepalives</label><input id="f-ka" type="number" min="0" value="${d.keepalive}">
+    <label>Seconds between keepalives</label><input id="f-ka" type="number" min="0" value="${d.keepalive === 30 ? st.keepalive_seconds : d.keepalive}"><label></label><span class="small">0 = off</span>
     <label></label><label class="chk"><input type="checkbox" id="f-reconnect" ${d.auto_reconnect ? "checked" : ""}> reconnect automatically when the connection drops</label>
     <label></label><label class="chk"><input type="checkbox" id="f-nodelay" ${d.tcp_nodelay !== false ? "checked" : ""}> disable Nagle's algorithm (TCP_NODELAY)</label>`)}
   ${pane("data", `<h4>Data to send to the server</h4>
@@ -822,7 +825,7 @@ function editSession(s, opt = {}) {
     <label></label><div class="row"><button type="button" id="f-tcheck" ${live ? "" : "disabled title='Open the session first'"}>Check tunnels now</button><span class="small">listening here? reaching the destination through the server?</span></div>
     <label></label><span class="small" id="f-tnote">${live ? "Apply starts new forwards on this connection at once and stops removed ones." : "Forwards start when the session connects."}</span>`)}
   ${pane("telnet", `<h4>Telnet and raw TCP</h4>
-    <label></label><span class="small">Telnet negotiation is automatic. Local echo and line ending are set under Terminal.</span>`)}
+    <label></label><span class="small">Telnet negotiation is automatic. Local echo is set under Terminal.</span>`)}
   ${pane("automation", `<h4>Logon automation</h4>
     <label>Logon actions<br><span class="small">expect => send</span></label><textarea id="f-logon" rows="4" placeholder="assword: => mypassword\\r&#10;\\$ $ => sudo -i\\r">${esc(la)}</textarea>
     <label>Remote commands</label><textarea id="f-startup" rows="4" placeholder="one command per line, sent after login">${esc(d.startup_commands || "")}</textarea>`)}
@@ -843,7 +846,7 @@ function editSession(s, opt = {}) {
     ["Apply", "primary", async () => { await applyLive(); return true; }],
   ] : [
     ["Save", "", async () => { await saveSess(); return true; }],
-    ["Open", "primary", async () => { const s2 = await saveSess(); openSession(s2.id); return true; }],
+    ["Open", "primary", async () => { const pw = $("#f-pw").value, s2 = await saveSess(); openSession(s2.id, pw); return true; }],
   ];
   modal(title, body, buttons, { wide: true, cls: "putty", onopen: root => {
     mtabs(root);
@@ -988,7 +991,7 @@ function menu(e, items, keys = true) {                 // keys: false when the e
 document.addEventListener("click", e => { if (!e.target.closest("#ctxmenu")) $("#ctxmenu").classList.add("hidden"); });
 /** Two windows with the same fields cannot be open together: one would read and save the values of the other. The open one stays. */
 class WindowIsOpen extends Error { }
-for (const ev of ["error", "unhandledrejection"]) addEventListener(ev, e => { const x = e.error || e.reason; if (x instanceof WindowIsOpen) { e.preventDefault(); toast(x.message, "warn"); } });
+for (const ev of ["error", "unhandledrejection"]) addEventListener(ev, e => { const x = e.error || e.reason; if (x instanceof WindowIsOpen || x instanceof AiIsOff) { e.preventDefault(); toast(x.message, "warn"); } });
 function modal(title, html, buttons = [], opt = {}) {
   const ov = document.createElement("div"); ov.className = "overlay";
   ov.innerHTML = `<div class="modal ${opt.wide ? "wide" : ""} ${opt.cls || ""}"><div class="mh">${title}<span class="grow"></span><button class="icon" data-close>✕</button></div><div class="mb">${html}</div>${buttons.length ? `<div class="mf"></div>` : ""}</div>`;

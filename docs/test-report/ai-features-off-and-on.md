@@ -4,7 +4,7 @@
 
 ## TC-334 Turn AI features off while Brain waits for an approval
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.3 s
 
 **Steps**
 
@@ -24,7 +24,7 @@
 
 ## TC-335 Off: no AI in any menu, panel, dialog or tooltip
 
-**✅ Passed** · 10.4 s
+**✅ Passed** · 10.3 s
 
 **Steps**
 
@@ -103,7 +103,7 @@
 
 ## TC-336 Off: no request leaves, whatever is pressed or sent
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 2.4 s
 
 **Steps**
 
@@ -122,12 +122,13 @@
 - ✅ a line with # goes to the shell as it is
 - ✅ nothing was sent to the provider
 - ✅ dvsynq ask in the console says that AI is off
+- ✅ a request that was on its way when AI was turned off gets a message, not an error
 
 ![TC-336: Off: no request leaves, whatever is pressed or sent](images/tc-336.webp)
 
 ## TC-337 Off: everything else works
 
-**✅ Passed** · 3.3 s
+**✅ Passed** · 3.2 s
 
 **Steps**
 
@@ -151,7 +152,7 @@
 
 ## TC-338 On again: chat, settings and panel as before
 
-**✅ Passed** · 10.3 s
+**✅ Passed** · 10.4 s
 
 **Steps**
 

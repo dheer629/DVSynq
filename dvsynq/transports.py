@@ -347,6 +347,12 @@ def proxy_socket(proxy: dict, host: str, port: int, user: str = "", timeout: flo
     return sock
 
 
+def keepalive_of(session: dict, store) -> int:
+    """Seconds, 0 = off. A session that was never changed (30) follows the general setting."""
+    ka = session.get("keepalive")
+    return int((store.settings.get("keepalive_seconds", 30) if ka in (None, "", 30) else ka) or 0)
+
+
 class LoginCancelled(TransportError):
     pass
 
@@ -468,7 +474,7 @@ def finish_password_auth(client, session: dict, store: Store, username: str, pas
     if not tr or not tr.is_active():
         raise TransportError("connection closed")
     login(tr, username, password, f"{username}@{session.get('host')}'s password: ", ask, say)
-    ka = int(session.get("keepalive") or store.settings.get("keepalive_seconds") or 0)
+    ka = keepalive_of(session, store)
     if ka > 0:
         tr.set_keepalive(ka)
     return client
@@ -601,7 +607,7 @@ def open_ssh_client(session: dict, store: Store, password: str | None, depth: in
                 raise
             raise TransportError(_auth_hint(str(e3), key_file)) from None
     tr = client.get_transport()
-    ka = int(session.get("keepalive") or store.settings.get("keepalive_seconds") or 0)
+    ka = keepalive_of(session, store)
     if tr and ka > 0:
         tr.set_keepalive(ka)
     client._dt_jump = jump_client if own_jump else None  # keep our own bastion alive (a shared one belongs to its tab)
@@ -872,6 +878,37 @@ class TelnetTransport(Transport):
         self._sb: bytearray = bytearray()
         self._cmd = 0
         self._wlock = threading.Lock()
+        self.remote_echo = False                 # the server says so (WILL ECHO), also while it reads a password
+        self._line = ""
+
+    def _typed(self, data: bytes) -> bytes:
+        """PuTTY's "Local echo: Auto": a side that does not echo gets whole lines, and what you type is shown and can be corrected here.
+        Returns what goes out now."""
+        choice = self.session.get("local_echo") or ""
+        echo = choice == "on" or (choice != "off" and not self.remote_echo)
+        enc = self.session.get("encoding") or "utf-8"
+        text, out, show = data.decode(enc, "replace"), "", ""
+        if self.remote_echo:                     # that side edits the line itself
+            if echo:
+                self.on_data(text.replace("\r", "\r\n").encode(enc, "replace"))
+            out, self._line = self._line, ""
+            return out.encode(enc, "replace") + data
+        text = text.replace("\r\n", "\r")
+        for ch in text:
+            if ch in "\x7f\b":
+                if self._line:
+                    self._line = self._line[:-1]
+                    show += "\b \b"
+            elif ch == "\r":
+                out, self._line, show = out + self._line + "\r\n", "", show + "\r\n"
+            elif ch < " " and ch != "\t":         # Ctrl+C, Esc and the like go at once
+                out, self._line = out + self._line + ch, ""
+            else:
+                self._line += ch
+                show += ch
+        if echo and show:
+            self.on_data(show.encode(enc, "replace"))
+        return out.encode(enc, "replace")
 
     def _send_raw(self, b: bytes) -> None:
         with self._wlock:
@@ -893,10 +930,14 @@ class TelnetTransport(Transport):
             else:
                 self._send_raw(bytes([IAC, WONT, opt]))
         elif cmd == WILL:
+            if opt == OPT_ECHO:
+                self.remote_echo = True
             self._send_raw(bytes([IAC, DO if opt in (OPT_ECHO, OPT_SGA) else DONT, opt]))
         elif cmd == DONT:
             self._send_raw(bytes([IAC, WONT, opt]))
         elif cmd == WONT:
+            if opt == OPT_ECHO:
+                self.remote_echo = False
             self._send_raw(bytes([IAC, DONT, opt]))
 
     def _subneg(self, data: bytes) -> None:
@@ -952,7 +993,8 @@ class TelnetTransport(Transport):
                 self.on_data(clean)
 
     def write(self, data: bytes) -> None:
-        self._send_raw(data.replace(b"\xff", b"\xff\xff"))
+        data = self._typed(data)
+        data and self._send_raw(data.replace(b"\xff", b"\xff\xff"))
 
     def resize(self, cols: int, rows: int) -> None:
         super().resize(cols, rows)
@@ -981,7 +1023,8 @@ class RawTransport(TelnetTransport):
         return data
 
     def write(self, data: bytes) -> None:
-        self._send_raw(data)
+        data = self._typed(data)
+        data and self._send_raw(data)
 
     def resize(self, cols: int, rows: int) -> None:
         Transport.resize(self, cols, rows)

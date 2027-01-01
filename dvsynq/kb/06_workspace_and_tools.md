@@ -4,7 +4,7 @@
 
 Tap **Alt** to see a key on every button and field, also in dialogs. Type it to press the button. Esc goes back. Pointing at a button shows its keys, and every menu entry has an underlined letter.
 
-Press **Ctrl+/** for a searchable guide. In the desktop app, select **Edit → Pass Ctrl and Alt keys to shell** to restore terminal control sequences for shell editors. Browsers may reserve shortcuts such as Ctrl+W and Ctrl+T.
+Press **Ctrl+/** for a searchable guide. Full-screen programs (vim, nano, tmux, htop) get the function keys and Ctrl with a letter by themselves; Ctrl+V still pastes, and shortcuts with Ctrl+Shift stay with DVSynq (Ctrl+Shift+F search, Ctrl+Shift+W close). In the desktop app, select **Edit → Pass Ctrl and Alt keys to shell** to restore terminal control sequences for shell editors. Browsers may reserve shortcuts such as Ctrl+W and Ctrl+T.
 
 | Keys | Action |
 |---|---|

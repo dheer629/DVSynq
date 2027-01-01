@@ -219,6 +219,9 @@ async def run(out: Path):
             S(r, "nothing was sent to the provider", len(model.requests) == n, len(model.requests))
             q = await loop.run_in_executor(None, lambda: subprocess.run([sys.executable, "-m", "dvsynq", "--data-dir", data, "ask", "hi"], cwd=ROOT, capture_output=True, text=True, timeout=60))
             S(r, "dvsynq ask in the console says that AI is off", q.returncode and "turned off" in q.stderr + q.stdout, (q.returncode, q.stderr[-200:]))
+            await js("document.querySelectorAll('.toast').forEach(t => t.remove()); setTimeout(() => api('/api/agent/conversations')); 1")
+            await pg.wait_for_timeout(900)
+            S(r, "a request that was on its way when AI was turned off gets a message, not an error", "AI features are turned off" in await toasts() and not errors, (await toasts(), errors))
         await W.step("Off: no request leaves, whatever is pressed or sent", s_none)
 
         async def s_rest(r):

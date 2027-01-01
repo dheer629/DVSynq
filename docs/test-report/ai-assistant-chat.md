@@ -4,7 +4,7 @@
 
 ## TC-270 Type and send while an approval is waiting
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -25,7 +25,7 @@
 
 ## TC-271 Queue messages, edit and remove them
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -46,7 +46,7 @@
 
 ## TC-272 Send now interrupts and redirects
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -54,7 +54,7 @@
 
 **Checked results**
 
-- ✅ Ctrl+Enter: the model is interrupted and answers the new message (0.1s)
+- ✅ Ctrl+Enter: the model is interrupted and answers the new message (0.0s)
 - ✅ Send now on a queued message does the same
 
 ![TC-272: Send now interrupts and redirects](images/tc-272.webp)
@@ -78,7 +78,7 @@
 
 ## TC-274 Edit any message, keep every version
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -160,7 +160,7 @@
 
 ## TC-279 Two real SSH tabs (ALPHA / BRAVO) with pod output
 
-**✅ Passed** · 4.1 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -192,7 +192,7 @@
 
 ## TC-281 Conversation history, export, Stop
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 3.6 s
 
 **Steps**
 
@@ -314,7 +314,7 @@
 
 ## TC-288 AI chat attachments: image, log, PDF, XLSX, ZIP, terminal capture
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 4.3 s
 
 **Steps**
 
@@ -349,7 +349,7 @@
 
 ## TC-290 Export all chats, chosen sections, ZIP
 
-**✅ Passed** · 3.4 s
+**✅ Passed** · 3.5 s
 
 **Steps**
 

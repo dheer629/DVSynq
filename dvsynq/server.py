@@ -985,9 +985,18 @@ def build_app(core: App) -> web.Application:
         up = await loop.run_in_executor(None, core.tabs._port_open, pp, "127.0.0.1" if _is_loopback(ph) else ph)
         prov = await loop.run_in_executor(None, core.tabs._provider_of, pp, sess) if _is_loopback(ph) else None
         d = f"{px['type'].upper()} {ph}:{pp} is " + ("reachable" if up else "not reachable")
+        if up and sess.get("host"):                       # all the way: name and password of the proxy, and the server behind it
+            def through():
+                from .transports import proxy_socket
+                proxy_socket(px, sess["host"], int(sess.get("port") or 22), sess.get("username") or "", timeout=8).close()
+            try:
+                await loop.run_in_executor(None, through)
+                return J({"ok": True, "detail": f"{px['type'].upper()} {ph}:{pp} leads to {sess['host']}:{sess.get('port') or 22}", "provider": prov.get("id") if prov else ""})
+            except Exception as e:      # noqa: BLE001
+                return J({"ok": False, "detail": str(e), "provider": prov.get("id") if prov else ""})
         if prov:
             d += f"; provided by '{prov['name']}'" + ("" if up else " - it is connected first when you open this session")
-        elif _is_loopback(ph):
+        elif _is_loopback(ph) and not up:
             d += "; no saved or PuTTY session forwards this port - pick one under 'Connect this session first'"
         return J({"ok": up or bool(prov), "detail": d, "provider": prov.get("id") if prov else ""})
 
