@@ -41,7 +41,7 @@ const HELP_TRICKS = {
     ["Zoom", "<kbd>Ctrl</kbd> + mouse wheel changes the text size of all tabs. <kbd>Ctrl+0</kbd> resets it."],
     ["Open what you closed", "<kbd>Ctrl+Shift+T</kbd> brings back the tab you closed last."],
     ["Go to one of many tabs", "<kbd>Ctrl+Shift+Space</kbd>, then part of a name or host.", "Try it", () => findTerminal()],
-    ["Use tmux, nano or emacs", "Turn on <b>Edit → Pass Ctrl and Alt keys to shell</b>. Full-screen programs keep their F1 and Alt keys in any case."],
+    ["Use tmux, nano or emacs", "They get Ctrl with a letter and the function keys by themselves. For Alt keys, and for Ctrl keys at the prompt, turn on <b>Edit → Pass Ctrl and Alt keys to shell</b>. Search there with Ctrl+Shift+F, close the tab with Ctrl+Shift+W."],
     ["Read long output", "<b>Page view</b> shows it as a page with a reading font.", "Page view", () => runAction("pageView")],
     ["Only terminals", "<kbd>Ctrl+Shift+Z</kbd> hides everything else. The same keys bring it back.", "Try it", () => toggleFocus()],
     ["Lost a panel?", "<kbd>Ctrl+Shift+0</kbd> puts all panels back in their place.", "Reset view", () => resetLayout()],

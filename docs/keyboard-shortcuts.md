@@ -127,6 +127,8 @@ These work as in Windows Explorer and other Windows programs.
 
 ## Keys and terminal programs
 
-A full-screen program, such as `htop` or `vim`, gets F1, F6, F10, F11, Shift+F10 and Ctrl+P itself. At the shell prompt DVSynq uses them.
+A full-screen program, such as `vim`, `nano`, `tmux` or `htop`, gets the function keys and **Ctrl with a letter** itself: Ctrl+O saves in nano, Ctrl+W changes the window in vim, Ctrl+A is the prefix of screen. At the shell prompt DVSynq uses them.
+
+Three things stay with DVSynq also there: Ctrl+C copies when text is selected, Ctrl+V pastes, and every shortcut with Ctrl+Shift works. So search with **Ctrl+Shift+F** and close the tab with **Ctrl+Shift+W**.
 
 If a terminal program needs a Ctrl or Alt key that DVSynq uses, turn on **Edit → Pass Ctrl and Alt keys to shell**.

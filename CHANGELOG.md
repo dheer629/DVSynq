@@ -2,6 +2,28 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.13.0 (2027-01-01)
+
+**Every option of the session window and every shortcut was tried on real connections. This is what was wrong:**
+
+Keys:
+
+- **Programs such as vim, nano, tmux and htop now get their own keys.** Ctrl+W, Ctrl+O, Ctrl+A, Ctrl+F, Ctrl+G, Ctrl+N, Ctrl+T, Ctrl+H and F3 went to DVSynq: Ctrl+O in nano opened a window instead of saving, and Ctrl+W in vim asked to close the tab. At the shell prompt nothing changes. In such a program, search with Ctrl+Shift+F and close with Ctrl+Shift+W.
+- F3 goes to the shell, too, when *Pass Ctrl and Alt keys to shell* is on.
+- In the session list, a name with spaces is found by typing it.
+
+Options of a session:
+
+- **Local echo: Auto** showed nothing when a Telnet or raw server does not echo. What you type is now shown, can be corrected with Backspace, and goes out as whole lines, as in PuTTY. Echo stops while a server asks for a password.
+- **Keepalives: 0** did not turn them off, and the general setting *Keepalive* had no effect on saved sessions.
+- **Test proxy now** said that all is well with a wrong password. It now goes through the proxy to the server of the session.
+- **A password that is not to be saved** was forgotten at once and asked for again. It is now used for this connection.
+- In an open tab, *Change Settings* did not change the character set and the tab colour, and an empty window title kept the old one.
+- Only columns or only rows set had no effect.
+- The largest font is 72, as in the general settings. The window allowed 40.
+
+Output as a table (Ctrl+Shift+9) also works after `clear; command`.
+
 ## 1.12.2 (2026-12-31)
 
 **Correction of a detail.** Everything important is in [1.12.0](https://github.com/dheer629/DVSynq/releases/tag/v1.12.0) and [1.12.1](https://github.com/dheer629/DVSynq/releases/tag/v1.12.1): settings of PuTTY and SuperPuTTY, sessions only for tunnels, and no more freeze on a dead line.

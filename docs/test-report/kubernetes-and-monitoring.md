@@ -2,9 +2,9 @@
 
 [Test report](README.md) · 5 test cases
 
-## TC-224 Kubernetes: health sweep + pods (kubectl stand-in: no cluster on this machine)
+## TC-237 Kubernetes: health sweep + pods (kubectl stand-in: no cluster on this machine)
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -19,11 +19,11 @@
 - ✅ pods view runs the literal command (no variables)
 - ✅ pods: web Running
 
-![TC-224: Kubernetes: health sweep + pods (kubectl stand-in: no cluster on this machine)](images/tc-224.webp)
+![TC-237: Kubernetes: health sweep + pods (kubectl stand-in: no cluster on this machine)](images/tc-237.webp)
 
-## TC-225 Kubernetes: previous logs of the crash-looping pod (root cause)
+## TC-238 Kubernetes: previous logs of the crash-looping pod (root cause)
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -36,11 +36,11 @@
 - ✅ runtime had discarded the previous log -> fell back to the current container and said so
 - ✅ commands are literal (kubectl -n prod-demo logs crashy ...)
 
-![TC-225: Kubernetes: previous logs of the crash-looping pod (root cause)](images/tc-225.webp)
+![TC-238: Kubernetes: previous logs of the crash-looping pod (root cause)](images/tc-238.webp)
 
-## TC-226 Kubernetes: changing actions are typed for review, never run; injection refused
+## TC-239 Kubernetes: changing actions are typed for review, never run; injection refused
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -56,11 +56,11 @@
 - ✅ shell injection in a namespace is refused
 - ✅ switching hosts clears the Kubernetes target and result
 
-![TC-226: Kubernetes: changing actions are typed for review, never run; injection refused](images/tc-226.webp)
+![TC-239: Kubernetes: changing actions are typed for review, never run; injection refused](images/tc-239.webp)
 
-## TC-227 Health: host health checked against /proc and df on the host
+## TC-240 Health: host health checked against /proc and df on the host
 
-**✅ Passed** · 3.0 s
+**✅ Passed** · 2.9 s
 
 **Steps**
 
@@ -81,9 +81,9 @@
 - ✅ the probe is visible in the terminal, not hidden
 - ✅ overall state pill shown
 
-![TC-227: Health: host health checked against /proc and df on the host](images/tc-227.webp)
+![TC-240: Health: host health checked against /proc and df on the host](images/tc-240.webp)
 
-## TC-228 Health: thresholds (warn / crit) and failed units
+## TC-241 Health: thresholds (warn / crit) and failed units
 
 **✅ Passed** · 0.0 s
 
@@ -98,4 +98,4 @@
 - ✅ 98% memory and 97% disk -> crit
 - ✅ failed systemd unit reported
 
-![TC-228: Health: thresholds (warn / crit) and failed units](images/tc-228.webp)
+![TC-241: Health: thresholds (warn / crit) and failed units](images/tc-241.webp)

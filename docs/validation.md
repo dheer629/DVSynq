@@ -3,6 +3,32 @@
 What was checked before a version, what was found, and how each correction is kept from coming back. The results of every single test case are in the
 [test report](test-report/README.md).
 
+## 1.13.0: every option of the session window, every key
+
+Each option was set by hand in the session window and tried on a real connection, then once more in *Change Settings* of an open tab. Once with the 173 sessions
+of the same real export on the closed test machine, once with invented ones. Nothing of the export is in this repository.
+
+| Check | Result |
+|---|---|
+| Options of the session window (`putty_options_sweep`) | 13 test cases, 130 checks, on the real export and on the invented sessions: 0 failed |
+| 179 key combinations at the prompt, in the slim view and with all toolbars, tabs on sessions of the export | as recorded from version 1.1.56. Three texts contain the name of the tab, and one key had another screen in front of it |
+| Keys inside programs | 51 in a full-screen program, 52 with *Pass Ctrl and Alt keys to shell*: all arrive, with the codes of xterm |
+| The session list with 173 sessions, by keyboard only | 19 folders opened, every session reached, rename, settings, menu, delete, filter |
+| All window tests | 33 suites, 471 test cases: 470 passed, 0 failed, 1 skipped |
+| Unit tests | Linux 1425 passed, 5 skipped. Windows 1401 passed, 29 skipped |
+| Windows: the installed program, and the update from 1.12.2 | 53 checks, 0 failed. Update: 0 failed |
+
+| Weight | What happened | Kept away by |
+|---|---|---|
+| **High** | vim, nano, tmux and htop did not get Ctrl+W, Ctrl+O, Ctrl+A, Ctrl+F, Ctrl+G, Ctrl+N, Ctrl+T, Ctrl+H and F3. Ctrl+O in nano did not save | putty_options_sweep, *Keys inside programs* |
+| Medium | Local echo *Auto* showed nothing on Telnet and raw connections whose server does not echo | test_putty_settings, putty_options_sweep |
+| Medium | Keepalives 0 did not turn them off, and the general setting had no effect on saved sessions | test_putty_settings, putty_options_sweep |
+| Medium | *Test proxy now* approved a wrong password | putty_options_sweep |
+| Medium | A password that is not to be saved was not used at all | putty_options_sweep |
+| Low | Character set, tab colour and an empty title did not change in an open tab; only columns or only rows had no effect; a name with spaces was not found by typing | putty_options_sweep |
+
+Not tested: a real COM port with a device, and the servers of the export themselves.
+
 ## 1.12.0 to 1.12.2: SuperPuTTY and PuTTY, moved over
 
 A real export with 173 sessions was opened on a closed test machine that has every address of it, with real OpenSSH servers and services behind the tunnels.

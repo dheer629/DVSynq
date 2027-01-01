@@ -205,6 +205,8 @@ async def run(out: Path, only: str = ""):
             await pg.keyboard.press("Enter")
             await until(lambda: got.exists() and b"PING-7" in got.read_bytes())
             S(r, "typed bytes arrive unchanged", got.read_bytes().strip() == b"PING-7", got.read_bytes())
+            await W.wait_text(t.id, "PING-7", 3)
+            await pg.wait_for_timeout(200)
             seen = await js(f"(() => {{ const b = S.tabs.get('{t.id}').term.buffer.active; let s=''; for (let i=0;i<b.length;i++) s += b.getLine(i).translateToString(true)+'\\n'; return s; }})()")
             S(r, "local echo 'Force on' shows what is typed; the server sends no echo", seen.count("PING-7") == 1, seen.strip())
         await step("Raw TCP connection with local echo", c_raw)

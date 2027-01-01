@@ -19,7 +19,7 @@ A new server shows its key in the terminal; a production system asks first (type
 - Through a bastion: set "jump host" in the session to the saved bastion session.
 
 ## Connection drops after idle time
-Set keepalive (session or Settings → keepalive seconds, default 30). Enable auto-reconnect for flaky links.
+Set keepalive (session or Settings → keepalive seconds, default 30, 0 = off). Enable auto-reconnect for flaky links.
 
 ## kubectl with OIDC asks to log in
 Commands using kubelogin/oidc-login print a device-code URL. DVSynq shows a toast with the link and code. Open it, sign in, then re-run the command.

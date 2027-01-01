@@ -219,6 +219,19 @@ tunnel_import|SuperPuTTY ExtraArgs|Open a session with -L, -D and -R in ExtraArg
 tunnel_import|PuTTY session on hardened|Open the session on a server that forbids forwarding
 tunnel_import|Saved tunnel|Create a tunnel through an imported session;Send traffic
 tunnel_import|Tunnel overview|Look at all tunnels after the imports
+putty_options|Page Session|Choose each connection type;Load, save, delete and filter saved sessions;Set closing, colour, production and notes;Open and type exit
+putty_options|Pages Logging and Terminal|Set logging, line ends, highlighting and local echo;Type on SSH, Telnet and raw connections;Change them in the open tab
+putty_options|Pages Keyboard, Bell|Set Backspace, the bell, bracketed paste and the title;Press Backspace, ring the bell, paste, let the server set the title
+putty_options|Pages Window, Appearance|Set columns, rows, scrollback, title, font, cursor, colours and the warning;Open;Change them in the open tab;Press Ctrl+W
+putty_options|Page Translation|Choose each character set;Print text and type text;Change it in the open tab
+putty_options|Page Selection|Set copy on select and the right button;Double-click a word;Right-click, with and without Shift
+putty_options|Pages Connection, Data|Set keepalives, Nagle, compression, reconnect, user, terminal type, variables, commands, logon actions, a password that is not saved;Open
+putty_options|Page Proxy|Set SOCKS 4, SOCKS 5, HTTP, Telnet and a local command, with name and password;Exclude a host;Press Test proxy now with a right and a wrong password;Choose a jump host
+putty_options|Page Tunnels|Add, move, remove and edit forwards;Type wrong ones;Open;Allow other hosts;Press Check tunnels now
+putty_options|Pages X11 and Local|Turn on X11 with another display;Start a program that uses it;Choose a local shell
+putty_options|Change Settings, then|Change terminal type, variables and compression in an open tab;Reconnect
+putty_options|Keys inside programs|Press 51 keys in a full-screen program, and 52 with Pass Ctrl and Alt keys to shell;Save with Ctrl+O in nano;Split the window with Ctrl+W in vim
+putty_options|Session list: folders|Open folders with the arrow keys;Type a name with spaces
 superputty|A whole SuperPuTTY setup|Choose File > Import;Select Sessions.XML with more than 170 sessions and a PuTTY .reg file;Import the same files again
 superputty|Every session of the export|Open every session;Type the user name where it is asked, and the password;Compare the server and the user
 superputty|Tunnels in ExtraArgs|Open the sessions with -L and -D, alone and combined;Copy 8 MB through each;Close the tab;Look whether the ports are free

@@ -21,7 +21,7 @@
 
 ## TC-175 SFTP remote editor, rename, delete
 
-**✅ Passed** · 2.9 s
+**✅ Passed** · 2.7 s
 
 **Steps**
 
@@ -56,7 +56,7 @@
 
 ## TC-177 File transfer: SCP mode - list, upload, download, mkdir, move, edit, delete
 
-**✅ Passed** · 2.8 s
+**✅ Passed** · 2.7 s
 
 **Steps**
 
@@ -77,7 +77,7 @@
 
 ## TC-178 File transfer: host without SFTP subsystem -> SCP after the user chooses it
 
-**✅ Passed** · 1.3 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -165,7 +165,7 @@
 
 ## TC-183 File transfer: double-click navigation, New folder, drop from Explorer, drag out to Explorer
 
-**✅ Passed** · 6.4 s
+**✅ Passed** · 6.3 s
 
 **Steps**
 
@@ -204,7 +204,7 @@
 
 ## TC-185 File transfer with DVSynq Brain (transfer_files)
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -221,7 +221,7 @@
 
 ## TC-186 Transfer panel: Up, path box, drop files, Ctrl+S in the editor
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 

@@ -44,7 +44,11 @@ function screenCommands(t, lines = logicalLines(t)) {
 function lastOutput(t) {
   const sel = t.term.getSelection(); if (sel.includes("\n")) return { cmd: "Selection", text: sel };
   const lines = logicalLines(t), done = screenCommands(t, lines).filter(c => c.cmd && c.to >= c.from);
-  const c = done.at(-1); if (!c) return null;
+  const c = done.at(-1);
+  if (!c) {                                                // "clear; kubectl get pods" wipes its own line: everything above the prompt is the output
+    const here = cursorLine(t), above = splitPrompt(here.text) ? lines.filter(l => l.row < here.row).map(l => l.text.trimEnd()).join("\n").trim() : "";
+    return above && !screenCommands(t, lines).some(x => x.row < here.row) ? { cmd: "Screen", text: above } : null;
+  }
   return { cmd: c.cmd, text: lines.slice(c.from, c.to + 1).map(l => l.text.trimEnd()).join("\n") };
 }
 

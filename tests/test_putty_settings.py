@@ -160,3 +160,24 @@ def test_real_registry():
     assert (till["port"], till["backspace"], till["compression"], till["window_title"]) == (2022, "ctrl-h", True, "Till")
     assert [(t["type"], t["listen_port"]) for t in till["tunnels"]] == [("L", 4400), ("D", 4401)]
     assert (scale["serial_port"], scale["baud"], scale["parity"], scale["flow_control"]) == ("COM7", 4800, "E", "rtscts")
+
+
+def test_keepalive_off_and_general_setting(store):
+    from dvsynq.transports import keepalive_of
+    store.settings["keepalive_seconds"] = 75
+    assert [keepalive_of({"keepalive": k}, store) for k in (0, 30, 12, None)] == [0, 75, 12, 75]
+    store.settings["keepalive_seconds"] = 0
+    assert keepalive_of({"keepalive": 30}, store) == 0
+
+
+@pytest.mark.parametrize("choice,far_echo,typed,shown,sent", [
+    ("", False, "ab\x7fc\r", "ab\b \bc\r\n", "ac\r\n"), ("on", False, "x\r", "x\r\n", "x\r\n"), ("off", False, "x\r", "", "x\r\n"),
+    ("", True, "ab\x7f\r", "", "ab\x7f\r"), ("on", True, "x\r", "x\r\n", "x\r"), ("", False, "ab\x03", "ab", "ab\x03"), ("", False, "é\r", "é\r\n", "é\r\n"),
+    ("", False, "one\rtwo\r", "one\r\ntwo\r\n", "one\r\ntwo\r\n")])
+def test_local_echo_and_line_editing(choice, far_echo, typed, shown, sent):
+    from dvsynq.transports import RawTransport
+    out = []
+    t = RawTransport({"local_echo": choice}, None, out.append, None)
+    t.remote_echo, t._line = far_echo, ""
+    assert b"".join(t._typed(c.encode()) for c in typed).decode() == sent
+    assert b"".join(out).decode() == shown
