@@ -18,7 +18,7 @@ function Skip([string]$why) { throw [System.NotSupportedException]$why }
 function Need($ok, [string]$why) { if (-not $ok) { throw $why } }
 if (-not $Out) { $Out = Split-Path -Parent $MyInvocation.MyCommand.Path }
 if (-not $Exe) {
-  $Exe = @("$env:LOCALAPPDATA\Programs\DVSynq\DVSynq.exe", "$env:ProgramFiles\DVSynq\DVSynq.exe", "${env:ProgramFiles(x86)}\DVSynq\DVSynq.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
+  $Exe = @("$env:LOCALAPPDATA\Programs\DVSynq AI\DVSynq.exe", "$env:ProgramFiles\DVSynq AI\DVSynq.exe", "${env:ProgramFiles(x86)}\DVSynq AI\DVSynq.exe") | Where-Object { Test-Path $_ } | Select-Object -First 1
   if (-not $Exe) {
     $k = Get-ItemProperty "HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*", "HKLM:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*" -ErrorAction SilentlyContinue |
       Where-Object { $_.PSObject.Properties["DisplayName"] -and $_.DisplayName -like "DVSynq*" } | Select-Object -First 1
