@@ -1959,6 +1959,14 @@ async def run(out: Path, only: str = ""):
             S(r, "one command on two tabs, collected", await until(lambda: js("document.querySelectorAll('#mr-grid .mr-card').length === 2"), 15), await js("document.querySelector('#mr-grid').innerText"))
             await click("#mr-copy")
             S(r, "Copy the results", (await js("clipRead()")).count("COLLECT_25") == 2, await js("clipRead()"))
+            async def slow(route):
+                if route.request.method == "POST":
+                    await asyncio.sleep(0.8)
+                await route.continue_()
+            await pg.route("**/api/clipboard*", slow)
+            got = await js("(clipWrite('NEW COPY'), clipRead())")
+            await pg.unroute("**/api/clipboard*")
+            S(r, "a paste right after a copy waits for it, also on a slow PC", got == "NEW COPY", got[:60])
             async with pg.expect_download() as dl:
                 await click("#mr-save")
             S(r, "Save the results", Path(await (await dl.value).path()).read_text().count("COLLECT_25") == 2)

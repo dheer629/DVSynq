@@ -765,7 +765,7 @@
 
 ## TC-043 Menu File: every entry
 
-**✅ Passed** · 7.0 s
+**✅ Passed** · 7.1 s
 
 **Steps**
 
@@ -791,7 +791,7 @@
 
 ## TC-044 Menu Edit: every entry
 
-**✅ Passed** · 7.8 s
+**✅ Passed** · 7.7 s
 
 **Steps**
 
@@ -818,7 +818,7 @@
 
 ## TC-045 Menu Session: every entry
 
-**✅ Passed** · 7.9 s
+**✅ Passed** · 8.4 s
 
 **Steps**
 
@@ -846,7 +846,7 @@
 
 ## TC-046 Menu View: every entry
 
-**✅ Passed** · 17.6 s
+**✅ Passed** · 17.7 s
 
 **Steps**
 
@@ -894,7 +894,7 @@
 
 ## TC-047 Menu Tools: every entry
 
-**✅ Passed** · 22.9 s
+**✅ Passed** · 23.1 s
 
 **Steps**
 
@@ -971,7 +971,7 @@
 
 ## TC-049 Menu Window: every entry
 
-**✅ Passed** · 10.2 s
+**✅ Passed** · 10.1 s
 
 **Steps**
 
@@ -1086,7 +1086,7 @@
 
 ## TC-054 Command palette: every entry runs
 
-**✅ Passed** · 19.7 s
+**✅ Passed** · 20.3 s
 
 **Steps**
 
@@ -1124,7 +1124,7 @@
 
 ## TC-056 Keyboard shortcuts: every one in the shortcut list
 
-**✅ Passed** · 30.8 s
+**✅ Passed** · 30.7 s
 
 **Steps**
 
@@ -1181,7 +1181,7 @@
 
 ## TC-057 Panel menu: dock, split, float, close, reset
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -1204,7 +1204,7 @@
 
 ## TC-058 Quick-access toolbar: every button and the search results buttons
 
-**✅ Passed** · 7.4 s
+**✅ Passed** · 7.5 s
 
 **Steps**
 

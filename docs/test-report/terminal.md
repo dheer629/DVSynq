@@ -73,7 +73,7 @@
 
 ## TC-129 Tab menu: every entry
 
-**✅ Passed** · 10.7 s
+**✅ Passed** · 10.8 s
 
 **Steps**
 
@@ -102,7 +102,7 @@
 
 ## TC-130 Terminal menu: every entry, right-click paste
 
-**✅ Passed** · 7.1 s
+**✅ Passed** · 7.5 s
 
 **Steps**
 
@@ -453,7 +453,7 @@
 
 ## TC-148 Session logs: open, analyze, folder
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.2 s
 
 **Steps**
 
@@ -587,7 +587,7 @@
 
 ## TC-155 Filter, compare, text and colour windows: every button
 
-**✅ Passed** · 6.0 s
+**✅ Passed** · 5.9 s
 
 **Steps**
 

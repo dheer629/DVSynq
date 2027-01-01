@@ -520,7 +520,7 @@
 
 ## TC-282 Memory panel: write an article, re-index, open, delete
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.3 s
 
 **Steps**
 

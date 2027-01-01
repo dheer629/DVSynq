@@ -3,7 +3,7 @@
 What was checked before a version, what was found, and how each correction is kept from coming back. The results of every single test case are in the
 [test report](test-report/README.md).
 
-## 1.14.0 and 1.14.1: the validation kit
+## 1.14.0 to 1.14.2: the validation kit
 
 [`tests/kit.py`](testing.md#the-validation-kit) ran everything with one command, and recorded what the tests reach.
 
@@ -27,6 +27,7 @@ What was checked before a version, what was found, and how each correction is ke
 | Medium | A session log that could not be written failed in silence, and a tab on a full disk could not be closed | journeys_sweep, *A full disk* |
 | Medium | Two tabs with the same name wrote into one log file | journeys_sweep |
 | Medium | The sign-in of OpenRouter stopped the program until a browser in a console was closed | gaps_sweep |
+| Medium | On a busy PC a paste could overtake the copy just before it and bring the old content. Found by the run on GitHub, corrected in 1.14.2 | complete_sweep, with a slow copy |
 | Low | On a busy PC the production question judged only the part of the line that the server had echoed, and asked about a `--dry-run`. Found by the run on GitHub, corrected in 1.14.1 | security_sweep, with `--busy` |
 | Low | Ten addresses answered with names of Python errors | gaps_sweep |
 

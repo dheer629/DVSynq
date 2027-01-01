@@ -175,7 +175,7 @@
 
 ## TC-165 Collect, Pulse and history: every button
 
-**✅ Passed** · 3.2 s
+**✅ Passed** · 4.2 s
 
 **Steps**
 
@@ -186,6 +186,7 @@
 
 - ✅ one command on two tabs, collected
 - ✅ Copy the results
+- ✅ a paste right after a copy waits for it, also on a slow PC
 - ✅ Save the results
 - ✅ a double-click on a result opens its tab
 - ✅ Compare with Brain sends the results

@@ -1049,12 +1049,16 @@ function tabMenu(e, t) {
 }
 // ---- clipboard: the system clipboard through DVSynq (works in the native window without permission prompts),
 // falling back to the browser clipboard
-async function clipWrite(text) {
+/** The copy that is still on its way: a paste right after it waits, otherwise it would paste what was there before. */
+let clipBusy = null;
+function clipWrite(text) { const p = clipPut(text); clipBusy = p.catch(() => { }); return p; }
+async function clipPut(text) {
   if (!text) return;
   try { const r = await post("/api/clipboard", { text }); if (!r.error) return; } catch (e) { }
   try { await navigator.clipboard.writeText(text); } catch (e) { toast("Copy blocked by the browser", "warn"); }
 }
 async function clipRead() {
+  await Promise.race([clipBusy, new Promise(r => setTimeout(r, 3000))]);
   try { const r = await api("/api/clipboard"); if (!r.error) return r.text || ""; } catch (e) { }
   return await navigator.clipboard.readText();
 }

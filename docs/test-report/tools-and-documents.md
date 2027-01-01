@@ -19,7 +19,7 @@
 
 ## TC-243 Network tools: all six, and no command injection
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -147,7 +147,7 @@
 
 ## TC-249 Documents: new MOP and cheat sheet, open, folder, delete
 
-**✅ Passed** · 6.7 s
+**✅ Passed** · 6.8 s
 
 **Steps**
 

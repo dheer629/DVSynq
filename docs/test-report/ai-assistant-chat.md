@@ -384,7 +384,7 @@
 
 ## TC-305 Chat: drop, paste and remove files, copy, regenerate, MOP, save
 
-**✅ Passed** · 3.1 s
+**✅ Passed** · 3.3 s
 
 **Steps**
 

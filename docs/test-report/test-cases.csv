@@ -226,7 +226,7 @@ OK: File > Settings…
 OK: File > Quick connect puts the cursor in the box
 OK: File > Open text file shows it in the workbench
 OK: File > Save tab output to file
-OK: Help > Open data and log folder",PASS,7.0
+OK: Help > Open data and log folder",PASS,7.1
 TC-044,"Start, look and window",Menu Edit: every entry,"1. Open a terminal with output
 2. Choose each entry of the Edit menu","OK: Edit > Copy
 OK: Edit > Paste
@@ -240,7 +240,7 @@ OK: Edit > Find in all tabs
 OK: Edit > Toggle bookmark, List bookmarks
 OK: Edit > Copy all output
 OK: Edit > Send Ctrl+C stops the command
-OK: Edit > Clear scrollback",PASS,7.8
+OK: Edit > Clear scrollback",PASS,7.7
 TC-045,"Start, look and window",Menu Session: every entry,"1. Open a session with a tunnel
 2. Choose each entry of the Session menu","OK: Session > New session
 OK: Session > Change Settings
@@ -255,7 +255,7 @@ OK: Cancel in that question saves nothing
 OK: Session > Open file transfer
 OK: Session > Record macro, Stop macro recording
 OK: Session > Start logging, Stop logging: only what ran between them
-OK: Session > Close tab",PASS,7.9
+OK: Session > Close tab",PASS,8.4
 TC-046,"Start, look and window",Menu View: every entry,"1. Choose each entry of the View menu, twice for the ones that switch on and off","OK: View > Toolbar: all buttons
 OK: View > Toolbar: the slim view
 OK: Always show host/IP is saved
@@ -280,7 +280,7 @@ OK: View > Focus terminals
 OK: View > Reset view to default
 OK: View > Theme lists the themes
 OK: View > Info line: off
-OK: View > Info line: on",PASS,17.6
+OK: View > Info line: on",PASS,17.7
 TC-047,"Start, look and window",Menu Tools: every entry,1. Choose each entry of the Tools menu,"OK: Tools > Filter lines
 OK: Tools > Compare tabs
 OK: Tools > Text tools
@@ -301,7 +301,7 @@ OK: Tools > Screenshot of this terminal
 OK: Tools > Screenshots of all tabs
 OK: Tools > Screenshot of the DVSynq window
 OK: Tools > Multi-tab
-OK: Mirror my typing explains that it needs two checked terminals",PASS,22.9
+OK: Mirror my typing explains that it needs two checked terminals",PASS,23.1
 TC-048,"Start, look and window",Menu AI: every entry,"1. Put an error in the terminal
 2. Choose each entry of the AI menu","OK: Tools > Brain shows or hides the panel
 OK: AI > Explain selected output sends the terminal text
@@ -334,7 +334,7 @@ OK: Clean look: off
 OK: Safety questions: off
 OK: Safety questions: on
 OK: File > Print… prints the terminal
-OK: Window > Close all tabs asks, then closes",PASS,10.2
+OK: Window > Close all tabs asks, then closes",PASS,10.1
 TC-050,"Start, look and window",Menu Help: every entry,1. Choose each entry of the Help menu,"OK: Help > Help
 OK: Help > Keyboard shortcuts
 OK: Help > About DVSynq AI
@@ -367,7 +367,7 @@ OK: 210 entries run without an error
 OK: typing 'nord window' and Enter
 OK: typing 'dvsynq brand window' and Enter
 OK: a session opens from the palette
-OK: '?' asks the AI",PASS,19.7
+OK: '?' asks the AI",PASS,20.3
 TC-055,"Start, look and window",Searchable keyboard guide,"1. Press Ctrl+/
 2. Type in the filter",OK: keyboard guide lists Windows shortcuts,PASS,0.5
 TC-056,"Start, look and window",Keyboard shortcuts: every one in the shortcut list,"1. Open two tabs
@@ -413,7 +413,7 @@ OK: Ctrl+C without a selection stops the command
 OK: Ctrl+Shift+J: screenshot
 OK: Ctrl+Shift+D: duplicate
 OK: Ctrl+W: close
-OK: Ctrl+F4: close",PASS,30.8
+OK: Ctrl+F4: close",PASS,30.7
 TC-057,"Start, look and window","Panel menu: dock, split, float, close, reset","1. Right-click a panel
 2. Choose each entry: dock, add as tab, split, float, close, reset","OK: Dock left (new pane)
 OK: Dock right (new pane)
@@ -423,7 +423,7 @@ OK: Add as tab on the right
 OK: Split into its own pane
 OK: Float as window
 OK: Close panel
-OK: Reset view",PASS,1.9
+OK: Reset view",PASS,1.8
 TC-058,"Start, look and window",Quick-access toolbar: every button and the search results buttons,"1. Show the toolbar
 2. Press every button
 3. Press every button of the search results","OK: ↑ and ↓ move through the matches
@@ -445,7 +445,7 @@ OK: Duplicate
 OK: Close
 OK: Reconnect
 OK: Clear the scrollback
-OK: Hide this toolbar",PASS,7.4
+OK: Hide this toolbar",PASS,7.5
 TC-059,"Start, look and window",The window loses its connection to DVSynq,"1. Cut the link between the window and DVSynq while typing in all tabs
 2. Wait
 3. Type again
@@ -750,7 +750,7 @@ OK: all 75 fields are the same after saving and opening again
 OK: both forwards are saved
 OK: no password is stored in readable form
 OK: saving again without typing them keeps both
-OK: the stored-session list can be filtered",PASS,7.4
+OK: the stored-session list can be filtered",PASS,7.5
 TC-084,Sessions and settings,"Session options work on a live server (size, environment, compression, keys, look, log)","1. Create a session with fixed size, compression, terminal type, environment variables, Control-H, own font, colours and log
 2. Connect
 3. Ask the server for each value","OK: window title is used for the tab
@@ -761,7 +761,7 @@ OK: terminal type
 OK: compression is active
 OK: Backspace sends Control-H
 OK: font size, cursor, colours and scrollback of this session only
-OK: session log is written",PASS,2.1
+OK: session log is written",PASS,2.5
 TC-085,Sessions and settings,"Character set, server title, line ends, plain paste","1. Use ISO-8859-1
 2. Print and type accented letters
 3. Let the server set the title
@@ -769,7 +769,7 @@ TC-085,Sessions and settings,"Character set, server title, line ends, plain past
 OK: the server may set the tab title when allowed
 OK: typed letters are sent in the chosen character set
 OK: implicit CR in every LF: 'two' starts in the first column
-OK: bracketed paste switched off: only the text is sent",PASS,2.3
+OK: bracketed paste switched off: only the text is sent",PASS,2.4
 TC-086,Sessions and settings,Close on exit and warn before closing,"1. Set each ""Close window on exit"" choice
 2. Type exit 0 and exit 1
 3. Close a tab with the warning switched on","OK: 'Warn before closing' asks
@@ -785,7 +785,7 @@ TC-089,Sessions and settings,"Credential vault: add, use, delete","1. Choose Fil
 3. Sign in with it
 4. Delete it","OK: identity saved, password not shown
 OK: a session signs in with it
-OK: identity deleted",PASS,0.8
+OK: identity deleted",PASS,1.0
 TC-090,Sessions and settings,Vault and Brain,"1. Open the vault and the Brain panel
 2. Look at the names and icons","OK: Vault opens from the Tools panel
 OK: Brain says that every command needs approval
@@ -798,7 +798,7 @@ OK: Rename moves sessions and subfolders
 OK: Connect all in grid opens both in a grid
 OK: Connect all
 OK: Delete folder keeps its session
-OK: Delete folder and sessions asks, then deletes both",PASS,5.3
+OK: Delete folder and sessions asks, then deletes both",PASS,5.4
 TC-092,Sessions and settings,"Session menu, hover card, drag to a folder, filter","1. Right-click a session
 2. Use every entry
 3. Point at a session
@@ -825,7 +825,7 @@ TC-095,Sessions and settings,Import OpenSSH config (with LocalForward),"1. Choos
 TC-096,Sessions and settings,"Import from MobaXterm, SecureCRT and OpenSSH","1. Choose File > Import
 2. Select a MobaXterm, a SecureCRT and an OpenSSH file together","OK: MobaXterm session
 OK: SecureCRT session (hexadecimal port)
-OK: OpenSSH config with a jump host",PASS,0.3
+OK: OpenSSH config with a jump host",PASS,0.2
 TC-097,Sessions and settings,Import SuperPuTTY Sessions.XML + PuTTY .reg together (Tools -> Import),"1. Choose File > Import
 2. Select Sessions.XML and a PuTTY .reg file together","OK: Sessions.XML imported (3 SuperPuTTY sessions)
 OK: putty_sessions.reg (UTF-16 reg export) imported, Default Settings skipped
@@ -882,7 +882,7 @@ TC-106,Sessions and settings,"Layouts: save, load, delete","1. Save a grid with 
 3. Load the layout
 4. Delete it","OK: layout saved
 OK: layout loaded: both tabs and the grid are back
-OK: layout deleted",PASS,2.4
+OK: layout deleted",PASS,2.5
 TC-107,Sessions and settings,Restart: the last workspace can be restored,"1. Open a tab
 2. Restart DVSynq
 3. Choose Restore last workspace
@@ -900,14 +900,14 @@ OK: 46 settings are the same after saving and opening again
 OK: they are in the file on disk
 OK: the new highlight rule colours the terminal (magenta)
 OK: font size is used at once
-OK: your own dangerous and safe patterns change the colour everywhere",PASS,4.1
+OK: your own dangerous and safe patterns change the colour everywhere",PASS,4.3
 TC-109,Sessions and settings,"Settings that act on connecting: SFTP, logging, latency, confirm, default user","1. Switch on SFTP on connect, log all sessions, confirm, latency and a default user, one by one
 2. Connect","OK: 'Open SFTP panel when an SSH session connects'
 OK: 'Log all sessions' with a time on each line
 OK: 'Confirm before closing connected tabs'
 OK: 'Show live latency on tabs'
 OK: 'Default username' is used when none is typed
-OK: a tab closed while it connects is gone for good",PASS,4.9
+OK: a tab closed while it connects is gone for good",PASS,22.0
 TC-110,Sessions and settings,"Session window: saved list, connection type, forwards list, proxy test","1. Open the session window
 2. Search, load, save and delete in the saved list
 3. Change the connection type
@@ -949,7 +949,7 @@ OK: local echo 'Force on' shows what is typed; the server sends no echo",PASS,1.
 TC-116,Connections,Serial line (real pseudo-terminal pair),"1. Open a serial line at 9600 8N1
 2. Exchange text with the device","OK: serial line opened at 9600 8N1
 OK: the device's output is shown
-OK: typed text reaches the device",PASS,0.9
+OK: typed text reaches the device",PASS,1.0
 TC-117,Connections,Local shell,"1. Open a local shell
 2. Run a command","OK: local shell runs on this PC
 OK: quick connect 'local' is answered (opens a shell or explains)",PASS,1.0
@@ -967,7 +967,7 @@ OK: agent forwarding: the server can use the key",PASS,0.9
 TC-120,Connections,X11 forwarding with a real X server,"1. Start an X server
 2. Connect with X11 forwarding
 3. Run an X program on the server","OK: the server gets a DISPLAY
-OK: a real X program on the server reaches the X server here",PASS,11.1
+OK: a real X program on the server reaches the X server here",PASS,11.0
 TC-121,Connections,PuTTY .ppk keys and an EC2 .pem on a key-only server (EC2 style),"1. Import PuTTY .ppk keys and an EC2 .pem
 2. Connect to a server that accepts keys only","OK: PuTTY sessions with .ppk keys imported
 OK: PublicKeyFile -> key file, user ec2-user, port 2225
@@ -982,7 +982,7 @@ OK: key-only server and no key: clear advice instead of a pointless password pro
 TC-122,Connections,Automatic reconnect after the server drops the connection,"1. Switch on automatic reconnect
 2. Kill the connection on the server","OK: the drop is noticed
 OK: DVSynq connects again by itself
-OK: the new connection works",PASS,3.4
+OK: the new connection works",PASS,3.6
 TC-123,Connections,Duplicate tab + reconnect,"1. Duplicate a tab
 2. Reconnect it","OK: duplicate tab opened + connected
 OK: reconnect works",PASS,5.4
@@ -1022,7 +1022,7 @@ OK: Tab menu > Ask AI
 OK: Tab menu > Duplicate
 OK: Tab menu > Reconnect
 OK: Tab menu > Close others
-OK: Tab menu > Close",PASS,10.7
+OK: Tab menu > Close",PASS,10.8
 TC-130,Terminal,"Terminal menu: every entry, right-click paste","1. Right-click in the terminal
 2. Use every entry
 3. Test right-click paste and Shift+right-click","OK: Terminal menu > Select all
@@ -1035,7 +1035,7 @@ OK: Terminal menu > Send Ctrl+C
 OK: Terminal menu > Explain selection with AI
 OK: Terminal menu > Clear scrollback
 OK: this session's 'right button pastes' setting
-OK: Shift + right-click opens the menu instead",PASS,7.1
+OK: Shift + right-click opens the menu instead",PASS,7.5
 TC-131,Terminal,"Tab colours: every tab its own colour (tab, terminal frame, status bar) + Alt+number","1. Open several tabs
 2. Compare tab, frame and status bar
 3. Press Alt+number","OK: 5 open tabs, every one with its own colour
@@ -1145,7 +1145,7 @@ TC-148,Terminal,"Session logs: open, analyze, folder","1. Choose File > Session 
 3. Choose Analyze
 4. Open the folder","OK: a session log opens
 OK: Analyze sends its name to the AI
-OK: Open folder",PASS,1.1
+OK: Open folder",PASS,1.2
 TC-149,Terminal,Screenshot of the current terminal,"1. Press Ctrl+Shift+J
 2. Save the picture
 3. Read the saved file with OCR","OK: Ctrl+Shift+J takes the current terminal and opens the gallery
@@ -1197,7 +1197,7 @@ OK: Compare: Copy diff
 OK: Compare: Save
 OK: Tab colour: own colour
 OK: Tab colour: none
-OK: Tab colour: automatic",PASS,6.0
+OK: Tab colour: automatic",PASS,5.9
 TC-156,Several terminals at once,Command bar broadcast to selected tabs,"1. Tick two tabs
 2. Type a command in the command bar","OK: no implicit recipient
 OK: recipient preview
@@ -1255,6 +1255,7 @@ OK: ... and on again",PASS,0.6
 TC-165,Several terminals at once,"Collect, Pulse and history: every button","1. Collect one command from two tabs
 2. Press every button of the results, of Pulse and of the history","OK: one command on two tabs, collected
 OK: Copy the results
+OK: a paste right after a copy waits for it, also on a slow PC
 OK: Save the results
 OK: a double-click on a result opens its tab
 OK: Compare with Brain sends the results
@@ -1262,7 +1263,7 @@ OK: Pulse probes both hosts after a question
 OK: a click on a host opens its tab
 OK: Diagnose asks Brain about the hosts
 OK: the command is in the history
-OK: clear empties the history",PASS,3.2
+OK: clear empties the history",PASS,4.2
 TC-166,Automation,"Snippets, macros and scripts in one panel","1. Open the Flow panel
 2. Use a snippet, a macro, MultiExec and a script","OK: inactive dock tabs' close buttons can't be hit by a click on the tab
 OK: switching Flow/Tools tabs repeatedly never closes a panel
@@ -1289,7 +1290,7 @@ OK: Snippet menu > Unpin
 OK: Snippet menu > Edit
 OK: Snippet menu > Ask AI
 OK: Snippet menu > Delete
-OK: a macro can be deleted",PASS,6.0
+OK: a macro can be deleted",PASS,5.9
 TC-171,Automation,Macro record + replay,"1. Record keys
 2. Play them in another tab","OK: macro recorded
 OK: macro replayed",PASS,4.3
@@ -1770,7 +1771,7 @@ TC-236,Tunnels and proxies,"Open session: forwards list, Check tunnels now, dele
 OK: Check tunnels now tests it
 OK: a saved tunnel is deleted after a question
 OK: export of the sessions only: JSON
-OK: export of the sessions only: OpenSSH config",PASS,11.0
+OK: export of the sessions only: OpenSSH config",PASS,11.2
 TC-237,Kubernetes and monitoring,Kubernetes: health sweep + pods (kubectl stand-in: no cluster on this machine),"1. Open the Kube panel
 2. Type a namespace
 3. Choose Health and Pods","OK: health sweep summary: nodes Ready, crashy not running
@@ -1814,7 +1815,7 @@ OK: DNS lookup
 OK: find a free port
 OK: which program uses a port: runs in a terminal you can see
 OK: ping: runs in a terminal you can see
-OK: a command hidden in the host name is refused with a clear message",PASS,2.1
+OK: a command hidden in the host name is refused with a clear message",PASS,2.2
 TC-244,Tools and documents,JWT decoder,"1. Paste a token
 2. Choose Decode","OK: subject, roles and validity decoded offline",PASS,0.4
 TC-245,Tools and documents,Text workbench (Notepad++ TextFX-style tools),"1. Load terminal text
@@ -1861,7 +1862,7 @@ TC-249,Tools and documents,"Documents: new MOP and cheat sheet, open, folder, de
 OK: … and in a cheat sheet
 OK: a document can be deleted (all formats)
 OK: a document opens
-OK: Open folder",PASS,6.7
+OK: Open folder",PASS,6.8
 TC-250,Tools and documents,"MOP .txt export opens cleanly in Notepad++ (UTF-8-BOM, CR LF)","1. Export a MOP as text
 2. Check encoding and line ends","OK: MOP .txt starts with UTF-8 BOM (Notepad++ shows UTF-8-BOM)
 OK: MOP .txt uses Windows CR LF only
@@ -2044,7 +2045,7 @@ TC-282,Knowledge base and history,"Memory panel: write an article, re-index, ope
 OK: an unreadable file is explained
 OK: Re-index reports the passages
 OK: the article is found
-OK: Delete removes the article from the search",PASS,2.2
+OK: Delete removes the article from the search",PASS,2.3
 TC-283,AI assistant: chat,Type and send while an approval is waiting,"1. Let Brain ask for approval
 2. Type another message and send it","OK: approval open: message box and send button stay usable
 OK: main button is Send now, second one is Queue, status explains it
@@ -2155,7 +2156,7 @@ OK: Save the table as CSV, with quotes where needed
 OK: Regenerate asks again and shows the new answer
 OK: the MOP button asks for a procedure of this chat
 OK: Save whole chat to Downloads (text)
-OK: Save whole chat to Downloads (JSON)",PASS,3.1
+OK: Save whole chat to Downloads (JSON)",PASS,3.3
 TC-306,Real public data,A slow folder never replaces a newer one,"1. Open a folder that answers late and then another one, on this PC and on the server
 2. Look at both lists","OK: this PC: the folder opened last stays
 OK: server: the folder opened last stays, and actions go to it",PASS,3.1

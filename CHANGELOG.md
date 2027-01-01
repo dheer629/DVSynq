@@ -2,6 +2,15 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.14.2 (2027-01-01)
+
+**Correction:** a paste right after a copy could bring what was in the clipboard *before*.
+
+- On a busy PC, Ctrl + V could overtake the Ctrl + C just before it. A paste now waits until the copy has arrived.
+- The whole validation kit was run again with every processor busy, and passed.
+
+Everything else is as in [1.14.1](https://github.com/dheer629/DVSynq/releases/tag/v1.14.1).
+
 ## 1.14.1 (2027-01-01)
 
 **Correction:** the question before a red command on production looked only at what the screen showed.
