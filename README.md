@@ -19,7 +19,7 @@
 
 DVSynq AI is a terminal for people who run servers. It imports your PuTTY and SuperPuTTY sessions, opens them with their tunnels, and adds the tools you usually need a second program for. The built-in assistant, **Brain**, can investigate a problem in your terminal. It shows every command first and waits for your approval.
 
-The window shows sessions, terminals and one box. Everything else appears when you need it. You can use everything except Brain without an AI account. The **AI ON** button next to the logo [turns all AI off](docs/brain.md#turn-ai-off).
+The window shows sessions, terminals and [one box that finds everything](#one-box-instead-of-many-buttons). The rest appears when you need it. You can use everything except Brain without an AI account. The **AI ON** button next to the logo [turns all AI off](docs/brain.md#turn-ai-off).
 
 ## What you can do
 
@@ -38,12 +38,26 @@ The window shows sessions, terminals and one box. Everything else appears when y
 
 ![The box at the top with commands, actions and documents for "pod logs"](docs/images/box.webp)
 
-Type a host, a command or what you want to do.
+Press **Ctrl+Shift+P** and type a host, a command or what you want to do.
 
-- **It finds everything:** sessions, whole folders, 160 DevOps commands, your own commands and those you sent before, documents, every feature and every single setting. Also with typing mistakes, and `lw1` is enough for `lon-web-01`.
-- **It learns:** what you use often comes first. The list stays on your PC.
-- **It says what will happen:** the last line shows the whole command and where it goes. **→** shows what else you can do.
+| You type or press | You get |
+|---|---|
+| `lw1` | The session `lon-web-01`, by its first letters |
+| `kuberntes` | Kubernetes. Typing mistakes are no problem |
+| `pod logs` | The command, filled in from your screen, with a colour for its risk |
+| `scrollback` | This one setting, in the settings window |
+| `London` | The sessions of this folder, and what you can do with all of them |
+| **→** | What else you can do with a result |
+| `@`, `/` or `>` first | Only hosts, only commands, or only features and settings |
+
+- **It learns.** What you use often comes first. The list stays on your PC, and `forget` empties it.
+- **It tells you first.** The last line shows the whole command and the terminal it goes to.
 - **It never runs a command on a server by itself.** You press Enter in the terminal.
+
+| | |
+|---|---|
+| ![A typing mistake still finds Kubernetes](docs/images/box-typo.webp) | ![Right arrow on a session: settings, tunnels, copy as an ssh command](docs/images/box-more.webp) |
+| A typing mistake still finds it | **→** shows what else you can do |
 
 [All it can do](docs/getting-started.md#the-box-at-the-top)
 

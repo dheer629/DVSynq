@@ -4,7 +4,7 @@ Everything here works without AI. DVSynq reads what is on the screen and types c
 
 ## Command library
 
-Press **Ctrl+Shift+Q** for the **Commands** window. It has four pages: **Library**, **Build a command**, **My commands** and **Scripts**. The library has more than 160 commands: pods, logs, workloads, cluster, services, Helm, GitOps, containers, Linux, network, certificates, Git, Terraform and data. The [box at the top](getting-started.md#the-box-at-the-top) finds them too.
+Press **Ctrl+Shift+Q** for the **Commands** window. It has four pages: **Library**, **Build a command**, **My commands** and **Scripts**. The library has more than 160 commands: pods, logs, workloads, cluster, services, Helm, GitOps, containers, Linux, network, certificates, Git, Terraform and data. The [box at the top](getting-started.md#the-box-at-the-top) finds them too: start with `/` to see only commands, and press **→** to copy one or type it at the prompt.
 
 1. Type a few words, such as `log restart` or `certificate`.
 2. Check the fields. DVSynq offers the pods, namespaces, addresses, files and services it finds in the terminal.

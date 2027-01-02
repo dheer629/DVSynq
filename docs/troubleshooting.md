@@ -33,6 +33,9 @@
 | PowerShell, cmd or Git Bash closes at once | Update to 1.10.0 or later |
 | Strange characters | Set the encoding of the session. Older devices may need `latin-1`. |
 | Ctrl keys do not reach vim or nano | Turn on **Edit → Pass Ctrl and Alt keys to shell** |
+| A feature or setting is hard to find | Type its name in the [box at the top](getting-started.md#the-box-at-the-top), also with typing mistakes |
+| The box does not find a command I typed | It knows the commands that DVSynq sent for you, not what you type directly into a terminal. Save it as a snippet |
+| The box lists the wrong things first | Type `forget` and choose **Forget what the box has learned** |
 | A panel disappeared | Open it from **View**, or press **Ctrl+Shift+0** |
 | A command is copied instead of typed | The prompt is not free, holds text already, or does not end in `$`, `#`, `%`, `>` or `❯`. Paste the command yourself. |
 | Too many questions before commands or pastes | Click **SAFE** at the top, so that it says **NORMAL**. See [Safe or normal](devops-tools.md#safe-or-normal). |

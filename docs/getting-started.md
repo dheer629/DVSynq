@@ -46,7 +46,7 @@ To bring your existing sessions, choose **Import sessions** on the start screen.
 
 | Area | What it is for |
 |---|---|
-| The box at the top | Type a host, a command or what you want to do. **Ctrl+Shift+P** or **Ctrl+T** |
+| [The box at the top](#the-box-at-the-top) | Type a host, a command, a setting or what you want to do. **Ctrl+Shift+P** or **Ctrl+T** |
 | Menus | The everyday features. Press **Alt** and the first letter, for example **Alt+S** for Session. |
 | Left panels | **Sessions**, **Tunnels** and **Snippets** |
 | Tabs | One per terminal, each with its own colour and [live facts](personalize.md#facts-on-the-tabs): Kubernetes context, running command, failures |
@@ -74,7 +74,7 @@ Rest the mouse on a button, a field, an option or a menu entry. A small box says
 | `web-01`, or `lw1` for `lon-web-01` | The session or the open tab with that name |
 | `user@host`, `telnet://host:23` | A connection. The second line also saves it as a session |
 | `London` | All sessions of a folder. Enter shows what you can do with them, for example connect to all |
-| `pod logs`, `check port` | Commands from the [library](devops-tools.md#command-library), filled in from your screen, your own commands, and commands you sent before |
+| `pod logs`, `check port` | Commands from the [library](devops-tools.md#command-library), filled in from your screen, your own commands, and those in the [command history](knowledge-and-documents.md#command-history) |
 | `screenshot`, `compare`, `theme` | Any feature, by its name or by what it does |
 | `scrollback`, `font size` | One single setting. Enter opens Settings at this place |
 | `? why is the disk full` | An answer from Brain |
@@ -88,7 +88,11 @@ Rest the mouse on a button, a field, an option or a menu entry. A small box says
 
 ![Right arrow on a session: change it, its tunnels, copy it as an ssh command](images/box-more.webp)
 
-**Typing mistakes** are no problem: `kuberntes` finds Kubernetes. With host names the box is careful. It never takes another number for a mistake, and if it only guesses a host, Enter does not open it.
+**Typing mistakes** are no problem: `kuberntes` finds Kubernetes.
+
+![A typing mistake still finds Kubernetes](images/box-typo.webp)
+
+With host names the box is careful. It never takes another number for a mistake, and if it only guesses a host, Enter does not open it.
 
 **It learns what you use.** What you choose often comes first, and the empty box shows what you used last. This list has only names of entries and stays on your PC. Addresses and questions are not kept in it. To empty it, type `forget`.
 

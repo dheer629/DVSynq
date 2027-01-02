@@ -2,7 +2,7 @@
 
 **494 of 495 test cases passed**, 0 failed, 1 skipped. 3139 single results were checked.
 
-Run on 2027-01-01 19:32 on Linux, after commit `a3f2e4ce`. Unit tests: 1461 passed, 5 skipped.
+Run on 2027-01-01 19:32 on Linux, after commit `37af8e00`. Unit tests: 1466 passed, 5 skipped.
 
 - [Feature list](features.md): every menu entry, setting, shortcut, AI tool and command
 - [test-cases.csv](test-cases.csv): all test cases with steps and results, for Excel or a test management tool

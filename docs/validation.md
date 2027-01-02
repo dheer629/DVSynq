@@ -3,6 +3,27 @@
 What was checked before a version, what was found, and how each correction is kept from coming back. The results of every single test case are in the
 [test report](test-report/README.md).
 
+## 1.16.0: the box at the top
+
+Does the box find what it should, does it stay careful with hosts, and does anything run without you?
+
+| Check | Result |
+|---|---|
+| The box: a new suite with real SSH | 10 test cases, 62 checks, 0 failed |
+| All window tests | 36 suites, 495 test cases: 494 passed, 0 failed, 1 skipped |
+| Unit tests | Linux 1466 passed, 5 skipped. Windows 1434 passed, 37 skipped |
+| Windows: the files of the release, installed, updated from 1.15.1, used, and removed | 0 failed |
+| 5,000 sessions | Every kind of search in less than 0.3 s |
+| The list of settings in the box | The same as the settings window, compared by a test. Each one leads to its field |
+
+For this version, the suites that touch the box were run again here. The other results in the test report are from the run for 1.15. GitHub ran all suites for the release.
+
+| Weight | What was found before the release | Kept away by |
+|---|---|---|
+| Low | A folder in the list had no action when it was not chosen with the keyboard or the mouse | complete_sweep, every entry of the box is used |
+
+Not tested: your own servers, and commands that DVSynq does not record because you typed them directly into a terminal.
+
 ## 1.15.0 and 1.15.1: a bad day, and the way to a release
 
 What happens to your data after a power cut, with a virus scanner that holds files, after a crash or half an update, and can a version with a red test reach you?

@@ -93,6 +93,8 @@ Press **Ctrl+/** for a searchable list. It is a tab of the [Help window](getting
 |---|---|
 | Ctrl+Shift+P | The box at the top: host, command or action |
 | ↑ ↓, Enter, Esc in the box | Choose, open, back to the terminal |
+| → at the end of the text, ← | What else you can do with the line, and back |
+| `@`, `/`, `>`, `?` at the start | Only hosts, only commands, only features and settings, ask Brain |
 | Ctrl+F1 | Toolbar |
 | F6, Shift+F6 | Next, previous part of the window |
 | F11 | Full screen |

@@ -6,7 +6,7 @@ Start with [Getting started](getting-started.md) if DVSynq is new to you. Every 
 
 | Guide | What it covers |
 |---|---|
-| [Getting started](getting-started.md) | Install, upgrade, first session, a tour of the window |
+| [Getting started](getting-started.md) | Install, upgrade, first session, a tour of the window, and [the box that finds everything](getting-started.md#the-box-at-the-top) |
 | [Sessions](sessions.md) | Connect to a host, saved sessions, import, keys, credentials, backup |
 | [Terminal](terminal.md) | Tabs and grids, several hosts at once, find, filter, compare, logs, reading and formatting |
 | [Tunnels](tunnels.md) | Port forwards, sessions that depend on a gateway, checking and repairing |

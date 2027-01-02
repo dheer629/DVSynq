@@ -1,5 +1,9 @@
 # Personalize
 
+To find one setting, type its name in the [box at the top](getting-started.md#the-box-at-the-top), such as `font size` or `>motion`. Enter opens Settings at this place.
+
+![Only features and settings that have to do with fonts](images/box-setting.webp)
+
 ## Panels
 
 Drag a panel's tab to the left, right or bottom edge, onto another panel, or into the open to float it. The ⋮ menu offers the same. **View** shows and hides panels.

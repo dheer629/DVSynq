@@ -4,6 +4,8 @@
 
 Type an address in the box at the top (**Ctrl+T**) and press Enter. The second line, **Connect and save**, keeps it as a session.
 
+For a saved session, type a part of its name, or its first letters: `lw1` finds `lon-web-01`. **→** changes it, opens its tunnels or copies it as an ssh command. The name of a folder offers to connect to all its sessions. See [the box at the top](getting-started.md#the-box-at-the-top).
+
 | Address | Opens |
 |---|---|
 | `user@host` or `user@host:2222` | SSH |

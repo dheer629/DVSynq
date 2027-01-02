@@ -15,6 +15,7 @@ DVSynq has no server of its own, sends no usage data, and looks for a new versio
 | Passwords, API keys, sign-in tokens | Encrypted with Windows DPAPI for your Windows account |
 | Exported configuration | Secrets are left out, or encrypted with your passphrase (PBKDF2-SHA256 with 600,000 rounds, AES) |
 | Logs, documents, conversations, command history | **Not encrypted.** They can contain sensitive output. |
+| What you choose often in the box at the top | **Not encrypted.** Names of sessions, saved commands and features, and how often. No addresses or questions typed there. `forget` empties it |
 
 DVSynq listens only on `127.0.0.1`, and its window needs a random token for each start.
 

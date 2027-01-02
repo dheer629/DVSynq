@@ -23,7 +23,9 @@ You see your documents as they are. For Brain, DVSynq hides passwords, private k
 
 ## Command history
 
-The **Command history** tab lists commands that DVSynq sent or ran for you: from the command bar, Brain, Kubernetes, snippets, Transfer and the command line. It shows the host and exit code. Click a command to put it in the command bar.
+The **Command history** tab lists commands that DVSynq sent or ran for you: from the command bar, Brain, Kubernetes, snippets, Transfer and the command line. It shows the host and exit code. Click a command to put it in the command bar. What you type directly into a terminal is not recorded.
+
+The [box at the top](getting-started.md#the-box-at-the-top) finds these commands too. Type `/` and a word, such as `/nginx`, and Enter puts the command at your prompt. Commands with several lines and file transfers are only in this tab.
 
 ![Command history with commands from Brain, Kubernetes and Transfer](images/command-history.webp)
 
