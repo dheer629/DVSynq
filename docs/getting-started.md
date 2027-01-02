@@ -13,7 +13,7 @@ DVSynq runs on 64-bit Windows. Download one of these from the [latest release](h
 Compare the hash of your download with its line in `SHA256SUMS.txt` before you open it:
 
 ```powershell
-Get-FileHash .\DVSynq-Setup-1.15.1.exe -Algorithm SHA256
+Get-FileHash .\DVSynq-Setup-1.16.0.exe -Algorithm SHA256
 ```
 
 The builds are not code-signed, so Windows may show a SmartScreen warning.
@@ -71,13 +71,28 @@ Rest the mouse on a button, a field, an option or a menu entry. A small box says
 
 | Type | You get |
 |---|---|
-| `web-01` | The session or the open tab with that name |
-| `user@host`, `telnet://host:23` | A connection. The second line also saves it as a session. |
-| `pod logs`, `check port` | Commands from the [library](devops-tools.md#command-library), filled in from your screen, and your own commands |
+| `web-01`, or `lw1` for `lon-web-01` | The session or the open tab with that name |
+| `user@host`, `telnet://host:23` | A connection. The second line also saves it as a session |
+| `London` | All sessions of a folder. Enter shows what you can do with them, for example connect to all |
+| `pod logs`, `check port` | Commands from the [library](devops-tools.md#command-library), filled in from your screen, your own commands, and commands you sent before |
 | `screenshot`, `compare`, `theme` | Any feature, by its name or by what it does |
+| `scrollback`, `font size` | One single setting. Enter opens Settings at this place |
 | `? why is the disk full` | An answer from Brain |
 
-Choose with **↑** and **↓**, press Enter, or leave with **Esc**. The coloured dot shows whether a command only reads (green) or can change (orange) or destroy something (red). Nothing you choose here runs on a server by itself: a command opens filled in or stands at your prompt, and you press Enter there. A saved command with several lines asks first.
+| Key | What it does |
+|---|---|
+| **↑** **↓**, **Enter** | Choose a line and use it. The line at the bottom shows the whole command and says what Enter does |
+| **→** at the end of the text, or the small **›** | What else you can do: change a session, open its files, copy a command. **←** goes back |
+| `@`  `/`  `>` at the start | Only hosts, only commands, or only features and settings. The buttons at the top do the same |
+| **Esc** | Empties the box, then goes back to the terminal |
+
+![Right arrow on a session: change it, its tunnels, copy it as an ssh command](images/box-more.webp)
+
+**Typing mistakes** are no problem: `kuberntes` finds Kubernetes. With host names the box is careful. It never takes another number for a mistake, and if it only guesses a host, Enter does not open it.
+
+**It learns what you use.** What you choose often comes first, and the empty box shows what you used last. This list has only names of entries and stays on your PC. Addresses and questions are not kept in it. To empty it, type `forget`.
+
+The coloured dot shows whether a command only reads (green) or can change (orange) or destroy something (red). Nothing you choose here runs on a server by itself: a command opens filled in or stands at your prompt, and you press Enter there. A saved command with several lines asks first.
 
 ![The six menus, with the key of every entry](images/menus.webp)
 

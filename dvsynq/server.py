@@ -2104,6 +2104,22 @@ def build_app(core: App) -> web.Application:
         tmp.replace(f)
         return J({"ok": True})
 
+    async def box_used(req):
+        """What was chosen in the box at the top, and how often: only names of entries, only on this PC."""
+        from . import safefile
+        f = core.store.root / "box.json"
+        if req.method == "GET":
+            try:
+                return J({"used": json.loads(await io(lambda: f.read_text("utf-8")))})
+            except (OSError, ValueError):
+                return J({"used": {}})
+        d = (await body(req)).get("used")
+        if not isinstance(d, dict) or not all(isinstance(v, list) and len(v) == 2 and all(type(x) in (int, float) for x in v) for v in d.values()):
+            raise ValueError("used: name to [how often, when]")
+        keep = dict(sorted(d.items(), key=lambda kv: kv[1][1], reverse=True)[:300])
+        await io(lambda: safefile.write(f, json.dumps({str(k)[:200]: v for k, v in keep.items()}, ensure_ascii=False)))
+        return J({"ok": True})
+
     async def ws_handler(req):
         ws = web.WebSocketResponse(heartbeat=25, max_msg_size=64 * 1024 * 1024, compress=False)     # stays on this PC: nothing to gain
         await ws.prepare(req)
@@ -2409,6 +2425,8 @@ def build_app(core: App) -> web.Application:
     r.add_get("/oauth/openrouter/callback/{state}", or_callback)
     r.add_get("/api/ui_layout", ui_layout)
     r.add_post("/api/ui_layout", ui_layout)
+    r.add_get("/api/box", box_used)
+    r.add_post("/api/box", box_used)
     r.add_get("/api/logs", logs_get)
     r.add_get("/api/logs/{name}", logs_get)
     r.add_post("/api/kube/{tid}", kube_post)

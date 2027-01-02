@@ -51,7 +51,7 @@
 
 ## TC-190 Tunnel Doctor on real hardened sshd (AllowTcpForwarding no)
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -70,7 +70,7 @@
 
 ## TC-191 Tunnel Doctor: port in use -> Apply fix
 
-**✅ Passed** · 3.0 s
+**✅ Passed** · 2.9 s
 
 **Steps**
 
@@ -1006,7 +1006,7 @@
 
 ## TC-236 Open session: forwards list, Check tunnels now, delete a tunnel, export
 
-**✅ Passed** · 11.1 s
+**✅ Passed** · 11.0 s
 
 **Steps**
 

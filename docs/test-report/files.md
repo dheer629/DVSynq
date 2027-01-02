@@ -221,7 +221,7 @@
 
 ## TC-186 Transfer panel: Up, path box, drop files, Ctrl+S in the editor
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 

@@ -37,7 +37,7 @@
 
 ## TC-127 Terminal fits above the command bar (no hidden last line)
 
-**✅ Passed** · 3.4 s
+**✅ Passed** · 3.3 s
 
 **Steps**
 
@@ -73,7 +73,7 @@
 
 ## TC-129 Tab menu: every entry
 
-**✅ Passed** · 10.8 s
+**✅ Passed** · 10.7 s
 
 **Steps**
 
@@ -102,7 +102,7 @@
 
 ## TC-130 Terminal menu: every entry, right-click paste
 
-**✅ Passed** · 7.5 s
+**✅ Passed** · 7.2 s
 
 **Steps**
 
@@ -293,7 +293,7 @@
 
 ## TC-139 Windows search shortcuts in a terminal and scratch copy
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -362,7 +362,7 @@
 
 ## TC-143 Mark all + bookmarks (Ctrl+F2 / F2)
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -416,7 +416,7 @@
 
 ## TC-146 Regex tester + save / copy output
 
-**✅ Passed** · 1.3 s
+**✅ Passed** · 1.2 s
 
 **Steps**
 
@@ -587,7 +587,7 @@
 
 ## TC-155 Filter, compare, text and colour windows: every button
 
-**✅ Passed** · 6.0 s
+**✅ Passed** · 5.8 s
 
 **Steps**
 

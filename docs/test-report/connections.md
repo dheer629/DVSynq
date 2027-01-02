@@ -38,7 +38,7 @@
 
 ## TC-113 Quick connect understands host, port and ssh command forms
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -107,7 +107,7 @@
 
 ## TC-117 Local shell
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -201,7 +201,7 @@
 
 ## TC-122 Automatic reconnect after the server drops the connection
 
-**✅ Passed** · 3.5 s
+**✅ Passed** · 3.4 s
 
 **Steps**
 
@@ -218,7 +218,7 @@
 
 ## TC-123 Duplicate tab + reconnect
 
-**✅ Passed** · 5.4 s
+**✅ Passed** · 5.5 s
 
 **Steps**
 

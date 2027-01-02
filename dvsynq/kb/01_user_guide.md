@@ -7,6 +7,9 @@ and Brain, an AI assistant that asks before every command. The window shows sess
 Type a host (`user@host:port`), a command (`pod logs`), a document, or what you want to do (`screenshot`, `compare`, `theme`). Up and Down choose, Enter opens,
 Esc goes back to the terminal. `?` at the start asks Brain. The dot shows the colour of a command: green only reads, orange can change, red can destroy.
 Nothing chosen here runs on a server by itself: a library command opens filled in, a saved command is typed at the prompt, and you press Enter there. A saved command with several lines is shown first and asks.
+It finds single settings too (`scrollback`), commands you sent before, whole folders, and words with typing mistakes. `lw1` finds lon-web-01.
+Start with `@` for hosts only, `/` for commands, `>` for features and settings. The right arrow shows what else you can do with the chosen line, the left arrow goes back.
+What you use often comes first. That list stays on this PC; type `forget` to empty it.
 Features that are in no menu are found here too. Help (F1) → All features lists every one of them.
 
 ## Tab colours

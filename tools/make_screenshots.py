@@ -982,6 +982,16 @@ Check that payments work.
             await nap(0.8)
             await save("box")
             await pg.keyboard.press("Escape")
+            for name, q, keys in (("box-more", "osl-db-01", ["ArrowRight"]), ("box-typo", "kuberntes", []), ("box-setting", ">font", [])):
+                await pg.keyboard.press("Control+A")
+                await pg.keyboard.type(q, delay=20)
+                for k in keys:
+                    await pg.keyboard.press(k)
+                await nap(0.8)
+                await save(name, ".omni", 46)
+            await js("Omni.hide()")
+            await js("Omni.open('')")
+            await nap(0.3)
             await pg.keyboard.press("Escape")
             await js("settingsDlg()")
             await nap(0.5)

@@ -1,6 +1,6 @@
 # Screenshots
 
-All 120 pictures of DVSynq 1.15.1 They are taken from the running program with an invented company. Cluster data and AI answers are samples.
+All 123 pictures show DVSynq 1.16. They are taken from the running program with an invented company. Cluster data and AI answers are samples.
 
 Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Terminal](#terminal) · [Several hosts](#several-hosts) · [DevOps tools](#devops-tools) · [Kubernetes and monitoring](#kubernetes-and-monitoring) · [Tunnels and files](#tunnels-and-files) · [Brain, the AI assistant](#brain-the-ai-assistant) · [Knowledge and documents](#knowledge-and-documents) · [Automation](#automation) · [Settings and look](#settings-and-look) · [Help](#help)
 
@@ -29,6 +29,18 @@ Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Term
 **The box with commands, actions and documents for "pod logs"**
 
 ![The box with commands, actions and documents for "pod logs"](images/box.webp)
+
+**Right arrow on a session: change it, its tunnels, copy it as an ssh command**
+
+![Right arrow on a session: change it, its tunnels, copy it as an ssh command](images/box-more.webp)
+
+**Only features and settings**
+
+![Only features and settings](images/box-setting.webp)
+
+**A typing mistake still finds it**
+
+![A typing mistake still finds it](images/box-typo.webp)
 
 ## Sessions
 

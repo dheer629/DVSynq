@@ -25,7 +25,7 @@
 
 ## TC-319 Futuristic look: no line, click or text is hidden
 
-**✅ Passed** · 3.6 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -46,7 +46,7 @@
 
 ## TC-320 Futuristic look: large output is as quick as before
 
-**✅ Passed** · 9.3 s
+**✅ Passed** · 9.6 s
 
 **Steps**
 
@@ -55,13 +55,13 @@
 
 **Checked results**
 
-- ✅ 3 MB of output: 1.19 s with the look, 1.17 s without
+- ✅ 3 MB of output: 1.26 s with the look, 1.13 s without
 
 ![TC-320: Futuristic look: large output is as quick as before](images/tc-320.webp)
 
 ## TC-321 Futuristic look: on, off, themes and high contrast
 
-**✅ Passed** · 8.0 s
+**✅ Passed** · 8.3 s
 
 **Steps**
 
@@ -132,7 +132,7 @@
 
 ## TC-324 Info line: a click leads to the next step
 
-**✅ Passed** · 4.9 s
+**✅ Passed** · 4.8 s
 
 **Steps**
 
@@ -159,7 +159,7 @@
 
 ## TC-325 Info line: narrow windows, split view and tab tooltip
 
-**✅ Passed** · 8.2 s
+**✅ Passed** · 8.1 s
 
 **Steps**
 

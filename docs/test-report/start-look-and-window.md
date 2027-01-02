@@ -765,7 +765,7 @@
 
 ## TC-043 Menu File: every entry
 
-**✅ Passed** · 7.1 s
+**✅ Passed** · 6.7 s
 
 **Steps**
 
@@ -791,7 +791,7 @@
 
 ## TC-044 Menu Edit: every entry
 
-**✅ Passed** · 8.5 s
+**✅ Passed** · 7.3 s
 
 **Steps**
 
@@ -818,7 +818,7 @@
 
 ## TC-045 Menu Session: every entry
 
-**✅ Passed** · 9.1 s
+**✅ Passed** · 8.4 s
 
 **Steps**
 
@@ -846,7 +846,7 @@
 
 ## TC-046 Menu View: every entry
 
-**✅ Passed** · 17.9 s
+**✅ Passed** · 17.6 s
 
 **Steps**
 
@@ -894,7 +894,7 @@
 
 ## TC-047 Menu Tools: every entry
 
-**✅ Passed** · 23.3 s
+**✅ Passed** · 23.2 s
 
 **Steps**
 
@@ -950,7 +950,7 @@
 
 ## TC-048 Menu AI: every entry
 
-**✅ Passed** · 4.5 s
+**✅ Passed** · 4.1 s
 
 **Steps**
 
@@ -971,7 +971,7 @@
 
 ## TC-049 Menu Window: every entry
 
-**✅ Passed** · 10.6 s
+**✅ Passed** · 9.8 s
 
 **Steps**
 
@@ -1009,7 +1009,7 @@
 
 ## TC-050 Menu Help: every entry
 
-**✅ Passed** · 16.0 s
+**✅ Passed** · 15.8 s
 
 **Steps**
 
@@ -1075,7 +1075,7 @@
 
 **Checked results**
 
-- ✅ all 115 actions of the running app were used, from a menu or from the box
+- ✅ all 116 actions of the running app were used, from a menu or from the box
 
 ## TC-053 Command palette (Ctrl+Shift+P)
 
@@ -1096,7 +1096,7 @@
 
 ## TC-054 Command palette: every entry runs
 
-**✅ Passed** · 21.3 s
+**✅ Passed** · 25.1 s
 
 **Steps**
 
@@ -1109,7 +1109,7 @@
 
 - ✅ the box knows sessions, open tabs, actions, commands, documents, layouts, themes and panels
 - ✅ the entry turns AI off
-- ✅ 211 entries run without an error
+- ✅ 263 entries run without an error
 - ✅ typing 'nord window' and Enter
 - ✅ typing 'dvsynq brand window' and Enter
 - ✅ a session opens from the palette
@@ -1134,7 +1134,7 @@
 
 ## TC-056 Keyboard shortcuts: every one in the shortcut list
 
-**✅ Passed** · 31.2 s
+**✅ Passed** · 30.6 s
 
 **Steps**
 
@@ -1214,7 +1214,7 @@
 
 ## TC-058 Quick-access toolbar: every button and the search results buttons
 
-**✅ Passed** · 7.4 s
+**✅ Passed** · 7.3 s
 
 **Steps**
 
@@ -1249,7 +1249,7 @@
 
 ## TC-059 The window loses its connection to DVSynq
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 

@@ -17,6 +17,7 @@ Your data is in `%APPDATA%\DVSynq`. **Help → Open data and log folder** opens 
 | `agent\` | Conversations with Brain |
 | `backups\` | Configuration saved before each import |
 | `backups\auto\` | The last saved copy of sessions, settings, passwords and lists, and one copy for each of the last seven days with a change (not of passwords) |
+| `box.json` | What you choose often in the box at the top: names of entries only |
 | `logs\crash.log` | Errors of the program itself. They are not sent to anybody |
 
 **Logon actions, startup commands and notes of a session are stored readable** in `sessions.json`. Do not put a password there. Save it in the session or in the credential vault.

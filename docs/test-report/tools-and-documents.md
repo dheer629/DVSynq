@@ -4,7 +4,7 @@
 
 ## TC-242 Network tools: port scan with banners
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -19,7 +19,7 @@
 
 ## TC-243 Network tools: all six, and no command injection
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -79,7 +79,7 @@
 
 ## TC-246 Text workbench: every tool with a known result
 
-**✅ Passed** · 3.3 s
+**✅ Passed** · 3.4 s
 
 **Steps**
 
@@ -127,7 +127,7 @@
 
 ## TC-248 MOP generator (txt / pdf / html / md) + Documents panel
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 

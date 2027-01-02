@@ -445,6 +445,16 @@ dvsynq|CLI: dvsynq history|Run dvsynq history and dvsynq config
 dvsynq|CLI: every other option|Run each command with each of its other options;Attach a file to a question;Stop dvsynq monitor --watch with Ctrl+C;Export and import with right, wrong and no passphrase
 
 [Slim window]
+box|Three hosts, one terminal|Save three hosts in two folders;Open one;Send four commands before
+box|Typing mistakes and short forms|Type six words with a mistake;Type a host with a mistake and a host with another number;Type lw2 for lon-web-02
+box|It learns what you use|Open Session logs three times;Look at the order and at the empty box;Open a second window;Choose Forget what the box has learned
+box|Only hosts, only commands|Start with @, / and >;Click Commands and All;Look for a name that is made of code
+box|Every single setting|Look for five settings and press Enter;Go to each setting of the list;Turn AI off
+box|Commands you sent before|Look for an old command;Read the line below;Press Enter and read the prompt
+box|More than one thing to do|Press the right arrow on a session and on a command;Copy the ssh command;Go back with the left arrow and Escape;Use the mouse
+box|All hosts of a folder|Look for a folder;Press Enter once and then again
+box|Plain words instead of brackets|Look at a saved command with choices;Read its colour and the line below
+box|Corner cases of the better box|Search 5,000 sessions;Type strange signs and 3,000 letters;Use small and large windows;Damage the list of habits
 slim|The default window has few controls|Start a new installation;Count the buttons and fields;Open two sessions and count again
 slim|Start on a slow PC|Let one script after the other arrive late;Check that the window starts each time
 slim|The box finds hosts, commands and actions|Press Ctrl+Shift+P and Ctrl+T in a terminal;Search 14 things by name or by purpose;Press Escape;Click elsewhere

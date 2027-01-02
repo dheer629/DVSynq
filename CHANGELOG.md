@@ -2,6 +2,21 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.16.0 (2027-01-02)
+
+**The box at the top can do much more.** Ctrl + Shift + P, as before.
+
+- **Typing mistakes:** `kuberntes` finds Kubernetes. `lw1` finds lon-web-01. With hosts it is careful: another number is never taken for a mistake, and Enter does not open a host that it only guessed.
+- **Every single setting:** type `scrollback` or `font size`. Enter opens Settings at this place.
+- **Commands you sent before**, and **whole folders**: see first what you can do, then connect to all.
+- **More than one thing to do:** the right arrow on a line changes a session, opens its files, copies a command and more.
+- **It learns:** what you use often comes first, and the empty box shows what you used last. Only names, only on your PC. `forget` empties the list.
+- **Only hosts, commands or features:** start with `@`, `/` or `>`, or click.
+- **The last line** shows the whole command, where it goes and what Enter does.
+- Saved commands show `<namespace>` instead of `{{namespace:a|b}}`, with the colour of their worst choice.
+
+As before, nothing chosen here runs on a server by itself.
+
 ## 1.15.1 (2027-01-01)
 
 **Correction:** the menu entry that 1.15.0 announced.

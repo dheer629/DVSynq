@@ -1,6 +1,6 @@
 # DVSynq AI documentation
 
-Start with [Getting started](getting-started.md) if DVSynq is new to you. Every guide is also in the [PDF](releases/DVSynq-User-Guide-1.15.1.pdf).
+Start with [Getting started](getting-started.md) if DVSynq is new to you. Every guide is also in the [PDF](releases/DVSynq-User-Guide-1.16.0.pdf).
 
 ## Guides
 
@@ -25,7 +25,7 @@ Start with [Getting started](getting-started.md) if DVSynq is new to you. Every 
 |---|---|
 | [Command line](command-line.md) | The `dvsynq` command |
 | [Keyboard shortcuts](keyboard-shortcuts.md) | Every shortcut, and how to use every button with the keyboard |
-| [Screenshots](screenshots.md) | All 120 pictures on one page |
+| [Screenshots](screenshots.md) | All 123 pictures on one page |
 | [Files and settings](files-and-settings.md) | Where data is stored, how it is protected, and what happens to a damaged file |
 | [Troubleshooting](troubleshooting.md) | Symptoms and what to do |
 
@@ -38,7 +38,7 @@ Start with [Getting started](getting-started.md) if DVSynq is new to you. Every 
 | [Check with real data](real-data-check.md) | Results with real outputs, logs, commands and questions |
 | [Performance](performance.md) | How quick DVSynq is, and how to measure it |
 | [Testing](testing.md) | How to run the tests, and the kit that checks DVSynq on your PC |
-| [Validation of 1.15.1](validation.md) | What was checked, what was found and corrected, what was not tested |
+| [Validation of 1.16.0](validation.md) | What was checked, what was found and corrected, what was not tested |
 | [Contributing](../CONTRIBUTING.md) | Building from source, project layout, releases |
 | [Security and privacy](../SECURITY.md) | Secrets, approvals, data sent to AI, reporting a vulnerability |
 

@@ -2,9 +2,9 @@
 
 [Test report](README.md) · 6 test cases
 
-## TC-480 Every address, every kind of nonsense
+## TC-490 Every address, every kind of nonsense
 
-**✅ Passed** · 11.8 s
+**✅ Passed** · 12.0 s
 
 **Steps**
 
@@ -14,7 +14,7 @@
 
 **Checked results**
 
-- ✅ 103 addresses, 1510 wrong requests: each one is answered
+- ✅ 105 addresses, 1533 wrong requests: each one is answered
 - ✅ none takes longer than 12 s
 - ✅ none breaks the program or gives a file away
 - ✅ none makes it write outside of its folders
@@ -23,9 +23,9 @@
 - ✅ afterwards the program still works
 - ✅ without the token every address of the program is closed
 
-![TC-480: Every address, every kind of nonsense](images/tc-480.webp)
+![TC-490: Every address, every kind of nonsense](images/tc-490.webp)
 
-## TC-481 Addresses that only scripts and browsers use
+## TC-491 Addresses that only scripts and browsers use
 
 **✅ Passed** · 1.1 s
 
@@ -48,9 +48,9 @@
 - ✅ the sign-in of OpenRouter: an address with a challenge, no secret in it
 - ✅ the Windows file window on another system: said in words
 
-![TC-481: Addresses that only scripts and browsers use](images/tc-481.webp)
+![TC-491: Addresses that only scripts and browsers use](images/tc-491.webp)
 
-## TC-482 Docks, dividers and the facts on the tabs
+## TC-492 Docks, dividers and the facts on the tabs
 
 **✅ Passed** · 1.1 s
 
@@ -74,9 +74,9 @@
 - ✅ a fact is taken off the tabs
 - ✅ Show everything
 
-![TC-482: Docks, dividers and the facts on the tabs](images/tc-482.webp)
+![TC-492: Docks, dividers and the facts on the tabs](images/tc-492.webp)
 
-## TC-483 Command library and the table of an output
+## TC-493 Command library and the table of an output
 
 **✅ Passed** · 3.1 s
 
@@ -95,9 +95,9 @@
 - ✅ table: Copy as JSON
 - ✅ table: Save as CSV, readable by Excel
 
-![TC-483: Command library and the table of an output](images/tc-483.webp)
+![TC-493: Command library and the table of an output](images/tc-493.webp)
 
-## TC-484 Files dropped on the windows that check them
+## TC-494 Files dropped on the windows that check them
 
 **✅ Passed** · 4.4 s
 
@@ -113,11 +113,11 @@
 - ✅ with the version before: the change that Kubernetes refuses
 - ✅ a procedure dropped on the validator is checked
 
-![TC-484: Files dropped on the windows that check them](images/tc-484.webp)
+![TC-494: Files dropped on the windows that check them](images/tc-494.webp)
 
-## TC-485 Ctrl+S in windows, regex tester, this PC in Transfer
+## TC-495 Ctrl+S in windows, regex tester, this PC in Transfer
 
-**✅ Passed** · 4.7 s
+**✅ Passed** · 4.6 s
 
 **Steps**
 
@@ -134,4 +134,4 @@
 - ✅ a path that is not there: said in the list
 - ✅ a place from the list
 
-![TC-485: Ctrl+S in windows, regex tester, this PC in Transfer](images/tc-485.webp)
+![TC-495: Ctrl+S in windows, regex tester, this PC in Transfer](images/tc-495.webp)

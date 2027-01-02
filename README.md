@@ -38,7 +38,14 @@ The window shows sessions, terminals and one box. Everything else appears when y
 
 ![The box at the top with commands, actions and documents for "pod logs"](docs/images/box.webp)
 
-Type a host, a command or what you want to do. The box finds your sessions, open tabs, 160 DevOps commands, your own commands, your documents and every feature. It opens things. It never runs a command on a server by itself.
+Type a host, a command or what you want to do.
+
+- **It finds everything:** sessions, whole folders, 160 DevOps commands, your own commands and those you sent before, documents, every feature and every single setting. Also with typing mistakes, and `lw1` is enough for `lon-web-01`.
+- **It learns:** what you use often comes first. The list stays on your PC.
+- **It says what will happen:** the last line shows the whole command and where it goes. **→** shows what else you can do.
+- **It never runs a command on a server by itself.** You press Enter in the terminal.
+
+[All it can do](docs/getting-started.md#the-box-at-the-top)
 
 ## You approve every command
 
@@ -64,7 +71,7 @@ Type a host, a command or what you want to do. The box finds your sessions, open
 2. Compare the file with `SHA256SUMS.txt` from the same release:
 
    ```powershell
-   Get-FileHash .\DVSynq-Setup-1.15.1.exe -Algorithm SHA256
+   Get-FileHash .\DVSynq-Setup-1.16.0.exe -Algorithm SHA256
    ```
 
 3. Start DVSynq, type `user@host` in the box at the top and press Enter.
@@ -82,11 +89,11 @@ The builds are not code-signed, so Windows may show a SmartScreen warning. **Hel
 | ![Kubernetes health sweep next to the terminal](docs/images/kube-health.webp) | ![The same workspace in the light theme](docs/images/theme-light.webp) |
 | Kubernetes health sweep | Light theme, one of 23 |
 
-[All 120 screenshots on one page](docs/screenshots.md). They show the current version with an invented demo company. Cluster data and AI answers are samples.
+[All 123 screenshots on one page](docs/screenshots.md). They show the current version with an invented demo company. Cluster data and AI answers are samples.
 
 ## Tested
 
-The [test report](docs/test-report/README.md) lists every feature and each of the 485 test cases, with steps, checked results and pictures. [Check with real data](docs/real-data-check.md) has the results with real outputs, logs and commands. [Performance](docs/performance.md) has the measurements. To check DVSynq on your own PC, use the [validation kit](docs/testing.md#on-your-own-windows-pc) beside each release.
+The [test report](docs/test-report/README.md) lists every feature and each of the 495 test cases, with steps, checked results and pictures. [Check with real data](docs/real-data-check.md) has the results with real outputs, logs and commands. [Performance](docs/performance.md) has the measurements. To check DVSynq on your own PC, use the [validation kit](docs/testing.md#on-your-own-windows-pc) beside each release.
 
 ## Command line
 

@@ -816,6 +816,8 @@ async def run(out: Path, only: str = ""):
             await menu_item("", "Ask Brain about the search results")
             S(r, "Ask Brain about the search results", await until(lambda: len(model.requests) > k and "quota" in str(model.requests[-1]), 8), await toast_text())
             await js("toggleBar('hotbar')")
+            await menu_item("", "Forget what the box has learned")
+            S(r, "Forget what the box has learned", await until(lambda: js("[...document.querySelectorAll('.toast')].some(x => x.innerText.includes('from the beginning'))")), await toast_text())
             n = len(core.tabs.tabs)
             await menu_item("", "Local shell")
             S(r, "Local shell opens a tab or says why not", await until(lambda: len(core.tabs.tabs) > n, 6) or await toast_text(), await toast_text())

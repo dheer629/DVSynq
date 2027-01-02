@@ -2,7 +2,7 @@
 
 [Test report](README.md) · 8 test cases
 
-## TC-472 A move to a new PC
+## TC-482 A move to a new PC
 
 **✅ Passed** · 7.2 s
 
@@ -27,9 +27,9 @@
 - ✅ a session opens with the password that moved, without a question
 - ✅ and its tunnel carries data
 
-![TC-472: A move to a new PC](images/tc-472.webp)
+![TC-482: A move to a new PC](images/tc-482.webp)
 
-## TC-473 A change at night, from the plan to the report
+## TC-483 A change at night, from the plan to the report
 
 **✅ Passed** · 5.6 s
 
@@ -57,9 +57,9 @@
 - ✅ each tab wrote its session log
 - ✅ the report is found in the knowledge base
 
-![TC-473: A change at night, from the plan to the report](images/tc-473.webp)
+![TC-483: A change at night, from the plan to the report](images/tc-483.webp)
 
-## TC-474 Ended hard while it writes
+## TC-484 Ended hard while it writes
 
 **✅ Passed** · 18.2 s
 
@@ -77,9 +77,9 @@
 - ✅ a second copy on the same folder sees the same sessions
 - ✅ the first copy goes on
 
-![TC-474: Ended hard while it writes](images/tc-474.webp)
+![TC-484: Ended hard while it writes](images/tc-484.webp)
 
-## TC-475 A full disk
+## TC-485 A full disk
 
 **✅ Passed** · 3.8 s
 
@@ -103,9 +103,9 @@
 - ✅ the session that could not be saved is not half there
 - ✅ after a new start all is there
 
-![TC-475: A full disk](images/tc-475.webp)
+![TC-485: A full disk](images/tc-485.webp)
 
-## TC-476 A bad line and a server that restarts
+## TC-486 A bad line and a server that restarts
 
 **✅ Passed** · 32.3 s
 
@@ -133,9 +133,9 @@
 - ✅ with the rights of the old file, and nothing left beside it
 - ✅ a download that was cut: the same
 
-![TC-476: A bad line and a server that restarts](images/tc-476.webp)
+![TC-486: A bad line and a server that restarts](images/tc-486.webp)
 
-## TC-477 Two windows
+## TC-487 Two windows
 
 **✅ Passed** · 3.8 s
 
@@ -156,9 +156,9 @@
 - ✅ one window closed: the other one goes on
 - ✅ loaded again: the terminal and its text are back
 
-![TC-477: Two windows](images/tc-477.webp)
+![TC-487: Two windows](images/tc-487.webp)
 
-## TC-478 5,000 sessions and 30 busy terminals
+## TC-488 5,000 sessions and 30 busy terminals
 
 **✅ Passed** · 31.3 s
 
@@ -180,9 +180,9 @@
 - ✅ memory of the program: 153 MB
 - ✅ all closed
 
-![TC-478: 5,000 sessions and 30 busy terminals](images/tc-478.webp)
+![TC-488: 5,000 sessions and 30 busy terminals](images/tc-488.webp)
 
-## TC-479 Names in every script
+## TC-489 Names in every script
 
 **✅ Passed** · 17.9 s
 
@@ -202,4 +202,4 @@
 - ✅ the filter finds every script
 - ✅ after a new start they are unchanged
 
-![TC-479: Names in every script](images/tc-479.webp)
+![TC-489: Names in every script](images/tc-489.webp)

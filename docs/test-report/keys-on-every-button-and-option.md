@@ -4,7 +4,7 @@
 
 ## TC-060 Menus: an underlined letter on every entry
 
-**✅ Passed** · 5.8 s
+**✅ Passed** · 5.9 s
 
 **Steps**
 
@@ -48,7 +48,7 @@
 
 ## TC-061 Right-click menus: an underlined letter on every entry
 
-**✅ Passed** · 5.5 s
+**✅ Passed** · 5.6 s
 
 **Steps**
 
@@ -89,7 +89,7 @@
 
 ## TC-062 Menus and key tips never type into the terminal
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.4 s
 
 **Steps**
 
@@ -114,7 +114,7 @@
 
 ## TC-063 Alt: a key on every button and field
 
-**✅ Passed** · 6.0 s
+**✅ Passed** · 6.1 s
 
 **Steps**
 
@@ -144,7 +144,7 @@
 
 ## TC-064 Alt in dialogs: a key on every option
 
-**✅ Passed** · 9.5 s
+**✅ Passed** · 9.8 s
 
 **Steps**
 
@@ -283,7 +283,7 @@
 
 ## TC-068 File lists with the keys of Windows Explorer
 
-**✅ Passed** · 9.8 s
+**✅ Passed** · 9.9 s
 
 **Steps**
 
@@ -334,7 +334,7 @@
 
 ## TC-070 F5, F6, F10, F11, Shift+F10, menu key, scrolling
 
-**✅ Passed** · 8.0 s
+**✅ Passed** · 8.1 s
 
 **Steps**
 
@@ -359,7 +359,7 @@
 
 ## TC-071 Print, save as, close and reopen
 
-**✅ Passed** · 4.0 s
+**✅ Passed** · 4.1 s
 
 **Steps**
 
@@ -381,7 +381,7 @@
 
 ## TC-072 Keys are readable in every theme
 
-**✅ Passed** · 12.5 s
+**✅ Passed** · 12.6 s
 
 **Steps**
 
@@ -396,7 +396,7 @@
 
 ## TC-073 Every shortcut does what it did before
 
-**✅ Passed** · 103.4 s
+**✅ Passed** · 103.8 s
 
 **Steps**
 

@@ -175,7 +175,7 @@
 
 ## TC-165 Collect, Pulse and history: every button
 
-**✅ Passed** · 4.2 s
+**✅ Passed** · 4.1 s
 
 **Steps**
 

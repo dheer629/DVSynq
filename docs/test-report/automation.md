@@ -71,7 +71,7 @@
 
 ## TC-170 Snippet menu: every entry; delete a macro
 
-**✅ Passed** · 5.9 s
+**✅ Passed** · 6.0 s
 
 **Steps**
 
@@ -96,7 +96,7 @@
 
 ## TC-171 Macro record + replay
 
-**✅ Passed** · 4.3 s
+**✅ Passed** · 4.2 s
 
 **Steps**
 

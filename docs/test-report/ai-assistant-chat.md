@@ -314,7 +314,7 @@
 
 ## TC-301 AI chat attachments: image, log, PDF, XLSX, ZIP, terminal capture
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 4.5 s
 
 **Steps**
 
@@ -384,7 +384,7 @@
 
 ## TC-305 Chat: drop, paste and remove files, copy, regenerate, MOP, save
 
-**✅ Passed** · 3.2 s
+**✅ Passed** · 3.1 s
 
 **Steps**
 
