@@ -226,13 +226,16 @@ const Omni = (() => {
     }).catch(() => { /* engine restarting: without them */ });
   }
   function hide() { list.hidden = true; deep = null; seq++; box.setAttribute("aria-expanded", "false"); box.removeAttribute("aria-activedescendant"); }
+  let settle = 0;
+  // Who chooses or leaves before the box has settled does not want it again. On the window: other parts of the program see Escape before the box does.
+  window.addEventListener("keydown", e => { if (e.target === box && (e.key === "Enter" || e.key === "Escape")) clearTimeout(settle); }, true);
   function open(text) {
     if (!S.state || $("#modal-root .overlay")) return;
     if (document.activeElement !== box) back = document.activeElement;
     if (text !== undefined) box.value = text;
     $("#ctxmenu").classList.add("hidden");
     box.focus(); box.select(); show();
-    setTimeout(() => { if (document.activeElement !== box) { box.focus(); show(); } }, 0);               // opened from inside a terminal: after its key handler
+    clearTimeout(settle); settle = setTimeout(() => { if (document.activeElement !== box) { box.focus(); show(); } }, 0);               // opened from inside a terminal: after its key handler
   }
   function leave() { hide(); box.value = ""; const t = curTab(); if (t) t.term.focus(); else if (back?.isConnected) back.focus(); back = null; }
   function choose(n) { const i = cur[n]; if (!i) return toast(box.value.includes("@") ? "Use user@host:port" : "Nothing found for this. Try another word, or user@host.", "warn"); if (i.ask && !deep) { learn(i); return dive(n); } learn(deep ? { kind: "More" } : i); const t = curTab(); hide(); box.value = ""; box.blur(); if (t && i.kind !== "Connect") t.term.focus(); i.fn(); }
@@ -263,7 +266,7 @@ const Omni = (() => {
   wrap.onsubmit = e => {                                                     // the Connect button of the full toolbar
     e.preventDefault();
     const v = box.value.trim(); if (!v && proto() !== "local") return open();
-    const save = $("#qc-save").checked; hide(); box.value = ""; connect(v, save);
+    const save = $("#qc-save").checked; clearTimeout(settle); hide(); box.value = ""; connect(v, save);
   };
   return { open, hide, items, forget, find: q => { all = items(); return find(q); } };
 })();

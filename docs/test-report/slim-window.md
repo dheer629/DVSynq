@@ -4,7 +4,7 @@
 
 ## TC-395 Three hosts, one terminal, four old commands
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -46,7 +46,7 @@
 
 ## TC-397 It learns what you use, and forgets it when you say so
 
-**✅ Passed** · 5.2 s
+**✅ Passed** · 5.1 s
 
 **Steps**
 
@@ -68,7 +68,7 @@
 
 ## TC-398 Only hosts, only commands, only features
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -90,7 +90,7 @@
 
 ## TC-399 Every single setting is in the box
 
-**✅ Passed** · 10.1 s
+**✅ Passed** · 10.2 s
 
 **Steps**
 
@@ -195,7 +195,7 @@
 
 ## TC-404 Corner cases of the better box
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 3.0 s
 
 **Steps**
 
@@ -210,6 +210,8 @@
 - ✅ strange input never breaks it
 - ✅ 1024x640: list and last line are inside the window
 - ✅ 1920x1080: list and last line are inside the window
+- ✅ Enter sooner than the box has settled, as on a busy PC: it stays closed
+- ✅ Escape sooner than the box has settled, as on a busy PC: it stays closed
 - ✅ a damaged list of habits: the box works without it
 - ✅ nothing was asked from Brain, nothing ran
 
@@ -469,7 +471,7 @@
 
 ## TC-415 Small and large windows
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -507,7 +509,7 @@
 
 ## TC-417 Corner cases of the box and the slim view
 
-**✅ Passed** · 12.9 s
+**✅ Passed** · 12.7 s
 
 **Steps**
 
@@ -545,7 +547,7 @@
 
 ## TC-418 Every name of version 1.1.56 finds its feature
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -1175,7 +1177,7 @@
 
 ## TC-447 Every option of every window has a help text
 
-**✅ Passed** · 31.5 s
+**✅ Passed** · 31.4 s
 
 **Steps**
 
@@ -1191,7 +1193,7 @@
 
 ## TC-448 Bars, panels and menus
 
-**✅ Passed** · 6.4 s
+**✅ Passed** · 6.3 s
 
 **Steps**
 

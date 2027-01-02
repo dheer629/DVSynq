@@ -478,7 +478,7 @@ OK: Alt+T, tools: every letter runs its own entry
 OK: Alt+T, tools: the letter is part of the name
 OK: Alt+H, help: each of 6 entries has its own underlined letter
 OK: Alt+H, help: every letter runs its own entry
-OK: Alt+H, help: the letter is part of the name",PASS,5.9
+OK: Alt+H, help: the letter is part of the name",PASS,5.7
 TC-061,Keys on every button and option,Right-click menus: an underlined letter on every entry,"1. Open eight right-click and button menus
 2. Type the letter of every entry","OK: Session in the tree: each of 14 entries has its own underlined letter
 OK: Session in the tree: every letter runs its own entry
@@ -506,7 +506,7 @@ OK: Chat export: every letter runs its own entry
 OK: Chat export: the letter is part of the name
 OK: the tab menu shows the direct shortcuts
 OK: the menu of another tab does not, because shortcuts act on the current tab
-OK: Esc closes it",PASS,5.6
+OK: Esc closes it",PASS,5.5
 TC-062,Keys on every button and option,Menus and key tips never type into the terminal,"1. Type letters with a menu or the keys open
 2. Look at the terminal
 3. Press Alt twice, Alt+Tab and another shortcut
@@ -518,7 +518,7 @@ OK: Alt shows the keys, Alt again hides them
 OK: another shortcut still works while the keys are shown
 OK: typing works as before afterwards
 OK: Alt+Tab does not show them
-OK: with 'Pass Ctrl and Alt keys to shell' Alt+F goes to the shell",PASS,2.4
+OK: with 'Pass Ctrl and Alt keys to shell' Alt+F goes to the shell",PASS,2.3
 TC-063,Keys on every button and option,Alt: a key on every button and field,"1. Show all toolbars
 2. Tap Alt
 3. Type the key of each button
@@ -533,7 +533,7 @@ OK: panel sftp: no visible button without a key
 OK: panel kube: no visible button without a key
 OK: panel pulse: no visible button without a key
 OK: panel kb: no visible button without a key
-OK: panel docs: no visible button without a key",PASS,6.1
+OK: panel docs: no visible button without a key",PASS,5.9
 TC-064,Keys on every button and option,Alt in dialogs: a key on every option,"1. Open 14 dialogs
 2. Tap Alt
 3. Type the key of each option","OK: Settings: 35 buttons and fields, each with its own key
@@ -566,7 +566,7 @@ OK: New tunnel: every key presses its own button
 OK: Regex tester: 13 buttons and fields, each with its own key
 OK: Regex tester: every key presses its own button
 OK: JWT decoder: 8 buttons and fields, each with its own key
-OK: JWT decoder: every key presses its own button",PASS,9.8
+OK: JWT decoder: every key presses its own button",PASS,9.5
 TC-065,Keys on every button and option,Hovering: name and keys of every button,"1. Point at every button
 2. Read its tooltip","OK: hovering shows the name and the keys for each of 113 buttons
 OK: the tooltip goes away
@@ -632,7 +632,7 @@ OK: Del on several files asks once and names them
 OK: ... and deletes them
 OK: Ctrl+Shift+N: new folder
 OK: Enter opens a folder
-OK: Alt+↑ goes up",PASS,9.9
+OK: Alt+↑ goes up",PASS,9.8
 TC-069,Keys on every button and option,Dialogs with the standard keys,"1. Press Ctrl+Tab, Tab, Enter and Esc in dialogs
 2. Check where the focus goes","OK: Ctrl+Tab and Ctrl+Shift+Tab change the page
 OK: Ctrl+PgDn too, and the terminal tab stays
@@ -641,7 +641,7 @@ OK: Esc closes it, also when nothing has the focus
 OK: the focus is back in the terminal
 OK: Enter in a text box of several lines makes a new line
 OK: Enter in a field presses the main button
-OK: in the list of forwards Enter adds the forward",PASS,2.2
+OK: in the list of forwards Enter adds the forward",PASS,2.1
 TC-070,Keys on every button and option,"F5, F6, F10, F11, Shift+F10, menu key, scrolling","1. Press each key at the prompt and in a full-screen program
 2. Scroll with the keyboard
 3. Check that F5 never reloads the window","OK: F6 goes through the parts of the window
@@ -662,12 +662,12 @@ OK: Ctrl+Shift+S: save as, with type and place
 OK: Ctrl+W closes
 OK: Ctrl+Shift+T opens the closed tab again
 OK: Alt+Enter: the settings of the current session
-OK: nothing to reopen is explained",PASS,4.1
+OK: nothing to reopen is explained",PASS,4.0
 TC-072,Keys on every button and option,Keys are readable in every theme,"1. Choose each of the 23 themes
 2. Measure the contrast of the keys",OK: keys and the marked entry are readable in all 23 themes,PASS,12.6
 TC-073,Keys on every button and option,Every shortcut does what it did before,"1. Press 179 key combinations with the focus in a terminal, in the slim view and with all toolbars
 2. Compare what happens with the list recorded from version 1.1.56","OK: slim view: 137 of 179 key combinations do something, each as recorded
-OK: all toolbars: 137 of 179 key combinations do something, each as recorded",PASS,103.8
+OK: all toolbars: 137 of 179 key combinations do something, each as recorded",PASS,103.2
 TC-074,Keys on every button and option,Alt+A and Alt+W open their menus,"1. Press Alt+A and Alt+W in the slim view
 2. Look at the entries
 3. Turn AI off and press them again","OK: Alt+A opens its menu although it has no button
@@ -675,7 +675,7 @@ OK: Alt+W opens its menu although it has no button
 OK: Alt+W also lists the open tabs
 OK: with AI off there is no Brain menu
 OK: ... and the other one still works
-OK: the menus write nothing in the terminal",PASS,2.1
+OK: the menus write nothing in the terminal",PASS,2.2
 TC-075,Screenshots and exports in every type,"Screenshots: 5 kinds x PNG, PDF, clipboard, chat","1. Take this terminal, earlier output, all tabs, checked tabs and the window
 2. Save each as PNG and PDF, copy it, attach it
 3. Open each file and read its text","OK: tab: PNG, 1 file(s), read back
@@ -2256,7 +2256,7 @@ OK: window 820×520: the first and the last line are fully visible
 OK: text at the glowing corner can be selected with the mouse
 OK: split view keeps one header for each terminal",PASS,3.7
 TC-320,Futuristic look,Futuristic look: large output is as quick as before,"1. Print 3 MB with and without the look
-2. Compare the time","OK: 3 MB of output: 1.26 s with the look, 1.13 s without",PASS,9.6
+2. Compare the time","OK: 3 MB of output: 1.31 s with the look, 1.15 s without",PASS,9.4
 TC-321,Futuristic look,"Futuristic look: on, off, themes and high contrast","1. Switch the look and the info line in the View menu, Settings and the box
 2. Reload
 3. Try four themes and high contrast","OK: View > Futuristic look turns the glow off, the info line stays
@@ -2267,7 +2267,7 @@ OK: the command palette switches it twice
 OK: windows-light: the look uses the colours of the theme
 OK: dracula: the look uses the colours of the theme
 OK: dvsynq: the look uses the colours of the theme
-OK: high contrast always gets the plain look, with the info line",PASS,8.3
+OK: high contrast always gets the plain look, with the info line",PASS,8.2
 TC-322,Futuristic look,Info line: prompts of many systems,"1. Read user, host, folder, branch and root from 15 kinds of prompts","OK: user, host, folder, branch and root are read right from 22 kinds of prompts
 OK: the command after a prompt is read right
 OK: ordinary output is not taken for a prompt",PASS,0.1
@@ -2302,7 +2302,7 @@ OK: right-click lists what the line can show
 OK: an item can be hidden and stays hidden
 OK: Show everything brings it back
 OK: a running log is shown
-OK: ... until it is stopped",PASS,4.8
+OK: ... until it is stopped",PASS,4.9
 TC-325,Futuristic look,"Info line: narrow windows, split view and tab tooltip","1. Use four window widths and split view
 2. Look for facts that are cut off
 3. Point at a tab","OK: window 1600 wide: 12 facts, none cut off at the edge or on top of another
@@ -2341,7 +2341,7 @@ OK: ember: every text of the window has a contrast of at least 4.5
 OK: aurora: every text of the window has a contrast of at least 4.5
 OK: ink: every text of the window has a contrast of at least 4.5
 OK: blueprint: every text of the window has a contrast of at least 4.5
-OK: clear-sight: every text of the window has a contrast of at least 4.5",PASS,13.1
+OK: clear-sight: every text of the window has a contrast of at least 4.5",PASS,13.3
 TC-327,Futuristic look,Futuristic look: connection states,"1. Close and reopen a connection
 2. Turn on 'reduce motion'","OK: a closed connection says OFFLINE
 OK: ... and no speed or time is shown
@@ -2636,7 +2636,7 @@ OK: no AI in: shortcuts
 OK: safe diagnosis is open
 OK: no AI in: safe diagnosis
 OK: About is open
-OK: Settings, AI agent: only the switch",PASS,10.7
+OK: Settings, AI agent: only the switch",PASS,10.3
 TC-349,AI features off and on,"Off: no request leaves, whatever is pressed or sent","1. Press the AI shortcuts
 2. Send AI messages past the window
 3. Open every AI address
@@ -2659,7 +2659,7 @@ OK: New MOP
 OK: Safe diagnosis checks the evidence on this PC
 OK: the colours for safe and dangerous commands
 OK: after a reload AI is still off
-OK: Save in Settings does not turn it on",PASS,3.8
+OK: Save in Settings does not turn it on",PASS,3.4
 TC-351,AI features off and on,"On again: chat, settings and panel as before","1. Turn it on in Settings, with the button next to the logo, the View menu and the command palette
 2. Compare the colours of the button and of every open tab, in four themes
 3. Look at the chat and the settings
@@ -3034,7 +3034,7 @@ OK: config --import --replace does not double the sessions
 OK: login --status without a sign-in is explained",PASS,27.6
 TC-395,Slim window,"Three hosts, one terminal, four old commands","1. Save three hosts in two folders
 2. Open one
-3. Send four commands before",OK: one terminal is open,PASS,1.9
+3. Send four commands before",OK: one terminal is open,PASS,1.8
 TC-396,Slim window,Typing mistakes and short forms,"1. Type six words with a mistake
 2. Type a host with a mistake and a host with another number
 3. Type lw2 for lon-web-02","OK: 'kuberntes' still finds Action: Kubernetes
@@ -3056,7 +3056,7 @@ OK: what you use often moves up
 OK: the empty box shows used last, sessions and where to start
 OK: it is kept on this PC, by name only
 OK: after a restart of the window it is still known
-OK: Forget empties the list",PASS,5.2
+OK: Forget empties the list",PASS,5.1
 TC-398,Slim window,"Only hosts, only commands, only features","1. Start with @, / and >
 2. Click Commands and All
 3. Look for a name that is made of code","OK: '@lon' finds only Folder and Open tab and Session
@@ -3065,7 +3065,7 @@ OK: '>font' finds only Action and Document and Layout and Panel
 OK: a click on Commands does the same
 OK: All shows everything again, the text stays
 OK: the letters you typed are marked
-OK: a name made of code is shown as text",PASS,1.6
+OK: a name made of code is shown as text",PASS,1.7
 TC-399,Slim window,Every single setting is in the box,"1. Look for five settings and press Enter
 2. Go to each setting of the list
 3. Turn AI off","OK: 'scrollback' is found
@@ -3079,7 +3079,7 @@ OK: Enter opens Settings on AI agent, with the field selected
 OK: 'keyword highlighting' is found
 OK: Enter opens Settings on Highlighting, with the field selected
 OK: every setting of the list leads to its field
-OK: with AI off there are no AI settings",PASS,10.1
+OK: with AI off there are no AI settings",PASS,10.2
 TC-400,Slim window,Commands you sent before,"1. Look for an old command
 2. Read the line below
 3. Press Enter and read the prompt","OK: a command you sent before is found
@@ -3113,8 +3113,10 @@ TC-404,Slim window,Corner cases of the better box,"1. Search 5,000 sessions
 OK: strange input never breaks it
 OK: 1024x640: list and last line are inside the window
 OK: 1920x1080: list and last line are inside the window
+OK: Enter sooner than the box has settled, as on a busy PC: it stays closed
+OK: Escape sooner than the box has settled, as on a busy PC: it stays closed
 OK: a damaged list of habits: the box works without it
-OK: nothing was asked from Brain, nothing ran",PASS,2.3
+OK: nothing was asked from Brain, nothing ran",PASS,3.0
 TC-405,Slim window,The default window has few controls,"1. Start a new installation
 2. Count the buttons and fields
 3. Open two sessions and count again","OK: a new installation starts with at most 25 controls
@@ -3238,7 +3240,7 @@ OK: Esc closes it
 OK: a layout of version 1.1 becomes slim once and keeps its sizes
 OK: a bar turned on later stays on",PASS,2.2
 TC-415,Slim window,Small and large windows,1. Open the box at 1024 x 640 and 1920 x 1080,"OK: 1024x640: the list is inside the window
-OK: 1920x1080: the list is inside the window",PASS,1.8
+OK: 1920x1080: the list is inside the window",PASS,1.7
 TC-416,Slim window,Actions that are only in the box,"1. Type the name of each action that is in no menu
 2. Press it
 3. Look at the result","OK: New folder
@@ -3273,9 +3275,9 @@ OK: the box does not open behind a dialog
 OK: fast keys: nothing reaches the shell
 OK: 3,000 sessions are searched in less than 0.2 s
 OK: who worked with the toolbar in 1.1 keeps bars and Tools panel
-OK: keys pressed while the window still loads cause no error",PASS,12.9
+OK: keys pressed while the window still loads cause no error",PASS,12.7
 TC-418,Slim window,Every name of version 1.1.56 finds its feature,"1. Type each old menu and palette name
-2. Compare the first results with the feature",OK: 122 names of version 1.1.56 find their feature,PASS,0.5
+2. Compare the first results with the feature",OK: 122 names of version 1.1.56 find their feature,PASS,0.4
 TC-419,Slim window,Prompts of all Oh My Zsh themes in a real repository,"1. Start zsh with each of the 143 themes in a real repository
 2. Compare user, host, folder and branch with the truth
 3. Type a command and compare what DVSynq read","OK: 143 real zsh themes: the prompt is found in 93, user in 16, folder in 28, branch in 32
@@ -3529,12 +3531,12 @@ OK: window 1000 wide: the switches cover nothing
 OK: window 900 wide: the switches cover nothing",PASS,7.8
 TC-447,Slim window,Every option of every window has a help text,"1. Open each of the 44 windows with all its pages
 2. Look for a control without help","OK: 2294 controls in 44 windows, all with help
-OK: the second step of the command builder too",PASS,31.5
+OK: the second step of the command builder too",PASS,31.4
 TC-448,Slim window,"Bars, panels and menus","1. Open every panel, menu and right-click menu
 2. Look for an entry without help","OK: full view: every button and field of the bars and panels
 OK: minimal view: every button and field of the bars and panels
 OK: every entry of the menus
-OK: every entry of the right-click menus of sessions, folders, tabs and terminals",PASS,6.4
+OK: every entry of the right-click menus of sessions, folders, tabs and terminals",PASS,6.3
 TC-449,Slim window,How the help appears,"1. Rest the mouse on a field, on the words beside it and on a menu entry
 2. Press Shift+F1 in a field
 3. Type","OK: resting on a field explains it

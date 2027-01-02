@@ -286,6 +286,13 @@ async def run(out: Path):
                 ok = await js("(() => { const r = document.querySelector('#pal-l').getBoundingClientRect(), f = document.querySelector('.om-foot').getBoundingClientRect(); return r.left >= 0 && r.right <= innerWidth && r.bottom <= innerHeight && f.bottom <= r.bottom + 1 && document.documentElement.scrollWidth <= innerWidth; })()")
                 S(r, f"{w}x{h}: list and last line are inside the window", ok)
             await pg.set_viewport_size({"width": 1366, "height": 768})
+            await js("Omni.hide()")
+            await pg.click(".tw.active .xterm")
+            for key in ("Enter", "Escape"):
+                left = await js("""async key => { const box = document.querySelector('#qc-target'); Omni.open('info line');
+                    for (let i = 0; i < (key === 'Escape' ? 2 : 1); i++) box.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+                    await new Promise(f => setTimeout(f, 300)); return [!document.querySelector('#pal-l').hidden, document.activeElement === box]; }""", key)
+                S(r, f"{key} sooner than the box has settled, as on a busy PC: it stays closed", left == [False, False], left)
             (Path(data) / "box.json").write_text("{broken", "utf-8")
             p2 = await ctx.new_page()
             e2 = []

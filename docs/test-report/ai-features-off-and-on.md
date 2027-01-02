@@ -24,7 +24,7 @@
 
 ## TC-348 Off: no AI in any menu, panel, dialog or tooltip
 
-**✅ Passed** · 10.7 s
+**✅ Passed** · 10.3 s
 
 **Steps**
 
@@ -128,7 +128,7 @@
 
 ## TC-350 Off: everything else works
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 3.4 s
 
 **Steps**
 

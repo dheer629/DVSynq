@@ -46,7 +46,7 @@
 
 ## TC-320 Futuristic look: large output is as quick as before
 
-**✅ Passed** · 9.6 s
+**✅ Passed** · 9.4 s
 
 **Steps**
 
@@ -55,13 +55,13 @@
 
 **Checked results**
 
-- ✅ 3 MB of output: 1.26 s with the look, 1.13 s without
+- ✅ 3 MB of output: 1.31 s with the look, 1.15 s without
 
 ![TC-320: Futuristic look: large output is as quick as before](images/tc-320.webp)
 
 ## TC-321 Futuristic look: on, off, themes and high contrast
 
-**✅ Passed** · 8.3 s
+**✅ Passed** · 8.2 s
 
 **Steps**
 
@@ -132,7 +132,7 @@
 
 ## TC-324 Info line: a click leads to the next step
 
-**✅ Passed** · 4.8 s
+**✅ Passed** · 4.9 s
 
 **Steps**
 
@@ -180,7 +180,7 @@
 
 ## TC-326 Themes: ten new ones and the gallery
 
-**✅ Passed** · 13.1 s
+**✅ Passed** · 13.3 s
 
 **Steps**
 

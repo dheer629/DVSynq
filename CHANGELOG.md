@@ -2,6 +2,16 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.16.1 (2027-01-02)
+
+**Correction:** on a busy PC, the box at the top could open again by itself.
+
+- If you typed and pressed Enter or Esc very quickly, your choice was carried out, and then the empty box came back and covered the terminal. It stays closed now.
+- The guides, the README and the PDF describe everything that the box can do.
+- GitHub now runs the tests of the default window too before a release. That is how this was found.
+
+Everything else is as in [1.16.0](https://github.com/dheer629/DVSynq/releases/tag/v1.16.0).
+
 ## 1.16.0 (2027-01-02)
 
 **The box at the top can do much more.** Ctrl + Shift + P, as before.
