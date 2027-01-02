@@ -357,3 +357,11 @@ def test_a_damaged_file_is_told_in_words(tmp_path):
         (tmp_path / "sessions.json").write_bytes(harm)
         said = Store(tmp_path).config_error
         assert want in said and "Expecting" not in said and "char" not in said, said
+
+
+def test_github_runs_every_suite_of_the_kit():
+    """slim_sweep was not part of the release until 1.16.0."""
+    ci, kit = ((ROOT / p).read_text(encoding="utf-8") for p in (".github/workflows/ci.yml", "tests/kit.py"))
+    loops = " ".join(re.findall(r"for s in ([a-z_0-9 ]+); do", ci)).split()
+    suites = re.search(r'SUITES = """(.*?)"""', kit, re.S).group(1).split()
+    assert len(suites) > 30 and [s for s in suites if s not in loops and f"tests/e2e/{s}_sweep.py" not in ci] == []

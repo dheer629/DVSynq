@@ -441,7 +441,7 @@ jobs:
         run: |
           set +e
           rc=0
-          for s in box journeys gaps; do
+          for s in slim box journeys gaps; do
             sudo -E env "PATH=$PATH" timeout -k 20 900 python tests/e2e/${s}_sweep.py --out e2e_out/$s || rc=1
             sudo chown -R "$USER" e2e_out
             python tests/e2e/make_ui_report.py e2e_out/$s
@@ -486,7 +486,7 @@ jobs:
           import json, os
           from pathlib import Path
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as summary:
-              for suite in ('box', 'journeys', 'gaps', 'putty_options', 'superputty', 'security', 'hover', 'realguard', 'files', 'ui', 'security', 'complete', 'brain_tools', 'ai', 'chat', 'capture', 'keys', 'export', 'features', 'dvsynq', 'tunnels', 'tunnel_matrix', 'npp_ocr', 'rag'):
+              for suite in ('slim', 'box', 'journeys', 'gaps', 'putty_options', 'superputty', 'security', 'hover', 'realguard', 'files', 'ui', 'security', 'complete', 'brain_tools', 'ai', 'chat', 'capture', 'keys', 'export', 'features', 'dvsynq', 'tunnels', 'tunnel_matrix', 'npp_ocr', 'rag'):
                   data = json.loads((Path('e2e_out') / suite / 'ui_results.json').read_text())
                   steps = data['steps']
                   checks = [c for step in steps for c in step['checks']]

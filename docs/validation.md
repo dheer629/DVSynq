@@ -16,7 +16,7 @@ Does the box find what it should, does it stay careful with hosts, and does anyt
 | 5,000 sessions | Every kind of search in less than 0.3 s |
 | The list of settings in the box | The same as the settings window, compared by a test. Each one leads to its field |
 
-For this version, the suites that touch the box were run again here. The other results in the test report are from the run for 1.15. GitHub ran all suites for the release.
+For this version, the suites that touch the box were run again here. The other results in the test report are from the run for 1.15. GitHub ran every suite but one before the release. The one for the default window, `slim_sweep`, was missing there. It passed here, and GitHub runs it from now on.
 
 | Weight | What was found before the release | Kept away by |
 |---|---|---|
