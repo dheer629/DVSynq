@@ -142,7 +142,10 @@ Tools → Network tools: ping, TCP port check, port scanner (ranges like `8000-8
 Settings → Highlighting. Regex rules with ANSI colors (`1;31` bold red, `1;33` yellow, `32` green, `36` cyan, `35` magenta). Not applied inside full-screen apps (vim, top, less).
 
 ## Logging
-Per session or global. Logs go to `%APPDATA%\DVSynq\logs` with optional timestamp per line. File → Session logs lists and opens them.
+Per session or global. Logs go to `%APPDATA%\DVSynq\logs` with a time before each line: when the line was finished, for a command the moment of Enter. Settings → General: milliseconds and time zone, UTC, or no times. Corrections while typing are applied, a progress bar is one line, full-screen programs (vi, top) are only mentioned. File → Session logs lists and opens them.
+
+## Times beside terminal lines
+Type `times` in the box at the top. Each line shows when it was finished, also lines that are there already. Click a time to choose: time, milliseconds, date, seconds since the line before, UTC. The times are in the margin and not in copied text; "Copy with times" and the export can add them.
 
 ## Layouts
 File → Session layouts: save the open tabs and view, restore later. The last layout is restored at startup (setting).

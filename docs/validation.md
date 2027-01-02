@@ -3,6 +3,28 @@
 What was checked before a version, what was found, and how each correction is kept from coming back. The results of every single test case are in the
 [test report](test-report/README.md).
 
+## 1.17.0: times on terminal lines and in logs
+
+Is the time right, is it the same in the terminal and in the log, and does a busy terminal stay as quick as before?
+
+| Check | Result |
+|---|---|
+| Times: a new suite with real SSH | 10 test cases, 48 checks, 0 failed |
+| All window tests, all run again for this version | 37 suites, 505 test cases: 504 passed, 0 failed, 1 skipped |
+| Unit tests on Linux | 1487 passed, 5 skipped |
+| A command typed first and sent 1.7 seconds later | It has the time of Enter |
+| The same line in the terminal and in the log | The same millisecond |
+| 120,000 lines with and without times | No noticeable difference |
+| Writing 50,000 lines to a log | 0.02 s |
+
+| Weight | What was found | Kept away by |
+|---|---|---|
+| Medium | After a reload of the window, a terminal answered old questions of `vi` again, and the answers stood as junk at the prompt. Older than this version | times_sweep, reload after vi |
+| Medium | In a log, a command had the time of its prompt, not of Enter | times_sweep, test_times |
+| Low | Typing mistakes, progress bars and full-screen programs left garbage in a log | test_times |
+
+Not tested: a daylight saving change while a session is open, and servers with their own line editing other than bash.
+
 ## 1.16.0 and 1.16.1: the box at the top
 
 Does the box find what it should, does it stay careful with hosts, and does anything run without you?

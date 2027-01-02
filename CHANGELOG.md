@@ -2,6 +2,26 @@
 
 Notable changes to DVSynq AI. Dates are release dates. Downloads are on the [releases page](https://github.com/dheer629/DVSynq/releases).
 
+## 1.17.0 (2027-01-02)
+
+**Times on terminal lines and better logs.**
+
+Beside the lines of a terminal:
+
+- Each line can show when it was finished, also lines that are there already. Type `times` in the box at the top.
+- For a command it is the moment you pressed Enter, not when its prompt appeared.
+- Click a time to choose: milliseconds, the date, UTC, or the **seconds since the line before**, to see where a script was waiting. Pauses of 5 seconds or more are marked.
+- The times are in the margin: copied text stays clean. **Copy with times**, the export and screenshots can include them.
+
+In log files:
+
+- The same times as in the terminal. Before, a command had the time of its prompt, which could be hours earlier.
+- Choose milliseconds and time zone, or UTC. The first line of a log says which zone it uses.
+- The log reads like the screen: typing mistakes are corrected, a progress bar is one line, `vi` and `top` no longer leave garbage.
+- It notes when the connection ended and came back.
+
+Corrected: after a reload of the window, a terminal answered old questions of programs such as `vi` a second time. The answers then stood as junk at your prompt.
+
 ## 1.16.1 (2027-01-02)
 
 **Correction:** on a busy PC, the box at the top could open again by itself.

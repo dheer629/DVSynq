@@ -36,6 +36,7 @@ Use a Linux machine that you can throw away. The kit makes accounts and SSH serv
 | `chat_sweep` | Queue, Send now, approval cards, colours, opening sessions, versions, reload |
 | `aiswitch_sweep` | AI features off: nothing AI is left in the window, no request leaves, all else works. On again: all is as before |
 | `future_sweep` | Info line, futuristic look and the ten new themes: values are true, no line is hidden, large output is as quick as without them, contrast of every text |
+| `times_sweep` | Times beside terminal lines and in log files: the time of Enter, the same clock for both, other widths, clear, full-screen programs, reload, 120,000 lines, copy and export |
 | `box_sweep` | The box at the top: typing mistakes, habits, only hosts, commands or features, every single setting, old commands, more to do with a result, 5,000 sessions |
 | `slim_sweep` | The default window: the box at the top, menus, windows with pages, Diagnose, Multi-tab. Nothing chosen in the box runs by itself |
 | `devops_sweep` | Command library, Ctrl + click, tables and JSON, production guard, time, context and jumping. Nothing runs by itself |

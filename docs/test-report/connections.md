@@ -38,7 +38,7 @@
 
 ## TC-113 Quick connect understands host, port and ssh command forms
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -54,7 +54,7 @@
 
 ## TC-114 Telnet to a real telnet server
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -201,7 +201,7 @@
 
 ## TC-122 Automatic reconnect after the server drops the connection
 
-**✅ Passed** · 3.4 s
+**✅ Passed** · 3.5 s
 
 **Steps**
 

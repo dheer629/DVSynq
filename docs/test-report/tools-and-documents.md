@@ -4,7 +4,7 @@
 
 ## TC-242 Network tools: port scan with banners
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -19,7 +19,7 @@
 
 ## TC-243 Network tools: all six, and no command injection
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -56,7 +56,7 @@
 
 ## TC-245 Text workbench (Notepad++ TextFX-style tools)
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -79,7 +79,7 @@
 
 ## TC-246 Text workbench: every tool with a known result
 
-**✅ Passed** · 3.4 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -147,7 +147,7 @@
 
 ## TC-249 Documents: new MOP and cheat sheet, open, folder, delete
 
-**✅ Passed** · 6.6 s
+**✅ Passed** · 6.7 s
 
 **Steps**
 
@@ -201,7 +201,7 @@
 
 ## TC-252 Diagnose: the question goes to Brain
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -220,7 +220,7 @@
 
 ## TC-253 Safe diagnosis: local review, masking, signals and report
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 

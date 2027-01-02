@@ -1191,3 +1191,7 @@ body .btn.danger.hold{background:#6d1228!important;border-color:#c2183f!importan
 .omni .om-foot{position:sticky;bottom:-4px;margin:4px -4px -4px;padding:7px 14px;background:var(--bg2);border-top:1px solid var(--bd);font-size:12px;color:var(--mut);display:flex;flex-direction:column;gap:4px}
 .omni .om-foot[hidden]{display:none}.omni .om-foot code{white-space:pre-wrap;overflow-wrap:anywhere;color:var(--fg);max-height:54px;overflow:auto}
 .om-here{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+/* times beside terminal lines (times.js) */
+.tw.timed .tx{position:relative}.tw.timed .tx .xterm{padding-left:var(--lt,90px)}
+.lt{position:absolute;left:0;top:4px;width:calc(var(--lt) - 8px);z-index:4;overflow:hidden;white-space:pre;text-align:right;padding-right:6px;color:var(--mut);border-right:1px solid var(--bd);cursor:pointer;user-select:none;-webkit-user-select:none}
+.lt i{font-style:normal;opacity:.85}.lt i.slow{color:var(--yel,#d9a441);opacity:1}.lt:hover i{opacity:1}

@@ -445,6 +445,16 @@ dvsynq|CLI: dvsynq history|Run dvsynq history and dvsynq config
 dvsynq|CLI: every other option|Run each command with each of its other options;Attach a file to a question;Stop dvsynq monitor --watch with Ctrl+C;Export and import with right, wrong and no passphrase
 
 [Slim window]
+times|Turn it on|Run a command;Type times beside in the box and press Enter;Look at the earlier line, the prompt and the width on the server
+times|The time of Enter|Type a command, wait, press Enter;Run two lines with a pause between them;Compare with the log file;Show the seconds since the line before
+times|Milliseconds, date, pause, UTC|Choose each kind;Switch to UTC and compare;Rest the mouse on a time and click it;Save in Settings
+times|Long lines in windows|Print three long lines at different moments;Make the window narrow and wide
+times|Clear, full-screen programs|Open and close vi;Clear the scrollback;Run clear;Write a line a second time
+times|A new window knows|Print two lines;Reload the window;Compare the times;Reload after vi and look at the prompt
+times|Copy, export, screenshot|Select lines and copy;Copy with times;Export with times;Take a screenshot of the terminal
+times|The log file reads like|Correct a typing mistake;Show a progress bar;Send a very long command;Turn the times off;Stop the log
+times|A flood of output|Print 120,000 lines four times;Scroll to the top;Change the width with a full buffer
+times|Side by side, other fonts|Open a second terminal and the grid;Use a light theme and a large font;Turn it off;Write a wrong word into the settings
 box|Three hosts, one terminal|Save three hosts in two folders;Open one;Send four commands before
 box|Typing mistakes and short forms|Type six words with a mistake;Type a host with a mistake and a host with another number;Type lw2 for lon-web-02
 box|It learns what you use|Open Session logs three times;Look at the order and at the empty box;Open a second window;Choose Forget what the box has learned

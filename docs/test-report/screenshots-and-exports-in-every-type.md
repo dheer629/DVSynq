@@ -4,7 +4,7 @@
 
 ## TC-075 Screenshots: 5 kinds x PNG, PDF, clipboard, chat
 
-**✅ Passed** · 115.3 s
+**✅ Passed** · 114.7 s
 
 **Steps**
 
@@ -39,7 +39,7 @@
 
 ## TC-076 Screenshot options: name, hidden addresses, light and dark
 
-**✅ Passed** · 27.8 s
+**✅ Passed** · 28.0 s
 
 **Steps**
 
@@ -83,7 +83,7 @@
 
 ## TC-078 Chats: 4 choices x 5 types, 5 sections, ZIP, clipboard
 
-**✅ Passed** · 19.7 s
+**✅ Passed** · 20.0 s
 
 **Steps**
 
@@ -124,7 +124,7 @@
 
 ## TC-080 Documents and texts: MOP, cheat sheet, encodings
 
-**✅ Passed** · 2.5 s
+**✅ Passed** · 2.6 s
 
 **Steps**
 

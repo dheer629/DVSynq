@@ -816,6 +816,10 @@ async def run(out: Path, only: str = ""):
             await menu_item("", "Ask Brain about the search results")
             S(r, "Ask Brain about the search results", await until(lambda: len(model.requests) > k and "quota" in str(model.requests[-1]), 8), await toast_text())
             await js("toggleBar('hotbar')")
+            await menu_item("", "Times beside terminal lines")
+            S(r, "Times beside terminal lines", await until(lambda: st.settings["line_times"] == "time"))
+            await menu_item("", "Times beside terminal lines")
+            await until(lambda: st.settings["line_times"] == "off")
             await menu_item("", "Forget what the box has learned")
             S(r, "Forget what the box has learned", await until(lambda: js("[...document.querySelectorAll('.toast')].some(x => x.innerText.includes('from the beginning'))")), await toast_text())
             n = len(core.tabs.tabs)
@@ -1286,7 +1290,7 @@ async def run(out: Path, only: str = ""):
             ids = set(await js("[...document.querySelectorAll('.modal [id^=s-], .modal [id^=a-]')].filter(e => ['INPUT','SELECT','TEXTAREA'].includes(e.tagName)).map(e => e.id)"))
             text = {"s-user": "opsuser", "s-ka": "17", "s-putty": "C:\\Tools\\putty.exe", "s-winscp": "C:\\Tools\\WinSCP.exe", "s-font": "DejaVu Sans Mono", "s-fs": "16", "s-sb": "7000",
                     "a-model": "m", "a-url": url, "a-temp": "0.5", "a-maxtok": "900", "a-steps": "31", "a-maxout": "12000", "a-proxy": "", "a-ca": "", "a-to": "120", "a-dang": "nuke-it", "a-safe": "mytool status"}
-            sel = {"s-hostkeys": "ask", "s-motion": "off", "s-tabcolors": "folder", "s-proto": "telnet", "a-mode": "auto"}
+            sel = {"s-ltimes": "date", "s-hostkeys": "ask", "s-motion": "off", "s-tabcolors": "folder", "s-proto": "telnet", "a-mode": "auto"}
             boxes = [x for x in ids if await js(f"document.querySelector('#{x}').type") == "checkbox" and x not in ("a-free", "a-tools", "a-on")]
             other = {"s-theme", "s-termtheme", "a-prov", "a-key", "a-client", "a-project", "a-secret", "a-tenant", "a-account", "a-client-file", "a-mq", "a-free", "a-tools", "a-on"}
             S(r, "the test knows every setting", ids <= set(text) | set(sel) | set(boxes) | other, ids - set(text) - set(sel) - set(boxes) - other)

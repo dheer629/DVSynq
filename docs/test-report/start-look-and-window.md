@@ -4,7 +4,7 @@
 
 ## TC-001 Start DVSynq (empty workspace)
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -48,7 +48,7 @@
 
 **Checked results**
 
-- ✅ status bar: just 'DVSynq AI v1.15.1' (opens About)
+- ✅ status bar: just 'DVSynq AI v1.17.0' (opens About)
 - ✅ toolbar: no name or LinkedIn; Import and Export visible with their words
 - ✅ toolbar module buttons: Brain, Transfer, Kube, Pulse, Memory
 - ✅ every toolbar control fits and nothing overlaps
@@ -69,7 +69,7 @@
 
 **Checked results**
 
-- ✅ About shows v1.15.1
+- ✅ About shows v1.17.0
 - ✅ About shows Data folder
 - ✅ About shows Dheeraj Vishwakarma
 - ✅ and no table of invented product names
@@ -94,7 +94,7 @@
 
 ## TC-006 Brand: theme (Midnight Black, Electric Cyan, Neon Violet)
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -149,7 +149,7 @@
 
 ## TC-009 Slim view: menus, box and sessions; Ctrl+F1 for the toolbar
 
-**✅ Passed** · 3.0 s
+**✅ Passed** · 3.1 s
 
 **Steps**
 
@@ -191,7 +191,7 @@
 
 ## TC-011 Settings: theme swatches (app + terminal colours)
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 0.7 s
 
 **Steps**
 
@@ -748,7 +748,7 @@
 
 ## TC-042 Hot-button toolbar above the terminals
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -765,7 +765,7 @@
 
 ## TC-043 Menu File: every entry
 
-**✅ Passed** · 6.7 s
+**✅ Passed** · 7.3 s
 
 **Steps**
 
@@ -791,7 +791,7 @@
 
 ## TC-044 Menu Edit: every entry
 
-**✅ Passed** · 7.3 s
+**✅ Passed** · 8.2 s
 
 **Steps**
 
@@ -818,7 +818,7 @@
 
 ## TC-045 Menu Session: every entry
 
-**✅ Passed** · 8.4 s
+**✅ Passed** · 8.9 s
 
 **Steps**
 
@@ -846,7 +846,7 @@
 
 ## TC-046 Menu View: every entry
 
-**✅ Passed** · 17.6 s
+**✅ Passed** · 17.7 s
 
 **Steps**
 
@@ -894,7 +894,7 @@
 
 ## TC-047 Menu Tools: every entry
 
-**✅ Passed** · 23.2 s
+**✅ Passed** · 23.9 s
 
 **Steps**
 
@@ -950,7 +950,7 @@
 
 ## TC-048 Menu AI: every entry
 
-**✅ Passed** · 4.1 s
+**✅ Passed** · 4.6 s
 
 **Steps**
 
@@ -971,7 +971,7 @@
 
 ## TC-049 Menu Window: every entry
 
-**✅ Passed** · 9.8 s
+**✅ Passed** · 10.6 s
 
 **Steps**
 
@@ -1009,7 +1009,7 @@
 
 ## TC-050 Menu Help: every entry
 
-**✅ Passed** · 15.8 s
+**✅ Passed** · 16.0 s
 
 **Steps**
 
@@ -1075,11 +1075,11 @@
 
 **Checked results**
 
-- ✅ all 116 actions of the running app were used, from a menu or from the box
+- ✅ all 117 actions of the running app were used, from a menu or from the box
 
 ## TC-053 Command palette (Ctrl+Shift+P)
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.2 s
 
 **Steps**
 
@@ -1096,7 +1096,7 @@
 
 ## TC-054 Command palette: every entry runs
 
-**✅ Passed** · 25.1 s
+**✅ Passed** · 26.6 s
 
 **Steps**
 
@@ -1109,7 +1109,7 @@
 
 - ✅ the box knows sessions, open tabs, actions, commands, documents, layouts, themes and panels
 - ✅ the entry turns AI off
-- ✅ 263 entries run without an error
+- ✅ 267 entries run without an error
 - ✅ typing 'nord window' and Enter
 - ✅ typing 'dvsynq brand window' and Enter
 - ✅ a session opens from the palette
@@ -1134,7 +1134,7 @@
 
 ## TC-056 Keyboard shortcuts: every one in the shortcut list
 
-**✅ Passed** · 30.6 s
+**✅ Passed** · 31.5 s
 
 **Steps**
 
@@ -1191,7 +1191,7 @@
 
 ## TC-057 Panel menu: dock, split, float, close, reset
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -1214,7 +1214,7 @@
 
 ## TC-058 Quick-access toolbar: every button and the search results buttons
 
-**✅ Passed** · 7.3 s
+**✅ Passed** · 7.6 s
 
 **Steps**
 
@@ -1249,7 +1249,7 @@
 
 ## TC-059 The window loses its connection to DVSynq
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 

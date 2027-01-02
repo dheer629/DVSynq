@@ -2,7 +2,7 @@
 
 [Test report](README.md) · 8 test cases
 
-## TC-482 A move to a new PC
+## TC-492 A move to a new PC
 
 **✅ Passed** · 7.2 s
 
@@ -27,9 +27,9 @@
 - ✅ a session opens with the password that moved, without a question
 - ✅ and its tunnel carries data
 
-![TC-482: A move to a new PC](images/tc-482.webp)
+![TC-492: A move to a new PC](images/tc-492.webp)
 
-## TC-483 A change at night, from the plan to the report
+## TC-493 A change at night, from the plan to the report
 
 **✅ Passed** · 5.6 s
 
@@ -57,11 +57,11 @@
 - ✅ each tab wrote its session log
 - ✅ the report is found in the knowledge base
 
-![TC-483: A change at night, from the plan to the report](images/tc-483.webp)
+![TC-493: A change at night, from the plan to the report](images/tc-493.webp)
 
-## TC-484 Ended hard while it writes
+## TC-494 Ended hard while it writes
 
-**✅ Passed** · 18.2 s
+**✅ Passed** · 17.8 s
 
 **Steps**
 
@@ -71,17 +71,17 @@
 
 **Checked results**
 
-- ✅ ended hard 8 times while saving: it starts each time, and every session saved before is there (166)
+- ✅ ended hard 8 times while saving: it starts each time, and every session saved before is there (143)
 - ✅ no file was damaged
 - ✅ the saved password still works
 - ✅ a second copy on the same folder sees the same sessions
 - ✅ the first copy goes on
 
-![TC-484: Ended hard while it writes](images/tc-484.webp)
+![TC-494: Ended hard while it writes](images/tc-494.webp)
 
-## TC-485 A full disk
+## TC-495 A full disk
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 4.1 s
 
 **Steps**
 
@@ -103,11 +103,11 @@
 - ✅ the session that could not be saved is not half there
 - ✅ after a new start all is there
 
-![TC-485: A full disk](images/tc-485.webp)
+![TC-495: A full disk](images/tc-495.webp)
 
-## TC-486 A bad line and a server that restarts
+## TC-496 A bad line and a server that restarts
 
-**✅ Passed** · 32.3 s
+**✅ Passed** · 38.3 s
 
 **Steps**
 
@@ -133,11 +133,11 @@
 - ✅ with the rights of the old file, and nothing left beside it
 - ✅ a download that was cut: the same
 
-![TC-486: A bad line and a server that restarts](images/tc-486.webp)
+![TC-496: A bad line and a server that restarts](images/tc-496.webp)
 
-## TC-487 Two windows
+## TC-497 Two windows
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -156,11 +156,11 @@
 - ✅ one window closed: the other one goes on
 - ✅ loaded again: the terminal and its text are back
 
-![TC-487: Two windows](images/tc-487.webp)
+![TC-497: Two windows](images/tc-497.webp)
 
-## TC-488 5,000 sessions and 30 busy terminals
+## TC-498 5,000 sessions and 30 busy terminals
 
-**✅ Passed** · 31.3 s
+**✅ Passed** · 32.2 s
 
 **Steps**
 
@@ -172,19 +172,19 @@
 
 **Checked results**
 
-- ✅ 5,000 sessions come in (2.6 s)
-- ✅ one of them is found while typing (0.05 s)
+- ✅ 5,000 sessions come in (2.7 s)
+- ✅ one of them is found while typing (0.23 s)
 - ✅ 30 terminals are open
-- ✅ all 30 print 20,000 lines at the same time, each one complete (7 s)
-- ✅ typing is quick afterwards (0.21 s)
+- ✅ all 30 print 20,000 lines at the same time, each one complete (8 s)
+- ✅ typing is quick afterwards (0.22 s)
 - ✅ memory of the program: 153 MB
 - ✅ all closed
 
-![TC-488: 5,000 sessions and 30 busy terminals](images/tc-488.webp)
+![TC-498: 5,000 sessions and 30 busy terminals](images/tc-498.webp)
 
-## TC-489 Names in every script
+## TC-499 Names in every script
 
-**✅ Passed** · 17.9 s
+**✅ Passed** · 18.5 s
 
 **Steps**
 
@@ -202,4 +202,4 @@
 - ✅ the filter finds every script
 - ✅ after a new start they are unchanged
 
-![TC-489: Names in every script](images/tc-489.webp)
+![TC-499: Names in every script](images/tc-499.webp)

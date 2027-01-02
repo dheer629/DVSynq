@@ -28,9 +28,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 E2E = ROOT / "tests" / "e2e"
-SUITES = """slim box dvsynq ui complete brain_tools ai_helpers chat aiswitch future devops help mopcheck capture keys export features_130 security
+SUITES = """slim box times dvsynq ui complete brain_tools ai_helpers chat aiswitch future devops help mopcheck capture keys export features_130 security
  tunnel_import tunnel_matrix superputty putty_options journeys gaps rag npp_ocr realdata realuse realguard files icons motion random tabs checks hover""".split()
-QUICK = "slim box complete keys putty_options tunnel_matrix journeys gaps security".split()
+QUICK = "slim box times complete keys putty_options tunnel_matrix journeys gaps security".split()
 TOOLS = {"sshd": "openssh-server", "socat": "socat", "telnetd": "inetutils-telnetd", "Xvfb": "xvfb", "xauth": "xauth", "zsh": "zsh", "vim": "vim", "nano": "nano", "less": "less",
          "mc": "mc", "tmux": "tmux", "pdftotext": "poppler-utils", "puttygen": "putty-tools", "node": "nodejs", "git": "git"}
 

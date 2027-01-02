@@ -1,6 +1,6 @@
 # Screenshots
 
-All 123 pictures show DVSynq 1.16. They are taken from the running program with an invented company. Cluster data and AI answers are samples.
+All 125 pictures show DVSynq 1.17. They are taken from the running program with an invented company. Cluster data and AI answers are samples.
 
 Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Terminal](#terminal) · [Several hosts](#several-hosts) · [DevOps tools](#devops-tools) · [Kubernetes and monitoring](#kubernetes-and-monitoring) · [Tunnels and files](#tunnels-and-files) · [Brain, the AI assistant](#brain-the-ai-assistant) · [Knowledge and documents](#knowledge-and-documents) · [Automation](#automation) · [Settings and look](#settings-and-look) · [Help](#help)
 
@@ -157,6 +157,14 @@ Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Term
 **The list of session logs**
 
 ![The list of session logs](images/session-logs.webp)
+
+**The time of each line in the margin**
+
+![The time of each line in the margin](images/line-times.webp)
+
+**Seconds since the line before**
+
+![Seconds since the line before](images/line-times-gap.webp)
 
 ## Several hosts
 

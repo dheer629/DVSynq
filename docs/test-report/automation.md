@@ -4,7 +4,7 @@
 
 ## TC-166 Snippets, macros and scripts in one panel
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.4 s
 
 **Steps**
 
@@ -71,7 +71,7 @@
 
 ## TC-170 Snippet menu: every entry; delete a macro
 
-**✅ Passed** · 6.0 s
+**✅ Passed** · 5.9 s
 
 **Steps**
 
@@ -96,7 +96,7 @@
 
 ## TC-171 Macro record + replay
 
-**✅ Passed** · 4.2 s
+**✅ Passed** · 4.3 s
 
 **Steps**
 

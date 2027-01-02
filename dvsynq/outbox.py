@@ -14,23 +14,40 @@ PIECE = 256_000           # characters in one message
 HIGH, LOW = 200_000, 80_000        # characters of one terminal waiting for the window: stop reading, go on
 
 
+def times_of(pieces, times) -> list:
+    """[[when in ms, length], ...] for text that is sent in one piece."""
+    out: list = []
+    for s, at in zip(pieces, times):
+        ms, size = int(at * 1000), len(s) if s.isascii() else len(s.encode("utf-16-le", "surrogatepass")) // 2
+        if out and ms == out[-1][0]:
+            out[-1][1] += size
+        else:
+            out.append([ms, size])
+    return out
+
+
 class Outbox:
     def __init__(self, ws):
         self.ws = ws
-        self.queue: collections.deque = collections.deque()       # text, or ["tab id", [pieces], length]
+        self.queue: collections.deque = collections.deque()       # text, or ["tab id", [pieces], length, [[when in ms, length], ...]]
         self.open: dict[str, list] = {}                             # output that can still be joined, by tab
         self.task = None
         self.flow = False                                           # does this window confirm?
         self.waiting: dict[str, int] = collections.defaultdict(int)
 
-    def out(self, tab: str, text: str) -> None:
+    def out(self, tab: str, text: str, at: float = 0.0) -> None:
+        ms, size = int(at * 1000), len(text) if text.isascii() else len(text.encode("utf-16-le", "surrogatepass")) // 2      # as the window counts
         self.waiting[tab] += len(text)
         o = self.open.get(tab)
         if o is not None and o[2] + len(text) <= PIECE:
             o[1].append(text)
             o[2] += len(text)
+            if ms == o[3][-1][0]:
+                o[3][-1][1] += size
+            else:
+                o[3].append([ms, size])
         else:
-            o = self.open[tab] = [tab, [text], len(text)]
+            o = self.open[tab] = [tab, [text], len(text), [[ms, size]]]
             self.queue.append(o)
         self._wake()
 
@@ -53,7 +70,7 @@ class Outbox:
             if not isinstance(x, str):
                 if self.open.get(x[0]) is x:
                     del self.open[x[0]]
-                x = json.dumps({"t": "out", "tab": x[0], "d": "".join(x[1])})
+                x = json.dumps({"t": "out", "tab": x[0], "d": "".join(x[1]), "at": x[3]})
             try:
                 await self.ws.send_str(x)
             except Exception:             # the window is gone

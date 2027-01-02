@@ -36,6 +36,8 @@
 | A feature or setting is hard to find | Type its name in the [box at the top](getting-started.md#the-box-at-the-top), also with typing mistakes |
 | The box does not find a command I typed | It knows the commands that DVSynq sent for you, not what you type directly into a terminal. Save it as a snippet |
 | The box lists the wrong things first | Type `forget` and choose **Forget what the box has learned** |
+| A time beside a line is missing | The line is not finished, or it is a further row of a long line. Full-screen programs have no times |
+| The times differ from the server's own logs | They show when the output reached your PC. Check whether the server writes UTC: [Times beside the lines](terminal.md#times-beside-the-lines) |
 | A panel disappeared | Open it from **View**, or press **Ctrl+Shift+0** |
 | A command is copied instead of typed | The prompt is not free, holds text already, or does not end in `$`, `#`, `%`, `>` or `❯`. Paste the command yourself. |
 | Too many questions before commands or pastes | Click **SAFE** at the top, so that it says **NORMAL**. See [Safe or normal](devops-tools.md#safe-or-normal). |

@@ -24,7 +24,7 @@
 
 ## TC-348 Off: no AI in any menu, panel, dialog or tooltip
 
-**✅ Passed** · 10.3 s
+**✅ Passed** · 10.7 s
 
 **Steps**
 
@@ -103,7 +103,7 @@
 
 ## TC-349 Off: no request leaves, whatever is pressed or sent
 
-**✅ Passed** · 2.6 s
+**✅ Passed** · 2.7 s
 
 **Steps**
 
@@ -128,7 +128,7 @@
 
 ## TC-350 Off: everything else works
 
-**✅ Passed** · 3.4 s
+**✅ Passed** · 3.6 s
 
 **Steps**
 
@@ -152,7 +152,7 @@
 
 ## TC-351 On again: chat, settings and panel as before
 
-**✅ Passed** · 10.6 s
+**✅ Passed** · 10.5 s
 
 **Steps**
 

@@ -39,7 +39,7 @@
 
 ## TC-329 Help: one search for all tabs
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 3.9 s
 
 **Steps**
 
@@ -64,7 +64,7 @@
 
 ## TC-330 Help: all features are explained
 
-**✅ Passed** · 0.0 s
+**✅ Passed** · 0.1 s
 
 **Steps**
 
@@ -81,7 +81,7 @@
 
 ## TC-331 Help: every button
 
-**✅ Passed** · 34.0 s
+**✅ Passed** · 37.1 s
 
 **Steps**
 
@@ -91,7 +91,7 @@
 
 **Checked results**
 
-- ✅ 32 buttons in the tabs do their work without an error
+- ✅ 33 buttons in the tabs do their work without an error
 - ✅ Put in Brain writes the question and does not send it
 - ✅ every command has its colour
 - ✅ Copy leaves Help open
@@ -103,7 +103,7 @@
 
 ## TC-332 Help: command builder
 
-**✅ Passed** · 12.5 s
+**✅ Passed** · 12.6 s
 
 **Steps**
 
@@ -154,7 +154,7 @@
 
 ## TC-333 Help: without AI, small window, light theme
 
-**✅ Passed** · 3.4 s
+**✅ Passed** · 3.5 s
 
 **Steps**
 

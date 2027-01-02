@@ -21,12 +21,13 @@ function drawTerminal(t, rows = "screen", opt = shotOpt) {
   const cv = document.createElement("canvas"), g = cv.getContext("2d");
   g.font = `${size}px ${o.fontFamily}`;
   const cw = g.measureText("W".repeat(50)).width / 50 + (o.letterSpacing || 0);
+  const tw = LineTimes.on() && buf.type !== "alternate" ? LineTimes.width() * cw + 14 : 0;                              // the times beside the lines
   let end = rows === "screen" ? Math.min(buf.length, buf.viewportY + term.rows) : buf.length;
   while (end > 1 && !(buf.getLine(end - 1)?.translateToString(true) || "").trim()) end--;       // no empty rows below the prompt
   let start = rows === "screen" ? buf.viewportY : Math.max(0, end - Math.min(SHOT_ROWS, Math.floor(SHOT_MAX / scale / lh) - 4));
   while (rows !== "screen" && start > 0 && buf.getLine(start)?.isWrapped) start++;
   end = Math.max(end, start + 1);
-  cv.width = Math.ceil(term.cols * cw + 2 * pad) * scale; cv.height = Math.ceil((end - start) * lh + 2 * pad + head) * scale;
+  cv.width = Math.ceil(term.cols * cw + tw + 2 * pad) * scale; cv.height = Math.ceil((end - start) * lh + 2 * pad + head) * scale;
   g.scale(scale, scale); g.textBaseline = "middle";
   g.fillStyle = th.background || "#000"; g.fillRect(0, 0, cv.width, cv.height);
   if (head) {
@@ -48,9 +49,10 @@ function drawTerminal(t, rows = "screen", opt = shotOpt) {
       for (let r = a; r <= b; r++) { const l = buf.getLine(r); for (let x = 0; x < term.cols; x++) { const c = l.getCell(x, cell); if (!c || !c.getWidth()) continue; const ch = c.getChars() || " "; for (let k = 0; k < ch.length; k++) at.push([r, x]); txt += ch; } }
       for (const rx of MASK_RX) for (const h of txt.matchAll(rx)) for (let k = h.index; k < h.index + h[0].length; k++) if (at[k]?.[0] === y) hide.add(at[k][1]);
     }
+    if (tw && !line.isWrapped) { const ms = LineTimes.of(t, y); g.font = `${size}px ${o.fontFamily}`; g.globalAlpha = 0.6; g.fillStyle = th.foreground || "#ddd"; g.textAlign = "right"; g.fillText(LineTimes.text(ms, LineTimes.before(t, y)), pad + tw - 14, top + lh / 2 + 0.5); g.textAlign = "left"; g.globalAlpha = 1; }
     for (let x = 0; x < term.cols; x++) {
       const c = line.getCell(x, cell); if (!c || !c.getWidth()) continue;
-      const w = c.getWidth() * cw, left = pad + x * cw;
+      const w = c.getWidth() * cw, left = pad + tw + x * cw;
       let fg = c.isFgDefault() ? th.foreground || "#ddd" : c.isFgRGB() ? rgbHex(c.getFgColor()) : paletteColour(c.getFgColor() + (c.isBold() && c.getFgColor() < 8 ? 8 : 0), th);
       let bg = c.isBgDefault() ? null : c.isBgRGB() ? rgbHex(c.getBgColor()) : paletteColour(c.getBgColor(), th);
       if (c.isInverse()) [fg, bg] = [bg || th.background || "#000", fg];

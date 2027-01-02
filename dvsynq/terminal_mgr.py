@@ -22,6 +22,7 @@ from concurrent.futures import TimeoutError as FutureTimeout
 from typing import Any, Callable
 
 from .config import Store, production
+from .logline import Lines, stamp, zone
 from .outbox import HIGH, LOW
 from .guard import Question
 from .transports import TRANSPORTS, LoginCancelled, NeedPassword, Transport, TransportError
@@ -137,7 +138,9 @@ class Tab:
         self.bytes_out = 0
         self.cols, self.rows = 120, 32
         self.replay: collections.deque[str] = collections.deque()
+        self.replay_at: collections.deque[float] = collections.deque()       # when each piece arrived
         self.replay_size = 0
+        self.log_text = Lines()
         self.lines: collections.deque[str] = collections.deque(maxlen=int(mgr.store.settings.get("scrollback", 20000)))
         self.partial = ""
         self.stream = ""          # tail of stripped text for wait_for
@@ -150,7 +153,6 @@ class Tab:
         self.cut = ""                                  # the start of an escape sequence whose rest has not arrived yet
         self.log_fh = None
         self.log_error = ""
-        self.log_line_start = True
         self.user_closed = False
         self.reconnects = 0
         self.recording: list[dict] | None = None
@@ -211,6 +213,7 @@ class Tab:
 
     def ingest(self, data: bytes) -> None:
         self.bytes_in += len(data)
+        now = time.time()                       # one time for the window and the log
         text = self.decoder.decode(data)
         if not text:
             return
@@ -225,17 +228,18 @@ class Tab:
         hl = self.mgr.highlighter
         if hl and self.session.get("highlight", True) and self.mgr.store.settings.get("highlight_enabled") and not self.alt:
             shown = self._highlight(text, hl)
-        self._push_replay(shown)
-        self.mgr.emit({"t": "out", "tab": self.id, "d": shown})
+        self._push_replay(shown, now)
+        self.mgr.emit({"t": "out", "tab": self.id, "d": shown, "at": now})
         text = self._whole(text)
         self._model(text)
-        self._log(text)
+        self._log(text, now)
 
     def note(self, text: str) -> None:
         """A line from DVSynq itself, shown in the terminal but never sent to the host."""
         shown = f"\r\n\x1b[2m[DVSynq] {strip_ansi(text)}\x1b[0m\r\n"
-        self._push_replay(shown)
-        self.mgr.emit({"t": "out", "tab": self.id, "d": shown})
+        now = time.time()
+        self._push_replay(shown, now)
+        self.mgr.emit({"t": "out", "tab": self.id, "d": shown, "at": now})
 
     def _highlight(self, text: str, hl: Highlighter) -> str:
         text = self.esc_hold + text
@@ -256,11 +260,13 @@ class Tab:
             text, self.cut = text[:k], text[k:]
         return text
 
-    def _push_replay(self, s: str) -> None:
+    def _push_replay(self, s: str, now: float) -> None:
         self.replay.append(s)
+        self.replay_at.append(now)
         self.replay_size += len(s)
         while self.replay_size > 400_000 and len(self.replay) > 1:
             self.replay_size -= len(self.replay.popleft())
+            self.replay_at.popleft()
 
     def _model(self, text: str) -> None:
         plain = strip_ansi(text)
@@ -292,22 +298,23 @@ class Tab:
                 keep.append((rx, start, fut))
         self.waiters = keep
 
-    def _log(self, text: str) -> None:
-        if not self.log_fh:
+    def _log(self, text: str, now: float = 0.0) -> None:
+        if self.log_fh:
+            now = now or time.time()
+            self._log_lines(self.log_text.feed(text, now, self.cols), now)
+
+    def log_event(self, what: str) -> None:
+        """Connected, connection lost: in a log with times, so that a gap explains itself."""
+        if self.log_fh and self.mgr.store.settings.get("log_timestamps", True):
+            self._log_lines([x for x in (self.log_text.rest(), f"--- {what} ---") if x], time.time())
+
+    def _log_lines(self, lines: list[str], now: float) -> None:
+        if not lines:
             return
-        plain = strip_ansi(text).replace("\r\n", "\n").replace("\r", "")
-        if not plain:
-            return
-        if self.mgr.store.settings.get("log_timestamps", True):
-            out = []
-            for ch in plain.splitlines(keepends=True):
-                if self.log_line_start:
-                    out.append(dt.datetime.now().strftime("[%Y-%m-%d %H:%M:%S] "))
-                out.append(ch)
-                self.log_line_start = ch.endswith("\n")
-            plain = "".join(out)
+        st = self.mgr.store.settings
+        head = stamp(now, bool(st.get("log_exact")), bool(st.get("times_utc"))) if st.get("log_timestamps", True) else ""
         try:
-            self.log_fh.write(plain)
+            self.log_fh.write("".join(f"{head}{x}\n" for x in lines))
             self.log_fh.flush()
             self.log_error = ""
         except Exception as e:                            # a full disk: say it once. Nobody should rely on a log that is not written
@@ -414,7 +421,9 @@ class TabManager:
             self.emit({"t": "tab", "tab": tab.info()})
 
     def _status(self, tab: Tab, status: str, reason: str = "") -> None:
-        tab.status, tab.reason = status, reason
+        was, tab.status, tab.reason = tab.status, status, reason
+        if status != was and status in ("connected", "disconnected", "closed", "error"):
+            tab.log_event(status + (f": {strip_ansi(str(reason)).splitlines()[0][:200]}" if str(reason or "").strip() else ""))
         self._changed(tab)
 
     # --------------------------------------------------------------- open
@@ -1194,12 +1203,22 @@ class TabManager:
                 break
             except FileExistsError:
                 n += 1
-        tab.log_line_start = True
+        now, st = time.time(), self.store.settings
+        tab.log_text = Lines()
+        if tab.alt:
+            tab.log_text.alt_from = now
+        who = "@".join(x for x in (tab.session.get("username"), tab.session.get("host")) if x)
+        if st.get("log_timestamps", True):
+            tab._log_lines([f"--- log of {tab.title}{f' ({who})' if who and who != tab.title else ''}. Times are {zone(now, bool(st.get('times_utc')))}. A line has the time when it was finished ---"], now)
         self._changed(tab)
         return str(path)
 
     @staticmethod
     def _end_log(tab: Tab) -> None:
+        if tab.log_fh:
+            tab.log_event("end of the log")
+            if rest := tab.log_text.rest():                # without times: the last prompt still belongs to it
+                tab._log_lines([rest], time.time())
         fh, tab.log_fh = tab.log_fh, None
         try:
             fh and fh.close()

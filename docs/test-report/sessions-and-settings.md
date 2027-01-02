@@ -37,7 +37,7 @@
 
 ## TC-083 Session settings: all 25 pages, every field saved and restored
 
-**✅ Passed** · 7.3 s
+**✅ Passed** · 8.0 s
 
 **Steps**
 
@@ -113,7 +113,7 @@
 
 ## TC-084 Session options work on a live server (size, environment, compression, keys, look, log)
 
-**✅ Passed** · 2.4 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -158,7 +158,7 @@
 
 ## TC-086 Close on exit and warn before closing
 
-**✅ Passed** · 6.5 s
+**✅ Passed** · 6.6 s
 
 **Steps**
 
@@ -178,7 +178,7 @@
 
 ## TC-087 Credential vault identity (shared by sessions)
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -207,7 +207,7 @@
 
 ## TC-089 Credential vault: add, use, delete
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -265,7 +265,7 @@
 
 ## TC-092 Session menu, hover card, drag to a folder, filter
 
-**✅ Passed** · 26.0 s
+**✅ Passed** · 26.1 s
 
 **Steps**
 
@@ -325,7 +325,7 @@
 
 ## TC-095 Import OpenSSH config (with LocalForward)
 
-**✅ Passed** · 0.1 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 
@@ -525,7 +525,7 @@
 
 ## TC-106 Layouts: save, load, delete
 
-**✅ Passed** · 2.5 s
+**✅ Passed** · 2.7 s
 
 **Steps**
 
@@ -544,7 +544,7 @@
 
 ## TC-107 Restart: the last workspace can be restored
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -563,7 +563,7 @@
 
 ## TC-108 Settings: all four pages, every setting saved, reloaded and used
 
-**✅ Passed** · 4.3 s
+**✅ Passed** · 4.8 s
 
 **Steps**
 
@@ -578,7 +578,7 @@
 - ✅ the test knows every setting
 - ✅ highlight rules: add one, remove one
 - ✅ the AI switch works at once, off and on
-- ✅ 46 settings are the same after saving and opening again
+- ✅ 49 settings are the same after saving and opening again
 - ✅ they are in the file on disk
 - ✅ the new highlight rule colours the terminal (magenta)
 - ✅ font size is used at once
@@ -594,7 +594,7 @@
 
 ## TC-109 Settings that act on connecting: SFTP, logging, latency, confirm, default user
 
-**✅ Passed** · 7.9 s
+**✅ Passed** · 18.7 s
 
 **Steps**
 
@@ -614,7 +614,7 @@
 
 ## TC-110 Session window: saved list, connection type, forwards list, proxy test
 
-**✅ Passed** · 3.1 s
+**✅ Passed** · 3.2 s
 
 **Steps**
 

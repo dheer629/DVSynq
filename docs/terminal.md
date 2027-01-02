@@ -154,10 +154,40 @@ Choose **File → Export output of terminals**.
 
 An export contains what is still in the terminal's scrollback. To keep everything from the start, use a session log.
 
+## Times beside the lines
+
+![A deployment with the time of each line in the margin. The line after a long pause is marked](images/line-times.webp)
+
+Each line can show when it was finished. Type `times` in the [box at the top](getting-started.md#the-box-at-the-top), or press **Shift** and right-click in the terminal. Lines that are there already have their time too.
+
+- **For a command it is the moment you pressed Enter,** not the moment its prompt appeared.
+- **Click a time** to choose: the time, with milliseconds, with the date, or the seconds since the line before. The last one shows where a script was waiting.
+- A line that came 5 seconds or more after the one before is marked.
+- Rest the mouse on a time to see the whole date and the time zone.
+- **UTC** helps to compare with servers that write their logs in UTC.
+
+The times are in the margin. They are not part of the text, so copying and searching work as before. To have them in the text, select lines and choose **Copy with times**, or turn on **Time before each line** when you export.
+
+![The same lines as seconds since the line before](images/line-times-gap.webp)
+
+The times are those of your PC: when the output arrived, not when the server wrote it.
+
 ## Session logs
 
 Right-click a tab and start logging, or turn it on for a session in **Change Settings → Logging**. **File → Session logs** lists the recordings. They are stored in `%APPDATA%\DVSynq\logs`.
 
 ![The list of session logs](images/session-logs.webp)
+
+```text
+[2027-01-02 14:30:27] --- log of web-01 (ops@web-01.example.net). Times are UTC+05:30. A line has the time when it was finished ---
+[2027-01-02 14:30:30] ops@web-01:~$ systemctl restart nginx
+[2027-01-02 14:30:36] ops@web-01:~$ vi /etc/nginx/nginx.conf
+[2027-01-02 14:31:52] (a program used the whole screen for 1 min 16 s: not in the log)
+```
+
+- A log has the same times as the terminal. **Settings → General** turns them off, adds milliseconds and the time zone (`[2027-01-02T14:30:30.486+05:30]`), or uses UTC.
+- The log reads like the screen: corrections while typing are applied, a progress bar is one line, and full-screen programs such as `vi` are only mentioned.
+- It says when the connection ended and came back.
+- A line is written when it is finished. A question that waits for an answer appears after the answer.
 
 Logs can contain passwords that someone typed or printed. Read them before you share them.

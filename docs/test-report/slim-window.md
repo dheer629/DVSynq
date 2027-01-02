@@ -1,10 +1,215 @@
 # Slim window
 
-[Test report](README.md) · 87 test cases
+[Test report](README.md) · 97 test cases
 
-## TC-395 Three hosts, one terminal, four old commands
+## TC-395 Turn it on: earlier lines have a time too
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 2.3 s
+
+**Steps**
+
+1. Run a command
+2. Type times beside in the box and press Enter
+3. Look at the earlier line, the prompt and the width on the server
+
+**Checked results**
+
+- ✅ off at first: no margin, the terminal has its full width
+- ✅ turned on in the box: lines that were there already have their time
+- ✅ the text has moved to the right, the server knows the new width
+- ✅ stty on the server says the same
+- ✅ the prompt that waits has no time, nor have empty rows below it
+
+![TC-395: Turn it on: earlier lines have a time too](images/tc-395.webp)
+
+## TC-396 The time of Enter, and the same time in the log
+
+**✅ Passed** · 13.3 s
+
+**Steps**
+
+1. Type a command, wait, press Enter
+2. Run two lines with a pause between them
+3. Compare with the log file
+4. Show the seconds since the line before
+
+**Checked results**
+
+- ✅ a command has the time of Enter, not of its prompt
+- ✅ two lines with 1.2 seconds between them
+- ✅ the log has exactly the same time, with milliseconds and zone
+- ✅ seconds since the line before
+- ✅ a pause of 5 seconds or more is marked
+
+![TC-396: The time of Enter, and the same time in the log](images/tc-396.webp)
+
+## TC-397 Milliseconds, date, pause, UTC
+
+**✅ Passed** · 4.5 s
+
+**Steps**
+
+1. Choose each kind
+2. Switch to UTC and compare
+3. Rest the mouse on a time and click it
+4. Save in Settings
+
+**Checked results**
+
+- ✅ with the date
+- ✅ UTC: the same moment in the other zone
+- ✅ the log too, marked with Z
+- ✅ the mouse on a time: the whole date and the zone
+- ✅ a click offers the other kinds
+- ✅ and the choice is saved
+- ✅ Settings > Terminal shows it
+- ✅ Save writes all of them
+
+![TC-397: Milliseconds, date, pause, UTC](images/tc-397.webp)
+
+## TC-398 Long lines in windows of other widths
+
+**✅ Passed** · 3.6 s
+
+**Steps**
+
+1. Print three long lines at different moments
+2. Make the window narrow and wide
+
+**Checked results**
+
+- ✅ the window becomes narrow and wide: each long line keeps its own time
+- ✅ only the first row of a long line has a time
+
+![TC-398: Long lines in windows of other widths](images/tc-398.webp)
+
+## TC-399 Clear, full-screen programs, lines written twice
+
+**✅ Passed** · 6.8 s
+
+**Steps**
+
+1. Open and close vi
+2. Clear the scrollback
+3. Run clear
+4. Write a line a second time
+
+**Checked results**
+
+- ✅ a full-screen program has no times
+- ✅ afterwards the earlier times are back
+- ✅ the log says that it was there, without its pictures
+- ✅ after Clear scrollback the times go on and are right
+- ✅ after clear on the server too
+- ✅ a line that is written again gets the new time, the others keep theirs
+
+![TC-399: Clear, full-screen programs, lines written twice](images/tc-399.webp)
+
+## TC-400 A new window knows the old times
+
+**✅ Passed** · 7.8 s
+
+**Steps**
+
+1. Print two lines
+2. Reload the window
+3. Compare the times
+4. Reload after vi and look at the prompt
+
+**Checked results**
+
+- ✅ after a reload of the window every line still has its real time
+- ✅ and the terminal does not answer old questions of vi again: nothing new stands at the prompt
+
+![TC-400: A new window knows the old times](images/tc-400.webp)
+
+## TC-401 Copy, export, screenshot
+
+**✅ Passed** · 1.3 s
+
+**Steps**
+
+1. Select lines and copy
+2. Copy with times
+3. Export with times
+4. Take a screenshot of the terminal
+
+**Checked results**
+
+- ✅ selected text has no times in it
+- ✅ Copy with times: whole lines, as in a log
+- ✅ the same as the line in the log file
+- ✅ export with times: the same lines with a time in front
+- ✅ the export window offers it, and has it on while times are shown
+- ✅ a screenshot of the terminal shows the times too
+
+![TC-401: Copy, export, screenshot](images/tc-401.webp)
+
+## TC-402 The log file reads like the screen
+
+**✅ Passed** · 3.5 s
+
+**Steps**
+
+1. Correct a typing mistake
+2. Show a progress bar
+3. Send a very long command
+4. Turn the times off
+5. Stop the log
+
+**Checked results**
+
+- ✅ a typing mistake is not in the log, only what was sent
+- ✅ a progress bar is one line: how it ended
+- ✅ a long command is whole
+- ✅ the first line names the host and the time zone
+- ✅ without times: only the text
+- ✅ the end: the prompt that was waiting, and when the log stopped
+
+![TC-402: The log file reads like the screen](images/tc-402.webp)
+
+## TC-403 A flood of output
+
+**✅ Passed** · 5.8 s
+
+**Steps**
+
+1. Print 120,000 lines four times
+2. Scroll to the top
+3. Change the width with a full buffer
+
+**Checked results**
+
+- ✅ 120,000 lines: not noticeably slower with times
+- ✅ the times are right although most lines have left the buffer
+- ✅ also at the very top
+- ✅ another width with a full buffer stays quick, and memory is bounded
+
+![TC-403: A flood of output](images/tc-403.webp)
+
+## TC-404 Side by side, other fonts and themes, and off again
+
+**✅ Passed** · 3.0 s
+
+**Steps**
+
+1. Open a second terminal and the grid
+2. Use a light theme and a large font
+3. Turn it off
+4. Write a wrong word into the settings
+
+**Checked results**
+
+- ✅ side by side: each terminal has its own times, nothing is cut off
+- ✅ a larger font: each time stands beside its line and fits
+- ✅ off again: the margin is gone and the width is back
+- ✅ a wrong word in the settings file means off
+
+![TC-404: Side by side, other fonts and themes, and off again](images/tc-404.webp)
+
+## TC-405 Three hosts, one terminal, four old commands
+
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -16,11 +221,11 @@
 
 - ✅ one terminal is open
 
-![TC-395: Three hosts, one terminal, four old commands](images/tc-395.webp)
+![TC-405: Three hosts, one terminal, four old commands](images/tc-405.webp)
 
-## TC-396 Typing mistakes and short forms
+## TC-406 Typing mistakes and short forms
 
-**✅ Passed** · 3.2 s
+**✅ Passed** · 3.4 s
 
 **Steps**
 
@@ -42,11 +247,11 @@
 - ✅ another number is another host: 03 is not taken for 01 or 02
 - ✅ first letters: lw2 is lon-web-02
 
-![TC-396: Typing mistakes and short forms](images/tc-396.webp)
+![TC-406: Typing mistakes and short forms](images/tc-406.webp)
 
-## TC-397 It learns what you use, and forgets it when you say so
+## TC-407 It learns what you use, and forgets it when you say so
 
-**✅ Passed** · 5.1 s
+**✅ Passed** · 5.2 s
 
 **Steps**
 
@@ -64,9 +269,9 @@
 - ✅ after a restart of the window it is still known
 - ✅ Forget empties the list
 
-![TC-397: It learns what you use, and forgets it when you say so](images/tc-397.webp)
+![TC-407: It learns what you use, and forgets it when you say so](images/tc-407.webp)
 
-## TC-398 Only hosts, only commands, only features
+## TC-408 Only hosts, only commands, only features
 
 **✅ Passed** · 1.7 s
 
@@ -86,11 +291,11 @@
 - ✅ the letters you typed are marked
 - ✅ a name made of code is shown as text
 
-![TC-398: Only hosts, only commands, only features](images/tc-398.webp)
+![TC-408: Only hosts, only commands, only features](images/tc-408.webp)
 
-## TC-399 Every single setting is in the box
+## TC-409 Every single setting is in the box
 
-**✅ Passed** · 10.2 s
+**✅ Passed** · 11.0 s
 
 **Steps**
 
@@ -113,9 +318,9 @@
 - ✅ every setting of the list leads to its field
 - ✅ with AI off there are no AI settings
 
-![TC-399: Every single setting is in the box](images/tc-399.webp)
+![TC-409: Every single setting is in the box](images/tc-409.webp)
 
-## TC-400 Commands you sent before
+## TC-410 Commands you sent before
 
 **✅ Passed** · 2.5 s
 
@@ -133,9 +338,9 @@
 - ✅ the line below says what Enter does, and where
 - ✅ it stands at the prompt and has not run
 
-![TC-400: Commands you sent before](images/tc-400.webp)
+![TC-410: Commands you sent before](images/tc-410.webp)
 
-## TC-401 More than one thing to do with a result
+## TC-411 More than one thing to do with a result
 
 **✅ Passed** · 2.6 s
 
@@ -157,11 +362,11 @@
 - ✅ a command without blanks can be typed at the prompt or copied
 - ✅ typed, not run
 
-![TC-401: More than one thing to do with a result](images/tc-401.webp)
+![TC-411: More than one thing to do with a result](images/tc-411.webp)
 
-## TC-402 All hosts of a folder
+## TC-412 All hosts of a folder
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -174,11 +379,11 @@
 - ✅ Enter connects to nothing yet, it shows what is possible
 - ✅ the second Enter opens both
 
-![TC-402: All hosts of a folder](images/tc-402.webp)
+![TC-412: All hosts of a folder](images/tc-412.webp)
 
-## TC-403 Plain words instead of brackets
+## TC-413 Plain words instead of brackets
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.2 s
 
 **Steps**
 
@@ -191,9 +396,9 @@
 - ✅ its colour is that of the worst choice: restart changes something
 - ✅ the line below shows the whole command
 
-![TC-403: Plain words instead of brackets](images/tc-403.webp)
+![TC-413: Plain words instead of brackets](images/tc-413.webp)
 
-## TC-404 Corner cases of the better box
+## TC-414 Corner cases of the better box
 
 **✅ Passed** · 3.0 s
 
@@ -215,9 +420,9 @@
 - ✅ a damaged list of habits: the box works without it
 - ✅ nothing was asked from Brain, nothing ran
 
-![TC-404: Corner cases of the better box](images/tc-404.webp)
+![TC-414: Corner cases of the better box](images/tc-414.webp)
 
-## TC-405 The default window has few controls
+## TC-415 The default window has few controls
 
 **✅ Passed** · 2.4 s
 
@@ -236,11 +441,11 @@
 - ✅ format bar, command bar, toolbar and check boxes are hidden
 - ✅ the AI switch and the AI mark of each tab are there
 
-![TC-405: The default window has few controls](images/tc-405.webp)
+![TC-415: The default window has few controls](images/tc-415.webp)
 
-## TC-406 Start on a slow PC
+## TC-416 Start on a slow PC
 
-**✅ Passed** · 32.3 s
+**✅ Passed** · 33.4 s
 
 **Steps**
 
@@ -249,13 +454,13 @@
 
 **Checked results**
 
-- ✅ each of the 34 scripts may come late, the window still starts
+- ✅ each of the 35 scripts may come late, the window still starts
 
-![TC-406: Start on a slow PC](images/tc-406.webp)
+![TC-416: Start on a slow PC](images/tc-416.webp)
 
-## TC-407 The box finds hosts, commands and actions
+## TC-417 The box finds hosts, commands and actions
 
-**✅ Passed** · 5.2 s
+**✅ Passed** · 5.3 s
 
 **Steps**
 
@@ -287,11 +492,11 @@
 - ✅ no result is said plainly
 - ✅ a click elsewhere closes the list
 
-![TC-407: The box finds hosts, commands and actions](images/tc-407.webp)
+![TC-417: The box finds hosts, commands and actions](images/tc-417.webp)
 
-## TC-408 The box connects
+## TC-418 The box connects
 
-**✅ Passed** · 3.6 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -314,9 +519,9 @@
 - ✅ Enter on an open tab goes to it, no second connection
 - ✅ half an address opens nothing
 
-![TC-408: The box connects](images/tc-408.webp)
+![TC-418: The box connects](images/tc-418.webp)
 
-## TC-409 Nothing chosen in the box runs by itself
+## TC-419 Nothing chosen in the box runs by itself
 
 **✅ Passed** · 3.8 s
 
@@ -338,11 +543,11 @@
 - ✅ '?' asks Brain
 - ✅ a terminal that opens never takes the keys from a field somebody types in
 
-![TC-409: Nothing chosen in the box runs by itself](images/tc-409.webp)
+![TC-419: Nothing chosen in the box runs by itself](images/tc-419.webp)
 
-## TC-410 Short menus
+## TC-420 Short menus
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -362,11 +567,11 @@
 - ✅ no entry is in two menus
 - ✅ every action has a name and an explanation
 
-![TC-410: Short menus](images/tc-410.webp)
+![TC-420: Short menus](images/tc-420.webp)
 
-## TC-411 One window for one job
+## TC-421 One window for one job
 
-**✅ Passed** · 6.2 s
+**✅ Passed** · 6.3 s
 
 **Steps**
 
@@ -392,11 +597,11 @@
 - ✅ My commands: search
 - ✅ My commands types at the prompt, without Enter
 
-![TC-411: One window for one job](images/tc-411.webp)
+![TC-421: One window for one job](images/tc-421.webp)
 
-## TC-412 Diagnose: one window
+## TC-422 Diagnose: one window
 
-**✅ Passed** · 4.1 s
+**✅ Passed** · 4.3 s
 
 **Steps**
 
@@ -420,11 +625,11 @@
 - ✅ with AI off, Diagnose is the local check
 - ✅ with AI off, the box has no AI entries
 
-![TC-412: Diagnose: one window](images/tc-412.webp)
+![TC-422: Diagnose: one window](images/tc-422.webp)
 
-## TC-413 Multi-tab: type, collect or mirror
+## TC-423 Multi-tab: type, collect or mirror
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -443,9 +648,9 @@
 - ✅ it stops
 - ✅ Multi-tab off: the bar is gone again
 
-![TC-413: Multi-tab: type, collect or mirror](images/tc-413.webp)
+![TC-423: Multi-tab: type, collect or mirror](images/tc-423.webp)
 
-## TC-414 Bars come back when wanted, old layouts are taken over
+## TC-424 Bars come back when wanted, old layouts are taken over
 
 **✅ Passed** · 2.2 s
 
@@ -467,11 +672,11 @@
 - ✅ a layout of version 1.1 becomes slim once and keeps its sizes
 - ✅ a bar turned on later stays on
 
-![TC-414: Bars come back when wanted, old layouts are taken over](images/tc-414.webp)
+![TC-424: Bars come back when wanted, old layouts are taken over](images/tc-424.webp)
 
-## TC-415 Small and large windows
+## TC-425 Small and large windows
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -482,11 +687,11 @@
 - ✅ 1024x640: the list is inside the window
 - ✅ 1920x1080: the list is inside the window
 
-![TC-415: Small and large windows](images/tc-415.webp)
+![TC-425: Small and large windows](images/tc-425.webp)
 
-## TC-416 Actions that are only in the box
+## TC-426 Actions that are only in the box
 
-**✅ Passed** · 3.1 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -502,14 +707,15 @@
 - ✅ Mark all matches
 - ✅ Clear marks
 - ✅ Ask Brain about the search results
+- ✅ Times beside terminal lines
 - ✅ Forget what the box has learned
 - ✅ Local shell opens a tab or says why not
 
-![TC-416: Actions that are only in the box](images/tc-416.webp)
+![TC-426: Actions that are only in the box](images/tc-426.webp)
 
-## TC-417 Corner cases of the box and the slim view
+## TC-427 Corner cases of the box and the slim view
 
-**✅ Passed** · 12.7 s
+**✅ Passed** · 12.8 s
 
 **Steps**
 
@@ -543,11 +749,11 @@
 - ✅ who worked with the toolbar in 1.1 keeps bars and Tools panel
 - ✅ keys pressed while the window still loads cause no error
 
-![TC-417: Corner cases of the box and the slim view](images/tc-417.webp)
+![TC-427: Corner cases of the box and the slim view](images/tc-427.webp)
 
-## TC-418 Every name of version 1.1.56 finds its feature
+## TC-428 Every name of version 1.1.56 finds its feature
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -558,11 +764,11 @@
 
 - ✅ 122 names of version 1.1.56 find their feature
 
-![TC-418: Every name of version 1.1.56 finds its feature](images/tc-418.webp)
+![TC-428: Every name of version 1.1.56 finds its feature](images/tc-428.webp)
 
-## TC-419 Prompts of all Oh My Zsh themes in a real repository
+## TC-429 Prompts of all Oh My Zsh themes in a real repository
 
-**✅ Passed** · 198.4 s
+**✅ Passed** · 199.0 s
 
 **Steps**
 
@@ -572,15 +778,15 @@
 
 **Checked results**
 
-- ✅ 143 real zsh themes: the prompt is found in 93, user in 16, folder in 28, branch in 32
+- ✅ 143 real zsh themes: the prompt is found in 93, user in 17, folder in 29, branch in 32
 - ✅ the typed command is read right in all 93, never mixed with the prompt or text on its right
 - ✅ never a wrong user, host, folder, branch or ROOT
 
-![TC-419: Prompts of all Oh My Zsh themes in a real repository](images/tc-419.webp)
+![TC-429: Prompts of all Oh My Zsh themes in a real repository](images/tc-429.webp)
 
-## TC-420 Exit codes of real commands
+## TC-430 Exit codes of real commands
 
-**✅ Passed** · 15.7 s
+**✅ Passed** · 15.9 s
 
 **Steps**
 
@@ -592,11 +798,11 @@
 
 - ✅ 26 real commands: the same exit code as bash itself reports
 
-![TC-420: Exit codes of real commands](images/tc-420.webp)
+![TC-430: Exit codes of real commands](images/tc-430.webp)
 
-## TC-421 Screens of real programs, compared with tmux
+## TC-431 Screens of real programs, compared with tmux
 
-**✅ Passed** · 36.9 s
+**✅ Passed** · 39.8 s
 
 **Steps**
 
@@ -615,11 +821,11 @@
 - ✅ ls in colour: the 49 lines are the same as in tmux
 - ✅ Midnight Commander: the 49 lines are the same as in tmux
 
-![TC-421: Screens of real programs, compared with tmux](images/tc-421.webp)
+![TC-431: Screens of real programs, compared with tmux](images/tc-431.webp)
 
-## TC-422 A real documentation tree with many small files, both ways
+## TC-432 A real documentation tree with many small files, both ways
 
-**✅ Passed** · 12.3 s
+**✅ Passed** · 12.9 s
 
 **Steps**
 
@@ -633,11 +839,11 @@
 - ✅ download of the same tree: every checksum is right
 - ✅ the terminal and its connection still work
 
-![TC-422: A real documentation tree with many small files, both ways](images/tc-422.webp)
+![TC-432: A real documentation tree with many small files, both ways](images/tc-432.webp)
 
-## TC-423 Compare: real changes, against git
+## TC-433 Compare: real changes, against git
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -648,11 +854,11 @@
 
 - ✅ 222 real changes (6187 lines): as many lines added and removed as git diff --minimal finds
 
-![TC-423: Compare: real changes, against git](images/tc-423.webp)
+![TC-433: Compare: real changes, against git](images/tc-433.webp)
 
-## TC-424 Knowledge: the real Kubernetes documentation
+## TC-434 Knowledge: the real Kubernetes documentation
 
-**✅ Passed** · 25.5 s
+**✅ Passed** · 26.1 s
 
 **Steps**
 
@@ -662,14 +868,14 @@
 
 **Checked results**
 
-- ✅ 1792 real pages are read in 9.1 s
+- ✅ 1792 real pages are read in 9.6 s
 - ✅ one more document: found after 0.4 s
 - ✅ search for the title of 300 pages: the page itself is among the first three for 300, first for 298
-- ✅ the slowest search takes 0.17 s
+- ✅ the slowest search takes 0.16 s
 
-![TC-424: Knowledge: the real Kubernetes documentation](images/tc-424.webp)
+![TC-434: Knowledge: the real Kubernetes documentation](images/tc-434.webp)
 
-## TC-425 MOP validator: real runbooks
+## TC-435 MOP validator: real runbooks
 
 **✅ Passed** · 0.4 s
 
@@ -683,11 +889,11 @@
 - ✅ 119 real runbooks are checked without an error in 0.3 s
 - ✅ 45 kubectl, curl and systemctl lines in their code blocks: every one is seen as a command
 
-![TC-425: MOP validator: real runbooks](images/tc-425.webp)
+![TC-435: MOP validator: real runbooks](images/tc-435.webp)
 
-## TC-426 Context on the tab: from the output of commands
+## TC-436 Context on the tab: from the output of commands
 
-**✅ Passed** · 9.0 s
+**✅ Passed** · 9.1 s
 
 **Steps**
 
@@ -712,11 +918,11 @@
 - ✅ a switch without an answer: the old value gets a question mark
 - ✅ other tabs show nothing they do not know
 
-![TC-426: Context on the tab: from the output of commands](images/tc-426.webp)
+![TC-436: Context on the tab: from the output of commands](images/tc-436.webp)
 
-## TC-427 Context on the tab: reported by the shell
+## TC-437 Context on the tab: reported by the shell
 
-**✅ Passed** · 11.3 s
+**✅ Passed** · 11.4 s
 
 **Steps**
 
@@ -739,11 +945,11 @@
 - ✅ ... and is right again after Enter
 - ✅ the text is inside its tab
 
-![TC-427: Context on the tab: reported by the shell](images/tc-427.webp)
+![TC-437: Context on the tab: reported by the shell](images/tc-437.webp)
 
-## TC-428 Context on the tab: other shells, prompts and odd cases
+## TC-438 Context on the tab: other shells, prompts and odd cases
 
-**✅ Passed** · 15.6 s
+**✅ Passed** · 15.7 s
 
 **Steps**
 
@@ -769,11 +975,11 @@
 - ✅ right-click: copy, switch and set, all through the library
 - ✅ a closed connection shows nothing
 
-![TC-428: Context on the tab: other shells, prompts and odd cases](images/tc-428.webp)
+![TC-438: Context on the tab: other shells, prompts and odd cases](images/tc-438.webp)
 
-## TC-429 Live tabs: running, failed, root and another host
+## TC-439 Live tabs: running, failed, root and another host
 
-**✅ Passed** · 12.5 s
+**✅ Passed** · 12.4 s
 
 **Steps**
 
@@ -795,9 +1001,9 @@
 - ✅ nothing else to say: the folder
 - ✅ all tabs have the same height
 
-![TC-429: Live tabs: running, failed, root and another host](images/tc-429.webp)
+![TC-439: Live tabs: running, failed, root and another host](images/tc-439.webp)
 
-## TC-430 Clean look: thin tabs with the one fact that matters
+## TC-440 Clean look: thin tabs with the one fact that matters
 
 **✅ Passed** · 12.4 s
 
@@ -824,11 +1030,11 @@
 - ✅ one click brings everything back
 - ✅ it is in the box at the top too
 
-![TC-430: Clean look: thin tabs with the one fact that matters](images/tc-430.webp)
+![TC-440: Clean look: thin tabs with the one fact that matters](images/tc-440.webp)
 
-## TC-431 Live tabs: readable in every theme
+## TC-441 Live tabs: readable in every theme
 
-**✅ Passed** · 4.2 s
+**✅ Passed** · 4.3 s
 
 **Steps**
 
@@ -838,11 +1044,11 @@
 
 - ✅ the text can be read in every theme
 
-![TC-431: Live tabs: readable in every theme](images/tc-431.webp)
+![TC-441: Live tabs: readable in every theme](images/tc-441.webp)
 
-## TC-432 Health sweep: nothing looks healthy that was not checked
+## TC-442 Health sweep: nothing looks healthy that was not checked
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -862,9 +1068,9 @@
 - ✅ a cluster that does not answer is never healthy
 - ✅ ... and the sweep stops instead of trying nine times
 
-![TC-432: Health sweep: nothing looks healthy that was not checked](images/tc-432.webp)
+![TC-442: Health sweep: nothing looks healthy that was not checked](images/tc-442.webp)
 
-## TC-433 Find the blocker of Flux and Helm
+## TC-443 Find the blocker of Flux and Helm
 
 **✅ Passed** · 1.9 s
 
@@ -888,9 +1094,9 @@
 - ✅ the same with an account for this namespace only
 - ✅ an empty namespace: no blocker, and no praise
 
-![TC-433: Find the blocker of Flux and Helm](images/tc-433.webp)
+![TC-443: Find the blocker of Flux and Helm](images/tc-443.webp)
 
-## TC-434 Certificates in the secrets of a namespace
+## TC-444 Certificates in the secrets of a namespace
 
 **✅ Passed** · 1.4 s
 
@@ -908,9 +1114,9 @@
 - ✅ no key and no secret value is on the screen
 - ✅ the same with an account for this namespace only
 
-![TC-434: Certificates in the secrets of a namespace](images/tc-434.webp)
+![TC-444: Certificates in the secrets of a namespace](images/tc-444.webp)
 
-## TC-435 Certificate of an address
+## TC-445 Certificate of an address
 
 **✅ Passed** · 1.3 s
 
@@ -930,11 +1136,11 @@
 - ✅ a port that speaks something else
 - ✅ text that is no address is refused
 
-![TC-435: Certificate of an address](images/tc-435.webp)
+![TC-445: Certificate of an address](images/tc-445.webp)
 
-## TC-436 Check YAML before a commit
+## TC-446 Check YAML before a commit
 
-**✅ Passed** · 3.2 s
+**✅ Passed** · 3.1 s
 
 **Steps**
 
@@ -955,9 +1161,9 @@
 - ✅ dvsynq check-yaml: exit code 1
 - ✅ ... and 0 for a good file
 
-![TC-436: Check YAML before a commit](images/tc-436.webp)
+![TC-446: Check YAML before a commit](images/tc-446.webp)
 
-## TC-437 The Kubernetes panel follows the tab
+## TC-447 The Kubernetes panel follows the tab
 
 **✅ Passed** · 0.1 s
 
@@ -971,9 +1177,9 @@
 - ✅ context and namespace of the tab are filled in
 - ✅ what you wrote yourself stays
 
-![TC-437: The Kubernetes panel follows the tab](images/tc-437.webp)
+![TC-447: The Kubernetes panel follows the tab](images/tc-447.webp)
 
-## TC-438 A hostile file that you attach and open
+## TC-448 A hostile file that you attach and open
 
 **✅ Passed** · 2.5 s
 
@@ -990,9 +1196,9 @@
 - ✅ page.xhtml: its script cannot read DVSynq
 - ✅ a page in Memory is only offered as a download
 
-![TC-438: A hostile file that you attach and open](images/tc-438.webp)
+![TC-448: A hostile file that you attach and open](images/tc-448.webp)
 
-## TC-439 A page of another program in the same browser
+## TC-449 A page of another program in the same browser
 
 **✅ Passed** · 1.4 s
 
@@ -1008,11 +1214,11 @@
 - ✅ it cannot open the live connection
 - ✅ it cannot show DVSynq inside itself
 
-![TC-439: A page of another program in the same browser](images/tc-439.webp)
+![TC-449: A page of another program in the same browser](images/tc-449.webp)
 
-## TC-440 Text of a server never becomes code
+## TC-450 Text of a server never becomes code
 
-**✅ Passed** · 5.8 s
+**✅ Passed** · 5.9 s
 
 **Steps**
 
@@ -1028,11 +1234,11 @@
 - ✅ a server can neither write nor read the clipboard
 - ✅ ... and no answer is typed into the shell
 
-![TC-440: Text of a server never becomes code](images/tc-440.webp)
+![TC-450: Text of a server never becomes code](images/tc-450.webp)
 
-## TC-441 A new server key and a changed one
+## TC-451 A new server key and a changed one
 
-**✅ Passed** · 4.9 s
+**✅ Passed** · 5.1 s
 
 **Steps**
 
@@ -1053,9 +1259,9 @@
 - ✅ standard setting: a usual server connects and shows its new key
 - ✅ ... a production system asks
 
-![TC-441: A new server key and a changed one](images/tc-441.webp)
+![TC-451: A new server key and a changed one](images/tc-451.webp)
 
-## TC-442 A configuration file of somebody else
+## TC-452 A configuration file of somebody else
 
 **✅ Passed** · 2.0 s
 
@@ -1072,9 +1278,9 @@
 - ✅ Enter alone: it is not started
 - ✅ yes: it starts, and is not asked again
 
-![TC-442: A configuration file of somebody else](images/tc-442.webp)
+![TC-452: A configuration file of somebody else](images/tc-452.webp)
 
-## TC-443 A paste that is not what it looks like
+## TC-453 A paste that is not what it looks like
 
 **✅ Passed** · 1.8 s
 
@@ -1090,11 +1296,11 @@
 - ✅ several lines: the lines are shown, the red ones first
 - ✅ No: nothing is pasted
 
-![TC-443: A paste that is not what it looks like](images/tc-443.webp)
+![TC-453: A paste that is not what it looks like](images/tc-453.webp)
 
-## TC-444 Red commands on production
+## TC-454 Red commands on production
 
-**✅ Passed** · 9.2 s
+**✅ Passed** · 9.3 s
 
 **Steps**
 
@@ -1126,9 +1332,9 @@
 - ✅ current shop-prod: kubectl --context de ⏎ kubectl --context dev delete ns shop goes to dev
 - ✅ current dev: kubectl delete ns shop goes to dev
 
-![TC-444: Red commands on production](images/tc-444.webp)
+![TC-454: Red commands on production](images/tc-454.webp)
 
-## TC-445 A red command for several terminals
+## TC-455 A red command for several terminals
 
 **✅ Passed** · 3.7 s
 
@@ -1144,11 +1350,11 @@
 - ✅ their number: it runs on both, after one question
 - ✅ the terminals are named
 
-![TC-445: A red command for several terminals](images/tc-445.webp)
+![TC-455: A red command for several terminals](images/tc-455.webp)
 
-## TC-446 The switch SAFE / NORMAL
+## TC-456 The switch SAFE / NORMAL
 
-**✅ Passed** · 7.8 s
+**✅ Passed** · 7.7 s
 
 **Steps**
 
@@ -1173,11 +1379,11 @@
 - ✅ window 1000 wide: the switches cover nothing
 - ✅ window 900 wide: the switches cover nothing
 
-![TC-446: The switch SAFE / NORMAL](images/tc-446.webp)
+![TC-456: The switch SAFE / NORMAL](images/tc-456.webp)
 
-## TC-447 Every option of every window has a help text
+## TC-457 Every option of every window has a help text
 
-**✅ Passed** · 31.4 s
+**✅ Passed** · 31.6 s
 
 **Steps**
 
@@ -1186,14 +1392,14 @@
 
 **Checked results**
 
-- ✅ 2294 controls in 44 windows, all with help
+- ✅ 2298 controls in 44 windows, all with help
 - ✅ the second step of the command builder too
 
-![TC-447: Every option of every window has a help text](images/tc-447.webp)
+![TC-457: Every option of every window has a help text](images/tc-457.webp)
 
-## TC-448 Bars, panels and menus
+## TC-458 Bars, panels and menus
 
-**✅ Passed** · 6.3 s
+**✅ Passed** · 6.4 s
 
 **Steps**
 
@@ -1207,9 +1413,9 @@
 - ✅ every entry of the menus
 - ✅ every entry of the right-click menus of sessions, folders, tabs and terminals
 
-![TC-448: Bars, panels and menus](images/tc-448.webp)
+![TC-458: Bars, panels and menus](images/tc-458.webp)
 
-## TC-449 How the help appears
+## TC-459 How the help appears
 
 **✅ Passed** · 6.2 s
 
@@ -1230,9 +1436,9 @@
 - ✅ typing removes the box, and the text arrives
 - ✅ a menu entry says what it does, beside the menu
 
-![TC-449: How the help appears](images/tc-449.webp)
+![TC-459: How the help appears](images/tc-459.webp)
 
-## TC-450 Settings: turn it off and on
+## TC-460 Settings: turn it off and on
 
 **✅ Passed** · 5.8 s
 
@@ -1250,9 +1456,9 @@
 - ✅ ... only when you ask with Shift+F1
 - ✅ on again
 
-![TC-450: Settings: turn it off and on](images/tc-450.webp)
+![TC-460: Settings: turn it off and on](images/tc-460.webp)
 
-## TC-451 The texts
+## TC-461 The texts
 
 **✅ Passed** · 1.0 s
 
@@ -1263,13 +1469,13 @@
 **Checked results**
 
 - ✅ no text for an option that is gone
-- ✅ 589 texts, all short enough to read at a glance
+- ✅ 594 texts, all short enough to read at a glance
 - ✅ written alike: no final full stop in a single sentence, no double spaces
 - ✅ with AI off no help text speaks of Brain
 
-![TC-451: The texts](images/tc-451.webp)
+![TC-461: The texts](images/tc-461.webp)
 
-## TC-452 Safety colours against the words of the authors
+## TC-462 Safety colours against the words of the authors
 
 **✅ Passed** · 0.6 s
 
@@ -1287,11 +1493,11 @@
 - ✅ cheat: 43 of them are red, the others amber
 - ✅ cheat: 0 of 127 commands that only show something are red
 
-![TC-452: Safety colours against the words of the authors](images/tc-452.webp)
+![TC-462: Safety colours against the words of the authors](images/tc-462.webp)
 
-## TC-453 Real commands typed on a production system
+## TC-463 Real commands typed on a production system
 
-**✅ Passed** · 43.1 s
+**✅ Passed** · 43.6 s
 
 **Steps**
 
@@ -1306,9 +1512,9 @@
 - ✅ Enter alone: not one of them arrives
 - ✅ the switch says NORMAL: the same 80 arrive, unchanged, without a question
 
-![TC-453: Real commands typed on a production system](images/tc-453.webp)
+![TC-463: Real commands typed on a production system](images/tc-463.webp)
 
-## TC-454 Files with hostile names
+## TC-464 Files with hostile names
 
 **✅ Passed** · 4.5 s
 
@@ -1330,11 +1536,11 @@
 - ✅ Esc does the same
 - ✅ the panel lists them and no script in a name runs
 
-![TC-454: Files with hostile names](images/tc-454.webp)
+![TC-464: Files with hostile names](images/tc-464.webp)
 
-## TC-455 Hostile names, titles and pasted text
+## TC-465 Hostile names, titles and pasted text
 
-**✅ Passed** · 6.6 s
+**✅ Passed** · 6.5 s
 
 **Steps**
 
@@ -1350,11 +1556,11 @@
 - ✅ ... and visible text is never changed
 - ✅ no script ran and no window opened
 
-![TC-455: Hostile names, titles and pasted text](images/tc-455.webp)
+![TC-465: Hostile names, titles and pasted text](images/tc-465.webp)
 
-## TC-456 Real scripts pasted into the terminal
+## TC-466 Real scripts pasted into the terminal
 
-**✅ Passed** · 14.6 s
+**✅ Passed** · 14.5 s
 
 **Steps**
 
@@ -1379,9 +1585,9 @@
 - ✅ upgrade.sh: DVSynq says 347 lines, as wc does
 - ✅ ... and it arrives byte for byte
 
-![TC-456: Real scripts pasted into the terminal](images/tc-456.webp)
+![TC-466: Real scripts pasted into the terminal](images/tc-466.webp)
 
-## TC-457 Manifests of the Kubernetes documentation
+## TC-467 Manifests of the Kubernetes documentation
 
 **✅ Passed** · 3.4 s
 
@@ -1395,11 +1601,11 @@
 - ✅ 405 manifests of the Kubernetes project: no mistake is reported where there is none
 - ✅ one of them with one space too many: the line is found
 
-![TC-457: Manifests of the Kubernetes documentation](images/tc-457.webp)
+![TC-467: Manifests of the Kubernetes documentation](images/tc-467.webp)
 
-## TC-458 Server keys, compared with ssh-keygen
+## TC-468 Server keys, compared with ssh-keygen
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -1412,9 +1618,9 @@
 - ✅ ssh-rsa: the same fingerprint as ssh-keygen
 - ✅ the key shown at the first connection is the one that ssh-keyscan reads
 
-![TC-458: Server keys, compared with ssh-keygen](images/tc-458.webp)
+![TC-468: Server keys, compared with ssh-keygen](images/tc-468.webp)
 
-## TC-459 Editing a file on a server changes only what you change
+## TC-469 Editing a file on a server changes only what you change
 
 **✅ Passed** · 2.5 s
 
@@ -1438,11 +1644,11 @@
 - ✅ empty first lines stay
 - ✅ a program can be looked at, not saved
 
-![TC-459: Editing a file on a server changes only what you change](images/tc-459.webp)
+![TC-469: Editing a file on a server changes only what you change](images/tc-469.webp)
 
-## TC-460 A new name that is taken
+## TC-470 A new name that is taken
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -1455,11 +1661,11 @@
 - ✅ No: both files are as before
 - ✅ Yes: the file is replaced
 
-![TC-460: A new name that is taken](images/tc-460.webp)
+![TC-470: A new name that is taken](images/tc-470.webp)
 
-## TC-461 Files dropped from Explorer
+## TC-471 Files dropped from Explorer
 
-**✅ Passed** · 3.2 s
+**✅ Passed** · 3.4 s
 
 **Steps**
 
@@ -1476,9 +1682,9 @@
 - ✅ you switch to another tab during the upload: every file still goes where you dropped it
 - ✅ on this PC: the existing file stays, and the message counts only what was copied
 
-![TC-461: Files dropped from Explorer](images/tc-461.webp)
+![TC-471: Files dropped from Explorer](images/tc-471.webp)
 
-## TC-462 Two remote tunnels in one session
+## TC-472 Two remote tunnels in one session
 
 **✅ Passed** · 0.4 s
 
@@ -1495,11 +1701,11 @@
 - ✅ the test of the tunnel doctor on the same connection is answered, and both go on
 - ✅ one is stopped: the other goes on
 
-![TC-462: Two remote tunnels in one session](images/tc-462.webp)
+![TC-472: Two remote tunnels in one session](images/tc-472.webp)
 
-## TC-463 A file whose name is a command
+## TC-473 A file whose name is a command
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -1511,11 +1717,11 @@
 - ✅ tail of a file whose name is a command: the file is shown and the command does not run
 - ✅ its rights change, and it can be deleted
 
-![TC-463: A file whose name is a command](images/tc-463.webp)
+![TC-473: A file whose name is a command](images/tc-473.webp)
 
-## TC-464 Every action of the menus, with and without a terminal
+## TC-474 Every action of the menus, with and without a terminal
 
-**✅ Passed** · 25.3 s
+**✅ Passed** · 26.0 s
 
 **Steps**
 
@@ -1524,12 +1730,12 @@
 
 **Checked results**
 
-- ✅ 105 actions with a terminal: none fails
-- ✅ 105 actions without a terminal: none fails
+- ✅ 107 actions with a terminal: none fails
+- ✅ 107 actions without a terminal: none fails
 
-![TC-464: Every action of the menus, with and without a terminal](images/tc-464.webp)
+![TC-474: Every action of the menus, with and without a terminal](images/tc-474.webp)
 
-## TC-465 Every session shows the icon of its kind
+## TC-475 Every session shows the icon of its kind
 
 **✅ Passed** · 0.1 s
 
@@ -1546,9 +1752,9 @@
 - ✅ all drawings are different and none is empty
 - ✅ a strange icon or colour in a file is harmless
 
-![TC-465: Every session shows the icon of its kind](images/tc-465.webp)
+![TC-475: Every session shows the icon of its kind](images/tc-475.webp)
 
-## TC-466 Choose an icon
+## TC-476 Choose an icon
 
 **✅ Passed** · 0.9 s
 
@@ -1566,9 +1772,9 @@
 - ✅ renaming the folder above keeps it
 - ✅ Automatic brings the found one back
 
-![TC-466: Choose an icon](images/tc-466.webp)
+![TC-476: Choose an icon](images/tc-476.webp)
 
-## TC-467 Pin sessions to the top
+## TC-477 Pin sessions to the top
 
 **✅ Passed** · 0.5 s
 
@@ -1587,9 +1793,9 @@
 - ✅ while you filter, each session is there once
 - ✅ Unpin removes it from the top
 
-![TC-467: Pin sessions to the top](images/tc-467.webp)
+![TC-477: Pin sessions to the top](images/tc-477.webp)
 
-## TC-468 The icons in every theme
+## TC-478 The icons in every theme
 
 **✅ Passed** · 3.8 s
 
@@ -1602,11 +1808,11 @@
 
 - ✅ every icon colour can be seen in every theme (3:1 or more)
 
-![TC-468: The icons in every theme](images/tc-468.webp)
+![TC-478: The icons in every theme](images/tc-478.webp)
 
-## TC-469 Thousands of sessions
+## TC-479 Thousands of sessions
 
-**✅ Passed** · 1.3 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -1623,9 +1829,9 @@
 - ✅ a renamed folder keeps its open folders open
 - ✅ the filter finds a session in a closed folder
 
-![TC-469: Thousands of sessions](images/tc-469.webp)
+![TC-479: Thousands of sessions](images/tc-479.webp)
 
-## TC-470 The mark of the current tab glides
+## TC-480 The mark of the current tab glides
 
 **✅ Passed** · 0.7 s
 
@@ -1642,9 +1848,9 @@
 - ✅ the pages of a window too
 - ✅ and the tabs of the panels
 
-![TC-470: The mark of the current tab glides](images/tc-470.webp)
+![TC-480: The mark of the current tab glides](images/tc-480.webp)
 
-## TC-471 Menus open from the click, the box at the top grows
+## TC-481 Menus open from the click, the box at the top grows
 
 **✅ Passed** · 1.1 s
 
@@ -1660,9 +1866,9 @@
 - ✅ at the edge of the window from its other corner
 - ✅ the box at the top grows when it is used, and shrinks again
 
-![TC-471: Menus open from the click, the box at the top grows](images/tc-471.webp)
+![TC-481: Menus open from the click, the box at the top grows](images/tc-481.webp)
 
-## TC-472 Switches and buttons
+## TC-482 Switches and buttons
 
 **✅ Passed** · 1.5 s
 
@@ -1682,11 +1888,11 @@
 - ✅ and how far it is
 - ✅ when it is done the window closes
 
-![TC-472: Switches and buttons](images/tc-472.webp)
+![TC-482: Switches and buttons](images/tc-482.webp)
 
-## TC-473 Press and hold to delete
+## TC-483 Press and hold to delete
 
-**✅ Passed** · 10.7 s
+**✅ Passed** · 10.8 s
 
 **Steps**
 
@@ -1710,9 +1916,9 @@
 - ✅ Del in the session tree asks this way
 - ✅ and deletes when it is held
 
-![TC-473: Press and hold to delete](images/tc-473.webp)
+![TC-483: Press and hold to delete](images/tc-483.webp)
 
-## TC-474 Press and hold to approve a red command
+## TC-484 Press and hold to approve a red command
 
 **✅ Passed** · 0.4 s
 
@@ -1726,9 +1932,9 @@
 - ✅ an ordinary one with a click
 - ✅ Reject never has to be held
 
-![TC-474: Press and hold to approve a red command](images/tc-474.webp)
+![TC-484: Press and hold to approve a red command](images/tc-484.webp)
 
-## TC-475 Waiting for data, and dragging
+## TC-485 Waiting for data, and dragging
 
 **✅ Passed** · 0.9 s
 
@@ -1746,9 +1952,9 @@
 - ✅ and hangs straight when it rests
 - ✅ nothing is left of it
 
-![TC-475: Waiting for data, and dragging](images/tc-475.webp)
+![TC-485: Waiting for data, and dragging](images/tc-485.webp)
 
-## TC-476 The pin fills up
+## TC-486 The pin fills up
 
 **✅ Passed** · 1.5 s
 
@@ -1764,9 +1970,9 @@
 - ✅ a second click takes it down
 - ✅ the pin of a snippet too, and nothing is run
 
-![TC-476: The pin fills up](images/tc-476.webp)
+![TC-486: The pin fills up](images/tc-486.webp)
 
-## TC-477 Motion off, and as Windows says
+## TC-487 Motion off, and as Windows says
 
 **✅ Passed** · 2.5 s
 
@@ -1784,11 +1990,11 @@
 - ✅ and moves again when Windows does
 - ✅ the text of the terminal has no movement
 
-![TC-477: Motion off, and as Windows says](images/tc-477.webp)
+![TC-487: Motion off, and as Windows says](images/tc-487.webp)
 
-## TC-478 Two windows never share their fields
+## TC-488 Two windows never share their fields
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -1804,9 +2010,9 @@
 - ✅ Save changes the session of this window, and no other
 - ✅ the export window is open once too
 
-![TC-478: Two windows never share their fields](images/tc-478.webp)
+![TC-488: Two windows never share their fields](images/tc-488.webp)
 
-## TC-479 An open window has the keyboard
+## TC-489 An open window has the keyboard
 
 **✅ Passed** · 2.2 s
 
@@ -1821,9 +2027,9 @@
 - ✅ with a window open, no shortcut closes, copies or changes the terminals behind it, or takes the keyboard away
 - ✅ without a window they work
 
-![TC-479: An open window has the keyboard](images/tc-479.webp)
+![TC-489: An open window has the keyboard](images/tc-489.webp)
 
-## TC-480 A random user
+## TC-490 A random user
 
 **✅ Passed** · 210.3 s
 
@@ -1839,11 +2045,11 @@
 - ✅ afterwards the window starts as always
 - ✅ and a session still connects
 
-![TC-480: A random user](images/tc-480.webp)
+![TC-490: A random user](images/tc-490.webp)
 
-## TC-481 Impossible numbers
+## TC-491 Impossible numbers
 
-**✅ Passed** · 34.8 s
+**✅ Passed** · 34.9 s
 
 **Steps**
 
@@ -1864,4 +2070,4 @@
 - ✅ an unfinished regular expression in the search gets a hint
 - ✅ All tasks in the command window goes back to the list
 
-![TC-481: Impossible numbers](images/tc-481.webp)
+![TC-491: Impossible numbers](images/tc-491.webp)

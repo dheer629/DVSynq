@@ -29,7 +29,7 @@ from .config import AI_OFF, IS_WINDOWS, PROVIDERS, Store, hide_proxy_password, k
 from .history import History
 from .kb import KnowledgeBase
 from .scripting import ScriptRunner
-from .outbox import Outbox
+from .outbox import Outbox, times_of
 from .terminal_mgr import BRAIN, TabManager, VisibleShell
 from .transports import list_serial_ports
 from .tunnel_doctor import TabServer, apply_fix, diagnose, server_script
@@ -134,7 +134,7 @@ class App:
                 continue
             box = self.outboxes.get(ws) or self.outboxes.setdefault(ws, Outbox(ws))
             if out:
-                box.out(ev["tab"], ev["d"])
+                box.out(ev["tab"], ev["d"], ev.get("at") or time.time())
             else:
                 box.put(data)
 
@@ -2128,7 +2128,8 @@ def build_app(core: App) -> web.Application:
         # replay terminal buffers, in one step: output that arrives meanwhile comes after it, once
         for tid in core.tabs.order:
             t = core.tabs.tabs[tid]
-            box.put(json.dumps({"t": "replay", "tab": t.info(), "d": "".join(t.replay)}))
+            box.put(json.dumps({"t": "replay", "tab": t.info(), "d": "".join(t.replay),
+                                "at": times_of(t.replay, t.replay_at)}))
         try:
             async for msg in ws:
                 if msg.type != WSMsgType.TEXT:

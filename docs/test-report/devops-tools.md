@@ -4,7 +4,7 @@
 
 ## TC-339 Command deck
 
-**✅ Passed** · 5.1 s
+**✅ Passed** · 5.6 s
 
 **Steps**
 
@@ -33,7 +33,7 @@
 
 ## TC-340 Ctrl + click on what the output shows
 
-**✅ Passed** · 11.2 s
+**✅ Passed** · 11.3 s
 
 **Steps**
 
@@ -57,7 +57,7 @@
 
 ## TC-341 Output as a table and as a JSON tree
 
-**✅ Passed** · 11.2 s
+**✅ Passed** · 11.3 s
 
 **Steps**
 
@@ -85,7 +85,7 @@
 
 ## TC-342 Question before a red command on production
 
-**✅ Passed** · 8.2 s
+**✅ Passed** · 8.5 s
 
 **Steps**
 
@@ -116,7 +116,7 @@
 
 ## TC-343 Time of a command and Kubernetes context
 
-**✅ Passed** · 6.7 s
+**✅ Passed** · 6.9 s
 
 **Steps**
 
@@ -135,7 +135,7 @@
 
 ## TC-344 Jump between commands and errors
 
-**✅ Passed** · 5.2 s
+**✅ Passed** · 5.3 s
 
 **Steps**
 
@@ -155,7 +155,7 @@
 
 ## TC-345 DevOps features: quiet and quick
 
-**✅ Passed** · 4.7 s
+**✅ Passed** · 4.6 s
 
 **Steps**
 
@@ -165,13 +165,13 @@
 **Checked results**
 
 - ✅ nothing is sent to the server by itself
-- ✅ 60,000 lines in 0.5 s, and reading the screen takes 64 ms
+- ✅ 60,000 lines in 0.4 s, and reading the screen takes 43 ms
 
 ![TC-345: DevOps features: quiet and quick](images/tc-345.webp)
 
 ## TC-346 Large output: complete, and Ctrl+C works at once
 
-**✅ Passed** · 9.2 s
+**✅ Passed** · 10.6 s
 
 **Steps**
 
@@ -184,7 +184,7 @@
 - ✅ 300,000 lines arrive
 - ✅ no line is missing, twice or out of order
 - ✅ the engine keeps the same lines
-- ✅ Ctrl+C stops an endless log within 5 s (0.7 s)
+- ✅ Ctrl+C stops an endless log within 5 s (1.0 s)
 - ✅ the reader goes on afterwards
 - ✅ and the terminal answers
 - ✅ a minimized window does not hold the server up

@@ -4,7 +4,7 @@
 
 ## TC-352 Reject with a note
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -85,7 +85,7 @@
 
 ## TC-356 Stay on the current tab, ask before another one
 
-**✅ Passed** · 2.7 s
+**✅ Passed** · 2.9 s
 
 **Steps**
 
@@ -110,7 +110,7 @@
 
 ## TC-357 Colour code: safe, check first, not safe
 
-**✅ Passed** · 4.3 s
+**✅ Passed** · 4.6 s
 
 **Steps**
 

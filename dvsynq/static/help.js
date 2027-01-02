@@ -52,6 +52,7 @@ const HELP_TRICKS = {
     ["Leave rows out", "In the table filter, <code>error -test</code> shows rows with error and without test."],
     ["Get a jq path", "Print JSON, press <kbd>Ctrl+Shift+9</kbd>, find the value and click its name. The path is copied."],
     ["Jump to the next error", "<kbd>Ctrl+Alt+PgDn</kbd> and <kbd>Ctrl+Alt+PgUp</kbd>. With the arrow keys you jump between commands."],
+    ["See where a script was waiting", "Times beside the lines, as <b>seconds since the line before</b>. A pause of 5 seconds or more is marked.", "Show times", () => LineTimes.toggle()],
     ["Compare two sites", "<kbd>Ctrl+Shift+K</kbd> with <b>ignore numbers / ages / timestamps</b> shows only what really differs.", "Compare tabs", () => compareDlg()],
     ["See only problems", "<kbd>Ctrl+Shift+L</kbd> has filters for errors, Kubernetes problems, HTTP errors and addresses.", "Filter lines", () => filterDlg()],
     ["Protect production", "Right-click a tab and choose <b>Production system</b>. The tab turns red and a red command asks first."],

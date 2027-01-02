@@ -48,18 +48,26 @@ function sendUI() {
   wsSend({ t: "ui_state", active_tab: S.active, selected_tabs: selectedTabs(), view: S.view });
 }
 
-/** Writes output and tells the engine what is on the screen, so a flood waits on the server and not in this window (outbox.py). */
-function drawn(t, d) {
-  const n = d.length, tell = () => { t.told = (t.told || 0) + n; if (t.told >= 30000) { wsSend({ t: "ack", tab: t.id, n: t.told }); t.told = 0; } };
-  if (document.hidden) { t.term.write(d); tell(); } else t.term.write(d, tell);      // a minimized window draws late: do not hold the server up
+/** What a terminal says by itself when a program asks: cursor position, kind of terminal, colours, focus. */
+const ANSWER = /^\x1b(?:\[[?>=]?[\d;]*(?:\$y|[cRntIO])|\]|P)/;
+/** Writes output with the time when each piece arrived, and tells the engine what is on the screen, so a flood waits on the server and not in this window (outbox.py). */
+function drawn(t, d, at, ack = true) {
+  const n = d.length, tell = () => { if (!ack) return; t.told = (t.told || 0) + n; if (t.told >= 30000) { wsSend({ t: "ack", tab: t.id, n: t.told }); t.told = 0; } }, hidden = document.hidden;
+  const list = at?.length ? at : [[Date.now(), n]];
+  if (!ack) t.again = (t.again || 0) + 1;        // earlier output, drawn a second time
+  for (let i = 0, p = 0; i < list.length; i++) {
+    const last = i === list.length - 1, piece = last ? d.slice(p) : d.slice(p, p += list[i][1]);
+    t.ats.push(list[i][0]); t.term.write(piece, () => { t.ats.shift(); if (last && !ack) t.again--; if (last && !hidden) tell(); });
+  }
+  if (hidden) tell();      // a minimized window draws late: do not hold the server up
 }
 function onEvent(m) {
   switch (m.t) {
-    case "out": { const t = S.tabs.get(m.tab); if (t) { drawn(t, m.d); hudData(t, m.d.length); if (m.tab !== S.active && !t.activity) { t.activity = true; markActivity(m.tab); } } break; }
+    case "out": { const t = S.tabs.get(m.tab); if (t) { drawn(t, m.d, m.at); hudData(t, m.d.length); if (m.tab !== S.active && !t.activity) { t.activity = true; markActivity(m.tab); } } break; }
     case "replay":
       ensureTab(m.tab);
       if (!S.active) activate(m.tab.id);
-      S.tabs.get(m.tab.id).term.write(m.d);
+      drawn(S.tabs.get(m.tab.id), m.d, m.at, false);
       break;
     case "tab_opened": ensureTab(m.tab); activate(m.tab.id, true); break;
     case "tab": ensureTab(m.tab); if (typeof panelVisible === "function" && panelVisible("tunnels")) renderTunnels(); break;
@@ -178,7 +186,7 @@ function applySettings() {
   document.body.className = "theme-" + app + (APP_THEMES[app][1] ? " is-light" : "") + (APP_THEMES[app][4] ? " st st-" + APP_THEMES[app][4] : "");
   const tt = termTheme();
   document.documentElement.classList.toggle("tree-hosts", !!st.tree_hosts);
-  if (view !== viewShown) { viewShown = view; for (const t of S.tabs.values()) applyTabView(t, true); }
+  if (view !== viewShown) { viewShown = view; for (const t of S.tabs.values()) { applyTabView(t, true); LineTimes.paint(t); } }
   syncTypography();
   applyAi();
   applyFuture();
@@ -244,6 +252,7 @@ function ensureTab(info) {
     t = { id: info.id, info, term, fit, search, wrap, cols: 0, rows: 0 };
     S.tabs.set(info.id, t); S.order.push(info.id);
     term.onData(d => {
+      if (t.again && ANSWER.test(d)) return;          // the server asked this long ago and has its answer: a second one would stand at the prompt
       if (t.info.status === "connected") t.info.bytes_out = (t.info.bytes_out || 0) + d.length;
       const tv = t.info.view || {};
       if (tv.backspace === "ctrl-h") d = d.replace(/\x7f/g, "\b");
@@ -253,7 +262,7 @@ function ensureTab(info) {
         sendRoute(S.mirror, d);
       } else { if (!ops.typed(t, d)) return; wsSend({ t: "in", tab: info.id, connection: t.info.connection_id, d }); }
     });
-    ops.links(t); ops.reports(t);
+    ops.links(t); ops.reports(t); LineTimes.watch(t);
     let selT = 0;
     term.onSelectionChange(() => { const cs = (t.info.view || {}).copy_on_select; if ((cs ? cs === "on" : S.settings.copy_on_select) && term.hasSelection()) { clearTimeout(selT); selT = setTimeout(() => term.hasSelection() && clipWrite(term.getSelection()), 120); } });
     term.attachCustomKeyEventHandler(e => keyHandler(e, t));
@@ -312,6 +321,7 @@ function ringBell(t) {
 }
 function fitTab(t) {
   if (!t.wrap.offsetParent) return;
+  LineTimes.room(t);
   const v = (t.info && t.info.view) || {};
   if (+v.cols > 0 || +v.rows > 0) {                      // PuTTY fixed window size. Only one of them set: the other one fits the tab
     const room = (+v.cols > 0 && +v.rows > 0 ? null : t.fit.proposeDimensions()) || { cols: 120, rows: 32 }, c = +v.cols || room.cols, r = +v.rows || room.rows;
@@ -1071,10 +1081,11 @@ function termMenu(e, t) {
     return;
   }
   menu(e, [
-    ["Copy", () => clipWrite(sel)], ["Paste", () => pasteInto(t)],
+    ["Copy", () => clipWrite(sel)], ...(sel ? [["Copy with times", () => LineTimes.copy(t)]] : []), ["Paste", () => pasteInto(t)],
     ["Explain selection with AI", () => explainSelection(), "ai"],
     ["Commands…", () => deck()], ["Last output as table or tree…", () => outputView()],
     ["Find…", () => findBox(t)], ["Replace in copy…", () => SearchUI.open(true,t)], ["Select all", () => t.term.selectAll()], ["Clear scrollback", () => t.term.clear()],
+    ["Times beside the lines…", () => LineTimes.choose(e)],
     ["Send Ctrl+C", () => wsSend({ t: "in", tab: t.id, connection: t.info.connection_id, d: "\x03" })],
     "-",
     ["Change Settings…", () => tabSettings(t)],
@@ -2369,7 +2380,9 @@ function settingsDlg() {
     <label>New servers</label><select id="s-hostkeys">${[["prod", "Ask before trusting a new production system, show the key of others"], ["ask", "Ask before trusting any new server (PuTTY)"], ["show", "Trust new servers and show their key"]].map(([v, l]) => `<option value="${v}" ${(st.host_keys || "prod") === v ? "selected" : ""}>${l}</option>`).join("")}</select>
     <label></label><label class="chk"><input type="checkbox" id="s-confirm" ${st.confirm_close_tab ? "checked" : ""}> confirm before closing connected tabs</label>
     <label></label><label class="chk"><input type="checkbox" id="s-logall" ${st.log_all_sessions ? "checked" : ""}> log all sessions</label>
-    <label></label><label class="chk"><input type="checkbox" id="s-logts" ${st.log_timestamps ? "checked" : ""}> timestamp every log line</label>
+    <label></label><label class="chk"><input type="checkbox" id="s-logts" ${st.log_timestamps ? "checked" : ""}> log files: time before each line</label>
+    <label></label><label class="chk"><input type="checkbox" id="s-logms" ${st.log_exact ? "checked" : ""}> log files: with milliseconds and time zone</label>
+    <label></label><label class="chk"><input type="checkbox" id="s-utc" ${st.times_utc ? "checked" : ""}> times in UTC instead of the time of this PC (log files and beside terminal lines)</label>
     <label></label><label class="chk"><input type="checkbox" id="s-mopmem" ${st.mop_to_memory !== false ? "checked" : ""}> save every new MOP to Memory (local RAG folder)</label>
     <label></label><label class="chk"><input type="checkbox" id="s-csmem" ${st.cheatsheet_to_memory !== false ? "checked" : ""}> save every new cheat sheet to Memory (local RAG folder)</label>
     <label>PuTTY path</label><input id="s-putty" value="${esc(st.putty_path)}" placeholder="C:\\Program Files\\PuTTY\\putty.exe">
@@ -2379,6 +2392,7 @@ function settingsDlg() {
     <label>Font family</label><input id="s-font" value="${esc(st.font_family)}">
     <label>Font size</label><input id="s-fs" type="number" value="${st.font_size}">
     <label>Scrollback lines</label><div class="row"><input id="s-sb" type="number" min="1000" max="1000000" value="${st.scrollback}" style="width:140px"><button type="button" data-go="max" data-of="s-sb">Max</button></div>
+    <label>Times beside the lines</label><select id="s-ltimes">${[["off", "Off"], ["time", "Time: 14:26:05"], ["ms", "With milliseconds: 14:26:05.123"], ["date", "With the date: 01-02 14:26:05"], ["gap", "Seconds since the line before: +2.4s"]].map(([k, n]) => `<option value="${k}" ${(st.line_times || "off") === k ? "selected" : ""}>${n}</option>`).join("")}</select>
     <label></label><label class="chk"><input type="checkbox" id="s-blink" ${st.cursor_blink ? "checked" : ""}> blinking cursor</label>
     <label></label><label class="chk"><input type="checkbox" id="s-cos" ${st.copy_on_select ? "checked" : ""}> copy on select (PuTTY)</label>
     <label></label><label class="chk"><input type="checkbox" id="s-rcp" ${st.right_click_paste ? "checked" : ""}> right-click pastes (Shift+right-click for menu)</label>
@@ -2653,7 +2667,7 @@ function settingsDlg() {
     const rules = $$("#hl-rows .hl-row").map(r => ({ pattern: $(".p", r).value, color: $(".c", r).value, ignore_case: $(".i", r).checked, enabled: $(".e", r).checked })).filter(r => r.pattern);
     const body = {
       futuristic: c("s-future"), info_line: c("s-info"), start_minimal: c("s-minimal"), tree_hosts: c("s-treehosts"), hover_help: c("s-hover"), motion: v("s-motion"), prod_guard: c("s-prodguard"), host_keys: v("s-hostkeys"), theme: v("s-theme"), term_theme: v("s-termtheme"), tab_colors: v("s-tabcolors"), default_protocol: v("s-proto"), default_username: v("s-user"), keepalive_seconds: +v("s-ka"), restore_last_layout: c("s-restore"),
-      sftp_auto_open: c("s-sftp"), show_latency: c("s-latency"), confirm_close_tab: c("s-confirm"), log_all_sessions: c("s-logall"), log_timestamps: c("s-logts"), mop_to_memory: c("s-mopmem"), cheatsheet_to_memory: c("s-csmem"), putty_path: v("s-putty"), winscp_path: v("s-winscp"),
+      sftp_auto_open: c("s-sftp"), show_latency: c("s-latency"), confirm_close_tab: c("s-confirm"), log_all_sessions: c("s-logall"), log_timestamps: c("s-logts"), log_exact: c("s-logms"), times_utc: c("s-utc"), line_times: v("s-ltimes"), mop_to_memory: c("s-mopmem"), cheatsheet_to_memory: c("s-csmem"), putty_path: v("s-putty"), winscp_path: v("s-winscp"),
       font_family: v("s-font"), font_size: +v("s-fs"), scrollback: Math.max(1000, Math.min(+v("s-sb") || 100000, 1000000)), cursor_blink: c("s-blink"), copy_on_select: c("s-cos"), right_click_paste: c("s-rcp"),
       highlight_enabled: c("s-hl"), highlight_rules: rules,
       ai: { provider: v("a-prov"), model: v("a-model").trim(), mode: v("a-mode"), stream: c("a-stream"), mask: c("a-mask"), mask_subscriber: c("a-masksub"), full_output: c("a-full"), send_media: c("a-media"),

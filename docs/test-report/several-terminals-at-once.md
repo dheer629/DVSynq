@@ -81,7 +81,7 @@
 
 ## TC-160 Multi-tab mode - Type: one command typed into 3 selected terminals (grid view, colour-framed)
 
-**✅ Passed** · 1.4 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 
@@ -142,7 +142,7 @@
 
 ## TC-163 Multi-tab with DVSynq Brain: '#' on selected tabs, Brain selects tabs and runs side by side
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 

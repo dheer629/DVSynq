@@ -27,7 +27,7 @@
 
 ## TC-363 Tools: open, connect, duplicate, reconnect, close tabs
 
-**✅ Passed** · 4.4 s
+**✅ Passed** · 4.9 s
 
 **Steps**
 
@@ -49,7 +49,7 @@
 
 ## TC-364 Tools: drive the window (views, panels, tabs, notification)
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -77,7 +77,7 @@
 
 ## TC-365 Tools: commands, keys, reading, waiting, comparing
 
-**✅ Passed** · 6.0 s
+**✅ Passed** · 6.2 s
 
 **Steps**
 
@@ -104,7 +104,7 @@
 
 ## TC-366 Tools: text operations and token decoder
 
-**✅ Passed** · 3.0 s
+**✅ Passed** · 3.3 s
 
 **Steps**
 
@@ -120,7 +120,7 @@
 
 ## TC-367 Tools: logs, digest, certificates, request tracing
 
-**✅ Passed** · 4.0 s
+**✅ Passed** · 4.2 s
 
 **Steps**
 
@@ -210,7 +210,7 @@
 
 ## TC-371 Tools: files on this PC
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -229,7 +229,7 @@
 
 ## TC-372 Tools: attachments, pictures, screen
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -251,7 +251,7 @@
 
 ## TC-373 Tools: snippets, macros, scripts, layouts, settings, programs
 
-**✅ Passed** · 6.3 s
+**✅ Passed** · 6.2 s
 
 **Steps**
 
@@ -278,7 +278,7 @@
 
 ## TC-374 Tools: knowledge base, documents, history
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -369,7 +369,7 @@
 
 ## TC-379 AI helper: apply the Tunnel Doctor fix after approval
 
-**✅ Passed** · 7.6 s
+**✅ Passed** · 7.5 s
 
 **Steps**
 
@@ -387,7 +387,7 @@
 
 ## TC-380 AI helper: create a tunnel from a sentence
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 

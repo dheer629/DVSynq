@@ -4,7 +4,7 @@
 
 ## TC-237 Kubernetes: health sweep + pods (kubectl stand-in: no cluster on this machine)
 
-**✅ Passed** · 2.4 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -60,7 +60,7 @@
 
 ## TC-240 Health: host health checked against /proc and df on the host
 
-**✅ Passed** · 3.1 s
+**✅ Passed** · 3.0 s
 
 **Steps**
 

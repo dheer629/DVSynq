@@ -2,9 +2,9 @@
 
 [Test report](README.md) · 6 test cases
 
-## TC-490 Every address, every kind of nonsense
+## TC-500 Every address, every kind of nonsense
 
-**✅ Passed** · 12.0 s
+**✅ Passed** · 11.8 s
 
 **Steps**
 
@@ -23,11 +23,11 @@
 - ✅ afterwards the program still works
 - ✅ without the token every address of the program is closed
 
-![TC-490: Every address, every kind of nonsense](images/tc-490.webp)
+![TC-500: Every address, every kind of nonsense](images/tc-500.webp)
 
-## TC-491 Addresses that only scripts and browsers use
+## TC-501 Addresses that only scripts and browsers use
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -48,11 +48,11 @@
 - ✅ the sign-in of OpenRouter: an address with a challenge, no secret in it
 - ✅ the Windows file window on another system: said in words
 
-![TC-491: Addresses that only scripts and browsers use](images/tc-491.webp)
+![TC-501: Addresses that only scripts and browsers use](images/tc-501.webp)
 
-## TC-492 Docks, dividers and the facts on the tabs
+## TC-502 Docks, dividers and the facts on the tabs
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.2 s
 
 **Steps**
 
@@ -74,9 +74,9 @@
 - ✅ a fact is taken off the tabs
 - ✅ Show everything
 
-![TC-492: Docks, dividers and the facts on the tabs](images/tc-492.webp)
+![TC-502: Docks, dividers and the facts on the tabs](images/tc-502.webp)
 
-## TC-493 Command library and the table of an output
+## TC-503 Command library and the table of an output
 
 **✅ Passed** · 3.1 s
 
@@ -95,9 +95,9 @@
 - ✅ table: Copy as JSON
 - ✅ table: Save as CSV, readable by Excel
 
-![TC-493: Command library and the table of an output](images/tc-493.webp)
+![TC-503: Command library and the table of an output](images/tc-503.webp)
 
-## TC-494 Files dropped on the windows that check them
+## TC-504 Files dropped on the windows that check them
 
 **✅ Passed** · 4.4 s
 
@@ -113,11 +113,11 @@
 - ✅ with the version before: the change that Kubernetes refuses
 - ✅ a procedure dropped on the validator is checked
 
-![TC-494: Files dropped on the windows that check them](images/tc-494.webp)
+![TC-504: Files dropped on the windows that check them](images/tc-504.webp)
 
-## TC-495 Ctrl+S in windows, regex tester, this PC in Transfer
+## TC-505 Ctrl+S in windows, regex tester, this PC in Transfer
 
-**✅ Passed** · 4.6 s
+**✅ Passed** · 4.7 s
 
 **Steps**
 
@@ -134,4 +134,4 @@
 - ✅ a path that is not there: said in the list
 - ✅ a place from the list
 
-![TC-495: Ctrl+S in windows, regex tester, this PC in Transfer](images/tc-495.webp)
+![TC-505: Ctrl+S in windows, regex tester, this PC in Transfer](images/tc-505.webp)

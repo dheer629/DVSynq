@@ -61,6 +61,12 @@ Press **Ctrl+Shift+P** and type a host, a command or what you want to do.
 
 [All it can do](docs/getting-started.md#the-box-at-the-top)
 
+## Know when it happened
+
+![A deployment with the time of each line in the margin](docs/images/line-times.webp)
+
+Each line of a terminal can show when it was finished, also lines that are already there. For a command that is the moment you pressed Enter. Show milliseconds, the date, UTC, or the seconds since the line before, to see where a script was waiting. Session logs have the same times. [Times and logs](docs/terminal.md#times-beside-the-lines)
+
 ## You approve every command
 
 ![Approval card: the command, where it runs, what it does, why it is needed and each step](docs/images/brain-card.webp)
@@ -85,7 +91,7 @@ Press **Ctrl+Shift+P** and type a host, a command or what you want to do.
 2. Compare the file with `SHA256SUMS.txt` from the same release:
 
    ```powershell
-   Get-FileHash .\DVSynq-Setup-1.16.1.exe -Algorithm SHA256
+   Get-FileHash .\DVSynq-Setup-1.17.0.exe -Algorithm SHA256
    ```
 
 3. Start DVSynq, type `user@host` in the box at the top and press Enter.
@@ -103,11 +109,11 @@ The builds are not code-signed, so Windows may show a SmartScreen warning. **Hel
 | ![Kubernetes health sweep next to the terminal](docs/images/kube-health.webp) | ![The same workspace in the light theme](docs/images/theme-light.webp) |
 | Kubernetes health sweep | Light theme, one of 23 |
 
-[All 123 screenshots on one page](docs/screenshots.md). They show the current version with an invented demo company. Cluster data and AI answers are samples.
+[All 125 screenshots on one page](docs/screenshots.md). They show the current version with an invented demo company. Cluster data and AI answers are samples.
 
 ## Tested
 
-The [test report](docs/test-report/README.md) lists every feature and each of the 495 test cases, with steps, checked results and pictures. [Check with real data](docs/real-data-check.md) has the results with real outputs, logs and commands. [Performance](docs/performance.md) has the measurements. To check DVSynq on your own PC, use the [validation kit](docs/testing.md#on-your-own-windows-pc) beside each release.
+The [test report](docs/test-report/README.md) lists every feature and each of the 505 test cases, with steps, checked results and pictures. [Check with real data](docs/real-data-check.md) has the results with real outputs, logs and commands. [Performance](docs/performance.md) has the measurements. To check DVSynq on your own PC, use the [validation kit](docs/testing.md#on-your-own-windows-pc) beside each release.
 
 ## Command line
 

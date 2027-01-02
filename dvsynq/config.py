@@ -100,6 +100,9 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "show_cmdbar": True,      # bottom command bar (View -> Command bar); Ctrl+Shift+B shows it for multi-tab
     "highlight_enabled": True,
     "log_timestamps": True,
+    "log_exact": False,       # times in logs with milliseconds and time zone
+    "times_utc": False,       # times beside terminal lines and in logs: UTC instead of the time of this PC
+    "line_times": "off",      # beside terminal lines: off | time | ms | date | gap (since the line before)
     "mop_to_memory": True,
     "cheatsheet_to_memory": True,     # user cheat sheets likewise go to kb/Cheatsheets            # every MOP is also filed in kb/MOP, the local RAG folder, so Brain can find and cite it
     "multiexec": False,
