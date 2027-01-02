@@ -353,7 +353,7 @@ realdata|Command builder: ask in|Ask the builder with the descriptions of real h
 future|Futuristic look: every value|Compare state, time online, size, graph and status bar with the connection;Wait and check that nothing is sent to the server
 future|Futuristic look: no line|Resize the window to three sizes;Look at the first and last line;Select text at a corner;Open split view
 future|Futuristic look: large output|Print 3 MB with and without the look;Compare the time
-future|Futuristic look: on, off|Switch the look and the info line in the View menu, Settings and the box;Reload;Try four themes and high contrast
+future|Futuristic look: on, off|Switch the look in the box and Settings, and the info line in the View menu;Reload;Try four themes and high contrast
 future|Info line: prompts of many|Read user, host, folder, branch and root from 15 kinds of prompts
 future|Info line: place, command|Change the folder;Print errors;Run a long command;Turn on exit codes in the shell;Become root on another host;Compare each value with the line
 future|Info line: a click|Click errors, place, command and name;Check that nothing is sent;Right-click and hide an item;Start and stop a log
@@ -490,7 +490,7 @@ tabs|Context on the tab: from|Run get-contexts, use-context, set-context, kubens
 tabs|Context on the tab: reported|Run the line from the command library in three tabs;Switch with an alias that prints nothing and with another KUBECONFIG;Switch in one of two tabs that share a file
 tabs|Context on the tab: other|Wait and check that nothing runs;Try zsh, kube-ps1, long names and names that cannot be names;Use the right-click menu;Close the connection
 tabs|Live tabs: running|Run a command in a tab in the background;Let commands fail and print errors;Change the prompt to root on another host
-tabs|Clean look|Click the switch at the top;Run and fail a command;Reload the window;Click the switch again
+tabs|DevOps mode and Normal mode|Click Normal at the top;Run and fail a command;Reload the window;Press Ctrl+Shift+F12;Type devops mode in the box;Turn on times in Normal mode
 tabs|Live tabs: readable|Measure the contrast of every fact in all themes
 checks|Health sweep: nothing|Sweep a namespace with a half ready pod and failed Flux objects;Repeat it with an account that may not read nodes;Ask a cluster that does not answer
 checks|Find the blocker|Look for the blocker of three waiting objects;Type one of the next steps;Repeat it with limited rights and in an empty namespace
@@ -506,7 +506,7 @@ security|A configuration file|Import a file that turns protections off and start
 security|A paste that|Paste text with hidden characters and an early end mark;Paste four lines with one red command
 security|Red commands on production|Answer with Enter, yes and the name of the system;Use kubectl without context, with a context and with --dry-run;Press Enter before the server has shown the whole line;Send several commands for different contexts
 security|A red command for several|Send it to two terminals;Answer with Enter, yes and 2
-security|The switch SAFE|Click the switch at the top;Run a red command on production and paste two lines;Connect to a new server and to one with a changed key;Reload the window;Click the switch again
+security|The switch SAFE|Click Safe on in the status bar;Run a red command on production and paste two lines;Connect to a new server and to one with a changed key;Reload the window;Click the switch again
 hover|Every option of every window|Open each of the 44 windows with all its pages;Look for a control without help
 hover|Bars, panels|Open every panel, menu and right-click menu;Look for an entry without help
 hover|How the help appears|Rest the mouse on a field, on the words beside it and on a menu entry;Press Shift+F1 in a field;Type

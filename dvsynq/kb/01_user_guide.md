@@ -60,7 +60,8 @@ Settings live in `dvsynq.yaml` in the data folder (`%APPDATA%\DVSynq`). Edit it 
 Secrets are never written there (they stay encrypted in secrets.json).
 
 ## Layout of the window
-- Top: logo, AI ON/OFF, six menus, and the box for hosts, commands and actions.
+- Top: logo, the switch Normal / DevOps, six menus, and the box for hosts, commands and actions.
+- Bottom right, in the status bar: AI on / off and Safe on / off.
 - Left: Sessions (folders), Tunnels, Snippets (with macros and scripts).
 - Center: terminal tabs. View → Tabs, Grid, Split vertical, Split horizontal.
 - Right, opened from View or Tools: Brain (Ctrl+Shift+A), File transfer (Ctrl+Shift+8), Kubernetes, Health, Memory (documents and command history), Documents.

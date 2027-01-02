@@ -3,7 +3,7 @@
    Times are always noted (one number a line), so they are there for earlier lines too when you turn them on. */
 const LineTimes = (() => {
   const MODES = { off: ["Off", 0], time: ["Time", 8], ms: ["Time with milliseconds", 12], date: ["Date and time", 14], gap: ["Seconds since the line before", 7] };
-  const mode = () => MODES[S.settings?.line_times] ? S.settings.line_times : "off", on = () => mode() !== "off", utc = () => !!S.settings?.times_utc;
+  const mode = () => MODES[S.settings?.line_times] && !cleanOn() ? S.settings.line_times : "off", on = () => mode() !== "off", utc = () => !!S.settings?.times_utc;
   const two = n => String(n).padStart(2, "0"), parts = ms => {
     const d = new Date(ms); return utc() ? [d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(), d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds(), d.getUTCMilliseconds()]
       : [d.getFullYear(), d.getMonth() + 1, d.getDate(), d.getHours(), d.getMinutes(), d.getSeconds(), d.getMilliseconds()];
@@ -113,7 +113,7 @@ const LineTimes = (() => {
       if (t.tmHtml !== html || !el.firstChild) { t.tmHtml = html; el.innerHTML = html; }
     });
   }
-  const set = m => setSetting({ line_times: m });
+  const set = m => setSetting(m === "off" ? { line_times: m } : { line_times: m, clean_look: false });      // they belong to DevOps mode
   function choose(e) {
     const ck = x => x ? "● " : "○ ";
     menu(e, [...Object.entries(MODES).map(([k, [n]]) => [ck(k === mode()) + n, () => set(k)]), "-", [(utc() ? "☑ " : "☐ ") + "UTC instead of the time of this PC", () => setSetting({ times_utc: !utc() })]], false);

@@ -19,7 +19,7 @@
 
 ## TC-255 Upload real runbooks in 6 formats + a scanned PDF
 
-**✅ Passed** · 5.8 s
+**✅ Passed** · 5.7 s
 
 **Steps**
 
@@ -40,7 +40,7 @@
 
 ## TC-256 Golden question set: retrieval quality (hit@1 / hit@3)
 
-**✅ Passed** · 7.4 s
+**✅ Passed** · 7.3 s
 
 **Steps**
 
@@ -84,7 +84,7 @@
 
 ## TC-258 Documents: corner cases
 
-**✅ Passed** · 8.5 s
+**✅ Passed** · 8.4 s
 
 **Steps**
 
@@ -145,7 +145,7 @@
 
 ## TC-261 Agent RAG answer with citation (OpenRouter / OpenAI protocol)
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -257,7 +257,7 @@
 **Checked results**
 
 - ✅ full index built in 1.7 s
-- ✅ median search 7 ms
+- ✅ median search 6 ms
 - ✅ needle-in-haystack: 20/20 unique markers found at rank 1
 
 ![TC-267: Scale: 300 runbooks (3.4 MB, 5656 passages)](images/tc-267.webp)
@@ -279,7 +279,7 @@
 
 ## TC-269 A new MOP is searchable in Memory (automatic RAG folder)
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.1 s
 
 **Steps**
 
@@ -349,7 +349,7 @@
 
 ## TC-273 Odd / no extensions: .bak .cfg .conf .log.1 .out .nfo .text .config hosts
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -420,7 +420,7 @@
 
 ## TC-277 Upload images and scans: PNG, JPG photo, thin-font photo, GIF, BMP, WEBP, TIFF, tiny, huge, transparent, EXIF, blank, corrupt, scanned PDF
 
-**✅ Passed** · 31.9 s
+**✅ Passed** · 29.8 s
 
 **Steps**
 
@@ -428,7 +428,7 @@
 
 **Checked results**
 
-- ✅ 14 images / scanned docs uploaded and OCR'd in 31.0 s
+- ✅ 14 images / scanned docs uploaded and OCR'd in 28.9 s
 - ✅ terminal_screenshot.png: OCR text found by search (rank 1)
 - ✅ whiteboard_photo.jpg: OCR text found by search (rank 1)
 - ✅ whiteboard_thin_font.jpg: OCR text found by search (rank 1)
@@ -466,7 +466,7 @@
 
 ## TC-279 Restart: OCR results cached (no re-OCR), everything still searchable
 
-**✅ Passed** · 2.74 s
+**✅ Passed** · 2.68 s
 
 **Steps**
 
@@ -476,14 +476,14 @@
 
 **Checked results**
 
-- ✅ re-index after restart 2.74 s (13 images would take ~15 s to OCR again)
+- ✅ re-index after restart 2.68 s (13 images would take ~15 s to OCR again)
 - ✅ image + Notepad++ needles still found
 
 ![TC-279: Restart: OCR results cached (no re-OCR), everything still searchable](images/tc-279.webp)
 
 ## TC-280 AI: screenshot to a text-only model (OCR), RAG answer from a whiteboard photo
 
-**✅ Passed** · 6.1 s
+**✅ Passed** · 6.0 s
 
 **Steps**
 
@@ -499,7 +499,7 @@
 
 ## TC-281 Memory: command history in dvsynq.db (command bar, Flow, Kube, Transfer)
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -520,7 +520,7 @@
 
 ## TC-282 Memory panel: write an article, re-index, open, delete
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 

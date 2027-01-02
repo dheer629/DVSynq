@@ -38,10 +38,11 @@
 | The box lists the wrong things first | Type `forget` and choose **Forget what the box has learned** |
 | A time beside a line is missing | The line is not finished, or it is a further row of a long line. Full-screen programs have no times |
 | The times differ from the server's own logs | They show when the output reached your PC. Check whether the server writes UTC: [Times beside the lines](terminal.md#times-beside-the-lines) |
+| The Kubernetes context, times or the line above the terminal are gone | The switch at the top says **Normal**. Click **DevOps**, or press **Ctrl+Shift+F12** |
 | A panel disappeared | Open it from **View**, or press **Ctrl+Shift+0** |
 | A command is copied instead of typed | The prompt is not free, holds text already, or does not end in `$`, `#`, `%`, `>` or `❯`. Paste the command yourself. |
-| Too many questions before commands or pastes | Click **SAFE** at the top, so that it says **NORMAL**. See [Safe or normal](devops-tools.md#safe-or-normal). |
-| No question before a red command | The switch at the top says **NORMAL**, or the session is not marked. Right-click the tab and choose **Production system**. See [what the guard cannot see](devops-tools.md#production-guard). |
+| Too many questions before commands or pastes | Click **Safe on** at the bottom right. See [Safe on or off](devops-tools.md#safe-on-or-off). |
+| No question before a red command | The status bar says **Safe off**, or the session is not marked. Right-click the tab and choose **Production system**. See [what the guard cannot see](devops-tools.md#production-guard). |
 | X11 programs show nothing | Start an X server such as VcXsrv, and turn on X11 in the session |
 
 ## Files, tunnels and clusters

@@ -19,7 +19,7 @@
 
 DVSynq AI is a terminal for people who run servers. It imports your PuTTY and SuperPuTTY sessions, opens them with their tunnels, and adds the tools you usually need a second program for. The built-in assistant, **Brain**, can investigate a problem in your terminal. It shows every command first and waits for your approval.
 
-The window shows sessions, terminals and [one box that finds everything](#one-box-instead-of-many-buttons). The rest appears when you need it. You can use everything except Brain without an AI account. The **AI ON** button next to the logo [turns all AI off](docs/brain.md#turn-ai-off).
+The window shows sessions, terminals and [one box that finds everything](#one-box-instead-of-many-buttons). The rest appears when you need it. You can use everything except Brain without an AI account. **AI on** in the status bar [turns all AI off](docs/brain.md#turn-ai-off).
 
 ## What you can do
 
@@ -33,6 +33,15 @@ The window shows sessions, terminals and [one box that finds everything](#one-bo
 | **[Work faster on the command line](docs/devops-tools.md)** | 160 DevOps commands, filled in from what is on the screen, and a command builder. Ctrl+click a pod, address or file for the right command. Any output as a table or JSON tree. A question before a dangerous command on production. |
 | **[Ask Brain](docs/brain.md)** | Investigate, explain and document. Works with 16 providers, your company's AI gateway or a model on your own PC. |
 | **[Keep what you learn](docs/knowledge-and-documents.md)** | Search your runbooks locally, and turn work into procedures and cheat sheets. [Check a procedure](docs/knowledge-and-documents.md#check-a-procedure-before-the-change) for missing rollback, blanks and unsafe commands before the change. |
+
+## One switch: Normal or DevOps
+
+| Normal | DevOps |
+|---|---|
+| ![Normal mode: thin tabs with the names of the sessions, and the terminal](docs/images/normal-mode.webp) | ![DevOps mode: Kubernetes context, a running and a failed command on the tabs, and the info line](docs/images/devops-mode.webp) |
+| A plain terminal, as in PuTTY | Kubernetes context, running and failed commands, errors, tunnels and times |
+
+Click the switch at the top or press **Ctrl+Shift+F12**. [What each mode shows](docs/personalize.md#devops-mode-and-normal-mode)
 
 ## One box instead of many buttons
 
@@ -91,7 +100,7 @@ Each line of a terminal can show when it was finished, also lines that are alrea
 2. Compare the file with `SHA256SUMS.txt` from the same release:
 
    ```powershell
-   Get-FileHash .\DVSynq-Setup-1.17.0.exe -Algorithm SHA256
+   Get-FileHash .\DVSynq-Setup-1.18.0.exe -Algorithm SHA256
    ```
 
 3. Start DVSynq, type `user@host` in the box at the top and press Enter.

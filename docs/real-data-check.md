@@ -20,7 +20,7 @@ The rules were improved with the first collection. The second one was not used f
 | What | Real data | Compared with | Result |
 |---|---|---|---|
 | Typed on a production system | 80 destructive commands | What the server received | **Each one asks. With Enter alone, none arrives** |
-| The same with the switch on NORMAL | The same 80 | The same | **All arrive unchanged, no question** |
+| The same with Safe off | The same 80 | The same | **All arrive unchanged, no question** |
 | Typed on a production system | 40 reading commands | The same | **All arrive, no question** |
 | Files with hostile names, downloaded | 326 names from the [list of naughty strings](https://github.com/minimaxir/big-list-of-naughty-strings) | The content of each file | **None lost, all in the chosen folder, all names valid on Windows** |
 | Hostile session names and window titles | 513 names, 507 titles | The same text | **Shown letter by letter, no script ran** |

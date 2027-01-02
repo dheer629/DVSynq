@@ -274,8 +274,6 @@ async def run(out: Path):
         async def lacks(t, k):
             return k not in [x[0] for x in await facts(t)]
 
-        async def only(t, ks):
-            return [x[0] for x in await facts(t)] == ks
 
         async def s_facts(r):
             await go(B)
@@ -310,69 +308,82 @@ async def run(out: Path):
             S(r, "all tabs have the same height", len(set(size)) == 1 and size[0] >= 46, size)
         await W.step("Live tabs: running, failed, root and another host", s_facts)
 
-        async def s_clean(r):
+        async def s_modes(r):
             await go(A)
             await type_("PS1='\\u@\\h:\\w\\$ '; clear")
             await type_("kubectl config get-contexts")
+            await js("LineTimes.toggle()")
+            S(r, "DevOps mode: facts on the tab, info line and times beside the lines", await until(lambda: facts(A)) and await until(lambda: js("!!document.querySelector('.tw.active .hud').offsetHeight && !!document.querySelector('.tw.active .lt')")), await facts(A))
             rows = await js("S.tabs.get(S.active).term.rows")
+            one = await js("[...document.querySelectorAll('#toolbar [role=switch]')].map(e => e.id)")
+            S(r, "there is one switch at the top", one == ["look-toggle"], one)
+            lit = "[...document.querySelectorAll('#look-toggle span')].filter(e => getComputedStyle(e).backgroundColor !== 'rgba(0, 0, 0, 0)').map(e => e.innerText).join()"
+            S(r, "it marks DevOps", await js(lit) == "DevOps" and await pg.get_attribute("#look-toggle", "aria-checked") == "true", await js(lit))
+            await js(f"tabAction('{B.id}', 'production', {{ value: 'on' }})")
             await pg.click("#look-toggle")
-            S(r, "one click at the top: thin tabs, no info line", await until(lambda: js("document.querySelector('.tab').getBoundingClientRect().height <= 30 && !document.querySelector('.tw.active .hud').offsetHeight")), await js("document.querySelector('.tab').getBoundingClientRect().height"))
-            await pg.wait_for_timeout(400)
+            S(r, "one click: thin tabs, no info line", await until(lambda: js("document.querySelector('.tab').getBoundingClientRect().height <= 30 && !document.querySelector('.tw.active .hud').offsetHeight")), await js("document.querySelector('.tab').getBoundingClientRect().height"))
+            await pg.wait_for_timeout(1400)
             now = await js("S.tabs.get(S.active).term.rows")
             S(r, "the terminal gets the room", now > rows, (rows, now))
-            S(r, "the switch says CLEAN", (await pg.inner_text("#look-toggle")).strip() == "CLEAN" and await pg.get_attribute("#look-toggle", "aria-checked") == "true")
-            S(r, "one fact on a tab: the context", await until(lambda: only(A, ["kube"])), await facts(A))
-            await pic("a_clean")
+            S(r, "the switch marks Normal", await js(lit) == "Normal" and await pg.get_attribute("#look-toggle", "aria-checked") == "false", await js(lit))
+            S(r, "no facts on any tab, no times, no glow", not await facts(A) and not await facts(B) and await js("!document.querySelector('.lt') && !document.documentElement.classList.contains('future')"), (await facts(A), await facts(B)))
+            words = await js("document.querySelector(`.tab[data-tid='" + A.id + "']`).innerText.split('\\n').map(s => s.trim()).filter(Boolean)")
+            S(r, "a tab has its name and the cross, nothing else", words == [A.title, "✕"], words)
+            bar = (await pg.inner_text("#st-tab")).strip()
+            S(r, "the status bar says who, where and connected", bar.endswith("connected") and "KB" not in bar and "tab(s)" not in bar, bar)
+            S(r, "the mark of a production system stays", await js("!!document.querySelector('.tab .prod-tag')?.offsetWidth"))
+            await pic("a_normal")
             await go(B)
-            await type_("sleep 5; true", 100)
-            S(r, "a running command takes its place", await until(lambda: only(B, ["run"]), 6), await facts(B))
-            await pic("b_clean_running")
-            await until(lambda: lacks(B, "run"), 6)
             await type_("(exit 2)")
-            S(r, "then a failure", await until(lambda: only(B, ["fail"])), await facts(B))
-            await type_("true")
-            S(r, "then what remains: the other host", await until(lambda: only(B, ["far"])), await facts(B))
             await type_("PS1='root@web-gw-1:~# '")
-            S(r, "root is always shown beside it", await until(lambda: only(B, ["root", "far"])), await facts(B))
             await pg.hover(f'.tab[data-tid="{B.id}"]')
-            await pg.wait_for_timeout(200)
+            await pg.wait_for_timeout(1300)
+            S(r, "a failure and root put nothing on the tab", not await facts(B), await facts(B))
             t = await js(f"(e => e.title || e._title || '')(document.querySelector('.tab[data-tid=\"{B.id}\"]'))")
-            S(r, "the tooltip has all of them", "You are root here" in t and "web-gw-1" in t, t)
-            await js(f"tabAction('{B.id}', 'production', {{ value: 'on' }})")
-            S(r, "the mark of a production system stays", await until(lambda: js("!!document.querySelector('.tab .prod-tag')?.offsetWidth")))
+            S(r, "the tooltip still tells them", "You are root here" in t and "web-gw-1" in t, t)
             await pg.reload()
             await pg.wait_for_selector(".tw.active .xterm")
             await pg.wait_for_timeout(900)
-            S(r, "it is kept after a restart of the window", await js("document.documentElement.classList.contains('clean')"))
-            await pg.click("#look-toggle")
-            S(r, "one click brings everything back", await until(lambda: js("document.querySelector('.tab').getBoundingClientRect().height >= 46 && document.querySelector('.tw.active .hud').offsetHeight > 0")) and (await pg.inner_text("#look-toggle")).strip() == "DETAILS")
-            await pg.keyboard.press("Control+Shift+P")
-            await pg.keyboard.type("clean look")
-            await pg.wait_for_timeout(400)
-            await pg.keyboard.press("Enter")
-            S(r, "it is in the box at the top too", await until(lambda: js("cleanOn()")))
-            await js("setClean(false)")
+            S(r, "the mode is kept after a restart of the window", await js("document.documentElement.classList.contains('clean')"))
+            await pg.click(".tw.active .xterm")
+            out = B.bytes_out
+            await pg.keyboard.press("Control+Shift+F12")
+            S(r, "Ctrl+Shift+F12 in a terminal brings everything back", await until(lambda: js("document.querySelector('.tab').getBoundingClientRect().height >= 46 && document.querySelector('.tw.active .hud').offsetHeight > 0 && !!document.querySelector('.tw.active .lt')")))
+            S(r, "... and sends nothing to the server", B.bytes_out == out, B.bytes_out - out)
+            for word in ("devops mode", "normal mode"):
+                before = await js("cleanOn()")
+                await pg.keyboard.press("Control+Shift+P")
+                await pg.keyboard.type(word)
+                await pg.wait_for_timeout(400)
+                await pg.keyboard.press("Enter")
+                S(r, f"the box finds it: {word}", await until(lambda b=before: js(f"cleanOn() === {str(not b).lower()}")))
+            await js("setClean(true)")
+            await js("LineTimes.toggle()")
+            S(r, "who asks for times in Normal mode gets DevOps mode", await until(lambda: js("!cleanOn() && LineTimes.on()")))
+            await js("LineTimes.toggle()")
             await pg.wait_for_timeout(300)
-        await W.step("Clean look: thin tabs with the one fact that matters", s_clean)
+        await W.step("DevOps mode and Normal mode", s_modes)
 
         async def s_themes(r):
             await go(A)
             await type_("kubectl config get-contexts")
             await js("[...S.tabs.values()].forEach(t => { t.done = { cmd: 'helm upgrade web', ms: 100, code: 1, errs: 0 }; t.kube ||= { ctx: 'oslo-k8s', ns: 'shop' }; paintTab(t); })")
             low = []
-            for th in await js("Object.keys(APP_THEMES)"):
-                await js(f"setTheme('{th}', 'auto')")
-                await pg.wait_for_timeout(120)
-                low += await js("""((th) => { const lum = c => { const v = c.map(x => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
-                    const cv = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), rgb = s => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = s; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data]; };
-                    return [...document.querySelectorAll('.tab .tf, .tab .tf b, #look-toggle, #safe-toggle')].map(t => { let e = t, bg; while (e && (bg = rgb(getComputedStyle(e).backgroundColor))[3] < 250) e = e.parentElement; const f = rgb(getComputedStyle(t).color); const a = lum(f), b = lum(bg);
-                      return [th, t.className || t.tagName, +((Math.max(a, b) + .05) / (Math.min(a, b) + .05)).toFixed(2)]; }).filter(x => x[2] < 4.5); })""" + f"('{th}')")
-            S(r, "the text can be read in every theme", not low, low[:6])
-            await js("setTheme('dvsynq', 'auto')")
+            for plain in (False, True):
+                await js(f"setClean({str(plain).lower()})")
+                for th in await js("Object.keys(APP_THEMES)"):
+                    await js(f"setTheme('{th}', 'auto')")
+                    await pg.wait_for_timeout(120)
+                    low += await js("""((th) => { const lum = c => { const v = c.map(x => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+                        const cv = document.createElement('canvas').getContext('2d', { willReadFrequently: true }), rgb = s => { cv.clearRect(0, 0, 1, 1); cv.fillStyle = s; cv.fillRect(0, 0, 1, 1); return [...cv.getImageData(0, 0, 1, 1).data]; };
+                        return [...document.querySelectorAll('.tab .t-title, .tab .tf, .tab .tf b, .hud > *, .st-sw, #st-tab, .tab .prod-tag, #look-toggle span, #safe-toggle')].filter(t => t.checkVisibility() && t.innerText).map(t => { let e = t, bg; while (e && (bg = rgb(getComputedStyle(e).backgroundColor))[3] < 250) e = e.parentElement; const f = rgb(getComputedStyle(t).color); const a = lum(f), b = lum(bg);
+                          return [th, t.className || t.tagName, +((Math.max(a, b) + .05) / (Math.min(a, b) + .05)).toFixed(2)]; }).filter(x => x[2] < 4.5); })""" + f"('{th}')")
+            S(r, "the text can be read in every theme, in both modes", not low, low[:6])
+            await js("setClean(false); setTheme('dvsynq', 'auto')")
         await W.step("Live tabs: readable in every theme", s_themes)
         await b.close()
     stop()
-    res = {"title": f"DVSynq {__version__}: live tabs and the clean look", "steps": W.steps, "page_errors": errors,
+    res = {"title": f"DVSynq {__version__}: live tabs, DevOps mode and Normal mode", "steps": W.steps, "page_errors": errors,
            "counts": {k: sum(1 for s in W.steps if s["status"] == k) for k in ("PASS", "FAIL", "SKIP")},
            "started": time.strftime("%Y-%m-%d %H:%M:%S"), "platform": sys.platform}
     await evidence_shots(W.steps, W.shots, res["title"])

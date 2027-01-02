@@ -4,7 +4,7 @@
 
 ## TC-395 Turn it on: earlier lines have a time too
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -24,7 +24,7 @@
 
 ## TC-396 The time of Enter, and the same time in the log
 
-**✅ Passed** · 13.3 s
+**✅ Passed** · 13.4 s
 
 **Steps**
 
@@ -107,7 +107,7 @@
 
 ## TC-400 A new window knows the old times
 
-**✅ Passed** · 7.8 s
+**✅ Passed** · 7.7 s
 
 **Steps**
 
@@ -170,7 +170,7 @@
 
 ## TC-403 A flood of output
 
-**✅ Passed** · 5.8 s
+**✅ Passed** · 5.5 s
 
 **Steps**
 
@@ -189,7 +189,7 @@
 
 ## TC-404 Side by side, other fonts and themes, and off again
 
-**✅ Passed** · 3.0 s
+**✅ Passed** · 2.9 s
 
 **Steps**
 
@@ -209,7 +209,7 @@
 
 ## TC-405 Three hosts, one terminal, four old commands
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -225,7 +225,7 @@
 
 ## TC-406 Typing mistakes and short forms
 
-**✅ Passed** · 3.4 s
+**✅ Passed** · 3.1 s
 
 **Steps**
 
@@ -251,7 +251,7 @@
 
 ## TC-407 It learns what you use, and forgets it when you say so
 
-**✅ Passed** · 5.2 s
+**✅ Passed** · 5.0 s
 
 **Steps**
 
@@ -273,7 +273,7 @@
 
 ## TC-408 Only hosts, only commands, only features
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -295,7 +295,7 @@
 
 ## TC-409 Every single setting is in the box
 
-**✅ Passed** · 11.0 s
+**✅ Passed** · 10.5 s
 
 **Steps**
 
@@ -322,7 +322,7 @@
 
 ## TC-410 Commands you sent before
 
-**✅ Passed** · 2.5 s
+**✅ Passed** · 2.4 s
 
 **Steps**
 
@@ -342,7 +342,7 @@
 
 ## TC-411 More than one thing to do with a result
 
-**✅ Passed** · 2.6 s
+**✅ Passed** · 2.5 s
 
 **Steps**
 
@@ -366,7 +366,7 @@
 
 ## TC-412 All hosts of a folder
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 0.7 s
 
 **Steps**
 
@@ -383,7 +383,7 @@
 
 ## TC-413 Plain words instead of brackets
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -400,7 +400,7 @@
 
 ## TC-414 Corner cases of the better box
 
-**✅ Passed** · 3.0 s
+**✅ Passed** · 2.9 s
 
 **Steps**
 
@@ -439,13 +439,13 @@
 - ✅ two sessions open
 - ✅ with two sessions open at most 25 controls
 - ✅ format bar, command bar, toolbar and check boxes are hidden
-- ✅ the AI switch and the AI mark of each tab are there
+- ✅ one switch at the top; AI and Safe are in the status bar
 
 ![TC-415: The default window has few controls](images/tc-415.webp)
 
 ## TC-416 Start on a slow PC
 
-**✅ Passed** · 33.4 s
+**✅ Passed** · 32.1 s
 
 **Steps**
 
@@ -460,7 +460,7 @@
 
 ## TC-417 The box finds hosts, commands and actions
 
-**✅ Passed** · 5.3 s
+**✅ Passed** · 5.0 s
 
 **Steps**
 
@@ -496,7 +496,7 @@
 
 ## TC-418 The box connects
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 3.5 s
 
 **Steps**
 
@@ -523,7 +523,7 @@
 
 ## TC-419 Nothing chosen in the box runs by itself
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -547,7 +547,7 @@
 
 ## TC-420 Short menus
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -571,7 +571,7 @@
 
 ## TC-421 One window for one job
 
-**✅ Passed** · 6.3 s
+**✅ Passed** · 6.2 s
 
 **Steps**
 
@@ -601,7 +601,7 @@
 
 ## TC-422 Diagnose: one window
 
-**✅ Passed** · 4.3 s
+**✅ Passed** · 4.1 s
 
 **Steps**
 
@@ -629,7 +629,7 @@
 
 ## TC-423 Multi-tab: type, collect or mirror
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 0.7 s
 
 **Steps**
 
@@ -652,7 +652,7 @@
 
 ## TC-424 Bars come back when wanted, old layouts are taken over
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -676,7 +676,7 @@
 
 ## TC-425 Small and large windows
 
-**✅ Passed** · 1.8 s
+**✅ Passed** · 1.7 s
 
 **Steps**
 
@@ -691,7 +691,7 @@
 
 ## TC-426 Actions that are only in the box
 
-**✅ Passed** · 4.0 s
+**✅ Passed** · 3.8 s
 
 **Steps**
 
@@ -715,7 +715,7 @@
 
 ## TC-427 Corner cases of the box and the slim view
 
-**✅ Passed** · 12.8 s
+**✅ Passed** · 12.3 s
 
 **Steps**
 
@@ -753,7 +753,7 @@
 
 ## TC-428 Every name of version 1.1.56 finds its feature
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -768,7 +768,7 @@
 
 ## TC-429 Prompts of all Oh My Zsh themes in a real repository
 
-**✅ Passed** · 199.0 s
+**✅ Passed** · 197.4 s
 
 **Steps**
 
@@ -778,7 +778,7 @@
 
 **Checked results**
 
-- ✅ 143 real zsh themes: the prompt is found in 93, user in 17, folder in 29, branch in 32
+- ✅ 143 real zsh themes: the prompt is found in 93, user in 16, folder in 28, branch in 32
 - ✅ the typed command is read right in all 93, never mixed with the prompt or text on its right
 - ✅ never a wrong user, host, folder, branch or ROOT
 
@@ -786,7 +786,7 @@
 
 ## TC-430 Exit codes of real commands
 
-**✅ Passed** · 15.9 s
+**✅ Passed** · 15.5 s
 
 **Steps**
 
@@ -802,7 +802,7 @@
 
 ## TC-431 Screens of real programs, compared with tmux
 
-**✅ Passed** · 39.8 s
+**✅ Passed** · 36.3 s
 
 **Steps**
 
@@ -825,7 +825,7 @@
 
 ## TC-432 A real documentation tree with many small files, both ways
 
-**✅ Passed** · 12.9 s
+**✅ Passed** · 11.7 s
 
 **Steps**
 
@@ -835,7 +835,7 @@
 
 **Checked results**
 
-- ✅ upload of a real tree with 1860 files in 5 s: every checksum is right
+- ✅ upload of a real tree with 1860 files in 4 s: every checksum is right
 - ✅ download of the same tree: every checksum is right
 - ✅ the terminal and its connection still work
 
@@ -843,7 +843,7 @@
 
 ## TC-433 Compare: real changes, against git
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -858,7 +858,7 @@
 
 ## TC-434 Knowledge: the real Kubernetes documentation
 
-**✅ Passed** · 26.1 s
+**✅ Passed** · 25.1 s
 
 **Steps**
 
@@ -868,16 +868,16 @@
 
 **Checked results**
 
-- ✅ 1792 real pages are read in 9.6 s
-- ✅ one more document: found after 0.4 s
+- ✅ 1792 real pages are read in 9.0 s
+- ✅ one more document: found after 0.5 s
 - ✅ search for the title of 300 pages: the page itself is among the first three for 300, first for 298
-- ✅ the slowest search takes 0.16 s
+- ✅ the slowest search takes 0.17 s
 
 ![TC-434: Knowledge: the real Kubernetes documentation](images/tc-434.webp)
 
 ## TC-435 MOP validator: real runbooks
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -893,7 +893,7 @@
 
 ## TC-436 Context on the tab: from the output of commands
 
-**✅ Passed** · 9.1 s
+**✅ Passed** · 9.0 s
 
 **Steps**
 
@@ -922,7 +922,7 @@
 
 ## TC-437 Context on the tab: reported by the shell
 
-**✅ Passed** · 11.4 s
+**✅ Passed** · 11.3 s
 
 **Steps**
 
@@ -949,7 +949,7 @@
 
 ## TC-438 Context on the tab: other shells, prompts and odd cases
 
-**✅ Passed** · 15.7 s
+**✅ Passed** · 15.6 s
 
 **Steps**
 
@@ -979,7 +979,7 @@
 
 ## TC-439 Live tabs: running, failed, root and another host
 
-**✅ Passed** · 12.4 s
+**✅ Passed** · 12.2 s
 
 **Steps**
 
@@ -1003,38 +1003,45 @@
 
 ![TC-439: Live tabs: running, failed, root and another host](images/tc-439.webp)
 
-## TC-440 Clean look: thin tabs with the one fact that matters
+## TC-440 DevOps mode and Normal mode
 
-**✅ Passed** · 12.4 s
+**✅ Passed** · 9.4 s
 
 **Steps**
 
-1. Click the switch at the top
+1. Click Normal at the top
 2. Run and fail a command
 3. Reload the window
-4. Click the switch again
+4. Press Ctrl+Shift+F12
+5. Type devops mode in the box
+6. Turn on times in Normal mode
 
 **Checked results**
 
-- ✅ one click at the top: thin tabs, no info line
+- ✅ DevOps mode: facts on the tab, info line and times beside the lines
+- ✅ there is one switch at the top
+- ✅ it marks DevOps
+- ✅ one click: thin tabs, no info line
 - ✅ the terminal gets the room
-- ✅ the switch says CLEAN
-- ✅ one fact on a tab: the context
-- ✅ a running command takes its place
-- ✅ then a failure
-- ✅ then what remains: the other host
-- ✅ root is always shown beside it
-- ✅ the tooltip has all of them
+- ✅ the switch marks Normal
+- ✅ no facts on any tab, no times, no glow
+- ✅ a tab has its name and the cross, nothing else
+- ✅ the status bar says who, where and connected
 - ✅ the mark of a production system stays
-- ✅ it is kept after a restart of the window
-- ✅ one click brings everything back
-- ✅ it is in the box at the top too
+- ✅ a failure and root put nothing on the tab
+- ✅ the tooltip still tells them
+- ✅ the mode is kept after a restart of the window
+- ✅ Ctrl+Shift+F12 in a terminal brings everything back
+- ✅ ... and sends nothing to the server
+- ✅ the box finds it: devops mode
+- ✅ the box finds it: normal mode
+- ✅ who asks for times in Normal mode gets DevOps mode
 
-![TC-440: Clean look: thin tabs with the one fact that matters](images/tc-440.webp)
+![TC-440: DevOps mode and Normal mode](images/tc-440.webp)
 
 ## TC-441 Live tabs: readable in every theme
 
-**✅ Passed** · 4.3 s
+**✅ Passed** · 7.8 s
 
 **Steps**
 
@@ -1042,13 +1049,13 @@
 
 **Checked results**
 
-- ✅ the text can be read in every theme
+- ✅ the text can be read in every theme, in both modes
 
 ![TC-441: Live tabs: readable in every theme](images/tc-441.webp)
 
 ## TC-442 Health sweep: nothing looks healthy that was not checked
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -1140,7 +1147,7 @@
 
 ## TC-446 Check YAML before a commit
 
-**✅ Passed** · 3.1 s
+**✅ Passed** · 3.0 s
 
 **Steps**
 
@@ -1218,7 +1225,7 @@
 
 ## TC-450 Text of a server never becomes code
 
-**✅ Passed** · 5.9 s
+**✅ Passed** · 5.7 s
 
 **Steps**
 
@@ -1238,7 +1245,7 @@
 
 ## TC-451 A new server key and a changed one
 
-**✅ Passed** · 5.1 s
+**✅ Passed** · 4.9 s
 
 **Steps**
 
@@ -1263,7 +1270,7 @@
 
 ## TC-452 A configuration file of somebody else
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -1300,7 +1307,7 @@
 
 ## TC-454 Red commands on production
 
-**✅ Passed** · 9.3 s
+**✅ Passed** · 9.1 s
 
 **Steps**
 
@@ -1352,13 +1359,13 @@
 
 ![TC-455: A red command for several terminals](images/tc-455.webp)
 
-## TC-456 The switch SAFE / NORMAL
+## TC-456 The switch SAFE: on and off
 
-**✅ Passed** · 7.7 s
+**✅ Passed** · 7.3 s
 
 **Steps**
 
-1. Click the switch at the top
+1. Click Safe on in the status bar
 2. Run a red command on production and paste two lines
 3. Connect to a new server and to one with a changed key
 4. Reload the window
@@ -1366,24 +1373,24 @@
 
 **Checked results**
 
-- ✅ it says SAFE at first
-- ✅ one click: NORMAL, and it is saved
+- ✅ it says Safe on at first
+- ✅ one click: Safe off, and it is saved
 - ✅ a red command on production runs without a question
 - ✅ several lines are pasted at once, as in PuTTY
 - ✅ hidden characters are still taken out
 - ✅ a new production server connects and shows its key
 - ✅ a CHANGED key still stops the connection
-- ✅ it stays NORMAL after a restart of the window
+- ✅ it stays off after a restart of the window
 - ✅ SAFE again: it asks
 - ✅ window 1500 wide: the switches cover nothing
 - ✅ window 1000 wide: the switches cover nothing
 - ✅ window 900 wide: the switches cover nothing
 
-![TC-456: The switch SAFE / NORMAL](images/tc-456.webp)
+![TC-456: The switch SAFE: on and off](images/tc-456.webp)
 
 ## TC-457 Every option of every window has a help text
 
-**✅ Passed** · 31.6 s
+**✅ Passed** · 31.4 s
 
 **Steps**
 
@@ -1399,7 +1406,7 @@
 
 ## TC-458 Bars, panels and menus
 
-**✅ Passed** · 6.4 s
+**✅ Passed** · 6.3 s
 
 **Steps**
 
@@ -1417,7 +1424,7 @@
 
 ## TC-459 How the help appears
 
-**✅ Passed** · 6.2 s
+**✅ Passed** · 6.1 s
 
 **Steps**
 
@@ -1440,7 +1447,7 @@
 
 ## TC-460 Settings: turn it off and on
 
-**✅ Passed** · 5.8 s
+**✅ Passed** · 5.7 s
 
 **Steps**
 
@@ -1497,7 +1504,7 @@
 
 ## TC-463 Real commands typed on a production system
 
-**✅ Passed** · 43.6 s
+**✅ Passed** · 40.1 s
 
 **Steps**
 
@@ -1516,7 +1523,7 @@
 
 ## TC-464 Files with hostile names
 
-**✅ Passed** · 4.5 s
+**✅ Passed** · 4.3 s
 
 **Steps**
 
@@ -1540,7 +1547,7 @@
 
 ## TC-465 Hostile names, titles and pasted text
 
-**✅ Passed** · 6.5 s
+**✅ Passed** · 6.4 s
 
 **Steps**
 
@@ -1560,7 +1567,7 @@
 
 ## TC-466 Real scripts pasted into the terminal
 
-**✅ Passed** · 14.5 s
+**✅ Passed** · 14.4 s
 
 **Steps**
 
@@ -1589,7 +1596,7 @@
 
 ## TC-467 Manifests of the Kubernetes documentation
 
-**✅ Passed** · 3.4 s
+**✅ Passed** · 3.3 s
 
 **Steps**
 
@@ -1605,7 +1612,7 @@
 
 ## TC-468 Server keys, compared with ssh-keygen
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -1622,7 +1629,7 @@
 
 ## TC-469 Editing a file on a server changes only what you change
 
-**✅ Passed** · 2.5 s
+**✅ Passed** · 2.4 s
 
 **Steps**
 
@@ -1648,7 +1655,7 @@
 
 ## TC-470 A new name that is taken
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -1665,7 +1672,7 @@
 
 ## TC-471 Files dropped from Explorer
 
-**✅ Passed** · 3.4 s
+**✅ Passed** · 3.2 s
 
 **Steps**
 
@@ -1705,7 +1712,7 @@
 
 ## TC-473 A file whose name is a command
 
-**✅ Passed** · 2.0 s
+**✅ Passed** · 1.9 s
 
 **Steps**
 
@@ -1721,7 +1728,7 @@
 
 ## TC-474 Every action of the menus, with and without a terminal
 
-**✅ Passed** · 26.0 s
+**✅ Passed** · 25.7 s
 
 **Steps**
 
@@ -1797,7 +1804,7 @@
 
 ## TC-478 The icons in every theme
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -1892,7 +1899,7 @@
 
 ## TC-483 Press and hold to delete
 
-**✅ Passed** · 10.8 s
+**✅ Passed** · 10.6 s
 
 **Steps**
 
@@ -1956,7 +1963,7 @@
 
 ## TC-486 The pin fills up
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -1994,7 +2001,7 @@
 
 ## TC-488 Two windows never share their fields
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -2014,7 +2021,7 @@
 
 ## TC-489 An open window has the keyboard
 
-**✅ Passed** · 2.2 s
+**✅ Passed** · 2.1 s
 
 **Steps**
 
@@ -2031,7 +2038,7 @@
 
 ## TC-490 A random user
 
-**✅ Passed** · 210.3 s
+**✅ Passed** · 210.4 s
 
 **Steps**
 
@@ -2049,7 +2056,7 @@
 
 ## TC-491 Impossible numbers
 
-**✅ Passed** · 34.9 s
+**✅ Passed** · 34.8 s
 
 **Steps**
 

@@ -15,14 +15,14 @@ Brain can be wrong. Check its evidence against the terminal, especially before a
 
 ## Turn AI off
 
-The button next to the logo shows whether AI is on. Click it to turn all AI off or on. It works at once and for every tab.
+**AI on** in the status bar, at the bottom right, shows whether AI is on. Click it to turn all AI off or on. It works at once and for every tab.
 
-![Button next to the logo: green AI ON, and red AI OFF with every open tab marked NO AI](images/ai-button.webp)
+![The status bar: AI on, and AI off with an amber background](images/ai-button.webp)
 
-| | Button | Every open tab |
+| | Status bar | Every open tab in DevOps mode |
 |---|---|---|
-| AI is on | Green, **AI ON** | Green mark **AI** |
-| AI is off | Red outline, **AI OFF** | Grey mark **NO AI** |
+| AI is on | Green dot, **AI on** | No mark |
+| AI is off | Amber, **AI off** | Mark **NO AI** |
 
 The same switch is in **Tools → AI features** and in **Settings → AI agent**.
 

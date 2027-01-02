@@ -4,7 +4,7 @@
 
 ## TC-352 Reject with a note
 
-**✅ Passed** · 0.8 s
+**✅ Passed** · 0.7 s
 
 **Steps**
 
@@ -37,7 +37,7 @@
 
 ## TC-354 Every command explained; copy it, save it, save the chat
 
-**✅ Passed** · 1.9 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -63,7 +63,7 @@
 
 ## TC-355 Brain opens sessions only after approval, several with one card
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 1.8 s
 
 **Steps**
 
@@ -85,7 +85,7 @@
 
 ## TC-356 Stay on the current tab, ask before another one
 
-**✅ Passed** · 2.9 s
+**✅ Passed** · 2.7 s
 
 **Steps**
 
@@ -110,7 +110,7 @@
 
 ## TC-357 Colour code: safe, check first, not safe
 
-**✅ Passed** · 4.6 s
+**✅ Passed** · 4.2 s
 
 **Steps**
 
@@ -135,7 +135,7 @@
 
 ## TC-358 AI commands are shown in the target terminal and run only after approval (auto and ask)
 
-**✅ Passed** · 2.7 s
+**✅ Passed** · 2.6 s
 
 **Steps**
 
@@ -158,7 +158,7 @@
 
 ## TC-359 Approval modes: readonly / ask (reject + approve) / auto / dangerous
 
-**✅ Passed** · 5.7 s
+**✅ Passed** · 5.6 s
 
 **Steps**
 

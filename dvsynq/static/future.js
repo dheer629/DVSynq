@@ -1,14 +1,14 @@
-/* The info line above each terminal, and the futuristic look (glow, frame, faint grid) for the themes that have it.
+/* The info line above each terminal in DevOps mode, and the futuristic look (glow, frame, faint grid), which is off unless you want it.
    Everything in the line is real and is read in this window: the state of the connection, the prompt, the commands you typed, their output and its speed.
    DVSynq runs nothing on the server for it. Exit codes and folders are exact when the shell reports them (OSC 133, 633 and 7); else errors are counted in the output.
    On and off: View -> Info line, View -> Futuristic look. Right-click on the line to choose what it shows. */
 "use strict";
 
-const cleanOn = () => !!S.settings?.clean_look;
-const infoWanted = () => S.settings?.info_line ?? S.settings?.futuristic !== false;
+const cleanOn = () => !!S.settings?.clean_look;              // Normal mode: a plain terminal. Else DevOps mode
+const infoWanted = () => S.settings?.info_line !== false;
 const infoOn = () => infoWanted() && !cleanOn();
-const futureOn = () => !cleanOn() && S.settings?.futuristic !== false && resolvedAppTheme() !== "high-contrast" && [undefined, "glow"].includes(APP_THEMES[resolvedAppTheme()][4]) && !forcedMQ?.matches;
-const HUD_WORD = { connected: "ONLINE", running: "ONLINE", connecting: "LINKING", need_password: "SIGN IN", need_answer: "YOUR ANSWER", error: "FAILED", closed: "OFFLINE" };
+const futureOn = () => !cleanOn() && S.settings?.futuristic === true && resolvedAppTheme() !== "high-contrast" && [undefined, "glow"].includes(APP_THEMES[resolvedAppTheme()][4]) && !forcedMQ?.matches;
+const HUD_WORD = { connected: "Online", running: "Online", connecting: "Connecting", need_password: "Sign in", need_answer: "Your answer", error: "Failed", closed: "Offline" };
 const HUD_N = 40;                                          // seconds in the graph
 // what the line can show: key -> [name in the menu, explanation]
 const INFO = {
@@ -26,7 +26,7 @@ function applyFuture() {
   if (root.className !== was) requestAnimationFrame(() => S.tabs.forEach(fitTab));
   for (const t of S.tabs.values()) { if (t.hud) t.hud.sig = ""; hudState(t); }
 }
-const setFuture = guard(async on => { S.settings = await post("/api/settings", { futuristic: on, info_line: infoWanted(), clean_look: on ? false : cleanOn() }); applySettings(); });
+const setFuture = guard(async on => { S.settings = await post("/api/settings", { futuristic: on, clean_look: on ? false : cleanOn() }); applySettings(); });
 const setInfoLine = guard(async on => { S.settings = await post("/api/settings", { info_line: on, clean_look: on ? false : cleanOn() }); applySettings(); });
 
 const HUD_HTML = `<span class="hud-led"></span><b class="hud-state"></b><span class="hud-name" data-i="name"></span><b class="hud-prod">PRODUCTION</b><b class="hud-root" title="You are root here">ROOT</b><span class="hud-who" data-i="who"></span>`
@@ -40,7 +40,7 @@ function hudState(t, was) {
   }
   const st = t.info.status || "connecting";
   h.dataset.st = HUD_WORD[st] ? st : "connecting";
-  $(".hud-state", h).textContent = HUD_WORD[st] || String(st).replaceAll("_", " ").toUpperCase();
+  $(".hud-state", h).textContent = HUD_WORD[st] || String(st).replaceAll("_", " ");
   if (was && was !== "connected" && st === "connected" && futureOn()) { t.wrap.classList.add("linked"); setTimeout(() => t.wrap.classList.remove("linked"), 900); }
   if (st !== "connected" && st !== "running") { t.where = null; t.run = null; kubeGone(t); }
   hudDraw(t);
@@ -82,7 +82,7 @@ function infoOf(t) {
   if (i.recording || i.logging) o.rec = [[i.recording && "● REC", i.logging && "▤ LOG"].filter(Boolean).join(" "), [i.recording && "Your typing is recorded as a macro", i.logging && "The output is written to a log file"].filter(Boolean).join(". "), i.recording ? "bad" : ""];
   if (live && i.latency_ms != null) o.ping = [`${i.latency_ms < 10 ? i.latency_ms.toFixed(1) : Math.round(i.latency_ms)} ms`, "Round trip to the server", i.latency_ms > 300 ? "bad" : ""];
   if (live) { o.graph = ["", "Output of the last 40 seconds"]; o.rate = ["↓ " + hudRate(t.hud?.secs.at(-1) || 0), `Received ${hudRate(i.bytes_in || 0).slice(0, -2)}, sent ${hudRate(i.bytes_out || 0).slice(0, -2)}`]; }
-  if (live && i.connected_at) o.up = ["UP " + hudTime(i.connected_at), "Signed in " + new Date(i.connected_at * 1000).toLocaleString()];
+  if (live && i.connected_at) o.up = ["Up " + hudTime(i.connected_at), "Signed in " + new Date(i.connected_at * 1000).toLocaleString()];
   o.size = [`${t.term.cols}×${t.term.rows}`, "Columns × lines"];
   return o;
 }
@@ -103,13 +103,13 @@ function hudDraw(t) {
     const c = v[2] || ""; if (e.dataset.c !== c) e.dataset.c = c;
   }
   if (!o.graph || !infoShown("graph")) return;
-  const q = t.hud.secs, css = getComputedStyle(document.body), c1 = css.getPropertyValue("--acc").trim(), c2 = css.getPropertyValue("--acc2").trim(), sig = q.join() + c1 + c2;
+  const q = t.hud.secs, c1 = getComputedStyle(document.body).getPropertyValue("--mut").trim(), sig = q.join() + c1;
   if (sig === t.hud.sig) return;                            // nothing new: nothing is drawn
   t.hud.sig = sig;
   const c = $("canvas", h), g = c.getContext("2d"), W = c.width, H = c.height, max = Math.log(1 + Math.max(200, ...q)), w = W / HUD_N;
   g.clearRect(0, 0, W, H);
-  g.fillStyle = c2; g.globalAlpha = 0.35; g.fillRect(0, H - 1, W, 1); g.globalAlpha = 1;
-  q.forEach((n, i) => { if (!n) return; const y = Math.max(2, Math.log(1 + n) / max * (H - 1)); g.fillStyle = i === q.length - 1 ? c1 : c2; g.fillRect(W - (q.length - i) * w, H - y, w - 1, y); });
+  g.fillStyle = c1; g.globalAlpha = 0.35; g.fillRect(0, H - 1, W, 1); g.globalAlpha = 1;
+  q.forEach((n, i) => { if (!n) return; const y = Math.max(2, Math.log(1 + n) / max * (H - 1)); g.fillRect(W - (q.length - i) * w, H - y, w - 1, y); });
 }
 
 // ---- a click on a fact leads to what you do next. Commands only open filled in or are typed at the prompt

@@ -4,7 +4,7 @@
 
 ## TC-001 Start DVSynq (empty workspace)
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -20,7 +20,7 @@
 
 ## TC-002 Brand: home screen (logo, tagline, Import / Export / New session)
 
-**✅ Passed** · 0.4 s
+**✅ Passed** · 0.3 s
 
 **Steps**
 
@@ -39,7 +39,7 @@
 
 ## TC-003 Brand: subtle toolbar + status bar (name and LinkedIn only in About)
 
-**✅ Passed** · 0.2 s
+**✅ Passed** · 0.1 s
 
 **Steps**
 
@@ -48,7 +48,7 @@
 
 **Checked results**
 
-- ✅ status bar: just 'DVSynq AI v1.17.0' (opens About)
+- ✅ status bar: just 'DVSynq AI v1.18.0' (opens About)
 - ✅ toolbar: no name or LinkedIn; Import and Export visible with their words
 - ✅ toolbar module buttons: Brain, Transfer, Kube, Pulse, Memory
 - ✅ every toolbar control fits and nothing overlaps
@@ -69,7 +69,7 @@
 
 **Checked results**
 
-- ✅ About shows v1.17.0
+- ✅ About shows v1.18.0
 - ✅ About shows Data folder
 - ✅ About shows Dheeraj Vishwakarma
 - ✅ and no table of invented product names
@@ -94,7 +94,7 @@
 
 ## TC-006 Brand: theme (Midnight Black, Electric Cyan, Neon Violet)
 
-**✅ Passed** · 0.5 s
+**✅ Passed** · 0.4 s
 
 **Steps**
 
@@ -149,7 +149,7 @@
 
 ## TC-009 Slim view: menus, box and sessions; Ctrl+F1 for the toolbar
 
-**✅ Passed** · 3.1 s
+**✅ Passed** · 3.0 s
 
 **Steps**
 
@@ -191,7 +191,7 @@
 
 ## TC-011 Settings: theme swatches (app + terminal colours)
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -626,7 +626,7 @@
 
 ## TC-035 Windows High Contrast mode: app follows the system colours
 
-**✅ Passed** · 0.9 s
+**✅ Passed** · 0.8 s
 
 **Steps**
 
@@ -641,7 +641,7 @@
 
 ## TC-036 Workspace: resize docks with splitters
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -676,7 +676,7 @@
 
 ## TC-038 Workspace: split a dock into resizable panes
 
-**✅ Passed** · 0.6 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -748,7 +748,7 @@
 
 ## TC-042 Hot-button toolbar above the terminals
 
-**✅ Passed** · 1.1 s
+**✅ Passed** · 1.0 s
 
 **Steps**
 
@@ -765,7 +765,7 @@
 
 ## TC-043 Menu File: every entry
 
-**✅ Passed** · 7.3 s
+**✅ Passed** · 6.9 s
 
 **Steps**
 
@@ -791,7 +791,7 @@
 
 ## TC-044 Menu Edit: every entry
 
-**✅ Passed** · 8.2 s
+**✅ Passed** · 8.6 s
 
 **Steps**
 
@@ -818,7 +818,7 @@
 
 ## TC-045 Menu Session: every entry
 
-**✅ Passed** · 8.9 s
+**✅ Passed** · 8.3 s
 
 **Steps**
 
@@ -846,7 +846,7 @@
 
 ## TC-046 Menu View: every entry
 
-**✅ Passed** · 17.7 s
+**✅ Passed** · 17.6 s
 
 **Steps**
 
@@ -894,7 +894,7 @@
 
 ## TC-047 Menu Tools: every entry
 
-**✅ Passed** · 23.9 s
+**✅ Passed** · 23.3 s
 
 **Steps**
 
@@ -950,7 +950,7 @@
 
 ## TC-048 Menu AI: every entry
 
-**✅ Passed** · 4.6 s
+**✅ Passed** · 4.3 s
 
 **Steps**
 
@@ -971,7 +971,7 @@
 
 ## TC-049 Menu Window: every entry
 
-**✅ Passed** · 10.6 s
+**✅ Passed** · 10.3 s
 
 **Steps**
 
@@ -994,12 +994,12 @@
 - ✅ Window > Reopen closed tab
 - ✅ View > Full screen
 - ✅ ... and back
-- ✅ View > Futuristic look: off
-- ✅ View > Futuristic look: on
+- ✅ Futuristic look: on
+- ✅ Futuristic look: off
 - ✅ Tools > Check YAML or a certificate
 - ✅ Tools > Check a certificate…
-- ✅ Clean look: on
-- ✅ Clean look: off
+- ✅ View > DevOps mode: off
+- ✅ View > DevOps mode: on
 - ✅ Safety questions: off
 - ✅ Safety questions: on
 - ✅ File > Print… prints the terminal
@@ -1009,7 +1009,7 @@
 
 ## TC-050 Menu Help: every entry
 
-**✅ Passed** · 16.0 s
+**✅ Passed** · 15.9 s
 
 **Steps**
 
@@ -1079,7 +1079,7 @@
 
 ## TC-053 Command palette (Ctrl+Shift+P)
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -1096,7 +1096,7 @@
 
 ## TC-054 Command palette: every entry runs
 
-**✅ Passed** · 26.6 s
+**✅ Passed** · 26.0 s
 
 **Steps**
 
@@ -1134,7 +1134,7 @@
 
 ## TC-056 Keyboard shortcuts: every one in the shortcut list
 
-**✅ Passed** · 31.5 s
+**✅ Passed** · 31.0 s
 
 **Steps**
 
@@ -1214,7 +1214,7 @@
 
 ## TC-058 Quick-access toolbar: every button and the search results buttons
 
-**✅ Passed** · 7.6 s
+**✅ Passed** · 7.1 s
 
 **Steps**
 

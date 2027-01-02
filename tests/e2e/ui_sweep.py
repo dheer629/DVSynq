@@ -326,7 +326,8 @@ async def run(out: Path):
                 const a = document.querySelector('.tab.active'), o = document.querySelector('.tab:not(.active)');
                 const label = a.querySelector('.t-title'), style = getComputedStyle(a);
                 function luminance(css) {
-                    const rgb = css.match(/[0-9.]+/g).slice(0, 3).map(n => n / 255)
+                    const g = document.createElement('canvas').getContext('2d'); g.fillStyle = css; g.fillRect(0, 0, 1, 1);
+                    const rgb = [...g.getImageData(0, 0, 1, 1).data].slice(0, 3).map(n => n / 255)
                         .map(x => x <= .04045 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4);
                     return .2126 * rgb[0] + .7152 * rgb[1] + .0722 * rgb[2];
                 }
@@ -335,10 +336,10 @@ async def run(out: Path):
                         bold:+getComputedStyle(label).fontWeight >= 700,
                         distinct:style.backgroundColor !== getComputedStyle(o).backgroundColor,
                         opaque:+style.opacity === 1 && +getComputedStyle(o).opacity === 1,
-                        marked:label.getAttribute("aria-current") === "true" && a.querySelector(".current-tag")?.innerText.toLowerCase() === "current",
+                        marked:label.getAttribute("aria-current") === "true" && style.boxShadow !== getComputedStyle(o).boxShadow,
                         title:document.title};
             })()""")
-            S(r, "current tab has a distinct surface, explicit label and 7:1 text contrast",
+            S(r, "current tab has a distinct surface, a line below and 7:1 text contrast",
               st["contrast"] >= 7 and all(st[k] for k in ("bold", "distinct", "opaque", "marked")), st)
             S(r, "window title names the session you are in", st["title"].endswith("DVSynq AI") and len(st["title"]) > len("DVSynq AI") + 3, st["title"])
             await W.js(f"wsSend({{t:'in', tab:'{other}', connection:S.tabs.get('{other}').info.connection_id, d:'echo bg-activity\\r'}})")

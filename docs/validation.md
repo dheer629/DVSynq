@@ -3,6 +3,28 @@
 What was checked before a version, what was found, and how each correction is kept from coming back. The results of every single test case are in the
 [test report](test-report/README.md).
 
+## 1.18.0: Normal mode, DevOps mode and a calmer window
+
+Does everything still work after the change of the window, in both modes and in every theme?
+
+| Check | Result |
+|---|---|
+| All window tests, all run again for this version | 37 suites, 505 test cases: 504 passed, 0 failed, 1 skipped |
+| Unit tests on Linux | 1488 passed, 5 skipped |
+| PuTTY settings against real SSH servers | 13 test cases, 130 checks, 0 failed |
+| SuperPuTTY import, sessions and tunnels | 10 test cases, 98 checks, 0 failed |
+| Every address of the local API with 12 kinds of wrong input | A clear answer each time, no crash, nothing changed |
+| Every call of the window | Has an address on the server |
+| Every theme in both modes: text of tabs, info line and status bar | Contrast of at least 4.5 |
+| Ctrl+Shift+F12 in a terminal | Changes the mode and sends nothing to the server |
+| Settings of an older version | The info line stays as it was, the glow is turned off |
+
+| Weight | What was found | Kept away by |
+|---|---|---|
+| Medium | In light themes, and in Dracula and Nord, some texts of the info line were too pale to read well. Older than this version | tabs_sweep, every theme in both modes |
+
+The skipped test case is a tunnel on the IPv6 loopback address, which the Linux test machine does not have. The Windows checks run on GitHub before each release.
+
 ## 1.17.0: times on terminal lines and in logs
 
 Is the time right, is it the same in the terminal and in the log, and does a busy terminal stay as quick as before?

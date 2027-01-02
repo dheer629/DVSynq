@@ -132,7 +132,7 @@ async def run(out: Path):
             n = await js(CONTROLS)
             S(r, "with two sessions open at most 25 controls", n <= 25, n)
             S(r, "format bar, command bar, toolbar and check boxes are hidden", not await js("['#typebar','#cmdbar','#hotbar','#buttonbar','#btn-quickbar','#qc-proto','.tab input'].some(s => document.querySelector(s)?.checkVisibility())"))
-            S(r, "the AI switch and the AI mark of each tab are there", await pg.locator("#ai-toggle").is_visible() and await pg.locator(".tab .ai-mark").count() == 2)
+            S(r, "one switch at the top; AI and Safe are in the status bar", await js("[...document.querySelectorAll('#toolbar [role=switch]')].map(e => e.id).join()") == "look-toggle" and await js("[...document.querySelectorAll('#status [role=switch]')].filter(e => e.checkVisibility()).map(e => e.innerText.trim()).join()") == "AI on,Safe on")
             await pic("b_two_sessions")
         await W.step("The default window has few controls", s_first)
 

@@ -25,7 +25,7 @@
 
 ## TC-284 Queue messages, edit and remove them
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -46,7 +46,7 @@
 
 ## TC-285 Send now interrupts and redirects
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -97,7 +97,7 @@
 
 ## TC-288 Reload the window in the middle of a task
 
-**✅ Passed** · 1.7 s
+**✅ Passed** · 1.6 s
 
 **Steps**
 
@@ -112,7 +112,7 @@
 
 ## TC-289 Two windows stay in step
 
-**✅ Passed** · 2.5 s
+**✅ Passed** · 2.4 s
 
 **Steps**
 
@@ -126,7 +126,7 @@
 
 ## TC-290 Conversations: rename, star, search, open; model picker
 
-**✅ Passed** · 2.4 s
+**✅ Passed** · 2.3 s
 
 **Steps**
 
@@ -160,7 +160,7 @@
 
 ## TC-292 Two real SSH tabs (ALPHA / BRAVO) with pod output
 
-**✅ Passed** · 4.2 s
+**✅ Passed** · 3.9 s
 
 **Steps**
 
@@ -229,7 +229,7 @@
 
 ## TC-296 AI helper ✦? Explain selection (OpenAI, JSON mode)
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -246,7 +246,7 @@
 
 ## TC-297 AI helper ✦🔎 Analyse search results (Anthropic)
 
-**✅ Passed** · 1.5 s
+**✅ Passed** · 1.4 s
 
 **Steps**
 
@@ -297,7 +297,7 @@
 
 ## TC-300 Attachments (image + log) and text-only model fallback
 
-**✅ Passed** · 4.0 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -314,7 +314,7 @@
 
 ## TC-301 AI chat attachments: image, log, PDF, XLSX, ZIP, terminal capture
 
-**✅ Passed** · 3.8 s
+**✅ Passed** · 3.6 s
 
 **Steps**
 
@@ -349,7 +349,7 @@
 
 ## TC-303 Export all chats, chosen sections, ZIP
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 3.5 s
 
 **Steps**
 
@@ -368,7 +368,7 @@
 
 ## TC-304 Export chosen chats and a single question
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 

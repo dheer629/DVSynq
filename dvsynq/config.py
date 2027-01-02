@@ -85,18 +85,18 @@ DEFAULT_SETTINGS: dict[str, Any] = {
     "sftp_auto_open": False,          # plain terminal on connect - no file-transfer session in the background
     "show_latency": False,
     "start_minimal": True,            # every start: menus + quick connect + sessions + terminals only
-    "settings_rev": 3,
+    "settings_rev": 4,
     "folder_icons": {},       # folder path -> icon
     "tree_hosts": False,      # session tree shows host/IP on hover only (View -> Always show host/IP)
     "motion": "auto",         # movement in the window: auto = as Windows says, on, off
     "hover_help": True,       # boxes that explain a control when the mouse rests on it
-    "prod_guard": True,       # the switch SAFE / NORMAL: questions before red commands, pastes of several lines, new production servers
+    "prod_guard": True,       # Safe on / off in the status bar: questions before red commands, pastes of several lines, new production servers
     "host_keys": "prod",      # a server never seen before: prod = ask for production systems, ask = always ask, show = trust and show its key
-    "info_line": None,        # line of facts above each terminal (View -> Info line); None = as the futuristic look, for settings from before 1.3
-    "clean_look": False,      # the switch at the top: thin tabs with one fact, no info line
+    "clean_look": False,      # the switch at the top: False = DevOps mode (facts on the tabs, info line, times), True = Normal mode (a plain terminal)
+    "info_line": True,        # DevOps mode: line of facts above each terminal (View -> Info line)
     "tab_hide": [],           # facts not shown on the tabs (right-click on a tab -> Shown on the tabs)
     "info_hide": [],          # facts not shown there (right-click on the line)
-    "futuristic": True,       # terminal look: live header, glow and frame (View -> Futuristic look); False = plain
+    "futuristic": False,      # DevOps mode: glow, frame and grid in the themes that have them (type futuristic in the box)
     "show_cmdbar": True,      # bottom command bar (View -> Command bar); Ctrl+Shift+B shows it for multi-tab
     "highlight_enabled": True,
     "log_timestamps": True,
@@ -629,6 +629,11 @@ class Store:
             if int(d.get("scrollback") or 0) <= 20000:
                 d["scrollback"] = 100000
             d["settings_rev"] = 3
+        if int(d.get("settings_rev") or 0) < 4:   # 1.18.0: a calm terminal; the glow is there for those who turn it on
+            if d.get("info_line") is None:        # before 1.3 the info line was part of the futuristic look
+                d["info_line"] = d.get("futuristic") is not False
+            d["futuristic"] = False
+            d["settings_rev"] = 4
         return d
 
     def save_settings(self) -> None:

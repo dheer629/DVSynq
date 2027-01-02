@@ -527,7 +527,8 @@ function renderStatus() {
   const t = S.active && S.tabs.get(S.active);
   if (!t) { $("#st-tab").textContent = `No tab · ${S.tabs.size} open`; return; }
   const i = t.info, kb = n => n > 1048576 ? (n / 1048576).toFixed(1) + " MB" : (n / 1024).toFixed(1) + " KB";
-  $("#st-tab").innerHTML = `${i.color ? `<span class="st-chip" style="background:${esc(i.color)}"></span>` : ""}<span class="dot ${i.status}"></span> ${esc(i.protocol.toUpperCase())} ${esc(i.username ? i.username + "@" : "")}${esc(i.host || i.title)} · ${esc(i.status)}${i.latency_ms != null ? ` · ${i.latency_ms} ms` : ""} · <span id="st-io">↓${kb(i.bytes_in)} ↑${kb(i.bytes_out)}</span>${i.tunnels?.length ? ` · ${i.tunnels.length} tunnel(s)` : ""}${i.recording ? " · ● REC" : ""}${S.multiexec ? " · MULTIEXEC" : ""} · ${S.tabs.size} tab(s)`;
+  const facts = !cleanOn();                                // Normal mode: who, where and whether it is connected
+  $("#st-tab").innerHTML = `${i.color ? `<span class="st-chip" style="background:${esc(i.color)}"></span>` : ""}<span class="dot ${i.status}"></span> ${esc(i.protocol.toUpperCase())} ${esc(i.username ? i.username + "@" : "")}${esc(i.host || i.title)} · ${esc(i.status)}${facts && i.latency_ms != null ? ` · ${i.latency_ms} ms` : ""}${facts ? ` · <span id="st-io">↓${kb(i.bytes_in)} ↑${kb(i.bytes_out)}</span>` : ""}${facts && i.tunnels?.length ? ` · ${i.tunnels.length} tunnel(s)` : ""}${i.recording ? " · ● REC" : ""}${S.multiexec ? " · MULTIEXEC" : ""}${facts ? ` · ${S.tabs.size} tab(s)` : ""}`;
 }
 
 // ------------------------------------------------------------------ open sessions
@@ -2361,7 +2362,7 @@ function settingsDlg() {
   <div class="mtab active" data-mt="g"><div class="form">
     <label>App theme</label><div>${swatches(st.theme || "midnight", "app")}<input type="hidden" id="s-theme" value="${esc(st.theme || "midnight")}"></div>
     <label>Terminal colours</label><div>${swatches(st.term_theme || "auto", "term")}<input type="hidden" id="s-termtheme" value="${esc(st.term_theme || "auto")}"></div>
-    <label></label><label class="chk"><input type="checkbox" id="s-future" ${st.futuristic !== false ? "checked" : ""}> futuristic look: glow and frame around the terminal, in the themes that have it</label>
+    <label></label><label class="chk"><input type="checkbox" id="s-future" ${st.futuristic ? "checked" : ""}> futuristic look: glow and frame around the terminal, in the themes that have it (DevOps mode)</label>
     <label></label><label class="chk"><input type="checkbox" id="s-info" ${infoOn() ? "checked" : ""}> info line above the terminal: user, folder, Kubernetes, last command, errors, tunnels (right-click it to choose)</label>
     <label>Tab colours</label><select id="s-tabcolors"><option value="distinct">Every tab its own colour (default)</option><option value="folder">One colour per site folder (tabs of one folder alike)</option><option value="off">Off</option></select>
     <label>Backup &amp; restore</label><div><button class="btn" type="button" id="s-export">⤒ Export configuration</button> <button class="btn" type="button" id="s-import">⤓ Import / restore</button> <span class="muted small">sessions, vault, tunnels, snippets, macros, layouts, settings (Ctrl+Shift+X / I)</span></div>

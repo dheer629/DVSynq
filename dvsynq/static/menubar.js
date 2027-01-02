@@ -120,11 +120,11 @@ const ACTIONS = {
   fullScreen: ["View", "Full screen", "The window without title bar and taskbar", () => fullScreen()],
   resetView: ["View", "⟲ Reset view to default", "Put all panels back in their place", () => resetLayout(), { k: "Ctrl+Shift+0" }],
   theme: ["View", "◐ Theme…", "Light and dark themes for window and terminal", () => themeDlg(), { w: "colours dark light" }],
-  cleanLook: ["View", "Clean look", "Thin tabs with the one fact that matters, no info line. The same as the switch at the top", () => setClean(!cleanOn()), { on: () => cleanOn(), w: "minimal simple thin tabs details compact slim" }],
+  devopsMode: ["View", "DevOps mode", "Kubernetes context, commands, errors, tunnels and times on the tabs and above the terminal. Off: Normal mode, a plain terminal. The same as the switch at the top", () => toggleMode(), { on: () => !cleanOn(), w: "normal simple minimal clean look details geek facts plain superputty" }],
   safeMode: ["View", "Safety questions", "Ask before red commands on production or on several terminals, and before several lines are pasted. Off: a normal terminal. The same as the switch at the top", () => setSafe(!safeOn()), { on: () => safeOn(), w: "safe normal guard production paste confirm ask disable" }],
   lineTimes: ["View", "Times beside terminal lines", "When each line was finished, also for lines that are there already. Click the times to choose: milliseconds, date, seconds since the line before, UTC", () => LineTimes.toggle(), { on: () => LineTimes.on(), w: "timestamps clock when date hour milliseconds gap slow utc" }],
   infoLine: ["View", "Info line", "Facts above the terminal: user, folder, Kubernetes, last command, errors, tunnels. Right-click it to choose", () => setInfoLine(!infoOn()), { on: () => infoOn(), w: "header status geek hud exit code" }],
-  futuristic: ["View", "Futuristic look", "Frame and glow around the terminal, in the themes that have it", () => setFuture(S.settings.futuristic === false), { on: () => S.settings.futuristic !== false }],
+  futuristic: ["View", "Futuristic look", "Frame and glow around the terminal, in the themes that have it", () => setFuture(!S.settings.futuristic), { on: () => !!S.settings.futuristic }],
   treeHosts: ["View", "Always show host/IP in the session tree", "Otherwise only when you point at a session", () => setSetting({ tree_hosts: !S.settings.tree_hosts }), { on: () => !!S.settings.tree_hosts }],
   startMinimal: ["View", "Always start in the minimal view", "Ignore the last arrangement at the next start", () => setSetting({ start_minimal: S.settings.start_minimal === false }), { on: () => S.settings.start_minimal !== false }],
   // ---- tabs
@@ -157,7 +157,7 @@ function runAction(id) {
 const MENU_ITEMS = {
   file: "newSession quickConnect - importCfg exportCfg - vault layouts logs - exportOut print - settings",
   edit: "copy paste selectAll - find findAll goLine bookmark - clear shellKeys",
-  view: "pSessions pTunnels pSnippets pFiles pKube pHealth pMemory pDocs - vTabs vGrid vSplitV vSplitH - infoLine cmdbar formatBar toolbar - focus fullScreen resetView - theme futuristic",
+  view: "pSessions pTunnels pSnippets pFiles pKube pHealth pMemory pDocs - vTabs vGrid vSplitV vSplitH - infoLine cmdbar formatBar toolbar - focus fullScreen resetView - devopsMode theme",
   session: "tabSettings tabTunnels checkTunnels - duplicate reconnect saveAsSession tabFiles - macro logStart logStop - reopenTab closeTab closeAll",
   tools: "commands multiTab outputView textTools shotTab network - newMop checkMop checkYaml cheatsheet - brain diagnose aiSettings aiOn",
   help: "help shortcuts showKeys - newer dataDir - about",

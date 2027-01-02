@@ -46,3 +46,16 @@ def test_a_start_that_fails_says_why(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr(App, "startup", no)
     assert m.main(["--headless", "--data-dir", str(tmp_path)]) == 1
     assert "could not start its server: RuntimeError: the disk is full" in capsys.readouterr().out
+
+
+def test_settings_from_before_the_two_modes(tmp_path):
+    """1.18.0: the glow goes, and nobody who had the info line, or had turned it off, sees a change there."""
+    from dvsynq.config import CONFIG_NAME, Store
+    for n, (text, line) in enumerate({"settings_rev: 3\nfuturistic: true\n": True, "settings_rev: 3\nfuturistic: false\n": False, "settings_rev: 3\nfuturistic: false\ninfo_line: true\n": True,
+                                      "settings_rev: 3\ninfo_line: false\nclean_look: true\n": False, "settings_rev: 4\nfuturistic: true\n": True, "": True}.items()):
+        home = tmp_path / str(n)
+        home.mkdir()
+        if text:
+            (home / CONFIG_NAME).write_text(text, encoding="utf-8")
+        s = Store(home).settings
+        assert (s["info_line"], s["futuristic"], s["clean_look"], s["settings_rev"]) == (line, "rev: 4" in text, "clean_look: true" in text, 4), text

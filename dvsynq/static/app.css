@@ -10,8 +10,7 @@ body.theme-dvsynq .btn.primary{color:#04131a;font-weight:600}
 body.theme-dvsynq .msg.user,body.theme-windows-dark .msg.user,body.theme-high-contrast .msg.user,body.theme-dracula .msg.user,body.theme-nord .msg.user,body.theme-matrix .msg.user,
 body.theme-windows-dark .btn.primary,body.theme-high-contrast .btn.primary,body.theme-dracula .btn.primary,body.theme-nord .btn.primary,body.theme-matrix .btn.primary{color:#04131a}
 body.theme-dvsynq .btn.toggle.on{color:#fff}
-body.theme-dvsynq #toolbar{background:linear-gradient(90deg,#07090D,#0d1220 60%,#140c22);border-bottom:1px solid #1d2636}
-body.theme-dvsynq #toolbar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:linear-gradient(90deg,#00E5FF,#A855F7)}
+body.theme-dvsynq #toolbar{background:#0a0d13}
 body.theme-dvsynq ::selection{background:#A855F755}
 body.theme-light{--bg:#f6f8fa;--bg2:#ffffff;--bg3:#eaeef2;--bd:#d0d7de;--fg:#1f2328;--mut:#59636e;--term:#ffffff;--acc:#0969da;--acc2:#8250df}
 /* Windows 11 light: white surfaces + the OS system colours (Canvas, CanvasText, Highlight, ButtonFace, GrayText) */
@@ -202,49 +201,57 @@ body.theme-clear-sight{--current:#f0e442;--current-ink:#191700}
 .tab{display:flex;align-items:center;gap:6px;padding:3px 4px 3px 10px;background:var(--bg3);color:var(--fg);border:1px solid var(--bd);border-radius:6px;cursor:pointer;max-width:310px;white-space:nowrap;position:relative;flex:none;min-height:34px}
 .tab:hover,.tab.sel{border-color:var(--current)}
 .tab.sel:not(.active){background:color-mix(in srgb,var(--current) 12%,var(--bg3))}
-.tab.active,#terms .tw.active .th,#tab-results button[aria-current=true]{background:var(--current);color:var(--current-ink);border-color:var(--current);font-weight:700}
+#tab-results button[aria-current=true]{background:var(--current);color:var(--current-ink);border-color:var(--current);font-weight:700}
+.tab.active,#terms .tw.active .th{background:color-mix(in srgb,var(--current) 22%,var(--bg2));color:var(--fg);border-color:color-mix(in srgb,var(--current) 60%,var(--bg2));box-shadow:inset 0 -3px 0 var(--current);font-weight:700}
 .tab button,#terms .tw.active .th button{background:transparent;color:inherit;font:inherit;border:none;padding:0;cursor:pointer}
 .tab .t-title{min-width:32px}
-/* tabs with facts: details = two lines, clean = one thin line with the one fact that matters */
+/* tabs: DevOps mode = two lines with facts, Normal mode (html.clean) = one thin line with the name */
 .t-two{display:flex;flex-direction:column;align-items:flex-start;min-width:0;gap:2px;line-height:1.25}
 .t-two .t-title{max-width:100%}
-.t-facts{display:flex;gap:9px;align-items:center;max-width:380px;min-width:0;overflow:hidden;font:600 11px/1.35 var(--mono);font-variant-numeric:tabular-nums}
+.t-facts{display:flex;gap:9px;align-items:center;max-width:380px;min-width:0;overflow:hidden;font:500 11.5px/1.3 var(--font);font-variant-numeric:tabular-nums}
 .tf{display:inline-flex;gap:4px;align-items:center;min-width:0;flex:0 1 auto;overflow:hidden;white-space:nowrap}
 .tf:not(.tf-kube){flex-shrink:0}
 .tf i{font-style:normal}.tf span{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .tf.unsure span{font-style:italic;text-decoration:underline dotted;text-underline-offset:2px}
 .tf b{background:var(--notice);color:var(--notice-ink);border-radius:3px;padding:0 4px;flex:none}
-.tf.bad{background:#8b1831;color:#fff;border-radius:3px;padding:0 5px}
-.tf.run{background:var(--notice);color:var(--notice-ink);border-radius:3px;padding:0 5px}
+.tf.bad{background:color-mix(in srgb,var(--err) 30%,var(--bg2));color:var(--fg);border-radius:3px;padding:0 6px}
+.tf.run{background:color-mix(in srgb,var(--warn) 24%,var(--bg2));color:var(--fg);border-radius:3px;padding:0 6px}
 html:not(.clean) .tab{min-height:48px;max-width:500px;min-width:150px}
 html:not(.clean) .t-facts{min-height:15px}
 html.clean .tab{min-height:28px;height:28px;max-width:420px;padding-block:0}
 html.clean .t-two{flex-direction:row;align-items:center;gap:8px}
-html.clean .t-two .t-title{max-width:200px}
-html.clean .t-facts{max-width:260px}
+html.clean .t-two .t-title{max-width:300px}
+html.clean .t-facts{display:none}
 html.clean .tab :is(.tn,.ai-mark){display:none}
 html.clean #session-strip:not([hidden]){padding-block:2px}
 html.clean .tab .x{height:20px}
-body.theme-solarized-light :is(.tab:not(.active),#look-toggle,#safe-toggle){color:#3f575f}
-:is(#look-toggle,#safe-toggle){display:inline-flex;align-items:center;gap:7px;flex:none;height:26px;padding:0 10px 0 5px;margin:0 6px 0 0;border-radius:13px;border:1.5px solid var(--bd);background:var(--bg3);color:var(--fg);font:800 11px var(--font);letter-spacing:.05em;cursor:pointer;white-space:nowrap}
-:is(#look-toggle,#safe-toggle) i{position:relative;width:26px;height:16px;border-radius:8px;background:color-mix(in srgb,var(--fg) 35%,transparent)}
-:is(#look-toggle,#safe-toggle) i::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:var(--fg);transition:left .15s}
-:is(#look-toggle,#safe-toggle)[aria-checked=true]{border-color:var(--acc)}:is(#look-toggle,#safe-toggle)[aria-checked=true] i{background:var(--acc)}:is(#look-toggle,#safe-toggle)[aria-checked=true] i::after{left:12px;background:var(--bg)}
-:is(#look-toggle,#safe-toggle):hover{border-color:var(--acc)}:is(#look-toggle,#safe-toggle):focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+body.theme-solarized-light :is(.tab,.tf,.tf b,.st-sw,#look-toggle,#terms .th){color:#2b434b}body.theme-solarized-dark :is(.tab.active,.tf){color:#fdf6e3}
+/* the one switch of the top bar: both words are there, the one in use is marked */
+#look-toggle{display:inline-flex;align-items:center;flex:none;height:26px;padding:2px;margin:0 8px 0 2px;border-radius:7px;border:1px solid var(--bd);background:var(--bg3);color:var(--fg);font:500 12px var(--font);cursor:pointer;white-space:nowrap}
+#look-toggle span{padding:0 10px;line-height:20px;border-radius:5px;border:0 solid transparent}
+#look-toggle[aria-checked=false] span:first-child,#look-toggle[aria-checked=true] span:last-child{background:var(--current);color:var(--current-ink);font-weight:600}
+#look-toggle:hover{border-color:var(--acc)}#look-toggle:focus-visible,.st-sw:focus-visible{outline:2px solid var(--acc);outline-offset:1px}
+@media (forced-colors:active){#look-toggle[aria-checked=false] span:first-child,#look-toggle[aria-checked=true] span:last-child{background:Highlight;color:HighlightText;forced-color-adjust:none}}
+/* AI and Safe in the status bar: a dot and a word; off stands out */
+.st-sw{display:inline-flex;align-items:center;gap:6px;height:20px;padding:0 7px;border:0;border-radius:4px;background:none;color:inherit;font:inherit;cursor:pointer;white-space:nowrap}
+.st-sw i{width:7px;height:7px;border-radius:50%;background:var(--ok)}.st-sw:hover{background:color-mix(in srgb,var(--fg) 12%,transparent)}
+.st-sw[aria-checked=false]{background:color-mix(in srgb,var(--warn) 22%,var(--bg3));font-weight:600}.st-sw[aria-checked=false] i{background:var(--warn)}
+#ai-toggle .off,.ai-off #ai-toggle .on{display:none}.ai-off #ai-toggle .off{display:inline}.st-sw:disabled{opacity:.6;cursor:wait}
+html.clean #st-ai{display:none}
 .tab .t-title,.tw .tt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tab .x{min-width:24px;height:24px;border-radius:4px}
 .tab .x:hover{background:#9f102b;color:white}
 .tab .tn{font:11px var(--mono)}
 .tab input[type=checkbox]{margin:0;accent-color:#0863b7;cursor:pointer}
-.tab.active input[type=checkbox]{accent-color:var(--current-ink)}
+.tab.active input[type=checkbox]{accent-color:var(--current)}
 .tab .cbar{position:absolute;left:2px;top:5px;bottom:5px;width:3px;border-radius:2px;background:var(--tc)}
 .tab .dot,.tw.active .dot{box-shadow:0 0 0 1px currentColor;flex:none}
 .tab :focus-visible,#tab-results button:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
 .current-tag,.tw.active .th::before,.unread-tag,.tab-state{font:700 10px var(--font);letter-spacing:.04em;text-transform:uppercase;padding:2px 5px;border-radius:4px}
-.current-tag,.tw.active .th::before{background:var(--current-ink);color:var(--current)}
+.current-tag,.tw.active .th::before{background:var(--current);color:var(--current-ink)}
 .tw.active .th::before{content:"Current"}
 .unread-tag{display:none}
-.tab.activity .unread-tag{display:inline;background:var(--notice);color:var(--notice-ink)}
+.tab.activity .unread-tag{display:block;flex:none;width:8px;height:8px;padding:0;border-radius:50%;overflow:hidden;font-size:0;background:var(--notice)}
 .tab-state,.tab.active .rec{background:#8b1831;color:white;border-radius:3px}
 #tab-query{width:100%;margin-bottom:8px}
 #tab-results{max-height:52vh;overflow:auto}
@@ -631,7 +638,7 @@ body.multitab #cmd-input{border-color:var(--acc2)}
 #menubar button{background:none;border:0;color:var(--fg);font:inherit;font-size:13px;padding:6px 10px;border-radius:4px;cursor:pointer}
 #menubar button:hover,#menubar button:focus-visible{background:var(--bg3,rgba(127,127,127,.18));outline:none}
 html.ui-minimal #menubar{display:flex}
-html.ui-minimal #toolbar>*:not(#brand):not(#ai-toggle):not(#look-toggle):not(#safe-toggle):not(#menubar):not(#qc):not(#btn-quickbar){display:none!important}
+html.ui-minimal #toolbar>*:not(#brand):not(#look-toggle):not(#menubar):not(#qc):not(#btn-quickbar){display:none!important}
 html.ui-minimal #toolbar{height:38px;gap:10px}
 html.ui-minimal #qc{max-width:none;flex:1 1 auto}
 html.ui-minimal #qc-target{max-width:520px}
@@ -868,45 +875,36 @@ body .approval.risk-danger{background:color-mix(in srgb,var(--rk-danger) 16%,var
 .ai-switch{margin:4px 0;font-size:14px}
 #a-form[hidden]{display:none}
 /* AI on = green, off = grey with red. The word is always shown too, so nothing depends on seeing colours. */
-#ai-toggle{display:inline-flex;align-items:center;gap:7px;flex:none;height:26px;padding:0 10px 0 5px;margin:0 6px 0 0;border-radius:13px;border:1.5px solid #17a567;background:#0f7a4b;color:#fff;font:800 11px var(--font);letter-spacing:.05em;cursor:pointer;white-space:nowrap}
-#ai-toggle i{position:relative;width:26px;height:16px;border-radius:8px;background:rgba(255,255,255,.35)}
-#ai-toggle i::after{content:"";position:absolute;top:2px;left:12px;width:12px;height:12px;border-radius:50%;background:#fff;transition:left .15s}
-#ai-toggle .off,.ai-off #ai-toggle .on{display:none}
-.ai-off #ai-toggle .off{display:inline}
-.ai-off #ai-toggle{background:var(--bg3);border-color:var(--err);color:var(--err)}
-.ai-off #ai-toggle i{background:color-mix(in srgb,var(--err) 45%,transparent)}
-.ai-off #ai-toggle i::after{left:2px}
-#ai-toggle:hover{filter:brightness(1.15)}
-#ai-toggle:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
-#ai-toggle:disabled{opacity:.6;cursor:wait}
-.ai-mark{font:800 10px var(--font);letter-spacing:.03em;padding:2px 5px;border-radius:4px;background:#0f7a4b;color:#fff;border:1px solid #17a567;flex:none}
-.ai-off .ai-mark{background:#3b3f47;border-color:#ff5d7a;color:#ffd0d8}
-@media (forced-colors:active){#ai-toggle,.ai-mark{border:1px solid ButtonText}}
+.ai-mark{font:600 10px var(--font);padding:1px 5px;border-radius:4px;background:transparent;color:inherit;border:1px solid color-mix(in srgb,currentColor 35%,transparent);flex:none}
+.ai-off .ai-mark{background:#3b3f47;color:#fff}html:not(.ai-off) .tab .ai-mark{display:none}
+@media (forced-colors:active){.st-sw,.ai-mark{border:1px solid ButtonText}}
 
 /* Futuristic look (future.js). Colours come from the theme, so it fits every one; text keeps its full contrast. */
 .hud{display:none}
-.info-line .tw .hud{display:flex;align-items:center;gap:10px;flex:none;height:23px;padding:0 10px;overflow:hidden;white-space:nowrap;font:11px var(--mono);letter-spacing:.02em;color:var(--mut);background:var(--bg2);border-bottom:1px solid var(--bd)}
+/* light themes: colours of the info line darker, by mixing in the colour of the text */
+body.is-light .hud{--hud-mix:50%}body:is(.theme-dracula,.theme-nord) .hud{--hud-mix:60%}body:is(.theme-solarized-light,.theme-solarized-dark) :is(.hud,#status){--hud-mix:45%}body.theme-solarized-light :is(.hud,#status){--fg:#2b434b;color:var(--fg)}body.theme-solarized-dark :is(.hud,#status){--fg:#dfe6e0}
+.info-line .tw .hud{display:flex;align-items:center;gap:10px;flex:none;height:23px;padding:0 10px;overflow:hidden;white-space:nowrap;font:11.5px var(--font);font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--mut) var(--hud-mix,100%),var(--fg));background:var(--bg2);border-bottom:1px solid var(--bd)}
 .future .tw .hud{background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 13%,var(--bg2)),var(--bg2) 45%,color-mix(in srgb,var(--acc2) 13%,var(--bg2)));border-bottom-color:color-mix(in srgb,var(--acc) 45%,transparent)}
 .hud [hidden]{display:none!important}
 .hud>[data-i]{flex:0 0 auto;cursor:pointer}.hud>[data-i]:hover{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
 .hud>.hud-name,.hud>.hud-who,.hud>.hud-ctx,.hud>.hud-cmd,.hud>.hud-git,.hud>.hud-via{overflow:hidden;text-overflow:ellipsis;min-width:28px}
 .hud>.hud-name{flex-shrink:3}.hud>.hud-who{flex-shrink:2;color:var(--fg)}.hud>.hud-ctx,.hud>.hud-cmd,.hud>.hud-git,.hud>.hud-via{flex-shrink:1}
 .hud-root{display:none;color:#fff;background:#a3370a;padding:1px 6px;border-radius:3px}.hud.as-root .hud-root{display:inline}
-.hud [data-c=ok]{color:var(--ok)}.hud [data-c=bad]{color:var(--err);font-weight:700}.hud [data-c=run]{color:var(--warn)}
+.hud [data-c=ok]{color:color-mix(in srgb,var(--ok) var(--hud-mix,100%),var(--fg))}.hud [data-c=bad]{color:color-mix(in srgb,var(--err) var(--hud-mix,100%),var(--fg));font-weight:700}.hud [data-c=run]{color:color-mix(in srgb,var(--warn) var(--hud-mix,100%),var(--fg))}
 .thx{color:inherit;opacity:.85;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;font-family:var(--mono)}
-.hud-led{width:7px;height:7px;flex:none;transform:rotate(45deg);background:var(--warn);box-shadow:0 0 7px var(--warn)}
-.hud-state{color:var(--warn);font-weight:700}
-.hud[data-st=connected] .hud-led,.hud[data-st=running] .hud-led{background:var(--ok);box-shadow:0 0 7px var(--ok)}
-.hud[data-st=connected] .hud-state,.hud[data-st=running] .hud-state{color:var(--ok)}
-.hud[data-st=error] .hud-led,.hud[data-st=closed] .hud-led{background:var(--err);box-shadow:0 0 7px var(--err)}
-.hud[data-st=error] .hud-state,.hud[data-st=closed] .hud-state{color:var(--err)}
+.hud-led{width:7px;height:7px;flex:none;border-radius:50%;background:var(--warn)}
+.hud-state{color:color-mix(in srgb,var(--warn) var(--hud-mix,100%),var(--fg));font-weight:600}
+.hud[data-st=connected] .hud-led,.hud[data-st=running] .hud-led{background:var(--ok)}
+.hud[data-st=connected] .hud-state,.hud[data-st=running] .hud-state{color:color-mix(in srgb,var(--ok) var(--hud-mix,100%),var(--fg))}
+.hud[data-st=error] .hud-led,.hud[data-st=closed] .hud-led{background:var(--err)}
+.hud[data-st=error] .hud-state,.hud[data-st=closed] .hud-state{color:color-mix(in srgb,var(--err) var(--hud-mix,100%),var(--fg))}
 .hud[data-st=connecting] .hud-led{animation:hudpulse .9s ease-in-out infinite alternate}
 @keyframes hudpulse{to{opacity:.25}}
 .hud-name{color:var(--fg);font-weight:600}
 .hud-line{flex:1;min-width:6px;height:1px}
 .future .hud-line{background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 60%,transparent),transparent 40%,transparent 60%,color-mix(in srgb,var(--acc2) 60%,transparent))}
 .hud canvas{flex:none;width:120px;height:14px}
-.hud-rate{min-width:70px;text-align:right;color:var(--acc)}
+.hud-rate{min-width:64px;text-align:right}
 .tw{container-type:inline-size}
 /* narrow terminals keep what matters most: state, production, root, place, last command, errors */
 @container (max-width:1050px){.hud canvas,.hud-size{display:none}}
@@ -950,7 +948,7 @@ body .approval.risk-danger{background:color-mix(in srgb,var(--rk-danger) 16%,var
 .future .tw.prod{--acc:#ff3b5c;--acc2:#ff7a45}
 .info-line .tw.prod .hud{border-bottom-color:#ff3b5c}
 html:not(.future) .tw.prod .tx{box-shadow:inset 0 2px 0 #ff3b5c}
-.hud-ctx{color:var(--acc)}
+.hud-ctx{color:color-mix(in srgb,var(--acc) var(--hud-mix,100%),var(--fg))}
 #dk-q{width:100%;font-size:15px;padding:9px 12px}#dk-areas{gap:4px;margin:8px 0}#dk-areas .btn.on{background:var(--acc);color:var(--bg);border-color:var(--acc)}
 .dk{display:grid;grid-template-columns:minmax(220px,5fr) minmax(260px,6fr);gap:12px;height:min(52vh,470px)}
 #dk-list{overflow:auto;border:1px solid var(--bd);border-radius:6px}
@@ -1006,13 +1004,12 @@ button.mc-n{cursor:pointer}button.mc-n.on{outline:2px solid currentColor;outline
 /* ---------- the slim window (1.2.0): one box, six menus, terminals ---------- */
 html.ui-minimal #btn-quickbar,html.ui-minimal #qc-proto,html.ui-minimal #qc .chk,html.ui-minimal #qc .btn,html.ui-minimal #btn-new-folder,html.ui-minimal #btn-sess-import,html.ui-minimal #btn-sess-export{display:none!important}
 @media (max-width:1150px){html.ui-minimal #toolbar #qc{min-width:150px}}
-#safe-toggle[aria-checked=false]{border-color:var(--warn)}
 html.ui-minimal #qc{justify-content:center}
 html.ui-minimal #toolbar #qc #qc-target{max-width:760px;width:100%;text-overflow:ellipsis}
 html.ui-minimal body:not(.multitab):not(.mirroring):not(.has-sel) .tab>input[type=checkbox]{display:none}
 html.ui-minimal #tab-finder:not(.many){display:none}
-html.ui-minimal .tab .current-tag{display:none}
-@media (forced-colors:active){html.ui-minimal .tab .current-tag{display:inline}}
+.tab .current-tag{display:none}
+@media (forced-colors:active){.tab .current-tag{display:inline}}
 html.ui-minimal #cmd-target{display:none}
 html.no-typebar #typebar{display:none!important}
 .omni{position:fixed;z-index:950;max-height:min(66vh,620px);overflow:auto;background:var(--bg2);color:var(--fg);border:1px solid var(--acc);border-radius:8px;box-shadow:0 14px 44px #000a;padding:4px}

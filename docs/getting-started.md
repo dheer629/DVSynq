@@ -13,7 +13,7 @@ DVSynq runs on 64-bit Windows. Download one of these from the [latest release](h
 Compare the hash of your download with its line in `SHA256SUMS.txt` before you open it:
 
 ```powershell
-Get-FileHash .\DVSynq-Setup-1.17.0.exe -Algorithm SHA256
+Get-FileHash .\DVSynq-Setup-1.18.0.exe -Algorithm SHA256
 ```
 
 The builds are not code-signed, so Windows may show a SmartScreen warning.
@@ -50,8 +50,8 @@ To bring your existing sessions, choose **Import sessions** on the start screen.
 | Menus | The everyday features. Press **Alt** and the first letter, for example **Alt+S** for Session. |
 | Left panels | **Sessions**, **Tunnels** and **Snippets** |
 | Tabs | One per terminal, each with its own colour and [live facts](personalize.md#facts-on-the-tabs): Kubernetes context, running command, failures |
-| **DETAILS** / **CLEAN** | [All facts](personalize.md#details-or-clean-look), or thin tabs and only the terminal |
-| **SAFE** / **NORMAL** | [Questions before expensive mistakes](devops-tools.md#safe-or-normal), or a terminal without them |
+| **Normal** / **DevOps** | [A plain terminal, or all facts](personalize.md#devops-mode-and-normal-mode). **Ctrl+Shift+F12** |
+| **AI on**, **Safe on** in the status bar | Turn [AI](brain.md#turn-ai-off) and the [questions before expensive mistakes](devops-tools.md#safe-on-or-off) off and on |
 
 Everything else is hidden until you need it. **View** opens **File transfer**, **Kubernetes**, **Health**, **Memory** and **Documents**. **Tools → Brain** opens the assistant.
 

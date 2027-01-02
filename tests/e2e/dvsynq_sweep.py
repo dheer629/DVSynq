@@ -1013,7 +1013,7 @@ async def run(out: Path):
             em = await pg.inner_text("#ctxmenu")
             S(r, "Alt+E opens Edit (Copy, Paste, Find)", all(x in em for x in ("Copy", "Paste", "Find in this tab")), em[:200])
             await pg.keyboard.press("ArrowRight"); await pg.wait_for_timeout(200)
-            S(r, "arrow keys move to the next menu (View)", "Futuristic look" in await pg.inner_text("#ctxmenu"))
+            S(r, "arrow keys move to the next menu (View)", "DevOps mode" in await pg.inner_text("#ctxmenu"))
             await pg.keyboard.press("Escape")
             await pg.keyboard.press("Control+F1"); await pg.wait_for_timeout(500)
             S(r, "Ctrl+F1 shows the toolbar (menus stay)", await pg.is_visible("#btn-view") and await pg.is_visible("#hotbar") and await pg.is_visible("#menubar"))

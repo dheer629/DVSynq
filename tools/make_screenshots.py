@@ -428,6 +428,7 @@ async def run(only: set[str]) -> int:
         await js(f"activate('{lon}')")
 
         async def views():
+            await nap(1.0)                                 # the mark of the tab has arrived
             await save("workspace")
             await type_in(lon, clear=True)                 # typed with the keyboard: the header shows context and time
             await js("S.tabs.get(S.active).term.focus()")
@@ -524,13 +525,12 @@ async def run(only: set[str]) -> int:
               const D = [{ kset: k('london-k8s', 'shop'), where: w('lon-ops', 'lon-web-01', '~') }, { kset: k('oslo-k8s', 'shop'), where: w('osl-ops', 'osl-web-01', '~'), run: { cmd: 'helm upgrade checkout ./chart', from: performance.now() - 72000, key: '$' } }, { kset: k('dublin-k8s', 'payments'), where: w('dub-ops', 'dub-web-01', '~'), done: { cmd: 'flux reconcile helmrelease ledger', ms: 4100, code: 1, errs: 1 } }];
               T.forEach((t, i) => { t.demo = D[i % 3]; if (t.demo.run) t.demo.run.key = promptKey(splitPrompt(cursorLine(t).text)?.head || ''); paintTab(t); }); })()""")
             await nap(0.6)
-            for n, on in (("tabs-details", False), ("tabs-clean", True)):
+            await type_in(lon, "kubectl -n shop get pods", "tail -n 4 orders.log")
+            await pg.mouse.move(900, 600)                    # no card of a session over the picture
+            for n, on in (("devops-mode", False), ("normal-mode", True)):
                 await js(f"setClean({str(on).lower()})")
                 await nap(1.3)
-                box = await js("(() => { const a = document.querySelector('#tabbar').getBoundingClientRect(), z = document.querySelector('.tw.active').getBoundingClientRect(); return { x: 0, y: 0, width: innerWidth, height: Math.min(innerHeight, z.top + 150) }; })()")
-                if not only or n in only:
-                    Image.open(io.BytesIO(await pg.screenshot(clip=box))).convert("RGB").save(OUT / f"{n}.webp", quality=90, method=6)
-                    done.append(n)
+                await save(n)
             await js("setClean(false)")
             await js("[...S.tabs.values()].forEach(t => { t.demo = null; t.run = t.done = t.kset = null; paintTab(t); })")
         await part("tab facts", tab_facts)
@@ -613,7 +613,7 @@ async def run(only: set[str]) -> int:
             await nap(0.5)
             await js("document.querySelectorAll('.toast').forEach(t => t.remove())")
             await nap(0.3)
-            area = {"x": 0, "y": 0, "width": 900, "height": round(await js("document.querySelector('#tabbar').getBoundingClientRect().bottom + 6"))}
+            area = await js("(() => { const r = document.querySelector('#status').getBoundingClientRect(); return { x: innerWidth - 620, y: r.top, width: 620, height: r.height }; })()")
             off_png = await pg.screenshot(clip=area)
             await js("setAi(true)")
             await nap(0.5)

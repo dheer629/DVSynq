@@ -300,7 +300,7 @@ function shortcutGroups() {
       ["Ctrl+Tab / Ctrl+Shift+Tab","Next / previous tab"],
       ["Ctrl+PgUp / Ctrl+PgDn","Previous / next tab"],
       ["Ctrl+1 … 8 / Ctrl+9","Tab 1–8 / last tab"],
-      ["Alt+1 … 9","Tab by its number"],["Ctrl+Shift+D","Duplicate the tab"],["Ctrl+Shift+G","All terminals in a grid, on and off"],
+      ["Alt+1 … 9","Tab by its number"],["Ctrl+Shift+D","Duplicate the tab"],["Ctrl+Shift+F12","DevOps mode / Normal mode"],["Ctrl+Shift+G","All terminals in a grid, on and off"],
       ["Ctrl+Shift+B","Multi-tab: one command for several hosts"],["Ctrl+Shift+M","Mirror typing to the checked terminals"],["Ctrl+Shift+Z","Only terminals, on and off"],["Ctrl+Shift+0","Put all panels back in their place"],
       ["Ctrl+Shift+1 … 8","Sessions, Tunnels, Snippets, Kubernetes, Health, Memory, Documents, Transfer"],
       ["Ctrl+Shift+R","Reconnect"],["Ctrl+Shift+O / U","Change settings / check tunnels"],

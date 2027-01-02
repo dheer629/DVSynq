@@ -32,7 +32,7 @@ These marks tell you where you are. They are independent of each other.
 
 Selecting text copies it, and a right-click pastes, as in PuTTY. **Shift+right-click** opens the menu. **Ctrl+C** copies a selection, or interrupts the running command when nothing is selected. **Edit → Pass Ctrl and Alt keys to shell** sends all Ctrl keys to the shell, for terminal editors.
 
-Before several lines are pasted, DVSynq shows them, with the red commands first. The switch **NORMAL** at the top [turns this off](devops-tools.md#safe-or-normal). Characters that you cannot see are taken out of the text: a web page can hide some in what you copy, to change a command or to press Enter for you.
+Before several lines are pasted, DVSynq shows them, with the red commands first. **Safe on** in the status bar [turns this off](devops-tools.md#safe-on-or-off). Characters that you cannot see are taken out of the text: a web page can hide some in what you copy, to change a command or to press Enter for you.
 
 ## Send one command to several hosts
 

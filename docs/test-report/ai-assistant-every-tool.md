@@ -4,7 +4,7 @@
 
 ## TC-362 Tools: sessions, folders, vault list, import
 
-**✅ Passed** · 2.3 s
+**✅ Passed** · 2.2 s
 
 **Steps**
 
@@ -27,7 +27,7 @@
 
 ## TC-363 Tools: open, connect, duplicate, reconnect, close tabs
 
-**✅ Passed** · 4.9 s
+**✅ Passed** · 4.1 s
 
 **Steps**
 
@@ -49,7 +49,7 @@
 
 ## TC-364 Tools: drive the window (views, panels, tabs, notification)
 
-**✅ Passed** · 2.1 s
+**✅ Passed** · 2.0 s
 
 **Steps**
 
@@ -77,7 +77,7 @@
 
 ## TC-365 Tools: commands, keys, reading, waiting, comparing
 
-**✅ Passed** · 6.2 s
+**✅ Passed** · 6.0 s
 
 **Steps**
 
@@ -104,7 +104,7 @@
 
 ## TC-366 Tools: text operations and token decoder
 
-**✅ Passed** · 3.3 s
+**✅ Passed** · 3.1 s
 
 **Steps**
 
@@ -120,7 +120,7 @@
 
 ## TC-367 Tools: logs, digest, certificates, request tracing
 
-**✅ Passed** · 4.2 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -143,7 +143,7 @@
 
 ## TC-368 Tools: Kubernetes health and pod logs
 
-**✅ Passed** · 4.3 s
+**✅ Passed** · 4.0 s
 
 **Steps**
 
@@ -159,7 +159,7 @@
 
 ## TC-369 Tools: network checks, tunnels, Tunnel Doctor and fix
 
-**✅ Passed** · 3.9 s
+**✅ Passed** · 3.7 s
 
 **Steps**
 
@@ -186,7 +186,7 @@
 
 ## TC-370 Tools: files on the server (SFTP) and copies both ways
 
-**✅ Passed** · 5.0 s
+**✅ Passed** · 4.9 s
 
 **Steps**
 
@@ -229,7 +229,7 @@
 
 ## TC-372 Tools: attachments, pictures, screen
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 3.5 s
 
 **Steps**
 
@@ -251,7 +251,7 @@
 
 ## TC-373 Tools: snippets, macros, scripts, layouts, settings, programs
 
-**✅ Passed** · 6.2 s
+**✅ Passed** · 5.7 s
 
 **Steps**
 
@@ -302,7 +302,7 @@
 
 ## TC-375 Tools: read a web page, web search
 
-**✅ Passed** · 0.6 s
+**✅ Passed** · 0.5 s
 
 **Steps**
 
@@ -332,7 +332,7 @@
 
 ## TC-377 Agent drives the UI: find in all tabs, dock panel, reset layout
 
-**✅ Passed** · 3.7 s
+**✅ Passed** · 3.6 s
 
 **Steps**
 
@@ -349,7 +349,7 @@
 
 ## TC-378 AI helper: Tunnel doctor chip (real sshd probe, port conflict)
 
-**✅ Passed** · 3.0 s
+**✅ Passed** · 2.9 s
 
 **Steps**
 
@@ -369,7 +369,7 @@
 
 ## TC-379 AI helper: apply the Tunnel Doctor fix after approval
 
-**✅ Passed** · 7.5 s
+**✅ Passed** · 7.3 s
 
 **Steps**
 
@@ -387,7 +387,7 @@
 
 ## TC-380 AI helper: create a tunnel from a sentence
 
-**✅ Passed** · 1.6 s
+**✅ Passed** · 1.5 s
 
 **Steps**
 

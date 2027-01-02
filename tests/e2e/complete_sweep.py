@@ -859,16 +859,16 @@ async def run(out: Path, only: str = ""):
             S(r, "View > Full screen", await until(lambda: js("!!document.fullscreenElement"), 5))
             await menu_item("view", "Full screen")
             S(r, "... and back", await until(lambda: js("!document.fullscreenElement"), 5))
-            for want in (False, True):
-                await menu_item("view", "Futuristic look")
-                S(r, f"View > Futuristic look: {'on' if want else 'off'}", await until(lambda: st.settings["futuristic"] is want, 5))
+            for want in (True, False):
+                await menu_item("", "Futuristic look")
+                S(r, f"Futuristic look: {'on' if want else 'off'}", await until(lambda: st.settings["futuristic"] is want, 5))
             for entry, field in (("Check YAML or a certificate", "#yc-text"), ("Check a certificate…", "#ct-a")):
                 await menu_item("tools", entry)
                 S(r, f"Tools > {entry}", await until(lambda: pg.locator(field).is_visible(), 5))
                 await W.close_modal()
             for want in (True, False):
-                await menu_item("view", "Clean look")
-                S(r, f"Clean look: {'on' if want else 'off'}", await until(lambda: st.settings["clean_look"] is want, 5))
+                await menu_item("view", "DevOps mode")
+                S(r, f"View > DevOps mode: {'off' if want else 'on'}", await until(lambda: st.settings["clean_look"] is want, 5))
             for want in (False, True):
                 await menu_item("view", "Safety questions")
                 S(r, f"Safety questions: {'on' if want else 'off'}", await until(lambda: st.settings["prod_guard"] is want, 5))

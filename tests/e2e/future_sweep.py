@@ -83,8 +83,8 @@ async def run(out: Path):
         async def s_true(r):
             await js("setUiMode('minimal')")
             await term()
-            S(r, "the futuristic look is on after installation", await js("document.documentElement.classList.contains('future')") and await pg.locator(".tw.active .hud").is_visible())
-            S(r, "the line says ONLINE and the session", await hud("state") == "ONLINE" and await hud("name") == "LONDON", await hud("name"))
+            S(r, "after installation: the info line without glow", not await js("document.documentElement.classList.contains('future')") and await pg.locator(".tw.active .hud").is_visible())
+            S(r, "the line says Online and the session", await hud("state") == "Online" and await hud("name") == "LONDON", await hud("name"))
             a = await hud("up")
             await pg.wait_for_timeout(2100)
             z = await hud("up")
@@ -105,6 +105,8 @@ async def run(out: Path):
         await W.step("Futuristic look: every value in the header is true", s_true)
 
         async def s_nothing_hidden(r):
+            await js("setFuture(true)")                      # the glow is off unless you want it: here it must not hide anything
+
             async def last_row():
                 return await js("""(() => { const w = document.querySelector('.tw.active'), rows = [...w.querySelectorAll('.xterm-rows > div')], x = rows.at(-1).getBoundingClientRect(), box = w.querySelector('.tx').getBoundingClientRect(), bar = document.querySelector('#cmdbar').getBoundingClientRect(), hud = w.querySelector('.hud').getBoundingClientRect();
                     return { below: x.bottom <= box.bottom + 0.5 && (!bar.height || x.bottom <= bar.top + 0.5), above: rows[0].getBoundingClientRect().top >= hud.bottom - 0.5 }; })()""")
@@ -144,10 +146,9 @@ async def run(out: Path):
 
             async def is_on():
                 return await js("document.documentElement.classList.contains('future')")
-            await pg.click("#menubar [data-menu=view]")
-            await pg.locator("#ctxmenu > div").filter(has_text="Futuristic look").click()
+            await js("runAction('futuristic'); 0")
             await pg.wait_for_timeout(600)
-            S(r, "View > Futuristic look turns the glow off, the info line stays", not await is_on() and await pg.locator(".tw.active .hud").is_visible())
+            S(r, "Futuristic look in the box turns the glow off, the info line stays", not await is_on() and await pg.locator(".tw.active .hud").is_visible())
             await pg.click("#menubar [data-menu=view]")
             await pg.locator("#ctxmenu > div").filter(has_text="Info line").click()
             await pg.wait_for_timeout(600)
@@ -173,7 +174,7 @@ async def run(out: Path):
                 await js(f"setTheme('{th}', 'auto')")
                 await pg.wait_for_timeout(400)
                 await pic(f"b_{th}")
-                S(r, f"{th}: the look uses the colours of the theme", await is_on() and await js("getComputedStyle(document.querySelector('.tw.active .hud-rate')).color === (() => { const e = document.createElement('i'); e.style.color = 'var(--acc)'; document.body.append(e); const c = getComputedStyle(e).color; e.remove(); return c; })()"))
+                S(r, f"{th}: the look uses the colours of the theme", await is_on() and await js("getComputedStyle(document.querySelector('.tw.active .hud-led')).backgroundColor === (() => { const e = document.createElement('i'); e.style.color = 'var(--ok)'; document.body.append(e); const c = getComputedStyle(e).color; e.remove(); return c; })()"))
             await js("setTheme('high-contrast', 'auto')")
             await pg.wait_for_timeout(400)
             S(r, "high contrast always gets the plain look, with the info line", not await is_on() and await pg.locator(".tw.active .hud").is_visible())
@@ -289,7 +290,7 @@ async def run(out: Path):
             await pg.click(".tw.active .hud-size", button="right")
             await pg.locator("#ctxmenu > div").filter(has_text="Show everything").click()
             await until(lambda: item("up"), 4)
-            S(r, "Show everything brings it back", (await item("up")).startswith("UP ") and st.settings["info_hide"] == [])
+            S(r, "Show everything brings it back", (await item("up")).startswith("Up ") and st.settings["info_hide"] == [])
             info = [k for k in ("logging", "recording") if (A.info() or {}).get(k)]
             await js("tabAction(S.active, 'log_start')")
             S(r, "a running log is shown", await until(lambda: item("rec"), 5) and await item("rec") == "▤ LOG" and not info, await item("rec"))
@@ -361,11 +362,11 @@ async def run(out: Path):
         async def s_states(r):
             await term()
             await pg.keyboard.type("exit\n")
-            S(r, "a closed connection says OFFLINE", await until(lambda: hud("state")) and await until(lambda: js("document.querySelector('.tw.active .hud-state').textContent === 'OFFLINE'"), 10), await hud("state"))
+            S(r, "a closed connection says Offline", await until(lambda: hud("state")) and await until(lambda: js("document.querySelector('.tw.active .hud-state').textContent === 'Offline'"), 10), await hud("state"))
             S(r, "... and no speed or time is shown", await hud("rate") == "" and await hud("up") == "")
             await pic("a_offline")
             await pg.keyboard.press("Control+Shift+R")
-            S(r, "after reconnecting it says ONLINE and the time starts again", await until(lambda: js("document.querySelector('.tw.active .hud-state').textContent === 'ONLINE'"), 15) and (await hud("up")).startswith("UP 00:00:0"), await hud("up"))
+            S(r, "after reconnecting it says Online and the time starts again", await until(lambda: js("document.querySelector('.tw.active .hud-state').textContent === 'Online'"), 15) and (await hud("up")).startswith("Up 00:00:0"), await hud("up"))
             await pg.emulate_media(reduced_motion="reduce")
             S(r, "with 'reduce motion' in Windows nothing moves", await js("getComputedStyle(document.querySelector('.tw.active .hud-led')).animationName") == "none")
         await W.step("Futuristic look: connection states", s_states)

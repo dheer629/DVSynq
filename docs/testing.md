@@ -48,7 +48,7 @@ Use a Linux machine that you can throw away. The kit makes accounts and SSH serv
 | `motion_sweep` | The movements of the window and how they end, press and hold with mouse and keyboard, motion off and as Windows says |
 | `files_sweep` | Editing, renaming and dropping files never destroys anything unasked, each of two remote tunnels reaches its own service, a file name that is a command, every menu action |
 | `realguard_sweep` | The protections with real data: the safety colours against the descriptions of 32,000 commands, real destructive commands typed on production, hostile names, real scripts pasted, manifests, server keys |
-| `tabs_sweep` | Facts on the tabs and the clean look: Kubernetes context from commands, shells and prompts, running and failed commands, root, another host, contrast in every theme. With the real `kubectl` on GitHub |
+| `tabs_sweep` | DevOps mode and Normal mode, facts on the tabs: Kubernetes context from commands, shells and prompts, running and failed commands, root, another host, contrast in every theme. With the real `kubectl` on GitHub |
 | `checks_sweep` | Health sweep, blocker of Flux and Helm, certificates, YAML. On GitHub with a real cluster, Flux objects, an account that may read one namespace only, and the real `kubectl` and `helm` |
 | `security_sweep` | Hostile files, pages, servers and pastes, new and changed server keys, configuration files of others, and the questions before red commands. In a real browser, with real OpenSSH |
 | `hover_sweep` | Opens every window and fails when a button, field, option or menu entry has no help text |

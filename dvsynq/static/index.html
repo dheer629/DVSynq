@@ -11,9 +11,7 @@
 <body class="theme-dvsynq">
 <header id="toolbar">
   <button class="brand" id="brand" title="About DVSynq AI"><img src="/static/logo.svg" alt="" class="logo-img"><span class="bname">DVSynq</span></button>
-  <button id="ai-toggle" type="button" role="switch" aria-checked="true"><i></i><span class="on">AI ON</span><span class="off">AI OFF</span></button>
-  <button id="look-toggle" type="button" role="switch" aria-checked="false" aria-label="Clean look"><i></i><span></span></button>
-  <button id="safe-toggle" type="button" role="switch" aria-checked="true" aria-label="Safety questions"><i></i><span></span></button>
+  <button id="look-toggle" type="button" role="switch" aria-checked="true" aria-label="DevOps mode"><span>Normal</span><span>DevOps</span></button>
   <nav id="menubar" aria-label="Menu"><button data-menu="file" title="Alt+F"><u>F</u>ile</button><button data-menu="edit" title="Alt+E"><u>E</u>dit</button><button data-menu="view" title="Alt+V"><u>V</u>iew</button><button data-menu="session" title="Alt+S"><u>S</u>ession</button><button data-menu="tools" title="Alt+T"><u>T</u>ools</button><button data-menu="help" title="Alt+H"><u>H</u>elp</button></nav>
   <form id="qc" autocomplete="off">
     <select id="qc-proto" title="Protocol">
@@ -308,6 +306,8 @@
   <span id="st-tab">No tab</span>
   <span class="grow"></span>
   <span class="ai-only" id="st-ai"></span>
+  <button class="st-sw" id="ai-toggle" type="button" role="switch" aria-checked="true"><i></i><span class="on">AI on</span><span class="off">AI off</span></button>
+  <button class="st-sw" id="safe-toggle" type="button" role="switch" aria-checked="true" aria-label="Safety questions"><i></i><span></span></button>
   <span class="brandline"><button class="linkish" id="st-about" title="About DVSynq AI"><img src="/static/logo.svg" alt="" class="st-logo"> DVSynq AI <span id="st-ver"></span></button></span>
 </footer>
 

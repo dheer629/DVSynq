@@ -49,23 +49,29 @@ If Windows uses a high-contrast mode, DVSynq follows it. You can also set the th
 
 ![Themes and terminal colours in Settings](images/settings-general.webp)
 
-## Details or clean look
+## DevOps mode and Normal mode
 
-The switch beside **AI ON** at the top changes between two looks. So does `clean look` in the [box at the top](getting-started.md#the-box-at-the-top).
+The switch at the top chooses how much you see. So do **Ctrl+Shift+F12**, **View → DevOps mode** and `devops mode` in the [box at the top](getting-started.md#the-box-at-the-top). DVSynq remembers your choice.
 
-| | **DETAILS** | **CLEAN** |
+| | **Normal** | **DevOps** |
 |---|---|---|
-| Tabs | Two lines with all facts | One thin line with the one fact that matters most now |
-| Info line and frame | Shown | Hidden, so the terminal gets the room |
-| **PROD**, **ROOT**, state of the connection | Shown | Shown |
+| Tabs | One thin line: state and name | Two lines with [facts](#facts-on-the-tabs) |
+| [Info line](#info-line) above the terminal | | Shown |
+| [Times beside the lines](terminal.md#times-beside-the-lines) | | Shown, if you turned them on |
+| Status bar | User, host and state | Also data sent and received, tunnels, the AI model |
+| **PROD** mark, dot for new output, **AI** and **Safe** | Shown | Shown |
 
-![Details: two lines on each tab, with the Kubernetes context, a running command and a failed one](images/tabs-details.webp)
+![Normal mode: thin tabs with the names of the sessions, and the terminal](images/normal-mode.webp)
 
-![Clean: thin tabs with one fact each](images/tabs-clean.webp)
+![DevOps mode: Kubernetes context, a running and a failed command on the tabs, and the info line](images/devops-mode.webp)
+
+- Only the view changes. Sessions, tunnels, shortcuts and questions before red commands work the same in both.
+- In Normal mode, point at a tab to read its facts.
+- Errors and warnings in the output keep their colours. Turn that off in **Settings → Highlighting**.
 
 ### Facts on the tabs
 
-The facts change while you work, also on tabs in the background. In the clean look the first one that applies is shown.
+DevOps mode shows them. They change while you work, also on tabs in the background.
 
 | Fact | Meaning |
 |---|---|
@@ -100,13 +106,13 @@ The tab shows what is **set** in that shell: what `kubectl` uses without `--cont
 
 ## Info line
 
-The line above each terminal tells you where you are and what happened. Items that do not apply are hidden.
+In DevOps mode, the line above each terminal tells you where you are and what happened. Items that do not apply are hidden.
 
-![The info line: ONLINE, the session, user, host and folder, the Kubernetes context, the last command, errors, a graph of the output, its speed, the time online and the size](images/futuristic.webp)
+![The info line: Online, the session, user, host and folder, the Kubernetes context, the last command, errors, a graph of the output, its speed, the time online and the size](images/futuristic.webp)
 
 | Item | Meaning | Click |
 |---|---|---|
-| **ONLINE**, **LINKING**, **SIGN IN**, **OFFLINE**, **FAILED** | State of the connection | |
+| **Online**, **Connecting**, **Sign in**, **Offline**, **Failed** | State of the connection | |
 | **PRODUCTION**, **ROOT** | A [production system](devops-tools.md#production-guard), or you are root here | |
 | Session | Its name | Settings of this terminal |
 | `user@host:folder` | From your prompt. **↪** means that you went further, to another host | Folder commands, file transfer |
@@ -117,7 +123,7 @@ The line above each terminal tells you where you are and what happened. Items th
 | **⇄ 2/3** | Two of three port forwards run | Test the tunnels |
 | **via** | Jump host or proxy | |
 | **● REC**, **▤ LOG** | A macro is recorded, a log is written | Stop it |
-| Graph, **↓**, **UP**, 142×43 | Output of the last 40 seconds, its speed, time since you signed in, columns and lines | |
+| Graph, **↓**, **Up**, 142×43 | Output of the last 40 seconds, its speed, time since you signed in, columns and lines | |
 
 - **Right-click** the line to choose its items. Turn it off in **View → Info line**.
 - In the grid and split views the main facts are in the header of each terminal. The tooltip of a tab has them too.
@@ -128,7 +134,7 @@ The line above each terminal tells you where you are and what happened. Items th
 
 ## Futuristic look
 
-Some themes, such as DVSynq and Aurora, add glowing corners, a faint grid and a glowing cursor. Turn this off or on in **View → Futuristic look** or in **Settings → General**. High contrast always uses the plain look. If Windows is set to show no animations, nothing moves.
+Some themes, such as DVSynq and Aurora, can add glowing corners, a faint grid and a glowing cursor in DevOps mode. This is off at first. To turn it on, type `futuristic` in the box at the top, or use **Settings → General**. High contrast always uses the plain look. If Windows is set to show no animations, nothing moves.
 
 ## Motion
 

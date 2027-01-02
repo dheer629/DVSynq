@@ -21,7 +21,8 @@ const HELP_START = {
   "The window": [
     ["The box at the top", "A host, a command or what you want to do. It opens things; it never runs a command on a host by itself."],
     ["Menus", "The everyday features. <kbd>Alt</kbd> and the underlined letter opens a menu."],
-    ["AI ON / AI OFF", "Next to the logo. Turns all AI on or off, for every tab."],
+    ["Normal / DevOps", "Normal: a plain terminal. DevOps: Kubernetes context, commands, errors, tunnels and times.", "Change", () => toggleMode()],
+    ["AI and Safe", "At the bottom right. Turn all AI, and the questions before red commands, off and on."],
     ["Left panels", "Sessions, tunnels and snippets."],
     ["Tabs", "One per terminal. Right-click for the menu."],
     ["Header of a terminal", "State, session, Kubernetes context, time of the last command, output and time online."],
@@ -101,12 +102,12 @@ const HELP_MARKS = {
     ["Who decides", "Fixed rules in DVSynq, not the AI. The rules can be wrong: read the command, also when it is green."],
   ],
   "Marks on a tab": [
-    ["CURRENT", "This terminal receives your typing."], ["NEW", "Output you have not seen yet."], ["Check mark", "The tab is selected for commands to several hosts."], ["AI", "AI features are on.", "", null, "ai"], ["NO AI", "AI features are off."],
+    ["Bright tab with a line below", "This terminal receives your typing."], ["Yellow dot", "Output you have not seen yet."], ["Check mark", "The tab is selected for commands to several hosts."], ["NO AI", "AI features are off."],
     [mark("prod-tag", "PROD"), "A production system. A red command asks first."], ["Brain asks", "An approval waits for this tab.", "", null, "ai"], ["Colour of the tab", "Each tab has its own colour, also on the frame of its terminal. Change it with a right-click."],
   ],
   "Header of a terminal": [
-    ["ONLINE, LINKING, SIGN IN, OFFLINE, FAILED", "State of the connection."], [mark("prod-tag", "PRODUCTION"), "The session is a production system."], ["⎈ context / namespace", "From your last kubectl, helm or flux command, as you typed it."], ["⏱ 3.2 s", "Time of the last command."],
-    ["Graph and ↓", "Output of the last 40 seconds, and per second."], ["UP", "Time since you signed in."], ["142×43", "Columns and lines."],
+    ["Online, Connecting, Sign in, Offline, Failed", "State of the connection."], [mark("prod-tag", "PRODUCTION"), "The session is a production system."], ["⎈ context / namespace", "From your last kubectl, helm or flux command, as you typed it."], ["⏱ 3.2 s", "Time of the last command."],
+    ["Graph and ↓", "Output of the last 40 seconds, and per second."], ["Up", "Time since you signed in."], ["142×43", "Columns and lines."],
   ],
   "Output": [["Red, yellow, green", "Errors, warnings and success. Change the rules in <b>Settings → Highlighting</b>."], ["Underlined when you point at it", "<kbd>Ctrl</kbd> + click opens commands for it, or the web page."]],
   "Session list": [["Green bar", "The session is open."], ["Closed folders", "Type in <b>Filter sessions</b> to open every folder with a match."]],

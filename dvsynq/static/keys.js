@@ -13,7 +13,7 @@ const DIRECT_KEYS = {
   "Screenshots of all tabs": "Ctrl+Shift+F10", "All tabs": "Ctrl+Shift+F10", "Screenshot of the DVSynq window": "Ctrl+Shift+F11", "The whole DVSynq window": "Ctrl+Shift+F11",
   "Export output of terminals": "Ctrl+Shift+S", "Export output": "Ctrl+Shift+S", "Export terminal output": "Ctrl+Shift+S",
   "New session": "Ctrl+N", "Commands": "Ctrl+Shift+Q", "Last output as table or tree": "Ctrl+Shift+9", "Print": "Ctrl+P", "Full screen": "F11", "Reopen closed tab": "Ctrl+Shift+T", "Settings": "Ctrl+,", "Import sessions / restore configuration": "Ctrl+Shift+I", "Help": "F1", "Toggle MultiExec": "Ctrl+Shift+M", "Save tab output to file": "Ctrl+S",
-  "View: grid": "Ctrl+Shift+G", "Slim view": "Ctrl+F1", "Toolbar (all buttons)": "Ctrl+F1", "Toolbar": "Ctrl+F1", "File transfer": "Ctrl+Shift+8", "Connect to a host": "Ctrl+T",
+  "View: grid": "Ctrl+Shift+G", "DevOps mode": "Ctrl+Shift+F12", "Slim view": "Ctrl+F1", "Toolbar (all buttons)": "Ctrl+F1", "Toolbar": "Ctrl+F1", "File transfer": "Ctrl+Shift+8", "Connect to a host": "Ctrl+T",
 };
 const PANEL_KEYS = ["sessions", "tunnels", "snippets", "kube", "pulse", "kb", "docs", "sftp"];   // Ctrl+Shift+1 … 8
 const plainLabel = s => s.replace(/^[^\p{L}\p{N}]+/u, "").replace(/\s*\(\d+\)$/, "").replace(/…$/, "").trim();

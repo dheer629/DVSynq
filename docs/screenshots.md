@@ -1,6 +1,6 @@
 # Screenshots
 
-All 125 pictures show DVSynq 1.17. They are taken from the running program with an invented company. Cluster data and AI answers are samples.
+All 125 pictures show DVSynq 1.18. They are taken from the running program with an invented company. Cluster data and AI answers are samples.
 
 Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Terminal](#terminal) · [Several hosts](#several-hosts) · [DevOps tools](#devops-tools) · [Kubernetes and monitoring](#kubernetes-and-monitoring) · [Tunnels and files](#tunnels-and-files) · [Brain, the AI assistant](#brain-the-ai-assistant) · [Knowledge and documents](#knowledge-and-documents) · [Automation](#automation) · [Settings and look](#settings-and-look) · [Help](#help)
 
@@ -78,17 +78,17 @@ Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Term
 
 ## Terminal
 
-**Details: two lines on each tab**
+**DevOps mode**
 
-![Details: two lines on each tab, with the Kubernetes context, a running command and a failed one](images/tabs-details.webp)
+![DevOps mode: Kubernetes context, a running and a failed command on the tabs, and the info line](images/devops-mode.webp)
 
-**Clean: thin tabs with one fact each**
+**Normal mode**
 
-![Clean: thin tabs with one fact each](images/tabs-clean.webp)
+![Normal mode: thin tabs with the names of the sessions, and the terminal](images/normal-mode.webp)
 
-**The info line: ONLINE, the session, user, host and folder, the Kubernetes context, the last command, errors, a graph of the output, its speed, the time online and the size**
+**The info line: Online, the session, user, host and folder, the Kubernetes context, the last command, errors, a graph of the output, its speed, the time online and the size**
 
-![The info line: ONLINE, the session, user, host and folder, the Kubernetes context, the last command, errors, a graph of the output, its speed, the time online and the size](images/futuristic.webp)
+![The info line: Online, the session, user, host and folder, the Kubernetes context, the last command, errors, a graph of the output, its speed, the time online and the size](images/futuristic.webp)
 
 **Three terminals in the grid view**
 
@@ -214,9 +214,9 @@ Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Term
 
 ![Resting on a field of the session settings explains it](images/hover-help.webp)
 
-**The switch at the top: SAFE, and NORMAL with an amber frame**
+**The status bar: Safe on, and Safe off with an amber background**
 
-![The switch at the top: SAFE, and NORMAL with an amber frame](images/safe-switch.webp)
+![The status bar: Safe on, and Safe off with an amber background](images/safe-switch.webp)
 
 **A production terminal with its red mark**
 
@@ -280,9 +280,9 @@ Jump to: [Start and window](#start-and-window) · [Sessions](#sessions) · [Term
 
 ## Brain, the AI assistant
 
-**Button next to the logo: green AI ON, and red AI OFF with every open tab marked NO AI**
+**The status bar: AI on, and AI off with an amber background**
 
-![Button next to the logo: green AI ON, and red AI OFF with every open tab marked NO AI](images/ai-button.webp)
+![The status bar: AI on, and AI off with an amber background](images/ai-button.webp)
 
 **The switch in Settings with AI features turned off**
 

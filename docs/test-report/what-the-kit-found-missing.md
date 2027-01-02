@@ -4,7 +4,7 @@
 
 ## TC-500 Every address, every kind of nonsense
 
-**✅ Passed** · 11.8 s
+**✅ Passed** · 11.4 s
 
 **Steps**
 
@@ -52,7 +52,7 @@
 
 ## TC-502 Docks, dividers and the facts on the tabs
 
-**✅ Passed** · 1.2 s
+**✅ Passed** · 1.1 s
 
 **Steps**
 
@@ -78,7 +78,7 @@
 
 ## TC-503 Command library and the table of an output
 
-**✅ Passed** · 3.1 s
+**✅ Passed** · 3.0 s
 
 **Steps**
 
@@ -117,7 +117,7 @@
 
 ## TC-505 Ctrl+S in windows, regex tester, this PC in Transfer
 
-**✅ Passed** · 4.7 s
+**✅ Passed** · 5.2 s
 
 **Steps**
 

@@ -130,7 +130,7 @@ async def run(out: Path):
             S(r, "Yes: the task stops", await until(lambda: not a.busy) and not st.ai_on())
             S(r, "the command that waited for approval did not run", "NEVER_RUN" not in W.lines(A.id))
             S(r, "the Brain panel and the AI entries are gone", not await js("panelVisible('agent')") and not await js("Omni.find('explain selected').some(i => i.id === 'explain')"))
-            S(r, "a message says where to turn them on again", "AI button" in await toasts(), await toasts())
+            S(r, "a message says where to turn them on again", "AI off, at the bottom right" in await toasts(), await toasts())
             await pic("b_off")
         await W.step("Turn AI features off while Brain waits for an approval", s_off)
 
@@ -277,7 +277,8 @@ async def run(out: Path):
             await pg.press("#agent-input", "Enter")
             S(r, "Brain answers and still knows the chat", await until(lambda: pg.locator("#agent-log >> text=Back again.").count()) and "is the disk fine?" in json.dumps(model.requests[-1]))
             async def looks():
-                return await js("""(() => { const b = document.querySelector('#ai-toggle'), c = e => getComputedStyle(e).backgroundColor, m = [...document.querySelectorAll('#tabbar .ai-mark')], words = [...new Set(m.map(e => e.innerText))].join();
+                await pg.mouse.move(700, 400)                    # a button under the mouse has another colour
+                return await js("""(() => { const b = document.querySelector('#ai-toggle'), c = e => getComputedStyle(e).backgroundColor, m = [...document.querySelectorAll('#tabbar .ai-mark')], words = [...new Set(m.filter(e => e.offsetWidth).map(e => e.innerText))].join();
                     return { text: b.innerText.trim(), checked: b.getAttribute('aria-checked'), button: c(b), tabs: m.length, mark: [...new Set(m.map(c))], tip: m[0].title, words, wide: b.getBoundingClientRect().width > 40 }; })()""")
             for mode in ("full", "minimal"):
                 await js(f"setUiMode('{mode}')")
@@ -291,8 +292,8 @@ async def run(out: Path):
                 await pg.keyboard.press("Space")
                 await until(lambda: st.ai_on(), 4)
                 await pg.wait_for_timeout(400)
-                S(r, f"{mode} look: the button next to the logo says AI ON or AI OFF and changes colour", (green["text"], green["checked"], grey["text"], grey["checked"]) == ("AI ON", "true", "AI OFF", "false") and green["button"] != grey["button"] and green["wide"], (green, grey))
-                S(r, f"{mode} look: every open tab changes colour too", green["tabs"] == grey["tabs"] == 2 and len(green["mark"]) == len(grey["mark"]) == 1 and green["mark"] != grey["mark"] and (green["words"], grey["words"]) == ("AI", "NO AI") and "on" in green["tip"] and "off" in grey["tip"], (green, grey))
+                S(r, f"{mode} look: the switch in the status bar says AI on or AI off and changes colour", (green["text"], green["checked"], grey["text"], grey["checked"]) == ("AI on", "true", "AI off", "false") and green["button"] != grey["button"] and green["wide"], (green, grey))
+                S(r, f"{mode} look: with AI off every open tab says NO AI", green["tabs"] == grey["tabs"] == 2 and len(grey["mark"]) == 1 and (green["words"], grey["words"]) == ("", "NO AI") and "on" in green["tip"] and "off" in grey["tip"], (green, grey))
                 S(r, f"{mode} look: the space bar turns it on again", await looks() == green)
             for th in ("windows-light", "windows-dark", "high-contrast", "dvsynq"):
                 await js(f"setTheme('{th}', 'auto')")

@@ -13,8 +13,8 @@
 
 **Checked results**
 
-- ✅ the futuristic look is on after installation
-- ✅ the line says ONLINE and the session
+- ✅ after installation: the info line without glow
+- ✅ the line says Online and the session
 - ✅ the time online is the time since the sign-in
 - ✅ the size is the size of the terminal
 - ✅ the graph counts what the server sent
@@ -46,7 +46,7 @@
 
 ## TC-320 Futuristic look: large output is as quick as before
 
-**✅ Passed** · 11.9 s
+**✅ Passed** · 10.9 s
 
 **Steps**
 
@@ -55,23 +55,23 @@
 
 **Checked results**
 
-- ✅ 3 MB of output: 1.64 s with the look, 1.49 s without
+- ✅ 3 MB of output: 1.60 s with the look, 1.30 s without
 
 ![TC-320: Futuristic look: large output is as quick as before](images/tc-320.webp)
 
 ## TC-321 Futuristic look: on, off, themes and high contrast
 
-**✅ Passed** · 8.4 s
+**✅ Passed** · 8.0 s
 
 **Steps**
 
-1. Switch the look and the info line in the View menu, Settings and the box
+1. Switch the look in the box and Settings, and the info line in the View menu
 2. Reload
 3. Try four themes and high contrast
 
 **Checked results**
 
-- ✅ View > Futuristic look turns the glow off, the info line stays
+- ✅ Futuristic look in the box turns the glow off, the info line stays
 - ✅ View > Info line turns the line off: more lines
 - ✅ it stays off after a restart of the window
 - ✅ Settings > General turns it on
@@ -101,7 +101,7 @@
 
 ## TC-323 Info line: place, command, exit code and errors
 
-**✅ Passed** · 37.2 s
+**✅ Passed** · 36.8 s
 
 **Steps**
 
@@ -132,7 +132,7 @@
 
 ## TC-324 Info line: a click leads to the next step
 
-**✅ Passed** · 4.9 s
+**✅ Passed** · 4.8 s
 
 **Steps**
 
@@ -159,7 +159,7 @@
 
 ## TC-325 Info line: narrow windows, split view and tab tooltip
 
-**✅ Passed** · 8.2 s
+**✅ Passed** · 8.1 s
 
 **Steps**
 
@@ -180,7 +180,7 @@
 
 ## TC-326 Themes: ten new ones and the gallery
 
-**✅ Passed** · 13.4 s
+**✅ Passed** · 13.2 s
 
 **Steps**
 
@@ -224,7 +224,7 @@
 
 ## TC-327 Futuristic look: connection states
 
-**✅ Passed** · 0.7 s
+**✅ Passed** · 0.6 s
 
 **Steps**
 
@@ -233,9 +233,9 @@
 
 **Checked results**
 
-- ✅ a closed connection says OFFLINE
+- ✅ a closed connection says Offline
 - ✅ ... and no speed or time is shown
-- ✅ after reconnecting it says ONLINE and the time starts again
+- ✅ after reconnecting it says Online and the time starts again
 - ✅ with 'reduce motion' in Windows nothing moves
 
 ![TC-327: Futuristic look: connection states](images/tc-327.webp)

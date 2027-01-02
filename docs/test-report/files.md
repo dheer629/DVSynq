@@ -21,7 +21,7 @@
 
 ## TC-175 SFTP remote editor, rename, delete
 
-**✅ Passed** · 2.9 s
+**✅ Passed** · 2.8 s
 
 **Steps**
 
@@ -40,7 +40,7 @@
 
 ## TC-176 File transfer: SFTP upload + download (byte-identical)
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -56,7 +56,7 @@
 
 ## TC-177 File transfer: SCP mode - list, upload, download, mkdir, move, edit, delete
 
-**✅ Passed** · 3.0 s
+**✅ Passed** · 2.7 s
 
 **Steps**
 
@@ -95,7 +95,7 @@
 
 ## TC-179 File transfer: WinSCP-style dual pane - Local (this PC) | Remote, wide view
 
-**✅ Passed** · 1.0 s
+**✅ Passed** · 0.9 s
 
 **Steps**
 
@@ -145,7 +145,7 @@
 
 ## TC-182 File transfer: multi-select, Upload ->, overwrite confirm, Ctrl+C and Ctrl+V
 
-**✅ Passed** · 5.9 s
+**✅ Passed** · 5.8 s
 
 **Steps**
 
@@ -204,7 +204,7 @@
 
 ## TC-185 File transfer with DVSynq Brain (transfer_files)
 
-**✅ Passed** · 0.3 s
+**✅ Passed** · 0.2 s
 
 **Steps**
 

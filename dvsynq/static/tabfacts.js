@@ -1,5 +1,5 @@
 /* What happens in each terminal, on its tab: the current Kubernetes context, the running command, a failure, errors, root, another host, Git branch, broken tunnels.
-   Two looks, one switch at the top: details (two lines, all facts) and clean (thin tabs with the one fact that matters most, no info line).
+   One switch at the top: DevOps mode shows them (two-line tabs, info line), Normal mode shows a plain terminal with the name of each session.
 
    The current Kubernetes context and namespace.
    DVSynq asks no cluster and types nothing for it. It knows them from three places:
@@ -113,12 +113,10 @@ function tabFacts(t) {
   if (!out.length && w?.dir) add("dir", esc(cutLeft(w.dir, 34)), "Folder " + w.dir, "dim");
   return out;
 }
-/** Clean look: root if it is so, and one fact more. The plain folder is left out. */
-const cleanFacts = f => [...f.filter(x => x.k === "root"), ...f.filter(x => !["root", "dir"].includes(x.k)).slice(0, 1)];
 function paintTab(t, drawn = null) {
   if (t.hud && !drawn) hudDraw(t);
   const el = drawn || $(`.tab[data-tid="${CSS.escape(t.id)}"]`), box = el && $(".t-facts", el); if (!box) return;
-  const all = tabFacts(t), f = cleanOn() ? cleanFacts(all) : all, html = f.map(x => `<span class="tf tf-${x.k} ${x.cls}">${x.html}</span>`).join(""), tip = all.map(x => x.tip).join("\n");
+  const all = tabFacts(t), html = cleanOn() ? "" : all.map(x => `<span class="tf tf-${x.k} ${x.cls}">${x.html}</span>`).join(""), tip = all.map(x => x.tip).join("\n");
   if (box._html !== html) { box._html = html; box.innerHTML = html; }
   if (t.factTip !== tip) t.factTip = tip;
 }
@@ -127,24 +125,26 @@ setInterval(() => {                                         // the time of a run
   if (document.hidden) return;
   for (const t of S.tabs.values()) { if (t.term.buffer.active.type !== "alternate" && t.info.status === "connected" && !(infoOn() && t.id === S.active)) ops.where(t); paintTab(t); }
 }, 1000);
-const setClean = guard(async on => { S.settings = await post("/api/settings", { clean_look: on }); applySettings(); paintTabs(); requestAnimationFrame(() => S.tabs.forEach(fitTab)); });
+const setClean = guard(async on => { S.settings = await post("/api/settings", { clean_look: on }); applySettings(); paintTabs(); renderStatus(); S.tabs.forEach(LineTimes.paint); requestAnimationFrame(() => S.tabs.forEach(fitTab)); });
+const toggleMode = () => setClean(!cleanOn());
 function drawLookToggle() {
-  const b = $("#look-toggle"), on = cleanOn(); b.setAttribute("aria-checked", on); $("span", b).textContent = on ? "CLEAN" : "DETAILS"; delete b._title;
-  b.title = on ? "Clean look: thin tabs with the one fact that matters.\nClick for details: two lines on each tab and the info line" : "Details: all facts on the tabs and the info line.\nClick for the clean look: thin tabs with the one fact that matters";
+  const b = $("#look-toggle"), on = cleanOn(); b.setAttribute("aria-checked", !on); delete b._title;
+  b.title = on ? "Normal mode: a plain terminal, with only the name of each session.\nClick for DevOps mode: Kubernetes context, commands, errors, tunnels and times (Ctrl+Shift+F12)" : "DevOps mode: Kubernetes context, commands, errors, tunnels and times on the tabs and above the terminal.\nClick for Normal mode: a plain terminal (Ctrl+Shift+F12)";
 }
-$("#look-toggle").onclick = () => setClean(!cleanOn());
-/** SAFE: questions before red commands, before several lines are pasted and before a new production server is trusted. NORMAL: a terminal without them. */
+$("#look-toggle").onclick = toggleMode;
+document.addEventListener("keydown", e => { if (e.key === "F12" && e.ctrlKey && e.shiftKey && !e.altKey) { e.preventDefault(); e.stopImmediatePropagation(); if (!e.repeat) toggleMode(); } }, true);
+/** SAFE: questions before red commands, before several lines are pasted and before a new production server is trusted. Off: a terminal without them. */
 const safeOn = () => S.settings?.prod_guard !== false;
 const setSafe = guard(async on => {
   await setSetting({ prod_guard: on }); drawSafeToggle();
-  toast(on ? "SAFE: DVSynq asks before red commands on production or on several terminals, and before it pastes several lines" : "NORMAL: commands and pasted lines go straight to the terminal, also on production", on ? "ok" : "warn", "", 5000);
+  toast(on ? "Safe is on: DVSynq asks before red commands on production or on several terminals, and before it pastes several lines" : "Safe is off: commands and pasted lines go straight to the terminal, also on production", on ? "ok" : "warn", "", 5000);
 });
 function drawSafeToggle() {
-  const b = $("#safe-toggle"), on = safeOn(); b.setAttribute("aria-checked", on); $("span", b).textContent = on ? "SAFE" : "NORMAL"; delete b._title;
-  b.title = on ? "Safe: DVSynq asks before red commands on production or on several terminals, and before it pastes several lines.\nClick for normal: no questions" : "Normal: commands and pasted lines go straight to the terminal, also on production.\nClick for safe: questions before expensive mistakes";
+  const b = $("#safe-toggle"), on = safeOn(); b.setAttribute("aria-checked", on); $("span", b).textContent = on ? "Safe on" : "Safe off"; delete b._title;
+  b.title = on ? "Safe: DVSynq asks before red commands on production or on several terminals, and before it pastes several lines.\nClick to turn these questions off" : "Safe is off: commands and pasted lines go straight to the terminal, also on production.\nClick to turn the questions on";
 }
 $("#safe-toggle").onclick = () => setSafe(!safeOn());
-const tabFactMenu = () => { const h = S.settings.tab_hide || []; return [...Object.entries(TAB_FACTS).map(([k, n]) => [ck(!h.includes(k)) + n, async () => { await setSetting({ tab_hide: h.includes(k) ? h.filter(x => x !== k) : [...h, k] }); paintTabs(); }]), "-", ["Show everything", async () => { await setSetting({ tab_hide: [] }); paintTabs(); }], [ck(cleanOn()) + "Clean look: one line, one fact", () => setClean(!cleanOn())]]; };
+const tabFactMenu = () => { const h = S.settings.tab_hide || []; return [...Object.entries(TAB_FACTS).map(([k, n]) => [ck(!h.includes(k)) + n, async () => { await setSetting({ tab_hide: h.includes(k) ? h.filter(x => x !== k) : [...h, k] }); paintTabs(); }]), "-", ["Show everything", async () => { await setSetting({ tab_hide: [] }); paintTabs(); }]]; };
 function kubeMenu(t) {
   const v = kubeNow(t) || {}, copy = s => [`Copy  ${cut(s, 40)}`, () => { clipWrite(s); toast("Copied", "ok", "", 1000); }], open = (title, values = {}) => [title, () => { if (t.id !== S.active) activate(t.id); deck({ title, values }); }];
   return [...(v.ctx ? [copy(v.ctx)] : []), ...(v.ns ? [copy(v.ns)] : []), ...(v.ctx || v.ns ? ["-"] : []), open("Contexts"), open("Switch the context"), open("Set the default namespace"), "-",
